@@ -1,0 +1,17 @@
+{
+  "name": "tiddlywiki-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TiddlyWiki v5.4.1 Node.js multi-file repository deployed to GitHub Pages",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tiddlywiki wiki --listen port=8080",
+    "build": "tiddlywiki wiki --build index",
+    "build:static": "tiddlywiki wiki --build static"
+  },
+  "dependencies": {
+    "tiddlywiki": "^5.4.1"
+  }
+}

@@ -1,0 +1,21 @@
+created: 20261212160000000
+modified: 20261212160000000
+tags: 导航
+title: 首页
+type: text/vnd.tiddlywiki
+
+! 欢迎使用 TiddlyWiki 知识库
+
+本知识库采用 ''Node.js 多文件 `.tid` 仓库 + GitHub Actions 自动构建发布'' 架构，底层版本为 `TiddlyWiki v5.4.1`。
+
+!! 已预装核心组件
+
+* ''简体中文语言包''（`$:/languages/zh-Hans`）
+* ''官方 Markdown 插件''（`$:/plugins/tiddlywiki/markdown`）与代码高亮（`$:/plugins/tiddlywiki/highlight`）
+* ''Relink `v2.6.2`'' 与 ''Relink Markdown `v2.6.0`''：重命名条目标题时自动重构 WikiText 与 Markdown 内部链接
+
+!! 本地与线上工作流
+
+# 本地启动编辑服务：`npm run dev`（浏览器访问 `http://127.0.0.1:8080`）
+# 本地构建单文件离线版：`npm run build`（输出至 `wiki/output/index.html`）
+# 推送至 `main` 分支后，GitHub Actions 自动构建并发布至 GitHub Pages

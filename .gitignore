@@ -1,0 +1,5 @@
+node_modules/
+wiki/output/
+wiki/tiddlers/$__StoryList.tid
+.DS_Store
+*.log
