@@ -1,0 +1,837 @@
+caption: 02.2 · 物种特质全解析
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 02_国民理念与物种特质.md
+stellaris-anchor: 02_traits
+stellaris-kind: chapter
+stellaris-order: 02.2
+stellaris-version: 4.6.1
+stellaris-vol: 02
+tags: [[02 · 国民理念与物种特质]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度
+type: text/markdown
+
+> **所属分卷**：[02 · 国民理念与物种特质](<#02 · 国民理念与物种特质>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/02_国民理念与物种特质.md`（第 `2/2` 章，原节标题：Stellaris 4.6 种族原型、大类与物种特质全解析与 S–D 梯度）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[02 · 国策与特质](<#02 · 国民理念与物种特质>) ｜ 上一章：[02.1 · 国策全维度解析](<#02.1 · 国策全维度机制解析与 S–D 强度梯度>)
+
+## Stellaris 4.6 种族原型、大类与物种特质全解析与 S–D 梯度
+
+> **基准版本**：`Corona Borealis v4.6.1`（`2026-12-01` 正式发布；`4.6.0` 仅作历史对照），覆盖全部 36 个 DLC。文中标注 **`4.6.1`** 的条目均为**现行正式服实装规则**；标注 **`[4.6.2 前瞻预览]`**（官方开发日志 #442）的条目尚属未实装前瞻。  
+> **Wiki 滞后预警**：截至 `2026-12-03`，Stellaris Wiki `Species_traits`（https://stellaris.paradoxwikis.com/Species_traits） 页面仍停留在 **`version 4.5`**，缺失 `意志之力`（`trait_redundant_module`）及 `4.6` 的 `leader_species_weight_mult` 领袖权重规则；`Biological_traits`（https://stellaris.paradoxwikis.com/Biological_traits） 与 `Machine_traits`（https://stellaris.paradoxwikis.com/Machine_traits） 亦未完整纳入 `4.6.1` 新增的 `17` 项寿命/特殊特质权重变更。本指南全部数值与规则直接提取并核验自 v4.6.1 实装数据 与本地 、 实装脚本。
+
+---
+
+### 一、6 大物种原型与点数 / 槽位拓展规则
+
+依据 ，全游戏共有 **6 项** 物种原型（`species_archetypes`）。第 2 行源码注释明确：**`species_max_traits` 仅计算 `cost ≠ 0` 的特质——所有 `0` 费特质（起源特性、飞升特性、`trait_adaptive_mutations`、失落造主修复模块等）均不占用特质槽位上限**。
+
+| 原型 ID（中文名） | 基础点数 / 槽位上限 | `robotic` / `uses_modifiers` | 继承关系与源码位置 |
+| --- | --- | --- | --- |
+| `BIOLOGICAL`（生物） | `2` 点 / `5` 槽 | 否 / 是 | 无继承 |
+| `ROBOT`（机械 / 机器人） | `0` 点 / `4` 槽 | 是 / 是 | 无继承 |
+| `MACHINE`（机械智能） | `1` 点 / `5` 槽 | 是 / 是 | 无继承 |
+| `PRESAPIENT`（未开智物种） | `2` 点 / `5` 槽 | 否 / 否 | 无继承 |
+| `LITHOID`（石质类） | `2` 点 / `5` 槽 | 否 / 是 | `inherit_trait_points_from = BIOLOGICAL` |
+| `OTHER`（其他） | 继承或无 | 否 / 否 | 特殊事件/天灾专用 |
+
+#### 1.1 特质点数与槽位上限拓展来源汇总
+
+- **常规科技**：`tech_gene_tailoring`赋予生物/石质 `+2` 点数； 中，常规有机线（`tech_robomodding_points_1/2`，禁格式塔与个体机械）赋予 `ROBOT`/`MACHINE` `+3/+1 = +4` 点数，而机械/格式塔线（`tech_binary_motivators` + `tech_nanite_assemblers`，限机械智能/个体机械/带机械蜂巢）同样赋予 `+3/+1 = +4` 点数——两条 `+4` 线按政体互斥，**唯独常规有机帝国后期通过合成飞升转型后方可跨线叠满最高 `+8` 点数**。
+- **起源与国策**：
+  - `origin_overtuned`：生物/石质 `+2` 点 `+1` 槽；
+  - `origin_shroud_forged`（《虚境铸就》， 含 `:480-481`）：机器人 `+1` 点 `+1` 槽；
+  - `origin_mechanists`（《机械师》， 含 `:2821-2822`）：机器人 `+2` 点 `+1` 槽，且使 `trait_auto_mod_robotic` 降为 `2` 费；
+  - `origin_evolutionary_predators`（《演化猎手》）：生物 `+1` 槽（`BIOLOGICAL_species_trait_picks_add = 1`）；
+  - 注：`origin_unplugged`（《强制重置》）脚本内**无任何特质点数或槽位上限修正**（仅开局赋予《强制重置》正/负特质）；
+  - `civic_natural_design` / `civic_hive_natural_design`：生物/石质 `+2` 点 `+2` 槽（但锁死无法走生物/义体/合成飞升改基因）。
+- **飞升传统树**：
+  - **基因三线（《生物创世纪》）**：`tradition_cloning`（克隆）`+4` 点 `+2` 槽；`tradition_mutation`（变异）`+4` 点 `+4` 槽（且开局免费附加 `0` 费 `trait_adaptive_mutations`）；`tradition_purity`（纯净）`+6` 点 `+2` 槽（且高级特质减费 `-1`）；无 《生物创世纪》 时的原版 `tradition_genetics`为 `+6` 点 `+2` 槽。
+  - **机械 / 义体 / 合成**：`tradition_modularity`（模组化）`+4` 点 `+4` 槽；`tradition_synthetics`（合成）`+2` 点 `+2` 槽；`tradition_cybernetics`（义体）赋予生物 `+1`～`+2` 槽（结社/完成 `+1` 槽与 `:534` 镜像 `ROBOT` 槽位，配合  等信条修正最高可达 `+3` 槽）、机械 `+1` 点 `+1` 槽，而蜂巢线 `tr_cybernetics_modular_cybernetics_hive`赋予 **`BIOLOGICAL_species_trait_points_add = 3`（点数，非槽位）**；同化体 `tradition_cybernetics_assimilator``+2` 机械槽。
+- **契约与遗珍警示**：《生命之织缕》结约会扣除 **`-2` 种族特质槽位上限**；遗珍**《有机全典》（`r_omnicodex`，`ancient_relics_l_simp_chinese.yml:503`）**被动赋予 `生物`原型 `+1` 点数。
+
+#### Wiki 补遗：物种模板改造公式、提升物种与机械模板例外
+
+依据 Stellaris Wiki（`Species_traits`（https://stellaris.paradoxwikis.com/Species_traits）、`Machine_traits`（https://stellaris.paradoxwikis.com/Machine_traits））与本地脚本交叉核验：
+
+| 机制维度 | 本地 `v4.6.1` 实装参数与公式 | Wiki 记载与滞后纠偏说明 | 源码与信源 |
+| --- | --- | --- | --- |
+| 有机 / 石质 / 嗜热者基因改造费 | 基础 `1500` 社会学 + 每 `100` 受影响人口 `+5` + 每 `100` 人口每点特质费绝对差值 **`+10`** + 改气候偏好每 `100` 人口 **`+30`** | Wiki `Species_traits`（滞后 `4.5`）仍误记每点差值 `+20`、改气候 `+60`（旧值未折半） | v4.6.1 实装生效 |
+| 机械 / 机器人模板改造费 | 基础 **`750`** 工程学 + 每 `100` 受影响人口 **`+10`** + 每 `100` 人口每点特质费绝对差值 **`+20`** | Wiki `Species_traits` 仍误记基础 `1500`、每百人口 `+20`、每点差值 `+40`（全项翻倍滞后） | v4.6.1 实装生效 |
+| 模板时限、亚种整合与减费 | 改造项目 **`30` 天**未启动自动取消；`0` 人口模板可直接改删，非默认亚种可设权利被动整合；考古点《丰富化石》（`site_engineered_species`）永久 **`-10%`** 改造费 | 与飞升传统 `-50%` 改造费同乘区叠加（注：部分旧 Wiki 误记为 `-25%`，实装 `modify_species_cost_mult = -0.10`）；克隆进阶政体另含 `-25%` 减免 | v4.6.1 实装生效 |
+| 机械改模板科技例外与未开智提升 | 机械创始帝国若选《生命之籽》（`origin_life_seeded`）、《虚空机者》（`origin_void_machines`）或《破碎之环》（`origin_shattered_ring`），仍须先研发《机械模板系统》（`tech_robomodding`）；未开智物种提升需《表观遗传学触发器》（`tech_epigenetic_triggers`），耗 `3000` 社会学返 `+50` 影响力与境内 `+10%` 幸福 | 《创世向导》（`civic_guided_sapience` 及同系国策）每次提升额外获递增凝聚力（首种 `1000`，每多提升 1 种递增 `+1000`）并升级创世纪念碑 | 、`Machine_traits`、`Species_traits` |
+
+---
+
+### 二、43 项物种大类（`species_classes`）与特殊机制图鉴
+
+本地脚本共定义 **43 个物种大类**：
+
+- **18 个可玩常规生物 / 石质 / 机械大类**：`HUM`、`MAM`、`REP`、`AVI`、`ART`、`MOL`、`FUN`、`PLANT`、`LITHOID`、`NECROID`、`AQUATIC`、`TOX`、`BIOGENESIS_01`、`MINDWARDEN`、`INF`、`SOLARPUNK`、`MACHINE`（以及局内机器人 `ROBOT`）。注意 4.6 多重 DLC 解锁规则：`NECROID` 可由 《死灵族》 或 `Vipra the Vapor` 解锁；`AQUATIC` 可由 《水生族》 或 《虚境之影》 解锁；`PLANT` 可由 `Plantoids` 或 《上古之遗》 解锁。
+- **6 个纯舰船 / 城市外观组 + 1 个 `AI`（`archetype` 为空）**：`IMPERIAL`、`CYBERNETIC`、`BIOGENESIS_02`、`WILDERNESS`、`PSIONIC`、`CRUSADER` 与 `AI`。其中 `PSIONIC` 被  作为 `species_class = { PSIONIC }` 结合 `portrait_override` 绑定灵能系肖像。
+- **18 个非玩家大类**：11 个未开智类（`PRE_MAM`、`PRE_REP`、`PRE_AVI`、`PRE_ART`、`PRE_MOL`、`PRE_FUN`、`PRE_PLANT`、`PRE_LITHOID`、`PRE_AQUATIC`、`PRE_TOX`、`PRE_INF`）、2 个天灾（`SWARM`、`EXD`）、3 个飞地（`SALVAGER`、`SHROUDWALKER`、`MINDWARDEN_ENCLAVE`）、2 个事件/传奇（`PARAGON`、`MSI_SLAVER`）。
+
+#### 2.1 特殊物种大类机制与表型锁定规则
+
+- **`LITHOID`（石质类）**：强制 `trait_lithoid`（消耗矿物、全宜居 `+50%`、增长与额外增长 `-25%`、领袖寿命 `+50`、陆军生命 `+50%`），专属解锁 3 种战略资源排泄特质、`trait_lithoid_budding`、`trait_adaptive_lithoid`、`trait_rapid_breeders_lithoid`、`trait_fleeting_lithoid`、`trait_felsic`、`trait_brittle`。
+- **`INF`（嗜热者，《地狱物种包》）**：原型 `BIOLOGICAL`，强制 `trait_infernal`（`0.25` 合金维护、火山宜居 `+20%` 与 `50%` 宜居下限、寒冷气候 `-30%`、寿命 `+10`），创世时**自动将寒冷气候（`pc_arctic`/`pc_alpine`/`pc_tundra`）替换为 `pc_volcanic`**，并专属解锁 `trait_shell_slag`、`trait_pyroclastic`、`trait_crucible_community`、`trait_ductile` 与 `trait_plantoid_radiotrophic`。
+- **`PLANT` / `FUN`（植物 / 真菌）**：专属解锁 `trait_plantoid_phototrophic`、`trait_plantoid_radiotrophic`、`trait_plantoid_budding`、`trait_invasive`、`trait_rooted`、`trait_plantoid_bloomed`。
+- **《生物创世纪》 表型特质大类锁**：`HUM`（群居/遗传记忆/早产）、`MAM`（季节休眠/群居/遗传记忆/早产）、`REP`（卵生/季节休眠/保护色/色语/早产）、`AVI`（卵生/空心骨骼/群居/飞行/驾驭领空）、`ART`（保护色/色语/早产/飞行/驾驭领空）、`MOL`（有壳/透水皮肤/备用器官）、`FUN`（根植）、`PLANT`（根植）、`LITHOID`（易碎）、`NECROID`（酸性血液/有壳/易碎/遗传记忆/备用器官）、`TOX`（空心骨骼/酸性血液/备用器官）、`AQUATIC`（卵生/保护色/色语/透水皮肤）。采纳变异传统 **`tr_mutation_unnatural_selection`**（《非自然选择》）后解除全部表型限制。
+
+#### 2.2 全部 43 项物种大类索引表
+
+| ID（中文名） | 原型 / 强制特质 | 可玩 / 随机 | 源码位置与 DLC 说明 |
+| --- | --- | --- | --- |
+| `HUM`（人型生物） | `BIOLOGICAL` / `trait_organic` | 是 / 是 | （本体/多DLC） |
+| `MAM`（哺乳类） | `BIOLOGICAL` / `trait_organic` | 是 / 是 | （本体/多DLC） |
+| `REP`（爬行类） | `BIOLOGICAL` / `trait_organic` | 是 / 是 | （本体/多DLC） |
+| `AVI`（鸟类） | `BIOLOGICAL` / `trait_organic` | 是 / 是 | （本体/多DLC） |
+| `ART`（节肢类） | `BIOLOGICAL` / `trait_organic` | 是 / 是 | （本体/多DLC） |
+| `MOL`（软体类） | `BIOLOGICAL` / `trait_organic` | 是 / 是 | （本体/多DLC） |
+| `FUN`（真菌类） | `BIOLOGICAL` / `trait_organic` | 是 / 是 | （本体/多DLC） |
+| `PLANT`（植物类） | `BIOLOGICAL` / `trait_organic` | 条件 / 是 | （《Plantoids Species Pack》/《上古之遗》） |
+| `LITHOID`（石质类） | `LITHOID` / `trait_lithoid` | 条件 / 条件 | （《石质类》） |
+| `NECROID`（死灵类） | `BIOLOGICAL` / `trait_organic` | 条件 / 条件 | （《死灵族》/《Vipra the Vapor》） |
+| `AQUATIC`（水生类） | `BIOLOGICAL` / `trait_organic` | 条件 / 条件 | （《水生族》/《虚境之影》） |
+| `TOX`（毒物类） | `BIOLOGICAL` / `trait_organic` | 条件 / 条件 | （Toxoids） |
+| `BIOGENESIS_01`（脊索型） | `BIOLOGICAL` / `trait_organic` | 条件 / 条件 | （BioGenesis） |
+| `MINDWARDEN`（灵督） | `BIOLOGICAL` / `trait_organic` | 条件 / 条件 | （《虚境之影》） |
+| `INF`（嗜热者） | `BIOLOGICAL` / `trait_infernal` | 条件 / 条件 | （《地狱物种包》） |
+| `SOLARPUNK`（太阳朋克） | `BIOLOGICAL` / 无 | 条件 / 条件 | （`First Contact`） |
+| `MACHINE`（机械） | `MACHINE` / `trait_machine_unit` | 是 / 是 | （《智械黎明》/《The Machine Age》等） |
+| `ROBOT`（机械 / 机器人） | `ROBOT` / 无 | 条件 / 否 | （局内建造生成） |
+| `IMPERIAL`（帝国外观） | 无（船模组）/ 无 | 条件 / 条件 | （Nemesis） |
+| `CYBERNETIC`（义体外观） | 无（船模组）/ 无 | 是（仅船模组）/ 否 | （《机械时代》） |
+| `BIOGENESIS_02`（甲壳型） | 无（船模组）/ 无 | 条件 / 条件 | （BioGenesis） |
+| `WILDERNESS`（生体荒野） | 无（船模组）/ 无 | 条件 / 条件 | （BioGenesis） |
+| `PSIONIC`（灵能） | 无（船模组）/ 无 | 条件 / 条件 | （《虚境之影》） |
+| `CRUSADER`（审判官） | 无（船模组）/ 无 | 条件 / 条件 | （Willpower） |
+| `AI`（AI 外观） | 无（外观）/ 无 | 否 / 否 | （AI 危机专用） |
+| `PRE_MAM` / `PRE_REP` / `PRE_AVI` / `PRE_ART` / `PRE_MOL` / `PRE_FUN` / `PRE_PLANT` / `PRE_AQUATIC` / `PRE_TOX` | `PRESAPIENT` / `trait_organic` | 否 / 否 | （9 类未开智有机） |
+| `PRE_LITHOID` / `PRE_INF` | `PRESAPIENT` / `trait_lithoid` 或 `trait_infernal` | 否 / 否 | （2 类未开智石质/嗜热） |
+| `SWARM`（虫群）/ `EXD`（异次元体） | `OTHER` / 无或 `trait_exd` | 否 / 否 | （天灾物种） |
+| `SALVAGER` / `SHROUDWALKER` / `MINDWARDEN_ENCLAVE` | `BIOLOGICAL` / 无 | 否 / 否 | （3 大城邦飞地） |
+| `PARAGON` / `MSI_SLAVER` | `BIOLOGICAL` / 无或 `trait_organic` | 否 / 否 | （传奇/MSI 奴隶主） |
+
+---
+
+### 三、4.0–4.6 核心物种机制深度解析
+
+#### 3.1 `trait_redundant_module`（《冗余模块》）与五大 DLC 新特质版图
+
+1. **`trait_redundant_module`**：
+   - **属性与锁定**：`cost = 0`、`category = robotic`、`hidden = yes`，增删条件全设为 `always = no`（无法通过常规机械改装移除）。仅由 `origin_lost_makers`（《失落造主》）开局强制赋予。
+   - **惩罚机制**：脚本施加 `planet_crime_no_happiness_mult = +5%`（复杂与简单子个体偏离度 `+5%`）。
+   - **修复替换**：完成开局考古点后，移除《冗余模块》并按开局[先驱者](<#06.4 · 全 9 大先驱者、视界信号、L-星团与重大事件链>)（`lost_makers_precursor_*_selected`）从以下 5 项中**开放对应 2 选 1** 替换为 `0` 费不占槽的恢复模块：`trait_restored_module_military`（冶炼 `+10%`、士兵 `+10%`、司令初始 `+1`）、`trait_restored_module_research`（研究 `+5%`、电工 `+15%`）、`trait_restored_module_learning`（按殖民年数每 `1` 年加复杂子个体 `+0.15%`，上限 `+7.5%`）、`trait_restored_module_admin`（机械维护 `-15%`、官僚 `+10%`）、`trait_restored_module_environment`（宜居下限 `+10%`、舒适消耗 `-15%`）。
+   - **`4.6.0` 旧规 → `4.6.1` 正式版**：`4.6.0` 旧版曾遗漏 `trait_redundant_module` 的 `slave_cost` 块；**`4.6.1` 正式版**已补全全部 6 项模块特质的奴隶市场定价（《冗余模块》`-250` 贸易，5 项恢复模块均为 `+750` 贸易）。
+2. **五大 DLC 核心新增物种特质概览**：
+   - **《生物创世纪》（35 项 + 13 诱变宜居）**：16 项表型特质（`egg_laying`、`seasonal_dormancy`、`hollow_bones`、`根植`、`acidic_vascularity`、`有壳`、`保护色`、`色语`、`易碎`、`群居`、`permeable_skin`、`genetic_memory`、`nascent_stage`、`飞行`、`spatial_mastery`、`spare_organs`）+ 自动改造 `trait_malleable_genes`/`trait_adaptive_mutations`（各带 8 子特质）+ `trait_wilderness`。
+   - **`虚境之影`（7 项）**：`trait_tankbound`（`0` 费，维护 `-50%`、舒适 `+50%`、增长 `-25%`、禁劳工/陆军）、`trait_uncanny_intuition`（`3` 费，内阁技能 `+2`、领袖权重 `+15%`）、`trait_cranial_hypertrophy` / `trait_cranial_megatrophy`（`2/4` 费，研究 `+15%/+25%` 换劳工 `-10%/-20%`）、`trait_haunting_visions`（`-2` 费，专家/统治者 `-10%`）、`trait_blindness`（`0` 费，官僚 `+25%` 换全岗效 `-50%`）、`trait_marked`（`0` 费，终末使者 产凝聚）。
+   - **《地狱物种包》（6 项 + `trait_ductile`）**：`trait_infernal`、`trait_unbreakable_resolve`（`2` 费，非奴隶每 `100` 人口产 `+0.2` 稳定度，上限 `+15`）、`trait_shell_slag` / `trait_robot_assembly_slag`（`2` 费，每 `100` 人口产 `0.005` 活体金属）、`trait_pyroclastic`（`1` 费，火山 `+10%` 增长）、`trait_crucible_community`（`1` 费，每 `100` 人口 `+0.25` 法令基金）。
+   - **`游牧`（8 项 + 方舟偏好/突变）** 与 **`意志之力`（6 项模块）**：见下文深潜。
+
+#### 3.2 `trait_pc_ark_preference`（《方舟偏好》）精确互斥与游牧防坑
+
+1. **方舟宜居算式**：`trait_pc_ark_preference`赋予 `pc_ark_habitability = 0.50`；而方舟星球 `pc_ark`自带全物种基础 **`pop_environment_tolerance = 0.40`**。因此方舟偏好物种在**副方舟即享 `50% + 40% = 90%` 宜居度**，**首都方舟叠加 `HOMEWORLD_HABITABILITY = 0.30` 稳达 `100%`**。
+2. **精确互斥全表（正向 + 反向 + 起源锁双向核实）**：
+   - `trait_pc_ark_preference` 正向 `opposites`**仅有 3 项**：**`trait_resilient`（《快速复原》，注：游戏中并无名为“Tenacious”的物种特质）**、**`trait_genetic_memory`（《遗传记忆》）**、**`trait_sedentary`（《安土重迁》）**。三者在各自文件中的反向 `opposites` 均与方舟偏好双向互指。
+   - `trait_sedentary`额外通过 `forbidden_origins` 硬性禁用全部 4 个游牧起源（`origin_default_nomads`、`origin_sacred_path`、`origin_heirs_of_the_khan`、`origin_forever_cruise`）。
+   - **译名澄清**：`trait_terraphobic` 官方简中为 **《恐地症》**（英文 `Terraphobic`，部分社区误译为 `Agoraphobia`），互斥 `trait_reavers`、`trait_adaptive`、`trait_extremely_adaptive`。因经济惩罚 `-15%` 岗效与 `+15%` 舒适仅在 `is_artificial = no` 时触发，**在 `pc_ark` 上是 `0` 经济惩罚的白嫖 `-1` 点退款**（仅扣 `-35%` 陆军生命）。
+3. **游牧安全退款池**：`trait_terraphobic`（`-1` 点，不计划占领天然行星时完美）、`trait_nonadaptive`（`-2` 点：首都 `100%`、副方舟 `80%`，几乎无痛）、`trait_solitary`（`-1` 点）、`trait_repugnant`（`-2` 点）、`trait_hollow_bones`（`-3` 点：方舟尺寸 `9` 仅扣 `-6%` 劳工）。慎选 `trait_rooted`（`-3` 点：禁自动迁移，多方舟调人口卡死）。
+
+#### 3.3 `v4.6.1` 领袖生成权重（`leader_species_weight_mult`）与阶层公式
+
+依据 、 与 ：
+
+- **四步抽取管线**：① 按 `物种权重` 抽物种 → ② 按 `人口组大小 × 阶层权重` 抽殖民地与阶层 → ③ 抽思潮 → ④ 抽岗位。
+- **物种权重公式**：`物种权重 = (符合资格人口总量) × max(0.1, 1 + Σ leader_species_weight_mult)`（受 `MIN_MODIFIER_MULT = -0.9` 保底 `0.1`；`4.6.1` 全库共 `54` 项特质含此修正）。
+  - 重点增权特质：`+0.25`（`trait_erudite`、`trait_cybernetic`、`trait_psionic`、`trait_robot_psionic`、`trait_robot_digital_1/2`、合成飞升后 `trait_machine_unit`/`trait_mechanical`）；`+0.20`（`trait_gene_mentorship`、`trait_cyborg_learning_algorithms`、`trait_cyborg_creed_*`）；`+0.15`（`trait_talented`、`trait_robot_enhanced_memory`、`trait_robot_inquisitative_axioms`、`trait_cyborg_enhanced_memory`、`trait_spatial_mastery`、`trait_uncanny_intuition`、`trait_unplugged_neurosavant`）；`+0.10`（`trait_quick_learners`、`trait_robot_learning_algorithms`、`trait_robot_immortality`、`trait_enigmatic_intelligence`，以及 **`4.6.1` 新增**：`trait_venerable`、`trait_robust`、`trait_exotic_metabolism`、`trait_necrophage`、`trait_exd`）；`+0.05`（`trait_elevated_synapses`、`trait_clone_soldier_infertile`，以及 **`4.6.1` 新增**：`trait_enduring`、`trait_survivor`、`trait_limited_regeneration`、`trait_photoadaptive`、`trait_presapient_irradiated`）。
+  - 重点降权特质：`-0.05`（**`4.6.1` 新增**：`trait_fleeting`、`trait_fleeting_lithoid`、`trait_notofthisworld`、`trait_geleboric_mutations`、`trait_inner_darkness`、`trait_unplugged_cybernetic_negatives_3`）；`-0.10`（`trait_slow_learners`、`trait_robot_repurposed_hardware`、**`4.6.1` 新增** `trait_perfected_genes`）；`-0.15`（`trait_humanoid_jinxed`〔，`4.6.1` 移除旧 `custom_tooltip` 遮蔽使 `-15%` 权重与 `+1` 负面特质均直接显示〕、`trait_presapient_forcefully_devolved`）；`-0.20`（`trait_cyborg_neural_limiters`、`trait_cyborg_limited_memory`）。
+- **阶层权重比例**：
+  - 默认政体：**统治者 `10` ：专家 `5` ：劳工/平民 `1`**（`10:5:1`）。
+  - 威权主义（含极端/绝对）：统治者额外 `+40` → **`50:5:1`**。
+  - 平等主义（含极端/绝对，非下述两国策）：专家 `+10`、劳工/平民 `+14` → **`10:15:15`**。
+  - **《同甘共苦》（`civic_shared_burden`）或《劳工合作社》（`civic_worker_coop`）**：触发 `is_equal_share_empire = yes`，强制清零平等加成并将四阶层统一设为 **`10:10:10:10`**（绝对均等抽取）。
+- **`4.6.0` 旧规 → `4.6.1` 正式版差异**：`4.6.0` 旧版中寿命与部分事件特质尚未接入 `leader_species_weight_mult`；**`4.6.1` 正式版**已为上述 **`17` 项**特质（总计 `54` 项）全面实装招募物种权重，并修复 `trait_humanoid_jinxed` 提示框缺失问题。
+
+#### 3.4 `4.0+` 自动改造跨类叠乘与盲区
+
+依据 、 与 ：
+
+1. **人口组核心机制**：星球每月以 `AUTO_MOD_BASE = 100` 基础速率（加上基因诊所/克隆舱/模组化 `+400`/变异 `+200` 等 `auto_mod_monthly_add` 与 `auto_mod_monthly_mult`）将岗位人口瞬间转为对应 `auto_trait_prio` 子特质。同一人口组兼任多岗位时可**同时应用对应子特质至 `100%`**；**`4.6` 起物种改造与换阶层不再重置已积累的自动改造进度**。
+2. **6 大独立 `category` 跨类可叠乘**：同 `category` 不可叠加，**不同 `category` 完美叠乘**！全游戏 6 类：`常规`（`trait_auto_mod_biological`，3 费 1 槽）、`robotic`（`trait_auto_mod_robotic`，3 费 1 槽，机工起源减为 2 费）、`义体`（`trait_auto_mod_cyborg`，2 费 1 槽）、`强夺天工`类（`trait_auto_mod_overtuned`，2 费 1 槽，寿命 `-20`）、`变异`类（`trait_adaptive_mutations`，**`0` 费 `0` 槽**，变异传统白送）、`可塑基因`类（`trait_malleable_genes`，6 费，演化猎手专属）。
+3. **关键盲区与本地化文本勘误**：
+   - 常规 4 类自动改造（生物 / 机械 / 义体 / 强夺）**均无合金冶炼师、消费品工匠、士兵与执法者子特质**！唯独 `变异`类（`trait_adaptive_forge`）与 `可塑基因`类（`trait_malleable_forge`）提供冶炼/工匠加成（`+5%` 升至 `+10%`）。
+   - **本地化文本漏洞 纠偏**： 误写演化猎手升级后可塑特质提升至 `15%`，但源码  实装为 **`0.05 → 0.10`（`+10%`）**。
+
+#### 3.5 《纯净》政体净正特质点数公式（`species_traits_purity_count_value`）
+
+ 与  规定：`species_traits_purity_count_value = Σ(正特质点数) − Σ(|负特质点数|)`（即**物种净正特质花费点数**），每点净点数为《纯净》进阶政体赋予 `+1.25%`（常量 `0.0125`）岗位效率等核心加成。注意白嫖负特质会拉高总点数但**不会直接拉高净点数**（净点数上限等于“可用总点数池”）。
+
+#### Wiki 补遗：《失落造主》先驱者映射、`4.6.1` 寿命权重实装与特质修复
+
+依据 Stellaris Wiki（`Machine_traits`（https://stellaris.paradoxwikis.com/Machine_traits）、`Leader_traits`（https://stellaris.paradoxwikis.com/Common_leader_traits）、`Patch 4.6`（https://stellaris.paradoxwikis.com/Patch_4.6）、`Patch 4.6.X`（https://stellaris.paradoxwikis.com/Patch_4.6.X））与本地 `v4.6.1` 脚本核验：
+
+1. **《失落造主》（`origin_lost_makers`）先驱者与 5 项恢复模块精确映射**：先驱者在考古点《地下综合设施》（`lost_makers_precursor_site`）生成瞬间即锁定（读档不改变二选一结果）；发掘完毕移除《冗余模块》（`trait_redundant_module`）后按所抽先驱者开放对应 2 项 `0` 费恢复模块。**`4.6.1` 已为全部 6 项模块补齐奴隶市场作价**（《冗余模块》`-250` 贸易，5 项恢复模块均为 `+750` 贸易）：
+
+| 恢复模块（官方简中 / 脚本 ID） | 对应解锁先驱者 | 本地 `v4.6.1` 实装效果与作价 | Wiki `Machine_traits` 核验说明 |
+| --- | --- | --- | --- |
+| 修复的模块：防御系统（trait_restored_module_military） | 《第一联盟》、《赛博勒克斯》、《巴奥》 | 冶金/作战子个体岗效各 `+10%`、指挥官初始技能 `+1`（`+750` 贸易） | 与脚本一致 |
+| 修复的模块：研究多核（trait_restored_module_research） | 《伊拉斯人》、《泽珞族》、《阿达卡利亚》 | 研究子个体岗效 **`+5%`**、发电工蜂岗效 `+15%`（`+750` 贸易） | **Wiki 勘误**：Wiki 误写研究岗效 `+10%`， 实装为 `0.05` |
+| 修复的模块：递归AI（trait_restored_module_learning） | 《沃陶姆》、《巴奥》、《泽珞族》、《因内特》 | 按殖民地年数每 `1` 年加复杂子个体岗效 `+0.15%`（上限 `+7.5%`，`+750` 贸易） | 与脚本一致 |
+| 修复的模块：管理矩阵（trait_restored_module_admin） | 《尤特》、《伊拉斯人》、《赛博勒克斯》、《因内特》 | 机械人口维护 `-15%`、协调子个体岗效 `+10%`（`+750` 贸易） | 与脚本一致 |
+| 修复的模块：反应护盾（trait_restored_module_environment） | 《沃陶姆》、《尤特》、《第一联盟》、《阿达卡利亚》 | 物种最低宜居度 `+10%`、人口舒适度消耗 `-15%`（`+750` 贸易） | 与脚本一致 |
+
+2. **`4.6.1` 正式版新增 `17` 项 `leader_species_weight_mult` 实装明细**（全库累计 `54` 项）：本地 `v4.6.1` 脚本新增的领袖招募物种权重如下——增权 `+10%`（`+0.10`）：《尊者》（`trait_venerable`）、《强健》（`trait_robust`）、《异星新陈代谢》（`trait_exotic_metabolism`）、《尸化体》（`trait_necrophage`）、《异次元体》（`trait_exd`）；增权 `+5%`（`+0.05`）：《延年益寿》（`trait_enduring`）、《幸存者》（`trait_survivor`）、《有限再生》（`trait_limited_regeneration`）、《光适应》（`trait_photoadaptive`）、《辐照化》（`trait_presapient_irradiated`）；降权 `-5%`（`-0.05`）：《快节奏》（`trait_fleeting`  / `trait_fleeting_lithoid` `:1022`）、《来自异世》（`trait_notofthisworld`）、《吉列伯突变》（`trait_geleboric_mutations`）、《内在之暗》（`trait_inner_darkness`）、《脱网》（`trait_unplugged_cybernetic_negatives_3`）；降权 `-10%`（`-0.10`）：《纯化基因》（`trait_perfected_genes`）。注：《升格突触》（`trait_elevated_synapses` `+5%`）与《克隆人士兵》（`trait_clone_soldier_infertile` `+5%`）在 `4.6.0` 已带权重；《石质》《太阳能》《辐射护盾》《护盾组件》在 `4.6.1` 仍为 `0%`。
+3. **`4.6` / `4.6.1` 义体、领袖归属与联邦特使特质修复**：
+   - **《早产》（`trait_nascent_stage`）义体化修复（`Patch 4.6`）**：修复了将《早产》物种义体化（含《义体信条》`origin_cybernetic_creed` 开局义体化）时错误令未满 `5` 年的幼体提前开智并残留《未开智》特质的缺陷，同时补发了《义体信条》开局缺失的思潮建筑与民用工业。
+   - **领袖背景物种、《黄金世代》与《厄运》提示框修复（`Patch 4.6` + `4.6.1`）**：`4.6` 起新领袖背景物种严格匹配其记录母殖民地的真实人口；`4.6.1` 修复了《黄金世代》（`leader_trait_golden_generation`）领袖无法获得《博学多识》（`trait_erudite`）衍生特质的缺陷，并移除《厄运》（`trait_humanoid_jinxed`）先前遮蔽 `leader_species_weight_mult = -0.15`（`领袖招募权重: -15%`）的 `custom_tooltip` 覆盖，使 `-15%` 权重与 `+1` 负面特质上限均直接渲染（同步补齐《虚拟》《永恒机械》《内在之暗》提示修正）。
+   - **联邦特使特质联动《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》（`Patch 4.6` +）**：《袍泽之情》（`leader_trait_federal_negotiator`）、《古道热肠》（`leader_trait_federal_greeter`）、《干戈玉帛》（`leader_trait_federal_sweet_talker`）与《联合演训》（`leader_trait_federal_joint_navy`）现同步强化《意识形态倡议者》席位或《文化特使船》（派系吸引、转化速率、好感损失减免与船体装甲耐久）。
+
+---
+### 四、S–D 统一评分准则与核心特质梯度排行
+
+#### 4.1 统一 5 维评估准则与双梯度记法
+
+采用与全书一致的 **5 维加权评分（`5.00` 满分）**：前期节奏 `25%`、上限与缩放 `25%`、协同广度 `20%`、机会成本与限制 `15%`、稳定性与容错 `15%`。强流派绑定条目采用 **`基础梯度 → 条件梯度（前提）`** 双标定记法。
+
+#### 4.2 正面生物 / 石质特质 S–D 梯度
+
+| 梯度 | 特质（中文名 / 脚本 ID / 费用） | 核心机制与评分归因 | 适用流派与信源依据 |
+| --- | --- | --- | --- |
+| **S** | 《天生工程学家》`trait_natural_engineers`（`1`） | 仅 1 点换 `+15%` 工程岗效，直接加速舰船/巨构/机器人核心科技，极低机会成本 | 全生物/石质开局首选 |
+| **S** | 《聪慧》`trait_intelligent`（`2`） | 全研究员 `+10%` 岗效，前期科研雪球最稳核心（中期可洗或与博学替代） | 常规科技流必带 |
+| **S** | 《职业基因组》`trait_auto_mod_biological`（`3`） | 需 `tech_gene_expressions` 中期洗入；4.6 改基因与换阶层不重置进度；注意无冶金/工匠子特质 | 生物中后期通吃神卡 |
+| **S** | 《适应变异》`trait_adaptive_mutations`（`0`） | **0 费 0 槽白嫖独立自动改造**，含唯一合金/工匠子特质，可与其他自动改造叠乘 | 《变异》传统必得核心 |
+| **S** | 《可塑基因》`trait_malleable_genes`（`6`） | 《演化猎手》专属，含全岗位（含合金/工匠）独立自动改造（升级实为 `+10%` 非 15%） | 演化猎手起源核心 |
+| **S** | 《递归学习者》`trait_recursive_learners`（`1`） | 仅 `1` 点按方舟区划数最高 `+25%` 对应岗效，且**覆盖方舟合金冶金与工匠** | 游牧方舟绝对 S 级必带 |
+| **A/S** | 《节俭》`trait_thrifty`（`2`） | 商人 `+25%` 岗效；**B（常规）→ S（4.6 唯物《知识交流》/《劳工合作社》贸易流）** | 4.6 贸科巨企绝对核心 |
+| **A** | 《快速繁殖》`trait_rapid_breeders`（`2`） | `+10%` 逻辑增长；石质禁用（石质版为 `trait_rapid_breeders_lithoid`） | 常规有机人口复利起手 |
+| **A** | 《孵化者》`trait_incubator`（`2`） | `≤700` 人口 `+30%` 增速、`3700` 归零、`≥4700` 降至 `-10%`；**A（多球扩铺）→ C（单大球精铺）** | 广铺前期爆炸增长 |
+| **A** | 《出芽生殖》/《析晶化》`trait_plantoid_budding` / `trait_lithoid_budding`（`2`） | 每 100 人口 `+0.02` 组装（陨石坑 `+0.03`），随大球人口线性放大；与快繁/孵化互斥 | 蜂巢/精铺大球后期 |
+| **A** | 《有壳》`trait_shelled`（`3`） | 住房需求 `-30%` + 宜居 `+10%`（软体/死灵表型）；**B → A/S（居住站/大球/荒野）** | 高密度压缩星球神卡 |
+| **A** | 《色语》`trait_chromalogs`（`4`） | 物理 `+20%`、官僚 `+20%`、陆军血 `+40%`、思潮吸引 `+15%`，**不与《聪慧》互斥** | 唯灵祭司/水生、节肢、爬行表型（`AQUATIC`/`ART`/`REP`） |
+| **A** | 《水生》`trait_aquatic`（`2`） | 海洋 `+20%` 宜居 + 海洋产出/住房增益，配合《海洋天堂》/《渔夫》极强 | 海洋专精流派 |
+| **A** | 《非常强壮》`trait_very_strong`（`3`） | 陆军 `+40%`、劳工 `+5%`、士兵 `+15%`；**B（常规）→ A/S（毒圣骑士流）** | 毒圣骑士/兵海体系 |
+| **B** | 《光合作用》/《辐射合成》`trait_plantoid_phototrophic` / `trait_plantoid_radiotrophic`（`1/2`） | 维护减半转 `0.5` 能量（辐射死寂免电且 `+10%` 增长）；**B → A（`INF` 嗜热者省合金维护）** | 植物/真菌/炼狱省粮省合金 |
+| **B** | 《天生物理学家》/《天生社会学家》`trait_natural_physicists` / `trait_natural_sociologists`（`1`） | 单系科研 `+15%`；物理偏后期循环，社会配《环保主义》巡林客/生物船升 **A** | 特定单科或生物船专精 |
+| **B** | 《传统》/《魅力非凡》/《天赋异禀》/《聪颖》`trait_traditional`/`_charismatic`/`_talented`/`_quick_learners`（`1/2/1/1`） | 凝聚/影响岗效 `+10%/+20%` 与领袖权重 `+15%/+10%`；按构筑缺口补位 | 凝聚/内阁权重补充 |
+| **C** | 《农民》/《足智多谋》/《勤勉》/《强壮》/《善于适应》/《合群》/《四海为家》/《节约》/《延年益寿》 | 仅单系一产 `+15%` 或前期小额数值；一产优先靠《适应》/科技解决，不宜浪费宝贵槽位 | 开局空点凑数或早期过渡 |
+| **D** | 《温顺》`trait_docile`（`2`）/《尊者》`trait_venerable`（`4`）/《极易适应》`trait_extremely_adaptive`（`4`）/《从众》`trait_conformists`（`2`）/《快速复原》`trait_resilient`（`1`） | `4.3+` 人口规模减半后 `-10%` 规模仅省微末点数；`4` 费尊者/极适应性价比极低 | 不推荐占据高费核心槽位 |
+
+#### 4.3 正面机械 / 机器人特质 S–D 梯度
+
+| 梯度 | 特质（中文名 / 脚本 ID / 费用） | 核心机制与评分归因 | 适用流派与信源依据 |
+| --- | --- | --- | --- |
+| **S** | 《适应性框架》`trait_auto_mod_robotic`（`3`，机工 `2`） | **开局即带**自动改造覆盖科研/贸易/行政/电/矿/农/影响岗（仅不覆盖冶金/工匠/士兵/执法者） | 机械智能与机器人绝对 S 级 |
+| **S** | 《量产》`trait_robot_mass_produced`（`1`） | 仅 `1` 费换 **`+15%` 人口组装速度**，机械人口唯一自然增速杠杆 | 全部机械与机器人开局必带 |
+| **S** | 《工程学核心》/《物理学核心》/《社会学核心》`trait_robot_artificial_*`（`1`） | 仅 `1` 费加 `+15%` 单系科研，可与《逻辑引擎》叠加；虚拟/虚铸左线科研球性价比碾压常规 2 费 | 科研机械/虚拟/虚铸核心 |
+| **A** | 《逻辑引擎》`trait_robot_logic_engines`（`2`） | 全研究员 `+10%` 岗效，前期稳定科研放大器 | 机械智能/合成开局 |
+| **A** | 《贸易算法》`trait_robot_trading_algorithms`（`2`） | 商人 `+25%` 岗效；**B → S（个体机械贸科/《知识交流》流）** | 机械巨企/贸易机械 |
+| **A** | 《循环利用》`trait_robot_recycled`（`2`） | 机械师岗效 `+20%`，变相提升装配产出且省装配维护 | 组装速冲流派 |
+| **A** | 《结构感知》`trait_structural_awareness`（`1`）/《战斗同步》`trait_defence_drones`（`1`） | 游牧机械方舟核心：`结构感知` 按区划最高 `+25%`；`战斗同步` 仅 1 点加 `+7%` 工程 | 游牧机械方舟首选 |
+| **B** | 《高效处理器》`trait_robot_efficient_processors`（`3`）/《宣传机器》`trait_robot_propaganda_machines`（`1`）/《强化存储》`trait_robot_enhanced_memory`（`2`）/《耐用》`trait_robot_durable`（`1`）/《人船一体》`trait_interconnected`（`2`） | 全局 `+5%` 需 `3` 费偏贵；`宣传机器` `+15%` 凝聚仅 `1` 费性价比极佳；`强化存储` 加 `+15%` 领袖权重与领袖维护 `-25%` | 中期点数充裕或领袖权重流补位 |
+| **C / D** | 《流线协议》`trait_robot_streamlined_protocols`（`2`）/《动力钻头》/《收割套件》/《超导性》/《双向关节》/《集成式武器》/《永恒机械》（`4`） | `-10%` 人口规模与单系一产性价比被 适应性框架 压制；`永恒机械` 耗 `4` 费仅给长寿与 `+10%` 权重过贵 | 仅作特殊资源缺口临时过渡 |
+
+#### 4.4 负面特质 S–D 白嫖性价比梯度
+
+| 梯度 | 负面特质（中文名 / 脚本 ID / 点数） | 惩罚本质与版本算账 | 适用场景与禁区 |
+| --- | --- | --- | --- |
+| **S** | 《安土重迁》`trait_sedentary`（`-1`） | 手动迁费 `+35%`，**不阻断自动迁徙** | 定居常规/机械最安全退款；**游牧禁选（与方舟偏好互斥）** |
+| **S** | 《根植》`trait_rooted`（`-3`） | 手动迁费 `+200%`，**禁止自动迁徙**；**S（单球/荒野/少球精铺）→ D（多球/游牧）** | 植物/真菌精铺白嫖 3 点神卡 |
+| **S** | 《空心骨骼》`trait_hollow_bones`（`-3`） | 每行星规模 `-0.67%` 劳工/士兵（方舟尺寸 9 仅 `-6%`；25 球 `-16.67%`）；**S（居住站/游牧/纯专家）→ C（一产大球）** | 鸟/毒物表型科研/贸易/方舟神卡 |
+| **A** | 《易碎》`trait_brittle`（`-3`） | 舒适度需求 `+0.5`（+50%） | 石质/死灵表型大额 3 点退款 |
+| **A** | 《恐地症》`trait_terraphobic`（`-1`） | 非人造球 `-15%` 产出与 `+15%` 舒适，陆军血 `-35%`；**A（纯游牧方舟/居住站）→ D（定居/上地）** | 游牧方舟零经济惩罚退款 |
+| **A** | 《孤僻》`trait_solitary`（`-1`）/《水土不服》`trait_nonadaptive`（`-2`） | 住房 `+10%` / 宜居 `-10%`；游牧方舟高住房与 `90%/100%` 宜居极易消化 | 常规住房充裕球与游牧开局退款 |
+| **A** | 《天性反常》`trait_deviants`（`-1`） | 执政思潮吸引 `-15%`（4.6 极度依赖单狂热派系强度时需略微权衡） | 多数非严控思潮流派通用 1 点退款 |
+| **B** | 《桀骜不驯》`trait_unruly`（`-2`）/《高带宽》`trait_robot_high_bandwidth`（`-2`） | 人口帝国规模 `+10%`；`4.3+` 人口规模减半后每万人口仅多 `5` 规模（**B → A（0 规模精铺）**） | 扩铺/0 规模体系优质 2 点退款 |
+| **B** | 《令人厌恶》`trait_repugnant`（`-2`）/《可怕》`trait_robot_uncanny`（`-1`） | 影响岗（精英/演艺/文化工作者/活体陈设）`-20%`；**B（常规）→ A/S（蜂巢/纯工人）→ D（机仆）** | 蜂巢与劳工机器人白嫖，**严禁给机仆活体陈设带** |
+| **B** | 《心理不孕》`trait_humanoid_psychological_infertility`（`-2`） | 战时与天灾期间 `-30%` 增速；**A（纯和平种田）→ D（战狂/天灾期）** | 非战狂前中期适用，后期必洗掉 |
+| **C** | 《愚笨》`trait_slow_learners`（`-1`）/《快节奏》`trait_fleeting`（`-1`）/《厄运》`trait_humanoid_jinxed`（`-1`）/《特制硬件》`trait_robot_repurposed_hardware`（`-1`） | `4.6.1` 起 `愚笨`/`厄运`/`特制硬件` 与 `快节奏`（`-5%`）均降领袖招募权重；`厄运`（`-15%`）已显式渲染 | 仅限纯永生机械或**非主物种工人亚种** |
+| **D** | 《奢华》`trait_robot_luxurious`（`-2`）/《缓慢繁殖》`trait_slow_breeders`（`-2`）/《定制》`trait_robot_custom_made`（`-1`）/《早产》`trait_nascent_stage`（`-2`）/《纤弱》`trait_weak`（`-1`）/《挥霍》`trait_wasteful`（`-1`） | `奢华`（`allowed_archetypes = { ROBOT MACHINE }`）砍 `-20%` 机械师/复制工效率——机械智能虽可选取但属高危策略陷阱（仅有机帝国非主组装纯工人机器人偶可考虑）；`缓慢繁殖` 与 `早产`（5 年前智人）严重伤害人口滚雪球 | 版本高危硬税陷阱，避开主物种 |
+
+#### 4.5 飞升 / 起源 / 事件专属特质梯度
+
+| 类别与代表特质 | 梯度 | 机制与核心数值 | 源码位置 |
+| --- | --- | --- | --- |
+| 基因高级系**：（trait_erudite） （`4` 费）、`trait_robust`（`4` 费）、`trait_fertile`（`4` 费）、`trait_vat_grown`（`2` 费）、`trait_natural_machinist`（`3` 费）、`trait_nerve_stapled`（`4` 费） | **S / A** | `博学多识` 加研究 `+20%` 与领袖权重 `+25%`（注意与 `聪慧` 互斥）；`好生养` `+20%` 增长/`+10%` 幸福；`天生巧匠` 加合金与消费品 `+25%`（不可取代）；`精神阉割` 全产出 `+15%`/规模 `-15%`（禁科研与领袖，适合纯工奴） | v4.6.1 实装生效 |
+| 模组 / 机械高级系**：（trait_robot_digital_1） /`2`（`0` 费）、`trait_robot_monoform`（`4` 费）、`trait_robot_inquisitative_axioms`（`4` 费）、`trait_robot_ceaseless_symmetric_annihilation_engine`（`2` 费）、`trait_robot_suppressed`（`3` 费）、`trait_robot_shielded_components`（`3` 费） | **S / A** | `虚拟` `+25%` 领袖权重；`单型化` 住房 `-50%` + 组装 `+20%`；`问询公理` 研究 `+20%` + 领袖权重 `+15%`；`暗物质引擎` 全岗 `+20%`；`抑制` 全岗 `+10%`、平民/维护子个体 `-85%`（禁领袖与统治/专家岗）仅限奴工亚种 | v4.6.1 实装生效 |
+| 灵能 / 幽影系**：（trait_psionic） （`0` 费）、`trait_robot_psionic`（`0` 费）、`trait_shroud_forged`（`0` 费）、`trait_uncanny_intuition`（`3` 费）、`trait_cranial_megatrophy`（`4` 费） | **S / A** | 灵能系列 `0` 费研究/官僚/心灵 `+10%` + 领袖权重 `+25%`；`虚铸者` 专家 `+25%` 换劳工 `-25%`；`诡秘直觉` 内阁 `+2` 技能；`颅脑极增生` 研究 `+25%` 换劳工 `-20%` | v4.6.1 实装生效 |
+| **起源 / 强夺 / 事件系**：`trait_cyborg_creed_*`（`0` 费）、`trait_tankbound`（`0` 费）、`trait_redundant_module`（`0` 费）+ 5 `trait_restored_module_*`（`0` 费）、`trait_unplugged_*`（10 项 `0` 费）、`trait_auto_mod_overtuned`（`2` 费） | **A / B** | `义体信条` 4 系植入体白送 `+10%` 与 `+20%` 领袖权重；`封罐` 配合自动化解放人口；`失落造主` 依先驱者从 5 项恢复模块中 2 选 1（研究/管理矩阵最稳）；`脱网` 前期降维打击后逐步洗去负面；`一现昙花` 叠第 2 自动改造乘区 | v4.6.1 实装生效 |
+
+---
+
+### 五、五大高频陷阱警示与 Wiki 滞后纠偏
+
+1. **[游牧方舟](<#07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴>)硬互斥陷阱（`trait_pc_ark_preference`）**：方舟偏好严格互斥 **`trait_sedentary`（《安土重迁》）**、**`trait_resilient`（《快速复原》）** 与 **`trait_genetic_memory`（《遗传记忆》）**，且《安土重迁》禁用全部 4 个游牧起源。游牧请用 `trait_terraphobic`（官方《恐地症》，非“Agoraphobia”）或 `trait_solitary`，计划上地定居时避开 `trait_terraphobic`。
+2. **自动改造的“三大幻觉”**：① 生物/机械/义体/强夺 4 类自动改造**均不加成合金冶炼、消费品工匠、士兵与执法者**（仅 《生物创世纪》 的 `trait_adaptive_mutations` 与 `trait_malleable_genes` 具备 `*_forge` 子特质）；② 新转岗/新移民从 `0%` 爬坡至 `100%` 需组装速率支撑；③ 同 `category` 不叠加，与基础单岗特质同槽不叠加，只应**跨 `category` 叠乘**（如 义体 + 变异 + 强夺）。
+3. **人口增速 vs 岗位效率（`岗位效率` 同步放大维护）**：`4.0+` 岗位效率按比例放大产出**同时等比放大岗位维护消耗**（例如《聪慧》让研究员多产科研也多耗 10% 消费品），仅矿/电/农基础一产无岗位维护。前 20 年缺人口填槽时，**人口增长/组装（`量产`、`快速繁殖`、`出芽生殖`）的复利高于多数非科研岗位效率**。
+4. **多物种领袖权重稀释与 `4.6.1` 新增 `17` 项权重陷阱**：在 `开放星海主权`移民流、奴隶流或同化流中，给主物种带 `厄运`（`-15%`）、`愚笨`（`-10%`）或 `快节奏`（`-5%`）而给附庸物种留着 `聪颖`/`天赋异禀`/`博学多识`/`延年益寿` 会**严重稀释主物种进领袖池的概率**；**`4.6.1` 正式版**已将 `延年益寿`/`尊者`/`强健`/`快节奏` 等 `17` 项寿命及特殊特质全面接入招募权重。
+5. **契约减槽与排他特质锁**：《生命之织缕》契约会扣除 **`-2` 特质槽位**，若开局点满 5 槽再结约，后续将卡死无法加入高级基因特质；`trait_invasive`（《入侵物种》）会屏蔽几乎全部高阶正面特质（含 `聪慧`、`博学多识`、`好生养`、`强健` 等 `53` 项独立 ID），仅适合多负面凑数量流派，严禁用于基因精修构筑。
+- **Wiki 滞后清单汇总**：`Species_traits`（仍标 `4.5`，缺 `冗余模块` 与 `leader_species_weight_mult`）；`Biological_traits` 与 `Machine_traits`（未完整标注 `4.6.1` 新增 `17` 项权重、`冗余模块` 奴隶定价及 `biogenesis_l_simp_chinese.yml:1229` `+15%` 文本错误）。
+
+---
+
+### 六、4.6 主流开局特质点数 / 槽位核算模板
+
+所有模板严格核对 **`净花费点数 ≤ 原型基础点数` 且 `非零费特质数量 ≤ 原型基础槽位`**（`0` 费特质不占槽）：
+
+| 流派定位（原型 / 起源或前提） | 正面特质（点数 / 槽） | 负面特质退款（点数 / 槽） | 净点数与总槽位核算 |
+| --- | --- | --- | --- |
+| **1. 生物/石质科技精铺（`生物`原型常规）** | `trait_intelligent`（+2）+ `trait_natural_engineers`（+1）+ `trait_rapid_breeders`（+2） | `安土重迁`（-1）+ `桀骜不驯`（-2） | 净 `5 - 3 = 2 ≤ 2` 点；共 `5 ≤ 5` 槽（单表型开局合法替代：`AVI`/`TOX` 可用 `trait_hollow_bones` `-3` 替 `安土重迁+桀骜不驯`，净 `5 - 3 = 2 ≤ 2` 点、`4 ≤ 5` 槽；`MOL`/`NECROID` 若走 `trait_shelled` `+3`，须配 `trait_intelligent` `+2` + `trait_natural_engineers` `+1` + `trait_unruly` `-2` + `trait_repugnant` `-2` [或 `NECROID` `trait_brittle` `-3` + `trait_sedentary` `-1`]，净 `6 - 4 = 2 ≤ 2` 点、`5 ≤ 5` 槽；注意 `hollow_bones` 与 `有壳` 开局表型互斥，须待 `tr_mutation_unnatural_selection` 解锁后方可合流） |
+| **2. 炼狱嗜热合金流（`BIOLOGICAL` + `INF`）** | `trait_infernal`（0 费不占槽）+ `trait_shell_slag`（+2）+ `trait_pyroclastic`（+1）+ `trait_natural_engineers`（+1） | `trait_sedentary`（-1）+ `trait_solitary`（-1） | 净 `4 - 2 = 2 ≤ 2` 点；非零槽 `5 ≤ 5` 槽（`trait_infernal` 占 `0` 槽；矿渣产活体金属直供炼狱/合金线，变异线可补 `trait_plantoid_radiotrophic`） |
+| **3. 游牧方舟全兼容（`BIOLOGICAL` + `游牧`）** | `trait_pc_ark_preference`（0 费不占槽）+ `trait_recursive_learners`（+1）+ `trait_rapid_breeders`（+2）+ `trait_thrifty`（+2） | `trait_terraphobic`（-1）+ `trait_nonadaptive`（-2） | 净 `5 - 3 = 2 ≤ 2` 点；非零槽 `5 ≤ 5` 槽（**绝不带 `trait_sedentary`**；方舟基础 `90%/100%` 宜居消化非适应且 `is_artificial = yes` 免疫恐地惩罚） |
+| **4. 机械虚铸/虚拟科研（`MACHINE` 机械智能）** | 方案A：`trait_machine_unit`（0）+ `trait_auto_mod_robotic`（+3）+ `trait_robot_mass_produced`（+1）；方案B：`trait_machine_unit`（0）+ `trait_robot_logic_engines`（+2）+ `trait_robot_artificial_engineers`（+1）+ `trait_robot_mass_produced`（+1） | 方案A：`trait_robot_high_bandwidth`（-2）+ `trait_robot_uncanny`（-1）；方案B：`trait_robot_high_bandwidth`（-2）+ `trait_robot_bulky`（-1） | 方案A 净 `4 - 3 = 1 ≤ 1` 点（`4 ≤ 5` 槽，开局即带全自动框架）；方案B 净 `4 - 3 = 1 ≤ 1` 点（`5 ≤ 5` 槽，纯科研起步待科技加点后再洗入框架） |
+
+---
+### 七、46 个特质文件全量分区与 370 项物种特质明细目录
+
+#### 7.1 全部 46 个特质文件分区核对表
+
+| 文件名 | 物种特质 | 领袖特质 | 文件分类 |
+| --- | --- | --- | --- |
+| `000_documentation_autmodding_species_traits.txt` | 0 | 0 | 官方文档规范 |
+| `000_documentation_leader_traits.txt` | 0 | 0 | 官方文档规范 |
+| `000_documentation_species_traits.txt` | 0 | 0 | 官方文档规范 |
+| v4.6.1 实装生效 | 0 | 78 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 7 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 58 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 58 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 97 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 1 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 125 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 19 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 20 | 纯领袖特质 |
+| v4.6.1 实装生效 | 49 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 16 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 10 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 67 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 64 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 4 | 7 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 1 | 3 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 0 | 7 | 纯领袖特质 |
+| v4.6.1 实装生效 | 14 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 0 | 24 | 纯领袖特质 |
+| v4.6.1 实装生效 | 19 | 0 | 纯物种特质 |
+| `100_ambassador_traits.txt` | 0 | 24 | 纯领袖特质 |
+| `100_delegate_traits.txt` | 0 | 59 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 66 | 纯领袖特质 |
+| v4.6.1 实装生效 | 43 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 1 | 5 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 2 | 14 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 2 | 3 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 2 | 3 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 0 | 17 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 7 | 纯领袖特质 |
+| v4.6.1 实装生效 | 35 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 1 | 4 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 3 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 10 | 3 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 6 | 1 | 混合（物种+领袖） |
+| v4.6.1 实装生效 | 0 | 14 | 纯领袖特质 |
+| v4.6.1 实装生效 | 7 | 0 | 纯物种特质 |
+
+#### 7.1 全部 46 个特质文件分区核对表（续表 2：第 41–47 项／共 47 项）
+
+| 文件名 | 物种特质 | 领袖特质 | 文件分类 |
+| --- | --- | --- | --- |
+| v4.6.1 实装生效 | 0 | 20 | 纯领袖特质 |
+| v4.6.1 实装生效 | 8 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 0 | 34 | 纯领袖特质 |
+| v4.6.1 实装生效 | 6 | 0 | 纯物种特质 |
+| v4.6.1 实装生效 | 0 | 12 | 纯领袖特质 |
+| v4.6.1 实装生效 | 0 | 7 | 纯领袖特质 |
+| **合计（46 个文件）** | **370** | **797** | **全量 `1167` 项特质** |
+
+#### 7.2 全部 370 项物种特质全量目录（第一部分：文件 `01`–`05`，共 206 项）
+
+##### （49 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 沙漠星球偏好（trait_pc_desert_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 沙漠 `80%`、干旱/草原 `60%`、其余普通 `20%` |
+| 干旱星球偏好（trait_pc_arid_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 干旱 `80%`、沙漠/草原 `60%`、其余普通 `20%` |
+| 草原星球偏好（trait_pc_savannah_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 草原 `80%`、沙漠/干旱 `60%`、其余普通 `20%` |
+| 热带星球偏好（trait_pc_tropical_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 热带 `80%`、陆地/海洋 `60%`、其余普通 `20%` |
+| 陆地星球偏好（trait_pc_continental_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 陆地 `80%`、热带/海洋 `60%`、其余普通 `20%` |
+| 海洋星球偏好（trait_pc_ocean_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 海洋 `80%`、陆地/热带 `60%`、其余普通 `20%` |
+| 极地星球偏好（trait_pc_arctic_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 极地 `80%`、苔原/高山 `60%`、其余普通 `20%` |
+| 苔原星球偏好（trait_pc_tundra_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 苔原 `80%`、极地/高山 `60%`、其余普通 `20%` |
+| 高山星球偏好（trait_pc_alpine_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 高山 `80%`、极地/苔原 `60%`、其余普通 `20%` |
+| 火山偏好（trait_pc_volcanic_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 火山/干燥类 `60%`、潮湿类 `20%` |
+| 人工智能星球偏好（trait_pc_ai_preference） | `0` / 生物,石质,未开智 | 无互斥；事件/NPC | AI 星球 `100%`、常规气候 `1%` |
+| 死寂星球偏好（trait_pc_nuked_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 死寂 `80%`、九大常规气候 `60%` |
+| 盖亚星球偏好（trait_pc_gaia_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 盖亚 `100%` |
+| 环形世界偏好（trait_pc_ringworld_habitable_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 环形世界 `100%` |
+| 居住站偏好（trait_pc_habitat_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 居住站 `80%` |
+| 机械星球偏好（trait_pc_machine_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 机械星球 `100%` |
+| 蜂巢星球偏好（trait_pc_hive_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 蜂巢星球 `100%` |
+| 遗落星球偏好（trait_pc_relic_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 遗落星球 `80%` |
+| 环形世界偏好（trait_pc_shattered_ring_habitable_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 破碎环 `100%` |
+| 盖亚星球偏好（trait_pc_gaia_preference_terraforming） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 盖亚 `100%`（地球化专用触发修正） |
+| 都市星球偏好（trait_pc_city_preference） | `0` / 生物,石质,未开智 | 无互斥；条件门控 | 理想城 `80%` |
+| 干燥星球偏好（trait_dry_planet_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 干燥 `75%`、潮湿/寒冷 `50%`、火山 `25%` |
+| 火山偏好（trait_volcanic_planet_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 火山 `75%`、干燥/潮湿 `50%` |
+| 潮湿星球偏好（trait_wet_planet_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 潮湿 `75%`、干燥/寒冷 `50%`、火山 `25%` |
+| 寒冷星球偏好（trait_cold_planet_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 寒冷 `75%`、干燥/潮湿 `50%`、火山 `25%` |
+| 居住站偏好（trait_machine_habitat_planet_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 居住站 `80%` |
+| 突触凝练机偏好（trait_pc_cosmogenesis_world_preference） | `0` / 全可玩原型 | 无互斥；不可随机 | 突触凝练机 `100%` |
+| 盖亚星球偏好（trait_machine_pc_gaia_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 盖亚 `100%` |
+| 机械星球偏好（trait_machine_pc_machine_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 机械星球 `100%` |
+| 环形世界偏好（trait_machine_pc_shattered_ring_habitable_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 破碎环 `100%` |
+| 环形世界偏好（trait_machine_pc_ringworld_habitable_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 环形世界 `100%` |
+| 遗落星球偏好（trait_machine_pc_relic_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 遗落星球 `80%` |
+| 死寂星球偏好（trait_machine_pc_nuked_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 死寂 `80%`、九大气候 `60%` |
+| 纳米星球宜居性（trait_machine_pc_nanotech_preference） | `0` / 机械,机器人 | 无互斥；不可随机 | 纳米星球 `80%`、九大气候 `60%` |
+| 方舟偏好（trait_pc_ark_preference） | `0` / 全可玩原型 | 互斥：`快速复原`, `genetic_memory`, `安土重迁` | `pc_ark_habitability = 50%` + 信条联动 |
+| 诱变宜居性（trait_auto_hab_preference） | `0` / 生物,石质,未开智 | 无互斥；变异线 | 常规 9 星球 + 死寂 + 火山均 `50%` |
+| 潮湿气候变异（trait_auto_wet_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 潮湿 `+30%`、其余 `-20%` |
+| 寒冷气候变异（trait_auto_cold_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 寒冷 `+30%`、其余 `-20%` |
+| 干燥气候变异（trait_auto_dry_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 干燥 `+30%`、其余 `-20%` |
+| 死寂星球变异（trait_auto_pc_nuked_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 死寂 `+30%`、其余 `-20%` |
+
+#### （49 项）（续表 2：第 41–49 项／共 49 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 盖亚星球变异（trait_auto_pc_gaia_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 盖亚 `+20%`、其余 `-20%` |
+| 轨道居住站变异（trait_auto_pc_habitat_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 居住站 `+50%`、其余 `-20%` |
+| 都市星球变异（trait_auto_pc_city_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 理想城 `+20%`、其余 `-20%` |
+| 遗落星球变异（trait_auto_pc_relic_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 遗落 `+20%`、其余 `-20%` |
+| 蜂巢星球变异（trait_auto_pc_hive_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 蜂巢 `+20%`、其余 `-20%` |
+| 环形世界变异（trait_auto_pc_ringworld_habitable_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 环/破碎环 `+20%`、其余 `-20%` |
+| 突触凝练机变异（trait_auto_pc_cosmogenesis_world_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 凝练机 `+20%`、其余 `-20%` |
+| 火山星球变异（trait_auto_pc_volcanic_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 火山 `+30%`、其余 `-20%` |
+| 方舟突变（trait_auto_pc_ark_preference） | `0` / 生物,石质,未开智 | 无互斥；变异衍生 | 方舟 `+50%`、其余 `-20%` |
+
+##### （16 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 蜂巢思维（trait_hive_mind） | `0` / 生物,石质 | 不可随机；格式塔绑定 | 蜂巢种族标识，脱离蜂巢被净化 |
+| 机械（trait_machine_unit） | `0` / 机械,机器人 | 不可随机 | 机械宜居 `100%`、下限 `50%`、寿命 `+20`、电耗 `1`、合成后权重 `+25%` |
+| 机械体（trait_mechanical） | `0` / 机器人,机械 | 不可随机 | 机器人底盘标识、机械宜居 `100%`、下限 `50%` |
+| 奴性（trait_syncretic_proles） | `1` / 生物,石质 | 互斥科研/领袖等 18 项 | 幸福 `+10%`、劳工/简单子个体 `+10%` |
+| 有机体（trait_organic） | `0` / 生物,未开智 | 互斥 `trait_infernal` | 标准食物维护消耗标识 |
+| 石质（trait_lithoid） | `0` / 石质,未开智 | 不可随机 | 吃矿、宜居 `+50%`、增速 `-25%`、寿命 `+50`、陆军血 `+50%` |
+| 水生（trait_aquatic） | `2` / 生物,石质 | 条件门控 | 海洋 `+20%` 宜居 + 水生行星产出/住房增益与非海洋惩罚 |
+| 防水（trait_robot_aquatic） | `2` / 机械,机器人 | 条件门控 | 机械版水生 |
+| 尸化体（trait_necrophage） | `0` / 生物,石质 | 互斥出芽/析晶/多肢 | 寿命 `+80`、增速 `-50%`、维护 `-50%`、统治/专家 `+5%`、劳工 `-10%`、`4.6.1` 权重 `+10%` |
+| 克隆人士兵（trait_clone_soldier_infertile） | `0` / 生物,石质 | 互斥繁育类 12 项 | 领袖权重 `+5%`、思潮吸引 `+50%`、寿命 `-40`、陆军 `+50%`、维护 `+25%` |
+| 克隆人士兵先裔（trait_clone_soldier_infertile_full_potential） | `0` / 生物,石质 | 互斥繁育类 12 项 | 权重 `+10%`、宜居 `+20%`、统治 `+40%`、专家 `+25%`、陆军 `+75%` |
+| 克隆人士兵末裔（trait_clone_soldier_fertile） | `0` / 生物,石质 | 互斥克隆兵/仓内 3 项 | 权重 `+10%`、思潮吸引 `+20%`、陆军 `+20%`、维护 `+10%` |
+| 穴居者（trait_cave_dweller） | `0` / 生物,石质 | 互斥 `光合作用` | 宜居下限 `50%`、矿工 `+15%`、物种规模 `+10%` |
+| 钻掘机器人（trait_robot_cave_dweller） | `0` / 机械,机器人 | 无互斥 | 宜居下限 `50%`、矿工 `+15%`、物种规模 `+10%` |
+| 虚铸者（trait_shroud_forged） | `0` / 机器人 | 不可随机 | 专家/复杂 `+25%`、劳工/简单 `-25%`、消费品维护 `+0.5` |
+| 纯化基因（trait_perfected_genes） | `0` / 生物,石质 | 互斥 `快节奏`, `纤弱` | 寿命 `+25`、领袖经验 `-20%`、`4.6.1` 权重 `-10%` |
+
+##### （10 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 仰望星空（trait_presapient_starborn） | `0` / 生物,石质,未开智 | 互斥 `故土情怀`, `安土重迁`, `星眸人` | 迁移费 `-50%`、宜居 `+10%` |
+| 故土情怀（trait_presapient_earthbound） | `0` / 生物,石质,未开智 | 互斥 `仰望星空`, `四海为家` | 电工 `+10%`、防御军伤 `+50%` |
+| 天资聪颖（trait_presapient_natural_intellectuals） | `0` / 生物,石质,未开智 | 互斥 `无产者` | 官僚 `+5%`、研究员 `+10%`、劳工 `-10%` |
+| 无产者（trait_presapient_proles） | `0` / 生物,石质,未开智 | 互斥 `natural_intellectuals` | 陆军伤 `+10%`、劳工 `+10%`、研究员 `-15%` |
+| 保守主义（trait_presapient_conservative） | `0` / 生物,石质,未开智 | 无互斥 | 领袖权重 `-20%`、幸福 `+5%`、吸引 `+25%`、经验 `-50%` |
+| 辐照化（trait_presapient_irradiated） | `0` / 生物,石质,未开智 | 无互斥 | 死寂宜居 `100%`、寿命 `+30`、`4.6.1` 权重 `+5%` |
+| 温顺家畜（trait_presapient_docile_livestock） | `0` / 生物,石质,未开智 | 互斥科研类 5 项 | 增长 `+30%`、官僚 `+10%`、电工 `-50%`、研究 `-75%` |
+| 强制退化（trait_presapient_forcefully_devolved） | `0` / 生物,石质,未开智 | 无互斥 | 领袖权重 `-15%`、陆军/全岗/增速 `-10%`、经验 `-20%` |
+| 不聪明（trait_presapient_unintelligent） | `0` / 生物,石质,未开智 | 互斥科研类 5 项 | 增长 `+20%`、电工 `-100%`、研究 `-100%` |
+| 未开智（trait_presapient_stage） | `0` / 生物,石质,未开智 | 不可随机 | 未开智状态标记（需启蒙技术方可使用） |
+
+##### （67 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 类别 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 职业基因组（trait_auto_mod_biological） | `3` / 常规 / 生物,石质 | 互斥 `荒野`；需基因修饰 | 自动改造（含科研/一产/行政/贸易，无冶金/工匠/士兵） |
+| 农民（trait_agrarian） | `2` / 常规 / 生物,石质 | 无互斥 | 农夫 `+15%` |
+| 足智多谋（trait_ingenious） | `2` / 常规 / 生物,石质 | 无互斥 | 电工 `+15%` |
+| 勤勉（trait_industrious） | `2` / 常规 / 生物,石质 | 无互斥 | 矿工 `+15%` |
+| 聪慧（trait_intelligent） | `2` / 常规 / 生物,石质 | 互斥 `nerve_stapled`, `博学多识`, `enigmatic_intelligence_poor` | 研究员 `+10%` |
+| 节俭（trait_thrifty） | `2` / 常规 / 生物,石质 | 互斥 `cyborg_scarcity_algorithms` | 商人 `+25%` |
+| 天生工程学家（trait_natural_engineers） | `1` / 常规 / 生物,石质 | 互斥 `天生物理学家`, `天生社会学家`, `nerve_stapled`, `recursive_learners` | 工程师 `+15%` |
+| 天生物理学家（trait_natural_physicists） | `1` / 常规 / 生物,石质 | 互斥 `天生工程学家`, `天生社会学家`, `nerve_stapled`, `保护色`, `色语`, `recursive_learners` | 物理学家 `+15%` |
+| 天生社会学家（trait_natural_sociologists） | `1` / 常规 / 生物,石质 | 互斥 `天生物理学家`, `天生工程学家`, `nerve_stapled`, `recursive_learners` | 社会学家 `+15%` |
+| 极易适应（trait_extremely_adaptive） | `4` / 常规 / 生物 | 互斥适应类/有壳/恐地等 6 项 | 宜居 `+20%` |
+| 善于适应（trait_adaptive） | `2` / 常规 / 生物 | 互斥适应类/有壳/透水/恐地 7 项 | 宜居 `+10%` |
+| 水土不服（trait_nonadaptive） | `-2` / 常规 / 生物 | 互斥适应类/有壳/透水/遗传记忆 7 项 | 宜居 `-10%` |
+| 快速繁殖（trait_rapid_breeders） | `2` / 常规 / 生物 | 互斥繁育类 10 项 | 逻辑增速 `+10%` |
+| 缓慢繁殖（trait_slow_breeders） | `-2` / 常规 / 生物 | 互斥繁育类 12 项 | 逻辑增速 `-10%` |
+| 天赋异禀（trait_talented） | `1` / 常规 / 生物,石质 | 互斥 `nerve_stapled`, `syncretic_proles` | 领袖权重 `+15%`、负面领袖特质 `-1`、维护 `-10%` |
+| 聪颖（trait_quick_learners） | `1` / 常规 / 生物,石质 | 互斥 `slow_learners`, `syncretic_proles` | 领袖权重 `+10%`、领袖经验 `+10%` |
+| 愚笨（trait_slow_learners） | `-1` / 常规 / 生物,石质 | 互斥 `quick_learners`, `enigmatic_intelligence`, `syncretic_proles` | 领袖权重 `-10%`、领袖经验 `-10%` |
+| 传统（trait_traditional） | `1` / 常规 / 生物,石质 | 互斥 `好斗` | 官僚 `+10%` |
+| 好斗（trait_quarrelsome） | `-1` / 常规 / 生物,石质 | 互斥 `传统` | 官僚 `-10%` |
+| 温顺（trait_docile） | `2` / 常规 / 生物,石质 | 互斥 `桀骜不驯` | 物种帝国规模 `-10%` |
+| 桀骜不驯（trait_unruly） | `-2` / 常规 / 生物,石质 | 互斥 `温顺` | 物种帝国规模 `+10%` |
+| 非常强壮（trait_very_strong） | `3` / 常规 / 生物,石质 | 互斥 `纤弱`, `强壮`, `hollow_bones` | 陆军伤 `+40%`、劳工 `+5%`、士兵 `+15%` |
+| 强壮（trait_strong） | `1` / 常规 / 生物,石质 | 互斥 `纤弱`, `very_strong`, `hollow_bones` | 陆军伤 `+20%`、劳工 `+2.5%`、士兵 `+10%` |
+| 纤弱（trait_weak） | `-1` / 常规 / 生物,石质 | 互斥 `强壮`, `very_strong`, `封罐`, `光适应` | 陆军伤 `-20%`、劳工 `-2.5%`、士兵 `-10%` |
+| 四海为家（trait_nomadic） | `1` / 常规 / 生物,石质 | 互斥 `安土重迁`, `根植`, `荒野` | 迁徙费 `-35%` |
+| 安土重迁（trait_sedentary） | `-1` / 常规 / 生物,石质 | 互斥 `四海为家`, `根植`, `荒野`, `trait_pc_ark_preference`；禁 4 游牧起源 | 迁徙费 `+35%` |
+| 合群（trait_communal） | `1` / 常规 / 生物,石质 | 互斥 `孤僻`, `有壳`, `spatial_mastery` | 住房 `-10%` |
+| 孤僻（trait_solitary） | `-1` / 常规 / 生物,石质 | 互斥 `合群` | 住房 `+10%` |
+| 魅力非凡（trait_charismatic） | `2` / 常规 / 生物,石质 | 互斥 `令人厌恶`, `剥夺者` | 影响岗（精英/演艺/文化工作者/活体陈设）`+20%` |
+| 令人厌恶（trait_repugnant） | `-2` / 常规 / 生物,石质 | 互斥 `魅力非凡` | 影响岗 `-20%` |
+| 受提升（trait_uplifted） | `0` / 生物,石质 | 不可随机 | 前智人启蒙标识 |
+| 从众（trait_conformists） | `2` / 常规 / 生物,石质 | 互斥 `天性反常`, `hive_mind`, `machine_unit` | 执政思潮吸引 `+30%` |
+| 天性反常（trait_deviants） | `-1` / 常规 / 生物,石质 | 互斥 `从众`, `hive_mind` | 执政思潮吸引 `-15%` |
+| 尊者（trait_venerable） | `4` / 常规 / 生物,石质 | 互斥寿命类 4 项 | 寿命 `+80`、`4.6.1` 权重 `+10%` |
+| 延年益寿（trait_enduring） | `1` / 常规 / 生物,石质 | 互斥寿命类 4 项 | 寿命 `+20`、`4.6.1` 权重 `+5%` |
+| 快节奏（trait_fleeting） | `-1` / 常规 / 生物 | 互斥寿命类 4 项 | 寿命 `-10`、`4.6.1` 权重 `-5%` |
+| 快节奏（trait_fleeting_lithoid） | `-1` / 常规 / 石质 | 互斥寿命类 4 项 | 石质寿命 `-25`、`4.6.1` 权重 `-5%` |
+| 颓废（trait_decadent） | `-1` / 常规 / 生物,石质 | 互斥 `hive_mind`, `syncretic_proles` | 劳工/奴隶幸福 `-10%` |
+| 快速复原（trait_resilient） | `1` / 常规 / 生物,石质 | 互斥 `trait_pc_ark_preference` | 防御军伤 `+50%` |
+| 节约（trait_conservational） | `1` / 常规 / 生物,石质 | 互斥 `挥霍`, `hive_mind` | 消费品维护 `-10%` |
+
+#### （67 项）（续表 2：第 41–67 项／共 67 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 类别 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 挥霍（trait_wasteful） | `-1` / 常规 / 生物,石质 | 互斥 `节约`, `hive_mind` | 消费品维护 `+10%` |
+| 义体人（trait_cybernetic） | `0` / 生物,石质 | 互斥灵能 2 项 | 领袖权重 `+25%`、宜居 `+20%`、陆军 `+10%`、寿命 `+40`、能量维护及 4.5 `+10%` 岗效 |
+| 灵能潜势（trait_latent_psionic） | `0` / 生物,石质 | 互斥 `义体` | 研究/官僚/心灵 `+5%` |
+| 灵能（trait_psionic） | `0` / 生物,石质 | 互斥 `义体` | 研究/官僚/心灵 `+10%`、领袖权重 `+25%` |
+| 自我改造（trait_self_modified） | `0` / 生物,石质 | 不可随机 | 基因事件自我改造亚种标记 |
+| 幸存者（trait_survivor） | `0` / 生物,石质 | 不可随机 | 死寂宜居 `70%`、寿命 `+10`、住房 `-10%`、舒适 `-15%`、领袖权重 `+5%` |
+| 受提升（trait_enigmatic_intelligence） | `0` / 生物,石质 | 互斥阉割/博学/愚笨 | 领袖权重 `+10%`、研究员 `+10%`、经验 `+10%` |
+| 略受提升（trait_enigmatic_intelligence_poor） | `0` / 生物,石质 | 互斥 `聪慧` | 研究员 `+10%` |
+| 未受提升（trait_enigmatic_intelligence_failed） | `0` / 生物,石质 | 互斥 `聪慧` | 研究员 `-60%` |
+| 生物适应性（trait_bioadaptability） | `1`（动态） / 生物,石质 | 不可随机 | 宜居下限 `30%`、舒适 `-5%`、增速 `+5%` |
+| 群体荷尔蒙（trait_social_pheromones） | `1`（动态） / 生物,石质 | 不可随机 | 住房 `-5%`、舒适 `-5%`、增速 `+5%` |
+| 有限再生（trait_limited_regeneration） | `1`（动态） / 生物,石质 | 不可随机 | 陆军 `+15%`、寿命 `+10%`、舒适 `-5%`、增速 `+5%`、领袖权重 `+5%` |
+| 闪烁表皮（trait_lithoid_scintillating） | `2` / 生物,石质 | 互斥气体/易爆/龙鳞 | 石质每 `100` 人口产 `0.01` 稀有水晶 |
+| 气态副产物（trait_lithoid_gaseous_byproducts） | `2` / 生物,石质 | 互斥闪烁/易爆/龙鳞 | 石质每 `100` 人口产 `0.01` 异星天然气 |
+| 易爆排泄物（trait_lithoid_volatile_excretions） | `2` / 生物,石质 | 互斥气体/闪烁/龙鳞 | 石质每 `100` 人口产 `0.01` 易爆微粒 |
+| 虚空居者（trait_void_dweller_1） | `0` / 生物,石质 | 不可随机 | 居住站产出增益与天然球惩罚 |
+| 零重力优化（trait_void_dweller_2） | `0` / 机械,机器人 | 不可随机 | 机械居住站产出增益 |
+| 盛放（trait_plantoid_bloomed） | `0` / 生物,石质 | 不可随机 | 盖亚球产出/增长/宜居加成 |
+| 光合作用（trait_plantoid_phototrophic） | `1` / 生物,石质 | 互斥辐射/虚体/穴居 | 食物/矿/合金维护减半转 `0.5` 能量 |
+| 辐射合成（trait_plantoid_radiotrophic） | `2` / 生物,石质 | 互斥光合/虚体 | 维护减半转电（死寂免电且 `+10%` 增长、`+10%` 死寂宜居） |
+| 出芽生殖（trait_plantoid_budding） | `2` / 生物,石质 | 互斥繁育类 10 项 | 每 100 人口 `+0.02` 有机组装 |
+| 入侵物种（trait_invasive） | `2` / 生物,石质 | 互斥正特质 53 项 | 每项负面特质提升生长与宜居度 |
+| 析晶化（trait_lithoid_budding） | `2` / 生物,石质 | 互斥繁育类 11 项 | 每 100 人口 `+0.02` 石质组装（陨石坑 `+0.03`） |
+| 僵尸（trait_zombie） | `0` / 生物,石质 | 互斥 `nerve_stapled` | 全岗效 `-25%`、平民 `-50%`、人口维护 `-100%` |
+| 续存增殖（trait_humanoid_existential_iteroparity） | `2` / 生物,石质 | 互斥繁育类 10 项 | 交战/天灾期间人口增速提升 |
+| 心理不孕（trait_humanoid_psychological_infertility） | `-2` / 生物,石质 | 互斥续存/慢繁/仓内等 5 项 | 交战/天灾期间 `-30%` 增速 |
+| 厄运（trait_humanoid_jinxed） | `-1` / 常规 / 生物,石质 | 互斥 `天赋异禀`, `syncretic_proles` | 领袖权重 `-15%`、负面领袖特质 `+1`（`4.6.1` 移除旧负面数量上限提示） |
+
+##### （64 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 适应性框架（trait_auto_mod_robotic） | `3`（机工 `2`） / 机械,机器人 | 无互斥 | `robotic` 自动改造（无冶金/工匠/士兵/执法者） |
+| 动力钻头（trait_robot_power_drills） | `2` / 机械,机器人 | 无互斥 | 矿工 `+15%` |
+| 收割套件（trait_robot_harvesters） | `2` / 机械,机器人 | 无互斥 | 农夫 `+15%` |
+| 超导性（trait_robot_superconductive） | `2` / 机械,机器人 | 无互斥 | 电工 `+15%` |
+| 高效处理器（trait_robot_efficient_processors） | `3` / 机械,机器人 | 无互斥 | 全岗位 `+5%` |
+| 逻辑引擎（trait_robot_logic_engines） | `2` / 机械,机器人 | 无互斥 | 研究员 `+10%` |
+| 忠诚电路（trait_robot_loyalty_circuits） | `2` / 机械,机器人 | 无互斥 | 幸福 `+10%` |
+| 侍奉协议（trait_robot_domestic_protocols） | `2` / 机械,机器人 | 不可随机 | 影响岗 `+20%`（仆从机器人） |
+| 双向关节（trait_robot_double_jointed） | `1` / 机械,机器人 | 互斥 `笨重`, `人船一体` | 住房 `-10%` |
+| 笨重（trait_robot_bulky） | `-1` / 机械,机器人 | 互斥 `double_jointed`, `defence_drones` | 住房 `+10%` |
+| 强化存储（trait_robot_enhanced_memory） | `2` / 机械,机器人 | 无互斥 | 领袖权重 `+15%`、负面特质 `-1`、领袖维护 `-25%` |
+| 情感模拟器（trait_robot_emotion_emulators） | `1` / 机械,机器人 | 互斥 `可怕`, `人船一体` | 影响岗 `+20%` |
+| 可怕（trait_robot_uncanny） | `-1` / 机械,机器人 | 互斥 `emotion_emulators` | 影响岗 `-20%` |
+| 耐用（trait_robot_durable） | `1` / 机械,机器人 | 互斥 `high_maintenance` | 机械维护 `-10%` |
+| 维护频繁（trait_robot_high_maintenance） | `-1` / 机械,机器人 | 互斥 `耐用` | 机械维护 `+10%` |
+| 学习算法（trait_robot_learning_algorithms） | `1` / 机械,机器人 | 互斥 `repurposed_hardware` | 领袖权重 `+10%`、经验 `+10%` |
+| 特制硬件（trait_robot_repurposed_hardware） | `-1` / 机械,机器人 | 互斥 `learning_algorithms` | 领袖权重 `-10%`、经验 `-10%` |
+| 量产（trait_robot_mass_produced） | `1` / 机械,机器人 | 互斥 `custom_made` | 人口组装 `+15%` |
+| 定制（trait_robot_custom_made） | `-1` / 机械,机器人 | 互斥 `mass_produced` | 人口组装 `-15%` |
+| 循环利用（trait_robot_recycled） | `2` / 机械,机器人 | 互斥 `奢华` | 机械师 `+20%` |
+| 奢华（trait_robot_luxurious） | `-2` / 机械,机器人 | 互斥 `循环利用` | 机械师 `-20%`（严重拖慢组装） |
+| 宣传机器（trait_robot_propaganda_machines） | `1` / 机械,机器人 | 互斥 `好斗` | 官僚 `+15%` |
+| 流线协议（trait_robot_streamlined_protocols） | `2` / 机械,机器人 | 互斥 `high_bandwidth` | 物种帝国规模 `-10%` |
+| 高带宽（trait_robot_high_bandwidth） | `-2` / 机械,机器人 | 互斥 `streamlined_protocols` | 物种帝国规模 `+10%` |
+| 贸易算法（trait_robot_trading_algorithms） | `2` / 机械,机器人 | 互斥 `scarcity_algorithms` | 商人 `+25%` |
+| 好斗（trait_robot_quarrelsome） | `-1` / 机械,机器人 | 互斥 `propaganda_machines` | 官僚 `-10%` |
+| 天性反常（trait_robot_deviants） | `-1` / 机械,机器人 | 无互斥 | 执政思潮吸引 `-15%` |
+| 颓废（trait_robot_decadent） | `-1` / 机械,机器人 | 无互斥 | 劳工/奴隶幸福 `-10%` |
+| 挥霍（trait_robot_wasteful） | `-1` / 机械,机器人 | 无互斥 | 消费品维护 `+10%` |
+| 工程学核心（trait_robot_artificial_engineers） | `1` / 机械,机器人 | 互斥另外两系与结构感知 | 工程师 `+15%` |
+| 物理学核心（trait_robot_artificial_physicists） | `1` / 机械,机器人 | 互斥另外两系与结构感知 | 物理学家 `+15%` |
+| 社会学核心（trait_robot_artificial_sociologists） | `1` / 机械,机器人 | 互斥另外两系与结构感知 | 社会学家 `+15%` |
+| 集成式武器（trait_robot_integrated_weaponry） | `2` / 机械,机器人 | 互斥 `delicate_frames` | 陆军伤 `+100%`、执法与士兵 `+15%` |
+| 脆弱底盘（trait_robot_delicate_frames） | `-1` / 机械,机器人 | 互斥 `integrated_weaponry`, `solar_cells` | 陆军 `-50%`、劳工 `-5%`、士兵 `-15%` |
+| 匮乏子例程（trait_robot_scarcity_algorithms） | `-1` / 机械,机器人 | 互斥 `trading_algorithms`, `matrix_trading` | 商人 `-25%` |
+| 远古无畏（trait_robot_ancient_dreadnought） | `3` / 机械,机器人 | 无互斥；星兽/条件 | 陆军 `+500%`、冶炼 `+15%` |
+| 神秘堡垒（trait_robot_enigmatic_fortress） | `3` / 机械,机器人 | 无互斥；条件 | 舒适消耗 `-50%` |
+| 无限球体（trait_robot_infinity_sphere） | `3` / 机械,机器人 | 无互斥；条件 | 研究员 `+25%` |
+| 拾荒机器（trait_robot_scavenger_bot） | `3` / 机械,机器人 | 无互斥；条件 | 人口组装 `+50%` |
+| 战争机器（trait_robot_history_warbot） | `0` / 机械,机器人 | 互斥其余 5 项历史特质 | 陆军伤 `+5%` |
+
+#### （64 项）（续表 2：第 41–64 项／共 64 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 保姆机器人（trait_robot_history_artbot） | `0` / 机械,机器人 | 互斥其余 5 项历史特质 | 影响岗 `+5%` |
+| 艺术生成器（trait_robot_history_explorebot） | `0` / 机械,机器人 | 互斥其余 5 项历史特质 | 官僚 `+2%` |
+| 研究助理（trait_robot_history_researchbot） | `0` / 机械,机器人 | 互斥其余 5 项历史特质 | 研究员 `+2%` |
+| 劳力机器人（trait_robot_history_resourcebot） | `0` / 机械,机器人 | 互斥其余 5 项历史特质 | 矿工 `+5%` |
+| 聊天人工智能（trait_robot_history_chatbot） | `0` / 机械,机器人 | 互斥其余 5 项历史特质 | 商人 `+5%` |
+| 辐射护盾（trait_robot_survivor） | `0` / 机械,机器人 | 不可随机 | 死寂宜居 `70%`、寿命 `+10`、住房 `-10%`、舒适 `-15%` |
+| 虚拟（trait_robot_digital_1） | `0` / 机械,机器人 | 互斥机械灵能 2 项 | 领袖权重 `+25%`、宜居下限 `+25%`、虚拟经济修正 |
+| 虚拟（trait_robot_digital_2） | `0` / 机械,机器人 | 互斥机械灵能 2 项 | 领袖权重 `+25%`、宜居下限 `+25%`、虚拟经济高阶修正 |
+| 抑制（trait_robot_suppressed） | `3` / 机械,机器人 | 互斥智识/算法/逻辑/存储；模组化 | 全岗 `+10%`、领袖经验 `-100%`、平民/维护 `-85%` |
+| 护盾组件（trait_robot_shielded_components） | `3` / 机械,机器人 | 无互斥；模组化 | 宜居 `+30%`、全岗 `+5%`、寿命 `+50` |
+| 单型化（trait_robot_monoform） | `4` / 机械,机器人 | 无互斥；模组化 | 住房 `-50%`、人口组装 `+20%` |
+| 问询公理（trait_robot_inquisitative_axioms） | `4` / 机械,机器人 | 互斥 `抑制`；模组化 | 权重 `+15%`、研究员 `+20%`、维护 `-10%`、负面 `-1` |
+| 暗物质引擎（trait_robot_ceaseless_symmetric_annihilation_engine） | `2` / 机械,机器人 | 无互斥；模组化 | 全岗 `+20%`、暗物质维护 `0.03` |
+| 活体金属强化（trait_robot_ferro_viscosity_augmentation） | `2` / 机械,机器人 | 无互斥；模组化 | 寿命 `+50%`、舒适度需求 `-50%`、活体金属维护 `0.03` |
+| 仿生组合（trait_robot_biomimetic_assembly） | `1` / 机械,机器人 | 无互斥；模组化 | 机械师 `+20%`、食物 `1` 与天然气 `0.02` 维护 |
+| 矩阵互易（trait_robot_matrix_trading） | `1` / 机械,机器人 | 互斥 `scarcity_algorithms`；模组化 | 商人 `+20%`、能量 `1` 与水晶 `0.02` 维护 |
+| 微粒动力工具（trait_robot_mote_powered_tools） | `1` / 机械,机器人 | 无互斥；模组化 | 工业（冶炼/工匠）`+20%`、矿物 `1` 与易爆微粒 `0.02` 维护 |
+| 异星燃料（trait_robot_exotic_fuel_consumption） | `1` / 机械,机器人 | 无互斥；稀有维护 | 专家/复杂 `+10%`、天然气维护 `0.05` |
+| 稀有水晶外设（trait_robot_rare_crystal_exterior） | `1` / 机械,机器人 | 无互斥；机械或机器人科技 | 宜居 `+30%`、水晶维护 `0.05` |
+| 易爆微粒反应堆（trait_robot_volatile_mote_reactor） | `1` / 机械,机器人 | 无互斥；稀有维护 | 劳工/简单 `+10%`、微粒维护 `0.05` |
+| 永恒机械（trait_robot_immortality） | `4` / 机械,机器人 | 无互斥；可初始/合成或机械 | 领袖永生与招募权重 `+10%` |
+| 合成救赎（trait_robot_synthetic_dawn） | `0` / 机械,机器人 | 无互斥；条件 | 执政吸引 `+50%`、幸福 `+5%`、官僚 `+5%` |
+| 灵能潜势（trait_robot_latent_psionic） | `0` / 机械,机器人 | 互斥 `digital_1/2` | 研究/官僚/心灵 `+5%` |
+| 灵能（trait_robot_psionic） | `0` / 机械,机器人 | 互斥 `digital_1/2` | 研究/官僚/心灵 `+10%`、权重 `+25%` |
+
+---
+#### 7.3 全部 370 项物种特质全量目录（第二部分：文件 `06`–`19`，共 164 项）
+
+##### （4 项）、（1 项）、（1 项）、（2 项）、（2 项）、（2 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码位置 |
+| --- | --- | --- | --- |
+| 脑蛞蝓宿主（trait_brainslug） | `0` / 生物,石质 | 不可随机 | 研究员 `+10%`、官僚 `+10%`、逻辑增速 `-25%` |
+| 尼瓦拉克（trait_nivlac） | `2` / 生物 | 不可随机 | 宜居 `+50%`、逻辑增速 `+15%` |
+| 来自异世（trait_robot_notofthisworld） | `0` / 机器人,机械 | 不可随机 | 人口维护 `+10%`、异世资源产出 |
+| 来自异世（trait_notofthisworld） | `0` / 生物,石质 | 不可随机 | 寿命 `-10`、人口维护 `+10%`、异世资源产出、领袖权重 `-5%` |
+| 拜金教管理模式（trait_nuumismatic_administration） | `1` / 继承/隐式 | 不可随机 | 商人 `+25%` |
+| 星眸人（trait_stargazer） | `0` / 生物,石质 | 互斥 `故土情怀`, `仰望星空`, `安土重迁` | 迁徙费 `-50%`、宜居 `+10%` |
+| 等离子体（trait_plasmic） | `0` / 生物,石质 | 不可随机 | 逻辑增速 `+15%`、住房 `-10%`、宜居 `+15%` |
+| 异次元体（trait_exd） | `0` / `OTHER` | 不可随机 | 寿命 `+50%`、宜居 `+50%`、增速 `-25%`、维护 `+50%`、领袖权重 `+10%` |
+| 风暴之触（trait_storm_touched） | `0` / 生物,石质,机械 | 不可随机 | 风暴产出与抗性触发增益 |
+| 风暴交融（trait_storm_fused） | `0` / 继承/隐式 | 不可随机 | 高阶风暴触发增益 |
+| 致病基因（trait_pathogenic_genes） | `-1` / 生物,石质 | 互斥繁育/适应/迁徙等 19 项 | 特殊基因缺陷标记 |
+| 重生（trait_cetanas_prisoner） | `0` / 机器人,机械 | 不可随机 | 全岗位效率 `-15%` |
+
+##### （14 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 善于适应（trait_adaptive_lithoid） | `2` / 石质 | 互斥适应类 5 项 | 宜居 `+10%` |
+| 快速繁殖（trait_rapid_breeders_lithoid） | `2` / 石质 | 互斥繁育类 7 项 | 逻辑增速 `+10%` |
+| 美味（trait_delicious） | `2`（动态） / 生物 | 互斥 `trait_infernal` | 牲口岗效 `+100%` |
+| 精神阉割（trait_nerve_stapled） | `4`（动态） / 生物,石质 | 互斥科研/天赋/僵尸/色系 9 项 | 全岗 `+15%`、经验 `-100%`、规模 `-15%`、平民 `-90%` |
+| 好生养（trait_fertile） | `4`（动态） / 生物,石质 | 互斥繁育类 4 项 | 逻辑增速 `+20%`、住房 `-5%`、幸福 `+10%` |
+| 强健（trait_robust） | `4`（动态） / 生物,石质 | 互斥适应/有壳 5 项 | 宜居 `+30%`、全岗 `+5%`、寿命 `+50`、领袖权重 `+10%` |
+| 博学多识（trait_erudite） | `4`（动态） / 生物,石质 | 互斥阉割/聪慧/奴性 | 领袖权重 `+25%`、研究员 `+20%`、负面 `-1`、领袖维护 `-10%` |
+| 仓内生养（trait_vat_grown） | `2`（动态） / 生物,石质 | 互斥繁育类 10 项 | 额外组装 `+25%`、住房 `-5%`、舒适 `-10%` |
+| 长英矿化（trait_felsic） | `2`（动态） / 石质 | 无互斥 | 石质牲口岗效 `+100%` |
+| 延展性（trait_ductile） | `2`（动态） / 生物 | 无互斥；炼狱 | 嗜热牲口岗效 `+100%` |
+| 天生巧匠（trait_natural_machinist） | `3`（动态） / 生物,石质 | 无互斥 | 冶炼工 `+25%`、工匠 `+25%` |
+| 龙鳞化（trait_drake_scaled） | `3` / 生物,石质 | 互斥石质稀有资源 3 项 | 陆军血 `+100%`、每 `100` 人口产 `0.5` 合金 |
+| 虚体化（trait_voidling） | `3` / 生物,石质 | 互斥光合/辐射 | 能量维护替换、宜居下限 `80%` |
+| 多肢化（trait_tiyanki） | `3` / 生物,石质 | 互斥繁育类 11 项 | 每 `100` 人口提供 `+0.1` 有机组装 |
+
+##### （19 项）
+
+| 特质（中文名 / 类别 / 原型） | 费用 / 互斥 | 核心效果与源码行号 |
+| --- | --- | --- |
+| 孵化者（trait_incubator） （`默认` / 生物,石质） | `2`；互斥繁育类 13 项 | `≤700` `+30%`、`3700` 归零、`≥4700` `-10%` |
+| 无机体呼吸（trait_inorganic_breath） （`默认` / 生物,石质） | `3`；无互斥 | 维护 `+50%`、每 `100` 人口产 `0.02` 异星天然气 |
+| 剧毒（trait_noxious） （`默认` / 生物,石质） | `1`；无互斥 | 宜居下限 `30%`/上限 `-30%`、陆军 `+50%`、住房 `+10%`、外族幸福压制 |
+| 异星新陈代谢（trait_exotic_metabolism） （`默认` / 生物,石质） | `1`；不可随机 | 寿命 `+50`、增长与宜居加成（耗天然气）、领袖权重 `+10%` |
+| 一现昙花（trait_auto_mod_overtuned） （`强夺天工`类 / 生物,石质） | `2`；无互斥 | `强夺天工`类 独立自动改造、寿命 `-20` |
+| 移接适应力（trait_spliced_adaptability） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 强夺宜居提升、寿命 `-10`、增长 `-1.5%` |
+| 激素强健（trait_juiced_power） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 强夺劳工/士兵增益、陆军 `+40%`、寿命 `-10` |
+| 农业附肢（trait_farm_hands） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 农夫强化、寿命 `-10`、增长 `-1.5%` |
+| 职业矿工（trait_crack_miner） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 矿工强化、寿命 `-10`、增长 `-1.5%` |
+| 技工天赋（trait_technical_skill） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 电工强化、寿命 `-10`、增长 `-1.5%` |
+| 商业天才（trait_commercial_genius） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 商人强化、寿命 `-10`、增长 `-1.5%` |
+| 匠心微笑（trait_crafted_smiles） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 影响岗强化、寿命 `-10`、增长 `-1.5%` |
+| 低廉维护（trait_low_maintenance） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 维护减免、寿命 `-10`、增长 `-1.5%` |
+| 增强智能（trait_artificial_intelligence） （`强夺天工`类 / 生物,石质） | `1`；互斥 `syncretic_proles` | 科研强化、寿命 `-10`、增长 `-1.5%` |
+| 基因辅导（trait_gene_mentorship） （`强夺天工`类 / 生物,石质） | `1`；互斥 `syncretic_proles` | 领袖权重 `+20%`、寿命 `-10`、增长 `-1.5%` |
+| 宣泄传统（trait_expressed_tradition） （`强夺天工`类 / 生物,石质） | `1`；强夺天工 | 官僚强化、寿命 `-10`、增长 `-1.5%` |
+| 升格突触（trait_elevated_synapses） （`强夺天工`类 / 生物,石质） | `2`；互斥 `syncretic_proles` | 高额研究/领袖加成、权重 `+5%`、寿命 `-30`、增长 `-5%` |
+| 预计划增长（trait_preplanned_growth） （`强夺天工`类 / 生物,石质） | `2`；强夺天工 | 高额增速、维护 `+15%`、寿命 `-30` |
+| 过度忍耐（trait_excessive_endurance） （`强夺天工`类 / 生物,石质） | `3`；强夺天工 | 宜居与全产出强化、寿命 `-30`、增长 `-5%` |
+
+##### （43 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 类别 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 通用强化件（trait_auto_mod_cyborg） | `2` / `义体` | 不可随机 | `义体` 自动改造（无冶金/工匠/士兵/执法者） |
+| 动力钻头（trait_cyborg_power_drills） | `1` / `义体` | 无互斥 | 矿工 `+10%` |
+| 收割套件（trait_cyborg_harvesters） | `1` / `义体` | 无互斥 | 农夫 `+10%` |
+| 超导性（trait_cyborg_superconductive） | `1` / `义体` | 无互斥 | 电工 `+10%` |
+| 高效处理器（trait_cyborg_efficient_processors） | `2` / `义体` | 无互斥 | 全岗 `+5%` |
+| 逻辑引擎（trait_cyborg_logic_engines） | `1` / `义体` | 无互斥 | 研究员 `+10%` |
+| 忠诚电路（trait_cyborg_loyalty_circuits） | `1` / `义体` | 互斥 `apathy_loops` | 幸福 `+10%` |
+| 双向关节（trait_cyborg_double_jointed） | `1` / `义体` | 互斥 `笨重` | 住房 `-10%`、迁徙费 `-35%` |
+| 笨重（trait_cyborg_bulky） | `-2` / `义体` | 互斥 `double_jointed` | 住房 `+10%`、迁徙费 `+35%` |
+| 强化存储（trait_cyborg_enhanced_memory） | `1` / `义体` | 互斥 `limited_memory` | 权重 `+15%`、负面 `-1`、领袖维护 `-25%` |
+| 耐用（trait_cyborg_durable） | `1` / `义体` | 互斥 `high_maintenance` | 舒适需求 `-0.5` |
+| 维护频繁（trait_cyborg_high_maintenance） | `-2` / `义体` | 互斥 `耐用` | 舒适需求 `+0.5` |
+| 学习算法（trait_cyborg_learning_algorithms） | `1` / `义体` | 互斥 `neural_limiters` | 权重 `+20%`、经验 `+25%`、技能 `+1` |
+| 能量密集（trait_cyborg_power_intensive） | `-1` / `义体` | 无互斥 | 额外能量维护消耗 |
+| 神经限位器（trait_cyborg_neural_limiters） | `-2` / `义体` | 互斥 `learning_algorithms` | 权重 `-20%`、经验 `-20%`、内阁技能 `-1` |
+| 流线协议（trait_cyborg_streamlined_protocols） | `1` / `义体` | 互斥 `high_bandwidth` | 物种规模 `-10%` |
+| 高带宽（trait_cyborg_high_bandwidth） | `-2` / `义体` | 互斥 `streamlined_protocols` | 物种规模 `+10%` |
+| 贸易算法（trait_cyborg_trading_algorithms） | `1` / `义体` | 互斥 `scarcity_algorithms` | 商人 `+25%` |
+| 华丽强化件（trait_cyborg_stainless_steel_smile） | `1` / `义体` | 互斥 `welded_countenance` | 影响岗 `+20%` |
+| 实用主义强化件（trait_cyborg_welded_countenance） | `-2` / `义体` | 互斥 `stainless_steel_smile` | 影响岗 `-20%` |
+| 粗粝植入体（trait_cyborg_apathy_loops） | `-1` / `义体` | 互斥 `loyalty_circuits` | 幸福 `-10%` |
+| 仿生工程师（trait_cyborg_bionic_engineers） | `1` / `义体` | 互斥另外两系 | 工程师 `+15%` |
+| 仿生物理学家（trait_cyborg_bionic_physicists） | `1` / `义体` | 互斥另外两系 | 物理学家 `+15%` |
+| 仿生社会学家（trait_cyborg_bionic_sociologists） | `1` / `义体` | 互斥另外两系 | 社会学家 `+15%` |
+| 集成式武器（trait_cyborg_integrated_weaponry） | `1` / `义体` | 互斥 `delicate_frames` | 陆军 `+100%`、执法/士兵 `+15%` |
+| 焕新植入体（trait_cyborg_mass_produced） | `1` / `义体` | 无互斥 | 逻辑增速 `+10%` |
+| 合规过滤器（trait_cyborg_propaganda_machines） | `1` / `义体` | 无互斥 | 官僚 `+10%` |
+| 脆弱框架（trait_cyborg_delicate_frames） | `-1` / `义体` | 互斥 `integrated_weaponry` | 陆军 `-50%`、劳工 `-5%`、士兵 `-15%` |
+| 有限储存（trait_cyborg_limited_memory） | `-2` / `义体` | 互斥 `enhanced_memory` | 权重 `-20%`、经验 `-40%` |
+| 匮乏算法（trait_cyborg_scarcity_algorithms） | `-1` / `义体` | 互斥 `trading_algorithms`, `节俭` | 商人 `-25%` |
+| 干燥气候模组（trait_cyborg_climate_adjustment_dry） | `1` / `义体` | 互斥另 3 气候模组 | 干燥类 `70%` |
+| 潮湿气候模组（trait_cyborg_climate_adjustment_wet） | `1` / `义体` | 互斥另 3 气候模组 | 潮湿类 `70%` |
+| 寒冷气候模组（trait_cyborg_climate_adjustment_cold） | `1` / `义体` | 互斥另 3 气候模组 | 寒冷类 `70%` |
+| 火山气候修正（trait_cyborg_climate_adjustment_volcanic） | `1` / `义体` | 互斥另 3 气候模组 | 火山 `50%` |
+| 远古无畏（trait_cyborg_ancient_dreadnought） | `2` / `义体` | 星兽条件 | 陆军 `+500%`、冶炼 `+15%` |
+| 神秘堡垒（trait_cyborg_enigmatic_fortress） | `2` / `义体` | 星兽条件 | 舒适消耗 `-50%` |
+| 无限球体（trait_cyborg_infinity_sphere） | `2` / `义体` | 星兽条件 | 研究员 `+25%` |
+| 拾荒机器（trait_cyborg_scavenger_bot） | `2` / `义体` | 星兽条件 | 逻辑增速 `+100%` |
+| 使团强化件（trait_cyborg_creed_of_construction） | `0` / `义体` | 义体信条 | 权重 `+20%`、冶炼/工匠/官僚 `+10%` |
+| 圣殿强化件（trait_cyborg_creed_of_war） | `0` / `义体` | 义体信条 | 权重 `+20%`、陆军/士兵/官僚 `+10%` |
+
+#### （43 项）（续表 2：第 41–43 项／共 43 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 类别 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 诗颂强化件（trait_cyborg_creed_of_research） | `0` / `义体` | 义体信条 | 权重 `+20%`、研究/官僚 `+10%` |
+| 结社强化件（trait_cyborg_creed_of_labor） | `0` / `义体` | 义体信条 | 权重 `+20%`、劳工/官僚 `+10%` |
+| 仪式植入体（trait_cyborg_ritualistic_implants） | `0` / `义体` | 义体信条 | 权重 `+20%`、多岗通用 `+5%` |
+
+##### （35 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 类别 | 互斥 / 限制 | 核心效果与源码行号 |
+| --- | --- | --- | --- |
+| 卵生（trait_egg_laying） | `2` / `默认` | 互斥繁育类 9 项 | 随食物/条件加速逻辑增长 |
+| 季节性休眠（trait_seasonal_dormancy） | `2` / `默认` | 互斥 `挥霍`, `节约`, `low_maintenance` | 维护 `-15%`（失业/平民/维护子个体合计 `-75%`） |
+| 空心骨骼（trait_hollow_bones） | `-3` / `默认` | 互斥 `强壮`, `very_strong`, `纤弱`, `封罐`, `光适应` | 每行星规模 `-0.67%` 劳工/简单/士兵 |
+| 根植（trait_rooted） | `-3` / `默认` | 互斥 `安土重迁`, `四海为家` | 迁徙费 `+200%` 且禁自动迁徙 |
+| 酸性血液（trait_acidic_vascularity） | `1` / `默认` | 无互斥 | 净化岗 `-75%` + 陆军防御伤害 |
+| 有壳（trait_shelled） | `3` / `默认` | 互斥适应类/合群/驾驭领空 7 项 | 住房 `-30%`、宜居 `+10%` |
+| 保护色（trait_camouflage） | `1` / `默认` | 互斥 `nerve_stapled`, `natural_physicists`, `色语` | 物理学家 `+10%`、陆军血 `+20%` |
+| 色语（trait_chromalogs） | `4` / `默认` | 互斥 `nerve_stapled`, `natural_physicists`, `保护色` | 物理 `+20%`、官僚 `+20%`、陆军血 `+40%`、吸引 `+15%` |
+| 易碎（trait_brittle） | `-3` / `默认` | 无互斥 | 舒适需求 `+0.5` |
+| 群居（trait_familial） | `2` / `默认` | 无互斥 | 同球每 `100` 同类人口 `+0.1%` 幸福（上限 `+20%`，禁格式塔） |
+| 透水皮肤（trait_permeable_skin） | `-1` / `默认` | 互斥 `善于适应`, `extremely_adaptive` | 非本气候大类（干/湿/冷）星球宜居 `-20%` |
+| 遗传记忆（trait_genetic_memory） | `3` / `默认` | 互斥 `水土不服`, `trait_pc_ark_preference` | 随定居年数每球每年 `+0.5%` 宜居度（上限 `+25%`） |
+| 早产（trait_nascent_stage） | `-2` / `默认` | 互斥繁育/强制重置等 7 项 | 新人口前 5 年为未开智 |
+| 飞行（trait_flight） | `2` / `默认` | 互斥 `spatial_mastery` | 司令技能 `+1`、陆军受创 `-30%` |
+| 驾驭领空（trait_spatial_mastery） | `4` / `默认` | 互斥 `合群`, `有壳`, `飞行` | 权重 `+15%`、领袖技能 `+1`、陆军减伤 `-50%`、住房 `-10%` |
+| 备用器官（trait_spare_organs） | `2` / `默认` | 无互斥 | 牲口 `+50%`、领袖免死 1 次、变异巨企产贸易 |
+| 可塑基因（trait_malleable_genes） | `6` / `可塑基因`类 | 互斥 `adaptive_mutations` | 演化猎手独立自动改造母特质 |
+| 可塑利爪（trait_malleable_minerals） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | 矿工 `+5% → +10%`（文本误写 `15%`） |
+| 可塑绝缘（trait_malleable_energy） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | 电工 `+5% → +10%` |
+| 可塑犁肢（trait_malleable_food） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | 农夫 `+5% → +10%` |
+| 可塑皮质（trait_malleable_research） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | 研究员 `+5% → +10%` |
+| 可塑感觉器官（trait_malleable_unity） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | 官僚 `+5% → +10%` |
+| 可塑胼胝（trait_malleable_forge） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | **冶炼与工匠 `+5% → +10%`** |
+| 可塑信息素（trait_malleable_trade） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | 商人 `+5% → +10%` |
+| 可塑共鸣（trait_malleable_ameneties） | `0` / `可塑基因`类 | `可塑基因`类 子特质 | 演艺/影响岗 `+5% → +10%` |
+| 适应变异（trait_adaptive_mutations） | `0` / `变异`类 | 互斥 `荒野`, `malleable_genes` | `0` 费 `0` 槽变异自动改造母特质 |
+| 适应利爪（trait_adaptive_minerals） | `0` / `变异`类 | `变异`类 子特质 | 矿工 |
+| 适应绝缘（trait_adaptive_energy） | `0` / `变异`类 | `变异`类 子特质 | 电工 |
+| 适应犁肢（trait_adaptive_food） | `0` / `变异`类 | `变异`类 子特质 | 农夫 |
+| 适应皮层（trait_adaptive_research） | `0` / `变异`类 | `变异`类 子特质 | 研究员 |
+| 适应感觉器官（trait_adaptive_unity） | `0` / `变异`类 | `变异`类 子特质 | 官僚 |
+| 适应胼胝（trait_adaptive_forge） | `0` / `变异`类 | `变异`类 子特质 | **冶炼与工匠** |
+| 适应信息素（trait_adaptive_trade） | `0` / `变异`类 | `变异`类 子特质 | 商人 |
+| 适应共鸣（trait_adaptive_amenities） | `0` / `变异`类 | `变异`类 子特质 | 演艺/影响岗 |
+| 荒野（trait_wilderness） | `0` / `默认` | 互斥孵化/迁徙/自动改造等 7 项 | 禁用人工星球宜居（`-200%`） |
+
+##### `15_extreme_frontiers`（1）、`15_strange_worlds`（3）、`15_unplugged`（10）、`16_infernals`（6）、`17_shroud`（7）、`18_nomads`（8）、`19_forceofwill`（6）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码位置 |
+| --- | --- | --- | --- |
+| 黏液体（trait_slimeborn） | `0` / 生物 | 不可随机 | 逻辑增速 `+10%`、人口维护 `-10%` |
+| 内在之暗（trait_inner_darkness） | `0` / 继承/隐式 | 不可随机 | 物理 `+15%`、寿命 `-20`、增速与组装 `-20%`、领袖权重 `-5%` |
+| 吉列伯突变（trait_geleboric_mutations） | `0` / 继承/隐式 | 不可随机 | 寿命 `-20%`、增速 `-20%`、幸福 `-10%`、社会 `+25%`、领袖权重 `-5%` |
+| 灵能突触（trait_psionic_ephapse） | `0` / 继承/隐式 | 不可随机 | 幸福 `+5%`、全岗 `+5%` |
+| 义体特种部队（trait_unplugged_cybernetic_positives_3） | `0` / 生物,石质 | 互斥 `nascent_stage` | 陆军 `+75%`、增速 `-20%`、士兵 `+15%` |
+| 义体突击队（trait_unplugged_cybernetic_positives_2） | `0` / 生物,石质 | 互斥 `nascent_stage` | 陆军 `+50%`、增速 `-10%`、士兵 `+10%` |
+| 义体士兵（trait_unplugged_cybernetic_positives_1） | `0` / 生物,石质 | 互斥 `nascent_stage` | 陆军 `+25%`、士兵 `+5%` |
+| 脱网（trait_unplugged_cybernetic_negatives_3） | `0` / 生物,石质 | 不可随机 | 舒适需求 `+1`、寿命 `-20`、领袖权重 `-5%` |
+| 断网（trait_unplugged_cybernetic_negatives_2） | `0` / 生物,石质 | 不可随机 | 舒适需求 `+1` |
+| 故障（trait_unplugged_cybernetic_negatives_1） | `0` / 生物,石质 | 不可随机 | 舒适需求 `+1` |
+| 去义体化（trait_unplugged_decyberized） | `0` / 生物,石质 | 不可随机 | 社会 `+10%`、官僚 `+10%`、幸福 `+5%`、吸引 `+20%` |
+| 神经镇定（trait_unplugged_neurocalmed） | `0` / 生物,石质 | 不可随机 | 物种规模 `-5%`、吸引 `+15%` |
+| 神经元专家（trait_unplugged_neurosavant） | `0` / 生物,石质 | 不可随机 | 权重 `+15%`、负面 `-1`、经验 `+10%` |
+| 再生优化（trait_unplugged_regenoptimized） | `0` / 生物,石质 | 不可随机 | 宜居 `+10%`、逻辑增速 `+10%` |
+| 嗜热者（trait_infernal） | `0` / 生物,未开智 | 互斥`石质`、`有机` | 合金维护 `0.25`、寿命 `+10`、火山 `+20%` 与下限 `50%`、寒冷 `-30%` |
+| 坚不可摧的决心（trait_unbreakable_resolve） | `2` / 生物,石质 | 无互斥 | 非奴隶每 `100` 人口 `+0.2` 稳定（上限 `+15`） |
+| 护壳矿渣（trait_shell_slag） | `2` / 生物 | 互斥 `入侵物种`, `drake_scaled`；限 `INF` | 每 `100` 人口产 `0.005` 活体金属 |
+| 组装矿渣（trait_robot_assembly_slag） | `2` / 机器人,机械 | 无互斥 | 每 `100` 人口产 `0.005` 活体金属 |
+| 引导熔岩碎屑（trait_pyroclastic） | `1` / 生物 | 互斥繁育类 11 项 | 火山星球 `+10%` 逻辑增速 |
+| 熔炉社区（trait_crucible_community） | `1` / 生物 | 无互斥 | 每 `100` 人口 `+0.25` 法令基金 |
+| 封罐（trait_tankbound） | `0` / 继承/隐式 | 互斥 `纤弱`, `hollow_bones`, `光适应` | 维护 `-50%`、舒适 `+50%`、增速 `-25%`、禁劳工/陆军 |
+| 诡秘直觉（trait_uncanny_intuition） | `3` / 生物,石质 | `灵能` | 领袖权重 `+15%`、内阁技能 `+2` |
+| 颅脑增生（trait_cranial_hypertrophy） | `2` / 生物,石质 | 互斥 `聪慧`, `cranial_megatrophy` | 研究 `+15%`、劳工/简单 `-10%` |
+| 颅脑极增生（trait_cranial_megatrophy） | `4` / 生物,石质 | 互斥 `聪慧`, `cranial_hypertrophy` | 研究 `+25%`、劳工/简单 `-20%` |
+| 幻景萦绕（trait_haunting_visions） | `-2` / 生物,石质 | `灵能` | 专家/复杂 `-10%`、统治者 `-10%` |
+| 失明（trait_blindness） | `0` / 继承/隐式 | 不可随机 | 幸福 `+10%`、官僚 `+25%`、全岗 `-50%` |
+| 受印（trait_marked） | `0` / 继承/隐式 | 不可随机 | 陆军血 `-6%`、士气伤 `+6%`、产凝聚 |
+| 光适应（trait_photoadaptive） | `2` / 生物,石质 | 互斥 `纤弱`, `hollow_bones`, `封罐` | 寿命 `+10`、恒星方舟触发产出加成、领袖权重 `+5%` |
+| 太阳能（trait_solar_cells） | `2` / 机械,机器人 | 互斥 `robot_delicate_frames` | 寿命 `+10`、机械恒星方舟触发加成 |
+| 递归学习者（trait_recursive_learners） | `1` / 生物,石质 | 互斥天生 3 系科研 | 每方舟区划 `+1.25%`（上限 `+25%`）研究/冶炼/工匠/采集/工程/士兵 |
+| 结构感知（trait_structural_awareness） | `1` / 机械,机器人 | 互斥机械核心 3 系科研 | 机械版递归学习者（按区划最高 `+25%`） |
+| 人船一体（trait_interconnected） | `2` / 机械,机器人 | 互斥 `double_jointed`, `emotion_emulators`, `defence_drones` | 按方舟同类人口数缩放加成与舒适减免 |
+| 掠夺者（trait_reavers） | `2` / 生物,石质,机器人 | 互斥 `魅力非凡`, `恐地症` | 商人 `+5%` |
+| 战斗同步（trait_defence_drones） | `1` / 机械,机器人 | 互斥 `robot_bulky`, `人船一体` | 工程师 `+7%`、能量维护 `+5%` |
+| 恐地症（trait_terraphobic） | `-1` / 全可玩原型 | 互斥 `剥夺者`, `善于适应`, `extremely_adaptive` | 陆军血 `-35%`；仅天然星球 `-15%` 产出与 `+15%` 舒适 |
+| 冗余模块（trait_redundant_module） | `0` / 机械,机器人 | 失落造主初始锁 | 复杂/简单子个体 `+5%` 偏离度、奴隶价 `-250` 贸易（`4.6.1` 实装补齐） |
+| 修复的模块：防御系统（trait_restored_module_military） | `0` / 机械,机器人 | 失落造主先驱者 2 选 1 | 冶炼 `+10%`、士兵 `+10%`、司令初始 `+1` |
+| 修复的模块：研究多核（trait_restored_module_research） | `0` / 机械,机器人 | 失落造主先驱者 2 选 1 | 研究员 `+5%`、电工 `+15%` |
+| 修复的模块：递归AI（trait_restored_module_learning） | `0` / 机械,机器人 | 失落造主先驱者 2 选 1 | 随殖民年数复杂子个体最高 `+7.5%` |
+| 修复的模块：管理矩阵（trait_restored_module_admin） | `0` / 机械,机器人 | 失落造主先驱者 2 选 1 | 机械维护 `-15%`、官僚 `+10%` |
+
+#### `15_extreme_frontiers`（1）、`15_strange_worlds`（3）、`15_unplugged`（10）、`16_infernals`（6）、`17_shroud`（7）、`18_nomads`（8）、`19_forceofwill`（6）（续表 2：第 41–41 项／共 41 项）
+
+| 特质（中文名 / 脚本 ID） | 费用 / 原型 | 互斥 / 限制 | 核心效果与源码位置 |
+| --- | --- | --- | --- |
+| 修复的模块：反应护盾（trait_restored_module_environment） | `0` / 机械,机器人 | 失落造主先驱者 2 选 1 | 宜居下限 `+10%`、舒适 `-15%` |
+
+#### Wiki 补遗：机械星神兽双轨特质、游牧隐藏曲线与 Wiki 勘误汇总
+
+依据 Stellaris Wiki（`Biological_traits`（https://stellaris.paradoxwikis.com/Biological_traits）、`Machine_traits`（https://stellaris.paradoxwikis.com/Machine_traits））与本地 、 实装核对：
+
+1. **机械星神兽特质解锁条件与“机械 `3` 费 vs 义体 `2` 费”双轨制**：须为未走灵能飞升的合成/机械帝国，或已点出《整合解剖学》（`tr_cybernetics_integrated_anatomy` / `tr_cybernetics_assimilator_integrated_anatomy`）的义体帝国，且已研发《量子神经链接》（`tech_neuro_quantum_links`）、《二进制内驱程序》（`tech_binary_motivators`）或《人造人格矩阵》（`tech_synthetic_leaders`）；首次击杀机械星神兽后解锁永久研究选项《星神兽科技创生》（`tech_leviathan_techgenesis`）及对应部位特质：
+
+| 星神兽来源（中文名） | 机械 / 合成版（`3` 费） | 义体版（`2` 费） | 精确修正对比与源码位置 |
+| --- | --- | --- | --- |
+| 《远古无畏》 | `trait_robot_ancient_dreadnought` | `trait_cyborg_ancient_dreadnought` | 两版均为陆军伤害 `+500%`、冶金师岗效 `+15%` |
+| 《神秘堡垒》 | `trait_robot_enigmatic_fortress` | `trait_cyborg_enigmatic_fortress` | 两版均为人口舒适度消耗 `-50%` |
+| 《无限球体》 | `trait_robot_infinity_sphere` | `trait_cyborg_infinity_sphere` | 两版均为研究员岗效 `+25%` |
+| 《拾荒机器》 | `trait_robot_scavenger_bot` | `trait_cyborg_scavenger_bot` | **差异项**：机械版为行星人口组装速度 **`+50%`**，义体版为逻辑人口增长速度 **`+100%`**（`:1356-1382`） |
+
+2. **游牧物种特质隐藏分段公式与低人口反噬陷阱**：
+   - **《光适应》（`trait_photoadaptive`）与《太阳能》（`trait_solar_cells`）**：在含黑洞星系赋予物理学家岗效 `+15%`，在含 M 型恒星或 M 型红巨星星系赋予工程师岗效 `+15%`；同时按所在星系恒星光度修正劳工与简单子个体岗效——脉冲星/中子星 `+15%`、B/A/F/星界恒星 `+10%`、G/K 恒星 `+5%`、M 型恒星 `-5%`、T 型褐矮星/黑洞/原恒星 `-15%`（总上下限 `[-15%, +15%]`）。
+   - **《人船一体》（`trait_interconnected`）低人口维护反噬（纠偏 Wiki `Machine_traits` 遗漏）**：Wiki 仅写“每 `400` 同特质人口 `-1%` 机器人维护、每 `1000` 人口 `-1%` 舒适消耗”，但源码  对维护项设有 **`base = -3500`（范围 `[-5, +15]`）**——当方舟上携带该特质人口**少于 `3500`** 时，机器人维护实为**惩罚**（低至 `+5%` 维护），`3500` 人口归零，满 `9500` 人口方达 `-15%` 维护上限（舒适减免无负基数，满 `10000` 人口封顶 `-10%`）。
+   - **《战斗同步》（`trait_defence_drones`）与《掠夺者》（`trait_reavers`）**：《战斗同步》在交战或天灾期间每 `100` 携带人口额外为人工殖民地提供 `+0.1` 稳定度（上限 `+15`）；《掠夺者》除商人岗效 `+5%` 外，令非亲外主义、非和平主义帝国新招募的指挥官初始自带《掠夺者》（`leader_trait_plunderer`）领袖特质（`nomads_1_l_simp_chinese.yml:4913`）。
+3. **Wiki 特质页面数值勘误与事件特质补遗**：
+   - **《恐地症》（`trait_terraphobic`）**：Wiki `Biological_traits` 与 `Machine_traits` 均误写为“陆军伤害 `-35%`”，本地脚本实装为 **`army_health = -0.35`（陆军生命值 `-35%`）**。
+   - **《抑制》（`trait_robot_suppressed`）**：Wiki `Machine_traits` 误标为 `1` 费且漏写平民/维护子个体减益，本地脚本实装为 **`3` 费** 且含平民与维护子个体岗效 `-85%`。
+   - **《剧毒》（`trait_noxious`）与《重生》（`trait_cetanas_prisoner`）**：《剧毒》实装 `1` 费，每 `100` 非剧毒人口给剧毒人口 `+2%` 幸福（上限 `+40%`）并压制同球非剧毒人口幸福；《重生》（`trait_cetanas_prisoner`，Wiki `Machine_traits` 列于事件特质 `Reawakened`）由遗珍《塞塔娜之心》（`r_cetanas_heart`）生成人口附带，`0` 费、岗位效率 `-15%`，仅能通过同化并入主模板移除。
+
+---
+
+### 八、权威信源索引
+
+- **本地游戏脚本（`Corona Borealis v4.6.1`）**：、 & 、（全 46 个文件）、 & 、 & 、。
+- **官方日志与开发日记**：Patch 4.6（https://stellaris.paradoxwikis.com/Patch_4.6）、Patch 4.6.X（https://stellaris.paradoxwikis.com/Patch_4.6.X）、Patch 4.5.X（https://stellaris.paradoxwikis.com/Patch_4.5.X）、Paradox 官方开发日志 #442（Steam 公告（https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852989373）、17173 中文译文（https://news.17173.com/content/11282026/073612983.shtml））。
+- **外部百科（已标注滞后项）**：Species_traits（https://stellaris.paradoxwikis.com/Species_traits）（滞后 `4.5`）、Biological_traits（https://stellaris.paradoxwikis.com/Biological_traits）、Machine_traits（https://stellaris.paradoxwikis.com/Machine_traits）。
+- **4.6 EN / CN 社区实测参考**：GamerOfPassion Trait Tier List (4.6)（https://gamerofpassion.com/stellaris-trait-tier-list/）、Reddit `r/Stellaris`（`1txvvih`, `1rpgkwd`, `1ppmni4`）、百度贴吧 `stellaris吧`（`tid=11241760280`, `tid=11230876620`）。
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[02 · 国策与特质](<#02 · 国民理念与物种特质>) ｜ 上一章：[02.1 · 国策全维度解析](<#02.1 · 国策全维度机制解析与 S–D 强度梯度>)
+
+{{||群星知识库/页脚反向链接}}

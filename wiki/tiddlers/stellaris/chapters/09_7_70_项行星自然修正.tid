@@ -1,0 +1,105 @@
+caption: 09.7 · 70 项行星自然修正
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 09_百科_博物标本风暴地貌地面战谍报与AI性格.md
+stellaris-anchor: 09_planet_mod
+stellaris-kind: chapter
+stellaris-order: 09.7
+stellaris-version: 4.6.1
+stellaris-vol: 09
+tags: [[09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 09.7 · 全 70 项行星自然修正效果全表
+type: text/markdown
+
+> **所属分卷**：[09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/09_百科_博物标本风暴地貌地面战谍报与AI性格.md`（第 `7/7` 章，原节标题：七、全 70 项行星自然修正（Planet Modifiers）效果全表）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[09 · 标本风暴地貌谍报](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>) ｜ 上一章：[09.6 · 38 类恒星系修正](<#09.6 · 全 38 类恒星系与环境战局修正表>)
+
+## 七、全 70 项行星自然修正（Planet Modifiers）效果全表
+
+### 全行星自然修正参数全表（共 70 项）
+
+| 行星修正（ID） | 静态修正键名 | 基础生成权重 | 实装数值修正（Habitability / Jobs / Districts） |
+| --- | --- | --- | --- |
+| 丰富的地热活动（pm_abundant_geothermal_activity） | abundant_geothermal_activity | 条件生成 | planet_technician_engineering_research_produces_add=1；district_generator_max_add=4 |
+| 古代自动化技术（pm_ancient_automation） | ancient_automation | 条件生成 | 无额外数值修正 |
+| 古代工厂（pm_ancient_factory） | ancient_factory | 条件生成 | 无额外数值修正 |
+| 古代铸造星球（pm_ancient_forgeworld） | ancient_forgeworld | 条件生成 | 无额外数值修正 |
+| 古代轨道武器（pm_ancient_weapon） | ancient_weapon | 条件生成 | 无额外数值修正 |
+| 电弧熔炉：赤道环带（pm_arc_furnace_1） | orbital_arc_furnace_1_mod | 条件生成 | station_gatherers_produces_mult=0.25 |
+| 电弧熔炉：钻井泵机（pm_arc_furnace_2） | orbital_arc_furnace_2_mod | 条件生成 | station_gatherers_produces_mult=0.50 |
+| 电弧熔炉：超深钻提取（pm_arc_furnace_3） | orbital_arc_furnace_3_mod | 条件生成 | station_gatherers_produces_mult=0.75 |
+| 电弧熔炉（pm_arc_furnace_4） | orbital_arc_furnace_4_mod | 条件生成 | station_gatherers_produces_mult=1.00 |
+| 小行星带（pm_asteroid_belt） | asteroid_belt | 条件生成 | planet_miners_engineering_research_produces_add=1；district_mining_max_add=4 |
+| 小行星撞击（pm_asteroid_impacts） | asteroid_impacts | 条件生成 | pop_environment_tolerance=-0.05；planet_jobs_minerals_produces_mult=0.05；district_mining_max_add=2 |
+| 催情大气（pm_atmospheric_aphrodisiac） | atmospheric_aphrodisiac | 条件生成 | pop_environment_tolerance=0.05；logistic_growth_mult=0.1；pop_government_ethic_attraction=-0.20 |
+| 致幻大气（pm_atmospheric_hallucinogen） | atmospheric_hallucinogen | 条件生成 | biological_pop_happiness=0.05；lithoid_pop_happiness=0.05；planet_jobs_physics_research_produces_mult=0.10；planet_jobs_worker_produces_mult=-0.05 |
+| 苍茫大地（pm_bleak） | bleak_planet | 条件生成 | pop_environment_tolerance=-0.1；planet_farmers_food_produces_add=-1；district_farming_max_add=-4 |
+| 四象示灾（pm_calamitous_quartile） | calamitous_quartile | 条件生成 | planet_stability_mult=-0.13；planet_jobs_unity_produces_mult=-0.25 |
+| 碳星球（pm_carbon_world） | carbon_world | 条件生成 | 无额外数值修正 |
+| 气殒星核（pm_chthonian_planet） | chthonian_planet | 条件生成 | 无额外数值修正 |
+| 闹事的动物（pm_dangerous_wildlife） | dangerous_wildlife | 条件生成 | pop_environment_tolerance=-0.10；pop_happiness=-0.05；planet_jobs_society_research_produces_mult=0.20 |
+| 温顺生物群（pm_docile_fauna） | docile_fauna | 条件生成 | pop_environment_tolerance=0.1；pop_happiness=0.05；planet_jobs_society_research_produces_mult=0.25 |
+| 戴森云：阵列（pm_dyson_swarm_1） | dyson_swarm_1_mod | 条件生成 | station_gatherers_produces_mult=5；station_researchers_produces_mult=5 |
+| 戴森云：星座（pm_dyson_swarm_2） | dyson_swarm_2_mod | 条件生成 | station_gatherers_produces_mult=15；station_researchers_produces_mult=15 |
+| 戴森云（pm_dyson_swarm_3） | dyson_swarm_3_mod | 条件生成 | station_gatherers_produces_mult=30；station_researchers_produces_mult=30 |
+| 卫星繁多（pm_extensive_moon_system） | extensive_moon_system | 条件生成 | 无额外数值修正 |
+| 三星开泰（pm_favorable_trine） | favorable_trine | 条件生成 | planet_stability_mult=0.13；planet_jobs_unity_produces_mult=0.13 |
+| 地热冶金（pm_geothermic_metallurgy） | geothermic_metallurgy | 条件生成 | planet_miners_alloys_produces_add=1 |
+| 资源枯竭（pm_harvested_resources_mining） | harvested_resources_mining | 条件生成 | station_gatherers_produces_mult=-0.75 |
+| 变幻莫测的天气（pm_hazardous_weather） | hazardous_weather | 条件生成 | pop_environment_tolerance=-0.10；pop_happiness=-0.05；planet_jobs_energy_produces_mult=0.20；district_generator_max_add=4 |
+| 高重力（pm_high_gravity） | high_gravity | 条件生成 | planet_structures_cost_mult=0.1；pop_environment_tolerance=-0.05；planet_max_districts_add=2 |
+| 超级生态系统（pm_hyper_ecosystem） | hyper_ecosystem | 条件生成 | planet_farmers_food_produces_add=2；planet_pops_organics_food_upkeep_mult=-2；planet_building_build_speed_mult=-0.5；planet_jobs_minerals_produces_mult=-0.3 |
+| 高传染性病毒（pm_hypertransmissible_virus） | hypertransmissible_virus | 条件生成 | planet_jobs_produces_mult=-0.13；logistic_growth_mult=-0.13；pop_happiness=-0.13；planet_resettlement_unemployed_destination_mult=-1；planet_resettlement_unemployed_mult=-1 |
+| 高传染性病毒（pm_hypertransmissible_virus_gestalt） | hypertransmissible_virus_gestalt | 条件生成 | planet_jobs_produces_mult=-0.13；logistic_growth_mult=-0.13；planet_stability_add=-0.07；planet_resettlement_unemployed_destination_mult=-1；planet_resettlement_unemployed_mult=-1 |
+| 低重力（pm_low_gravity） | low_gravity | 条件生成 | planet_structures_cost_mult=-0.1；pop_environment_tolerance=-0.05 |
+| 郁郁葱葱（pm_lush） | lush_planet | 条件生成 | pop_environment_tolerance=0.10；planet_jobs_food_produces_mult=0.20；district_farming_max_add=4 |
+| 低品矿物（pm_mineral_poor） | mineral_poor | 条件生成 | planet_jobs_minerals_produces_mult=-0.25；district_mining_max_add=-3 |
+| 高品质矿物（pm_mineral_rich） | mineral_rich | 条件生成 | planet_jobs_minerals_produces_mult=0.15；district_mining_max_add=4 |
+| 航行（pm_mobile） | mobile | - | planet_jobs_unity_produces_mult=0.75；planet_jobs_physics_research_produces_mult=0.75；planet_jobs_society_research_produces_mult=0.75；planet_jobs_engineering_research_produces_mult=0.75；planet_jobs_energy_produces_mult=-0.75；planet_jobs_minerals_produces_mult=-0.75；等共10项 |
+| 自然景观（pm_natural_beauty） | natural_beauty | 条件生成 | pop_happiness=0.05；planet_resettlement_unemployed_destination_mult=0.25 |
+| 产品尖塔（pm_obsessional_directive） | obsessional_directive_mod | 条件生成 | 无额外数值修正 |
+| 黑曜石湖泊（pm_obsidian_lakes） | obsidian_lakes | 条件生成 | district_mining_max_add=2；planet_miners_rare_crystals_produces_add=0.2；planet_housing_mult=-0.1 |
+| 黑曜石湖泊（pm_obsidian_lakes_volcanic） | obsidian_lakes_volcanic | 条件生成 | district_mining_max_add=2；planet_miners_rare_crystals_produces_add=0.2；planet_housing_mult=-0.1 |
+
+#### 全行星自然修正参数全表（续表 2：第 41–70 项／共 70 项）
+
+| 行星修正（ID） | 静态修正键名 | 基础生成权重 | 实装数值修正（Habitability / Jobs / Districts） |
+| --- | --- | --- | --- |
+| 残骸场（pm_payback_debris_field） | payback_debris_field | 条件生成 | pop_environment_tolerance=-0.30；planet_structures_cost_mult=0.15；planet_structures_upkeep_mult=0.50 |
+| 耀眼光芒（pm_radiant_luminary） | radiant_luminary | 条件生成 | planet_jobs_energy_produces_mult=0.33 |
+| 丰富的菌群（pm_rich_mircoflora） | rich_mircoflora | 条件生成 | district_farming_max_add=4；planet_farmers_society_research_produces_add=1 |
+| 机器人劳工（pm_robot_workers） | robot_workers | 条件生成 | 无额外数值修正 |
+| 虚境之门（pm_shroud_portal） | shroud_portal | 条件生成 | pop_happiness=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
+| 虚境之门（pm_shroud_portal_gestalt） | shroud_portal_gestalt | 条件生成 | planet_jobs_unity_produces_mult=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
+| 虚境落穴（pm_shroudfall） | shroudfall | 条件生成 | planet_jobs_society_research_produces_mult=-0.15；planet_researchers_upkeep_mult=0.15 |
+| 停泊（pm_stationary） | stationary | - | planet_jobs_energy_produces_mult=0.75；planet_jobs_minerals_produces_mult=0.75；planet_jobs_food_produces_mult=0.75；planet_jobs_consumer_goods_produces_mult=0.75；planet_jobs_alloys_produces_mult=0.75；planet_jobs_trade_produces_mult=0.75；等共10项 |
+| 平流层喷口（pm_stratovents） | stratovents | 条件生成 | planet_jobs_society_research_produces_mult=0.05；planet_jobs_engineering_research_produces_mult=0.05 |
+| 强力磁场（pm_strong_magnetic_field） | strong_magnetic_field | 条件生成 | planet_technician_physics_research_produces_add=1；district_generator_max_add=4 |
+| 地底野生动物（pm_subterranean_wildlife） | subterranean_wildlife | 条件生成 | planet_max_districts_add=2；planet_structures_upkeep_mult=0.2；planet_miners_society_research_produces_add=1；district_mining_max_add=4 |
+| 潮汐锁定（pm_tidal_locked） | tidal_locked | 条件生成 | planet_max_districts_mult=-0.30；district_farming_max_add=-3 |
+| 泰坦巨兽（pm_titanic_life） | titanic_life | 条件生成 | planet_jobs_society_research_produces_mult=0.25 |
+| 超品矿物（pm_ultra_rich） | ultra_rich | 条件生成 | planet_jobs_minerals_produces_mult=0.25；district_mining_max_add=8 |
+| 未校准的护盾投射器（pm_unaligned_shields） | checklist_unaligned_shields | 条件生成 | ship_shield_mult=-0.50；ship_shield_regen_mult=-0.50 |
+| 战场回收（pm_unplugged_battlefield） | unplugged_battlefield | 条件生成 | pop_amenities_usage_mult=-0.5 |
+| 不稳定的构造（pm_unstable_tectonics） | unstable_tectonics | 条件生成 | pop_environment_tolerance=-0.10；pop_happiness=-0.05；planet_jobs_engineering_research_produces_mult=0.20 |
+| 小行星带（pm_volcanic_asteroid_belt） | volcanic_asteroid_belt | 条件生成 | planet_miners_engineering_research_produces_add=1；district_mining_max_add=4 |
+| 小行星撞击（pm_volcanic_asteroid_impacts） | volcanic_asteroid_impacts | 条件生成 | pop_environment_tolerance=-0.05；planet_jobs_minerals_produces_mult=0.05；district_mining_max_add=2 |
+| 极端生存体（pm_volcanic_critters） | volcanic_critters | 条件生成 | planet_jobs_society_research_produces_mult=0.25 |
+| 晶体湖（pm_volcanic_crystal_lake） | volcanic_crystal_lake | 条件生成 | planet_jobs_rare_crystals_produces_mult=0.20；planet_miners_rare_crystals_produces_add=0.02 |
+| 中空行星（pm_volcanic_hollow_planet） | volcanic_hollow_planet | 条件生成 | district_mining_max_add=2；district_polytechnic_max_add=2 |
+| 熔岩瀑布（pm_volcanic_lavafall） | volcanic_lavafall | 条件生成 | planet_miners_alloys_produces_add=0.2；district_mining_max_add=1 |
+| 低品矿物（pm_volcanic_mineral_poor） | volcanic_mineral_poor | 条件生成 | planet_jobs_minerals_produces_mult=-0.25；district_mining_max_add=-3 |
+| 高品质矿物（pm_volcanic_mineral_rich） | volcanic_mineral_rich | 条件生成 | planet_jobs_minerals_produces_mult=0.15；district_mining_max_add=4 |
+| 地底野生动物（pm_volcanic_subterranean） | volcanic_subterranean | 条件生成 | planet_max_districts_add=2；planet_structures_upkeep_mult=0.2；planet_miners_society_research_produces_add=1；district_mining_max_add=4 |
+| 超品矿物（pm_volcanic_ultra_rich） | volcanic_ultra_rich | 条件生成 | planet_jobs_minerals_produces_mult=0.25；district_mining_max_add=8 |
+| 暗淡光芒（pm_waning_luminary） | waning_luminary | 条件生成 | planet_jobs_energy_produces_mult=-0.33 |
+| 弱磁场（pm_weak_magnetic_field） | weak_magnetic_field | 条件生成 | pop_environment_tolerance=-0.05；logistic_growth_mult=-0.05；planet_jobs_physics_research_produces_mult=0.10 |
+| 狂野之风（pm_wild_storms） | wild_storms | 条件生成 | pop_environment_tolerance=-0.05；pop_happiness=-0.05；planet_jobs_physics_research_produces_mult=0.20 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[09 · 标本风暴地貌谍报](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>) ｜ 上一章：[09.6 · 38 类恒星系修正](<#09.6 · 全 38 类恒星系与环境战局修正表>)
+
+{{||群星知识库/页脚反向链接}}

@@ -1,0 +1,65 @@
+created: 20261212164756000
+modified: 20261212164756000
+stellaris-kind: template
+stellaris-version: 4.6.1
+tags: $:/tags/Stylesheet 群星模板
+title: 群星知识库/样式表
+type: text/css
+
+/* Scoped responsive styling for Stellaris v4.6.1 knowledge base */
+.markdown {
+  overflow-x: auto;
+}
+.markdown table {
+  border-collapse: collapse;
+  width: auto;
+  min-width: 100%;
+  font-size: 0.92em;
+}
+.markdown th,
+.markdown td {
+  padding: 5px 8px;
+  vertical-align: top;
+}
+.markdown img,
+.stellaris-diagram-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.6em auto;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+.stellaris-meta {
+  border-left: 4px solid #3b82f6;
+  padding: 8px 12px;
+  margin: 0.6em 0 1em 0;
+  background: rgba(59, 130, 246, 0.06);
+  border-radius: 0 6px 6px 0;
+}
+.stellaris-nav {
+  padding: 6px 10px;
+  margin: 0.6em 0;
+  background: rgba(128, 128, 128, 0.08);
+  border-radius: 6px;
+  font-size: 0.93em;
+}
+.stellaris-backlinks {
+  margin-top: 1.2em;
+  font-size: 0.92em;
+}
+.stellaris-pill {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.10);
+}
+.stellaris-expand-bar {
+  margin: 0.8em 0;
+}
+.stellaris-expand-bar button {
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}

@@ -1,0 +1,772 @@
+caption: 11.1 · 652 武器原始数值
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md
+stellaris-anchor: 11_weapons
+stellaris-kind: chapter
+stellaris-order: 11.1
+stellaris-version: 4.6.1
+stellaris-vol: 11
+tags: [[11 · 全实体数值计算明细：武器、舰船与甲盾组件]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 11.1 · 全武器与舰载机原始数值表（共 652 项）
+type: text/markdown
+
+> **所属分卷**：[11 · 全实体数值计算明细：武器、舰船与甲盾组件](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md`（第 `1/5` 章，原节标题：一、全武器与舰载机原始数值表（共 652 项））
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[11 · 武器舰船甲盾明细](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ 下一章：[11.2 · 320 舰船尺寸数值](<#11.2 · 全舰船尺寸原始数值表（共 320 项）>)
+
+## 一、全武器与舰载机原始数值表（共 652 项）
+
+### 常规动能／能量／直伤槽位（S / M / L）（共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 酸爆棘刺炮（ACIDSTORM_THORN_CANNON_LARGE） | large/instant/space_fauna_mutation | 伤33–68｜期1.3天｜DPS 33.02｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.6｜tech_autocannons_3 |
+| 先进骨片轨道炮（ADVANCED_SHARD_RAIL_ACCELERATOR_LARGE） | large/instant/space_fauna_mutation | 伤30–88｜期3.6天｜DPS 12.29｜程45–75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.5｜tech_mass_drivers_4 |
+| 远古坍缩光线（ANCIENT_COLLAPSER_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤28.8–75｜期5天｜DPS 9.34｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电0｜粮1 矿1 小遗珍9｜tech_archaeo_lasers |
+| 远古碎盾炮（ANCIENT_FRAGMENTOR_ARTILLERY_LARGE） | large/instant/space_fauna_mutation | 伤186–520｜期9.4天｜DPS 28.16｜程45–100 | 命75% 追10%｜盾×2.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍18｜tech_archaeo_mass_accelerator |
+| 远古骨片巨炮组（ANCIENT_MACRO_SHARD_BATTERIES_LARGE） | large/instant/space_fauna_mutation | 伤26.5–78｜期3.6天｜DPS 7.26｜程75 | 命50% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍9｜tech_archaeo_mass_drivers |
+| 远古投网器（ANCIENT_WEB_SLINGER_LARGE） | large/point_defence/space_fauna_mutation | 伤5–10｜期0.25天｜DPS 22.5｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1 小遗珍12.6｜tech_archaeo_point_defence |
+| 针刺火炮（BARB_ARTILLERY_LARGE） | large/point_defence/space_fauna_mutation | 伤4–8｜期0.25天｜DPS 18｜程30 | 命75% 追70%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_3 |
+| 针刺炮组（BARB_BATTERIES_LARGE） | large/point_defence/space_fauna_mutation | 伤2–4｜期0.25天｜DPS 9｜程30 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_1 |
+| 针刺加农炮（BARB_CANNONS_LARGE） | large/point_defence/space_fauna_mutation | 伤3–6｜期0.25天｜DPS 13.5｜程30 | 命75% 追60%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_2 |
+| 屏障啐炮（BARRIER_SPITTER_GUN_LARGE） | large/point_defence/space_fauna_mutation | 伤3–6｜期0.25天｜DPS 13.5｜程30 | 命75% 追20%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_2 |
+| 生物线圈骨片炮（BIO_COIL_SHARD_ACCELERATOR_LARGE） | large/instant/space_fauna_mutation | 伤18–53｜期3.6天｜DPS 7.4｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_2 |
+| 生物分解器（BIO_DISINTEGRATOR_LARGE） | large/instant/space_fauna_mutation | 伤50–123｜期4.25天｜DPS 18.32｜程50 | 命90% 追30%｜盾×0.25 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0.1 | 电0｜粮1 矿1 稀有水晶0.8｜tech_extradimensional_weapon_1 |
+| 几丁质火炮（BIO_KINETIC_ARTILLERY_1） | large/instant/bioship | 伤120–360｜期10.65天｜DPS 16.9｜程45–96 | 命75% 追0%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-70｜合金220 易爆微粒2.4｜tech_kinetic_artillery_1 |
+| 几丁质巨炮（BIO_KINETIC_ARTILLERY_2） | large/instant/bioship | 伤156–468｜期10.65天｜DPS 21.97｜程45–96 | 命75% 追0%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-91｜合金333 易爆微粒3.5｜tech_kinetic_artillery_2 |
+| 生物等离子加速炮（BIO_PLASMA_ACCELERATOR_LARGE） | large/instant/space_fauna_mutation | 伤40–108｜期5.7天｜DPS 10.39｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气0.5｜tech_plasma_2 |
+| 生物等离子加农炮（BIO_PLASMA_CANNON_LARGE） | large/instant/space_fauna_mutation | 伤53–140｜期5.7天｜DPS 13.54｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气0.6｜tech_plasma_3 |
+| 生物等离子喷射炮（BIO_PLASMA_THROWER_LARGE） | large/instant/space_fauna_mutation | 伤30–83｜期5.7天｜DPS 7.93｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_plasma_1 |
+| 灵能生物闪电（BIO_PSIONIC_LIGHTNING） | large/instant/psionic_shroud | 伤1–139｜期4.5天｜DPS 15.56｜程70 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-70｜合金145 泽洛0.6｜tech_psionic_lightning |
+| 蓝眼光线（BLUE_EYE_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤20–53｜期5天｜DPS 6.57｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_2 |
+| 大型商队护航火炮（CARAVANEER_WEAPON_3） | large/instant/npc_or_fixed | 伤56–176｜期7.15天｜DPS 16.22｜程100 | 命100% 追30%｜盾×1 甲×1.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-46｜合金145 异星天然气1.6｜无 |
+| 几丁质巨炮（CHITIN_ARTILLERY_LARGE） | large/instant/space_fauna_mutation | 伤91–273｜期6.7天｜DPS 20.37｜程45–100 | 命75% 追15%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.8｜tech_kinetic_artillery_2 |
+| 几丁质火炮（CHITIN_BATTERY_LARGE） | large/instant/space_fauna_mutation | 伤70–210｜期6.7天｜DPS 15.67｜程100 | 命75% 追15%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.6｜tech_kinetic_artillery_1 |
+| 位面撕裂者（DIMENSIONAL_HORROR_LARGE_WEAPON） | large/instant/monster_npc | 伤250–1000｜期2.3天｜DPS 217.39｜程250 | 命80% 追75%｜盾×0.25 甲×1 船×1｜穿盾0% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 位面递归者（DIMENSIONAL_HORROR_MEDIUM_WEAPON） | large/instant/monster_npc | 伤100–400｜期2.15天｜DPS 93.02｜程250 | 命80% 追50%｜盾×0.25 甲×1 船×1｜穿盾0% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 龙息（DRAGON_WEAPON） | large/instant/monster_npc | 伤4948–12123｜期25.5天｜DPS 284.52｜程30–150 | 命85% 追0%｜盾×0.75 甲×2 船×2｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 龙息（DRAGON_WEAPON_ICE） | large/instant/monster_npc | 伤4948–12123｜期25.5天｜DPS 284.52｜程30–150 | 命85% 追0%｜盾×0.75 甲×2 船×2｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 我们的科学家完全搞不懂这些东西的原理。（ELDER_SPACE_WHALE_SPIKE） | large/instant/npc_or_fixed | 伤250–1000｜期2.3天｜DPS 217.39｜程250 | 命80% 追75%｜盾×0.25 甲×1 船×1｜穿盾0% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 能量虹吸（ENERGY_SIPHON_LARGE） | large/instant/space_fauna_mutation | 伤20–52｜期5天｜DPS 7.2｜程80 | 命100% 追15%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_space_whale_weapon_1 |
+| 雷霆射流（FOCUSED_LIGHTNING_EMITTER_LARGE） | large/instant/space_fauna_mutation | 伤2–390｜期10.1天｜DPS 19.41｜程100 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.8｜tech_arc_emitter_2 |
+| 伽马眼光线（GAMMA_EYE_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤43–115｜期5天｜DPS 14.22｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.6｜tech_lasers_5 |
+| 胃袋喷泉（GASTRIC_FOUNTAIN_LARGE） | large/instant/space_fauna_mutation | 伤300–750｜期11.4天｜DPS 41.45｜程45–180 | 命90% 追10%｜盾×0.75 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_unique_mutation_cutholoid |
+| 千兆级轰炮（GIGA_BOMBARD_LARGE） | large/instant/space_fauna_mutation | 伤182–520｜期9.4天｜DPS 28.01｜程45–100 | 命75% 追10%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.8｜tech_mass_accelerator_2 |
+| 守护者啐炮（GUARDIAN_SPITTER_GUN_LARGE） | large/point_defence/space_fauna_mutation | 伤4–8｜期0.25天｜DPS 18｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_3 |
+| 离子分子裂解炮（ION_MOLECULAR_DISRUPTOR_LARGE） | large/instant/space_fauna_mutation | 伤1–37｜期3.4天｜DPS 5.59｜程40 | 命100% 追35%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.5｜tech_disruptors_2 |
+| 动能火炮（KINETIC_ARTILLERY_1） | large/instant/standard | 伤150–450｜期7.15天｜DPS 31.47｜程45–120 | 命75% 追0%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-70｜合金220 易爆微粒2.4｜tech_kinetic_artillery_1 |
+| 先进动能火炮（KINETIC_ARTILLERY_2） | large/instant/standard | 伤195–585｜期7.15天｜DPS 40.91｜程45–120 | 命75% 追0%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-91｜合金333 易爆微粒3.5｜tech_kinetic_artillery_2 |
+| 大型远古穴蚀坍缩器（LARGE_ARCHAEO_BIO_LASER） | large/instant/archaeotech | 伤69–186｜期11.4天｜DPS 10.07｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电-60｜合金145 小遗珍50｜tech_archaeo_lasers |
+| 大型远古巨炮组（LARGE_ARCHAEO_KINETIC） | large/instant/archaeotech | 伤72–210｜期4.25天｜DPS 16.59｜程150 | 命50% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-51｜合金145 小遗珍50｜tech_archaeo_mass_drivers |
+| 大型远古穴蚀坍缩器（LARGE_ARCHAEO_LASER） | large/instant/archaeotech | 伤69–186｜期5.7天｜DPS 20.13｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电-60｜合金145 小遗珍50｜tech_archaeo_lasers |
+| 大型机关炮（LARGE_AUTOCANNON_1） | large/instant/standard | 伤48–96｜期1.7天｜DPS 36｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-66｜合金145｜tech_autocannons_1 |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 2：第 41–80 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 大型撕裂者机关炮（LARGE_AUTOCANNON_2） | large/instant/standard | 伤60–126｜期1.7天｜DPS 46.5｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-86｜合金145 易爆微粒1.6｜tech_autocannons_2 |
+| 大型烈焰风暴机关炮（LARGE_AUTOCANNON_3） | large/instant/standard | 伤78–162｜期1.7天｜DPS 60｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-112｜合金220 易爆微粒2.4｜tech_autocannons_3 |
+| 纳米机关炮（LARGE_AUTOCANNON_4） | large/instant/standard | 伤102–210｜期1.7天｜DPS 78｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-146｜合金333 纳米3.5｜tech_nanite_autocannon |
+| 大型远古骨片巨炮组（LARGE_BIO_ARCHAEO_KINETIC） | large/instant/archaeotech | 伤72–210｜期8.5天｜DPS 8.29｜程150 | 命50% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-51｜合金145 小遗珍50｜tech_archaeo_mass_drivers |
+| 大型刚毛炮（LARGE_BIO_AUTOCANNON_1） | large/instant/bioship | 伤48–96｜期3.4天｜DPS 18｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-66｜合金145｜tech_autocannons_1 |
+| 大型撕裂者刚毛炮（LARGE_BIO_AUTOCANNON_2） | large/instant/bioship | 伤60–126｜期3.4天｜DPS 23.25｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-86｜合金145 易爆微粒1.6｜tech_autocannons_2 |
+| 大型火风暴刚毛炮（LARGE_BIO_AUTOCANNON_3） | large/instant/bioship | 伤78–162｜期3.4天｜DPS 30｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-112｜合金220 易爆微粒2.4｜tech_autocannons_3 |
+| 大型纳米刚毛炮（LARGE_BIO_AUTOCANNON_4） | large/instant/bioship | 伤102–210｜期3.4天｜DPS 39｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-146｜合金333 纳米3.5｜tech_nanite_autocannon |
+| 大型骨片加速器（LARGE_BIO_MASS_DRIVER_1） | large/instant/bioship | 伤30–96｜期8.5天｜DPS 5.56｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金63｜tech_mass_drivers_1 |
+| 大型生物线圈骨片炮（LARGE_BIO_MASS_DRIVER_2） | large/instant/bioship | 伤42–126｜期8.5天｜DPS 7.41｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金95｜tech_mass_drivers_2 |
+| 大型骨片轨道炮（LARGE_BIO_MASS_DRIVER_3） | large/instant/bioship | 伤54–162｜期8.5天｜DPS 9.53｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-51｜合金145｜tech_mass_drivers_3 |
+| 大型先进骨片轨道炮（LARGE_BIO_MASS_DRIVER_4） | large/instant/bioship | 伤72–210｜期8.5天｜DPS 12.44｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-67｜合金145 易爆微粒1.6｜tech_mass_drivers_4 |
+| 大型晶片高斯炮（LARGE_BIO_MASS_DRIVER_5） | large/instant/bioship | 伤96–276｜期8.5天｜DPS 16.41｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-88｜合金220 易爆微粒2.4｜tech_mass_drivers_5 |
+| 大型生物等离子喷射炮（LARGE_BIO_PLASMA_1） | large/instant/bioship | 伤72–198｜期12.75天｜DPS 8.47｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-63｜合金145｜tech_plasma_1 |
+| 大型生物等离子加速炮（LARGE_BIO_PLASMA_2） | large/instant/bioship | 伤96–258｜期12.75天｜DPS 11.11｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-82｜合金145 异星天然气1.6｜tech_plasma_2 |
+| 大型生物等离子加农炮（LARGE_BIO_PLASMA_3） | large/instant/bioship | 伤126–336｜期12.75天｜DPS 14.49｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-107｜合金220 异星天然气2.4｜tech_plasma_3 |
+| 大型蓝光投射器（LARGE_BLUE_BIO_LASER） | large/instant/bioship | 伤48–126｜期11.4天｜DPS 6.87｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金95｜tech_lasers_2 |
+| 大型蓝激光（LARGE_BLUE_LASER） | large/instant/standard | 伤48–126｜期5.7天｜DPS 13.74｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金95｜tech_lasers_2 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_BLUE_ELITE_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_BLUE_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_GREEN_ELITE_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_GREEN_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_RED_ELITE_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_RED_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_YELLOW_ELITE_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型碎片发射器（LARGE_CRYSTAL_SHIP_YELLOW_LIGHTNING） | large/instant/monster_npc | 伤60–180｜期5.7天｜DPS 15.79｜程85 | 命75% 追5%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿172.8｜无 |
+| 大型物质分解器（LARGE_ED_WEAPON） | large/instant/critter_playable | 伤120–294｜期4.25天｜DPS 43.84｜程70 | 命90% 追5%｜盾×0.25 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0.05 | 电-80｜合金333 稀有水晶3.5｜tech_extradimensional_weapon_1 |
+| 大型伽马光投射器（LARGE_GAMMA_BIO_LASER） | large/instant/bioship | 伤102–276｜期11.4天｜DPS 14.92｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-88｜合金220 稀有水晶2.4｜tech_lasers_5 |
+| 大型伽马激光（LARGE_GAMMA_LASER） | large/instant/standard | 伤102–276｜期5.7天｜DPS 29.84｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-88｜合金220 稀有水晶2.4｜tech_lasers_5 |
+| 大型物质加速炮（LARGE_MASS_DRIVER_1） | large/instant/standard | 伤30–96｜期4.25天｜DPS 11.12｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金63｜tech_mass_drivers_1 |
+| 大型线圈炮（LARGE_MASS_DRIVER_2） | large/instant/standard | 伤42–126｜期4.25天｜DPS 14.82｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金95｜tech_mass_drivers_2 |
+| 大型磁轨炮（LARGE_MASS_DRIVER_3） | large/instant/standard | 伤54–162｜期4.25天｜DPS 19.06｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-51｜合金145｜tech_mass_drivers_3 |
+| 大型先进型磁轨炮（LARGE_MASS_DRIVER_4） | large/instant/standard | 伤72–210｜期4.25天｜DPS 24.88｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-67｜合金145 易爆微粒1.6｜tech_mass_drivers_4 |
+| 大型高斯炮（LARGE_MASS_DRIVER_5） | large/instant/standard | 伤96–276｜期4.25天｜DPS 32.82｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-88｜合金220 易爆微粒2.4｜tech_mass_drivers_5 |
+| 大型太虚光束（LARGE_NV_WEAPON） | large/instant/standard | 伤36–95｜期5.7天｜DPS 10.34｜程120 | 命90% 追5%｜盾×5 甲×0.25 船×0.25｜穿盾0% 穿甲0%｜体×0 | 电-26｜合金95｜无 |
+| 大型等离子发射器（LARGE_PLASMA_1） | large/instant/standard | 伤72–198｜期6.4天｜DPS 16.88｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-63｜合金145｜tech_plasma_1 |
+| 大型等离子加速炮（LARGE_PLASMA_2） | large/instant/standard | 伤96–258｜期6.4天｜DPS 22.12｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-82｜合金145 异星天然气1.6｜tech_plasma_2 |
+| 大型等离子加农炮（LARGE_PLASMA_3） | large/instant/standard | 伤126–336｜期6.4天｜DPS 28.88｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-107｜合金220 异星天然气2.4｜tech_plasma_3 |
+| 大型红光投射器（LARGE_RED_BIO_LASER） | large/instant/bioship | 伤36–96｜期11.4天｜DPS 5.21｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金63｜tech_lasers_1 |
+| 大型红激光（LARGE_RED_LASER） | large/instant/standard | 伤36–96｜期5.7天｜DPS 10.42｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金63｜tech_lasers_1 |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 3：第 81–120 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 大型变形虫武器（LARGE_SPACE_AMOEBA_WEAPON） | large/instant/monster_npc | 伤54–132｜期5天｜DPS 13.95｜程60 | 命75% 追30%｜盾×1 甲×1.25 船×1.33｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 粮273.6｜无 |
+| 大型紫外光投射器（LARGE_UV_BIO_LASER） | large/instant/bioship | 伤60–162｜期11.4天｜DPS 9.74｜程80 | 命100% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-51｜合金145｜tech_lasers_3 |
+| 大型紫外激光（LARGE_UV_LASER） | large/instant/standard | 伤60–162｜期5.7天｜DPS 19.47｜程80 | 命100% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-51｜合金145｜tech_lasers_3 |
+| 大型X光投射器（LARGE_XRAY_BIO_LASER） | large/instant/bioship | 伤78–210｜期11.4天｜DPS 11.37｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-67｜合金145 稀有水晶1.6｜tech_lasers_4 |
+| 大型X射线激光（LARGE_XRAY_LASER） | large/instant/standard | 伤78–210｜期5.7天｜DPS 22.74｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-67｜合金145 稀有水晶1.6｜tech_lasers_4 |
+| 雷霆吹息（LIGHTNING_BREATH_LARGE） | large/instant/space_fauna_mutation | 伤1–49｜期5.4天｜DPS 4.63｜程50 | 命100% 追45%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_space_cloud_weapon_1 |
+| 雷霆喷涌（LIGHTNING_EMITTER_LARGE） | large/instant/space_fauna_mutation | 伤1–300｜期10.1天｜DPS 14.9｜程100 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.6｜tech_arc_emitter_1 |
+| 重塑投射加速器（LM_ACCELERATOR） | large/instant/galvanic_mech | 伤165–500｜期7.15天｜DPS 39.53｜程45–120 | 命85% 追0%｜盾×2.5 甲×1 船×1｜穿盾0% 穿甲50%｜体×0 | 电-91｜活体金属333 易爆微粒3.5｜tech_kinetic_artillery_2 |
+| 重塑投射加速器（LM_BIO_ACCELERATOR） | large/instant/galvanic_bio | 伤165–500｜期7.15天｜DPS 39.53｜程45–120 | 命85% 追0%｜盾×2.5 甲×1 船×1｜穿盾0% 穿甲50%｜体×0 | 电-91｜活体金属333 易爆微粒3.5｜tech_kinetic_artillery_2 |
+| 兆级轰炮（MEGA_BOMBARD_LARGE） | large/instant/space_fauna_mutation | 伤140–400｜期9.4天｜DPS 21.54｜程45–100 | 命75% 追10%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.6｜tech_mass_accelerator_1 |
+| 大型流星体投掷器（METEOROID_SLINGER_2） | large/instant/monster_npc | 伤60–176｜期3.75天｜DPS 23.6｜程120 | 命75% 追30%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜矿288｜无 |
+| 分子裂解炮（MOLECULAR_DISRUPTOR_LARGE） | large/instant/space_fauna_mutation | 伤1–28｜期3.4天｜DPS 4.26｜程40 | 命100% 追35%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_disruptors_1 |
+| 纳米赋能针刺火炮（NANITE_INFUSED_BARB_ARTILLERY_LARGE） | large/point_defence/space_fauna_mutation | 伤6–11｜期0.25天｜DPS 25.5｜程30 | 命75% 追80%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米0.8｜tech_nanite_flak_batteries |
+| 纳米赋能棘刺炮（NANITE_INFUSED_THORN_CANNON_LARGE） | large/instant/space_fauna_mutation | 伤43–88｜期1.3天｜DPS 42.83｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米0.8｜tech_nanite_autocannon |
+| 中子喷射炮（NEUTRON_THROWER_LARGE） | large/instant/space_fauna_mutation | 伤61–131｜期21.25天｜DPS 3.39｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气0.8｜tech_energy_torpedoes_2 |
+| 太虚虹吸（NULL_VOID_SIPHON_LARGE） | large/instant/space_fauna_mutation | 伤15–40｜期5天｜DPS 4.95｜程90 | 命90% 追30%｜盾×4 甲×0.25 船×0.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜无 |
+| 粒子光束（PARTICLE_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤90–250｜期8.25天｜DPS 17.52｜程100 | 命85% 追15%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.6｜tech_energy_lance_1 |
+| 相位分子裂解炮（PHASED_MOLECULAR_DISRUPTOR_LARGE） | large/instant/space_fauna_mutation | 伤1–48｜期3.4天｜DPS 7.21｜程40 | 命100% 追35%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.6｜tech_disruptors_3 |
+| 质子喷射炮（PROTON_THROWER_LARGE） | large/instant/space_fauna_mutation | 伤24–50｜期21.25天｜DPS 1.31｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气0.6｜tech_energy_torpedoes_1 |
+| 灵能生物裂解炮（PSIONIC_BIO_DISRUPTOR_LARGE） | large/instant/space_fauna_mutation | 伤1–62｜期3.4天｜DPS 9.26｜程70 | 命100% 追35%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.3｜tech_psionic_disruptor |
+| 泽珞荚（PSIONIC_BIO_LAUNCHER_LARGE） | large/instant/space_fauna_mutation | 伤60–140｜期21.25天｜DPS 3.53｜程45–120 | 命75% 追15%｜盾×0.5 甲×1.5 船×1.75｜穿盾50% 穿甲50%｜体×0.2 | 电0｜粮1 矿1 泽洛0.5｜tech_zro_launcher |
+| 灵能生物闪电（PSIONIC_BIO_LIGHTNING_LARGE） | large/instant/space_fauna_mutation | 伤1–53｜期3.4天｜DPS 7.94｜程70 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.2｜tech_psionic_lightning |
+| 灵能雷霆（PSIONIC_LIGHTNING） | large/instant/psionic_shroud | 伤1–139｜期4.5天｜DPS 15.56｜程70 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-70｜合金145 泽洛0.6｜tech_psionic_lightning |
+| 红眼光线（RED_EYE_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤15–40｜期5天｜DPS 4.95｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_1 |
+| 撕裂者棘刺炮（RIPPER_THORN_CANNON_LARGE） | large/instant/space_fauna_mutation | 伤25–53｜期1.3天｜DPS 25.5｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.5｜tech_autocannons_2 |
+| 哨卫啐炮（SENTINEL_SPITTER_GUN_LARGE） | large/point_defence/space_fauna_mutation | 伤2–4｜期0.25天｜DPS 9｜程30 | 命75% 追10%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_1 |
+| 骨片加速器（SHARD_ACCELERATOR_LARGE） | large/instant/space_fauna_mutation | 伤13–40｜期3.6天｜DPS 5.52｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_1 |
+| 晶片高斯炮（SHARD_GAUSS_ACCELERATOR_LARGE） | large/instant/space_fauna_mutation | 伤40–115｜期3.6天｜DPS 16.15｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.6｜tech_mass_drivers_5 |
+| 骨片轨道炮（SHARD_RAIL_ACCELERATOR_LARGE） | large/instant/space_fauna_mutation | 伤23–68｜期3.6天｜DPS 9.48｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_3 |
+| 锐眼激光（SHARP_EYE_LASER_LARGE） | large/instant/space_fauna_mutation | 伤20–53｜期3.4天｜DPS 7.51｜程40 | 命70% 追20%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mining_drone_weapon_1 |
+| 天云闪电（SPACE_CLOUD_LIGHTNING） | large/instant/critter_playable | 伤1–106｜期7.15天｜DPS 7.48｜程60 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-23｜合金23｜tech_space_cloud_weapon_1 |
+| 能量虹吸器（SPACE_WHALE_WEAPON_4） | large/instant/monster_npc | 伤32–84｜期4.25天｜DPS 10.24｜程60 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜合金60 粮432｜无 |
+| 噬星者等离子炮（STELLARITE_PLASMA） | large/instant/monster_npc | 伤250–325｜期1.45天｜DPS 158.62｜程150 | 命80% 追75%｜盾×0.5 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 快子光束（TACHYON_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤117–325｜期8.25天｜DPS 22.77｜程100 | 命85% 追15%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.8｜tech_energy_lance_2 |
+| 无限机炮（TECHNO_WEAPON） | large/instant/monster_npc | 伤500–1000｜期14.2天｜DPS 44.89｜程120 | 命85% 追0%｜盾×1.5 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 棘刺炮（THORN_CANNON_LARGE） | large/instant/space_fauna_mutation | 伤20–40｜期1.3天｜DPS 19.62｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_autocannons_1 |
+| 毒圣毒液光线（TOXIC_GOD_LARGE_WEAPON） | large/instant/monster_npc | 伤5000–10000｜期22.7天｜DPS 264.32｜程250 | 命80% 追75%｜盾×0.5 甲×1 船×1.5｜穿盾50% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 紫外眼光线（UV_EYE_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤25–68｜期5天｜DPS 8.37｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_3 |
+| 虚空虫之牙（VOIDWORM_BITE_3） | large/instant/monster_npc | 伤288–400｜期24天｜DPS 14.33｜程10 | 命100% 追30%｜盾×2 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮108 矿108｜无 |
+| 650THz发射器（WRAITH_BLUE_LASER） | large/instant/monster_npc | 伤150–250｜期1.45天｜DPS 110.34｜程150 | 命80% 追75%｜盾×0.5 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 4：第 121–160 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 450THz发射器（WRAITH_RED_LASER） | large/instant/monster_npc | 伤150–250｜期1.45天｜DPS 110.34｜程150 | 命80% 追75%｜盾×0.5 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 520THz发射器（WRAITH_YELLOW_LASER） | large/instant/monster_npc | 伤150–250｜期1.45天｜DPS 110.34｜程150 | 命80% 追75%｜盾×0.5 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| X射线眼光线（XRAY_EYE_BEAM_LARGE） | large/instant/space_fauna_mutation | 伤33–88｜期5天｜DPS 10.89｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.5｜tech_lasers_4 |
+| 酸爆棘刺炮（ACIDSTORM_THORN_CANNON_MEDIUM） | medium/instant/space_fauna_mutation | 伤13–27｜期0.85天｜DPS 20｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.3｜tech_autocannons_3 |
+| 先进骨片轨道炮（ADVANCED_SHARD_RAIL_ACCELERATOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤12–35｜期2.9天｜DPS 6.08｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.2｜tech_mass_drivers_4 |
+| 远古坍缩光线（ANCIENT_COLLAPSER_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤11.5–31｜期4.25天｜DPS 4.5｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电0｜粮1 矿1 小遗珍7.2｜tech_archaeo_lasers |
+| 远古碎盾炮（ANCIENT_FRAGMENTOR_ARTILLERY_MEDIUM） | medium/instant/space_fauna_mutation | 伤87–215｜期8.4天｜DPS 13.48｜程80 | 命75% 追25%｜盾×2.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍13.5｜tech_archaeo_mass_accelerator |
+| 远古骨片巨炮组（ANCIENT_MACRO_SHARD_BATTERIES_MEDIUM） | medium/instant/space_fauna_mutation | 伤12–31｜期2.9天｜DPS 3.71｜程50 | 命50% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍7.2｜tech_archaeo_mass_drivers |
+| 远古投网器（ANCIENT_WEB_SLINGER_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤5–10｜期0.5天｜DPS 11.25｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1 小遗珍10.8｜tech_archaeo_point_defence |
+| 针刺火炮（BARB_ARTILLERY_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤4–8｜期0.5天｜DPS 9｜程30 | 命75% 追70%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_3 |
+| 针刺炮组（BARB_BATTERIES_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤2–4｜期0.5天｜DPS 4.5｜程30 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_1 |
+| 针刺加农炮（BARB_CANNONS_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤3–6｜期0.5天｜DPS 6.75｜程30 | 命75% 追60%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_2 |
+| 屏障啐炮（BARRIER_SPITTER_GUN_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤3–6｜期0.5天｜DPS 6.75｜程30 | 命75% 追20%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_2 |
+| 生物线圈骨片炮（BIO_COIL_SHARD_ACCELERATOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤7–21｜期2.9天｜DPS 3.62｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_2 |
+| 生物分解器（BIO_DISINTEGRATOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤20–49｜期4.25天｜DPS 7.31｜程30 | 命90% 追60%｜盾×0.25 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0.1 | 电0｜粮1 矿1 稀有水晶0.4｜tech_extradimensional_weapon_1 |
+| 生物等离子加速炮（BIO_PLASMA_ACCELERATOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤16–43｜期5天｜DPS 4.72｜程40 | 命80% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气0.2｜tech_plasma_2 |
+| 生物等离子加农炮（BIO_PLASMA_CANNON_MEDIUM） | medium/instant/space_fauna_mutation | 伤21–56｜期5天｜DPS 6.16｜程40 | 命80% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气0.3｜tech_plasma_3 |
+| 生物等离子喷射炮（BIO_PLASMA_THROWER_MEDIUM） | medium/instant/space_fauna_mutation | 伤12–33｜期5天｜DPS 3.6｜程40 | 命80% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_plasma_1 |
+| 蓝眼光线（BLUE_EYE_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤8–21｜期4.25天｜DPS 3.07｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_2 |
+| 中型商队护航火炮（CARAVANEER_WEAPON_2） | medium/instant/npc_or_fixed | 伤28–88｜期3.6天｜DPS 16.11｜程75 | 命100% 追30%｜盾×1 甲×1.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金58 异星天然气0.6｜无 |
+| 几丁质巨炮（CHITIN_ARTILLERY_MEDIUM） | medium/instant/space_fauna_mutation | 伤42–126｜期6.25天｜DPS 10.08｜程80 | 命75% 追35%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.4｜tech_kinetic_artillery_2 |
+| 几丁质火炮（CHITIN_BATTERY_MEDIUM） | medium/instant/space_fauna_mutation | 伤32–96｜期6.25天｜DPS 7.68｜程80 | 命75% 追35%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.3｜tech_kinetic_artillery_1 |
+| 翼叉（DRAGON_SECONDARY_WEAPON） | medium/instant/monster_npc | 伤100–150｜期1.45天｜DPS 68.97｜程80 | 命80% 追75%｜盾×0.8 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 翼叉（DRAGON_SECONDARY_WEAPON_ICE） | medium/instant/monster_npc | 伤100–150｜期1.45天｜DPS 68.97｜程80 | 命80% 追75%｜盾×0.8 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 能量虹吸（ENERGY_SIPHON_MEDIUM） | medium/instant/space_fauna_mutation | 伤8–21｜期4.25天｜DPS 3.41｜程60 | 命100% 追35%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_space_whale_weapon_1 |
+| 雷霆射流（FOCUSED_LIGHTNING_EMITTER_MEDIUM） | medium/instant/space_fauna_mutation | 伤2–182｜期10.1天｜DPS 9.11｜程90 | 命100% 追35%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.4｜tech_arc_emitter_2 |
+| 伽马眼光线（GAMMA_EYE_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤17–46｜期4.25天｜DPS 6.67｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.3｜tech_lasers_5 |
+| 胃袋喷泉（GASTRIC_FOUNTAIN_MEDIUM） | medium/instant/space_fauna_mutation | 伤120–300｜期11.4天｜DPS 16.58｜程45–180 | 命90% 追20%｜盾×0.75 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_unique_mutation_cutholoid |
+| 千兆级轰炮（GIGA_BOMBARD_MEDIUM） | medium/instant/space_fauna_mutation | 伤85–215｜期8.4天｜DPS 13.39｜程80 | 命75% 追25%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.4｜tech_mass_accelerator_2 |
+| 守护者啐炮（GUARDIAN_SPITTER_GUN_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤4–8｜期0.5天｜DPS 9｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_3 |
+| 离子分子裂解炮（ION_MOLECULAR_DISRUPTOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤1–14.7｜期2.3天｜DPS 3.41｜程30 | 命100% 追60%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.2｜tech_disruptors_2 |
+| 雷霆吹息（LIGHTNING_BREATH_MEDIUM） | medium/instant/space_fauna_mutation | 伤1–20｜期3.7天｜DPS 2.84｜程40 | 命100% 追60%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_space_cloud_weapon_1 |
+| 雷霆喷涌（LIGHTNING_EMITTER_MEDIUM） | medium/instant/space_fauna_mutation | 伤1–140｜期10.1天｜DPS 6.98｜程90 | 命100% 追35%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.3｜tech_arc_emitter_1 |
+| 中型远古穴蚀坍缩器（MEDIUM_ARCHAEO_BIO_LASER） | medium/instant/archaeotech | 伤28.8–75｜期5天｜DPS 9.34｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电-30｜合金58 小遗珍20｜tech_archaeo_lasers |
+| 中型远古巨炮组（MEDIUM_ARCHAEO_KINETIC） | medium/instant/archaeotech | 伤30–88｜期3.6天｜DPS 8.19｜程112 | 命50% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金58 小遗珍20｜tech_archaeo_mass_drivers |
+| 中型远古穴蚀坍缩器（MEDIUM_ARCHAEO_LASER） | medium/instant/archaeotech | 伤28.8–75｜期5天｜DPS 9.34｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电-30｜合金58 小遗珍20｜tech_archaeo_lasers |
+| 中型机关炮（MEDIUM_AUTOCANNON_1） | medium/instant/standard | 伤20–40｜期1.3天｜DPS 19.62｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-28｜合金58｜tech_autocannons_1 |
+| 中型撕裂者机关炮（MEDIUM_AUTOCANNON_2） | medium/instant/standard | 伤25–53｜期1.3天｜DPS 25.5｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-37｜合金58 易爆微粒0.6｜tech_autocannons_2 |
+| 中型烈焰风暴机关炮（MEDIUM_AUTOCANNON_3） | medium/instant/standard | 伤33–68｜期1.3天｜DPS 33.02｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-49｜合金88 易爆微粒0.9｜tech_autocannons_3 |
+| 纳米机关炮（MEDIUM_AUTOCANNON_4） | medium/instant/standard | 伤43–88｜期1.3天｜DPS 42.83｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-64｜合金133 纳米1.4｜tech_nanite_autocannon |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 5：第 161–200 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 中型远古骨片巨炮组（MEDIUM_BIO_ARCHAEO_KINETIC） | medium/instant/archaeotech | 伤30–88｜期3.6天｜DPS 8.19｜程112 | 命50% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金58 小遗珍20｜tech_archaeo_mass_drivers |
+| 中型刚毛炮（MEDIUM_BIO_AUTOCANNON_1） | medium/instant/bioship | 伤20–40｜期1.3天｜DPS 19.62｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-28｜合金58｜tech_autocannons_1 |
+| 中型撕裂者刚毛炮（MEDIUM_BIO_AUTOCANNON_2） | medium/instant/bioship | 伤25–53｜期1.3天｜DPS 25.5｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-37｜合金58 易爆微粒0.6｜tech_autocannons_2 |
+| 中型火风暴刚毛炮（MEDIUM_BIO_AUTOCANNON_3） | medium/instant/bioship | 伤33–68｜期1.3天｜DPS 33.02｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-49｜合金88 易爆微粒0.9｜tech_autocannons_3 |
+| 中型纳米刚毛炮（MEDIUM_BIO_AUTOCANNON_4） | medium/instant/bioship | 伤43–88｜期1.3天｜DPS 42.83｜程35 | 命85% 追50%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-64｜合金133 纳米1.4｜tech_nanite_autocannon |
+| 分子裂解炮（MEDIUM_BIO_DISRUPTOR_1） | medium/instant/bioship | 伤1–28｜期3.4天｜DPS 4.26｜程40 | 命100% 追35%｜盾×1 甲×1.25 船×1｜穿盾50% 穿甲50%｜体×0 | 电-23｜合金58｜tech_disruptors_1 |
+| 离子分子裂解炮（MEDIUM_BIO_DISRUPTOR_2） | medium/instant/bioship | 伤1–37｜期3.4天｜DPS 5.59｜程40 | 命100% 追35%｜盾×1 甲×1.25 船×1｜穿盾60% 穿甲60%｜体×0 | 电-30｜合金58 稀有水晶0.6｜tech_disruptors_2 |
+| 相位分子裂解炮（MEDIUM_BIO_DISRUPTOR_3） | medium/instant/bioship | 伤1–48｜期3.4天｜DPS 7.21｜程40 | 命100% 追35%｜盾×1 甲×1.25 船×1｜穿盾70% 穿甲70%｜体×0 | 电-39｜合金88 稀有水晶0.9｜tech_disruptors_3 |
+| 中型骨片加速器（MEDIUM_BIO_MASS_DRIVER_1） | medium/instant/bioship | 伤13–40｜期3.6天｜DPS 5.52｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金25｜tech_mass_drivers_1 |
+| 中型生物线圈骨片炮（MEDIUM_BIO_MASS_DRIVER_2） | medium/instant/bioship | 伤18–53｜期3.6天｜DPS 7.4｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金38｜tech_mass_drivers_2 |
+| 中型骨片轨道炮（MEDIUM_BIO_MASS_DRIVER_3） | medium/instant/bioship | 伤23–68｜期3.6天｜DPS 9.48｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金58｜tech_mass_drivers_3 |
+| 中型先进骨片轨道炮（MEDIUM_BIO_MASS_DRIVER_4） | medium/instant/bioship | 伤30–88｜期3.6天｜DPS 12.29｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金58 易爆微粒0.6｜tech_mass_drivers_4 |
+| 中型晶片高斯炮（MEDIUM_BIO_MASS_DRIVER_5） | medium/instant/bioship | 伤40–115｜期3.6天｜DPS 16.15｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金88 易爆微粒0.9｜tech_mass_drivers_5 |
+| 中型生物等离子喷射炮（MEDIUM_BIO_PLASMA_1） | medium/instant/bioship | 伤30–83｜期5.7天｜DPS 7.93｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-27｜合金58｜tech_plasma_1 |
+| 中型生物等离子加速炮（MEDIUM_BIO_PLASMA_2） | medium/instant/bioship | 伤40–108｜期5.7天｜DPS 10.39｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-36｜合金58 异星天然气0.6｜tech_plasma_2 |
+| 中型生物等离子加农炮（MEDIUM_BIO_PLASMA_3） | medium/instant/bioship | 伤53–140｜期5.7天｜DPS 13.54｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-47｜合金88 异星天然气0.9｜tech_plasma_3 |
+| 中型灵能生物裂解炮（MEDIUM_BIO_PSIONIC_DISRUPTOR） | medium/instant/psionic_shroud | 伤1–62｜期3.4天｜DPS 9.26｜程40 | 命100% 追35%｜盾×1 甲×1.25 船×1｜穿盾80% 穿甲80%｜体×0 | 电-47｜合金88 泽洛0.4｜tech_psionic_disruptor |
+| 中型蓝光投射器（MEDIUM_BLUE_BIO_LASER） | medium/instant/bioship | 伤20–53｜期5天｜DPS 6.57｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金38｜tech_lasers_2 |
+| 中型蓝激光（MEDIUM_BLUE_LASER） | medium/instant/standard | 伤20–53｜期5天｜DPS 6.57｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金38｜tech_lasers_2 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_BLUE_ELITE_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_BLUE_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_GREEN_ELITE_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_GREEN_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_RED_ELITE_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_RED_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_YELLOW_ELITE_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型碎片发射器（MEDIUM_CRYSTAL_SHIP_YELLOW_LIGHTNING） | medium/instant/monster_npc | 伤25–75｜期5天｜DPS 7.5｜程65 | 命75% 追30%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿86.4｜无 |
+| 中型裂解炮（MEDIUM_DISRUPTOR_1） | medium/instant/standard | 伤1–28｜期3.4天｜DPS 4.26｜程40 | 命100% 追35%｜盾×1.25 甲×1 船×1｜穿盾50% 穿甲50%｜体×0 | 电-23｜合金58｜tech_disruptors_1 |
+| 中型离子裂解炮（MEDIUM_DISRUPTOR_2） | medium/instant/standard | 伤1–37｜期3.4天｜DPS 5.59｜程40 | 命100% 追35%｜盾×1.25 甲×1 船×1｜穿盾60% 穿甲60%｜体×0 | 电-30｜合金58 稀有水晶0.6｜tech_disruptors_2 |
+| 中型相位裂解炮（MEDIUM_DISRUPTOR_3） | medium/instant/standard | 伤1–48｜期3.4天｜DPS 7.21｜程40 | 命100% 追35%｜盾×1.25 甲×1 船×1｜穿盾70% 穿甲70%｜体×0 | 电-39｜合金88 稀有水晶0.9｜tech_disruptors_3 |
+| 中型物质分解器（MEDIUM_ED_WEAPON） | medium/instant/critter_playable | 伤50–123｜期4.25天｜DPS 18.32｜程50 | 命90% 追30%｜盾×0.25 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0.05 | 电-40｜合金133 稀有水晶1.4｜tech_extradimensional_weapon_1 |
+| 中型紫外激光（MEDIUM_EVENT_UV_LASER） | medium/instant/npc_or_fixed | 伤30–73｜期4.25天｜DPS 10.3｜程50 | 命85% 追30%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 中型伽马光投射器（MEDIUM_GAMMA_BIO_LASER） | medium/instant/bioship | 伤43–115｜期5天｜DPS 14.22｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金88 稀有水晶0.9｜tech_lasers_5 |
+| 中型伽马激光（MEDIUM_GAMMA_LASER） | medium/instant/standard | 伤43–115｜期5天｜DPS 14.22｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金88 稀有水晶0.9｜tech_lasers_5 |
+| 中型物质加速炮（MEDIUM_MASS_DRIVER_1） | medium/instant/standard | 伤13–40｜期3.6天｜DPS 5.52｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金25｜tech_mass_drivers_1 |
+| 中型线圈炮（MEDIUM_MASS_DRIVER_2） | medium/instant/standard | 伤18–53｜期3.6天｜DPS 7.4｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金38｜tech_mass_drivers_2 |
+| 中型磁轨炮（MEDIUM_MASS_DRIVER_3） | medium/instant/standard | 伤23–68｜期3.6天｜DPS 9.48｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金58｜tech_mass_drivers_3 |
+| 中型先进型磁轨炮（MEDIUM_MASS_DRIVER_4） | medium/instant/standard | 伤30–88｜期3.6天｜DPS 12.29｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金58 易爆微粒0.6｜tech_mass_drivers_4 |
+| 中型高斯炮（MEDIUM_MASS_DRIVER_5） | medium/instant/standard | 伤40–115｜期3.6天｜DPS 16.15｜程75 | 命75% 追30%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-39｜合金88 易爆微粒0.9｜tech_mass_drivers_5 |
+| 中型采矿光投射器（MEDIUM_MINING_BIO_LASER） | medium/instant/bioship | 伤20–53｜期3.4天｜DPS 7.51｜程40 | 命70% 追20%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金38｜tech_mining_drone_weapon_1 |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 6：第 201–240 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 中型切割激光（MEDIUM_MINING_LASER） | medium/instant/critter_playable | 伤20–53｜期3.4天｜DPS 7.51｜程40 | 命70% 追20%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金38｜tech_mining_drone_weapon_1 |
+| 中型太虚光束（MEDIUM_NV_WEAPON） | medium/instant/standard | 伤15–40｜期5天｜DPS 4.95｜程90 | 命90% 追30%｜盾×5 甲×0.25 船×0.25｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金38｜无 |
+| 中型等离子发射器（MEDIUM_PLASMA_1） | medium/instant/standard | 伤30–83｜期5.7天｜DPS 7.93｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-27｜合金58｜tech_plasma_1 |
+| 中型等离子加速炮（MEDIUM_PLASMA_2） | medium/instant/standard | 伤40–108｜期5.7天｜DPS 10.39｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-36｜合金58 异星天然气0.6｜tech_plasma_2 |
+| 中型等离子加农炮（MEDIUM_PLASMA_3） | medium/instant/standard | 伤53–140｜期5.7天｜DPS 13.54｜程60 | 命80% 追20%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-47｜合金88 异星天然气0.9｜tech_plasma_3 |
+| 不明能量发射器（MEDIUM_PROBE_LIGHTNING） | medium/instant/monster_npc | 伤12–29｜期5天｜DPS 3.49｜程60 | 命85% 追30%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35｜无 |
+| 中型灵能裂解炮（MEDIUM_PSIONIC_DISRUPTOR） | medium/instant/psionic_shroud | 伤1–62｜期3.4天｜DPS 9.26｜程40 | 命100% 追35%｜盾×1.25 甲×1 船×1｜穿盾80% 穿甲80%｜体×0 | 电-47｜合金88 泽洛0.4｜tech_psionic_disruptor |
+| 中型红光投射器（MEDIUM_RED_BIO_LASER） | medium/instant/bioship | 伤15–40｜期5天｜DPS 4.95｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金25｜tech_lasers_1 |
+| 中型红激光（MEDIUM_RED_LASER） | medium/instant/standard | 伤15–40｜期5天｜DPS 4.95｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金25｜tech_lasers_1 |
+| 虫灾酸爆（MEDIUM_SCOURGE_PROJECTILE_WEAPON） | medium/instant/monster_npc | 伤50–115｜期4.25天｜DPS 14.56｜程60 | 命75% 追25%｜盾×1.5 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35｜无 |
+| 中型紫外光投射器（MEDIUM_UV_BIO_LASER） | medium/instant/bioship | 伤25–68｜期5天｜DPS 8.37｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金58｜tech_lasers_3 |
+| 中型紫外激光（MEDIUM_UV_LASER） | medium/instant/standard | 伤25–68｜期5天｜DPS 8.37｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金58｜tech_lasers_3 |
+| 中型X光投射器（MEDIUM_XRAY_BIO_LASER） | medium/instant/bioship | 伤33–88｜期5天｜DPS 10.89｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金58 稀有水晶0.6｜tech_lasers_4 |
+| 中型X射线激光（MEDIUM_XRAY_LASER） | medium/instant/standard | 伤33–88｜期5天｜DPS 10.89｜程60 | 命90% 追30%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金58 稀有水晶0.6｜tech_lasers_4 |
+| 兆级轰炮（MEGA_BOMBARD_MEDIUM） | medium/instant/space_fauna_mutation | 伤65–165｜期8.4天｜DPS 10.27｜程80 | 命75% 追25%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.3｜tech_mass_accelerator_1 |
+| 中型流星体投掷器（METEOROID_SLINGER_1） | medium/instant/monster_npc | 伤30–88｜期3.75天｜DPS 11.8｜程120 | 命75% 追30%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜矿144｜无 |
+| 分子裂解炮（MOLECULAR_DISRUPTOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤1–11.2｜期2.3天｜DPS 2.65｜程30 | 命100% 追60%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_disruptors_1 |
+| 纳米赋能针刺火炮（NANITE_INFUSED_BARB_ARTILLERY_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤6–11｜期0.5天｜DPS 12.75｜程30 | 命75% 追80%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米0.4｜tech_nanite_flak_batteries |
+| 纳米赋能棘刺炮（NANITE_INFUSED_THORN_CANNON_MEDIUM） | medium/instant/space_fauna_mutation | 伤17–35｜期0.85天｜DPS 26｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米0.4｜tech_nanite_autocannon |
+| 中子喷射炮（NEUTRON_THROWER_MEDIUM） | medium/instant/space_fauna_mutation | 伤31–65｜期21.25天｜DPS 1.69｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气0.4｜tech_energy_torpedoes_2 |
+| 太虚虹吸（NULL_VOID_SIPHON_MEDIUM） | medium/instant/space_fauna_mutation | 伤6–16｜期4.25天｜DPS 2.33｜程60 | 命90% 追60%｜盾×4 甲×0.25 船×0.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜无 |
+| 粒子光束（PARTICLE_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤38–102｜期7.4天｜DPS 8.04｜程80 | 命85% 追30%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.3｜tech_energy_lance_1 |
+| 相位分子裂解炮（PHASED_MOLECULAR_DISRUPTOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤1–19｜期2.3天｜DPS 4.35｜程30 | 命100% 追60%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.3｜tech_disruptors_3 |
+| 质子喷射炮（PROTON_THROWER_MEDIUM） | medium/instant/space_fauna_mutation | 伤12–25｜期21.25天｜DPS 0.65｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气0.3｜tech_energy_torpedoes_1 |
+| 灵能生物裂解炮（PSIONIC_BIO_DISRUPTOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤1–25｜期2.3天｜DPS 5.65｜程70 | 命100% 追60%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.2｜tech_psionic_disruptor |
+| 泽珞荚（PSIONIC_BIO_LAUNCHER_MEDIUM） | medium/instant/space_fauna_mutation | 伤30–70｜期21.25天｜DPS 1.76｜程80 | 命75% 追30%｜盾×0.5 甲×1.5 船×1.75｜穿盾50% 穿甲50%｜体×0.2 | 电0｜粮1 矿1 泽洛0.2｜tech_zro_launcher |
+| 灵能生物闪电（PSIONIC_BIO_LIGHTNING_MEDIUM） | medium/instant/space_fauna_mutation | 伤1–19｜期2.3天｜DPS 4.35｜程70 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.1｜tech_psionic_lightning |
+| 灵爆（PSIONIC_BLAST_1） | medium/instant/psionic_shroud | 伤900–2100｜期1.4天｜DPS 964.29｜程250 | 命90% 追100%｜盾×0.25 甲×1 船×1｜穿盾0% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 红眼光线（RED_EYE_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤6–16｜期4.25天｜DPS 2.33｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_1 |
+| 撕裂者棘刺炮（RIPPER_THORN_CANNON_MEDIUM） | medium/instant/space_fauna_mutation | 伤10–21｜期0.85天｜DPS 15.5｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.2｜tech_autocannons_2 |
+| 哨卫啐炮（SENTINEL_SPITTER_GUN_MEDIUM） | medium/point_defence/space_fauna_mutation | 伤2–4｜期0.5天｜DPS 4.5｜程30 | 命75% 追10%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_1 |
+| 骨片加速器（SHARD_ACCELERATOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤5–16｜期2.9天｜DPS 2.72｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_1 |
+| 晶片高斯炮（SHARD_GAUSS_ACCELERATOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤16–46｜期2.9天｜DPS 8.02｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.3｜tech_mass_drivers_5 |
+| 骨片轨道炮（SHARD_RAIL_ACCELERATOR_MEDIUM） | medium/instant/space_fauna_mutation | 伤9–27｜期2.9天｜DPS 4.66｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_3 |
+| 锐眼激光（SHARP_EYE_LASER_MEDIUM） | medium/instant/space_fauna_mutation | 伤8–21｜期2.3天｜DPS 4.73｜程30 | 命75% 追40%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mining_drone_weapon_1 |
+| 能量虹吸器（SPACE_WHALE_WEAPON_3） | medium/instant/monster_npc | 伤16–42｜期4.25天｜DPS 5.12｜程60 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜合金30 粮216｜无 |
+| 我们的科学家完全搞不懂这些东西的原理。（SPORE_ARTILLERY） | medium/instant/npc_or_fixed | 伤350–500｜期7.15天｜DPS 44.58｜程120 | 命75% 追0%｜盾×2 甲×0.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 快子光束（TACHYON_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤49–133｜期7.4天｜DPS 10.45｜程80 | 命85% 追30%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.4｜tech_energy_lance_2 |
+| 棘刺炮（THORN_CANNON_MEDIUM） | medium/instant/space_fauna_mutation | 伤8–16｜期0.85天｜DPS 12｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_autocannons_1 |
+| 紫外眼光线（UV_EYE_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤10–27｜期4.25天｜DPS 3.92｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_3 |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 7：第 241–280 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 虚空虫之牙（VOIDWORM_BITE_2） | medium/instant/monster_npc | 伤72–100｜期24天｜DPS 3.58｜程10 | 命100% 追50%｜盾×2 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮54 矿54｜无 |
+| X射线眼光线（XRAY_EYE_BEAM_MEDIUM） | medium/instant/space_fauna_mutation | 伤13–35｜期4.25天｜DPS 5.08｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.2｜tech_lasers_4 |
+| 酸爆棘刺炮（ACIDSTORM_THORN_CANNON_SMALL） | small/instant/space_fauna_mutation | 伤5–11｜期0.65天｜DPS 10.46｜程30 | 命85% 追90%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.1｜tech_autocannons_3 |
+| 先进骨片轨道炮（ADVANCED_SHARD_RAIL_ACCELERATOR_SMALL） | small/instant/space_fauna_mutation | 伤4–10｜期2.15天｜DPS 2.44｜程40 | 命75% 追70%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.1｜tech_mass_drivers_4 |
+| 远古坍缩光线（ANCIENT_COLLAPSER_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤6–14｜期4.25天｜DPS 2.12｜程40 | 命90% 追70%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电0｜粮1 矿1 小遗珍5.4｜tech_archaeo_lasers |
+| 远古碎盾炮（ANCIENT_FRAGMENTOR_ARTILLERY_SMALL） | small/instant/space_fauna_mutation | 伤39–92｜期7.4天｜DPS 6.64｜程60 | 命75% 追45%｜盾×2.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍9｜tech_archaeo_mass_accelerator |
+| 远古骨片巨炮组（ANCIENT_MACRO_SHARD_BATTERIES_SMALL） | small/instant/space_fauna_mutation | 伤4.5–11.5｜期2.15天｜DPS 1.86｜程40 | 命50% 追70%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍5.4｜tech_archaeo_mass_drivers |
+| 远古投网器（ANCIENT_WEB_SLINGER_SMALL） | small/point_defence/space_fauna_mutation | 伤5–10｜期1天｜DPS 5.62｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1 小遗珍9｜tech_archaeo_point_defence |
+| 针刺火炮（BARB_ARTILLERY_SMALL） | small/point_defence/space_fauna_mutation | 伤4–8｜期1天｜DPS 4.5｜程30 | 命75% 追70%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_3 |
+| 针刺炮组（BARB_BATTERIES_SMALL） | small/point_defence/space_fauna_mutation | 伤2–4｜期1天｜DPS 2.25｜程30 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_1 |
+| 针刺加农炮（BARB_CANNONS_SMALL） | small/point_defence/space_fauna_mutation | 伤3–6｜期1天｜DPS 3.38｜程30 | 命75% 追60%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_2 |
+| 屏障啐炮（BARRIER_SPITTER_GUN_SMALL） | small/point_defence/space_fauna_mutation | 伤3–6｜期1天｜DPS 3.38｜程30 | 命75% 追20%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_2 |
+| 生物线圈骨片炮（BIO_COIL_SHARD_ACCELERATOR_SMALL） | small/instant/space_fauna_mutation | 伤2–6｜期2.15天｜DPS 1.4｜程40 | 命75% 追70%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_2 |
+| 生物分解器（BIO_DISINTEGRATOR_SMALL） | small/instant/space_fauna_mutation | 伤8–20｜期4.25天｜DPS 2.96｜程30 | 命90% 追70%｜盾×0.25 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0.1 | 电0｜粮1 矿1 稀有水晶0.2｜tech_extradimensional_weapon_1 |
+| 生物等离子加速炮（BIO_PLASMA_ACCELERATOR_SMALL） | small/instant/space_fauna_mutation | 伤7–19｜期5天｜DPS 2.08｜程40 | 命80% 追70%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气0.1｜tech_plasma_2 |
+| 生物等离子加农炮（BIO_PLASMA_CANNON_SMALL） | small/instant/space_fauna_mutation | 伤10–24｜期5天｜DPS 2.72｜程40 | 命80% 追70%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气0.1｜tech_plasma_3 |
+| 生物等离子喷射炮（BIO_PLASMA_THROWER_SMALL） | small/instant/space_fauna_mutation | 伤5–14｜期5天｜DPS 1.52｜程40 | 命80% 追70%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_plasma_1 |
+| 蓝眼光线（BLUE_EYE_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤3–9｜期4.25天｜DPS 1.27｜程40 | 命90% 追70%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_2 |
+| 小型商队护航火炮（CARAVANEER_WEAPON_1） | small/instant/npc_or_fixed | 伤14–44｜期1.7天｜DPS 17.06｜程35 | 命100% 追30%｜盾×1 甲×1.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-12｜合金23 异星天然气0.2｜无 |
+| 几丁质巨炮（CHITIN_ARTILLERY_SMALL） | small/instant/space_fauna_mutation | 伤20–60｜期5.8天｜DPS 5.17｜程60 | 命75% 追6%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.2｜tech_kinetic_artillery_2 |
+| 几丁质火炮（CHITIN_BATTERY_SMALL） | small/instant/space_fauna_mutation | 伤15–45｜期5.8天｜DPS 3.88｜程60 | 命75% 追6%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.1｜tech_kinetic_artillery_1 |
+| 位面打击者（DIMENSIONAL_HORROR_SMALL_WEAPON） | small/instant/monster_npc | 伤50–200｜期2.05天｜DPS 48.78｜程250 | 命80% 追25%｜盾×0.25 甲×1 船×1｜穿盾0% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 能量虹吸（ENERGY_SIPHON_SMALL） | small/instant/space_fauna_mutation | 伤3–9｜期3.5天｜DPS 1.71｜程40 | 命100% 追75%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_space_whale_weapon_1 |
+| 雷霆射流（FOCUSED_LIGHTNING_EMITTER_SMALL） | small/instant/space_fauna_mutation | 伤2–78｜期10.1天｜DPS 3.96｜程80 | 命100% 追75%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.2｜tech_arc_emitter_2 |
+| 伽马眼光线（GAMMA_EYE_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤9–20｜期4.25天｜DPS 3.07｜程40 | 命90% 追70%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.1｜tech_lasers_5 |
+| 千兆级轰炮（GIGA_BOMBARD_SMALL） | small/instant/space_fauna_mutation | 伤38–92｜期7.4天｜DPS 6.59｜程60 | 命75% 追45%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.2｜tech_mass_accelerator_2 |
+| 守护者啐炮（GUARDIAN_SPITTER_GUN_SMALL） | small/point_defence/space_fauna_mutation | 伤4–8｜期1天｜DPS 4.5｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_3 |
+| 离子分子裂解炮（ION_MOLECULAR_DISRUPTOR_SMALL） | small/instant/space_fauna_mutation | 伤1–3.6｜期1.2天｜DPS 1.92｜程30 | 命100% 追90%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.1｜tech_disruptors_2 |
+| 雷霆吹息（LIGHTNING_BREATH_SMALL） | small/instant/space_fauna_mutation | 伤1–6｜期1.9天｜DPS 1.84｜程30 | 命100% 追90%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_space_cloud_weapon_1 |
+| 雷霆喷涌（LIGHTNING_EMITTER_SMALL） | small/instant/space_fauna_mutation | 伤1–60｜期10.1天｜DPS 3.02｜程80 | 命100% 追75%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.1｜tech_arc_emitter_1 |
+| 兆级轰炮（MEGA_BOMBARD_SMALL） | small/instant/space_fauna_mutation | 伤29–71｜期7.4天｜DPS 5.07｜程60 | 命75% 追45%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.1｜tech_mass_accelerator_1 |
+| 分子裂解炮（MOLECULAR_DISRUPTOR_SMALL） | small/instant/space_fauna_mutation | 伤1–3｜期1.2天｜DPS 1.67｜程30 | 命100% 追90%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_disruptors_1 |
+| 纳米赋能针刺火炮（NANITE_INFUSED_BARB_ARTILLERY_SMALL） | small/point_defence/space_fauna_mutation | 伤6–11｜期1天｜DPS 6.38｜程30 | 命75% 追80%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米0.2｜tech_nanite_flak_batteries |
+| 纳米赋能棘刺炮（NANITE_INFUSED_THORN_CANNON_SMALL） | small/instant/space_fauna_mutation | 伤7–14｜期0.65天｜DPS 13.73｜程30 | 命85% 追90%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米0.2｜tech_nanite_autocannon |
+| 中子喷射炮（NEUTRON_THROWER_SMALL） | small/instant/space_fauna_mutation | 伤15–33｜期21.25天｜DPS 0.85｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气0.2｜tech_energy_torpedoes_2 |
+| 太虚虹吸（NULL_VOID_SIPHON_SMALL） | small/instant/space_fauna_mutation | 伤1–7｜期3.5天｜DPS 1.03｜程40 | 命90% 追90%｜盾×4 甲×0.25 船×0.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜无 |
+| 粒子光束（PARTICLE_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤16–39｜期6.55天｜DPS 3.57｜程60 | 命85% 追50%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.1｜tech_energy_lance_1 |
+| 相位分子裂解炮（PHASED_MOLECULAR_DISRUPTOR_SMALL） | small/instant/space_fauna_mutation | 伤1–4.7｜期1.2天｜DPS 2.38｜程30 | 命100% 追90%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.1｜tech_disruptors_3 |
+| 质子喷射炮（PROTON_THROWER_SMALL） | small/instant/space_fauna_mutation | 伤6–13｜期21.25天｜DPS 0.34｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气0.1｜tech_energy_torpedoes_1 |
+| 灵能生物裂解炮（PSIONIC_BIO_DISRUPTOR_SMALL） | small/instant/space_fauna_mutation | 伤1–13｜期2.3天｜DPS 3.04｜程70 | 命100% 追70%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.1｜tech_psionic_disruptor |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 8：第 281–320 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 泽珞荚（PSIONIC_BIO_LAUNCHER_SMALL） | small/instant/space_fauna_mutation | 伤15–35｜期21.25天｜DPS 0.88｜程60 | 命75% 追50%｜盾×0.5 甲×1.5 船×1.75｜穿盾50% 穿甲50%｜体×0.2 | 电0｜粮1 矿1 泽洛0.1｜tech_zro_launcher |
+| 灵能生物闪电（PSIONIC_BIO_LIGHTNING_SMALL） | small/instant/space_fauna_mutation | 伤1–9｜期2.3天｜DPS 2.17｜程70 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.1｜tech_psionic_lightning |
+| 红眼光线（RED_EYE_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤2–7｜期4.25天｜DPS 0.95｜程40 | 命90% 追70%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_1 |
+| 撕裂者棘刺炮（RIPPER_THORN_CANNON_SMALL） | small/instant/space_fauna_mutation | 伤4–8｜期0.65天｜DPS 7.85｜程30 | 命85% 追90%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.1｜tech_autocannons_2 |
+| 哨卫啐炮（SENTINEL_SPITTER_GUN_SMALL） | small/point_defence/space_fauna_mutation | 伤2–4｜期1天｜DPS 2.25｜程30 | 命75% 追10%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_1 |
+| 骨片加速器（SHARD_ACCELERATOR_SMALL） | small/instant/space_fauna_mutation | 伤1–5｜期2.15天｜DPS 1.05｜程40 | 命75% 追70%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_1 |
+| 晶片高斯炮（SHARD_GAUSS_ACCELERATOR_SMALL） | small/instant/space_fauna_mutation | 伤6–13｜期2.15天｜DPS 3.31｜程40 | 命75% 追70%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.1｜tech_mass_drivers_5 |
+| 骨片轨道炮（SHARD_RAIL_ACCELERATOR_SMALL） | small/instant/space_fauna_mutation | 伤3–8｜期2.16天｜DPS 1.91｜程40 | 命75% 追70%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_3 |
+| 锐眼激光（SHARP_EYE_LASER_SMALL） | small/instant/space_fauna_mutation | 伤2–7｜期1.2天｜DPS 3｜程30 | 命80% 追60%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mining_drone_weapon_1 |
+| 小型远古穴蚀坍缩器（SMALL_ARCHAEO_BIO_LASER） | small/instant/archaeotech | 伤14.4–38.8｜期4.25天｜DPS 5.63｜程20 | 命90% 追50%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电-15｜合金23 小遗珍8｜tech_archaeo_lasers |
+| 小型远古巨炮组（SMALL_ARCHAEO_KINETIC） | small/instant/archaeotech | 伤12–35｜期2.9天｜DPS 4.05｜程75 | 命50% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金23 小遗珍8｜tech_archaeo_mass_drivers |
+| 小型远古穴蚀坍缩器（SMALL_ARCHAEO_LASER） | small/instant/archaeotech | 伤11.5–31｜期4.25天｜DPS 4.5｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电-15｜合金23 小遗珍8｜tech_archaeo_lasers |
+| 小型机关炮（SMALL_AUTOCANNON_1） | small/instant/standard | 伤8–16｜期0.85天｜DPS 12｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23｜tech_autocannons_1 |
+| 小型撕裂者机关炮（SMALL_AUTOCANNON_2） | small/instant/standard | 伤10–21｜期0.85天｜DPS 15.5｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金23 易爆微粒0.2｜tech_autocannons_2 |
+| 小型烈焰风暴机关炮（SMALL_AUTOCANNON_3） | small/instant/standard | 伤13–27｜期0.85天｜DPS 20｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金35 易爆微粒0.4｜tech_autocannons_3 |
+| 纳米机关炮（SMALL_AUTOCANNON_4） | small/instant/standard | 伤17–35｜期0.85天｜DPS 26｜程30 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金53 纳米0.6｜tech_nanite_autocannon |
+| 小型远古骨片巨炮组（SMALL_BIO_ARCHAEO_KINETIC） | small/instant/archaeotech | 伤12–43.8｜期2.9天｜DPS 4.81｜程38 | 命50% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金23 小遗珍8｜tech_archaeo_mass_drivers |
+| 小型刚毛炮（SMALL_BIO_AUTOCANNON_1） | small/instant/bioship | 伤10–20｜期0.85天｜DPS 15｜程15 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23｜tech_autocannons_1 |
+| 小型撕裂者刚毛炮（SMALL_BIO_AUTOCANNON_2） | small/instant/bioship | 伤12.5–26.2｜期0.85天｜DPS 19.38｜程15 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金23 易爆微粒0.2｜tech_autocannons_2 |
+| 小型火风暴刚毛炮（SMALL_BIO_AUTOCANNON_3） | small/instant/bioship | 伤16.2–33.8｜期0.85天｜DPS 25｜程15 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金35 易爆微粒0.4｜tech_autocannons_3 |
+| 小型纳米刚毛炮（SMALL_BIO_AUTOCANNON_4） | small/instant/bioship | 伤21.2–43.8｜期0.85天｜DPS 32.5｜程15 | 命85% 追75%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-30｜合金53 纳米0.6｜tech_nanite_autocannon |
+| 分子裂解炮（SMALL_BIO_DISRUPTOR_1） | small/instant/bioship | 伤1.2–14｜期2.3天｜DPS 3.32｜程15 | 命100% 追60%｜盾×1 甲×1.25 船×1｜穿盾50% 穿甲50%｜体×0 | 电-10｜合金23｜tech_disruptors_1 |
+| 离子分子裂解炮（SMALL_BIO_DISRUPTOR_2） | small/instant/bioship | 伤1.2–18.4｜期2.3天｜DPS 4.27｜程15 | 命100% 追60%｜盾×1 甲×1.25 船×1｜穿盾60% 穿甲60%｜体×0 | 电-13｜合金23 稀有水晶0.2｜tech_disruptors_2 |
+| 相位分子裂解炮（SMALL_BIO_DISRUPTOR_3） | small/instant/bioship | 伤1.2–23.8｜期2.3天｜DPS 5.43｜程15 | 命100% 追60%｜盾×1 甲×1.25 船×1｜穿盾70% 穿甲70%｜体×0 | 电-17｜合金35 稀有水晶0.4｜tech_disruptors_3 |
+| 小型骨片加速器（SMALL_BIO_MASS_DRIVER_1） | small/instant/bioship | 伤6.2–20｜期2.9天｜DPS 3.39｜程25 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金10｜tech_mass_drivers_1 |
+| 小型生物线圈骨片炮（SMALL_BIO_MASS_DRIVER_2） | small/instant/bioship | 伤8.8–26.2｜期2.9天｜DPS 4.53｜程25 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15｜tech_mass_drivers_2 |
+| 小型骨片轨道炮（SMALL_BIO_MASS_DRIVER_3） | small/instant/bioship | 伤11.2–33.8｜期2.9天｜DPS 5.82｜程25 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金23｜tech_mass_drivers_3 |
+| 小型先进骨片轨道炮（SMALL_BIO_MASS_DRIVER_4） | small/instant/bioship | 伤15–43.8｜期2.9天｜DPS 7.6｜程25 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23 易爆微粒0.2｜tech_mass_drivers_4 |
+| 小型晶片高斯炮（SMALL_BIO_MASS_DRIVER_5） | small/instant/bioship | 伤20–57.5｜期2.9天｜DPS 10.02｜程25 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金35 易爆微粒0.4｜tech_mass_drivers_5 |
+| 小型生物等离子喷射炮（SMALL_BIO_PLASMA_1） | small/instant/bioship | 伤15–41.2｜期5天｜DPS 4.5｜程20 | 命80% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23｜tech_plasma_1 |
+| 小型生物等离子加速炮（SMALL_BIO_PLASMA_2） | small/instant/bioship | 伤20–53.8｜期5天｜DPS 7.38｜程20 | 命100% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金23 异星天然气0.2｜tech_plasma_2 |
+| 小型生物等离子加农炮（SMALL_BIO_PLASMA_3） | small/instant/bioship | 伤26.2–70｜期5天｜DPS 7.7｜程20 | 命80% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金35 异星天然气0.4｜tech_plasma_3 |
+| 小型灵能生物裂解炮（SMALL_BIO_PSIONIC_DISRUPTOR） | small/instant/psionic_shroud | 伤1.2–31.2｜期2.3天｜DPS 7.07｜程15 | 命100% 追60%｜盾×1 甲×1.25 船×1｜穿盾80% 穿甲80%｜体×0 | 电-23｜合金35 泽洛0.3｜tech_psionic_disruptor |
+| 小型蓝光投射器（SMALL_BLUE_BIO_LASER） | small/instant/bioship | 伤10–26.2｜期4.25天｜DPS 3.84｜程20 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15｜tech_lasers_2 |
+| 小型蓝激光（SMALL_BLUE_LASER） | small/instant/standard | 伤8–21｜期4.25天｜DPS 3.07｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15｜tech_lasers_2 |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_BLUE_ELITE_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_BLUE_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_GREEN_ELITE_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_GREEN_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_RED_ELITE_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+
+#### 常规动能／能量／直伤槽位（S / M / L）（续表 9：第 321–358 项／共 358 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_RED_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_YELLOW_ELITE_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+| 小型碎片发射器（SMALL_CRYSTAL_SHIP_YELLOW_LIGHTNING） | small/instant/monster_npc | 伤10–30｜期4.25天｜DPS 3.53｜程45 | 命75% 追50%｜盾×1 甲×1 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 矿43.2｜无 |
+| 小型裂解炮（SMALL_DISRUPTOR_1） | small/instant/standard | 伤1–11.2｜期2.3天｜DPS 2.65｜程30 | 命100% 追60%｜盾×1.25 甲×1 船×1｜穿盾50% 穿甲50%｜体×0 | 电-10｜合金23｜tech_disruptors_1 |
+| 小型离子裂解炮（SMALL_DISRUPTOR_2） | small/instant/standard | 伤1–14.7｜期2.3天｜DPS 3.41｜程30 | 命100% 追60%｜盾×1.25 甲×1 船×1｜穿盾60% 穿甲60%｜体×0 | 电-13｜合金23 稀有水晶0.2｜tech_disruptors_2 |
+| 小型相位裂解炮（SMALL_DISRUPTOR_3） | small/instant/standard | 伤1–19｜期2.3天｜DPS 4.35｜程30 | 命100% 追60%｜盾×1.25 甲×1 船×1｜穿盾70% 穿甲70%｜体×0 | 电-17｜合金35 稀有水晶0.4｜tech_disruptors_3 |
+| 小型物质分解器（SMALL_ED_WEAPON） | small/instant/critter_playable | 伤20–49｜期4.25天｜DPS 7.31｜程30 | 命90% 追60%｜盾×0.25 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0.05 | 电-25｜合金53 稀有水晶0.6｜tech_extradimensional_weapon_1 |
+| 小型紫外激光（SMALL_EVENT_UV_LASER） | small/instant/npc_or_fixed | 伤12–29｜期3.6天｜DPS 4.84｜程30 | 命85% 追50%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 小型伽马光投射器（SMALL_GAMMA_BIO_LASER） | small/instant/bioship | 伤21.2–57.5｜期4.25天｜DPS 8.34｜程20 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金35 稀有水晶0.4｜tech_lasers_5 |
+| 小型伽马激光（SMALL_GAMMA_LASER） | small/instant/standard | 伤17–46｜期4.25天｜DPS 6.67｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金35 稀有水晶0.4｜tech_lasers_5 |
+| 小型物质加速炮（SMALL_MASS_DRIVER_1） | small/instant/standard | 伤5–16｜期2.9天｜DPS 2.72｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金10｜tech_mass_drivers_1 |
+| 小型线圈炮（SMALL_MASS_DRIVER_2） | small/instant/standard | 伤7–21｜期2.9天｜DPS 3.62｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15｜tech_mass_drivers_2 |
+| 小型磁轨炮（SMALL_MASS_DRIVER_3） | small/instant/standard | 伤9–27｜期2.9天｜DPS 4.66｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金23｜tech_mass_drivers_3 |
+| 小型先进型磁轨炮（SMALL_MASS_DRIVER_4） | small/instant/standard | 伤12–35｜期2.9天｜DPS 6.08｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23 易爆微粒0.2｜tech_mass_drivers_4 |
+| 小型高斯炮（SMALL_MASS_DRIVER_5） | small/instant/standard | 伤16–46｜期2.9天｜DPS 8.02｜程50 | 命75% 追50%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金35 易爆微粒0.4｜tech_mass_drivers_5 |
+| 小型采矿光投射器（SMALL_MINING_BIO_LASER） | small/instant/bioship | 伤10–26.2｜期2.3天｜DPS 5.91｜程15 | 命75% 追40%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15｜tech_mining_drone_weapon_1 |
+| 小型切割激光（SMALL_MINING_LASER） | small/instant/critter_playable | 伤8–21｜期2.3天｜DPS 4.73｜程30 | 命75% 追40%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15｜tech_mining_drone_weapon_1 |
+| 小型太虚光束（SMALL_NV_WEAPON） | small/instant/standard | 伤6–16｜期4.25天｜DPS 2.33｜程60 | 命90% 追60%｜盾×5 甲×0.25 船×0.25｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15｜无 |
+| 小型等离子发射器（SMALL_PLASMA_1） | small/instant/standard | 伤12–33｜期5天｜DPS 3.6｜程40 | 命80% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23｜tech_plasma_1 |
+| 小型等离子加速炮（SMALL_PLASMA_2） | small/instant/standard | 伤16–43｜期5天｜DPS 5.9｜程40 | 命100% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金23 异星天然气0.2｜tech_plasma_2 |
+| 小型等离子加农炮（SMALL_PLASMA_3） | small/instant/standard | 伤21–56｜期5天｜DPS 6.16｜程40 | 命80% 追40%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金35 异星天然气0.4｜tech_plasma_3 |
+| 小型灵能裂解炮（SMALL_PSIONIC_DISRUPTOR） | small/instant/psionic_shroud | 伤1–25｜期2.3天｜DPS 5.65｜程30 | 命100% 追60%｜盾×1.25 甲×1 船×1｜穿盾80% 穿甲80%｜体×0 | 电-23｜合金35 泽洛0.3｜tech_psionic_disruptor |
+| 小型红光投射器（SMALL_RED_BIO_LASER） | small/instant/bioship | 伤7.5–20｜期4.25天｜DPS 2.91｜程20 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金10｜tech_lasers_1 |
+| 小型红激光（SMALL_RED_LASER） | small/instant/standard | 伤6–16｜期4.25天｜DPS 2.33｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金10｜tech_lasers_1 |
+| 小型虫灾酸爆（SMALL_SCOURGE_PROJECTILE_WEAPON） | small/instant/monster_npc | 伤20–46｜期4.25天｜DPS 5.82｜程60 | 命75% 追70%｜盾×1.5 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35｜无 |
+| 小型变形虫武器（SMALL_SPACE_AMOEBA_WEAPON） | small/instant/monster_npc | 伤9–22｜期3.6天｜DPS 3.23｜程40 | 命75% 追50%｜盾×1 甲×1.25 船×1.33｜穿盾0% 穿甲0%｜体×0 | 电0｜合金35 粮68.4｜无 |
+| 小型紫外光投射器（SMALL_UV_BIO_LASER） | small/instant/bioship | 伤12.5–33.8｜期4.25天｜DPS 4.9｜程20 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金23｜tech_lasers_3 |
+| 小型紫外激光（SMALL_UV_LASER） | small/instant/standard | 伤10–27｜期4.25天｜DPS 3.92｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金23｜tech_lasers_3 |
+| 小型X光投射器（SMALL_XRAY_BIO_LASER） | small/instant/bioship | 伤16.2–43.8｜期4.25天｜DPS 6.35｜程20 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23 稀有水晶0.2｜tech_lasers_4 |
+| 小型X射线激光（SMALL_XRAY_LASER） | small/instant/standard | 伤13–35｜期4.25天｜DPS 5.08｜程40 | 命90% 追50%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金23 稀有水晶0.2｜tech_lasers_4 |
+| 能量虹吸器（SPACE_WHALE_WEAPON_1） | small/instant/critter_playable | 伤8–21｜期4.25天｜DPS 2.56｜程60 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金15 粮54｜tech_space_whale_weapon_1 |
+| 能量虹吸器（SPACE_WHALE_WEAPON_2） | small/instant/monster_npc | 伤8–21｜期4.25天｜DPS 2.56｜程60 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜合金15 粮108｜无 |
+| 快子光束（TACHYON_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤21–51｜期6.55天｜DPS 4.67｜程60 | 命85% 追50%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.2｜tech_energy_lance_2 |
+| 棘刺炮（THORN_CANNON_SMALL） | small/instant/space_fauna_mutation | 伤3–6｜期0.65天｜DPS 5.88｜程30 | 命85% 追90%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_autocannons_1 |
+| 毒圣之唾（TOXIC_GOD_SMALL_WEAPON） | small/instant/monster_npc | 伤50–200｜期2.05天｜DPS 48.78｜程250 | 命80% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 紫外眼光线（UV_EYE_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤5–11｜期4.25天｜DPS 1.69｜程40 | 命90% 追70%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_3 |
+| 虚空虫之牙（VOIDWORM_BITE_1） | small/instant/monster_npc | 伤36–50｜期24天｜DPS 1.79｜程10 | 命100% 追75%｜盾×2 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮27 矿27｜无 |
+| X射线眼光线（XRAY_EYE_BEAM_SMALL） | small/instant/space_fauna_mutation | 伤7–14｜期4.25天｜DPS 2.22｜程40 | 命90% 追70%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.1｜tech_lasers_4 |
+
+### 脊峰与巨炮槽位（X / T / W / 巨像）（共 104 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 酸爆棘刺炮（ACIDSTORM_THORN_CANNON_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤78–162｜期1.7天｜DPS 60｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒1.2｜tech_autocannons_3 |
+| 先进骨片轨道炮（ADVANCED_SHARD_RAIL_ACCELERATOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤72–210｜期4.25天｜DPS 24.88｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.9｜tech_mass_drivers_4 |
+| 远古坍缩光线（ANCIENT_COLLAPSER_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤69–186｜期5.7天｜DPS 20.13｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1｜穿盾0% 穿甲50%｜体×0 | 电0｜粮1 矿1 小遗珍10.8｜tech_archaeo_lasers |
+| 远古碎盾炮（ANCIENT_FRAGMENTOR_ARTILLERY_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤413–1170｜期10.4天｜DPS 57.08｜程45–120 | 命75% 追0%｜盾×2.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍22.5｜tech_archaeo_mass_accelerator |
+| 远古骨片巨炮组（ANCIENT_MACRO_SHARD_BATTERIES_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤62–186｜期4.25天｜DPS 14.59｜程100 | 命50% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 小遗珍10.8｜tech_archaeo_mass_drivers |
+| 远古纳米爪云发射器（ANCIENT_NANO_TALON_CLOUD_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤17–29｜期1.25天｜DPS 18.4｜程100 | 命100% 追25%｜盾×1 甲×1 船×1.25｜穿盾100% 穿甲100%｜体×0｜弹速400 弹血20 | 电0｜粮1 矿1 小遗珍12.6｜tech_archaeo_missiles |
+| 远古投网器（ANCIENT_WEB_SLINGER_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤5–10｜期0.12天｜DPS 46.88｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1 小遗珍14.4｜tech_archaeo_point_defence |
+| 反物质发射器（ANTIMATTER_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤220–347｜期10.5天｜DPS 27｜程100 | 命100% 追5%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血20 | 电0｜粮1 矿1｜tech_missiles_3 |
+| 远古饱和剂发射炮（ARCHAEO_X） | extra_large/instant/archaeotech | 伤920–2600｜期11.4天｜DPS 115.79｜程45–150 | 命75% 追0%｜盾×2.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-200｜合金833 小遗珍125｜tech_archaeo_mass_accelerator |
+| 电弧发射器（ARC_EMITTER_1） | extra_large/instant/standard | 伤1–1300｜期10.1天｜DPS 64.41｜程10–150 | 命100% 追0%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-200｜合金550 稀有水晶5.9｜tech_arc_emitter_1 |
+| 聚能电弧发射器（ARC_EMITTER_2） | extra_large/instant/standard | 伤2–1690｜期10.1天｜DPS 83.76｜程10–150 | 命100% 追0%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-260｜合金833 稀有水晶8.8｜tech_arc_emitter_2 |
+| 刺孢子发射器（BARBED_SPORE_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤135–186｜期4.75天｜DPS 33.79｜程120 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血60 | 电0｜粮1 矿1 易爆微粒1.2｜tech_swarmer_missiles_2 |
+| 针刺火炮（BARB_ARTILLERY_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤4–8｜期0.12天｜DPS 37.5｜程30 | 命75% 追70%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_3 |
+| 针刺炮组（BARB_BATTERIES_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤2–4｜期0.12天｜DPS 18.75｜程30 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_1 |
+| 针刺加农炮（BARB_CANNONS_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤3–6｜期0.12天｜DPS 28.12｜程30 | 命75% 追60%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_flak_batteries_2 |
+| 屏障啐炮（BARRIER_SPITTER_GUN_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤3–6｜期0.12天｜DPS 28.12｜程30 | 命75% 追20%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_2 |
+| 雷霆喷涌（BEHEMOTH_LIGHTNING_WEAPON） | extra_large/instant/behemoth_crisis | 伤1.5–1500｜期10.1天｜DPS 74.33｜程10–150 | 命100% 追0%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 虚境闪电（BEHOLDER_CLOUD_LIGHTNING） | extra_large/instant/npc_or_fixed | 伤1–126｜期22.15天｜DPS 2.87｜程200 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-23｜合金38｜无 |
+| 远古碎盾炮（BIO_ARCHAEO_X） | extra_large/instant/archaeotech | 伤736–2080｜期17天｜DPS 62.12｜程45–120 | 命75% 追0%｜盾×2.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-200｜合金833 小遗珍125｜tech_archaeo_mass_accelerator |
+| 雷霆喷涌（BIO_ARC_EMITTER_1） | extra_large/instant/bioship | 伤1–1040｜期15.1天｜DPS 34.47｜程10–120 | 命100% 追0%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-200｜合金550 稀有水晶5.9｜tech_arc_emitter_1 |
+| 雷霆射流（BIO_ARC_EMITTER_2） | extra_large/instant/bioship | 伤1.5–1352｜期15.1天｜DPS 44.82｜程10–120 | 命100% 追0%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电-260｜合金833 稀有水晶8.8｜tech_arc_emitter_2 |
+| 生物线圈骨片炮（BIO_COIL_SHARD_ACCELERATOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤42–126｜期4.25天｜DPS 14.82｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_2 |
+| 生物分解器（BIO_DISINTEGRATOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤120–294｜期4.25天｜DPS 43.84｜程70 | 命90% 追5%｜盾×0.25 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0.1 | 电0｜粮1 矿1 稀有水晶1.5｜tech_extradimensional_weapon_1 |
+| 粒子光束（BIO_ENERGY_LANCE_1） | extra_large/instant/bioship | 伤480–1200｜期14.9天｜DPS 47.92｜程120 | 命85% 追0%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-200｜合金550 稀有水晶5.9｜tech_energy_lance_1 |
+| 快子光束（BIO_ENERGY_LANCE_2） | extra_large/instant/bioship | 伤624–1560｜期14.9天｜DPS 62.3｜程120 | 命85% 追0%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-260｜合金833 稀有水晶8.8｜tech_energy_lance_2 |
+| 兆级加农炮（BIO_MASS_ACCELERATOR_1） | extra_large/instant/bioship | 伤560–1600｜期17天｜DPS 47.65｜程45–120 | 命75% 追0%｜盾×1.5 甲×0.75 船×1｜穿盾0% 穿甲0%｜体×0 | 电-200｜合金550 易爆微粒5.9｜tech_mass_accelerator_1 |
+| 千兆级加农炮（BIO_MASS_ACCELERATOR_2） | extra_large/instant/bioship | 伤728–2080｜期17天｜DPS 61.94｜程45–120 | 命75% 追0%｜盾×1.5 甲×0.75 船×1｜穿盾0% 穿甲0%｜体×0 | 电-260｜合金833 易爆微粒8.8｜tech_mass_accelerator_2 |
+| 生物等离子加速炮（BIO_PLASMA_ACCELERATOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤96–258｜期6.4天｜DPS 22.12｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气0.9｜tech_plasma_2 |
+| 生物等离子加农炮（BIO_PLASMA_CANNON_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤126–336｜期6.4天｜DPS 28.88｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 异星天然气1.2｜tech_plasma_3 |
+| 生物等离子喷射炮（BIO_PLASMA_THROWER_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤72–198｜期6.4天｜DPS 16.88｜程45–80 | 命80% 追5%｜盾×0.25 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_plasma_1 |
+| 生物鱼雷（BIO_TORPEDOES_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤200–300｜期20.75天｜DPS 12.05｜程30 | 命100% 追0%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速200 弹血8 | 电0｜粮1 矿1｜tech_torpedoes_1 |
+| 蓝眼光线（BLUE_EYE_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤48–126｜期5.7天｜DPS 13.74｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_2 |
+| 覆甲生物鱼雷（CARAPACE_BIO_TORPEDOES_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤260–390｜期20.75天｜DPS 15.66｜程30 | 命100% 追0%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速225 弹血13 | 电0｜粮1 矿1 易爆微粒0.9｜tech_torpedoes_2 |
+| 几丁质巨炮（CHITIN_ARTILLERY_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤195–585｜期7.15天｜DPS 40.91｜程45–120 | 命75% 追0%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒1.5｜tech_kinetic_artillery_2 |
+| 几丁质火炮（CHITIN_BATTERY_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤150–450｜期7.15天｜DPS 31.47｜程120 | 命75% 追0%｜盾×2 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒1.2｜tech_kinetic_artillery_1 |
+| 毁灭者生物鱼雷（DEVASTATOR_BIO_TORPEDOES_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤338–507｜期20.75天｜DPS 20.36｜程30 | 命100% 追0%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速250 弹血19 | 电0｜粮1 矿1 易爆微粒1.2｜tech_torpedoes_3 |
+| 位面光束（DIMENSIONAL_HORROR_PRIMARY_WEAPON） | extra_large/instant/monster_npc | 伤500–5000｜期21.25天｜DPS 110｜程30–250 | 命85% 追0%｜盾×0.25 甲×1 船×1｜穿盾0% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 粒子光矛（ENERGY_LANCE_1） | extra_large/instant/standard | 伤600–1500｜期9.95天｜DPS 89.7｜程150 | 命85% 追0%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-200｜合金550 稀有水晶5.9｜tech_energy_lance_1 |
+| 快子光矛（ENERGY_LANCE_2） | extra_large/instant/standard | 伤780–1950｜期9.95天｜DPS 116.61｜程150 | 命85% 追0%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电-260｜合金833 稀有水晶8.8｜tech_energy_lance_2 |
+| 能量虹吸（ENERGY_SIPHON_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤48–118｜期5.75天｜DPS 14.43｜程100 | 命100% 追5%｜盾×2 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_space_whale_weapon_1 |
+
+#### 脊峰与巨炮槽位（X / T / W / 巨像）（续表 2：第 41–80 项／共 104 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 雷霆射流（FOCUSED_LIGHTNING_EMITTER_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤2–845｜期10.1天｜DPS 41.93｜程120 | 命100% 追5%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶1.5｜tech_arc_emitter_2 |
+| 伽马眼光线（GAMMA_EYE_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤102–276｜期5.7天｜DPS 29.84｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶1.2｜tech_lasers_5 |
+| 胃袋喷泉（GASTRIC_FOUNTAIN_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤650–1600｜期11.4天｜DPS 88.82｜程45–180 | 命90% 追0%｜盾×0.75 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_unique_mutation_cutholoid |
+| 千兆级轰炮（GIGA_BOMBARD_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤403–1170｜期10.4天｜DPS 56.72｜程45–120 | 命75% 追0%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒1.5｜tech_mass_accelerator_2 |
+| 守护者啐炮（GUARDIAN_SPITTER_GUN_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤4–8｜期0.12天｜DPS 37.5｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_3 |
+| 离子分子裂解炮（ION_MOLECULAR_DISRUPTOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤1–79｜期4.5天｜DPS 8.89｜程50 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶0.9｜tech_disruptors_2 |
+| 虫灾导弹（LARGE_SCOURGE_MISSILE_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤285–385｜期6.15天｜DPS 54.47｜程90 | 命100% 追70%｜盾×1 甲×0.8 船×1｜穿盾100% 穿甲0%｜体×0.1｜弹速400 弹血30 | 电0｜粮1 矿1｜tech_scourge_missile_1 |
+| 透镜麻痹者（LENS_FLARE_BEAM） | extra_large/instant/standard | 伤750–1750｜期12.6天｜DPS 89.29｜程150 | 命90% 追0%｜盾×1 甲×1 船×1.25｜穿盾50% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 雷霆吹息（LIGHTNING_BREATH_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤1–106｜期7.15天｜DPS 7.48｜程60 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_space_cloud_weapon_1 |
+| 雷霆喷涌（LIGHTNING_EMITTER_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤1–650｜期10.1天｜DPS 32.23｜程120 | 命100% 追5%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶1.2｜tech_arc_emitter_1 |
+| 掠夺者发射器（MARAUDER_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤372–586｜期10.5天｜DPS 45.62｜程100 | 命100% 追5%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血28 | 电0｜粮1 矿1 易爆微粒1.2｜tech_missiles_4 |
+| 兆级加农炮（MASS_ACCELERATOR_1） | extra_large/instant/standard | 伤700–2000｜期11.4天｜DPS 88.82｜程45–150 | 命75% 追0%｜盾×1.5 甲×0.75 船×1｜穿盾0% 穿甲0%｜体×0 | 电-200｜合金550 易爆微粒5.9｜tech_mass_accelerator_1 |
+| 千兆级加农炮（MASS_ACCELERATOR_2） | extra_large/instant/standard | 伤910–2600｜期11.4天｜DPS 115.46｜程45–150 | 命75% 追0%｜盾×1.5 甲×0.75 船×1｜穿盾0% 穿甲0%｜体×0 | 电-260｜合金833 易爆微粒8.8｜tech_mass_accelerator_2 |
+| 兆级轰炮（MEGA_BOMBARD_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤310–900｜期10.4天｜DPS 43.63｜程45–120 | 命75% 追0%｜盾×1.5 甲×0.25 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒1.2｜tech_mass_accelerator_1 |
+| 瘴气发射器（MIASMA_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤130–205｜期10.5天｜DPS 15.95｜程100 | 命100% 追5%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血9 | 电0｜粮1 矿1｜tech_missiles_1 |
+| 分子裂解炮（MOLECULAR_DISRUPTOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤1–61｜期4.5天｜DPS 6.89｜程50 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1｜tech_disruptors_1 |
+| 纳米赋能针刺火炮（NANITE_INFUSED_BARB_ARTILLERY_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤6–11｜期0.12天｜DPS 53.12｜程30 | 命75% 追80%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米1.5｜tech_nanite_flak_batteries |
+| 纳米赋能棘刺炮（NANITE_INFUSED_THORN_CANNON_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤102–210｜期1.7天｜DPS 78｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 纳米1.5｜tech_nanite_autocannon |
+| 中子喷射炮（NEUTRON_THROWER_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤121–261｜期21.25天｜DPS 6.74｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气1.5｜tech_energy_torpedoes_2 |
+| 太虚虹吸（NULL_VOID_SIPHON_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤36–95｜期5.7天｜DPS 10.34｜程120 | 命90% 追5%｜盾×4 甲×0.25 船×0.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜无 |
+| 粒子光束（PARTICLE_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤220–570｜期9.1天｜DPS 36.9｜程120 | 命85% 追5%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶1.2｜tech_energy_lance_1 |
+| 相位分子裂解炮（PHASED_MOLECULAR_DISRUPTOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤1–103｜期4.5天｜DPS 11.56｜程50 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 稀有水晶1.2｜tech_disruptors_3 |
+| 质子喷射炮（PROTON_THROWER_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤47–101｜期21.25天｜DPS 2.61｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电0｜粮1 矿1 异星天然气1.2｜tech_energy_torpedoes_1 |
+| 灵能生物裂解炮（PSIONIC_BIO_DISRUPTOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤1–163｜期4.5天｜DPS 18.22｜程70 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.7｜tech_psionic_disruptor |
+| 泽珞荚（PSIONIC_BIO_LAUNCHER_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤130–280｜期21.25天｜DPS 7.24｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾50% 穿甲50%｜体×0.2 | 电0｜粮1 矿1 泽洛1｜tech_zro_launcher |
+| 灵能生物闪电（PSIONIC_BIO_LIGHTNING_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤1–139｜期4.5天｜DPS 15.56｜程70 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜粮1 矿1 泽洛0.5｜tech_psionic_lightning |
+| 量子发射器（QUANTUM_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤286–451｜期10.5天｜DPS 35.1｜程100 | 命100% 追5%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血24 | 电0｜粮1 矿1 易爆微粒0.9｜tech_missiles_4 |
+| 红眼光线（RED_EYE_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤36–96｜期5.7天｜DPS 10.42｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_1 |
+| 撕裂者棘刺炮（RIPPER_THORN_CANNON_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤60–126｜期1.7天｜DPS 46.5｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒0.9｜tech_autocannons_2 |
+| 哨卫啐炮（SENTINEL_SPITTER_GUN_EXTRA_LARGE） | extra_large/point_defence/space_fauna_mutation | 伤2–4｜期0.12天｜DPS 18.75｜程30 | 命75% 追10%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电0｜粮1 矿1｜tech_pd_tracking_1 |
+| 骨片加速器（SHARD_ACCELERATOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤30–96｜期4.25天｜DPS 11.12｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_1 |
+| 晶片高斯炮（SHARD_GAUSS_ACCELERATOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤96–276｜期4.25天｜DPS 32.82｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 易爆微粒1.2｜tech_mass_drivers_5 |
+| 骨片轨道炮（SHARD_RAIL_ACCELERATOR_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤54–162｜期4.25天｜DPS 19.06｜程45–100 | 命75% 追5%｜盾×1.5 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mass_drivers_3 |
+| 锐眼激光（SHARP_EYE_LASER_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤48–122｜期4.5天｜DPS 12.28｜程50 | 命65% 追10%｜盾×0.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_mining_drone_weapon_1 |
+| 太阳耀斑发射器（SOLARFLARE_EMITTER） | extra_large/instant/standard | 伤2500–6500｜期25.5天｜DPS 150｜程250 | 命85% 追0%｜盾×0.75 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-500｜合金500｜无 |
+| 孢子发射器（SPORE_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤80–110｜期4.75天｜DPS 20｜程120 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血40 | 电0｜粮1 矿1｜tech_swarmer_missiles_1 |
+| 吞噬光束（STELLARITE_BEAM） | extra_large/instant/monster_npc | 伤4948–12123｜期9.95天｜DPS 729.16｜程30–100 | 命85% 追0%｜盾×0.75 甲×2 船×2｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 快子光束（TACHYON_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤286–741｜期9.1天｜DPS 47.96｜程120 | 命85% 追5%｜盾×0.5 甲×2 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶1.5｜tech_energy_lance_2 |
+| 棘刺炮（THORN_CANNON_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤48–96｜期1.7天｜DPS 36｜程40 | 命85% 追25%｜盾×1.5 甲×0.25 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_autocannons_1 |
+| 紫外眼光线（UV_EYE_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤60–162｜期5.7天｜DPS 17.53｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1｜tech_lasers_3 |
+
+#### 脊峰与巨炮槽位（X / T / W / 巨像）（续表 3：第 81–104 项／共 104 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 易爆瘴气发射器（VOLATILE_MIASMA_LAUNCHER_EXTRA_LARGE） | extra_large/missile/space_fauna_mutation | 伤169–267｜期10.5天｜DPS 20.76｜程100 | 命100% 追5%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血12 | 电0｜粮1 矿1｜tech_missiles_2 |
+| X射线眼光线（XRAY_EYE_BEAM_EXTRA_LARGE） | extra_large/instant/space_fauna_mutation | 伤78–210｜期5.7天｜DPS 22.74｜程80 | 命90% 追5%｜盾×0.5 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电0｜粮1 矿1 稀有水晶0.9｜tech_lasers_4 |
+| 地爆天星（PLANET_KILLER_CRACKER） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_pk_cracker |
+| 天洪浩荡（PLANET_KILLER_DELUGE） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜无 |
+| 降智光束（PLANET_KILLER_DEVOLUTION） | planet_killer/planet_killer/archaeotech | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_archaeo_pk_devolving_beam |
+| 天神裁决（PLANET_KILLER_GODRAY） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_pk_godray |
+| 巨胃（PLANET_KILLER_MAW） | planet_killer/planet_killer/behemoth_crisis | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 纳米灾疫（PLANET_KILLER_NANOBOTS） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_pk_nanobots |
+| 中子灭杀（PLANET_KILLER_NEUTRON） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_pk_neutron |
+| 安乐天使（PLANET_KILLER_SHIELDER） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_pk_shielder |
+| 行星熔炉（PLANET_KILLER_SMELTER） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_pk_smelter |
+| 星爆器（PLANET_KILLER_STAR_CRACKER） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜tech_btc_1 |
+| 毒流天降（PLANET_KILLER_TOXIFIER） | planet_killer/planet_killer/standard | 伤0–0｜期7.5天｜DPS 0｜程0 | 命100% 追0%｜盾×0 甲×0 船×0｜穿盾0% 穿甲0%｜体×0 | 电-7500｜无｜无 |
+| 远古湮灭眩光（ARCHAEO_ION） | titanic/instant/archaeotech | 伤5000–10000｜期12.75天｜DPS 500｜程125 | 命85% 追0%｜盾×0.5 甲×1.75 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-500｜合金2083 小遗珍125｜tech_archaeo_titan_beam |
+| 远古湮灭眩光（ARCHAEO_TITAN） | titanic/instant/archaeotech | 伤5000–10000｜期12.75天｜DPS 500｜程125 | 命85% 追0%｜盾×0.5 甲×1.75 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-500｜合金2083 小遗珍125｜tech_archaeo_titan_beam |
+| 毁灭者大炮（ARKSHIP_DEVASTATOR_WEAPON） | titanic/instant/nomad_dlc | 伤7500–15000｜期25.5天｜DPS 330.88｜程30–300 | 命75% 追0%｜盾×1.5 甲×1.5 船×1.5｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 相干等离子光束（BEHEMOTH_TITAN_WEAPON） | titanic/instant/behemoth_crisis | 伤5000–12500｜期25.5天｜DPS 291.67｜程30–150 | 命85% 追0%｜盾×2 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 我们的科学家完全搞不懂这些东西的原理。（ELDER_SPACE_WHALE_WEAPON） | titanic/instant/npc_or_fixed | 伤4948–12123｜期25.5天｜DPS 284.52｜程30–150 | 命85% 追0%｜盾×2 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 能量弧（GG_BEAM） | titanic/instant/npc_or_fixed | 伤1–9999｜期16.35天｜DPS 305.81｜程200 | 命100% 追20%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 能量弧（GG_BEAM_STATIC） | titanic/instant/npc_or_fixed | 伤1–9999｜期16.35天｜DPS 305.81｜程30–200 | 命100% 追20%｜盾×1 甲×1 船×1｜穿盾100% 穿甲100%｜体×0 | 电0｜无｜无 |
+| 离子加农炮（PERDITION_BEAM_ION） | titanic/instant/standard | 伤5000–10000｜期25.5天｜DPS 250｜程250 | 命85% 追0%｜盾×0.75 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-500｜合金2083 稀有水晶22｜tech_titans |
+| 炼狱射线（PERDITION_BEAM_TITAN） | titanic/instant/standard | 伤5000–10000｜期25.5天｜DPS 250｜程250 | 命85% 追0%｜盾×0.75 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-500｜合金2083 稀有水晶22｜tech_titans |
+| 废品发射器（SCAVENGER_MAIN_WEAPON） | titanic/instant/npc_or_fixed | 伤5000–10000｜期25.5天｜DPS 250｜程30–150 | 命85% 追0%｜盾×2 甲×0.8 船×2｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 泰坦光矛（TITAN_LASER） | titanic/instant/npc_or_fixed | 伤5000–10000｜期25.5天｜DPS 250｜程250 | 命85% 追0%｜盾×0.75 甲×1.5 船×1.25｜穿盾0% 穿甲0%｜体×0 | 电-500｜合金2083 稀有水晶22｜无 |
+
+### 导弹、鱼雷与点防槽位（G / P / PD）（共 126 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 远古纳米爪云发射器（ANCIENT_NANO_TALON_CLOUD_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤7–12｜期1.05天｜DPS 9.05｜程100 | 命100% 追25%｜盾×1 甲×1 船×1.25｜穿盾100% 穿甲100%｜体×0｜弹速400 弹血10 | 电0｜粮1 矿1 小遗珍10.8｜tech_archaeo_missiles |
+| 反物质发射器（ANTIMATTER_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤85–127｜期9.5天｜DPS 11.16｜程100 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血10 | 电0｜粮1 矿1｜tech_missiles_3 |
+| 刺孢子发射器（BARBED_SPORE_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤61–85｜期4.25天｜DPS 17.18｜程120 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血30 | 电0｜粮1 矿1 易爆微粒0.6｜tech_swarmer_missiles_2 |
+| 生物鱼雷（BIO_TORPEDOES_LARGE） | large/missile/space_fauna_mutation | 伤100–150｜期20.75天｜DPS 6.02｜程30 | 命100% 追10%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速200 弹血4 | 电0｜粮1 矿1｜tech_torpedoes_1 |
+| 覆甲生物鱼雷（CARAPACE_BIO_TORPEDOES_LARGE） | large/missile/space_fauna_mutation | 伤130–195｜期20.75天｜DPS 7.83｜程30 | 命100% 追10%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速225 弹血7 | 电0｜粮1 矿1 易爆微粒0.5｜tech_torpedoes_2 |
+| 毁灭者生物鱼雷（DEVASTATOR_BIO_TORPEDOES_LARGE） | large/missile/space_fauna_mutation | 伤169–254｜期20.75天｜DPS 10.19｜程30 | 命100% 追10%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速250 弹血10 | 电0｜粮1 矿1 易爆微粒0.6｜tech_torpedoes_3 |
+| 虫灾导弹（LARGE_SCOURGE_MISSILE_LARGE） | large/missile/space_fauna_mutation | 伤135–175｜期5.7天｜DPS 27.19｜程90 | 命100% 追80%｜盾×1 甲×0.8 船×1｜穿盾100% 穿甲0%｜体×0.1｜弹速400 弹血15 | 电0｜粮1 矿1｜tech_scourge_missile_1 |
+| 掠夺者发射器（MARAUDER_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤144–215｜期9.5天｜DPS 18.89｜程100 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血14 | 电0｜粮1 矿1 易爆微粒0.6｜tech_missiles_4 |
+| 瘴气发射器（MIASMA_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤50–75｜期9.5天｜DPS 6.58｜程100 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血6 | 电0｜粮1 矿1｜tech_missiles_1 |
+| 量子发射器（QUANTUM_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤111–165｜期9.5天｜DPS 14.53｜程100 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血12 | 电0｜粮1 矿1 易爆微粒0.5｜tech_missiles_4 |
+| 棘孢（SPIKESPORES_2） | large/missile/monster_npc | 伤72–100｜期4.25天｜DPS 20.24｜程90 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血20 | 电0｜粮122.4 矿122.4｜无 |
+| 孢子发射器（SPORE_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤36–50｜期4.25天｜DPS 10.12｜程120 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血20 | 电0｜粮1 矿1｜tech_swarmer_missiles_1 |
+| 噬星者鱼雷（STELLARITE_MISSILE） | large/missile/monster_npc | 伤500–750｜期4.25天｜DPS 147.06｜程150 | 命100% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜弹速500 弹血100 | 电0｜无｜无 |
+| 易爆瘴气发射器（VOLATILE_MIASMA_LAUNCHER_LARGE） | large/missile/space_fauna_mutation | 伤65–98｜期9.5天｜DPS 8.58｜程100 | 命100% 追15%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血8 | 电0｜粮1 矿1｜tech_missiles_2 |
+| 远古纳米爪云发射器（ANCIENT_NANO_TALON_CLOUD_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤3–5｜期0.85天｜DPS 4.71｜程100 | 命100% 追25%｜盾×1 甲×1 船×1.25｜穿盾100% 穿甲100%｜体×0｜弹速400 弹血5 | 电0｜粮1 矿1 小遗珍9｜tech_archaeo_missiles |
+| 反物质发射器（ANTIMATTER_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤28–42｜期8.5天｜DPS 4.12｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血5 | 电0｜粮1 矿1｜tech_missiles_3 |
+| 刺孢子发射器（BARBED_SPORE_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤27–37｜期3.75天｜DPS 8.53｜程120 | 命100% 追45%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血15 | 电0｜粮1 矿1 易爆微粒0.3｜tech_swarmer_missiles_2 |
+| 生物鱼雷（BIO_TORPEDOES_MEDIUM） | medium/missile/space_fauna_mutation | 伤50–75｜期20.75天｜DPS 3.01｜程30 | 命100% 追20%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速200 弹血2 | 电0｜粮1 矿1｜tech_torpedoes_1 |
+| 覆甲生物鱼雷（CARAPACE_BIO_TORPEDOES_MEDIUM） | medium/missile/space_fauna_mutation | 伤65–98｜期20.75天｜DPS 3.93｜程30 | 命100% 追20%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速225 弹血3 | 电0｜粮1 矿1 易爆微粒0.2｜tech_torpedoes_2 |
+| 毁灭者生物鱼雷（DEVASTATOR_BIO_TORPEDOES_MEDIUM） | medium/missile/space_fauna_mutation | 伤85–127｜期20.75天｜DPS 5.11｜程30 | 命100% 追20%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速250 弹血5 | 电0｜粮1 矿1 易爆微粒0.3｜tech_torpedoes_3 |
+| 虫灾导弹（LARGE_SCOURGE_MISSILE_MEDIUM） | medium/missile/space_fauna_mutation | 伤56–88｜期5.25天｜DPS 13.71｜程90 | 命100% 追90%｜盾×1 甲×0.8 船×1｜穿盾100% 穿甲0%｜体×0.1｜弹速400 弹血8 | 电0｜粮1 矿1｜tech_scourge_missile_1 |
+| 掠夺者发射器（MARAUDER_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤49–72｜期8.5天｜DPS 7.12｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血7 | 电0｜粮1 矿1 易爆微粒0.3｜tech_missiles_4 |
+| 生物蜂群导弹（MEDIUM_BIO_SWARMER_MISSILE_1） | medium/missile/bioship | 伤36–50｜期4.25天｜DPS 10.12｜程120 | 命100% 追30%｜盾×1 甲×1.5 船×1.25｜穿盾50% 穿甲0%｜体×0｜弹速400 弹血20 | 电-10｜合金58｜tech_swarmer_missiles_1 |
+| 生物旋风导弹（MEDIUM_BIO_SWARMER_MISSILE_2） | medium/missile/bioship | 伤61–85｜期4.25天｜DPS 17.18｜程120 | 命100% 追30%｜盾×1 甲×1.5 船×1.25｜穿盾50% 穿甲0%｜体×0｜弹速400 弹血30 | 电-17｜合金88 易爆微粒0.9｜tech_swarmer_missiles_2 |
+| 瘴气发射器（MIASMA_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤16–24｜期8.5天｜DPS 2.35｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血3 | 电0｜粮1 矿1｜tech_missiles_1 |
+| 量子发射器（QUANTUM_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤37–55｜期8.5天｜DPS 5.41｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血6 | 电0｜粮1 矿1 易爆微粒0.2｜tech_missiles_4 |
+| 棘孢（SPIKESPORES_1） | medium/missile/monster_npc | 伤36–50｜期4.25天｜DPS 10.12｜程90 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血20 | 电0｜粮61.2 矿61.2｜无 |
+| 孢子发射器（SPORE_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤16–22｜期3.75天｜DPS 5.07｜程120 | 命100% 追45%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血10 | 电0｜粮1 矿1｜tech_swarmer_missiles_1 |
+| 蜂群导弹（SWARMER_MISSILE_1） | medium/missile/standard | 伤36–50｜期4.25天｜DPS 10.12｜程120 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血20 | 电-10｜合金58｜tech_swarmer_missiles_1 |
+| 旋风导弹（SWARMER_MISSILE_2） | medium/missile/standard | 伤61–85｜期4.25天｜DPS 17.18｜程120 | 命100% 追30%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血30 | 电-17｜合金88 易爆微粒0.9｜tech_swarmer_missiles_2 |
+| 易爆瘴气发射器（VOLATILE_MIASMA_LAUNCHER_MEDIUM） | medium/missile/space_fauna_mutation | 伤21–32｜期8.5天｜DPS 3.12｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血4 | 电0｜粮1 矿1｜tech_missiles_2 |
+| 矢量锁定大炮（ANTI_EVASION_GUN_1） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金5 粮35｜tech_weaver_bio_anti_evasion_1 |
+| 酶解撒网器（ANTI_EVASION_GUN_2） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金7.5 粮52.5｜tech_weaver_bio_anti_evasion_2 |
+| 寻觅碎片阵列（ANTI_EVASION_GUN_3） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金11.5 粮80.5｜tech_weaver_bio_anti_evasion_3 |
+| 捕捉加速器（ANTI_EVASION_GUN_4） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金11.5 粮80.5 稀有水晶0.2｜tech_weaver_bio_anti_evasion_4 |
+| 猎物追踪器（ANTI_EVASION_GUN_5） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金17.5 粮122.5 稀有水晶0.4｜tech_weaver_bio_anti_evasion_5 |
+| 高精矛枪（ANTI_EVASION_GUN_6） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金26.5 粮185.5 暗物质0.6｜tech_weaver_bio_anti_evasion_6 |
+| 装填阻扰器（ANTI_FIRE_RATE_GUN_1） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金5 粮35｜tech_weaver_bio_anti_fire_rate_1 |
+| 火力干扰器（ANTI_FIRE_RATE_GUN_2） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金7.5 粮52.5｜tech_weaver_bio_anti_fire_rate_2 |
+| 心智导弹（ANTI_FIRE_RATE_GUN_3） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金11.5 粮80.5｜tech_weaver_bio_anti_fire_rate_3 |
+
+#### 导弹、鱼雷与点防槽位（G / P / PD）（续表 2：第 41–80 项／共 126 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 降解射线（ANTI_FIRE_RATE_GUN_4） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金11.5 粮80.5 易爆微粒0.2｜tech_weaver_bio_anti_fire_rate_4 |
+| 恶魔压制器（ANTI_FIRE_RATE_GUN_5） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金17.5 粮122.5 易爆微粒0.4｜tech_weaver_bio_anti_fire_rate_5 |
+| 追迹中止器（ANTI_FIRE_RATE_GUN_6） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金26.5 粮185.5 暗物质0.6｜tech_weaver_bio_anti_fire_rate_6 |
+| 远古防御投网机（ARCHAEO_POINTDEFENCE） | point_defence/point_defence/archaeotech | 伤5–10｜期0.75天｜DPS 7.5｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-10｜合金13 小遗珍50｜tech_archaeo_point_defence |
+| 远古投网器（BIO_ARCHAEO_POINTDEFENCE） | point_defence/point_defence/archaeotech | 伤5–10｜期0.75天｜DPS 7.5｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-10｜合金13 小遗珍50｜tech_archaeo_point_defence |
+| 针刺炮组（BIO_FLAK_BATTERY_1） | point_defence/point_defence/bioship | 伤2–4｜期0.75天｜DPS 3｜程30 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电-5｜合金8｜tech_flak_batteries_1 |
+| 针刺加农炮（BIO_FLAK_BATTERY_2） | point_defence/point_defence/bioship | 伤3–6｜期0.75天｜DPS 4.5｜程30 | 命75% 追60%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电-7｜合金10｜tech_flak_batteries_2 |
+| 针刺火炮（BIO_FLAK_BATTERY_3） | point_defence/point_defence/bioship | 伤4–8｜期0.75天｜DPS 6｜程30 | 命75% 追70%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电-10｜合金13｜tech_flak_batteries_3 |
+| 纳米赋能针刺火炮（BIO_FLAK_BATTERY_4） | point_defence/point_defence/bioship | 伤6–11｜期0.75天｜DPS 8.5｜程30 | 命75% 追80%｜盾×2 甲×0.5 船×1｜穿盾25% 穿甲0%｜体×0 | 电-13｜合金13｜tech_nanite_flak_batteries |
+| 哨卫拍炮（BIO_POINT_DEFENCE_1） | point_defence/point_defence/bioship | 伤2–4｜期0.5天｜DPS 4.5｜程30 | 命75% 追10%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-5｜合金8｜tech_pd_tracking_1 |
+| 屏障拍炮（BIO_POINT_DEFENCE_2） | point_defence/point_defence/bioship | 伤3–6｜期0.5天｜DPS 6.75｜程30 | 命75% 追20%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-7｜合金10｜tech_pd_tracking_2 |
+| 守护者拍炮（BIO_POINT_DEFENCE_3） | point_defence/point_defence/bioship | 伤4–8｜期0.5天｜DPS 9｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-10｜合金13｜tech_pd_tracking_3 |
+| 幽暗孢子（CONFUSER_GUN_1） | point_defence/instant/bioship | 伤0–0｜期12.75天｜DPS 0｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金5 粮35｜tech_weaver_bio_confuser_1 |
+| 缠结脉冲（CONFUSER_GUN_2） | point_defence/instant/bioship | 伤0–0｜期12.75天｜DPS 0｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金7.5 粮52.5｜tech_weaver_bio_confuser_2 |
+| 神经浩劫（CONFUSER_GUN_3） | point_defence/instant/bioship | 伤0–0｜期12.75天｜DPS 0｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金11.5 粮80.5｜tech_weaver_bio_confuser_3 |
+| 废墟倒钩（CONFUSER_GUN_4） | point_defence/instant/bioship | 伤0–0｜期12.75天｜DPS 0｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金11.5 粮80.5 易爆微粒0.2｜tech_weaver_bio_confuser_4 |
+| 陷阱飞镖（CONFUSER_GUN_5） | point_defence/instant/bioship | 伤0–0｜期12.75天｜DPS 0｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金17.5 粮122.5 易爆微粒0.4｜tech_weaver_bio_confuser_5 |
+| 浩劫风暴（CONFUSER_GUN_6） | point_defence/instant/bioship | 伤0–0｜期12.75天｜DPS 0｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金26.5 粮185.5 暗物质0.6｜tech_weaver_bio_confuser_6 |
+| 位面守卫（DIMENSIONAL_HORROR_PD） | point_defence/point_defence/monster_npc | 伤10–50｜期2.15天｜DPS 11.16｜程250 | 命80% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 龙之闪电（DRAGON_TERTIARY_WEAPON） | point_defence/point_defence/monster_npc | 伤10–12｜期1.45天｜DPS 6.07｜程10 | 命80% 追50%｜盾×0.8 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 龙之闪电（DRAGON_TERTIARY_WEAPON_ICE） | point_defence/point_defence/monster_npc | 伤10–12｜期1.45天｜DPS 6.07｜程10 | 命80% 追50%｜盾×0.8 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 电弧防御力场（ED_POINT_DEFENCE） | point_defence/point_defence/monster_npc | 伤1–20｜期2.15天｜DPS 4.88｜程20 | 命100% 追0%｜盾×1 甲×1 船×1｜穿盾50% 穿甲50%｜体×0 | 电0｜无｜无 |
+| 能量增幅器（EVASION_GUN_1） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金5 粮35｜tech_weaver_bio_evasion_1 |
+| 缠绕荚舱发射器（EVASION_GUN_2） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金7.5 粮52.5｜tech_weaver_bio_evasion_2 |
+| 敏捷尖峰阵列（EVASION_GUN_3） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金11.5 粮80.5｜tech_weaver_bio_evasion_3 |
+| 电喷雾器（EVASION_GUN_4） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金11.5 粮80.5 稀有水晶0.2｜tech_weaver_bio_evasion_4 |
+| 闪避飞镖（EVASION_GUN_5） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金17.5 粮122.5 稀有水晶0.4｜tech_weaver_bio_evasion_5 |
+| 自适应卷须（EVASION_GUN_6） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金26.5 粮185.5 暗物质0.6｜tech_weaver_bio_evasion_6 |
+| 织蛛生物场发生器（FIRE_RATE_GUN_1） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-5｜合金5 粮35｜tech_weaver_bio_fire_rate_1 |
+| 织蛛增益发射器（FIRE_RATE_GUN_2） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-7｜合金7.5 粮52.5｜tech_weaver_bio_fire_rate_2 |
+| 织蛛有机科技增幅器（FIRE_RATE_GUN_3） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-10｜合金11.5 粮80.5｜tech_weaver_bio_fire_rate_3 |
+| 织蛛光环投射器（FIRE_RATE_GUN_4） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-13｜合金11.5 粮80.5 易爆微粒0.2｜tech_weaver_bio_fire_rate_4 |
+| 织蛛迅捷射击器（FIRE_RATE_GUN_5） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-17｜合金17.5 粮122.5 易爆微粒0.4｜tech_weaver_bio_fire_rate_5 |
+| 织蛛造波器（FIRE_RATE_GUN_6） | point_defence/instant/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电-23｜合金26.5 粮185.5 暗物质0.6｜tech_weaver_bio_fire_rate_6 |
+| 高射炮（FLAK_BATTERY_1） | point_defence/point_defence/standard | 伤2–4｜期0.5天｜DPS 4.5｜程30 | 命75% 追50%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电-5｜合金8｜tech_flak_batteries_1 |
+| 高射加农炮（FLAK_BATTERY_2） | point_defence/point_defence/standard | 伤3–6｜期0.5天｜DPS 6.75｜程30 | 命75% 追60%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电-7｜合金10｜tech_flak_batteries_2 |
+| 重型高射炮（FLAK_BATTERY_3） | point_defence/point_defence/standard | 伤4–8｜期0.5天｜DPS 9｜程30 | 命75% 追70%｜盾×2 甲×0.25 船×1｜穿盾25% 穿甲0%｜体×0 | 电-10｜合金13｜tech_flak_batteries_3 |
+| 纳米高射炮（FLAK_BATTERY_4） | point_defence/point_defence/standard | 伤6–11｜期0.5天｜DPS 12.75｜程30 | 命75% 追80%｜盾×2 甲×0.5 船×1｜穿盾25% 穿甲0%｜体×0 | 电-13｜合金13｜tech_nanite_flak_batteries |
+| 孢子发射器（HEALING_GUN_1） | point_defence/missile/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0｜弹速400 弹血3 | 电-5｜合金5 粮35｜tech_weaver_bio_healing_1 |
+| 改良孢子发射器（HEALING_GUN_2） | point_defence/missile/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0｜弹速400 弹血4 | 电-7｜合金7.5 粮52.5｜tech_weaver_bio_healing_2 |
+
+#### 导弹、鱼雷与点防槽位（G / P / PD）（续表 3：第 81–120 项／共 126 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 先进孢子发射器（HEALING_GUN_3） | point_defence/missile/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0｜弹速400 弹血5 | 电-10｜合金11.5 粮80.5｜tech_weaver_bio_healing_3 |
+| 适应性孢子发射器（HEALING_GUN_4） | point_defence/missile/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0｜弹速400 弹血6 | 电-13｜合金11.5 粮80.5 异星天然气0.2｜tech_weaver_bio_healing_4 |
+| 智慧适应性孢子发射器（HEALING_GUN_5） | point_defence/missile/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0｜弹速400 弹血7 | 电-17｜合金17.5 粮122.5 异星天然气0.4｜tech_weaver_bio_healing_5 |
+| 再生孢子（HEALING_GUN_6） | point_defence/missile/bioship | 伤0–0｜期4.25天｜DPS 0｜程40 | 命90% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0｜弹速400 弹血7 | 电-23｜合金26.5 粮185.5 暗物质0.6｜tech_weaver_bio_healing_6 |
+| 哨兵点防御（POINT_DEFENCE_1） | point_defence/point_defence/standard | 伤2–4｜期0.5天｜DPS 4.5｜程30 | 命75% 追10%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-5｜合金8｜tech_pd_tracking_1 |
+| 屏障点防御（POINT_DEFENCE_2） | point_defence/point_defence/standard | 伤3–6｜期0.5天｜DPS 6.75｜程30 | 命75% 追20%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-7｜合金10｜tech_pd_tracking_2 |
+| 守护者点防御（POINT_DEFENCE_3） | point_defence/point_defence/standard | 伤4–8｜期0.5天｜DPS 9｜程30 | 命75% 追30%｜盾×0.25 甲×2 船×1｜穿盾0% 穿甲25%｜体×0 | 电-10｜合金13｜tech_pd_tracking_3 |
+| 噬星者激光（STELLARITE_LASER） | point_defence/point_defence/monster_npc | 伤10–12｜期1.45天｜DPS 6.07｜程10 | 命80% 追50%｜盾×0.5 甲×2 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 无限点防御（TECHNO_PD） | point_defence/point_defence/monster_npc | 伤15–20｜期0.75天｜DPS 18.67｜程10 | 命80% 追50%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 毒圣防御虫群（TOXIC_GOD_PD） | point_defence/point_defence/monster_npc | 伤10–50｜期2.15天｜DPS 11.16｜程250 | 命80% 追50%｜盾×1 甲×0.5 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜无｜无 |
+| 远古纳米爪云发射器（ANCIENT_NANO_TALON_CLOUD_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤1–2｜期0.65天｜DPS 2.31｜程100 | 命100% 追25%｜盾×1 甲×1 船×1.25｜穿盾100% 穿甲100%｜体×0｜弹速400 弹血3 | 电0｜粮1 矿1 小遗珍7.2｜tech_archaeo_missiles |
+| 反物质发射器（ANTIMATTER_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤9–17｜期7.5天｜DPS 1.73｜程100 | 命100% 追40%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血5 | 电0｜粮1 矿1｜tech_missiles_3 |
+| 远古纳米导弹云发射器（ARCHAEO_MISSILE） | small/missile/archaeotech | 伤3–5｜期0.85天｜DPS 4.71｜程100 | 命100% 追25%｜盾×1 甲×1 船×1.25｜穿盾100% 穿甲100%｜体×0｜弹速400 弹血5 | 电-10｜合金23 小遗珍20｜tech_archaeo_missiles |
+| 刺孢子发射器（BARBED_SPORE_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤10–17｜期3.25天｜DPS 4.15｜程120 | 命100% 追65%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血15 | 电0｜粮1 矿1 易爆微粒0.1｜tech_swarmer_missiles_2 |
+| 生物鱼雷（BIO_TORPEDOES_SMALL） | small/missile/space_fauna_mutation | 伤25–38｜期20.75天｜DPS 1.52｜程30 | 命100% 追40%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速200 弹血1 | 电0｜粮1 矿1｜tech_torpedoes_1 |
+| 覆甲生物鱼雷（CARAPACE_BIO_TORPEDOES_SMALL） | small/missile/space_fauna_mutation | 伤33–49｜期20.75天｜DPS 1.98｜程30 | 命100% 追40%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速225 弹血2 | 电0｜粮1 矿1 易爆微粒0.1｜tech_torpedoes_2 |
+| 毁灭者生物鱼雷（DEVASTATOR_BIO_TORPEDOES_SMALL） | small/missile/space_fauna_mutation | 伤43–64｜期20.75天｜DPS 2.58｜程30 | 命100% 追40%｜盾×0 甲×1.5 船×1｜穿盾200% 穿甲0%｜体×0.2｜弹速250 弹血3 | 电0｜粮1 矿1 易爆微粒0.1｜tech_torpedoes_3 |
+| 虫灾导弹（LARGE_SCOURGE_MISSILE_SMALL） | small/missile/space_fauna_mutation | 伤25–41｜期4.8天｜DPS 6.88｜程90 | 命100% 追100%｜盾×1 甲×0.8 船×1｜穿盾100% 穿甲0%｜体×0.1｜弹速400 弹血4 | 电0｜粮1 矿1｜tech_scourge_missile_1 |
+| 掠夺者发射器（MARAUDER_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤16–28｜期7.5天｜DPS 2.93｜程100 | 命100% 追40%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血7 | 电0｜粮1 矿1 易爆微粒0.1｜tech_missiles_4 |
+| 瘴气发射器（MIASMA_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤6–9｜期7.5天｜DPS 1｜程100 | 命100% 追40%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血3 | 电0｜粮1 矿1｜tech_missiles_1 |
+| 核导弹（MISSILE_1） | small/missile/standard | 伤16–24｜期8.5天｜DPS 2.35｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血3 | 电-5｜合金10｜tech_missiles_1 |
+| 聚变核导弹（MISSILE_2） | small/missile/standard | 伤21–32｜期8.5天｜DPS 3.12｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血4 | 电-7｜合金15｜tech_missiles_2 |
+| 反物质导弹（MISSILE_3） | small/missile/standard | 伤28–42｜期8.5天｜DPS 4.12｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血5 | 电-10｜合金23｜tech_missiles_3 |
+| 量子导弹（MISSILE_4） | small/missile/standard | 伤37–55｜期8.5天｜DPS 5.41｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血6 | 电-13｜合金23 易爆微粒0.2｜tech_missiles_4 |
+| 掠夺者导弹（MISSILE_5） | small/missile/standard | 伤49–72｜期8.5天｜DPS 7.12｜程100 | 命100% 追25%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血7 | 电-17｜合金35 易爆微粒0.4｜tech_missiles_5 |
+| 量子发射器（QUANTUM_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤12–22｜期7.5天｜DPS 2.27｜程100 | 命100% 追40%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血6 | 电0｜粮1 矿1 易爆微粒0.1｜tech_missiles_4 |
+| 孢子发射器（SPORE_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤6–10｜期3.25天｜DPS 2.46｜程120 | 命100% 追65%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血10 | 电0｜粮1 矿1｜tech_swarmer_missiles_1 |
+| 易爆瘴气发射器（VOLATILE_MIASMA_LAUNCHER_SMALL） | small/missile/space_fauna_mutation | 伤7–13｜期7.5天｜DPS 1.33｜程100 | 命100% 追40%｜盾×1 甲×1 船×1｜穿盾100% 穿甲0%｜体×0｜弹速400 弹血4 | 电0｜粮1 矿1｜tech_missiles_2 |
+| 质子喷射炮（BIO_ENERGY_TORPEDO_1） | torpedo/instant/bioship | 伤47–101｜期21.25天｜DPS 2.61｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电-59｜合金220 异星天然气2.4｜tech_energy_torpedoes_1 |
+| 中子喷射炮（BIO_ENERGY_TORPEDO_2） | torpedo/instant/bioship | 伤61–131｜期21.25天｜DPS 3.39｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电-77｜合金333 异星天然气3.5｜tech_energy_torpedoes_2 |
+| 泽珞荚（BIO_PSIONIC_TORPEDO） | torpedo/instant/psionic_shroud | 伤130–280｜期21.25天｜DPS 7.24｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾50% 穿甲50%｜体×0.2 | 电-118｜合金500 泽洛1.6｜tech_zro_launcher |
+| 质子发射器（ENERGY_TORPEDO_1） | torpedo/instant/standard | 伤47–101｜期21.25天｜DPS 2.61｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电-118｜合金220 异星天然气2.4｜tech_energy_torpedoes_1 |
+| 中子发射器（ENERGY_TORPEDO_2） | torpedo/instant/standard | 伤61–131｜期21.25天｜DPS 3.39｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾0% 穿甲0%｜体×0.2 | 电-154｜合金333 异星天然气3.5｜tech_energy_torpedoes_2 |
+| 能量球（GG_ENERGY_MISSILE） | torpedo/missile/npc_or_fixed | 伤100–150｜期1.45天｜DPS 86.21｜程120 | 命100% 追50%｜盾×0.75 甲×2 船×1｜穿盾0% 穿甲0%｜体×0｜弹速350 弹血20 | 电0｜无｜无 |
+| 大型虫灾导弹（LARGE_SCOURGE_MISSILE_1） | torpedo/missile/critter_playable | 伤135–175｜期5.7天｜DPS 27.19｜程90 | 命100% 追80%｜盾×1 甲×0.8 船×1｜穿盾100% 穿甲0%｜体×0.1｜弹速400 弹血15 | 电-35｜合金65｜tech_scourge_missile_1 |
+| 战斗咬颚（MANDIBLE_1） | torpedo/instant/bioship | 伤12–33｜期1.3天｜DPS 17.31｜程10 | 命100% 追50%｜盾×1 甲×1.5 船×1.25｜穿盾100% 穿甲0%｜体×0.1 | 电-13｜合金58｜tech_maulers |
+| 复合咬颚（MANDIBLE_2） | torpedo/instant/bioship | 伤16–43｜期1.3天｜DPS 22.69｜程10 | 命100% 追50%｜盾×1 甲×1.5 船×1.25｜穿盾100% 穿甲0%｜体×0.1 | 电-17｜合金58 稀有水晶0.6｜tech_mandibles_2 |
+| 晶体咬颚（MANDIBLE_3） | torpedo/instant/bioship | 伤21–56｜期1.3天｜DPS 29.62｜程10 | 命100% 追50%｜盾×1 甲×1.5 船×1.25｜穿盾100% 穿甲0%｜体×0.1 | 电-23｜合金88 稀有水晶0.9｜tech_mandibles_3 |
+| 泽珞发射器（PSIONIC_TORPEDO） | torpedo/instant/psionic_shroud | 伤130–280｜期21.25天｜DPS 7.24｜程45–120 | 命75% 追0%｜盾×0.5 甲×1.5 船×1.75｜穿盾50% 穿甲50%｜体×0.2 | 电-118｜合金500 泽洛1.6｜tech_zro_launcher |
+| 我们的科学家完全搞不懂这些东西的原理。（SCAVENGER_SECONDARY_WEAPON） | torpedo/missile/npc_or_fixed | 伤100–150｜期1.45天｜DPS 68.97｜程80 | 命80% 追75%｜盾×0.8 甲×1 船×1｜穿盾0% 穿甲0%｜体×0｜弹速350 弹血100 | 电0｜无｜无 |
+
+#### 导弹、鱼雷与点防槽位（G / P / PD）（续表 4：第 121–126 项／共 126 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 我们的科学家完全搞不懂这些东西的原理。（SPORE_LAUNCHER） | torpedo/missile/npc_or_fixed | 伤750–1000｜期5.7天｜DPS 153.51｜程120 | 命100% 追80%｜盾×1 甲×0.8 船×3｜穿盾100% 穿甲0%｜体×0｜弹速300 弹血200 | 电0｜无｜无 |
+| 太空鱼雷（TORPEDO_1） | torpedo/missile/standard | 伤100–150｜期20.75天｜DPS 6.02｜程30 | 命100% 追10%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.2｜弹速200 弹血4 | 电-40｜合金58｜tech_torpedoes_1 |
+| 装甲鱼雷（TORPEDO_2） | torpedo/missile/standard | 伤130–195｜期20.75天｜DPS 7.83｜程30 | 命100% 追10%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.2｜弹速225 弹血7 | 电-52｜合金58 易爆微粒0.6｜tech_torpedoes_2 |
+| 毁灭者鱼雷（TORPEDO_3） | torpedo/missile/standard | 伤169–254｜期20.75天｜DPS 10.19｜程30 | 命100% 追10%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.2｜弹速250 弹血10 | 电-64｜合金88 易爆微粒0.9｜tech_torpedoes_3 |
+| 生物蜂群导弹（TORPEDO_BIO_SWARMER_MISSILE_1） | torpedo/missile/bioship | 伤36–50｜期4.25天｜DPS 10.12｜程120 | 命100% 追30%｜盾×1 甲×1.5 船×1.25｜穿盾50% 穿甲0%｜体×0｜弹速400 弹血20 | 电-10｜合金58｜tech_swarmer_missiles_1 |
+| 生物旋风导弹（TORPEDO_BIO_SWARMER_MISSILE_2） | torpedo/missile/bioship | 伤61–85｜期4.25天｜DPS 17.18｜程120 | 命100% 追30%｜盾×1 甲×1.5 船×1.25｜穿盾50% 穿甲0%｜体×0｜弹速400 弹血30 | 电-17｜合金88 易爆微粒0.9｜tech_swarmer_missiles_2 |
+
+### 舰载机槽位（H / Strike Craft）（共 61 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 远古钻孔兽（ANCIENT_DRILLER_BEASTS_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤4–16｜期2.3天｜DPS 34.78｜程125 | 命100% 追100%｜盾×0.5 甲×1 船×1｜穿盾0% 穿甲100%｜体×0｜机数8 血10 速700 | 电0｜粮1 矿1 小遗珍10｜tech_archaeo_strike_crafts |
+| 义体鞭毛（CYBER_FLAGELLA_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 31.3｜程125 | 命100% 追90%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血10 速650 | 电0｜粮1 矿1｜tech_strike_craft_2 |
+| 增强鞭毛（ENHANCED_FLAGELLA_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤4–10｜期2.3天｜DPS 24.35｜程125 | 命100% 追80%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血7 速600 | 电0｜粮1 矿1｜tech_strike_craft_1 |
+| 鞭毛育囊（FLAGELLA_MARSUPIUM_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤4–8｜期2.3天｜DPS 20.87｜程125 | 命100% 追70%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血5 速550 | 电0｜粮1 矿1｜无 |
+| 鞭毛游群（FLAGELLA_SWARMERS_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤20–30｜期5天｜DPS 28｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血20 速500 | 电0｜粮1 矿1｜tech_amoeba_strike_craft_1 |
+| 灵能工兵（PSIONIC_SAPPERS_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 31.3｜程125 | 命100% 追35%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.1｜机数8 血13 速800 | 电0｜粮1 矿1 泽洛0.5｜tech_psionic_bombers |
+| 浩劫虫群（SCOURGE_SWARMERS_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤8–12｜期2天｜DPS 50｜程120 | 命100% 追80%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数10 血40 速400 | 电0｜粮1 矿1｜tech_swarm_strike_craft_1 |
+| 超级鞭毛（SUPER_FLAGELLA_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤6–17｜期2.3天｜DPS 40｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血12 速700 | 电0｜粮1 矿1｜tech_strike_craft_3 |
+| 战帅鞭毛（WARMASTER_FLAGELLA_EXTRA_LARGE） | extra_large/strike_craft/space_fauna_mutation | 伤8–18｜期2.3天｜DPS 45.22｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血13 速725 | 电0｜粮1 矿1｜tech_strike_craft_skrand |
+| 搜寻者无人机（AI_STRIKE_CRAFT） | large/strike_craft/monster_npc | 伤7–19｜期2.3天｜DPS 56.52｜程100 | 命100% 追100%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数10 血50 速750 | 电-60｜合金60｜无 |
+| 变形虫鞭毛（AMOEBA_STRIKE_CRAFT） | large/strike_craft/critter_playable | 伤20–30｜期5天｜DPS 28｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血20 速500 | 电-30｜合金60 粮316.8｜tech_amoeba_strike_craft_1 |
+| 变形虫鞭毛（AMOEBA_STRIKE_CRAFT_BIO） | large/strike_craft/monster_npc | 伤20–30｜期5天｜DPS 28｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血20 速500 | 电0｜合金60 粮316.8｜无 |
+| 远古钻孔兽（ANCIENT_DRILLER_BEASTS_LARGE） | large/strike_craft/space_fauna_mutation | 伤4–16｜期2.3天｜DPS 17.39｜程125 | 命100% 追100%｜盾×0.5 甲×1 船×1｜穿盾0% 穿甲100%｜体×0｜机数4 血10 速700 | 电0｜粮1 矿1 小遗珍8｜tech_archaeo_strike_crafts |
+| 远古钻孔机无人机（ARCHAEO_STRIKECRAFT） | large/strike_craft/archaeotech | 伤4–16｜期2.3天｜DPS 34.78｜程125 | 命100% 追100%｜盾×0.5 甲×1 船×1.25｜穿盾0% 穿甲100%｜体×0｜机数8 血10 速700 | 电-59｜合金220 小遗珍20｜tech_archaeo_strike_crafts |
+| 远古钻孔机无人机（BIO_ARCHAEO_STRIKECRAFT） | large/strike_craft/archaeotech | 伤2–8｜期2.3天｜DPS 34.78｜程125 | 命100% 追100%｜盾×0.5 甲×1 船×1.25｜穿盾0% 穿甲100%｜体×0｜机数16 血5 速700 | 电-59｜粮770 小遗珍20｜tech_archaeo_strike_crafts |
+| 灵能工兵（BIO_PSIONIC_STRIKE_CRAFT） | large/strike_craft/psionic_shroud | 伤2.5–6.5｜期2.3天｜DPS 15.65｜程125 | 命100% 追35%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.1｜机数0 血6 速800 | 电-73｜粮1165.5 泽洛1.6｜tech_psionic_bombers |
+| 侦察机中队（BIO_SCOUT_HANGAR_1） | large/strike_craft/bioship | 伤2–4｜期2.3天｜DPS 20.87｜程125 | 命100% 追70%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数16 血2 速550 | 电-20｜粮220.5｜无 |
+| 初级战斗机中队（BIO_STRIKE_CRAFT_HANGAR_1） | large/strike_craft/bioship | 伤2–5｜期2.3天｜DPS 24.35｜程125 | 命100% 追80%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数16 血4 速600 | 电-34｜粮507.5｜tech_strike_craft_1 |
+| 改良型战斗机中队（BIO_STRIKE_CRAFT_HANGAR_2） | large/strike_craft/bioship | 伤2.5–6.5｜期2.3天｜DPS 31.3｜程125 | 命100% 追90%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数16 血5 速650 | 电-45｜粮507.5｜tech_strike_craft_2 |
+| 先进型战斗机中队（BIO_STRIKE_CRAFT_HANGAR_3） | large/strike_craft/bioship | 伤3–8.5｜期2.3天｜DPS 40｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数16 血6 速700 | 电-59｜粮770｜tech_strike_craft_3 |
+| 斯卡拉维德舰载机（BIO_STRIKE_CRAFT_SKRAND） | large/strike_craft/bioship | 伤4–9｜期2.3天｜DPS 45.22｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数16 血6 速725 | 电-73｜粮1165.5｜tech_strike_craft_skrand |
+| 义体鞭毛（CYBER_FLAGELLA_LARGE） | large/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 15.65｜程125 | 命100% 追90%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数4 血10 速650 | 电0｜粮1 矿1｜tech_strike_craft_2 |
+| 精密无人机（DRONE_STRIKE_CRAFT） | large/strike_craft/monster_npc | 伤4–10｜期2.3天｜DPS 17.04｜程80 | 命70% 追30%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血40 速500 | 电0｜无｜无 |
+| 增强鞭毛（ENHANCED_FLAGELLA_LARGE） | large/strike_craft/space_fauna_mutation | 伤4–10｜期2.3天｜DPS 12.17｜程125 | 命100% 追80%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数4 血7 速600 | 电0｜粮1 矿1｜tech_strike_craft_1 |
+| 鞭毛育囊（FLAGELLA_MARSUPIUM_LARGE） | large/strike_craft/space_fauna_mutation | 伤4–8｜期2.3天｜DPS 10.43｜程125 | 命100% 追70%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数4 血5 速550 | 电0｜粮1 矿1｜无 |
+| 鞭毛游群（FLAGELLA_SWARMERS_LARGE） | large/strike_craft/space_fauna_mutation | 伤20–30｜期5天｜DPS 14｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数4 血20 速500 | 电0｜粮1 矿1｜tech_amoeba_strike_craft_1 |
+| 纳米战斗机（GG_STRIKE_CRAFT） | large/strike_craft/npc_or_fixed | 伤10–12｜期4天｜DPS 27.5｜程120 | 命100% 追100%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数10 血100 速600 | 电-60｜合金60｜无 |
+| 虫群舰载机（HIVE_STRIKE_CRAFT） | large/strike_craft/monster_npc | 伤3–6｜期4天｜DPS 22.5｜程120 | 命100% 追0%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数20 血100 速300 | 电-50｜合金50｜无 |
+| 侦察机中队（LARGE_SCOUT_HANGAR_1） | large/strike_craft/standard | 伤4–8｜期2.3天｜DPS 20.87｜程125 | 命100% 追70%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血5 速550 | 电-20｜合金63｜无 |
+| 吸血鞭毛（LEECHCRAFT_LARGE） | large/strike_craft/space_fauna_mutation | 伤20–30｜期5天｜DPS 28｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血20 速500 | 电0｜粮1 矿1｜tech_unique_mutation_space_amoeba |
+| 灵能工兵（PSIONIC_SAPPERS_LARGE） | large/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 15.65｜程125 | 命100% 追35%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.1｜机数4 血13 速800 | 电0｜粮1 矿1 泽洛0.2｜tech_psionic_bombers |
+| 灵能轰炸机（PSIONIC_STRIKE_CRAFT） | large/strike_craft/psionic_shroud | 伤5–13｜期2.3天｜DPS 31.3｜程125 | 命100% 追35%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.1｜机数8 血13 速800 | 电-73｜合金333 泽洛1.6｜tech_psionic_bombers |
+| 浩劫虫群（SCOURGE_SWARMERS_LARGE） | large/strike_craft/space_fauna_mutation | 伤8–12｜期2天｜DPS 25｜程120 | 命100% 追80%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数5 血40 速400 | 电0｜粮1 矿1｜tech_swarm_strike_craft_1 |
+| 塞塔娜舰载机（STRIKE_CRAFT_CETANA） | large/strike_craft/npc_or_fixed | 伤8–18｜期2.3天｜DPS 45.22｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血13 速725 | 电-73｜合金333｜无 |
+| 基础舰载机（STRIKE_CRAFT_HANGAR_1） | large/strike_craft/standard | 伤4–10｜期2.3天｜DPS 24.35｜程125 | 命100% 追80%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血7 速600 | 电-34｜合金145｜tech_strike_craft_1 |
+| 改良型舰载机（STRIKE_CRAFT_HANGAR_2） | large/strike_craft/standard | 伤5–13｜期2.3天｜DPS 31.3｜程125 | 命100% 追90%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血10 速650 | 电-45｜合金145｜tech_strike_craft_2 |
+| 先进型舰载机（STRIKE_CRAFT_HANGAR_3） | large/strike_craft/standard | 伤6–17｜期2.3天｜DPS 40｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血12 速700 | 电-59｜合金220｜tech_strike_craft_3 |
+| 斯卡拉维德舰载机（STRIKE_CRAFT_SKRAND） | large/strike_craft/standard | 伤8–18｜期2.3天｜DPS 45.22｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数8 血13 速725 | 电-73｜合金333｜tech_strike_craft_skrand |
+| 超级鞭毛（SUPER_FLAGELLA_LARGE） | large/strike_craft/space_fauna_mutation | 伤6–17｜期2.3天｜DPS 20｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数4 血12 速700 | 电0｜粮1 矿1｜tech_strike_craft_3 |
+| 虫群舰载机（SWARM_STRIKE_CRAFT） | large/strike_craft/critter_playable | 伤8–12｜期2天｜DPS 50｜程120 | 命100% 追80%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数10 血40 速400 | 电-80｜合金100｜tech_swarm_strike_craft_1 |
+
+#### 舰载机槽位（H / Strike Craft）（续表 2：第 41–61 项／共 61 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 毒圣攻击虫群（TOXIC_GOD_STRIKE_CRAFT） | large/strike_craft/monster_npc | 伤8–12｜期2天｜DPS 50｜程120 | 命100% 追80%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数10 血80 速400 | 电-80｜合金100｜无 |
+| 战帅鞭毛（WARMASTER_FLAGELLA_LARGE） | large/strike_craft/space_fauna_mutation | 伤8–18｜期2.3天｜DPS 22.61｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数4 血13 速725 | 电0｜粮1 矿1｜tech_strike_craft_skrand |
+| 远古钻孔兽（ANCIENT_DRILLER_BEASTS_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤4–16｜期2.3天｜DPS 8.7｜程125 | 命100% 追100%｜盾×0.5 甲×1 船×1｜穿盾0% 穿甲100%｜体×0｜机数2 血10 速700 | 电0｜粮1 矿1 小遗珍6｜tech_archaeo_strike_crafts |
+| 义体鞭毛（CYBER_FLAGELLA_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 7.83｜程125 | 命100% 追90%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数2 血10 速650 | 电0｜粮1 矿1｜tech_strike_craft_2 |
+| 增强鞭毛（ENHANCED_FLAGELLA_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤4–10｜期2.3天｜DPS 6.09｜程125 | 命100% 追80%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数2 血7 速600 | 电0｜粮1 矿1｜tech_strike_craft_1 |
+| 鞭毛育囊（FLAGELLA_MARSUPIUM_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤4–8｜期2.3天｜DPS 5.22｜程125 | 命100% 追70%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数2 血5 速550 | 电0｜粮1 矿1｜无 |
+| 鞭毛游群（FLAGELLA_SWARMERS_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤20–30｜期5天｜DPS 7｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数2 血20 速500 | 电0｜粮1 矿1｜tech_amoeba_strike_craft_1 |
+| 灵能工兵（PSIONIC_SAPPERS_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 7.83｜程125 | 命100% 追35%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.1｜机数2 血13 速800 | 电0｜粮1 矿1 泽洛0.1｜tech_psionic_bombers |
+| 浩劫虫群（SCOURGE_SWARMERS_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤8–12｜期2天｜DPS 15｜程120 | 命100% 追80%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数3 血40 速400 | 电0｜粮1 矿1｜tech_swarm_strike_craft_1 |
+| 超级鞭毛（SUPER_FLAGELLA_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤6–17｜期2.3天｜DPS 10｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数2 血12 速700 | 电0｜粮1 矿1｜tech_strike_craft_3 |
+| 战帅鞭毛（WARMASTER_FLAGELLA_MEDIUM） | medium/strike_craft/space_fauna_mutation | 伤8–18｜期2.3天｜DPS 11.3｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数2 血13 速725 | 电0｜粮1 矿1｜tech_strike_craft_skrand |
+| 远古钻孔兽（ANCIENT_DRILLER_BEASTS_SMALL） | small/strike_craft/space_fauna_mutation | 伤4–16｜期2.3天｜DPS 4.35｜程125 | 命100% 追100%｜盾×0.5 甲×1 船×1｜穿盾0% 穿甲100%｜体×0｜机数1 血10 速700 | 电0｜粮1 矿1 小遗珍4｜tech_archaeo_strike_crafts |
+| 义体鞭毛（CYBER_FLAGELLA_SMALL） | small/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 3.91｜程125 | 命100% 追90%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数1 血10 速650 | 电0｜粮1 矿1｜tech_strike_craft_2 |
+| 增强鞭毛（ENHANCED_FLAGELLA_SMALL） | small/strike_craft/space_fauna_mutation | 伤4–10｜期2.3天｜DPS 3.04｜程125 | 命100% 追80%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数1 血7 速600 | 电0｜粮1 矿1｜tech_strike_craft_1 |
+| 鞭毛育囊（FLAGELLA_MARSUPIUM_SMALL） | small/strike_craft/space_fauna_mutation | 伤4–8｜期2.3天｜DPS 2.61｜程125 | 命100% 追70%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数1 血5 速550 | 电0｜粮1 矿1｜无 |
+| 鞭毛游群（FLAGELLA_SWARMERS_SMALL） | small/strike_craft/space_fauna_mutation | 伤20–30｜期5天｜DPS 3.5｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数1 血20 速500 | 电0｜粮1 矿1｜tech_amoeba_strike_craft_1 |
+| 吸血鞭毛（LEECHCRAFT_SMALL） | small/strike_craft/space_fauna_mutation | 伤20–30｜期5天｜DPS 7｜程100 | 命70% 追50%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数2 血20 速500 | 电0｜粮1 矿1｜tech_unique_mutation_space_amoeba |
+| 灵能工兵（PSIONIC_SAPPERS_SMALL） | small/strike_craft/space_fauna_mutation | 伤5–13｜期2.3天｜DPS 3.91｜程125 | 命100% 追35%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0.1｜机数1 血13 速800 | 电0｜粮1 矿1 泽洛0.1｜tech_psionic_bombers |
+| 浩劫虫群（SCOURGE_SWARMERS_SMALL） | small/strike_craft/space_fauna_mutation | 伤8–12｜期2天｜DPS 5｜程120 | 命100% 追80%｜盾×1 甲×1 船×1｜穿盾100% 穿甲66%｜体×0｜机数1 血40 速400 | 电0｜粮1 矿1｜tech_swarm_strike_craft_1 |
+| 超级鞭毛（SUPER_FLAGELLA_SMALL） | small/strike_craft/space_fauna_mutation | 伤6–17｜期2.3天｜DPS 5｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数1 血12 速700 | 电0｜粮1 矿1｜tech_strike_craft_3 |
+| 战帅鞭毛（WARMASTER_FLAGELLA_SMALL） | small/strike_craft/space_fauna_mutation | 伤8–18｜期2.3天｜DPS 5.65｜程125 | 命100% 追100%｜盾×1 甲×1.5 船×1｜穿盾100% 穿甲0%｜体×0｜机数1 血13 速725 | 电0｜粮1 矿1｜tech_strike_craft_skrand |
+
+### 其他特殊／事件／天灾／星神兽武器（共 3 项）
+
+| 武器名称（ID） | 槽位／类型／来源 | 均伤·射速(天)·基础DPS·射程 | 命中·追踪·护盾/装甲/船体倍率·穿透·体型倍率 | 电力·造价·前置 |
+| --- | --- | --- | --- | --- |
+| 巨型吞食之胃（HUGE_PREYING_MAW） | engulf/engulf/monster_npc | 伤0–0｜期30天｜DPS 0｜程10 | 命100% 追100%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜矿432｜无 |
+| 大型吞食之胃（LARGE_PREYING_MAW） | engulf/engulf/monster_npc | 伤0–0｜期30天｜DPS 0｜程10 | 命100% 追100%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜矿216｜无 |
+| 中型吞食之胃（MEDIUM_PREYING_MAW） | engulf/engulf/monster_npc | 伤0–0｜期30天｜DPS 0｜程10 | 命100% 追100%｜盾×1 甲×1 船×1｜穿盾0% 穿甲0%｜体×0 | 电0｜矿108｜无 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[11 · 武器舰船甲盾明细](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ 下一章：[11.2 · 320 舰船尺寸数值](<#11.2 · 全舰船尺寸原始数值表（共 320 项）>)
+
+{{||群星知识库/页脚反向链接}}

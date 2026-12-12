@@ -1,0 +1,127 @@
+caption: 08.4 · 物种权利全表
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 08_百科_领袖内阁共同体联邦与政令.md
+stellaris-anchor: 08_rights
+stellaris-kind: chapter
+stellaris-order: 08.4
+stellaris-version: 4.6.1
+stellaris-vol: 08
+tags: [[08 · 百科：领袖、内阁、共同体、联邦与政令]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）
+type: text/markdown
+
+> **所属分卷**：[08 · 百科：领袖、内阁、共同体、联邦与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/08_百科_领袖内阁共同体联邦与政令.md`（第 `4/5` 章，原节标题：四、物种权利全表（生活标准／公民权／奴隶制／净化／兵役））
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[08 · 领袖内阁与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ 上一章：[08.3 · 政策法令派系与局势](<#08.3 · 政策、法令、派系、局势与星界文物行动全图鉴>) ｜ 下一章：[08.5 · 虚境庇护者与灵能光环](<#08.5 · 虚境庇护者、契约与灵能光环全表>)
+
+## 四、物种权利全表（生活标准／公民权／奴隶制／净化／兵役）
+
+### 生活标准（Living Standards）（共 40 项）
+
+| 权利名称（ID） | 类型 | 直接人口修正（Pop Group Modifier） | 阶层触发修正 | 官方案例说明 |
+| --- | --- | --- | --- | --- |
+| 学术特权（living_standard_academic_privilege） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.0；pop_category_specialists_consumer_goods_upkeep_add=1.0；pop_category_workers_consumer_goods_upkeep_add=0.25；pop_category_civilians_consumer_goods_upkeep_add=0.25；等共8项 | researcher_jobs_bonus_workforce_mult=0.1, pop_cat_ruler_happiness=0.15, pop_cat_specialist_happiness=0.15 | 学术特权优先保障知识分子，以确保科学的进步 除非 消费品出现赤字，否则[pop_cat_ruler.GetIcon] [pop_cat_ruler.GetNamePlural]和[pop_cat_specialist.G |
+| 化学极乐（living_standard_chemical_bliss） | 生活标准（Living Standards） | pop_bonus_workforce_mult=-0.6；pop_category_rulers_consumer_goods_upkeep_add=1.0；pop_category_specialists_consumer_goods_upkeep_add=1.0；pop_category_workers_consumer_goods_upkeep_add=1.0；等共5项 | pop_happiness=0.4 | 娱乐媒体就像毒品一样让他们沉迷其中无法自拔。这个状态下的人口十分幸福，但是无法正常工作。 除非消费品供应不足，否则提高人口幸福度40%。 |
+| 合约套餐（living_standard_cruise_economy_passenger） | 生活标准（Living Standards） | pop_category_cruise_passenger_consumer_goods_upkeep_add=0.75；pop_cat_cruise_passenger_political_power=9；pop_cat_cruise_passenger_unemployment_political_power=9 | 无 | 报名参加此生难忘之旅，去饱览群星。 人口无法担任头等舱旅客岗位。 |
+| 予取予求（living_standard_cruise_passenger） | 生活标准（Living Standards） | pop_category_cruise_passenger_consumer_goods_upkeep_add=1；pop_cat_cruise_passenger_political_power=14；pop_cat_cruise_passenger_unemployment_political_power=9 | pop_happiness=0.2 | 这种生活标准确保一切需求都能得到满足，即使是心血来潮的诉求也不会被忽视。 除非消费品出现供给不足，否则人口会获得+20% 幸福度。 |
+| 压榨（living_standard_crushing） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1；pop_category_specialists_consumer_goods_upkeep_add=0.3；pop_category_workers_consumer_goods_upkeep_add=0.05；pop_category_civilians_consumer_goods_upkeep_add=0.05；等共10项 | pop_cat_ruler_happiness=0.20, pop_cat_specialist_happiness=0.05, pop_cat_worker_happiness=-0.1, pop_cat_civili | 压榨将我们的工人和奴隶推向身体极限。并非所有人都能幸存。 |
+| 合成转化（living_standard_cyborg_assimilation） | 生活标准（Living Standards） | pop_happiness=-0.25 | 无 | 该物种正在与机械融合。 |
+| 合成转化（living_standard_cyborg_assimilation_psionic） | 生活标准（Living Standards） | pop_happiness=-0.25 | 无 | 该物种正在与机械融合。 由于无法与义体植入体兼容，灵能相关的特质将被移除。 |
+| 身份升格（living_standard_cyborg_ego_assimilation） | 生活标准（Living Standards） | pop_happiness=-0.50 | 无 | 这个物种正逐渐成为统一意识的一份子。 |
+| 身份升格（living_standard_cyborg_ego_assimilation_psionic） | 生活标准（Living Standards） | pop_happiness=-0.50 | 无 | 这个物种正逐渐成为统一意识的一份子。 由于对个体自我的摧毁，灵能相关的特质将被移除。 |
+| 脱离蜂群（living_standard_deassimilation） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 这个物种正因为脱离蜂巢思维而遭受严重的生理失常。 |
+| 颓废的生活方式（living_standard_decadent） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.33；pop_category_specialists_consumer_goods_upkeep_add=0.66；pop_category_workers_consumer_goods_upkeep_add=0.33；pop_category_civilians_consumer_goods_upkeep_add=1.33；等共7项 | [civilian] key=job_fe_hedonist_plural, pop_amenities_usage_base=0.5；pop_cat_ruler_happiness=0.20, pop_cat_spec | 颓废的生活方式优先将更多的资源和奢侈品供应给社会的特权人员。 除非 消费品出现短缺，否则人口会获得+20% 幸福度。 [civilian.GetIcon] [civilian.GetNamePlural]提供 人口生长（ |
+| 缺陷筛选（living_standard_defect_filtering） | 生活标准（Living Standards） | defect_filtering_pop_group_modifier=1 | pop_happiness=0.05, pop_bonus_workforce_mult=0.10 | 缺陷筛选的生活标准确保社会中的弱势群体尽早被识别和抛弃，以追求整体更高质量的社会。 人口享有+5% 幸福度且+10% 岗位效率，除非出现 消费品短缺。 |
+| 保护（living_standard_disconnected_drone） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 该物种的人口可以在外星动物园中工作 |
+| 反乌托邦社会（living_standard_dystopian_society） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.33；pop_category_specialists_consumer_goods_upkeep_add=0.125；pop_category_workers_consumer_goods_upkeep_add=0.1；pop_category_civilians_consumer_goods_upkeep_add=0.1；等共10项 | pop_cat_ruler_happiness=0.25；[ruler] pop_amenities_usage_mult=0.45；[ruler] pop_happiness=-2；[specialist/worker | 反乌托邦社会 中唯有统治阶级才可以获得必需品，更低的阶级被完全忽视掉。 [pop_cat_ruler.GetIcon] [pop_cat_ruler.GetNamePlural]拥有+25%幸福度，除非发生消费品短缺。 |
+| 身份升格（living_standard_ego_assimilation） | 生活标准（Living Standards） | pop_happiness=-0.50 | 无 | 这个物种正逐渐成为统一意识的一份子。 |
+| 身份升格（living_standard_ego_assimilation_psionic） | 生活标准（Living Standards） | pop_happiness=-0.50 | 无 | 这个物种正逐渐成为统一意识的一份子。 由于对个体自我的摧毁，灵能相关的特质将被移除。 |
+| 利用（living_standard_exploited_drone） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 人口可以在建有奴隶处理设施的殖民地上雇佣为[pop_cat_slave_unemployment.GetIcon] [pop_cat_slave_unemployment.GetNamePlural] |
+| 社会福利（living_standard_good） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.0；pop_category_specialists_consumer_goods_upkeep_add=0.5；pop_category_workers_consumer_goods_upkeep_add=0.5；pop_category_civilians_consumer_goods_upkeep_add=0.5；等共8项 | pop_happiness=0.05；[civilian] pop_category_civilians_unity_produces_add=0.5 | 社会福利通过慷慨的福利政策，来改善穷困阶层的生活品质。 除非消费品出现供给不足，否则人口会获得+5% 幸福度。 失业人口拥有正常 幸福度。 [civilian.GetIcon][civilian.GetNamePlura |
+| 子个体（living_standard_hive_mind） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 尽管无需供给奢侈品，但子个体仍需要大量资源来维持自身。 |
+| 谦逊克制（living_standard_humility） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=0.5；pop_category_specialists_consumer_goods_upkeep_add=0.25；pop_category_workers_consumer_goods_upkeep_add=0.1；pop_category_civilians_consumer_goods_upkeep_add=0.1；等共8项 | 无 | 谦逊克制强调政治中的谦逊和尊重，使所有人的声音都得到倾听。 |
+| 牲口（living_standard_livestock） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 牲口不能雇佣来生产资源，但是可以饲养从而提供 食物供给。 石质类牲口会生产 矿物作为替代，嗜热牲口产出 合金。 牲口可以养在异星动物园中提供舒适度。 |
+| 并入电网（living_standard_matrix） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 替代化学处理的长远方案，保证有足够的有机人口存活以为我们的电网提供源源不断的能源。 |
+| 智慧标本（living_standard_matrix_guided_sapience） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 样本人口不能通过岗位产出资源，而是被圈养着产出 凝聚力并降低住房使用。 |
+| 原生物种至上（living_standard_native_supremacy） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.5；pop_category_specialists_consumer_goods_upkeep_add=0.75；pop_category_workers_consumer_goods_upkeep_add=0.5；pop_category_civilians_consumer_goods_upkeep_add=0.5；等共10项 | pop_cat_ruler_happiness=0.2, pop_cat_specialist_happiness=0.2, pop_cat_worker_happiness=0.2, pop_cat_civilian_ | 原生物种至上确保一个物种获得高于其他所有物种的资源和政治权力。 |
+| 无生活保障（living_standard_none） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 这个物种正处于被净化的过程中，因此不需要任何维护花费。 |
+| 体面标准（living_standard_normal） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.0；pop_category_specialists_consumer_goods_upkeep_add=0.5；pop_category_workers_consumer_goods_upkeep_add=0.25；pop_category_civilians_consumer_goods_upkeep_add=0.25；等共8项 | pop_cat_ruler_happiness=0.10, pop_cat_specialist_happiness=0.05 | 体面标准确保物种的大多数人口都能过上较为体面的生活 除非消费品出现供给不足，否则[pop_cat_ruler.GetIcon] [pop_cat_ruler.GetNamePlural]会获得+10% 幸福度，[pop_ |
+| 强制调养（living_standard_organic_trophy） | 生活标准（Living Standards） | pop_category_bio_trophy_consumer_goods_upkeep_add=1.0 | [bio_trophy/cruise_passenger] pop_happiness=0.4；[bio_trophy/cruise_passenger] pop_happiness=-0.4；pop_category_ | 通过手段强硬的调教与养成程序，处于这个生活标准下的一小部分有机体被豢养为展品陈设。 除非消费品出现供给不足，否则人口会获得+40% 幸福度。 |
+| 受保护（living_standard_protected） | 生活标准（Living Standards） | pop_category_drones_consumer_goods_upkeep_add=0.5 | pop_category_drones_consumer_goods_upkeep_add=0.5 | 尽管这些单元不是集体的一部分，但仍受到其保护。他们独特的技能对机械智能大有用处，但额外的需求可能也会与日俱增。 |
+| 超凡觉醒（living_standard_psi_assimilation） | 生活标准（Living Standards） | pop_happiness=-0.25 | 无 | 这个物种的灵能潜力正在觉醒。 |
+| 超凡觉醒（living_standard_psi_assimilation_cyborg） | 生活标准（Living Standards） | pop_happiness=-0.25 | 无 | 这个物种的灵能潜力正在觉醒。 为了达到身心的纯洁，所有义体类特质将被移除。 |
+| 侍从（living_standard_servitude） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 这些机器被迫绝对服从他们的有机生物主人，并可以被随意使用或抛弃。 |
+| 同甘共苦（living_standard_shared_burden） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=0.4；pop_category_specialists_consumer_goods_upkeep_add=0.4；pop_category_workers_consumer_goods_upkeep_add=0.4；pop_category_civilians_consumer_goods_upkeep_add=0.4；等共9项 | pop_happiness=0.05；[civilian] pop_category_civilians_unity_produces_add=1 | 同甘共苦确保资源会在全体社会成员之间平等分配。 除非消费品出现供给不足，否则人口会获得+5% 幸福度。 失业人口拥有正常 幸福度。 [civilian.GetIcon][civilian.GetNamePlural]产出 |
+| 虚境接种（living_standard_shroud_inoculation） | 生活标准（Living Standards） | pop_happiness=-0.25 | 无 | 该物种正接受接种以对抗灵能辐射的有害影响。 为预防进一步伤害，所有灵能特质将被移除。 |
+| 阶层经济（living_standard_stratified） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.0；pop_category_specialists_consumer_goods_upkeep_add=0.5；pop_category_workers_consumer_goods_upkeep_add=0.1；pop_category_civilians_consumer_goods_upkeep_add=0.1；等共8项 | pop_cat_ruler_happiness=0.15, pop_cat_specialist_happiness=0.05；pop_cat_worker_happiness=-0.10, pop_cat_civili | 阶层经济优先保障统治阶级，牺牲普罗大众的生活品质。 除非出现 消费品赤字，[pop_cat_ruler.GetIcon] [pop_cat_ruler.GetNamePlural]拥有+15% 幸福度、[pop_cat_ |
+| 基本保障（living_standard_subsistence） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=0.5；pop_category_specialists_consumer_goods_upkeep_add=0.25；pop_category_workers_consumer_goods_upkeep_add=0.05；pop_category_civilians_consumer_goods_upkeep_add=0.05；等共7项 | pop_happiness=-0.20 | 基本保障只对这个物种的人口提供最基本的物质供应。 人口拥有-20%幸福度 |
+| 共生体（living_standard_symbiotic_drone） | 生活标准（Living Standards） | 无额外数值修正 | 无 | 该物种的人口可以作为劳工工作。 |
+| 合成转化（living_standard_tech_assimilation） | 生活标准（Living Standards） | pop_happiness=-0.25 | 无 | 该物种正在与机械融合。 |
+| 同心协力（living_standard_united_effort） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=0.5；pop_category_specialists_consumer_goods_upkeep_add=0.5；pop_category_workers_consumer_goods_upkeep_add=0.5；pop_cat_ruler_happiness=0.2；等共9项 | pop_cat_worker_bonus_workforce_mult=0.05, pop_cat_ruler_bonus_workforce_mult=0.05, mult=owner.value:tenet_tier | 同心协力确保这个物种从基层到高层的每个成员为共同利益尽最大努力。 [pop_cat_ruler.GetIcon] [pop_cat_ruler.GetNamePlural]与[pop_cat_worker.GetIcon |
+| 乌托邦式富足（living_standard_utopian） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=1.0；pop_category_specialists_consumer_goods_upkeep_add=1.0；pop_category_workers_consumer_goods_upkeep_add=1.0；pop_category_civilians_consumer_goods_upkeep_add=1.0；等共8项 | pop_happiness=0.20；[civilian] pop_category_civilians_society_research_produces_add=0.50, pop_category_civilian | 乌托邦式富足确保这个物种所有人口的几乎任何奢侈需求都得到满足。 除非消费品出现供给不足，否则人口会获得+20% 幸福度。 [civilian.GetIcon][civilian.GetNamePlural]产出 凝聚力和 |
+| 员工所有制（living_standard_worker_ownership） | 生活标准（Living Standards） | pop_category_rulers_consumer_goods_upkeep_add=0.5；pop_category_specialists_consumer_goods_upkeep_add=0.5；pop_category_workers_consumer_goods_upkeep_add=0.5；pop_category_civilians_consumer_goods_upkeep_add=0.5；等共8项 | pop_happiness=0.05, pop_bonus_workforce_mult=0.05 | 员工所有制保证每一位劳工在企业中均享有民主的股份。生活费用和社会责任会平均分配给所有成员。 |
+
+### 公民权（Citizenship Types）（共 15 项）
+
+| 权利名称（ID） | 类型 | 直接人口修正（Pop Group Modifier） | 阶层触发修正 | 官方案例说明 |
+| --- | --- | --- | --- | --- |
+| 同化（citizenship_assimilation） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 该物种的人口将被逐渐调整以匹配帝国的主要物种。人口在被同化的过程中将不会产出任何资源。 基础每月同化人口：100 |
+| 船员（citizenship_cruise_crew） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 该物种的人群在永恒巡游舰上工作，确保旅客的舒适和安全需求落实到位。 |
+| 旅客（citizenship_cruise_passenger） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 该物种的人群是永恒巡游舰上的旅客，专注于舒适、享乐，过上了一种在繁星之间尽享闲适的生活。 |
+| 受利用工蜂（citizenship_exploited_drone） | 公民权（Citizenship Types） | pop_amenities_usage_mult=-0.50；pop_housing_usage_mult=-0.50；pop_bonus_workforce_mult=-0.10；pop_political_power=-1 | 无 | 人口可以在建有奴隶处理设施的殖民地上雇佣为[pop_cat_slave_unemployment.GetIcon] [pop_cat_slave_unemployment.GetNamePlural] |
+| 完整公民权（citizenship_full） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 人口可以自由行使政治权利并且该物种可以产生领袖。 |
+| 机械融合（citizenship_full_machine） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 所有我方的该物种人口已完全与机械智能融合。 |
+| 居留权（citizenship_limited） | 公民权（Citizenship Types） | pop_happiness=-0.1；pop_amenities_usage_mult=-0.25；pop_political_power=-0.5 | 无 | 人口享有自由，但政治地位较低，且无法产生领袖。 |
+| 活体陈设（citizenship_organic_trophy） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 该物种的人口受到机械智能的尊敬与照料，不用担负任何职责。 |
+| 受保护工蜂（citizenship_protected_drone） | 公民权（Citizenship Types） | pop_amenities_usage_mult=-0.50；pop_housing_usage_mult=-0.50；pop_political_power=-1 | 无 | 该物种的人口可以在外星动物园中工作 |
+| 不可接触者（citizenship_purge） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 所有该物种的人口将被净化。 |
+| 不可接触者（citizenship_purge_machine） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 所有该物种的人口将被净化。 |
+| 侍从（citizenship_robot_servitude） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 这些机器人的首要目标是为主人服务，完成主人下达的任务，无论该机器人自主意识水平。 |
+| 虚铸者（citizenship_shroud_touched） | 公民权（Citizenship Types） | 无额外数值修正 | 无 | 这一群自动机被虚境特别重塑。他们独立于机械智能运作，无法从事低级子个体岗位。 |
+| 奴隶（citizenship_slavery） | 公民权（Citizenship Types） | planet_pops_enslaved_consumer_goods_upkeep_mult=-0.50 | 无 | 这个物种的所有人口都将受到奴役。 |
+| 共生工蜂（citizenship_symbiotic_drone） | 公民权（Citizenship Types） | pop_amenities_usage_mult=-0.30；pop_housing_usage_mult=-0.30；pop_bonus_workforce_mult=-0.50；pop_category_workers_consumer_goods_upkeep_add=0.05；等共5项 | 无 | 该物种的人口可以作为劳工工作。 |
+
+### 奴隶制类型（Slavery Types）（共 8 项）
+
+| 权利名称（ID） | 类型 | 直接人口修正（Pop Group Modifier） | 阶层触发修正 | 官方案例说明 |
+| --- | --- | --- | --- | --- |
+| 侍仆（slavery_domestic） | 奴隶制类型（Slavery Types） | pop_happiness=-0.20 | 无 | 没有就任其它岗位的侍仆将被雇佣为侍从，增加舒适度。他们无法胜任精英或专家岗位，唯一的例外是[entertainer.GetIcon][entertainer.GetNamePlural]。 |
+| 契约奴隶（slavery_indentured） | 奴隶制类型（Slavery Types） | pop_happiness=-0.20；pop_political_power=0.50 | 无 | 契约仆从可被雇佣为劳工或专家岗位，并保留比其他奴隶更多的政治权力。它们不能担任[entertainer.GetIcon][entertainer.GetNamePlural]或[enforcer.GetIcon][enf |
+| 牲口（slavery_livestock） | 奴隶制类型（Slavery Types） | pop_happiness=-0.40 | 无 | 牲口不能雇佣来生产资源，但是可以饲养从而提供 食物供给。 石质类牲口会生产 矿物作为替代，嗜热牲口产出 合金。 牲口可以养在异星动物园中提供舒适度。 |
+| 并入电网（slavery_matrix） | 奴隶制类型（Slavery Types） | pop_happiness=-0.40 | 无 | 替代化学处理的长远方案，保证有足够的有机人口存活以为我们的电网提供源源不断的能源。 |
+| 智慧标本（slavery_matrix_guided_sapience） | 奴隶制类型（Slavery Types） | pop_happiness=0.10 | 无 | 样本人口不能通过岗位产出资源，而是被圈养着产出 凝聚力并降低住房使用。 |
+| 奴隶兵（slavery_military） | 奴隶制类型（Slavery Types） | pop_happiness=-0.20 | 无 | 战斗奴仆对资源生产没有加成，但作为本地军队的士兵非常出色。它们可被雇佣为[enforcer.GetIcon] [enforcer.GetName]、[soldier.GetIcon] [soldier.GetName]、 |
+| 奴隶劳工（slavery_normal） | 奴隶制类型（Slavery Types） | pop_bonus_workforce_mult=0.10；pop_happiness=-0.30 | 无 | 奴隶劳工能够提高资源生产，但无法就任精英或专家岗位。 |
+| 杂勤（slavery_orderly） | 奴隶制类型（Slavery Types） | 无额外数值修正 | 无 | 杂勤可以用来提升[GetResearcherPlural]产出并产出舒适度。 |
+
+### 净化方式（Purge Types）（共 11 项）
+
+| 权利名称（ID） | 类型 | 直接人口修正（Pop Group Modifier） | 阶层触发修正 | 官方案例说明 |
+| --- | --- | --- | --- | --- |
+| 充分利用（purge_clips） | 净化方式（Purge Types） | pop_happiness=-10 | 无 | 受影响的人口被转化成 消费品以避免再次无法达成生产指标。 |
+| 意识过载（purge_cosmogenesis） | 净化方式（Purge Types） | pop_happiness=-0.33 | 无 | 受影响人口将自动迁移至突触凝练机并成为神经芯片。 |
+| 突触服役（purge_cosmogenesis_lathe_resettle） | 净化方式（Purge Types） | pop_happiness=-0.33 | 无 | 人口被迁移到突触凝练机上 |
+| 驱逐（purge_displacement） | 净化方式（Purge Types） | pop_happiness=-0.3；pop_housing_usage_mult=-0.50 | 无 | 受影响的人口会慢慢被赶走出我方领土，他们只能在其他地区寻求庇护。 |
+| 强制劳役（purge_labor_camps） | 净化方式（Purge Types） | pop_happiness=-10 | 无 | 受影响的人口将服终身苦役。他们将被用于生产食物（或等价物）只有死亡才能解除他们的苦痛。 |
+| 化学处理（purge_matrix） | 净化方式（Purge Types） | pop_happiness=-10 | 无 | 受影响的人口会被整合进能源网络，其维持生存的化学反应将会被重新导向以增加我们的能源储备。该过程致命但缓慢。 |
+| 尸化（purge_necrophage） | 净化方式（Purge Types） | pop_happiness=-0.5 | 无 | 受影响的人口会被逐渐尸解为[From.GetSpeciesAdj]物种，无论其自身的意志如何。 |
+| 绝育处理（purge_neutering） | 净化方式（Purge Types） | pop_happiness=-0.2 | 无 | 受影响的人口不再成长并且会逐渐随着衰老消亡，但是他们只会产生适度的幸福度惩罚。 |
+| 灭绝（purge_normal） | 净化方式（Purge Types） | pop_happiness=-10 | 无 | 受影响的人口会被消灭——这是现有的最快速的净化方式。 |
+| 加工（purge_processing） | 净化方式（Purge Types） | pop_happiness=-10 | 无 | 受影响的人口将会被加工成[Root.GetPurgeProcessingResource]，直到其死亡为止。 |
+| 献祭（purge_sacrifice） | 净化方式（Purge Types） | pop_happiness=-10 | 无 | 受影响人口被献祭予世界之喰煞，作为回报将赐予我们泽珞与凝聚力。 |
+
+### 兵役制度（Military Service）（共 3 项）
+
+| 权利名称（ID） | 类型 | 直接人口修正（Pop Group Modifier） | 阶层触发修正 | 官方案例说明 |
+| --- | --- | --- | --- | --- |
+| 完整军事服役（military_service_full） | 兵役制度（Military Service） | 无额外数值修正 | 无 | 该类物种可以出产陆军和指挥官。 |
+| 仅限陆军（military_service_limited） | 兵役制度（Military Service） | 无额外数值修正 | 无 | 这个物种只能产生陆军。 |
+| 免除兵役（military_service_none） | 兵役制度（Military Service） | 无额外数值修正 | 无 | 该物种不能产生军事领袖，也不能用于建造陆军。 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[08 · 领袖内阁与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ 上一章：[08.3 · 政策法令派系与局势](<#08.3 · 政策、法令、派系、局势与星界文物行动全图鉴>) ｜ 下一章：[08.5 · 虚境庇护者与灵能光环](<#08.5 · 虚境庇护者、契约与灵能光环全表>)
+
+{{||群星知识库/页脚反向链接}}

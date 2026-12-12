@@ -1,0 +1,1370 @@
+caption: 08.1 · 领袖特质与内阁英杰
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 08_百科_领袖内阁共同体联邦与政令.md
+stellaris-anchor: 08_leaders
+stellaris-kind: chapter
+stellaris-order: 08.1
+stellaris-version: 4.6.1
+stellaris-vol: 08
+tags: [[08 · 百科：领袖、内阁、共同体、联邦与政令]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴
+type: text/markdown
+
+> **所属分卷**：[08 · 百科：领袖、内阁、共同体、联邦与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/08_百科_领袖内阁共同体联邦与政令.md`（第 `1/5` 章，原节标题：《群星》4.6 领袖特质、内阁席位／议程与传奇著名英杰全图鉴）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[08 · 领袖内阁与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ 下一章：[08.2 · 星海共同体与联邦附庸](<#08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴>)
+
+## 《群星》4.6 领袖特质、内阁席位／议程与传奇著名英杰全图鉴
+
+> **基准版本**：`Stellaris Corona Borealis v4.6.1` 实装脚本与官方简体中文逐项核验。
+> **评级图例**：**`S`** = 核心基石／必抢毕业；**`A`** = 一线高收益主力；**`B`** = 合格轮换／按需抓取；**`C`** = 边缘／仅特定体系可用；**`D`** = 弱势过时；**`特`** = 资深副职业或专属特化；**`负`** = 负面特质。
+
+---
+
+### 一、4.6 领袖招募物种权重、上限、经验、老兵分流与哲人王兼任机制
+
+#### 1.1 `4.6` 领袖生成四步顺序与物种权重公式
+
+在 `v4.6.0` 至 `v4.6.1` 中，招募池领袖按 **`物种 → 符合条件的人口群（星球+阶层） → 思潮 → 岗位`** 四步顺序抽取。任意人口群必须同时满足：属于本国实控殖民地、具有智慧、未被奴役、未被净化，且通过对应职业规则（`can_generate_military_leader_from_pop_group` 或 `can_generate_leader_from_pop_group`）。
+
+- **物种权重公式（`4.6.1` 实装）**：`物种权重 = Σ(合格人口群规模) × max(0.1, 1 + Σ leader_species_weight_mult)`（下限 `1 + MIN_MODIFIER_MULT = 0.1` 防止权重归零或负值）。
+- **4.6.1 关键补丁实装**：自 `4.6.0` 起[物种特质](<#02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度>)影响领袖产出物种权重；**`4.6.1` 补丁正式将“改变领袖寿命的物种特质”也纳入领袖招募权重**（如《长寿》`+5%`、《卓越》`+10%`、《短命》`-5%`）。
+- **阶层与思潮偏好（`4.6` 重做）**：`威权`偏好统治阶层、`平等`偏好劳工与专家、`唯物`偏好研究员；但**《同甘共苦》与《劳工合作社》帝国改为全社会阶层均等抽取**。开局统筹者与领袖必然取对应帝国思潮的常规阶梯；游戏中后期生成的领袖则从全人口群已有思潮中随机抽取（可能抽到非执政思潮）。
+
+| 物种特质／飞升来源 | 招募权重修正 (`leader_species_weight_mult`) | 伴随领袖核心效果 | 实战配装建议 |
+| --- | --- | --- | --- |
+| 天资过人（trait_talented） | `+15%` | 负面特质 `-1`、维护 `-10%` | **S**｜主体种族低成本抬高全池高质量权重 |
+| 学识渊博（trait_erudite） | `+25%` | 初始特质与技能增益 | **S**｜基因飞升后几乎垄断高端内阁与科研池 |
+| 灵能（trait_psionic） | `+25%` | 灵能特质加成 | **S**｜灵能主体稳定压制非灵能附庸移民抽卡 |
+| 机械（trait_mechanical） · ／**机械单位** `trait_machine_unit` | `+25%` | 起始年龄 `1–10`／`5–10` 年（`trait_machine_unit` 寿命 `+20`；配合 `leader_trait_synthetic` 或机械永生特质） | **S**｜消除换代断档，保送 Lv10 终局内阁 |
+| 快速学习（trait_quick_learners） · ／**笨拙** `trait_slow_learners` | `+10%`／`-10%` | 经验获取 `+10%`／`-10%` | **A／C**｜快速学习适合前期冲级；笨拙降权可当避雷工具 |
+| 卓越（trait_venerable） · ／**长寿** `trait_enduring`／**短命** `trait_fleeting` | `+10%`／`+5%`／`-5%` | 寿命 `+80`／`+20`／`-10`（石质 `-25`） | **A／B／C**｜`4.6.1` 起寿命特质同步调控主物种领袖占比 |
+| **全自动适应（义体／机械）** 与**颅骨巨萎** 等正负特质 | `+15%`～`+20%`／`-5%`～`-20%` | 对应高阶科研或负产出惩罚 | **A／负**｜利用负权重特质给劳动仆从种降权，防污染领袖池 |
+
+#### 1.2 领袖容量、招募池、经验公式与 `4.6` 哲人王兼任经验
+
+| 核心机制条目 | `v4.6.1` 精确参数 | 运营红线与防歪实操 |
+| --- | --- | --- |
+| **职业容量与超限惩罚** | 指挥官／行政官／科学官基础上限各 **`3`**；超限维护 `+(超出数／上限)`；经验 `× 0.85^(超出数)` | 传奇领袖、未满 Lv4 的`求知若渴`、`黄金世代`毕业生、格式塔节点均免占容量 |
+| **招募池与外部人才池** | 本国池每职业 `3` 人、`EXTERNAL_LEADER_POOL_SIZE = 1`、每 `1800` 天（`5` 年）刷新 | 签移民条约、同联邦或宗藩可解锁外部池（格式塔须同政体）；亲外 `+30`、排外 `×0.5` |
+| **升级经验与月度来源** | 升下级需 `100 + 300 × 当前等级`（Lv1→2 需 `400`，Lv1→10 累计 `14,500`）；统治者月获 `+12`、在岗／内阁月获 `+5` | 勘测 `+10`、异常 `+50`、考古每章 `+75`、特殊项目 `+100`；辅助研究／探测每日 `+0.10` |
+| **4.6 哲人王兼任经验** | 国策《哲人王》`civic_philosopher_king` 解锁 `ruler_can_govern_planet`（仅限首都），统治者技能 `+5`、同职业继承人权重 `+20` | **4.6 新红利**：统治者兼任首都总督时**同时叠加非内阁在岗月度 `+5` 经验**（与统治者基础 `+12` 合计 **`17／月`**） |
+| **特质槽位与老兵分流** | 基础特质槽 `2` + 老练特质槽 `3` + `命定特质`槽 `1`；**Lv4** 选 4 选 1 资深副职业，**Lv8** 选命定特质 | **岗位 `5×` 权重防歪**：当前在岗匹配特质权重 **`5×`**、不匹配 **`0.25×`**；升级前先暂调入内阁／总督位点完技能再调回 |
+
+---
+
+### 二、全 `750` 项领袖特质完整图鉴（阶数效果与 S–D 评级）
+
+> 本节完整收录 v4.6.1 实装数据 全部 **`750`** 项脚本条目（含 `731` 项 `leader_trait_*`、`12` 项资深副职业 `subclass_*` 与 `7` 项格式塔节点特质 `gestalt_trait_*`），按职能与稀有度分 8 张检索表展示，零遗漏、零重复。
+
+#### 2.1 资深副职业（Lv4 老练分流）（共 12 项）
+
+> 领袖 Lv4 时依职业 4 选 1 锁定副职业；格式塔节点自动分流至内阁型副职业。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 舰队司令（subclass_commander_admiral） | 指挥 · 资深副职业 · T1 | 无 | **特**｜舰船武器伤害 +5%、舰船射速 +5%、舰船脱离战斗几率 +5% |
+| 战略家（subclass_commander_councilor） | 指挥 · 资深副职业 · T1 | 无 | **特**｜[内阁/条件]军舰建造速度 +10% |
+| 陆军司令（subclass_commander_general） | 指挥 · 资深副职业 · T1 | 无 | **特**｜[舰队]对恒星基地伤害 +5%、轨道轰炸伤害 +5%；[陆军]陆军伤害 +5% |
+| 督管专员（subclass_commander_governor） | 指挥 · 资深副职业 · T1 | 无 | **特**｜[行星]士兵产出稳定度 +1；[星域]士兵产出稳定度 +0.5 |
+| 帝国代表（subclass_official_delegate） | 行政 · 资深副职业 · T1 | 无 | **特**｜[倡导/条件]匹配思潮倡导者意识形态强度 +25%；文化使节思潮转化率 +10；[联邦]联邦凝聚力 +0.5；[星海]总外交权重 +5% |
+| 外交使节（subclass_official_diplomacy_councilor） | 行政 · 资深副职业 · T1 | 无 | **特**｜[内阁/条件]月度信任度增长 +5% |
+| 国务顾问（subclass_official_economy_councilor） | 行政 · 资深副职业 · T1 | 无 | **特**｜[内阁/条件]人口维护费 -5%、岗位贸易产值 +5% |
+| 产业专员（subclass_official_governor） | 行政 · 资深副职业 · T1 | 无 | **特**｜[行星]专家阶层产出 +5%、人口舒适度消耗 -10%；[星域]专家阶层产出 +2.5%、人口舒适度消耗 -5% |
+| 统计学家（subclass_scientist_councilor） | 科学 · 资深副职业 · T1 | 无 | **特**｜[内阁/条件]全系研究速度 +5% |
+| 探索者（subclass_scientist_explorer） | 科学 · 资深副职业 · T1 | 无 | **特**｜传感器探测范围 +1、科研船勘测速度 +10%、异常发现概率 +10% |
+| 分析专员（subclass_scientist_governor） | 科学 · 资深副职业 · T1 | 无 | **特**｜[行星]岗位物理学产出 +10%、岗位社会学产出 +10%、岗位工程学产出 +10%；[星域]岗位物理学产出 +5%、岗位社会学产出 +5%、岗位工程学产出 +5% |
+| 前沿学者（subclass_scientist_scholar） | 科学 · 资深副职业 · T1 | 无 | **特**｜异常研究速度 +10%、考古挖掘速度 +10%、星界裂隙探索速度 +10% |
+
+#### 2.2 指挥官专属特质（常规与老练）（共 123 项）
+
+> 涵盖舰队司令、陆军司令、督管专员与战略家核心战力与海军维护词条。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 碰触虚境的指挥官（leader_trait_admiral_mind_wipe_01） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]舰船闪避倍率 +20%、舰船追踪倍率 +20%、舰船维护费 +20% |
+| 碰触虚境的指挥官（leader_trait_admiral_mind_wipe_02） | 指挥 · 常规 · T2 | 无 | **A**｜[舰队]舰船射速 +10%、舰船武器射程 +10%、舰船维护费 +10% |
+| 火力全开（leader_trait_aggressive） | 指挥 · 常规 · T1 | 无 | **S**｜[舰队]舰船射速 +5%、舰船武器伤害 +5% |
+| 赶尽杀绝（leader_trait_annihilator） | 指挥 · 老练 · T1 | 无 | **A**｜[舰队]轨道轰炸伤害 +100%、舰船武器伤害 +5% |
+| 赶尽杀绝 II（leader_trait_annihilator_2） | 指挥 · 老练 · T2 | 无 | **A**｜[舰队]轨道轰炸伤害 +200%、舰船武器伤害 +10% |
+| 远古科技专精（leader_trait_archaeo_specialization） | 指挥 · 老练 · T1 | 无 | **B**｜[舰队]考古武器伤害 +20%、考古武器射速 +15% |
+| 远古科技专精 II（leader_trait_archaeo_specialization_2） | 指挥 · 老练 · T2 | 无 | **B**｜[舰队]考古武器伤害 +35%、考古武器射速 +35% |
+| 舰队后勤专家（leader_trait_armada_logistician） | 指挥 · 老练 · T1 | 无 | **B**｜[内阁]海军容量倍率 +2.5%；[内阁/非游牧]停泊星基维护费 -7.5%；[内阁/游牧]舰船维护费 -3.8% |
+| 舰队后勤专家 II（leader_trait_armada_logistician_2） | 指挥 · 老练 · T2 | 无 | **B**｜[内阁]海军容量倍率 +7.5%；[内阁/非游牧]停泊星基维护费 -10%；[内阁/游牧]舰船维护费 -5% |
+| 大炮兵主义（leader_trait_artillerist） | 指挥 · 老练 · T1 | 无 | **S**｜[舰队]舰船武器伤害 +10%、舰船追踪倍率 +7.5% |
+| 大炮兵主义 II（leader_trait_artillerist_2） | 指挥 · 老练 · T2 | 无 | **S**｜[舰队]舰船武器伤害 +15%、舰船追踪倍率 +10%、舰船命中倍率 +7.5% |
+| 炮击专精（leader_trait_artillery_specialization） | 指挥 · 老练 · T1 | 前置:驱逐舰／刺蜂 | **A**｜[舰队]炮击武器伤害 +20%、舰船武器射程 +15% |
+| 炮击专精 II（leader_trait_artillery_specialization_2） | 指挥 · 老练 · T2 | 前置:驱逐舰／刺蜂 | **A**｜[舰队]炮击武器伤害 +35%、舰船武器射程 +35% |
+| 边防卫士（leader_trait_border_guard） | 指挥 · 老练 · T1 | 无 | **B**｜[内阁]防御平台建造速度 +15%、恒星基地伤害 +20%、恒星基地船体 +25% |
+| 边防卫士 II（leader_trait_border_guard_2） | 指挥 · 老练 · T2 | 无 | **B**｜[内阁]防御平台建造速度 +30%、恒星基地伤害 +30%、恒星基地船体 +35% |
+| 戍邦反击大师（leader_trait_bulwark_retaliator） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]友方领空射速 +30% |
+| 戍邦哨兵（leader_trait_bulwark_sentinel） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]友方领空护盾倍率 +30% |
+| 戍邦守望者（leader_trait_bulwark_watcher） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]友方领空闪避 +15%、友方领空追踪 +15%、传感器探测范围 +1 |
+| 屠夫（leader_trait_butcher） | 指挥 · 常规 · T1 | 无 | **C**｜[陆军]陆军伤害 +15%、陆军附带伤害 +50% |
+| 行商拦截者（leader_trait_caravan_counter） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]紧急超空间冷却 -10% |
+| 航母专精（leader_trait_carrier_specialization） | 指挥 · 老练 · T1 | 前置:巡洋舰／孵后＋航母作战 | **S**｜[舰队]舰载机伤害 +15%、舰载机射速 +15%、舰船交战距离 +15% |
+| 航母专精 II（leader_trait_carrier_specialization_2） | 指挥 · 老练 · T2 | 前置:巡洋舰／孵后＋航母作战 | **S**｜[舰队]舰载机伤害 +25%、舰载机射速 +25%、舰船交战距离 +25% |
+| 谨慎（leader_trait_cautious） | 指挥 · 常规 · T1 | 无 | **S**｜[舰队]舰船武器射程 +20%、舰船脱离战斗几率 +5% |
+| 克隆大军指挥官（leader_trait_clone_army_commander） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]舰船射速 +25%、舰船武器射程 +10% |
+| 末裔克隆大军指挥官（leader_trait_clone_army_fertile_commander） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]舰船射速 +15%、舰船武器射程 +5% |
+| 先裔克隆大军指挥官（leader_trait_clone_army_full_commander） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]舰船射速 +35%、舰船武器射程 +20% |
+| 威风堂堂（leader_trait_commanding_presence） | 指挥 · 老练 · T1 | 无 | **B**｜[舰队]舰队指挥上限 +50 |
+| 威风堂堂 II（leader_trait_commanding_presence_2） | 指挥 · 老练 · T2 | 无 | **B**｜[舰队]舰队指挥上限 +80 |
+| 征募专员（leader_trait_conscripter） | 指挥 · 老练 · T1 | 无 | **C**｜[行星]行星陆军招募速度 +20%、陆军初始经验 +120；[星域]行星陆军招募速度 +10%、陆军初始经验 +60 |
+| 征募专员 II（leader_trait_conscripter_2） | 指挥 · 老练 · T2 | 无 | **C**｜[行星]行星陆军招募速度 +40%、陆军初始经验 +200；[星域]行星陆军招募速度 +20%、陆军初始经验 +100 |
+| 物资掠夺（leader_trait_corsair） | 指挥 · 老练 · T1 | 无 | **B**｜这位领袖专注于从击毁的敌舰上搜集一切有用的物资。 |
+| 物资掠夺 II（leader_trait_corsair_2） | 指挥 · 老练 · T2 | 无 | **A**｜[舰队/非游牧]停泊星基维护费 -20%；[舰队/游牧]舰船维护费 -10%；隐形强度 +1 |
+| 海军教官（leader_trait_crew_trainer） | 指挥 · 老练 · T1 | 无 | **B**｜[内阁]海军容量 +25、舰船初始经验 +120 |
+| 海军教官 II（leader_trait_crew_trainer_2） | 指挥 · 老练 · T2 | 无 | **B**｜[内阁]海军容量 +50、舰船初始经验 +200 |
+| 卫道勇士（leader_trait_crusader） | 指挥 · 老练 · T1 | 无 | **B**｜这位领袖一心一意想杀敌立功。其对此的坚定意志毫不动摇。 |
+| 卫道勇士 II（leader_trait_crusader_2） | 指挥 · 老练 · T2 | 无 | **C**｜[舰队]对宿敌伤害 +15%；[陆军]陆军伤害 +10%、陆军士气 +0.25 |
+| 赛博勒克斯数据库（leader_trait_cybrex） | 指挥 · 常规 · T1 | 无 | **A**｜对肃正协议伤害 +20%、舰船闪避倍率 +10%、舰船射速 +10% |
+| 防御工程师（leader_trait_defence_engineer） | 指挥 · 常规 · T1 | 无 | **B**｜[内阁]防御平台伤害 +15%、防御平台船体 +10% |
+| 定点爆破（leader_trait_demolisher） | 指挥 · 老练 · T1 | 无 | **B**｜[舰队]对恒星基地伤害 +30% |
+| 定点爆破 II（leader_trait_demolisher_2） | 指挥 · 老练 · T2 | 无 | **B**｜[舰队]对恒星基地伤害 +50% |
+
+#### 2.2 指挥官专属特质（常规与老练）（共 123 项）（续表 2：第 41–80 项／共 123 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 次元巡航（leader_trait_dimensional_stutter） | 指挥 · 常规 · T1 | 无 | **B**｜亚光速航速 +20% |
+| 屠龙者（leader_trait_dragonslayer） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]亚光速航速 +10%、舰船射速 +10%；[陆军]陆军伤害 +10%、陆军撤退几率 +10% |
+| 令人恐惧（leader_trait_dreaded） | 指挥 · 老练 · T1 | 无 | **C**｜[陆军]陆军士气伤害 +25% |
+| 令人恐惧 II（leader_trait_dreaded_2） | 指挥 · 老练 · T2 | 无 | **C**｜[陆军]陆军士气伤害 +50% |
+| 能量武器专家（leader_trait_energy_weapon_specialist） | 指挥 · 老练 · T1 | 无 | **B**｜[舰队]能量武器伤害 +10%、能量武器射速 +10% |
+| 征募者（leader_trait_enlister） | 指挥 · 常规 · T1 | 无 | **C**｜[行星]行星陆军招募速度 +20%、陆军造价 -20%；[星域]行星陆军招募速度 +10%、陆军造价 -10%；[行星/非格式塔]士兵岗位 +200；[行星/非格式塔]骑士岗位 +100；[行星/非格式塔]战仆岗位 +200；[行星/格式塔]作战子个体岗位 +200；[星域/非格式塔]士兵岗位 +100；[星域/格式塔]作战子个体岗位 +100 |
+| 虚无缥缈（leader_trait_ethereal） | 指挥 · 常规 · T1 | 无 | **B**｜舰船闪避倍率 +20% |
+| 农学专精（leader_trait_farming_focus） | 指挥 · 老练 · T1 | 无 | **B**｜[行星]岗位食物产出 +15%；[星域]岗位食物产出 +7.5% |
+| 农学专精 II（leader_trait_farming_focus_2） | 指挥 · 老练 · T2 | 无 | **B**｜[行星]岗位食物产出 +25%；[星域]岗位食物产出 +12.5% |
+| 农学专精 III（leader_trait_farming_focus_3） | 指挥 · 老练 · T3 | 无 | **B**｜[行星]岗位食物产出 +45%；[星域]岗位食物产出 +22.5% |
+| 舰队后勤专家（leader_trait_fleet_logistician） | 指挥 · 常规 · T1 | 无 | **S**｜[舰队/非游牧]停泊星基维护费 -15%；[舰队/游牧]舰船维护费 -7.5% |
+| 舰队组织者（leader_trait_fleet_organizer） | 指挥 · 常规 · T1 | 无 | **S**｜[内阁]海军容量倍率 +5% |
+| 舰队组织者 II（leader_trait_fleet_organizer_2） | 指挥 · 常规 · T2 | 无 | **S**｜[内阁]海军容量倍率 +15% |
+| 命中注定相会（leader_trait_foredoomed_to_a_rendezvous） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]亚光速航速 +25% |
+| 狡猾（leader_trait_fotd_commander） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]轨道轰炸伤害 +50%、舰船射速 +5%、隐形强度 +2 |
+| 其疾如风（leader_trait_gale_speed） | 指挥 · 老练 · T1 | 无 | **S**｜[内阁]亚光速航速 +10% |
+| 其疾如风 II（leader_trait_gale_speed_2） | 指挥 · 老练 · T2 | 无 | **S**｜[内阁]亚光速航速 +15% |
+| 碰触虚境的指挥官（leader_trait_general_mind_wipe_01） | 指挥 · 常规 · T1 | 无 | **C**｜[陆军]陆军伤害 +25%、陆军附带伤害 +10%、陆军士气 -0.1 |
+| 碰触虚境的指挥官（leader_trait_general_mind_wipe_02） | 指挥 · 常规 · T2 | 无 | **C**｜[陆军]陆军撤退几率 +20%、陆军士气 +0.1、陆军维护费 +15% |
+| 发电专精（leader_trait_generator_focus） | 指挥 · 老练 · T1 | 无 | **B**｜[行星]岗位能量币产出 +15%；[星域]岗位能量币产出 +7.5% |
+| 发电专精 II（leader_trait_generator_focus_2） | 指挥 · 老练 · T2 | 无 | **B**｜[行星]岗位能量币产出 +25%；[星域]岗位能量币产出 +12.5% |
+| 发电专精 III（leader_trait_generator_focus_3） | 指挥 · 老练 · T3 | 无 | **B**｜[行星]岗位能量币产出 +45%；[星域]岗位能量币产出 +22.5% |
+| 守护者（leader_trait_guardian） | 指挥 · 老练 · T1 | 无 | **B**｜[内阁]防御平台伤害 +10%、防御平台船体 +10% |
+| 守护者 II（leader_trait_guardian_2） | 指挥 · 老练 · T2 | 无 | **B**｜[内阁]防御平台伤害 +20%、防御平台船体 +20% |
+| 炮艇专精（leader_trait_gunship_specialization） | 指挥 · 老练 · T1 | 无 | **B**｜[舰队]S 槽武器射速 +15%、S 槽武器伤害 +15%、M 槽武器射速 +15%、M 槽武器伤害 +15% |
+| 炮艇专精 II（leader_trait_gunship_specialization_2） | 指挥 · 老练 · T2 | 无 | **B**｜[舰队]S 槽武器射速 +25%、S 槽武器伤害 +25%、M 槽武器射速 +25%、M 槽武器伤害 +25% |
+| 坚韧不拔（leader_trait_hardy） | 指挥 · 老练 · T1 | 无 | **C**｜[陆军]陆军生命值 +0.25 |
+| 坚韧不拔 II（leader_trait_hardy_2） | 指挥 · 老练 · T2 | 无 | **C**｜[陆军]陆军生命值 +0.5 |
+| 重拳出击（leader_trait_heavy_hitter） | 指挥 · 老练 · T1 | 无 | **C**｜[陆军]陆军伤害 +15% |
+| 重拳出击 II（leader_trait_heavy_hitter_2） | 指挥 · 老练 · T2 | 无 | **C**｜[陆军]陆军伤害 +30% |
+| 蜂巢亲和（leader_trait_hive_affinity） | 指挥 · 常规 · T1 | 无 | **A**｜舰船射速 +20% |
+| 家园卫士（leader_trait_home_guard） | 指挥 · 老练 · T1 | 无 | **C**｜[内阁]行星防御部队 +1、承受轨道轰炸伤害 -10% |
+| 家园卫士 II（leader_trait_home_guard_2） | 指挥 · 老练 · T2 | 无 | **C**｜[内阁]行星防御部队 +2、承受轨道轰炸伤害 -20% |
+| 审讯专家（leader_trait_interrogator） | 指挥 · 老练 · T1 | 无 | **B**｜这位领袖会尝试撬开敌囚的嘴，挖出有价值的情报。 |
+| 审讯专家 II（leader_trait_interrogator_2） | 指挥 · 老练 · T2 | 无 | **C**｜[陆军]陆军士气伤害 +15% |
+| 武力恫吓（leader_trait_intimidator） | 指挥 · 老练 · T1 | 无 | **B**｜[内阁]力量投射影响力上限 +0.5 |
+| 武力恫吓 II（leader_trait_intimidator_2） | 指挥 · 老练 · T2 | 无 | **B**｜[内阁]力量投射影响力上限 +0.75 |
+| 铁拳（leader_trait_iron_fist） | 指挥 · 常规 · T1 | 无 | **B**｜[行星]奴隶的岗位效率 +20%；[星域]奴隶的岗位效率 +10% |
+| 铁拳 II（leader_trait_iron_fist_2） | 指挥 · 常规 · T2 | 无 | **B**｜[行星]奴隶的岗位效率 +35%；[星域]奴隶的岗位效率 +15% |
+| 钢铁意志（leader_trait_iron_will） | 指挥 · 老练 · T1 | 无 | **A**｜[舰队]灵能光环抗性 +90%、装甲硬化 +20%、舰船追踪倍率 +25%；[陆军]陆军士气 +0.5、陆军生命值 +0.25 |
+
+#### 2.2 指挥官专属特质（常规与老练）（共 123 项）（续表 3：第 81–120 项／共 123 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 应急维修（leader_trait_juryrigger） | 指挥 · 老练 · T1 | 无 | **B**｜[舰队]残骸生成几率 -100% |
+| 应急维修 II（leader_trait_juryrigger_2） | 指挥 · 老练 · T2 | 无 | **B**｜[舰队]残骸生成几率 -100% |
+| 纪律森严（leader_trait_martinet） | 指挥 · 老练 · T1 | 无 | **B**｜[行星/非格式塔]行星犯罪度 -15；[行星/格式塔]格式塔异常度 -15；[星域/非格式塔]行星犯罪度 -7.5；[星域/格式塔]格式塔异常度 -7.5 |
+| 纪律森严 II（leader_trait_martinet_2） | 指挥 · 老练 · T2 | 无 | **B**｜[行星/非格式塔]行星犯罪度 -25；[行星/格式塔]格式塔异常度 -25；[星域/非格式塔]行星犯罪度 -10；[星域/格式塔]格式塔异常度 -10 |
+| 佣兵战士（leader_trait_mercenary_warrior） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]舰船闪避倍率 +10%、舰船射速 +10%；[陆军]陆军伤害 +10% |
+| 矿业专精（leader_trait_mining_focus） | 指挥 · 老练 · T1 | 无 | **B**｜[行星/非游牧]岗位矿物产出 +15%；[行星/游牧]方舟采集资源产出 +7.5%；[星域/非游牧]岗位矿物产出 +7.5% |
+| 矿业专精 II（leader_trait_mining_focus_2） | 指挥 · 老练 · T2 | 无 | **B**｜[行星/非游牧]岗位矿物产出 +25%；[行星/游牧]方舟采集资源产出 +12.5%；[星域/非游牧]岗位矿物产出 +12.5% |
+| 矿业专精 III（leader_trait_mining_focus_3） | 指挥 · 老练 · T3 | 无 | **B**｜[行星/非游牧]岗位矿物产出 +45%；[行星/游牧]方舟采集资源产出 +22.5%；[星域/非游牧]岗位矿物产出 +22.5% |
+| 王牌机师（leader_trait_paladin_ace） | 指挥 · 常规 · T1 | 无 | **B**｜[内阁]舰船闪避倍率 +5%；[舰队]舰船闪避倍率 +50% |
+| 圣游侠（leader_trait_paladin_ambusher） | 指挥 · 常规 · T1 | 无 | **A**｜[内阁]舰船追踪 +500%；[内阁/条件]隐形强度 +1；[舰队]舰船追踪 +1500%、舰船武器伤害 +15% |
+| 圣盾卫（leader_trait_paladin_defender） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]舰船减伤倍率 +40%、舰船闪避倍率 -20%；[内阁]舰船减伤倍率 +5% |
+| 圣骑士（leader_trait_paladin_knight） | 指挥 · 常规 · T1 | 无 | **A**｜[内阁]舰船武器伤害 +7.5%；[舰队]体型伤害系数 +0.15 |
+| 联勤保障大师（leader_trait_paladin_logistician） | 指挥 · 常规 · T1 | 无 | **B**｜[内阁]舰船维护费 -5% |
+| 圣枪兵（leader_trait_paladin_spearhead） | 指挥 · 常规 · T1 | 无 | **A**｜[内阁]舰船武器伤害 +5%；[舰队]体型伤害系数 +0.1 |
+| 谋主（leader_trait_paladin_strategist） | 指挥 · 常规 · T1 | 无 | **A**｜[内阁]舰船武器射程 +5% |
+| 战疫之将（leader_trait_plague_hardened） | 指挥 · 常规 · T1 | 无 | **C**｜[陆军]陆军士气 +0.25、陆军伤害 +15%、陆军撤退几率 -20% |
+| 掠夺者（leader_trait_plunderer） | 指挥 · 老练 · T1 | 无 | **B**｜[舰队]亚光速航速 +5%、舰船闪避倍率 +5% |
+| 掠夺者 II（leader_trait_plunderer_2） | 指挥 · 老练 · T2 | 无 | **B**｜[舰队]亚光速航速 +10%、舰船闪避倍率 +5% |
+| 铜墙铁壁（leader_trait_reinforcer） | 指挥 · 老练 · T1 | 无 | **C**｜[行星]承受轨道轰炸伤害 -25%、防御陆军伤害 +40%；[星域]承受轨道轰炸伤害 -12.5%、防御陆军伤害 +20% |
+| 铜墙铁壁 II（leader_trait_reinforcer_2） | 指挥 · 老练 · T2 | 无 | **C**｜[行星]承受轨道轰炸伤害 -40%、防御陆军伤害 +60%；[星域]承受轨道轰炸伤害 -20%、防御陆军伤害 +30% |
+| 警惕（leader_trait_restrained） | 指挥 · 常规 · T1 | 无 | **C**｜[陆军]陆军撤退几率 +15%、陆军附带伤害 -35%；[舰队]轰炸人口杀伤 -15% |
+| 制导专精（leader_trait_rocketry_specialization） | 指挥 · 老练 · T1 | 前置:核导弹 | **B**｜[舰队]爆炸武器射速 +15%、爆炸武器伤害 +15% |
+| 制导专精 II（leader_trait_rocketry_specialization_2） | 指挥 · 老练 · T2 | 前置:核导弹 | **B**｜[舰队]爆炸武器射速 +25%、爆炸武器伤害 +25% |
+| 哨兵训练（leader_trait_sentinel） | 指挥 · 常规 · T1 | 无 | **B**｜对虫群天灾伤害 +20% |
+| 残舰拆解（leader_trait_shipbreaker） | 指挥 · 老练 · T1 | 无 | **B**｜每次战斗结束后，这位领袖都会拆解击毁的敌舰，从中回收合金。 |
+| 残舰拆解 II（leader_trait_shipbreaker_2） | 指挥 · 老练 · T2 | 无 | **A**｜[舰队]装甲硬化 +15% |
+| 出其不意（leader_trait_skirmisher） | 指挥 · 常规 · T1 | 无 | **S**｜[内阁]舰船武器伤害 +5%、亚光速航速 +15% |
+| 谍战专家（leader_trait_spycraft_commander） | 指挥 · 常规 · T1 | 无 | **B**｜[内阁]间谍网每日渗透增长 +15%、谍报行动花费 -5% |
+| 风暴骑士（leader_trait_storm_rider_commander） | 指挥 · 常规 · T1 | 无 | **B**｜[自身/非统治者]物种领袖经验获取 +15%、领袖寿命 -10；[舰队/非统治者]舰船闪避倍率 +15%；[舰队/非统治者]舰船闪避倍率 +30%；[行星/条件]宇宙风暴破坏度 -30%；[星域/条件]宇宙风暴破坏度 -15%；[内阁]亚光速航速 +10% |
+| 精准轰炸（leader_trait_surgical_bombardment） | 指挥 · 老练 · T1 | 无 | **C**｜[舰队]轰炸陆军伤害 +33%、轰炸人口杀伤 -67% |
+| 精准轰炸 II（leader_trait_surgical_bombardment_2） | 指挥 · 老练 · T2 | 无 | **C**｜[舰队]轰炸陆军伤害 +75%、轰炸人口杀伤 -80% |
+| 诡术师（leader_trait_trickster） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]紧急超空间冷却 -20%、舰船脱离战斗几率 +40% |
+| 义体士兵（leader_trait_unplugged_cybernetic_positives_1） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]舰船射速 +5% |
+| 义体突击队（leader_trait_unplugged_cybernetic_positives_2） | 指挥 · 常规 · T2 | 无 | **A**｜[舰队]舰船射速 +10% |
+| 义体特种部队（leader_trait_unplugged_cybernetic_positives_3） | 指挥 · 常规 · T3 | 无 | **A**｜[舰队]舰船射速 +20% |
+| 坚强不屈（leader_trait_unyielding） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]舰船船体值 +20%、舰船脱离战斗几率 -20% |
+| 虚空猎手（leader_trait_void_hunter） | 指挥 · 常规 · T1 | 无 | **A**｜[舰队]对太空兽群伤害 +10%、亚光速航速 +5%、舰船武器射程 +5% |
+| 虚空猎手 II（leader_trait_void_hunter_2） | 指挥 · 常规 · T2 | 无 | **A**｜[舰队]对太空兽群伤害 +20%、亚光速航速 +5%、舰船武器射程 +15% |
+| 虚空猎手（leader_trait_void_swimmer） | 指挥 · 常规 · T1 | 无 | **B**｜亚光速航速 +20% |
+| 星球守望（leader_trait_warden） | 指挥 · 老练 · T1 | 无 | **C**｜[行星]行星防御部队 +4；[星域]行星防御部队 +2 |
+
+#### 2.2 指挥官专属特质（常规与老练）（共 123 项）（续表 4：第 121–123 项／共 123 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 星球守望 II（leader_trait_warden_2） | 指挥 · 老练 · T2 | 无 | **C**｜[行星]行星防御部队 +8；[星域]行星防御部队 +4 |
+| 片甲不留（leader_trait_wrecker） | 指挥 · 老练 · T1 | 无 | **A**｜[舰队]舰船武器伤害 +15%、残骸生成几率 -35% |
+| 片甲不留 II（leader_trait_wrecker_2） | 指挥 · 老练 · T2 | 无 | **A**｜[舰队]舰船武器伤害 +25%、残骸生成几率 -50% |
+
+#### 2.3 行政官专属特质（常规与老练）（共 152 项）
+
+> 涵盖产业专员、国务顾问、外交使节与帝国代表经济／外交／星海词条。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 煽风点火（leader_trait_ambassador_bully） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]对宿敌伤害 +5%、宿敌凝聚力产出 +5 |
+| 煽风点火 II（leader_trait_ambassador_bully_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]对宿敌伤害 +10%、宿敌凝聚力产出 +10 |
+| 煽风点火 III（leader_trait_ambassador_bully_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]对宿敌伤害 +15%、宿敌凝聚力产出 +15 |
+| 企业精神（leader_trait_ambassador_commercial_pact_focus） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]商业协定收益 +5% |
+| 企业精神 II（leader_trait_ambassador_commercial_pact_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]商业协定收益 +15% |
+| 企业精神 III（leader_trait_ambassador_commercial_pact_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]商业协定收益 +25% |
+| 耳目众多（leader_trait_ambassador_ear_to_the_ground） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]情报获取速度 +25% |
+| 耳目众多 II（leader_trait_ambassador_ear_to_the_ground_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]情报获取速度 +50% |
+| 耳目众多 III（leader_trait_ambassador_ear_to_the_ground_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]情报获取速度 +100% |
+| 随从团队（leader_trait_ambassador_extra_envoys） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]特使上限 +1、改善关系效率 +5%、恶化关系效率 +5% |
+| 随从团队 II（leader_trait_ambassador_extra_envoys_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]特使上限 +2、改善关系效率 +10%、恶化关系效率 +10% |
+| 随从团队 III（leader_trait_ambassador_extra_envoys_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]特使上限 +3、改善关系效率 +15%、恶化关系效率 +15% |
+| 见机行事（leader_trait_ambassador_favor_maker） | 行政 · 老练 · T1 | 无 | **B**｜这位狡猾的外交使节能把他察觉到的每一个细微失误都变成勒索的资材。 |
+| 见机行事 II（leader_trait_ambassador_favor_maker_2） | 行政 · 老练 · T2 | 无 | **B**｜这位狡猾的外交使节能把他察觉到的每一个细微失误都变成勒索的资材。 |
+| 见机行事 III（leader_trait_ambassador_favor_maker_3） | 行政 · 老练 · T3 | 无 | **B**｜这位狡猾的外交使节能把他察觉到的每一个细微失误都变成勒索的资材。 |
+| 温文尔雅（leader_trait_ambassador_pact_keeper） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]外交协议影响力维护费 -10% |
+| 温文尔雅 II（leader_trait_ambassador_pact_keeper_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]外交协议影响力维护费 -20% |
+| 温文尔雅 III（leader_trait_ambassador_pact_keeper_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]外交协议影响力维护费 -30% |
+| 研究交流（leader_trait_ambassador_research_pact_focus） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]研究协定速度 +5% |
+| 研究交流 II（leader_trait_ambassador_research_pact_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]研究协定速度 +15% |
+| 研究交流 III（leader_trait_ambassador_research_pact_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]研究协定速度 +25% |
+| 巧舌如簧（leader_trait_ambassador_whisper_networks） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]基础情报 +5 |
+| 巧舌如簧 II（leader_trait_ambassador_whisper_networks_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]基础情报 +10 |
+| 巧舌如簧 III（leader_trait_ambassador_whisper_networks_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]基础情报 +20 |
+| 总领事官（leader_trait_consul_general） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]改善关系效率 +50%；[内阁/条件]游牧合约价值倍率 +5% |
+| 总领事官 II（leader_trait_consul_general_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]改善关系效率 +100%；[内阁/条件]游牧合约价值倍率 +10% |
+| 外语学家（leader_trait_courtroom_training） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]信任度上限 +35 |
+| 外语学家 II（leader_trait_courtroom_training_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]信任度上限 +50 |
+| 外语学家 III（leader_trait_courtroom_training_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]信任度上限 +75 |
+| 灌输者（leader_trait_cultural_envoy_indoctrinator） | 行政 · 常规 · T1 | 无 | **B**｜[内阁]主流思潮吸引力 +25%；文化使节思潮转化率 +25 |
+| 谈判者（leader_trait_cultural_envoy_negotiator） | 行政 · 常规 · T1 | 无 | **B**｜[帝国/条件]帝国贸易产出 +10%；[内阁]文化使节船造价 -10%、文化使节船消费品维护 -10% |
+| 雄辩之星（leader_trait_cultural_envoy_persuasive_luminary） | 行政 · 常规 · T1 | 无 | **A**｜[内阁]总外交权重 +10%；文化使节好感损失 -50%、文化使节船消费品维护 -25% |
+| 狂热者（leader_trait_cultural_envoy_zealot） | 行政 · 常规 · T1 | 无 | **A**｜[自身]文化使节经验获取 +25%；亚光速航速 +50%；[内阁]内阁议程推进速度 +25% |
+| 文宣专精（leader_trait_cultural_focus） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]岗位凝聚力产出 +10% |
+| 文宣专精 II（leader_trait_cultural_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]岗位凝聚力产出 +15% |
+| 文宣专精 III（leader_trait_cultural_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[内阁]岗位凝聚力产出 +25% |
+| 资源分发规划（leader_trait_distribution_lines） | 行政 · 老练 · T1 | 无 | **A**｜[行星]冶金师维护费 -5%；[行星/条件]工匠维护费 -5%；[星域]冶金师维护费 -2.5%；[星域/条件]工匠维护费 -2.5% |
+| 资源分发规划 II（leader_trait_distribution_lines_2） | 行政 · 老练 · T2 | 无 | **A**｜[行星]冶金师维护费 -10%；[行星/条件]工匠维护费 -10%；[星域]冶金师维护费 -5%；[星域/条件]工匠维护费 -5% |
+| 资源分发规划 III（leader_trait_distribution_lines_3） | 行政 · 老练 · T3 | 无 | **A**｜[行星]冶金师维护费 -20%；[行星/条件]工匠维护费 -20%；[星域]冶金师维护费 -10%；[星域/条件]工匠维护费 -10% |
+| 城邦商人（leader_trait_enclave_trader） | 行政 · 常规 · T1 | 无 | **B**｜[行星]岗位贸易产值 +10%；[星域]岗位贸易产值 +5% |
+
+#### 2.3 行政官专属特质（常规与老练）（共 152 项）（续表 2：第 41–80 项／共 152 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 古道热肠（leader_trait_federal_greeter） | 行政 · 老练 · T1 | 无 | **B**｜[联邦]新成员入邦思潮惩罚 -5%；[倡导/条件]意识形态派系吸引力 +2.5%；文化使节思潮转化率 +2 |
+| 古道热肠 II（leader_trait_federal_greeter_2） | 行政 · 老练 · T2 | 无 | **B**｜[联邦]新成员入邦思潮惩罚 -10%；[倡导/条件]意识形态派系吸引力 +5%；文化使节思潮转化率 +5 |
+| 古道热肠 III（leader_trait_federal_greeter_3） | 行政 · 老练 · T3 | 无 | **B**｜[联邦]新成员入邦思潮惩罚 -15%；[倡导/条件]意识形态派系吸引力 +7.5%；文化使节思潮转化率 +10 |
+| 联合演训（leader_trait_federal_joint_navy） | 行政 · 老练 · T1 | 无 | **B**｜[联邦]联邦舰容贡献倍率 +5%、联邦舰队容量 +10；文化使节船船体 +10%、文化使节船装甲 +10% |
+| 联合演训 II（leader_trait_federal_joint_navy_2） | 行政 · 老练 · T2 | 无 | **B**｜[联邦]联邦舰容贡献倍率 +15%、联邦舰队容量 +25；文化使节船船体 +20%、文化使节船装甲 +20% |
+| 联合演训 III（leader_trait_federal_joint_navy_3） | 行政 · 老练 · T3 | 无 | **B**｜[联邦]联邦舰容贡献倍率 +25%、联邦舰队容量 +50；文化使节船船体 +30%、文化使节船装甲 +30% |
+| 袍泽之情（leader_trait_federal_negotiator） | 行政 · 老练 · T1 | 无 | **B**｜[联邦]联邦月度经验 +0.25；[倡导/条件]倡导者意识形态强度 +5% |
+| 袍泽之情 II（leader_trait_federal_negotiator_2） | 行政 · 老练 · T2 | 无 | **B**｜[联邦]联邦月度经验 +0.5；[倡导/条件]倡导者意识形态强度 +10% |
+| 袍泽之情 III（leader_trait_federal_negotiator_3） | 行政 · 老练 · T3 | 无 | **B**｜[联邦]联邦月度经验 +1；[倡导/条件]倡导者意识形态强度 +15% |
+| 干戈玉帛（leader_trait_federal_sweet_talker） | 行政 · 老练 · T1 | 无 | **B**｜[联邦]联邦思潮凝聚力惩罚 -5%；[倡导/条件]意识形态强度减益 -5%；文化使节好感损失 -5% |
+| 干戈玉帛 II（leader_trait_federal_sweet_talker_2） | 行政 · 老练 · T2 | 无 | **B**｜[联邦]联邦思潮凝聚力惩罚 -10%；[倡导/条件]意识形态强度减益 -10%；文化使节好感损失 -10% |
+| 干戈玉帛 III（leader_trait_federal_sweet_talker_3） | 行政 · 老练 · T3 | 无 | **B**｜[联邦]联邦思潮凝聚力惩罚 -15%；[倡导/条件]意识形态强度减益 -15%；文化使节好感损失 -15% |
+| 舰队组织者（leader_trait_fleet_organizer_official） | 行政 · 常规 · T1 | 无 | **B**｜[内阁]海军容量倍率 +5% |
+| 冶金专精（leader_trait_forge_focus） | 行政 · 老练 · T1 | 无 | **B**｜[行星]岗位合金产出 +10%；[星域]岗位合金产出 +5% |
+| 冶金专精 II（leader_trait_forge_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[行星]岗位合金产出 +20%；[星域]岗位合金产出 +10% |
+| 冶金专精 III（leader_trait_forge_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[行星]岗位合金产出 +35%；[星域]岗位合金产出 +17.5% |
+| 开拓精神（leader_trait_frontier_spirit） | 行政 · 老练 · T1 | 无 | **C**｜[内阁/非游牧]殖民船造价 -10%、殖民地建立速度 +33%、失业人口自动迁移速度 +25%；[内阁/游牧]巨构与驿站造价 -10%、驿站与巨构建造速度 +15%、亚光速航速 +15% |
+| 开拓精神 II（leader_trait_frontier_spirit_2） | 行政 · 老练 · T2 | 无 | **C**｜[内阁/非游牧]殖民船造价 -10%、殖民地建立速度 +50%、失业人口自动迁移速度 +50%；[内阁/游牧]巨构与驿站造价 -10%、驿站与巨构建造速度 +25%、亚光速航速 +25% |
+| 神谕（leader_trait_governor_oracle） | 行政 · 常规 · T1 | 无 | **B**｜[行星]行星稳定度 +5、人口幸福度 -10%；[行星/非格式塔]专家阶层产出 +10%、行星犯罪度 -45；[行星/格式塔]格式塔异常度 -45；[行星/格式塔]复杂子个体产出 +10%；[星域]行星稳定度 +2、人口幸福度 -5%；[星域/非格式塔]专家阶层产出 +5%、行星犯罪度 -22.5；[星域/格式塔]格式塔异常度 -22.5；[星域/格式塔]复杂子个体产出 +5% |
+| 威权主义思想家（leader_trait_ideologue_authoritarian） | 行政 · 常规 · T1 · 思潮:威权 | 无 | **B**｜[行星]威权思潮吸引力 +50%；[星域]威权思潮吸引力 +25%；[内阁]威权思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 平等主义思想家（leader_trait_ideologue_egalitarian） | 行政 · 常规 · T1 · 思潮:平等 | 无 | **B**｜[行星]平等思潮吸引力 +50%；[星域]平等思潮吸引力 +25%；[内阁]平等思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 唯物主义思想家（leader_trait_ideologue_materialist） | 行政 · 常规 · T1 · 思潮:唯物 | 无 | **B**｜[行星]唯物思潮吸引力 +50%；[星域]唯物思潮吸引力 +25%；[内阁]唯物思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 军国主义思想家（leader_trait_ideologue_militarist） | 行政 · 常规 · T1 · 思潮:军国 | 无 | **B**｜[行星]军国思潮吸引力 +50%；[星域]军国思潮吸引力 +25%；[内阁]军国思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 和平主义思想家（leader_trait_ideologue_pacifist） | 行政 · 常规 · T1 · 思潮:和平 | 无 | **B**｜[行星]和平思潮吸引力 +50%；[星域]和平思潮吸引力 +25%；[内阁]和平思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 唯心主义思想家（leader_trait_ideologue_spiritualist） | 行政 · 常规 · T1 · 思潮:唯心 | 无 | **B**｜[行星]唯心思潮吸引力 +50%；[星域]唯心思潮吸引力 +25%；[内阁]唯心思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 亲外主义思想家（leader_trait_ideologue_xenophile） | 行政 · 常规 · T1 · 思潮:亲外 | 无 | **B**｜[行星]亲外思潮吸引力 +50%；[星域]亲外思潮吸引力 +25%；[内阁]亲外思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 排外主义思想家（leader_trait_ideologue_xenophobe） | 行政 · 常规 · T1 · 思潮:排外 | 无 | **B**｜[行星]排外思潮吸引力 +50%；[星域]排外思潮吸引力 +25%；[内阁]排外思潮吸引力 +10%；[倡导/条件]匹配思潮倡导者意识形态强度 +50% |
+| 工业专精（leader_trait_industrial_focus） | 行政 · 老练 · T1 | 无 | **B**｜[行星]岗位消费品产出 +10%；[星域]岗位消费品产出 +5% |
+| 工业专精 II（leader_trait_industrial_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[行星]岗位消费品产出 +20%；[星域]岗位消费品产出 +10% |
+| 工业专精 III（leader_trait_industrial_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[行星]岗位消费品产出 +35%；[星域]岗位消费品产出 +17.5% |
+| 知识分子（leader_trait_intellectual） | 行政 · 常规 · T1 | 无 | **B**｜[行星]岗位物理学产出 +10%、岗位社会学产出 +10%、岗位工程学产出 +10% |
+| 穆塔根联络人（leader_trait_muutagan_liaison） | 行政 · 常规 · T1 | 无 | **B**｜[自身/条件]指挥官月产稀有水晶 +2；[自身/条件]行政官月产稀有水晶 +2；[自身/条件]科学官月产稀有水晶 +2；[行星]jobs稀有水晶产出 +25%、岗位贸易产值 +10%；[星域]jobs稀有水晶产出 +10%、岗位贸易产值 +5% |
+| 拜金教商人（leader_trait_nuumismatic_priest） | 行政 · 常规 · T1 | 无 | **B**｜[行星]岗位贸易产值 +10%、人口消费品维护 -10%；[星域]岗位贸易产值 +5%、人口消费品维护 -5% |
+| 秩序监察（leader_trait_overseer） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]全部附庸月度忠诚度 +0.25 |
+| 秩序监察 II（leader_trait_overseer_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]全部附庸月度忠诚度 +0.35 |
+| 高效委派（leader_trait_pop_focused） | 行政 · 老练 · T1 | 无 | **B**｜[行星]劳工阶层产出 +5%；[星域]劳工阶层产出 +2.5% |
+| 高效委派 II（leader_trait_pop_focused_2） | 行政 · 老练 · T2 | 无 | **B**｜[行星]劳工阶层产出 +10%、专家阶层产出 +5%；[星域]劳工阶层产出 +5%、专家阶层产出 +2.5% |
+| 高效委派 III（leader_trait_pop_focused_3） | 行政 · 老练 · T3 | 无 | **B**｜[行星]劳工阶层产出 +15%、专家阶层产出 +10%；[星域]劳工阶层产出 +7.5%、专家阶层产出 +5%；[行星/非格式塔]统治阶层产出 +5%；[星域/非格式塔]统治阶层产出 +2.5% |
+| 商业头脑（leader_trait_preftl_haggler） | 行政 · 常规 · T1 | 无 | **B**｜[行星]岗位贸易产值 +15%、人口消费品维护 -5%；[星域]岗位贸易产值 +7.5%、人口消费品维护 -2.5% |
+| 恪守底线（leader_trait_principled） | 行政 · 常规 · T1 | 无 | **B**｜[内阁]行星稳定度 +2 |
+
+#### 2.3 行政官专属特质（常规与老练）（共 152 项）（续表 3：第 81–120 项／共 152 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 恪守底线 II（leader_trait_principled_2） | 行政 · 常规 · T2 | 无 | **B**｜[内阁]行星稳定度 +4 |
+| 勘探绑开采员（leader_trait_prospectorium_extractor） | 行政 · 常规 · T1 | 无 | **B**｜[行星]岗位能量币产出 +20%、岗位矿物产出 +20%、岗位合金产出 +20%；[星域]岗位能量币产出 +10%、岗位矿物产出 +10%、岗位合金产出 +10% |
+| 勘探邦优化员（leader_trait_prospectorium_optimizer） | 行政 · 常规 · T1 | 无 | **B**｜[行星]岗位维护费 -15%；[星域]岗位维护费 -7.5% |
+| 勘探邦精炼师（leader_trait_prospectorium_refiner） | 行政 · 常规 · T1 | 无 | **B**｜[行星]jobs易爆微粒产出 +25%、jobs异星天然气产出 +25%、jobs稀有水晶产出 +25%；[星域]jobs易爆微粒产出 +12.5%、jobs异星天然气产出 +12.5%、jobs稀有水晶产出 +12.5% |
+| 精炼专精（leader_trait_refinement_focus） | 行政 · 老练 · T1 | 无 | **B**｜[行星]jobs异星天然气产出 +10%、jobs稀有水晶产出 +10%、jobs易爆微粒产出 +10%；[星域]jobs异星天然气产出 +5%、jobs稀有水晶产出 +5%、jobs易爆微粒产出 +5% |
+| 精炼专精 II（leader_trait_refinement_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[行星]jobs异星天然气产出 +20%、jobs稀有水晶产出 +20%、jobs易爆微粒产出 +20%；[星域]jobs异星天然气产出 +10%、jobs稀有水晶产出 +10%、jobs易爆微粒产出 +10% |
+| 精炼专精 III（leader_trait_refinement_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[行星]jobs异星天然气产出 +35%、jobs稀有水晶产出 +35%、jobs易爆微粒产出 +35%；[星域]jobs异星天然气产出 +17.5%、jobs稀有水晶产出 +17.5%、jobs易爆微粒产出 +17.5% |
+| 改革家（leader_trait_reformer） | 行政 · 老练 · T1 | 无 | **S**｜[内阁]帝国凝聚力产出 +5%、主流思潮吸引力 +35% |
+| 改革家 II（leader_trait_reformer_2） | 行政 · 老练 · T2 | 无 | **S**｜[内阁]帝国凝聚力产出 +10%、主流思潮吸引力 +50% |
+| 改革家 III（leader_trait_reformer_3） | 行政 · 老练 · T3 | 无 | **A**｜[内阁]帝国凝聚力产出 +15%、主流思潮吸引力 +75% |
+| 专精：官僚监视（leader_trait_resolution_category_bureaucraticsurveillance_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「官僚监视」议案表决权重 +100% |
+| 专精：官僚监视 II（leader_trait_resolution_category_bureaucraticsurveillance_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「官僚监视」议案表决权重 +200% |
+| 专精：官僚监视 III（leader_trait_resolution_category_bureaucraticsurveillance_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「官僚监视」议案表决权重 +500% |
+| 专精：星系贸易（leader_trait_resolution_category_commerce_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「星系贸易」议案表决权重 +100% |
+| 专精：星系贸易 II（leader_trait_resolution_category_commerce_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「星系贸易」议案表决权重 +200% |
+| 专精：星系贸易 III（leader_trait_resolution_category_commerce_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「星系贸易」议案表决权重 +500% |
+| 专精：防卫私有化（leader_trait_resolution_category_defenseprivatization_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「防卫私有化」议案表决权重 +100% |
+| 专精：防卫私有化 II（leader_trait_resolution_category_defenseprivatization_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「防卫私有化」议案表决权重 +200% |
+| 专精：防卫私有化 III（leader_trait_resolution_category_defenseprivatization_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「防卫私有化」议案表决权重 +500% |
+| 专精：生命之神圣（leader_trait_resolution_category_divinity_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「生命之神圣」议案表决权重 +100% |
+| 专精：生命之神圣 II（leader_trait_resolution_category_divinity_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「生命之神圣」议案表决权重 +200% |
+| 专精：生命之神圣 III（leader_trait_resolution_category_divinity_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「生命之神圣」议案表决权重 +500% |
+| 专精：生态保护（leader_trait_resolution_category_ecology_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「生态保护」议案表决权重 +100% |
+| 专精：生态保护 II（leader_trait_resolution_category_ecology_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「生态保护」议案表决权重 +200% |
+| 专精：生态保护 III（leader_trait_resolution_category_ecology_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「生态保护」议案表决权重 +500% |
+| 专精：星系改革（leader_trait_resolution_category_galacticreforms_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「泛星系贸易市场」议案表决权重 +100%、「星系改革」议案表决权重 +100%、「天灾指定」议案表决权重 +100%、「更改星系焦点」议案表决权重 +100%；[星海/条件]「任期限制」议案表决权重 +100%、「监管人改革」议案表决权重 +100%、「星海机构」议案表决权重 +100%；[星海/条件]「帝国议会」议案表决权重 +100%、「帝国改革」议案表决权重 +100%、「帝国机构」议案表决权重 +100%、「对外关系」议案表决权重 +100% |
+| 专精：星系改革 II（leader_trait_resolution_category_galacticreforms_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「泛星系贸易市场」议案表决权重 +200%、「星系改革」议案表决权重 +200%、「天灾指定」议案表决权重 +200%、「更改星系焦点」议案表决权重 +200%；[星海/条件]「任期限制」议案表决权重 +200%、「监管人改革」议案表决权重 +200%、「星海机构」议案表决权重 +200%；[星海/条件]「帝国议会」议案表决权重 +200%、「帝国改革」议案表决权重 +200%、「帝国机构」议案表决权重 +200%、「对外关系」议案表决权重 +200% |
+| 专精：星系改革 III（leader_trait_resolution_category_galacticreforms_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「泛星系贸易市场」议案表决权重 +200%、「星系改革」议案表决权重 +500%、「天灾指定」议案表决权重 +500%、「更改星系焦点」议案表决权重 +500%；[星海/条件]「任期限制」议案表决权重 +500%、「监管人改革」议案表决权重 +500%、「星海机构」议案表决权重 +500%；[星海/条件]「帝国议会」议案表决权重 +500%、「帝国改革」议案表决权重 +200%、「帝国机构」议案表决权重 +500%、「对外关系」议案表决权重 +500% |
+| 专精：解放知识（leader_trait_resolution_category_galacticstudies_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「解放知识」议案表决权重 +100% |
+| 专精：解放知识 II（leader_trait_resolution_category_galacticstudies_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「解放知识」议案表决权重 +200% |
+| 专精：解放知识 III（leader_trait_resolution_category_galacticstudies_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「解放知识」议案表决权重 +500% |
+| 专精：上上善道（leader_trait_resolution_category_greatergood_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「上上善道」议案表决权重 +100% |
+| 专精：上上善道 II（leader_trait_resolution_category_greatergood_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「上上善道」议案表决权重 +200% |
+| 专精：上上善道 III（leader_trait_resolution_category_greatergood_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「上上善道」议案表决权重 +500% |
+| 专精：工业发展（leader_trait_resolution_category_industry_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「工业发展」议案表决权重 +100% |
+| 专精：工业发展 II（leader_trait_resolution_category_industry_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「工业发展」议案表决权重 +200% |
+| 专精：工业发展 III（leader_trait_resolution_category_industry_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「工业发展」议案表决权重 +500% |
+| 专精：星系间指令（leader_trait_resolution_category_intergalacticdirective_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「星系间指令」议案表决权重 +100% |
+| 专精：星系间指令 II（leader_trait_resolution_category_intergalacticdirective_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「星系间指令」议案表决权重 +200% |
+| 专精：星系间指令 III（leader_trait_resolution_category_intergalacticdirective_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「星系间指令」议案表决权重 +500% |
+
+#### 2.3 行政官专属特质（常规与老练）（共 152 项）（续表 4：第 121–152 项／共 152 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 专精：共同防御（leader_trait_resolution_category_mutualdefense_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「共同防御」议案表决权重 +100% |
+| 专精：共同防御 II（leader_trait_resolution_category_mutualdefense_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「共同防御」议案表决权重 +200% |
+| 专精：共同防御 III（leader_trait_resolution_category_mutualdefense_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「共同防御」议案表决权重 +500% |
+| 专精：权术传统（leader_trait_resolution_category_politics_traditions_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「共同体先锋」议案表决权重 +100%、「宪法豁免」议案表决权重 +100%、「发展援助」议案表决权重 +100%、「星海威胁委员会」议案表决权重 +100% |
+| 专精：权术传统 II（leader_trait_resolution_category_politics_traditions_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「共同体先锋」议案表决权重 +200%、「宪法豁免」议案表决权重 +200%、「发展援助」议案表决权重 +200%、「星海威胁委员会」议案表决权重 +200% |
+| 专精：权术传统 III（leader_trait_resolution_category_politics_traditions_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「共同体先锋」议案表决权重 +500%、「宪法豁免」议案表决权重 +500%、「发展援助」议案表决权重 +500%、「星海威胁委员会」议案表决权重 +500% |
+| 专精：前超光速文明立场（leader_trait_resolution_category_pre_ftl_stances_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「前超光速文明立场」议案表决权重 +100% |
+| 专精：前超光速文明立场 II（leader_trait_resolution_category_pre_ftl_stances_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「前超光速文明立场」议案表决权重 +200% |
+| 专精：前超光速文明立场 III（leader_trait_resolution_category_pre_ftl_stances_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「前超光速文明立场」议案表决权重 +500% |
+| 专精：战争规则（leader_trait_resolution_category_rulesofwar_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「战争规则」议案表决权重 +100% |
+| 专精：战争规则 II（leader_trait_resolution_category_rulesofwar_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「战争规则」议案表决权重 +200% |
+| 专精：战争规则 III（leader_trait_resolution_category_rulesofwar_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「战争规则」议案表决权重 +500% |
+| 专精：制裁（leader_trait_resolution_category_sanctions_focus） | 行政 · 老练 · T1 | 无 | **B**｜[星海]「制裁：贸易与产业」议案表决权重 +100%、「制裁：政治与文化」议案表决权重 +100%、「制裁：环境与科技」议案表决权重 +100%、「制裁：防御与战争」议案表决权重 +100% |
+| 专精：制裁 II（leader_trait_resolution_category_sanctions_focus_2） | 行政 · 老练 · T2 | 无 | **B**｜[星海]「制裁：贸易与产业」议案表决权重 +200%、「制裁：政治与文化」议案表决权重 +200%、「制裁：环境与科技」议案表决权重 +200%、「制裁：防御与战争」议案表决权重 +200% |
+| 专精：制裁 III（leader_trait_resolution_category_sanctions_focus_3） | 行政 · 老练 · T3 | 无 | **B**｜[星海]「制裁：贸易与产业」议案表决权重 +500%、「制裁：政治与文化」议案表决权重 +500%、「制裁：环境与科技」议案表决权重 +500%、「制裁：防御与战争」议案表决权重 +500% |
+| 里甘联络人（leader_trait_riggan_liaison） | 行政 · 常规 · T1 | 无 | **B**｜[自身/条件]指挥官月产易爆微粒 +2；[自身/条件]行政官月产易爆微粒 +2；[自身/条件]科学官月产易爆微粒 +2；[行星]jobs易爆微粒产出 +25%、岗位贸易产值 +10%；[星域]jobs易爆微粒产出 +10%、岗位贸易产值 +5% |
+| 服保专员（leader_trait_settler） | 行政 · 老练 · T1 | 无 | **B**｜[行星]行星住房 +400、行星舒适度 +1000；[星域]行星住房 +200、行星舒适度 +500 |
+| 服保专员 II（leader_trait_settler_2） | 行政 · 老练 · T2 | 无 | **B**｜[行星]行星住房 +600、行星舒适度 +1500；[星域]行星住房 +300、行星舒适度 +700 |
+| 服保专员 III（leader_trait_settler_3） | 行政 · 老练 · T3 | 无 | **B**｜[行星]行星住房 +1000、行星舒适度 +2500；[星域]行星住房 +500、行星舒适度 +1000 |
+| 影子经纪人（leader_trait_shadow_broker） | 行政 · 老练 · T1 | 无 | **B**｜[内阁]破译等级 +1、加密等级 +1 |
+| 影子经纪人 II（leader_trait_shadow_broker_2） | 行政 · 老练 · T2 | 无 | **B**｜[内阁]破译等级 +2、加密等级 +2 |
+| 造舰高手（leader_trait_shipwright） | 行政 · 常规 · T1 | 无 | **B**｜[内阁]造船厂建舰速度 +10% |
+| 虚境先知（leader_trait_shroud_prophet） | 行政 · 常规 · T1 | 无 | **B**｜[行星]格式塔异常度倍率 +10%、岗位凝聚力产出 +10%、岗位物理学产出 +10%、岗位社会学产出 +10% |
+| 虚境行者导师（leader_trait_shroudwalker） | 行政 · 常规 · T1 | 无 | **B**｜[行星]行星舒适度倍率 +5%；[行星/非格式塔]心灵感应者基础凝聚力 +3；[行星/格式塔]行政官基础凝聚力 +2；[行星/荒野]岗位凝聚力产出 +10%；[星域]行星舒适度倍率 +2.5%；[星域/非格式塔]心灵感应者基础凝聚力 +1；[星域/格式塔]行政官基础凝聚力 +1；[星域/荒野]岗位凝聚力产出 +5%；[自身]领袖寿命 +30 |
+| 谍战专家（leader_trait_spycraft） | 行政 · 常规 · T1 | 无 | **B**｜[内阁]间谍网每日渗透增长 +15%、谍报行动花费 -5% |
+| 谍战专家 II（leader_trait_spycraft_2） | 行政 · 常规 · T2 | 无 | **B**｜[内阁]间谍网每日渗透增长 +25%、谍报行动花费 -10% |
+| 风暴骑士（leader_trait_storm_rider_official） | 行政 · 常规 · T1 | 无 | **B**｜[自身/非统治者]物种领袖经验获取 +15%、领袖寿命 -10；[行星/条件]的岗位效率 +10%、的岗位效率 +10%；[行星/条件]的岗位效率 +20%、的岗位效率 +20%；[星域/条件]的岗位效率 +5%、的岗位效率 +5%；[星域/条件]的岗位效率 +10%、的岗位效率 +10%；[星海/条件]「宇宙气象开发」议案表决权重 +5%、「风暴环保主义」议案表决权重 +5%；[内阁]法令维护费 -10% |
+| 商贸专精（leader_trait_trade_focus） | 行政 · 常规 · T1 | 无 | **B**｜[行星]岗位贸易产值 +15%；[星域]岗位贸易产值 +7.5% |
+| 商贸专精 II（leader_trait_trade_focus_2） | 行政 · 常规 · T2 | 无 | **B**｜[行星]岗位贸易产值 +25%；[星域]岗位贸易产值 +12.5% |
+| 废物处理专家（leader_trait_waste_management_specialist） | 行政 · 常规 · T1 | 无 | **B**｜[行星]行星建筑维护费 -10%；[星域]行星建筑维护费 -5% |
+| 雪拉企业联络人（leader_trait_xuracorp_liaison） | 行政 · 常规 · T1 | 无 | **B**｜[自身/条件]指挥官月产异星天然气 +2；[自身/条件]行政官月产异星天然气 +2；[自身/条件]科学官月产异星天然气 +2；[行星]jobs异星天然气产出 +25%、岗位贸易产值 +10%；[星域]jobs异星天然气产出 +10%、岗位贸易产值 +5% |
+| 狂热教众（leader_trait_zealot） | 行政 · 常规 · T1 | 无 | **B**｜[行星]行星稳定度 +5、行星犯罪度 -10、主流思潮吸引力 +20%、行政官凝聚力产出 +10%；[星域]行星稳定度 +2、行星犯罪度 -5、主流思潮吸引力 +10%、行政官凝聚力产出 +5% |
+
+#### 2.4 科学官专属特质（常规与老练）（共 116 项）
+
+> 涵盖探索者、前沿学者、分析专员与统计学家科研／异常／考古／裂隙词条。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 裂隙行者（leader_trait_academic_astral_rift_expert） | 科学 · 老练 · T1 | 前置:裂隙探球 | **B**｜裂隙探索线索加值 +1 |
+| 裂隙行者 II（leader_trait_academic_astral_rift_expert_2） | 科学 · 老练 · T2 | 无 | **B**｜裂隙探索线索加值 +2 |
+| 裂隙行者 III（leader_trait_academic_astral_rift_expert_3） | 科学 · 老练 · T3 | 无 | **B**｜裂隙探索线索加值 +3 |
+| 发掘专家（leader_trait_academic_dig_site_expert） | 科学 · 老练 · T1 | 无 | **B**｜考古掷骰线索加值 +1 |
+| 发掘专家 II（leader_trait_academic_dig_site_expert_2） | 科学 · 老练 · T2 | 无 | **B**｜考古掷骰线索加值 +2 |
+| 发掘专家 III（leader_trait_academic_dig_site_expert_3） | 科学 · 老练 · T3 | 无 | **B**｜考古掷骰线索加值 +3 |
+| 文物学者（leader_trait_academic_minor_artifacts_expert） | 科学 · 老练 · T1 | 前置:远古学 | **B**｜发掘考古遗址时发现远古文物矿藏概率 +10% |
+| 文物学者 II（leader_trait_academic_minor_artifacts_expert_2） | 科学 · 老练 · T2 | 无 | **B**｜发掘考古遗址时发现远古文物矿藏概率 +20% |
+| 文物学者 III（leader_trait_academic_minor_artifacts_expert_3） | 科学 · 老练 · T3 | 无 | **B**｜发掘考古遗址时发现远古文物矿藏概率 +30% |
+| 调整代谢（leader_trait_altered_metabolism） | 科学 · 常规 · T1 | 无 | **B**｜[自身]领袖寿命 +15 |
+| 考古学家（leader_trait_archaeologist） | 科学 · 常规 · T1 | 无 | **B**｜考古挖掘速度 +20% |
+| 考古学家 II（leader_trait_archaeologist_2） | 科学 · 常规 · T2 | 无 | **B**｜考古挖掘速度 +35% |
+| 无忧无虑（leader_trait_carefree） | 科学 · 常规 · T1 | 无 | **S**｜异常研究速度 +20% |
+| 无忧无虑 II（leader_trait_carefree_2） | 科学 · 常规 · T2 | 无 | **S**｜异常研究速度 +35% |
+| 推进者（leader_trait_collaborator） | 科学 · 老练 · T1 | 无 | **B**｜[行星]岗位物理学产出 +5%、岗位社会学产出 +5%、岗位工程学产出 +5%；[星域]岗位物理学产出 +2.5%、岗位社会学产出 +2.5%、岗位工程学产出 +2.5% |
+| 推进者 II（leader_trait_collaborator_2） | 科学 · 老练 · T2 | 无 | **B**｜[行星]岗位物理学产出 +7.5%、岗位社会学产出 +7.5%、岗位工程学产出 +7.5%；[星域]岗位物理学产出 +3.8%、岗位社会学产出 +3.8%、岗位工程学产出 +3.8% |
+| 推进者 III（leader_trait_collaborator_3） | 科学 · 老练 · T3 | 无 | **B**｜[行星]岗位物理学产出 +10%、岗位社会学产出 +10%、岗位工程学产出 +10%；[星域]岗位物理学产出 +5%、岗位社会学产出 +5%、岗位工程学产出 +5% |
+| 策展人（leader_trait_curator） | 科学 · 常规 · T1 | 无 | **S**｜[内阁]全系研究速度 +10%、科研船勘测速度 +25%；[内阁/条件]研究员维护费 +10%；[内阁/荒野]行星研究建筑维护费 +10%；[内阁/条件]展品产出 +5% |
+| 定制人工智能助理（leader_trait_custom_AI_assistant） | 科学 · 常规 · T1 | 前置:自我演化逻辑 | **B**｜科研船勘测速度 +10%、异常研究速度 +10% |
+| 防御工程师（leader_trait_defence_engineer_scientist） | 科学 · 常规 · T1 | 无 | **B**｜[内阁]防御平台伤害 +15%、防御平台船体 +10% |
+| 工程专精（leader_trait_engineering_focus） | 科学 · 老练 · T1 | 无 | **B**｜[行星]岗位工程学产出 +10%；[星域]岗位工程学产出 +5% |
+| 工程专精 II（leader_trait_engineering_focus_2） | 科学 · 老练 · T2 | 无 | **B**｜[行星]岗位工程学产出 +20%；[星域]岗位工程学产出 +10% |
+| 工程专精 III（leader_trait_engineering_focus_3） | 科学 · 老练 · T3 | 无 | **B**｜[行星]岗位工程学产出 +30%；[星域]岗位工程学产出 +15% |
+| 专长：远古学（leader_trait_expertise_archaeostudies） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]考古学研究速度 +15%、考古学抽取权重 +15%、舰船远古文物造价 -5%；[行星/条件]jobs远古文物产出 +10%；[星域/条件]jobs远古文物产出 +5% |
+| 专长：远古学 II（leader_trait_expertise_archaeostudies_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]考古学研究速度 +30%、考古学抽取权重 +20%、舰船远古文物造价 -7.5%；[行星/条件]jobs远古文物产出 +20%；[星域/条件]jobs远古文物产出 +10% |
+| 专长：远古学 III（leader_trait_expertise_archaeostudies_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]考古学研究速度 +50%、考古学抽取权重 +35%、舰船远古文物造价 -10%；[行星/条件]jobs远古文物产出 +30%；[星域/条件]jobs远古文物产出 +15% |
+| 专长：生物学（leader_trait_expertise_biology） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]生物学研究速度 +15%、生物学抽取权重 +25%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：生物学 II（leader_trait_expertise_biology_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]生物学研究速度 +30%、生物学抽取权重 +35%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：生物学 III（leader_trait_expertise_biology_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]生物学研究速度 +50%、生物学抽取权重 +75%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：计算技术（leader_trait_expertise_computing） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]计算技术研究速度 +15%、计算技术抽取权重 +25%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：计算技术 II（leader_trait_expertise_computing_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]计算技术研究速度 +30%、计算技术抽取权重 +35%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：计算技术 III（leader_trait_expertise_computing_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]计算技术研究速度 +50%、计算技术抽取权重 +75%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：力场操控（leader_trait_expertise_field_manipulation） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]力场操控研究速度 +15%、力场操控抽取权重 +25%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：力场操控 II（leader_trait_expertise_field_manipulation_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]力场操控研究速度 +30%、力场操控抽取权重 +35%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：力场操控 III（leader_trait_expertise_field_manipulation_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]力场操控研究速度 +50%、力场操控抽取权重 +75%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：工业（leader_trait_expertise_industry） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]工业技术研究速度 +15%、工业技术抽取权重 +25%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：工业 II（leader_trait_expertise_industry_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]工业技术研究速度 +30%、工业技术抽取权重 +35%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：工业 III（leader_trait_expertise_industry_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]工业技术研究速度 +50%、工业技术抽取权重 +75%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：材料科学（leader_trait_expertise_materials） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]材料科学研究速度 +15%、材料科学抽取权重 +25%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：材料科学 II（leader_trait_expertise_materials_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]材料科学研究速度 +30%、材料科学抽取权重 +35%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+
+#### 2.4 科学官专属特质（常规与老练）（共 116 项）（续表 2：第 41–80 项／共 116 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 专长：材料科学 III（leader_trait_expertise_materials_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]材料科学研究速度 +50%、材料科学抽取权重 +75%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：军事理论（leader_trait_expertise_military_theory） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]军事理论研究速度 +15%、军事理论抽取权重 +25%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：军事理论 II（leader_trait_expertise_military_theory_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]军事理论研究速度 +30%、军事理论抽取权重 +35%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：军事理论 III（leader_trait_expertise_military_theory_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]军事理论研究速度 +50%、军事理论抽取权重 +75%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：新世界理论（leader_trait_expertise_new_worlds） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]新世界研究速度 +15%、新世界抽取权重 +25%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：新世界理论 II（leader_trait_expertise_new_worlds_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]新世界研究速度 +30%、新世界抽取权重 +35%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：新世界理论 III（leader_trait_expertise_new_worlds_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]新世界研究速度 +50%、新世界抽取权重 +75%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：粒子物理（leader_trait_expertise_particles） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]粒子物理研究速度 +15%、粒子物理抽取权重 +25%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：粒子物理 II（leader_trait_expertise_particles_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]粒子物理研究速度 +30%、粒子物理抽取权重 +35%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：粒子物理 III（leader_trait_expertise_particles_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]粒子物理研究速度 +50%、粒子物理抽取权重 +75%；[行星/条件]岗位物理学产出 +10%；[星域/条件]岗位物理学产出 +5% |
+| 专长：推进力学（leader_trait_expertise_propulsion） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]推进技术研究速度 +15%、推进技术抽取权重 +25%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：推进力学 II（leader_trait_expertise_propulsion_2） | 科学 · 老练 · T2 | 无 | **B**｜[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5%；[内阁]推进技术研究速度 +30%、推进技术抽取权重 +35% |
+| 专长：推进力学 III（leader_trait_expertise_propulsion_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]推进技术研究速度 +50%、推进技术抽取权重 +75%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：灵能理论（leader_trait_expertise_psionics） | 科学 · 老练 · T1 · 飞升:灵能／虚境 | 无 | **B**｜[内阁]灵能学研究速度 +15%、灵能学抽取权重 +50%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：灵能理论 II（leader_trait_expertise_psionics_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]灵能学研究速度 +30%、灵能学抽取权重 +100%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：灵能理论 III（leader_trait_expertise_psionics_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]灵能学研究速度 +50%、灵能学抽取权重 +200%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：治国术（leader_trait_expertise_statecraft） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]治国之道研究速度 +15%、治国之道抽取权重 +25%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：治国术 II（leader_trait_expertise_statecraft_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]治国之道研究速度 +30%、治国之道抽取权重 +35%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：治国术 III（leader_trait_expertise_statecraft_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]治国之道研究速度 +50%、治国之道抽取权重 +75%；[行星/条件]岗位社会学产出 +10%；[星域/条件]岗位社会学产出 +5% |
+| 专长：宇航技术（leader_trait_expertise_voidcraft） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]宇航技术研究速度 +15%、宇航技术抽取权重 +25%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：宇航技术 II（leader_trait_expertise_voidcraft_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]宇航技术研究速度 +30%、宇航技术抽取权重 +35%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 专长：宇航技术 III（leader_trait_expertise_voidcraft_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]宇航技术研究速度 +50%、宇航技术抽取权重 +75%；[行星/条件]岗位工程学产出 +10%；[星域/条件]岗位工程学产出 +5% |
+| 机密研究（leader_trait_explorer_cloaking_focus） | 科学 · 老练 · T1 | 前置:基础隐形场 | **A**｜隐形强度 +2 |
+| 机密研究 II（leader_trait_explorer_cloaking_focus_2） | 科学 · 老练 · T2 | 前置:基础隐形场 | **A**｜隐形强度 +3 |
+| 机密研究 III（leader_trait_explorer_cloaking_focus_3） | 科学 · 老练 · T3 | 前置:基础隐形场 | **A**｜隐形强度 +3 |
+| 狡猾（leader_trait_fotd_scientist） | 科学 · 常规 · T1 | 无 | **A**｜[内阁]全系研究速度 +5% |
+| 人工智能助理“戈尔基”（leader_trait_gorky） | 科学 · 常规 · T1 | 无 | **B**｜[自身]物种领袖经验获取 +10%；[行星]岗位物理学产出 +10%、岗位社会学产出 +10%、岗位工程学产出 +10%；[星域]岗位物理学产出 +5%、岗位社会学产出 +5%、岗位工程学产出 +5% |
+| 虚境之引（leader_trait_guided） | 科学 · 常规 · T1 | 无 | **B**｜科研船勘测速度 +20%、异常研究速度 +10%、异常发现概率 +5% |
+| 求知若渴（leader_trait_inquisitive） | 科学 · 老练 · T1 | 无 | **A**｜[内阁]全系研究速度 +2%、科技备选数量 +1 |
+| 求知若渴 II（leader_trait_inquisitive_2） | 科学 · 老练 · T2 | 无 | **A**｜[内阁]全系研究速度 +4%、科技备选数量 +1 |
+| 求知若渴 III（leader_trait_inquisitive_3） | 科学 · 老练 · T3 | 无 | **A**｜[内阁]全系研究速度 +6%、科技备选数量 +1 |
+| 受启发的考古学家（leader_trait_inspired_archaeologist） | 科学 · 常规 · T1 | 无 | **B**｜[自身]物种领袖经验获取 +20%；考古挖掘速度 +30% |
+| 受启发的研究员（leader_trait_inspired_researcher） | 科学 · 常规 · T1 | 无 | **A**｜[自身]物种领袖经验获取 +20%；[内阁]全系研究速度 +5% |
+| 受启发的调查员（leader_trait_inspired_surveyor） | 科学 · 常规 · T1 | 无 | **B**｜[自身]物种领袖经验获取 +20%；异常研究速度 +10% |
+| 朦胧过往（leader_trait_legendary_far_from_home） | 科学 · 常规 · T1 | 无 | **B**｜亚光速航速 +25%、舰队失踪返航时间 -50%、考古挖掘速度 +25%；[自身]领袖寿命 +10 |
+| 癫狂（leader_trait_maniacal） | 科学 · 老练 · T1 | 无 | **S**｜[内阁]全系研究速度 +5% |
+| 癫狂 II（leader_trait_maniacal_2） | 科学 · 老练 · T2 | 无 | **S**｜[内阁]全系研究速度 +8% |
+| 打捞大师（leader_trait_master_salvager） | 科学 · 常规 · T1 | 无 | **B**｜一位来自目标的老练打捞者，以低廉的价格共享着他们的技术。 |
+| 细致（leader_trait_meticulous） | 科学 · 常规 · T1 | 无 | **S**｜异常发现概率 +10% |
+| 细致 II（leader_trait_meticulous_2） | 科学 · 常规 · T2 | 无 | **S**｜异常发现概率 +15% |
+
+#### 2.4 科学官专属特质（常规与老练）（共 116 项）（续表 3：第 81–116 项／共 116 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 敲击维护者（leader_trait_percussive_maintainer） | 科学 · 常规 · T1 | 无 | **B**｜[内阁]计算技术研究速度 +10%、考古挖掘速度 +10%、物种领袖经验获取 -10% |
+| 物理专精（leader_trait_physics_focus） | 科学 · 老练 · T1 | 无 | **B**｜[行星]岗位物理学产出 +10%；[星域]岗位物理学产出 +5% |
+| 物理专精 II（leader_trait_physics_focus_2） | 科学 · 老练 · T2 | 无 | **B**｜[行星]岗位物理学产出 +20%；[星域]岗位物理学产出 +10% |
+| 物理专精 III（leader_trait_physics_focus_3） | 科学 · 老练 · T3 | 无 | **B**｜[行星]岗位物理学产出 +30%；[星域]岗位物理学产出 +15% |
+| 位面理论家（leader_trait_planar_theorist） | 科学 · 常规 · T1 | 前置:裂隙探球 | **B**｜星界裂隙探索速度 +10%；[内阁/非格式塔]粒子物理研究速度 +5% |
+| 位面理论家 II（leader_trait_planar_theorist_2） | 科学 · 常规 · T2 | 无 | **B**｜星界裂隙探索速度 +20%；[内阁/非格式塔]粒子物理研究速度 +10% |
+| 资源勘探（leader_trait_prospector） | 科学 · 老练 · T1 | 无 | **B**｜勘测增矿几率 +20% |
+| 资源勘探 II（leader_trait_prospector_2） | 科学 · 老练 · T2 | 无 | **B**｜勘测增矿几率 +35% |
+| 资源勘探 III（leader_trait_prospector_3） | 科学 · 老练 · T3 | 无 | **B**｜勘测增矿几率 +50% |
+| 打捞者（生物船:创伤专家）（leader_trait_salvager） | 科学 · 老练 · T1 | 无 | **B**｜亚光速航速 +5%；打捞或研究残骸时 `10%` 概率回收敌舰 |
+| 打捞者 II（生物船:创伤专家 II）（leader_trait_salvager_2） | 科学 · 老练 · T2 | 无 | **B**｜亚光速航速 +15%；打捞或研究残骸时 `20%` 概率回收敌舰 |
+| 打捞者 III（生物船:创伤专家 III）（leader_trait_salvager_3） | 科学 · 老练 · T3 | 无 | **B**｜亚光速航速 +25%；打捞或研究残骸时 `30%` 概率回收敌舰 |
+| 清洁无人机助手（leader_trait_sanitary_drone） | 科学 · 常规 · T1 | 无 | **B**｜异常研究速度 +5%、裂隙探索线索加值 +1；[内阁/非格式塔]生物学研究速度 +8%、星界裂隙探索速度 +20% |
+| 智慧人工智能助手（leader_trait_sapient_AI_assistant） | 科学 · 常规 · T1 | 前置:正电子人工智能 | **B**｜科研船勘测速度 +15%、异常研究速度 +15% |
+| 学邦探索者（leader_trait_scholarium_explorer） | 科学 · 常规 · T1 | 无 | **B**｜科研船勘测速度 +20% |
+| 学邦调查员（leader_trait_scholarium_investigator） | 科学 · 常规 · T1 | 无 | **B**｜[行星]岗位物理学产出 +25%、岗位社会学产出 +25%、岗位工程学产出 +25%；[星域]岗位物理学产出 +12.5%、岗位社会学产出 +12.5%、岗位工程学产出 +12.5% |
+| 学邦观察者（leader_trait_scholarium_observer） | 科学 · 常规 · T1 | 无 | **B**｜异常研究速度 +25%、异常发现概率 +5% |
+| 档案管理（leader_trait_science_communicator） | 科学 · 老练 · T1 | 无 | **B**｜[内阁]科学官经验获取 +5%、考古掷骰线索加值 +1 |
+| 档案管理 II（leader_trait_science_communicator_2） | 科学 · 老练 · T2 | 无 | **B**｜[内阁]科学官经验获取 +15%、考古掷骰线索加值 +1 |
+| 档案管理 III（leader_trait_science_communicator_3） | 科学 · 老练 · T3 | 无 | **B**｜[内阁]科学官经验获取 +25%、考古掷骰线索加值 +2 |
+| 碰触虚境的科学官（leader_trait_scientist_mind_wipe_01） | 科学 · 常规 · T1 | 无 | **A**｜[内阁]全系研究速度 +10%、灵能学研究速度 +25% |
+| 碰触虚境的科学官（leader_trait_scientist_mind_wipe_02） | 科学 · 常规 · T2 | 无 | **B**｜考古挖掘速度 +20%、考古掷骰线索加值 +1 |
+| 造舰高手（leader_trait_shipwright_scientist） | 科学 · 常规 · T1 | 无 | **B**｜[内阁]造船厂建舰速度 +10% |
+| 来去自如（leader_trait_slippery） | 科学 · 老练 · T1 | 无 | **A**｜舰船脱离战斗几率 +50%、脱离战斗判定次数 +1、舰船船体值 +50% |
+| 来去自如 II（leader_trait_slippery_2） | 科学 · 老练 · T2 | 无 | **A**｜舰船脱离战斗几率 +100%、脱离战斗判定次数 +2、舰船船体值 +100% |
+| 社会专精（leader_trait_society_focus） | 科学 · 老练 · T1 | 无 | **B**｜[行星]岗位社会学产出 +10%；[星域]岗位社会学产出 +5% |
+| 社会专精 II（leader_trait_society_focus_2） | 科学 · 老练 · T2 | 无 | **B**｜[行星]岗位社会学产出 +20%；[星域]岗位社会学产出 +10% |
+| 社会专精 III（leader_trait_society_focus_3） | 科学 · 老练 · T3 | 无 | **B**｜[行星]岗位社会学产出 +30%；[星域]岗位社会学产出 +15% |
+| 灵光一闪（leader_trait_spark_of_genius） | 科学 · 常规 · T1 | 无 | **S**｜[内阁]全系研究速度 +3% |
+| 灵光一闪 II（leader_trait_spark_of_genius_2） | 科学 · 常规 · T2 | 无 | **S**｜[内阁]全系研究速度 +6% |
+| 风暴骑士（leader_trait_storm_rider_scientist） | 科学 · 常规 · T1 | 无 | **B**｜[自身/非统治者]物种领袖经验获取 +15%、领袖寿命 -10；考古挖掘速度 +5%、异常研究速度 +5%；考古挖掘速度 +15%、异常研究速度 +15%；[行星/条件]岗位物理学产出 +7%、岗位社会学产出 +7%、岗位工程学产出 +7%；[星域/条件]岗位物理学产出 +3.5%、岗位社会学产出 +3.5%、岗位工程学产出 +3.5%；[内阁]物种领袖经验获取 +10% |
+| 毛巾携带者（leader_trait_towel） | 科学 · 常规 · T1 | 无 | **B**｜科研船勘测速度 +42% |
+| 引擎调谐（leader_trait_tuner） | 科学 · 老练 · T1 | 无 | **B**｜亚光速航速 +35% |
+| 引擎调谐 II（leader_trait_tuner_2） | 科学 · 老练 · T2 | 无 | **B**｜亚光速航速 +50% |
+| 虚空追迹者（leader_trait_void_tracker） | 科学 · 常规 · T1 | 无 | **B**｜重力陷阱花费 -10%、重力陷阱冷却 -10%、太空兽群捕获率 +10%、每次重力陷阱捕获数 +1 |
+| 虚空追迹者 II（leader_trait_void_tracker_2） | 科学 · 常规 · T2 | 无 | **B**｜重力陷阱花费 -25%、重力陷阱冷却 -25%、太空兽群捕获率 +25%、每次重力陷阱捕获数 +2 |
+
+#### 2.5 跨职业通用与思潮／飞升特质（共 148 项）
+
+> 包括多职业通用经济／内阁特质、八大思潮特质以及灵能／合成飞升特质。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 善于适应（leader_trait_adaptable） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[自身]物种领袖经验获取 +20% |
+| 冒险精神（leader_trait_adventurous_spirit） | 指挥／科学／行政 · 老练 · T1 | 无 | **B**｜[自身/条件]领袖维护费 -10% |
+| 冒险精神 II（leader_trait_adventurous_spirit_2） | 指挥／科学／行政 · 老练 · T2 | 无 | **B**｜[自身/条件]领袖维护费 -25%、物种领袖经验获取 +5% |
+| 冒险精神 III（leader_trait_adventurous_spirit_3） | 指挥／科学／行政 · 老练 · T3 | 无 | **B**｜[自身/条件]领袖维护费 -25%、物种领袖经验获取 +10% |
+| 土地培育师（leader_trait_agrarian_upbringing） | 指挥／行政／科学 · 常规 · T1 | 无 | **B**｜[行星]岗位食物产出 +20%；[星域]岗位食物产出 +10% |
+| 古代知识（leader_trait_ancient_knowledge） | 指挥／行政／科学 · 常规 · T1 | 无 | **A**｜[舰队/条件]舰船闪避倍率 +10%、舰队指挥上限倍率 -15%、每日装甲再生 +10%、轨道轰炸伤害 +10%；[陆军/条件]陆军士气 +0.1、陆军维护费 -15%；[行星/条件]岗位全产出 +5%、人口舒适度消耗 -5%、奴隶的岗位效率 +10%；[行星/条件]岗位物理学产出 +10%、岗位社会学产出 +10%、岗位工程学产出 +10%；[星域/条件]岗位全产出 +2.5%、人口舒适度消耗 -2.5%、奴隶的岗位效率 +5%；[星域/条件]岗位物理学产出 +5%、岗位… |
+| 建筑学爱好者（leader_trait_architectural_interest） | 行政／科学 · 常规 · T1 | 无 | **S**｜[行星]建筑与区划维护费 -20%、行星建造速度 +20%；[星域]建筑与区划维护费 -10%、行星建造速度 +10% |
+| 退伍老兵（leader_trait_army_veteran） | 行政／科学 · 常规 · T1 | 无 | **C**｜[内阁]行星陆军招募速度 +25%、陆军造价 -10%、陆军伤害 +10% |
+| 组装专家（leader_trait_assembler） | 行政／科学 · 老练 · T1 | 无 | **B**｜[行星/条件]人口组装速度 +15%；[行星/条件]人口增长倍率 +15%；[星域/条件]人口组装速度 +7.5%；[星域/条件]人口增长倍率 +7.5% |
+| 组装专家 II（leader_trait_assembler_2） | 行政／科学 · 老练 · T2 | 无 | **B**｜[行星/条件]人口组装速度 +25%；[行星/条件]人口增长倍率 +25%；[星域/条件]人口组装速度 +12.5%；[星域/条件]人口增长倍率 +12.5% |
+| 组装专家 III（leader_trait_assembler_3） | 行政／科学 · 老练 · T3 | 无 | **B**｜[行星/条件]人口组装速度 +40%；[行星/条件]人口增长倍率 +40%；[星域/条件]人口组装速度 +20%；[星域/条件]人口增长倍率 +20% |
+| 脑蛞蝓宿主（leader_trait_brainslug） | 指挥／行政／科学 · 常规 · T1 | 无 | **A**｜[舰队/非统治者]舰船射速 +5%、舰船闪避倍率 +5%；科研船勘测速度 +10%、异常研究速度 +10%；[陆军/非统治者]陆军维护费 -15%；[行星/条件]行星建造速度 +10%；[星域/条件]行星建造速度 +5%；[内阁/统治者]内阁议程推进速度 +10%、内阁成员经验获取 +15%；[自身]内阁成员经验获取 +15%、领袖升级特质备选数 +1 |
+| 海盗（leader_trait_buccaneer） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]击毁敌舰获能量币 +25 |
+| 海盗 II（leader_trait_buccaneer_2） | 行政／指挥／科学 · 常规 · T2 | 无 | **B**｜[内阁]击毁敌舰获能量币 +50 |
+| 海盗 III（leader_trait_buccaneer_3） | 行政／指挥／科学 · 常规 · T3 | 无 | **B**｜[内阁]击毁敌舰获能量币 +75 |
+| 上下同心（leader_trait_bureaucrat） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[行星]岗位凝聚力产出 +15%；[星域]岗位凝聚力产出 +7.5% |
+| 能源大亨（leader_trait_capitalist） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[背景球/非格式塔]技工岗位 +200；[背景球/格式塔]技工子个体岗位 +200；[行星]技工能量币产出 +5%；[星域]技工能量币产出 +2.5% |
+| 能源大亨 II（leader_trait_capitalist_2） | 指挥／科学／行政 · 常规 · T2 | 无 | **B**｜[背景球/非格式塔]技工岗位 +400；[背景球/格式塔]技工子个体岗位 +400；[行星]技工能量币产出 +10%；[星域]技工能量币产出 +5% |
+| 测绘专家（leader_trait_cartographer） | 行政／科学 · 老练 · T1 | 无 | **B**｜[内阁/非游牧]星球环境改造速度 +25%、清除障碍速度 +10%；[内阁/游牧]科研船勘测速度 +10%、异常发现概率 +5% |
+| 测绘专家 II（leader_trait_cartographer_2） | 行政／科学 · 老练 · T2 | 无 | **B**｜[内阁/非游牧]星球环境改造速度 +33%、清除障碍速度 +25%；[内阁/游牧]科研船勘测速度 +15%、异常发现概率 +10% |
+| 测绘专家 III（leader_trait_cartographer_3） | 行政／科学 · 老练 · T3 | 无 | **B**｜[内阁/非游牧]星球环境改造速度 +50%、清除障碍速度 +33%；[内阁/游牧]科研船勘测速度 +25%、异常发现概率 +15% |
+| 天选之人（格式塔:天选容器）（leader_trait_chosen） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[内阁/统治者]主流思潮吸引力 +20%；[内阁/统治者]格式塔异常度 -20；[内阁/统治者]统治者月度影响力 +1；[舰队/非统治者]舰船武器伤害 +20%、护盾硬化 +20%；[舰队/非统治者]传感器探测范围 +1；[陆军/非统治者]陆军士气 +0.2、陆军士气伤害 +20%；科研船勘测速度 +20%、异常发现概率 +10%；考古掷骰线索加值 +2；裂隙探索线索加值 +2；文化使节思潮转化率 +6；[星海/非统治者]议案提案影响力花费 -20%；[联邦/非统治者]联邦… |
+| 绕圈赛冠军（leader_trait_circuit_champion） | 指挥／行政／科学 · 常规 · T1 | 无 | **B**｜[自身/条件]指挥官月产凝聚力 +50；[自身/条件]行政官月产凝聚力 +50；[自身/条件]科学官月产凝聚力 +50 |
+| 织缕谕使（leader_trait_composer_chosen） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/统治者]领袖寿命 +50、物种领袖经验获取 +20%、行政官上限 +1、指挥官上限 +1、科学官上限 +1；[内阁/统治者]统治者月度影响力 +0.5；[舰队/非统治者]每日船体再生 +10%、每日装甲再生 +20%；[陆军/非统治者]陆军生命值 +0.4、陆军伤害 +20%；科研船勘测速度 +20%；文化使节思潮转化率 +6；[自身/非统治者]科学官月产易爆微粒 +2、科学官月产异星天然气 +2、科学官月产稀有水晶 +2；[星海/非统治者]议案提案影响力花费 -1… |
+| 月窠谕使（leader_trait_cradle_chosen） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/统治者]外交行动接受度 +10；[内阁/非格式塔·统治者]派系凝聚力产出 +30%；[内阁/格式塔·统治者]岗位凝聚力产出 +10%；[内阁/统治者]统治者月度影响力 +0.5；[舰队/非游牧·非统治者]友方领空射速 +30%、友方领空船体 +30%；[舰队/游牧·非统治者]舰船射速 +15%、亚光速航速 +15%；[陆军/非统治者]陆军附带伤害 -80%、陆军生命值 +0.4；科研船勘测速度 +20%；文化使节思潮转化率 +6；[星海/非统治者]「战争规则」议案表… |
+| 义体人（leader_trait_cyborg） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[内阁/统治者]建筑与区划维护费 -25%、区划帝国规模 -5%；[内阁/统治者]义体人口维护 -35%、复杂子个体产出 +15%；[舰队/非统治者]舰船武器伤害 +10%、舰船武器射程 +15%、轨道轰炸伤害 +20%；[自身/非统治者]行星战场宽度 +2；[自身/条件]领袖寿命 +40；[自身/条件]领袖维护费 -25%；异常发现概率 +25%；文化使节船消费品维护 -10%；[星海/非统治者]科技外交权重 +10%；[联邦/非统治者]联邦月度经验 +1；[倡导/非统治… |
+| 求知若渴（leader_trait_eager） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[自身]领袖招募费 -50%、领袖维护费 -10%、物种领袖经验获取 +10% |
+| 喰煞谕使（leader_trait_eater_chosen） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/统治者]舰船维护费 -10%、造船厂建舰造价 -10%、造船厂建舰速度 +20%；[内阁/统治者]统治者月度影响力 +0.5；[舰队/非统治者]舰船武器伤害 +40%、舰船命中 +1000%；[陆军/非统治者]陆军士气 +0.4、陆军士气伤害 +40%、陆军伤害 +40%；科研船勘测速度 +10%、考古掷骰线索加值 +1；裂隙探索线索加值 +1；文化使节思潮转化率 +6；[星海/非统治者]议案提案影响力花费 -10%、「共同防御」议案表决权重 +25%；[联邦/非统… |
+| 精英校友（leader_trait_elite_alumnus） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身/条件]领袖有效技能等级 +1 |
+| 情感支持动物（leader_trait_emotional_support_pet） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身]领袖寿命 +10、领袖最大负面特质数 -1 |
+| 工程师（leader_trait_engineer） | 指挥／科学 · 常规 · T1 | 无 | **C**｜[舰队/条件]每日船体再生 +0.5%、每日装甲再生 +1%；每日船体再生 +0.5%、每日装甲再生 +1% |
+| 实业家（leader_trait_entrepreneur） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[背景球/非格式塔]工匠岗位 +100；[背景球/格式塔]工匠子个体岗位 +100；[行星]工匠消费品产出 +5%；[星域]工匠消费品产出 +2.5% |
+| 实业家 II（leader_trait_entrepreneur_2） | 指挥／科学／行政 · 常规 · T2 | 无 | **B**｜[背景球/非格式塔]工匠岗位 +200；[背景球/格式塔]工匠子个体岗位 +200；[行星]工匠消费品产出 +10%；[星域]工匠消费品产出 +5% |
+| 环境工程师（leader_trait_environmental_engineer） | 指挥／行政／科学 · 常规 · T1 | 无 | **C**｜[行星]清除障碍花费 -35%、清除障碍速度 +35%；[星域]清除障碍花费 -15%、清除障碍速度 +15% |
+| 博学多识（leader_trait_erudite） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[内阁/统治者]科技备选数量 +1；[舰队/非统治者]舰船射速 +10%、舰船脱离战斗几率 +10%；[陆军/非统治者]陆军承受伤害 -10%、陆军撤退几率 +10%；[自身/非统治者]物种领袖经验获取 +10%、领袖升级特质备选数 +1；[星海/非统治者]人口外交权重 +5%；[联邦/非统治者]联邦月度经验 +1；[行星/条件]人口维护费 -10%、人口舒适度消耗 -10%；[星域/条件]人口维护费 -5%、人口舒适度消耗 -5% |
+| 神经防火墙（leader_trait_firewalled） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身/条件]指挥官月产凝聚力 +2；[自身/条件]行政官月产凝聚力 +2；[自身/条件]科学官月产凝聚力 +2；[自身/条件]指挥官维护能量币 +2；[自身/条件]行政官维护能量币 +2；[自身/条件]科学官维护能量币 +2；[自身]物种领袖经验获取 -10%、领袖最大负面特质数 -1 |
+| 天赋异禀（机械:自升级组件／捕手:天生捕手）（leader_trait_gifted） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身]领袖升级特质备选数 +1 |
+| 天赋异禀 II（leader_trait_gifted_2） | 指挥／科学／行政 · 常规 · T2 | 无 | **B**｜[自身]领袖升级特质备选数 +2 |
+| 黄金合作者（leader_trait_golden_cooperator） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/条件]内阁议程推进速度 +5% |
+| 黄金排他者（leader_trait_golden_exclusivist） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/条件]内阁议程推进速度 +30% |
+
+#### 2.5 跨职业通用与思潮／飞升特质（共 148 项）（续表 2：第 41–80 项／共 148 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 备用克隆体（leader_trait_has_backup_clone） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身/条件]领袖有效技能等级 +2；[内阁/条件]海军容量倍率 +5%；[内阁/条件]帝国贸易产出 +15%；[内阁/条件]物理学产出 +5%、社会学产出 +5%、工程学产出 +5% |
+| 自耕者（leader_trait_homesteader） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[背景球/非格式塔]农夫岗位 +200；[背景球/格式塔]农业子个体岗位 +200；[背景球/非格式塔]农夫岗位 +100、工匠岗位 +100；[行星]农夫食物产出 +5%；[星域]农夫食物产出 +2.5% |
+| 自耕者 II（leader_trait_homesteader_2） | 指挥／科学／行政 · 常规 · T2 | 无 | **B**｜[背景球/非格式塔]农夫岗位 +400；[背景球/格式塔]农业子个体岗位 +400；[背景球/非格式塔]农夫岗位 +200、工匠岗位 +200；[行星]农夫食物产出 +10%；[星域]农夫食物产出 +5% |
+| 器具谕使（leader_trait_instrument_chosen） | 指挥／科学／行政 · 常规 · T1 | 无 | **C**｜[内阁/统治者]岗位贸易产值 +20%；[内阁/统治者]人口幸福度 +20%；[内阁/统治者]行星稳定度 +3；[内阁/统治者]统治者月度影响力 +0.5；[舰队/非统治者]亚光速航速 +20%、超空间充能时间 -20%、紧急超空间冷却 -20%、舰船脱离战斗几率 +20%；[陆军/非统治者]陆军士气 +0.1、陆军士气伤害 +10%；科研船勘测速度 +20%；文化使节思潮转化率 +6；[自身/非统治者]科学官月产泽珞 +2；[星海/非统治者]议案提案影响力花费 -10%、… |
+| 自给经济派（leader_trait_legendary_autarky） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]行星舒适度倍率 +5%、岗位食物产出 +10% |
+| 自给经济派 II（leader_trait_legendary_autarky_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]行星舒适度倍率 +10%、岗位食物产出 +15% |
+| 自给经济派 III（leader_trait_legendary_autarky_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]行星舒适度倍率 +20%、岗位食物产出 +30% |
+| 精英主义（leader_trait_legendary_bad_meritocracy） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]领袖维护费 +30%、人口舒适度消耗 +20% |
+| 威风堂堂（leader_trait_legendary_commanding_presence） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]全部附庸月度忠诚度 +0.4、外交行动接受度 +5 |
+| 威风堂堂 II（leader_trait_legendary_commanding_presence_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]全部附庸月度忠诚度 +0.6、外交行动接受度 +10 |
+| 威风堂堂 III（leader_trait_legendary_commanding_presence_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]全部附庸月度忠诚度 +1、外交行动接受度 +15 |
+| 刚愎自用（leader_trait_legendary_delusional） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁/条件]行星稳定度 +0.5、行星犯罪度 -1.5、岗位凝聚力产出 -0.5%、人口幸福度 -1% |
+| 健忘（leader_trait_legendary_dreamlike） | 行政／指挥／科学 · 常规 · T1 | 无 | **A**｜[内阁]劳工阶层产出 -10%、研究员维护费 +20% |
+| 警钟长鸣（leader_trait_legendary_evervigilant） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]破译等级 +1、加密等级 +1 |
+| 警钟长鸣 II（leader_trait_legendary_evervigilant_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]破译等级 +2、加密等级 +2 |
+| 警钟长鸣 III（leader_trait_legendary_evervigilant_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]破译等级 +2、加密等级 +4 |
+| 坚定进攻者（leader_trait_legendary_foe_hammer） | 行政／指挥／科学 · 老练 · T1 | 无 | **A**｜[内阁]舰船射速 +5%、舰船追踪 +500%、舰船命中 +500% |
+| 坚定进攻者 II（leader_trait_legendary_foe_hammer_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **A**｜[内阁]舰船射速 +10%、舰船追踪 +700%、舰船命中 +700% |
+| 坚定进攻者 III（leader_trait_legendary_foe_hammer_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **A**｜[内阁]舰船射速 +15%、舰船追踪 +1000%、舰船命中 +1000% |
+| 基因艺术家（leader_trait_legendary_genetic_purist） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]有机体物种修饰点 +1、人口维护费 -10% |
+| 基因艺术家 II（leader_trait_legendary_genetic_purist_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]有机体物种修饰点 +2、人口维护费 -15% |
+| 基因艺术家 III（leader_trait_legendary_genetic_purist_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]有机体物种修饰点 +2、有机体物种特质选择 +1、人口维护费 -25% |
+| 大发明家（leader_trait_legendary_great_inventor） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]人口组装速度 +5%、人口组装工每100人口工程学产出 +0.5 |
+| 大发明家 II（leader_trait_legendary_great_inventor_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]人口组装速度 +10%、人口组装工每100人口工程学产出 +1 |
+| 大发明家 III（leader_trait_legendary_great_inventor_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]人口组装速度 +15%、人口组装工每100人口工程学产出 +2 |
+| 智慧导师（leader_trait_legendary_great_teacher） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]物种领袖经验获取 +10%、领袖维护费 -10%、行政官上限 +1、指挥官上限 +1、科学官上限 +1 |
+| 智慧导师 II（leader_trait_legendary_great_teacher_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]物种领袖经验获取 +15%、领袖维护费 -15%、行政官上限 +1、指挥官上限 +1、科学官上限 +1 |
+| 智慧导师 III（leader_trait_legendary_great_teacher_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]物种领袖经验获取 +25%、领袖维护费 -25%、行政官上限 +1、指挥官上限 +1、科学官上限 +1 |
+| 炮舰外交（leader_trait_legendary_gunboat_diplomacy） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]舰队外交权重 +10%、力量投射影响力上限 +0.25；[内阁/非游牧]停泊星基维护费 -5%；[内阁/游牧]舰船维护费 -2.5% |
+| 炮舰外交 II（leader_trait_legendary_gunboat_diplomacy_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]舰队外交权重 +15%、力量投射影响力上限 +0.5；[内阁/非游牧]停泊星基维护费 -10%；[内阁/游牧]舰船维护费 -5% |
+| 炮舰外交 III（leader_trait_legendary_gunboat_diplomacy_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]舰队外交权重 +25%、力量投射影响力上限 +1；[内阁/非游牧]停泊星基维护费 -20%；[内阁/游牧]舰船维护费 -10% |
+| 粗暴（leader_trait_legendary_harsh_ruler） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]行星犯罪度 +20 |
+| 至高王（leader_trait_legendary_high_king） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]行星稳定度 +3、幸福度 +5%、岗位效率 +10% |
+| 至高王 II（leader_trait_legendary_high_king_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]行星稳定度 +5、幸福度 +10%、岗位效率 +20% |
+| 至高王 III（leader_trait_legendary_high_king_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]行星稳定度 +8、幸福度 +20%、岗位效率 +30% |
+| 胆小（leader_trait_legendary_hoplofobia） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]舰船维护费 +15%、海军容量倍率 -10% |
+| 工业巨头（leader_trait_legendary_industry_titan） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]岗位矿物产出 +10%、岗位合金产出 +5%、岗位消费品产出 +5% |
+| 工业巨头 II（leader_trait_legendary_industry_titan_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]岗位矿物产出 +15%、岗位合金产出 +10%、岗位消费品产出 +10% |
+| 工业巨头 III（leader_trait_legendary_industry_titan_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]岗位矿物产出 +30%、岗位合金产出 +15%、岗位消费品产出 +15% |
+| 卓越将军（leader_trait_legendary_military_knowledge） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]舰队指挥上限 +10、海军容量倍率 +5%、舰船初始经验 +75 |
+
+#### 2.5 跨职业通用与思潮／飞升特质（共 148 项）（续表 3：第 81–120 项／共 148 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 卓越将军 II（leader_trait_legendary_military_knowledge_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]舰队指挥上限 +15、海军容量倍率 +10%、舰船初始经验 +150 |
+| 卓越将军 III（leader_trait_legendary_military_knowledge_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]舰队指挥上限 +20、海军容量倍率 +15%、舰船初始经验 +300 |
+| 开明统治者（leader_trait_legendary_natural_ruler） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]行星稳定度 +2.5、岗位维护费 -2.5%、主流思潮吸引力 +10% |
+| 开明统治者 II（leader_trait_legendary_natural_ruler_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]行星稳定度 +3.5、岗位维护费 -5%、主流思潮吸引力 +20% |
+| 开明统治者 III（leader_trait_legendary_natural_ruler_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]行星稳定度 +5、岗位维护费 -10%、主流思潮吸引力 +40% |
+| 光耀者血脉（leader_trait_legendary_offspring） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[自身]领袖寿命 +20、物种领袖经验获取 +25% |
+| 虔诚禁欲（leader_trait_legendary_pious_ascet） | 行政／指挥／科学 · 老练 · T1 | 无 | **B**｜[内阁]人口舒适度消耗 -10%、人口住房需求 -10%、官僚每100人口社会学产出 +0.25 |
+| 虔诚禁欲 II（leader_trait_legendary_pious_ascet_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **B**｜[内阁]人口舒适度消耗 -15%、人口住房需求 -15%、官僚每100人口社会学产出 +0.5 |
+| 虔诚禁欲 III（leader_trait_legendary_pious_ascet_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **B**｜[内阁]人口舒适度消耗 -20%、人口住房需求 -20%、官僚每100人口社会学产出 +1 |
+| 人才虹吸（leader_trait_legendary_scientific_diplomacy） | 行政／指挥／科学 · 老练 · T1 | 无 | **A**｜[内阁]科技外交权重 +10%、全系研究速度 +5% |
+| 人才虹吸 II（leader_trait_legendary_scientific_diplomacy_2） | 行政／指挥／科学 · 老练 · T2 | 无 | **A**｜[内阁]科技外交权重 +15%、全系研究速度 +7.5% |
+| 人才虹吸 III（leader_trait_legendary_scientific_diplomacy_3） | 行政／指挥／科学 · 老练 · T3 | 无 | **A**｜[内阁]科技外交权重 +20%、全系研究速度 +10% |
+| 幼稚（leader_trait_legendary_too_open） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]加密等级 -2、人口维护费 +15% |
+| 直言不讳（leader_trait_legendary_unfriendly） | 行政／指挥／科学 · 常规 · T1 | 无 | **A**｜[内阁]总外交权重 -25%、特使上限 -1 |
+| 战争贩子（leader_trait_legendary_warmonger） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]人口幸福度 -10% |
+| 半义体人（leader_trait_limited_cyborg） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/统治者]唯心思潮吸引力 +25%、区划帝国规模 -5%；[倡导/非统治者]倡导者意识形态强度 +5%；文化使节船消费品维护 -5%；[自身]领袖维护费 -10%、物种领袖经验获取 +10% |
+| 癫狂 III（leader_trait_maniacal_3） | 指挥／科学 · 老练 · T3 | 无 | **S**｜[内阁]全系研究速度 +10% |
+| 民用制造（leader_trait_manufacturer） | 科学／行政 · 老练 · T1 | 无 | **B**｜[行星]行星舒适度 +1000；[星域]行星舒适度 +500 |
+| 民用制造 II（leader_trait_manufacturer_2） | 科学／行政 · 老练 · T2 | 无 | **B**｜[行星]行星舒适度 +2000；[星域]行星舒适度 +1000 |
+| 民用制造 III（leader_trait_manufacturer_3） | 科学／行政 · 老练 · T3 | 无 | **B**｜[行星]行星舒适度 +4000；[星域]行星舒适度 +2000 |
+| 自然主义（leader_trait_naturalist） | 行政／科学 · 老练 · T1 | 无 | **C**｜[行星]自然障碍凝聚力产出 +3；[星域]自然障碍凝聚力产出 +1.5 |
+| 自然主义 II（leader_trait_naturalist_2） | 行政／科学 · 老练 · T2 | 无 | **C**｜[行星]自然障碍凝聚力产出 +6；[星域]自然障碍凝聚力产出 +3 |
+| 自然主义 III（leader_trait_naturalist_3） | 行政／科学 · 老练 · T3 | 无 | **C**｜[行星]自然障碍凝聚力产出 +12；[星域]自然障碍凝聚力产出 +6 |
+| 观察敏锐（leader_trait_observant） | 指挥／科学 · 老练 · T1 | 无 | **B**｜传感器探测范围 +2、超空间探测范围 +3、超空间充能时间 -15% |
+| 观察敏锐 II（leader_trait_observant_2） | 指挥／科学 · 老练 · T2 | 无 | **B**｜传感器探测范围 +3、超空间探测范围 +4、超空间充能时间 -25% |
+| 器官移植（leader_trait_organ_transplant） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身]领袖寿命 +30 |
+| 政治家（leader_trait_politician） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[内阁]内阁议程推进速度 +10% |
+| 私有矿业（leader_trait_private_mines） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[背景球/非格式塔]矿工岗位 +200；[背景球/格式塔]采矿子个体岗位 +200；[行星]矿工矿物产出 +5%；[星域]矿工矿物产出 +2.5% |
+| 私有矿业 II（leader_trait_private_mines_2） | 指挥／科学／行政 · 常规 · T2 | 无 | **B**｜[背景球/非格式塔]矿工岗位 +400；[背景球/格式塔]采矿子个体岗位 +400；[行星]矿工矿物产出 +10%；[星域]矿工矿物产出 +5% |
+| 灵媒（leader_trait_psionic） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[内阁/统治者]主流思潮吸引力 +10%；[内阁/统治者]格式塔异常度 -10；[内阁/统治者]统治者月度影响力 +0.5；[内阁/条件]内阁议程推进速度 +3%；[舰队/非统治者]舰船武器伤害 +10%、护盾硬化 +10%；[舰队/非统治者]传感器探测范围 +1；[陆军/非统治者]陆军士气 +0.1、陆军士气伤害 +10%；科研船勘测速度 +10%、异常发现概率 +5%；考古掷骰线索加值 +1；裂隙探索线索加值 +1；[星海/非统治者]议案提案影响力花费 -10%；[联邦… |
+| 快速复原（leader_trait_resilient） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身/条件]领袖寿命 +20；[自身/条件]领袖维护费 -10% |
+| 退伍海军军官（leader_trait_retired_fleet_officer） | 行政／科学 · 常规 · T1 | 无 | **B**｜[内阁]造船厂建舰速度 +20%、舰船初始经验 +200 |
+| 裂隙扭曲（leader_trait_rift_warped） | 全职业 · 常规 · T1 | 无 | **B**｜[自身]领袖寿命 +50、物种领袖经验获取 +10% |
+| 正义凌然（leader_trait_righteous） | 指挥／行政 · 常规 · T1 | 无 | **B**｜[行星/非格式塔]行星犯罪度 -25；[行星/格式塔]格式塔异常度 -25；[星域/非格式塔]行星犯罪度 -10；[星域/格式塔]格式塔异常度 -10 |
+| 正义凌然 II（leader_trait_righteous_2） | 指挥／行政 · 常规 · T2 | 无 | **B**｜[行星/非格式塔]行星犯罪度 -50；[行星/格式塔]格式塔异常度 -50；[星域/非格式塔]行星犯罪度 -25；[星域/格式塔]格式塔异常度 -25 |
+| 仪式植入体（leader_trait_ritualistic_implants_cyborg） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/统治者]建筑与区划维护费 -10%、区划帝国规模 -5%；[内阁/统治者]内阁议程推进速度 +5%；[内阁/非统治者]唯心思潮吸引力 +5%；[舰队/非统治者]舰船武器伤害 +5%、舰船武器射程 +10%、轨道轰炸伤害 +15%；[自身/非统治者]行星战场宽度 +1；异常发现概率 +15%；[星海/非统治者]科技外交权重 +5%；[联邦/非统治者]联邦月度经验 +0.5；[行星/条件]岗位物理学产出 +5%、岗位社会学产出 +5%、岗位工程学产出 +5%；[行星/条… |
+| 漫游者（leader_trait_roamer） | 科学／指挥 · 常规 · T1 | 无 | **S**｜科研船勘测速度 +10%、亚光速航速 +10%；舰船闪避 +500%、亚光速航速 +10%；科研船勘测速度 +10%、舰船闪避 +500%、亚光速航速 +10% |
+| 漫游者 II（leader_trait_roamer_2） | 科学／指挥 · 常规 · T2 | 无 | **S**｜科研船勘测速度 +15%、亚光速航速 +15%；舰船闪避 +500%、亚光速航速 +15%；科研船勘测速度 +15%、舰船闪避 +500%、亚光速航速 +15% |
+| 机器代理（leader_trait_robotic_surrogate） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/条件]的岗位效率 +5%、的岗位效率 +5%、的岗位效率 +5%、的岗位效率 +5%、内阁议程推进速度 -10%；[自身]领袖最大负面特质数 -1、物种领袖经验获取 -25% |
+| 蜂巢统治者节点（leader_trait_ruler_hive_mind） | 科学／行政／指挥 · 常规 · T1 | 无 | **B**｜[自身/条件]物种领袖经验获取 -10% |
+
+#### 2.5 跨职业通用与思潮／飞升特质（共 148 项）（续表 4：第 121–148 项／共 148 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 机械智能（leader_trait_ruler_machine_intelligence） | 科学／行政／指挥 · 常规 · T1 | 无 | **B**｜[自身/条件]物种领袖经验获取 -10% |
+| 碰触虚境的构筑师（leader_trait_ruler_mind_wipe_01） | 指挥／行政／科学 · 常规 · T1 | 无 | **A**｜[内阁]建筑与区划造价 -15%、总帝国规模 +10% |
+| 碰触虚境的后勤家（leader_trait_ruler_mind_wipe_02） | 指挥／行政／科学 · 常规 · T2 | 无 | **A**｜[内阁]舰船武器伤害 +15%、陆军伤害 +15%、总帝国规模 +10% |
+| 侦查专家（leader_trait_scout） | 指挥／科学 · 老练 · T1 | 无 | **B**｜亚光速航速 +15%、超空间探测范围 +3、舰队失踪返航时间 -15% |
+| 侦查专家 II（leader_trait_scout_2） | 指挥／科学 · 老练 · T2 | 无 | **B**｜亚光速航速 +25%、超空间探测范围 +4、舰队失踪返航时间 -25% |
+| 清道夫（leader_trait_scrapper） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[背景球/非格式塔]冶金师岗位 +100；[背景球]制造子个体岗位 +100；[背景球/格式塔]制造子个体岗位 +100；[行星]冶金师合金产出 +5%；[星域]冶金师合金产出 +2.5% |
+| 清道夫 II（leader_trait_scrapper_2） | 指挥／科学／行政 · 常规 · T2 | 无 | **A**｜[背景球/非格式塔]冶金师岗位 +200；[背景球]制造子个体岗位 +200；[背景球/格式塔]制造子个体岗位 +200；[行星]冶金师合金产出 +10%；[星域]冶金师合金产出 +5% |
+| 延长寿命（leader_trait_shroud_age） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[自身]领袖寿命 +40 |
+| 虚境扭曲（leader_trait_shroud_warped） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[自身]领袖寿命 +20；[行星]灵能人口每100人口凝聚力产出 +0.5、灵能人口岗位效率 +10%；[星域]灵能人口每100人口凝聚力产出 +0.25、灵能人口岗位效率 +5%；考古挖掘速度 +25%；星界裂隙探索速度 +25%；[陆军/条件]陆军士气伤害 +15%；[星海/条件]总外交权重 +10%；[联邦/条件]联邦月度经验 +0.5 |
+| 虚境塑造者（leader_trait_shroudshaper） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[舰队/非统治者]亚光速航速 +20%、舰船射速 +20%、传感器探测范围 +2；[陆军/非统治者]陆军士气伤害 +20%、陆军士气 +0.2、陆军生命值 +0.2、陆军伤害 +20%；[星海/非统治者]「上上善道」议案表决权重 +35%、议案提案影响力花费 -15%；[联邦/非统治者]联邦月度经验 +1.5、联邦思潮凝聚力惩罚 -35%；科研船勘测速度 +10%、异常发现概率 +5%；[行星/条件]岗位维护费 -10%；[行星/非格式塔]灵能使岗位 +20；[行星/格式塔… |
+| 地质专家（leader_trait_space_miner） | 科学／行政／指挥 · 老练 · T1 | 无 | **B**｜[行星/条件]矿工基础矿物产出 +0.25；[行星/荒野]岗位矿物产出 +2.5%；[星域/条件]矿工基础矿物产出 +0.125；[星域/荒野]岗位矿物产出 +1.5% |
+| 地质专家 II（leader_trait_space_miner_2） | 科学／行政／指挥 · 老练 · T2 | 无 | **B**｜[行星/条件]矿工基础矿物产出 +0.5；[行星/荒野]岗位矿物产出 +5%；[星域/条件]矿工基础矿物产出 +0.25；[星域/荒野]岗位矿物产出 +3% |
+| 地质专家 III（leader_trait_space_miner_3） | 科学／行政／指挥 · 老练 · T3 | 无 | **B**｜[行星/条件]矿工基础矿物产出 +1；[行星/荒野]岗位矿物产出 +7.5%；[星域/条件]矿工基础矿物产出 +0.5；[星域/荒野]岗位矿物产出 +4.5% |
+| 灵光一闪（leader_trait_spark_of_genius_other_classes） | 指挥／行政 · 常规 · T1 | 无 | **A**｜[内阁]全系研究速度 +3% |
+| 合成人（leader_trait_synthetic） | 指挥／科学／行政 · 常规 · T1 | 无 | **S**｜[内阁/统治者]月度人口组装 +1；[舰队/非统治者]舰船射速 +10%、装甲硬化 +10%；[陆军/非统治者]陆军伤害 +10%、陆军附带伤害 +10%；异常研究速度 +10%、考古挖掘速度 +10%；星界裂隙探索速度 +10%；文化使节好感损失 -10%；[星海/非统治者]经济外交权重 +5%；[联邦/非统治者]联邦月度经验 +1；[倡导/非统治者]意识形态强度减益 -10%；[行星/条件]机械人口岗位效率 +5%；[星域/条件]机械人口岗位效率 +2.5%；[自身/条… |
+| 开路者（leader_trait_trailblazer） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]传感器探测范围 +1、超空间探测范围 +1、亚光速航速 +10% |
+| 开路者 II（leader_trait_trailblazer_2） | 行政／指挥／科学 · 常规 · T2 | 无 | **B**｜[内阁]传感器探测范围 +2、超空间探测范围 +2、亚光速航速 +20% |
+| 开路者 III（leader_trait_trailblazer_3） | 行政／指挥／科学 · 常规 · T3 | 无 | **B**｜[内阁]传感器探测范围 +3、超空间探测范围 +3、亚光速航速 +30% |
+| 夺宝奇兵（leader_trait_treasure_hoarder） | 行政／指挥／科学 · 常规 · T1 | 无 | **B**｜[内阁]勘测增矿几率 +10% |
+| 夺宝奇兵 II（leader_trait_treasure_hoarder_2） | 行政／指挥／科学 · 常规 · T2 | 无 | **B**｜[内阁]勘测增矿几率 +20% |
+| 夺宝奇兵 III（leader_trait_treasure_hoarder_3） | 行政／指挥／科学 · 常规 · T3 | 无 | **B**｜[内阁]勘测增矿几率 +30% |
+| 声名显赫（leader_trait_venerated） | 指挥／科学／行政 · 常规 · T1 | 无 | **B**｜[背景球/非格式塔]演艺人员岗位 +100；[背景球/格式塔]评估子个体岗位 +100；[背景球/荒野]岗位凝聚力产出 +5%；[行星]行星舒适度 +300；[星域]行星舒适度 +100 |
+| 声名显赫 II（leader_trait_venerated_2） | 指挥／科学／行政 · 常规 · T2 | 无 | **B**｜[背景球/非格式塔]演艺人员岗位 +200；[背景球/格式塔]评估子个体岗位 +200；[背景球/荒野]岗位凝聚力产出 +10%；[行星]行星舒适度 +600；[星域]行星舒适度 +300 |
+| 虚拟领袖（leader_trait_virtual） | 指挥／科学／行政 · 常规 · T1 | 无 | **A**｜[内阁/统治者]统治者月度影响力 +0.5、加密等级 +1；[舰队/非统治者]舰船射速 +10%、舰船脱离战斗几率 +10%；[陆军/非统治者]陆军承受伤害 -10%、陆军撤退几率 +10%；异常研究速度 +10%、考古挖掘速度 +10%；星界裂隙探索速度 +10%；亚光速航速 +15%；[星海/非统治者]科技外交权重 +10%；[联邦/非统治者]联邦月度经验 +1；[倡导/非统治者]意识形态派系吸引力 +5%；[行星/条件]岗位物理学产出 +10%、岗位社会学产出 +10… |
+| 低语谕使（leader_trait_whisperers_chosen） | 指挥／科学／行政 · 常规 · T1 | 无 | **C**｜[内阁/统治者]谍报行动花费 -20%、统治者月度影响力 +1、加密等级 +1；[舰队/非统治者]传感器探测范围 +3、舰船闪避倍率 +40%；[陆军/非统治者]陆军伤害 +20%、陆军撤退几率 +20%；异常发现概率 +50%、考古掷骰线索加值 +3；裂隙探索线索加值 +3；文化使节思潮转化率 +6；[星海/非统治者]议案提案影响力花费 -10%、「解放知识」议案表决权重 +25%；[联邦/非统治者]联邦月度经验 +1、联邦思潮凝聚力惩罚 -25%；[倡导/非统治者]倡导… |
+| 低语之心（leader_trait_whispering_mind） | 指挥／科学／行政 · 常规 · T1 · 飞升:虚境 | 无 | **A**｜[自身]物种领袖经验获取 +20%、领袖寿命 -10；[舰队/条件]舰船追踪倍率 +10%、舰船命中倍率 +5%；异常发现概率 +10%、异常研究速度 +10%；[行星/条件]研究员产出 +5%、建筑与区划造价 -5% |
+| 低语之心 II（leader_trait_whispering_mind_2） | 指挥／科学／行政 · 常规 · T2 · 飞升:虚境 | 无 | **A**｜[自身]物种领袖经验获取 +40%、领袖寿命 -20；[舰队/条件]舰船追踪倍率 +15%、舰船命中倍率 +10%；异常发现概率 +15%、异常研究速度 +15%；[行星/条件]研究员产出 +10%、建筑与区划造价 -10% |
+| 低语之心 III（leader_trait_whispering_mind_3） | 指挥／科学／行政 · 常规 · T3 · 飞升:虚境 | 无 | **A**｜[自身]物种领袖经验获取 +60%、领袖寿命 -30；[舰队/条件]舰船追踪倍率 +20%、舰船命中倍率 +15%；异常发现概率 +20%、异常研究速度 +20%；[行星/条件]研究员产出 +15%、建筑与区划造价 -15% |
+
+#### 2.6 命定特质全表（Lv8 终极抓位与传奇专属）（共 84 项）
+
+> 普通领袖 Lv8 解锁 1 项命定特质；传奇与著名英杰自带专属命定特质。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 绑架协议（leader_trait_abduction_protocol） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队/条件]轰炸陆军伤害 +25%、轰炸星球摧毁度 +25% |
+| 学院征募官（leader_trait_academia_recruiter） | 指挥 · 命定特质 · T1 · 思潮:唯物 | 无 | **A**｜[行星]研究员每100人口提供海军容量 +0.1、岗位工程学产出 +10%、士兵每100人口工程学产出 +0.2、物理学家每100人口合金维护 +0.1、生物学家每100人口合金维护 +0.1、工程学家每100人口合金维护 +0.1；[星域]研究员每100人口提供海军容量 +0.05、岗位工程学产出 +5%、士兵每100人口工程学产出 +0.1、物理学家每100人口合金维护 +0.1、生物学家每100人口合金维护 +0.1、工程学家每100人口合金维护 +0.1 |
+| 地狱雄心（leader_trait_admiral_hells_heart） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队]舰船射速 +10%、舰船武器伤害 +10%、亚光速航速 +10%、舰船闪避倍率 -5%、舰船脱离战斗几率 -33% |
+| 腐蚀幸存者（leader_trait_admiral_warform） | 指挥 · 命定特质 · T1 | 无 | **A**｜[内阁]每日装甲再生 +5%、装甲硬化 +15%、传感器探测范围 +1、超空间探测范围 +2 |
+| 腐蚀幸存者的教导（leader_trait_admiral_warform_node） | 指挥 · 命定特质 · T1 | 无 | **A**｜[内阁]每日装甲再生 +5%、装甲硬化 +15%、传感器探测范围 +1、超空间探测范围 +2 |
+| 失忆（leader_trait_amnesiac） | 行政 · 命定特质 · T1 | 无 | **A**｜塞拉伦涅遗忘了她的过去，但如果她能够返回失去一切的地方，或许能找回她的记忆。 |
+| 冷酷开发者（leader_trait_arbiter） | 指挥 · 命定特质 · T1 | 无 | **A**｜[行星/条件]劳工阶层产出 +25%、奴隶的岗位效率 +25%、人口维护费 -35%、人口幸福度 -10%、逻辑斯蒂人口增长 -5%；[行星/条件]劳工阶层产出 +25%、奴隶的岗位效率 +25%、人口维护费 -35%、人口幸福度 -10%、人口组装速度 -5%；[星域/条件]劳工阶层产出 +12.5%、奴隶的岗位效率 +12.5%、人口维护费 -17.5%、人口幸福度 -5%、逻辑斯蒂人口增长 -2.5%；[星域/条件]劳工阶层产出 +12.5%、奴隶的岗位效率 +12.… |
+| 天才军械师（leader_trait_armorer） | 指挥 · 命定特质 · T1 | 无 | **S**｜[内阁]舰船护盾值 +100、舰船装甲值 +100、装甲硬化 +20%、护盾硬化 +20% |
+| 亚图里昂的效率（leader_trait_aturion_organizer） | 指挥 · 命定特质 · T1 · 思潮:亲外／排外 | 无 | **A**｜[内阁]帝国规模惩罚 -5%、主流思潮吸引力 +50%、人口幸福度 -5% |
+| 唤醒者（leader_trait_awakener） | 科学 · 命定特质 · T1 | 无 | **A**｜[行星/非格式塔]官僚岗位 +25；[行星/格式塔]协调子个体岗位 +25；[行星/条件]行政官凝聚力产出 +10%、官僚每100人口社会学产出 +2、神殿造价 -25%；[星域/非格式塔]官僚岗位 +15；[星域/格式塔]协调子个体岗位 +15；[星域/条件]行政官凝聚力产出 +5%、官僚每100人口社会学产出 +1、神殿造价 -15% |
+| 崇敬军需官（leader_trait_bellicose） | 指挥 · 命定特质 · T1 | 无 | **A**｜这位指挥官在后勤方面极具天赋，能以简单的方法提升诸多军事行动的效率。 |
+| 布洛葛的洞见（leader_trait_blorg_insight） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]破译等级 +2、基础情报 +15、总外交权重 -5% |
+| 卓越造船家（leader_trait_brilliant_shipwright） | 科学 · 命定特质 · T1 | 无 | **S**｜[内阁]宇航技术抽取权重 +100%、宇航技术研究速度 +15%、造船厂建舰速度 +33% |
+| 枷锁破除者（leader_trait_chainbreaker） | 指挥 · 命定特质 · T1 · 思潮:平等 | 无 | **A**｜[陆军]陆军士气 +1 |
+| 公民倡导者（leader_trait_citizen_advocate） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星/条件]殖民地意识形态辐射 +20%；[星域/条件]殖民地意识形态辐射 +5% |
+| 细致入微（leader_trait_collective_wisdom） | 科学 · 命定特质 · T1 | 无 | **A**｜考古挖掘速度 -15%；[自身/条件]科学官月产社会学 +15；[自身/条件]科学官月产远古文物 +5 |
+| 维护指挥官（leader_trait_destiny_engineer） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队]舰船船体值 +25%、每日船体再生 +2% |
+| 无上庄严（leader_trait_diplo_weight） | 行政 · 命定特质 · T1 | 无 | **A**｜[星海]总外交权重 +40% |
+| 丝缕之苦（leader_trait_disciple_of_the_composer） | 科学 · 命定特质 · T1 | 无 | **A**｜[行星/条件]岗位物理学产出 +5%、岗位社会学产出 +5%、岗位工程学产出 +5%、生物学家每100人口泽珞产出 +0.1、研究员维护费 +15%、人口维护费 +15%、逻辑斯蒂人口增长 +15%；[星域/条件]岗位物理学产出 +2.5%、岗位社会学产出 +2.5%、岗位工程学产出 +2.5%、生物学家每100人口泽珞产出 +0.05、研究员维护费 +7.5%、人口维护费 +7.5%、逻辑斯蒂人口增长 +7.5% |
+| 丝缕之苦 II（leader_trait_disciple_of_the_composer_2） | 科学 · 命定特质 · T2 | 无 | **A**｜[自身]领袖寿命倍率 -35%；[行星/条件]岗位物理学产出 +10%、岗位社会学产出 +10%、岗位工程学产出 +10%、生物学家每100人口泽珞产出 +0.25、研究员维护费 +35%、人口维护费 +35%、逻辑斯蒂人口增长 +35%；[星域/条件]岗位物理学产出 +5%、岗位社会学产出 +5%、岗位工程学产出 +5%、生物学家每100人口泽珞产出 +0.125、研究员维护费 +17.5%、人口维护费 +17.5%、逻辑斯蒂人口增长 +17.5% |
+| 月窠弟子（leader_trait_disciple_of_the_cradle） | 行政 · 命定特质 · T1 | 无 | **A**｜[自身]领袖寿命 +15；[行星]行星稳定度 +10、行星犯罪度 -10、jobs泽珞产出 +10%；[内阁/条件]恶化关系效率 +25%、改善关系效率 +25%、信任度上限 +25 |
+| 血腥使者（leader_trait_disciple_of_the_eater） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队/条件]舰船射速 +35%、舰船武器伤害 +25%、舰船脱离战斗几率 -100%；[陆军/条件]陆军伤害 +50% |
+| 终末侍僧（leader_trait_disciple_of_the_end） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队/条件]跃迁冷却时间 -50%、对恒星基地伤害 +50%、亚光速航速 +25%、舰船射速 +25% |
+| 贪婪之心（leader_trait_disciple_of_the_instrument） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星/条件]岗位全产出 +20%、矿工每100人口泽珞产出 +0.5、岗位贸易产值 +20%；[星域/条件]岗位全产出 +10%、矿工每100人口泽珞产出 +0.25、岗位贸易产值 +10% |
+| 聆听心声（leader_trait_disciple_of_the_whisperers） | 科学 · 命定特质 · T1 | 无 | **A**｜[内阁/条件]稀有科技抽取权重 +25%、稀有科技研究速度 +25%；[内阁/条件]潜入虚境冷却 -20% |
+| 敏锐导师（leader_trait_educator） | 指挥／科学／行政 · 命定特质 · T1 | 无 | **A**｜[内阁]领袖升级特质备选数 +1 |
+| 精英施益者（leader_trait_efficient） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星]统治阶层产出 +50%、政治权力 +15%；[星域]统治阶层产出 +25%、政治权力 +7.5% |
+| 外来意识（leader_trait_foreign_consciousness） | 科学 · 命定特质 · T1 | 无 | **A**｜星界裂隙探索速度 +25%、裂隙探索线索加值 +2 |
+| 堡垒克星（leader_trait_fortress_cracker） | 指挥 · 命定特质 · T1 | 无 | **A**｜[陆军]陆军伤害 +40%、陆军附带伤害 +100%；[舰队]舰船武器伤害 +30%、对恒星基地伤害 +50% |
+| 边疆冒险家（leader_trait_frontier_adventurer） | 科学 · 命定特质 · T1 | 无 | **A**｜[自身/条件]指挥官月产远古文物 +1；[自身/条件]行政官月产远古文物 +1；[自身/条件]科学官月产远古文物 +1；科研船勘测速度 +25%、亚光速航速 +25%、舰船闪避 +1500% |
+| 激人奋进（leader_trait_galvanizer） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星]劳工产出的凝聚力 +0.5、专家产出的凝聚力 +0.5、产出的凝聚力 +0.5、人口幸福度 +5%；[星域]劳工产出的凝聚力 +0.25、专家产出的凝聚力 +0.25、产出的凝聚力 +0.25、人口幸福度 +5% |
+| 天生捕手（leader_trait_gifted_trapper） | 科学 · 命定特质 · T1 | 无 | **A**｜太空兽群捕获率 +25%、重力陷阱冷却 -25%、捕获太空兽群获科学官经验 +1000%、亚光速航速 +10% |
+| 守护者（leader_trait_govenor_caretaker） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]逻辑斯蒂人口增长 +5%；[行星/非格式塔]jobs消费品维护 -10%；[行星/格式塔]格式塔舒适度消耗 -10%；[星域/非格式塔]jobs消费品维护 -5%；[星域/格式塔]格式塔舒适度消耗 -5% |
+| 守护者的教导（leader_trait_govenor_caretaker_node） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]逻辑斯蒂人口增长 +5%、格式塔舒适度消耗 -10% |
+| 大可汗（leader_trait_great_khan） | 指挥 · 命定特质 · T1 | 无 | **A**｜舰船射速 +20%、亚光速航速 +20%、舰船武器伤害 +20%、舰船闪避倍率 +30%、舰船船体值 +20%、每日船体再生 +10%、每日装甲再生 +10%、舰船武器射程 +20% |
+| 大研究者（leader_trait_great_researcher） | 科学 · 命定特质 · T1 | 无 | **S**｜[内阁]全系研究速度 +10% |
+| 游击大师（leader_trait_guerilla_tactics） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队/条件]舰船脱离战斗几率 +50%；[舰队/条件]隐形强度 +2；[舰队]脱离战斗判定次数 +2、舰船闪避 +1000%、舰队失踪返航时间 -50%、舰队指挥上限倍率 -25% |
+| 生存主义老手（leader_trait_hardened_survivalist） | 科学 · 命定特质 · T1 | 无 | **A**｜不可殖民星勘测速度 +0.25、不可殖民星异常研速 +0.25、不可殖民星异常发现率 +0.25 |
+| 哈卡洛器官（leader_trait_harkaloid_organ） | 指挥 · 命定特质 · T1 | 无 | **A**｜[自身/条件]物种领袖经验获取 +50%；[自身/条件]领袖寿命 +1；[自身]领袖最低寿命 +600；[行星/条件]殖民地意识形态辐射 +50% |
+| 和谐主义者（leader_trait_harmonist） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星/条件]行星稳定度 +2；[行星/条件]人口岗位效率 +2%；[行星/条件]殖民地意识形态辐射 +10%；[星域/条件]行星稳定度 +1；[星域/条件]人口岗位效率 +1%；[星域/条件]殖民地意识形态辐射 +5% |
+
+#### 2.6 命定特质全表（Lv8 终极抓位与传奇专属）（共 84 项）（续表 2：第 41–80 项／共 84 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 荣耀老将（leader_trait_honored_warmaster） | 指挥 · 命定特质 · T1 · 思潮:亲外 | 无 | **A**｜[行星/条件]士兵岗位 +400、士兵岗位效率 +20%；[行星/条件]骑士岗位 +200、士兵岗位效率 +20%；[星域]士兵岗位 +200、士兵岗位效率 +10% |
+| 司法执行例程（leader_trait_judicial_execution） | 指挥 · 命定特质 · T1 | 无 | **A**｜只要事事死刑就不会有人再犯。 |
+| 司法镇压（leader_trait_judicial_subjugation） | 行政 · 命定特质 · T1 | 无 | **A**｜[星域]行星犯罪度 -15、行星稳定度 +2；[星域/条件]人口幸福度 -5%；[行星]行星犯罪度 -30、行星稳定度 +5；[行星/条件]人口幸福度 -10% |
+| 致力教育家（leader_trait_knowledge_for_the_masses） | 科学 · 命定特质 · T1 | 无 | **A**｜[内阁]物种领袖经验获取 +25% |
+| 官场老手（leader_trait_master_bureaucrat） | 指挥／科学／行政 · 命定特质 · T1 | 无 | **A**｜[内阁]领袖维护费 -5%、帝国规模惩罚 -3%、法令经费 +75 |
+| 外交大师（leader_trait_master_diplomat） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]总外交权重 +20%、信任度上限 +50、特使上限 +2；[内阁/条件]游牧合约价值倍率 +10% |
+| 枪炮大师（leader_trait_master_gunner） | 指挥 · 命定特质 · T1 | 无 | **S**｜[舰队]舰船武器射程 +30%、舰船追踪倍率 +30%、舰船命中倍率 +30% |
+| 战争构筑师（leader_trait_maven_of_war） | 指挥 · 命定特质 · T1 | 无 | **A**｜[内阁]亚光速航速 +15%、军舰建造速度 +30%；[内阁/条件]宇航技术研究速度 +5%、宇航技术抽取权重 +25%；[内阁/条件]生物学研究速度 +5%、生物学抽取权重 +25% |
+| 异种调停者（leader_trait_mediator） | 指挥／行政／科学 · 命定特质 · T1 · 思潮:亲外 | 无 | **A**｜[行星/条件]政治/影响力岗位效率 +2%；[行星/条件]人口幸福度 +2%；[星域/条件]政治/影响力岗位效率 +1%；[星域/条件]人口幸福度 +1% |
+| 活力讲古人（leader_trait_midas_touch） | 科学 · 命定特质 · T1 | 无 | **A**｜异常研究速度 +25% |
+| 军事监督者（leader_trait_military_overseer） | 指挥 · 命定特质 · T1 | 无 | **A**｜[内阁]力量投射影响力上限 +2、军舰建造速度 +25%、舰船初始经验 +500 |
+| 学习管务员（leader_trait_nomadic_caregiver） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星/条件]研究员产出 +3% |
+| 欢愉斗士（leader_trait_nomadic_champion） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队]轨道轰炸伤害 +75%；[陆军]陆军伤害 +25%、陆军承受士气伤害 -25% |
+| 生命轮转（leader_trait_nomadic_naturalist） | 科学 · 命定特质 · T1 | 无 | **A**｜[自身]科研船勘测速度 +20%；[内阁]社会学研究速度 +5%、xeno_zoo_animals每100人口凝聚力产出 +1、xeno_zoo_animals每100人口社会学产出 +1 |
+| 继承恩典（leader_trait_nomadic_princess_1） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]和平思潮吸引力 +15%、信任度上限 +25 |
+| 合法管理者（leader_trait_nomadic_princess_2） | 行政 · 命定特质 · T2 | 无 | **A**｜[行星/条件]岗位全产出 +5%、行星建造速度 +20% |
+| 复仇誓言（leader_trait_nomadic_revenant） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队/条件]舰船射速 +5%、舰船闪避倍率 +5%、舰船维护费 -5% |
+| 无重引导（leader_trait_nomadic_sage） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]行政官初始等级 +1、内阁成员经验获取 +15%；[内阁/条件]岗位效率 +3%；[内阁/非统治者]岗位效率 +3% |
+| 和平守护者（leader_trait_peacekeeper） | 指挥／行政 · 命定特质 · T1 | 无 | **S**｜[内阁]行星稳定度 +2、行星犯罪度 -20、和平思潮吸引力 +40% |
+| 海盗女王（leader_trait_pirate_queen） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队]俘获敌舰几率 +10%、舰船武器伤害 +15% |
+| 机器人之王（leader_trait_robotist） | 行政／科学／指挥 · 命定特质 · T1 · 飞升:合成 | 无 | **A**｜[行星]机械人口岗位效率 +20%、机器人人口维护 -20%、义体人口岗位效率 +20%、义体人口维护 -20%；[星域]机械人口岗位效率 +10%、机器人人口维护 -10%、义体人口岗位效率 +10%、义体人口维护 -10% |
+| 虚境布道者（leader_trait_shroud_preacher） | 行政／科学／指挥 · 命定特质 · T1 · 飞升:合成／灵能 | 无 | **A**｜[行星]灵能人口岗位效率 +25%；[星域]灵能人口岗位效率 +12.5% |
+| 空间弯曲者（leader_trait_spacebender） | 指挥 · 命定特质 · T1 | 无 | **S**｜[自身/条件]指挥官月产星界丝缕 +10；[自身/条件]行政官月产星界丝缕 +10；[自身/条件]科学官月产星界丝缕 +10；跃迁引擎距离 +50%、跃迁冷却时间 -90% |
+| 灵能天才（leader_trait_spiritual_prodigy） | 行政 · 命定特质 · T1 | 无 | **A**｜[自身]领袖寿命倍率 +33%；[行星]岗位凝聚力产出 +33%、人口幸福度 +33%；[星域]岗位凝聚力产出 +33%、人口幸福度 +33%；[内阁/条件]内阁议程推进速度 +33%、内阁成员有效技能等级 +3 |
+| 影中人（leader_trait_spymaster） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]间谍网每日渗透增长 +150%、谍报行动花费 -25%、特使上限 +2 |
+| 相互支援（leader_trait_supporting_voter） | 行政 · 命定特质 · T1 | 无 | **A**｜这位领袖总是渴望为他人的成功热烈鼓掌。 |
+| 幕后主使（leader_trait_supreme_organizer） | 行政 · 命定特质 · T1 | 无 | **A**｜[内阁]帝国规模惩罚 -5%、主流思潮吸引力 +50%、人口幸福度 -5% |
+| 终极战士（leader_trait_supreme_warrior） | 指挥 · 命定特质 · T1 | 无 | **A**｜[陆军]陆军伤害 +33%、陆军士气 +0.66、陆军附带伤害 -33% |
+| 行星分析师（leader_trait_surveyor） | 指挥／科学 · 命定特质 · T1 | 无 | **A**｜[行星]技工每100人口物理学产出 +0.5、农夫每100人口社会学产出 +0.5、矿工每100人口工程学产出 +0.5；[星域]技工每100人口物理学产出 +0.25、农夫每100人口社会学产出 +0.25、矿工每100人口工程学产出 +0.25 |
+| 帝国之盾（leader_trait_survivalist） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队]友方领空闪避 +45%、友方领空射速 +45%、友方领空护盾值 +300 |
+| 战术算法（leader_trait_tactical_algorithms） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队/条件]军舰合金维护费 -10%、军舰能量币维护费 +20% |
+| 大监工（leader_trait_taskmaster） | 指挥 · 命定特质 · T1 | 无 | **A**｜[行星]陆军初始经验 +500；[行星/条件]士兵每100人口能量币产出 +0.5、士兵每100人口矿物产出 +0.5、士兵每100人口食物产出 +0.5；[行星/条件]士兵每100人口能量币产出 +0.75、士兵每100人口矿物产出 +0.75；[星域]陆军初始经验 +250；[星域/条件]士兵每100人口能量币产出 +0.25、士兵每100人口矿物产出 +0.25、士兵每100人口食物产出 +0.25；[星域/条件]士兵每100人口能量币产出 +0.375、士兵每100… |
+| 一锤定音（leader_trait_the_last_word） | 科学 · 命定特质 · T1 | 无 | **A**｜[行星]唯物主义意识形态每100人口物理学产出 +0.1、社会学产出 +0.1、工程学产出 +0.1；[星域]唯物主义意识形态每100人口物理学产出 +0.05、社会学产出 +0.05、工程学产出 +0.05 |
+| 帝国掌礼官（leader_trait_totalitarian） | 行政 · 命定特质 · T1 · 思潮:威权 | 无 | **A**｜[内阁]总外交权重 +20%、不计入分治惩罚附庸数 +1、内阁成员月度影响力 +1 |
+| 安宁治理者（leader_trait_tranquil_steward） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星]主流思潮吸引力 +10%；[行星/条件]行星稳定度 +4、岗位凝聚力产出 +10%；[行星/条件]行星犯罪度 -4；[行星/条件]格式塔异常度 -4；[星域]主流思潮吸引力 +5%；[星域/条件]行星稳定度 +4、岗位凝聚力产出 +10%；[星域/条件]行星犯罪度 -2；[星域/条件]格式塔异常度 -2 |
+| 战利品猎人（leader_trait_trophy_hunter） | 指挥 · 命定特质 · T1 | 无 | **A**｜[舰队]对太空兽群伤害 +30%、舰船追踪倍率 +30%、舰船命中倍率 +30% |
+| 真理探求者（leader_trait_truth_seeker） | 科学 · 命定特质 · T1 · 飞升:合成／灵能 | 无 | **S**｜[行星]灵能人口岗位效率 +25%、岗位产出舒适度 +20%、唯心思潮吸引力 +50%；[星域]灵能人口岗位效率 +12.5%、岗位产出舒适度 +10%、唯心思潮吸引力 +25% |
+| 奇恩税（leader_trait_tzrynn_tithe） | 指挥 · 命定特质 · T1 | 无 | **A**｜[陆军]陆军附带伤害 -20%、陆军士气伤害 +10% |
+| 不圣（leader_trait_unholy） | 指挥 · 命定特质 · T1 | 无 | **A**｜[内阁]对合成女王伤害 +15%、对塞塔娜伤害 +15%、对塞塔娜车队伤害 +15%、对塞塔娜哨站伤害 +15% |
+| 不圣教导（leader_trait_unholy_node） | 指挥 · 命定特质 · T1 | 无 | **A**｜[内阁]对合成女王伤害 +15%、对塞塔娜伤害 +15%、对塞塔娜车队伤害 +15%、对塞塔娜哨站伤害 +15% |
+
+#### 2.6 命定特质全表（Lv8 终极抓位与传奇专属）（共 84 项）（续表 3：第 81–84 项／共 84 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 统一行政（leader_trait_unitary_admin） | 行政 · 命定特质 · T1 | 无 | **A**｜[行星/条件]行政官岗位效率 +20%、行政官维护费 -20%；[行星/非格式塔]行星犯罪度 -5；[行星/格式塔]格式塔异常度 -5；[星域/条件]行政官岗位效率 +10%、行政官维护费 -10%；[星域/非格式塔]行星犯罪度 -2.5；[星域/格式塔]格式塔异常度 -2.5 |
+| 城建专家（leader_trait_urbanist） | 行政 · 命定特质 · T1 | 无 | **S**｜[行星]区划帝国规模 -50%、建筑与区划维护费 -50%；[星域]区划帝国规模 -25%、建筑与区划维护费 -25% |
+| 乌托邦理想家（leader_trait_utopian_idealist） | 行政 · 命定特质 · T1 | 无 | **S**｜[行星/条件]人口幸福度 +20%、失业人口自动迁入权重 +50%；[行星/条件]人口幸福度 +20%、人口组装速度 +5%、失业人口自动迁入权重 +20%；[星域/条件]人口幸福度 +10%、失业人口自动迁入权重 +25%；[星域/条件]人口幸福度 +10%、人口组装速度 +2.5%、失业人口自动迁入权重 +10% |
+| 异种编目家（leader_trait_xeno_cataloger） | 科学 · 命定特质 · T1 | 无 | **A**｜科研船勘测速度 +50%、亚光速航速 +50%、异常发现概率 +15% |
+
+#### 2.7 著名英杰专属常规特质与格式塔节点特质（共 24 项）
+
+> 包含 `paragon` 稀有度常驻特质与 `gestalt_trait_*` 格式塔节点专属特质。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 碰触虚境的海军子个体（gestalt_trait_commander_mind_wipe_01） | 指挥 · 常规 · T1 | 无 | **B**｜[舰队]舰船闪避倍率 +20%、舰船追踪倍率 +20%、舰船维护费 +20% |
+| 碰触虚境的海军子个体（gestalt_trait_commander_mind_wipe_02） | 指挥 · 常规 · T2 | 无 | **A**｜[舰队]舰船射速 +10%、舰船武器射程 +10%、舰船维护费 +10% |
+| 碰触虚境的攻击子个体（gestalt_trait_general_mind_wipe_01） | 指挥 · 常规 · T1 | 无 | **C**｜[陆军]陆军伤害 +25%、陆军附带伤害 +10%、陆军士气 -0.1 |
+| 碰触虚境的攻击子个体（gestalt_trait_general_mind_wipe_02） | 指挥 · 常规 · T2 | 无 | **C**｜[陆军]陆军撤退几率 +20%、陆军士气 +0.1、陆军维护费 +15% |
+| 碰触虚境的指挥子个体（gestalt_trait_ruler_mind_wipe_01） | 指挥／行政／科学 · 常规 · T1 | 无 | **A**｜[内阁]建筑与区划造价 -15%、总帝国规模 +10% |
+| 碰触虚境的指挥子个体（gestalt_trait_ruler_mind_wipe_02） | 指挥／行政／科学 · 常规 · T2 | 无 | **A**｜[内阁]舰船武器伤害 +15%、陆军伤害 +15%、总帝国规模 +10% |
+| 碰触虚境的研究子个体（gestalt_trait_scientist_mind_wipe_02） | 科学 · 常规 · T2 | 无 | **B**｜科研船勘测速度 -25%、考古挖掘速度 +20%、考古掷骰线索加值 +1 |
+| 黄金世代（leader_trait_golden_generation） | 指挥／科学／行政 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]领袖有效技能等级 +3；[自身/条件]领袖维护费 +10%、物种领袖经验获取 -10%；[自身/条件]物种领袖经验获取 +25%、领袖维护费 +25%；[自身/条件]物种领袖经验获取 -10%；[自身/条件]物种领袖经验获取 +10% |
+| 纳米机器个体（leader_trait_governor_gray） | 行政 · 常规 · T1 | 英杰专属 | **A**｜[行星]行星建筑造价 -40%、行星建造速度 +40%、岗位能量币产出 +15%；[行星/非游牧]岗位矿物产出 +15%、清除障碍花费 -40%、清除障碍速度 +40%；[行星/游牧]方舟采集资源产出 +7.5%；[星域]行星建筑造价 -20%、行星建造速度 +20%、岗位能量币产出 +7.5%；[星域/非游牧]岗位矿物产出 +7.5%、清除障碍花费 -20%、清除障碍速度 +20% |
+| 灵能交流（leader_trait_governor_psionic_communion） | 行政 · 常规 · T1 | 英杰专属 | **A**｜[行星]行星稳定度 +5；[星域]行星稳定度 +2 |
+| 时间永驻（leader_trait_intemporal） | 指挥／科学／行政 · 常规 · T1 | 英杰专属 | **A**｜这位领袖不受时间流逝的影响，不会因衰老而去世。 |
+| 远祖流传（leader_trait_legendary_ancestors_knowledge） | 行政／指挥／科学 · 常规 · T1 | 英杰专属 | **A**｜亚光速航速 +25%、舰队失踪返航时间 -50%、考古挖掘速度 +75%；[行星/条件]专家阶层产出 +20%、岗位维护费 -10%、档案管理员岗位 +400；[星域/条件]专家阶层产出 +10%、岗位维护费 -5%、档案管理员岗位 +200；[舰队/条件]舰队失踪返航时间 -50%、装甲硬化 +30%、护盾硬化 +30%；[陆军/条件]陆军士气 +1.5、陆军生命值 +0.75、陆军附带伤害 -85%；[自身/条件]行星战场宽度 +10、科学官月产物理学 +50；[自身/… |
+| 光耀者（leader_trait_legendary_leader） | 行政／指挥／科学 · 常规 · T1 | 英杰专属 | **A**｜[内阁/条件]行星稳定度 +0.75、岗位凝聚力产出 +1.5%；[自身/条件]领袖寿命 +60；[自身/条件]物种领袖经验获取 -200%、领袖寿命 +300 |
+| 环境改造之核（leader_trait_legendary_terraformation_nucleus_1_bud） | 科学 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]指挥官月产食物 +30；[自身/条件]行政官月产食物 +30；[自身/条件]科学官月产食物 +30 |
+| 环境改造之核（leader_trait_legendary_terraformation_nucleus_2_buds） | 科学 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]指挥官月产食物 +20；[自身/条件]行政官月产食物 +20；[自身/条件]科学官月产食物 +20 |
+| 环境改造之核（leader_trait_legendary_terraformation_nucleus_3_buds） | 科学 · 常规 · T1 | 英杰专属 | **S**｜[自身/条件]指挥官月产食物 +30；[自身/条件]行政官月产食物 +30；[自身/条件]科学官月产食物 +30 |
+| 圣武士（leader_trait_paladin） | 指挥 · 常规 · T1 | 英杰专属 | **A**｜[内阁]舰船伤害减免 +5；[舰队/条件]舰船射速 +2.5%、舰船减伤倍率 +2.5%；[舰队/条件]舰船闪避倍率 +25%、每日护盾再生 +20%；[舰队/条件]舰船武器伤害 +30%、舰船武器射程 +25% |
+| 大可汗（leader_trait_ruler_great_khan） | 科学／行政／指挥 · 常规 · T1 | 英杰专属 | **A**｜[内阁]陆军士气 +1、舰船武器伤害 +10%、不计入分治惩罚附庸数 +5 |
+| 黑貂飞行员（leader_trait_sable_pilot） | 指挥 · 常规 · T1 | 英杰专属 | **A**｜[舰队]超空间充能/星际航速 +300%、超空间充能时间 -100%、亚光速航速 +10%、舰船闪避 +1000% |
+| 装置徒刑（leader_trait_the_apparatus_luminary） | 行政／指挥／科学 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]指挥官维护能量币 +50；[自身/条件]行政官维护能量币 +50；[自身/条件]科学官维护能量币 +50 |
+| 无尽升级（leader_trait_the_cybernetic_luminary） | 行政／指挥／科学 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]指挥官维护能量币 +50；[自身/条件]行政官维护能量币 +50；[自身/条件]科学官维护能量币 +50；[内阁]领袖招募池容量 +1、行政官上限 +1、指挥官上限 +1、科学官上限 +1、领袖维护费 -25%、领袖招募费 +10%、物种领袖经验获取 -10% |
+| 基因完美（leader_trait_the_genetic_luminary） | 行政／指挥／科学 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]指挥官维护食物 +100；[自身/条件]行政官维护食物 +100；[自身/条件]科学官维护食物 +100；[内阁]有机体物种修饰点 +1、有机体物种特质选择 +1、物种改造花费 -10%、逻辑斯蒂人口增长 -15% |
+| 虚境借道者（leader_trait_the_psionic_luminary） | 行政／指挥／科学 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]指挥官维护泽珞 +3；[自身/条件]行政官维护泽珞 +3；[自身/条件]科学官维护泽珞 +3；[内阁]内阁成员月度影响力 +2、主流思潮吸引力 +10%、行星犯罪度 -20、破译等级 +2、加密等级 +2 |
+| 合成觉醒（leader_trait_the_synth_luminary） | 行政／指挥／科学 · 常规 · T1 | 英杰专属 | **A**｜[自身/条件]指挥官维护合金 +25；[自身/条件]行政官维护合金 +25；[自身/条件]科学官维护合金 +25；[内阁]机械人口岗位效率 +15%、思潮转变速度 +25%、月度人口组装 +1、人口幸福度 -15% |
+
+#### 2.8 负面特质全表（共 91 项）
+
+> 领袖超限或老化概率抽取；可用`天赋`传统、`天资过人`基因及内阁议程压制／清除。
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 纸上谈兵（leader_trait_armchair_commander） | 指挥 · 负面 · T1 | 无 | **负**｜[陆军]陆军士气 -0.05、陆军伤害 -5% |
+| 纸上谈兵 II（leader_trait_armchair_commander_2） | 指挥 · 负面 · T2 | 无 | **负**｜[陆军]陆军士气 -0.2、陆军伤害 -20% |
+| 没有前途（leader_trait_arrested_development） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身]物种领袖经验获取 -25% |
+| 没有前途 II（leader_trait_arrested_development_2） | 指挥／科学／行政 · 负面 · T2 | 无 | **负**｜[自身]物种领袖经验获取 -75% |
+| 克隆领袖（帝国:帝国克隆体）（leader_trait_backup_clone） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身/条件]领袖寿命倍率 -25%、物种领袖经验获取 -5%；[自身/条件]领袖维护费 -25%；[自身]领袖有效技能等级 -1 |
+| 克隆领袖 II（leader_trait_backup_clone_2） | 指挥／科学／行政 · 负面 · T2 | 无 | **负**｜[自身/条件]领袖有效技能等级 -1、领袖寿命倍率 -25%、物种领袖经验获取 -5%；[自身/条件]领袖维护费 -25% |
+| 克隆领袖 III（leader_trait_backup_clone_3） | 指挥／科学／行政 · 负面 · T3 | 无 | **负**｜[自身/条件]领袖有效技能等级 -1、领袖寿命倍率 -25%、物种领袖经验获取 -5%；[自身/条件]领袖维护费 -25% |
+| 黑光盲症（leader_trait_black_light_blinded） | 科学 · 负面 · T1 | 无 | **负**｜科研船勘测速度 -50%、星界裂隙探索速度 -50%、裂隙探索线索加值 -2、考古挖掘速度 -50%、考古掷骰线索加值 -2 |
+| 失明（leader_trait_blinded） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜科研船勘测速度 -100%、考古挖掘速度 -100%、星界裂隙探索速度 -100%；[内阁]帝国凝聚力产出 +100%、内阁议程推进速度 -10% |
+| 官僚主义（leader_trait_bureaucratic） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁]人口帝国规模 +5% |
+| 官僚主义 II（leader_trait_bureaucratic_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁]人口帝国规模 +15% |
+| 贪婪腐败（leader_trait_corrupt） | 指挥／行政／科学 · 负面 · T1 | 无 | **负**｜[行星/非格式塔]行星犯罪度 +10；[行星/格式塔]格式塔异常度 +10；[星域/非格式塔]行星犯罪度 +5；[星域/格式塔]格式塔异常度 +5 |
+| 贪婪腐败 II（leader_trait_corrupt_2） | 指挥／行政／科学 · 负面 · T2 | 无 | **负**｜[行星/非格式塔]行星犯罪度 +30；[行星/格式塔]格式塔异常度 +30；[星域/非格式塔]行星犯罪度 +15；[星域/格式塔]格式塔异常度 +15 |
+| 岩居兽受害者（leader_trait_cutholoid_victim） | 科学 · 负面 · T1 | 无 | **负**｜[自身]领袖寿命倍率 -20%；[内阁/非格式塔]生物学研究速度 +20% |
+| 设备杀手（leader_trait_destructive） | 科学／行政／指挥 · 负面 · T1 | 无 | **负**｜[自身/条件]指挥官维护合金 +5；[自身/条件]行政官维护合金 +5；[自身/条件]科学官维护合金 +5 |
+| 设备杀手 II（leader_trait_destructive_2） | 科学／行政／指挥 · 负面 · T2 | 无 | **负**｜[自身/条件]指挥官维护合金 +10；[自身/条件]行政官维护合金 +10；[自身/条件]科学官维护合金 +10 |
+| 理想幻灭（leader_trait_disillusioned） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身/条件]物种领袖经验获取 -10%；[自身/条件]物种领袖经验获取 -20%；[自身/条件]物种领袖经验获取 -30%、领袖最大负面特质数 +1 |
+| 纪律涣散（leader_trait_disorganized） | 指挥 · 负面 · T1 | 无 | **负**｜[陆军]陆军维护费 +40% |
+| 纪律涣散 II（leader_trait_disorganized_2） | 指挥 · 负面 · T2 | 无 | **负**｜[陆军]陆军维护费 +100% |
+| 异议者（leader_trait_dissident） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[行星]行星稳定度 -10；[星域]行星稳定度 -5；[内阁/条件]内阁议程推进速度 -10% |
+| 贪赃枉法（leader_trait_embezzler） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁]帝国能量币产出 -5% |
+| 贪赃枉法 II（leader_trait_embezzler_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁]帝国能量币产出 -10% |
+| 贪得无厌（leader_trait_excessive） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[自身/条件]指挥官维护消费品 +5；[自身/条件]行政官维护消费品 +5；[自身/条件]科学官维护消费品 +5 |
+| 贪得无厌 II（leader_trait_excessive_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[自身/条件]指挥官维护消费品 +10；[自身/条件]行政官维护消费品 +10；[自身/条件]科学官维护消费品 +10 |
+| 不可靠（leader_trait_fallible） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身]领袖最大负面特质数 +1 |
+| 不可靠 II（leader_trait_fallible_2） | 指挥／科学／行政 · 负面 · T2 | 无 | **负**｜[自身]领袖最大负面特质数 +3 |
+| 听风是雨（leader_trait_gullible） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁]加密等级 -1 |
+| 听风是雨 II（leader_trait_gullible_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁]加密等级 -2 |
+| 义体傀儡（leader_trait_hacked） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身]领袖维护费 +20%、物种领袖经验获取 -20%、领袖最大负面特质数 +2 |
+| 冬眠中（leader_trait_hibernating） | 科学 · 负面 · T1 | 无 | **负**｜异常研究速度 -10%、考古挖掘速度 -10%；星界裂隙探索速度 -10%；[自身]领袖寿命 +15、领袖维护费 -50% |
+| 内幕交易（leader_trait_insider_trading） | 指挥／行政／科学 · 负面 · T1 | 无 | **负**｜[行星/非格式塔]岗位贸易产值 -10%；[行星/格式塔]岗位全产出 -5%；[星域/非格式塔]岗位贸易产值 -5%；[星域/格式塔]岗位全产出 -2.5% |
+| 内幕交易 II（leader_trait_insider_trading_2） | 指挥／行政／科学 · 负面 · T2 | 无 | **负**｜[行星/非格式塔]岗位贸易产值 -25%；[行星/格式塔]岗位全产出 -10%；[星域/非格式塔]岗位贸易产值 -12.5%；[星域/格式塔]岗位全产出 -5% |
+| 心胸狭隘（leader_trait_intolerant） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁]信任度上限 -10 |
+| 心胸狭隘 II（leader_trait_intolerant_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁]信任度上限 -30 |
+| 友善（leader_trait_irenic） | 行政 · 负面 · T1 | 无 | **负**｜[内阁]造船厂建舰速度 -10%、造船厂建舰造价 +5% |
+| 友善 II（leader_trait_irenic_2） | 行政 · 负面 · T2 | 无 | **负**｜[内阁]造船厂建舰速度 -25%、造船厂建舰造价 +10% |
+| 纸醉金迷（leader_trait_lavish_lifestyle） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[自身/条件]指挥官维护能量币 +10；[自身/条件]行政官维护能量币 +10；[自身/条件]科学官维护能量币 +10 |
+| 纸醉金迷 II（leader_trait_lavish_lifestyle_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[自身/条件]指挥官维护能量币 +20；[自身/条件]行政官维护能量币 +20；[自身/条件]科学官维护能量币 +20 |
+| 法外之徒（leader_trait_lawless） | 指挥／行政／科学 · 负面 · T1 | 无 | **负**｜[行星/非格式塔]行星犯罪度 +10；[行星/格式塔]格式塔异常度 +10；[星域/非格式塔]行星犯罪度 +5；[星域/格式塔]格式塔异常度 +5 |
+| 法外之徒 II（leader_trait_lawless_2） | 指挥／行政／科学 · 负面 · T2 | 无 | **负**｜[行星/非格式塔]行星犯罪度 +30；[行星/格式塔]格式塔异常度 +30；[星域/非格式塔]行星犯罪度 +15；[星域/格式塔]格式塔异常度 +15 |
+
+#### 2.8 负面特质全表（共 91 项）（续表 2：第 41–80 项／共 91 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 懒散怠惰（leader_trait_lethargic） | 指挥 · 负面 · T1 | 无 | **负**｜[舰队]舰船闪避倍率 -5%、亚光速航速 -5%、舰船维护费 -2.5% |
+| 懒散怠惰 II（leader_trait_lethargic_2） | 指挥 · 负面 · T2 | 无 | **负**｜[舰队]舰船闪避倍率 -15%、亚光速航速 -15%、舰船维护费 -5% |
+| 伤残（leader_trait_maimed） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身]领袖寿命 -40 |
+| 郁郁寡欢（leader_trait_melancholic） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身]物种领袖经验获取 -10%；[自身/条件]领袖寿命 -10；[自身/条件]领袖维护费 +15% |
+| 郁郁寡欢 II（leader_trait_melancholic_2） | 指挥／科学／行政 · 负面 · T2 | 无 | **负**｜[自身]物种领袖经验获取 -20%；[自身/条件]领袖寿命 -20；[自身/条件]领袖维护费 +30% |
+| 微操大师（leader_trait_micromanager） | 指挥 · 负面 · T1 | 无 | **负**｜[舰队]舰船维护费 +10% |
+| 微操大师 II（leader_trait_micromanager_2） | 指挥 · 负面 · T2 | 无 | **负**｜[舰队]舰船维护费 +30% |
+| 视野狭隘（leader_trait_narrow_minded） | 科学 · 负面 · T1 | 无 | **负**｜[内阁]全系研究速度 -5% |
+| 视野狭隘 II（leader_trait_narrow_minded_2） | 科学 · 负面 · T2 | 无 | **负**｜[内阁]全系研究速度 -5%、科技备选数量 -1 |
+| 神经质（leader_trait_nervous） | 指挥 · 负面 · T1 | 无 | **负**｜[舰队]舰船射速 -5%、舰船脱离战斗几率 +5% |
+| 神经质 II（leader_trait_nervous_2） | 指挥 · 负面 · T2 | 无 | **负**｜[舰队]舰船射速 -15%、舰船脱离战斗几率 +15% |
+| 神经过敏（leader_trait_neurotic） | 科学 · 负面 · T1 | 无 | **负**｜科研船勘测速度 -5%、异常研究速度 -5% |
+| 神经过敏 II（leader_trait_neurotic_2） | 科学 · 负面 · T2 | 无 | **负**｜科研船勘测速度 -20%、异常研究速度 -20% |
+| 尖塔的诅咒（leader_trait_obelisk_curse） | 科学 · 负面 · T1 | 无 | **负**｜[内阁]帝国能量币产出 +10% |
+| 固执己见（leader_trait_opinionated） | 科学 · 负面 · T1 | 无 | **负**｜[行星]岗位物理学产出 -5%、岗位社会学产出 -5%、岗位工程学产出 -5%；[星域]岗位物理学产出 -2.5%、岗位社会学产出 -2.5%、岗位工程学产出 -2.5% |
+| 固执己见 II（leader_trait_opinionated_2） | 科学 · 负面 · T2 | 无 | **负**｜[行星]岗位物理学产出 -7.5%、岗位社会学产出 -7.5%、岗位工程学产出 -7.5%；[星域]岗位物理学产出 -3.8%、岗位社会学产出 -3.8%、岗位工程学产出 -3.8% |
+| 偏执（leader_trait_paranoid） | 科学 · 负面 · T1 | 无 | **负**｜[内阁]全系研究速度 -5% |
+| 偏执 II（leader_trait_paranoid_2） | 科学 · 负面 · T2 | 无 | **负**｜[内阁]全系研究速度 -10% |
+| 部分被消化（leader_trait_partially_digested） | 科学 · 负面 · T1 | 无 | **负**｜[自身]领袖寿命倍率 -20%；[内阁/非格式塔]生物学研究速度 +20% |
+| 消极被动（leader_trait_passive） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁]内阁议程推进速度 -10% |
+| 消极被动 II（leader_trait_passive_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁]内阁议程推进速度 -20% |
+| 污染者（leader_trait_polluter） | 指挥／行政／科学 · 负面 · T1 · 思潮:唯物 | 无 | **负**｜[行星/条件]逻辑斯蒂人口增长 -5%；[行星/条件]人口组装速度 -5%；[星域/条件]逻辑斯蒂人口增长 -2.5%；[星域/条件]人口组装速度 -2.5% |
+| 污染者 II（leader_trait_polluter_2） | 指挥／行政／科学 · 负面 · T2 | 无 | **负**｜[行星/条件]逻辑斯蒂人口增长 -15%；[行星/条件]人口组装速度 -15%；[星域/条件]逻辑斯蒂人口增长 -7.5%；[星域/条件]人口组装速度 -7.5% |
+| 拖延症（leader_trait_procrastinator） | 指挥／行政／科学 · 负面 · T1 | 无 | **负**｜[行星]行星建造速度 -10%；[星域]行星建造速度 -5% |
+| 拖延症 II（leader_trait_procrastinator_2） | 指挥／行政／科学 · 负面 · T2 | 无 | **负**｜[行星]行星建造速度 -30%；[星域]行星建造速度 -15% |
+| 挥霍（leader_trait_profligate） | 指挥／行政／科学 · 负面 · T1 | 无 | **负**｜[行星/非格式塔]jobs消费品维护 +10%；[行星/格式塔]格式塔舒适度消耗 +10%；[星域/非格式塔]jobs消费品维护 +5%；[星域/格式塔]格式塔舒适度消耗 +5% |
+| 挥霍 II（leader_trait_profligate_2） | 指挥／行政／科学 · 负面 · T2 | 无 | **负**｜[行星/非格式塔]jobs消费品维护 +25%；[行星/格式塔]格式塔舒适度消耗 +25%；[星域/非格式塔]jobs消费品维护 +12.5%；[星域/格式塔]格式塔舒适度消耗 +12.5% |
+| 不计后果（leader_trait_reckless） | 指挥 · 负面 · T1 | 无 | **负**｜[舰队]舰船脱离战斗几率 -20% |
+| 不计后果 II（leader_trait_reckless_2） | 指挥 · 负面 · T2 | 无 | **负**｜[舰队]舰船脱离战斗几率 -60% |
+| 深藏功名（leader_trait_reclusive） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁]总外交权重 -5% |
+| 深藏功名 II（leader_trait_reclusive_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁]总外交权重 -15% |
+| 残忍（leader_trait_sadistic） | 指挥／行政／科学 · 负面 · T1 · 思潮:军国／和平 | 无 | **负**｜[行星]行星稳定度 -5；[星域]行星稳定度 -2.5 |
+| 残忍 II（leader_trait_sadistic_2） | 指挥／行政／科学 · 负面 · T2 | 无 | **负**｜[行星]行星稳定度 -10；[星域]行星稳定度 -5 |
+| 粗心大意（leader_trait_slipshod） | 指挥 · 负面 · T1 | 无 | **负**｜[舰队]舰船装甲倍率 -10%、舰船护盾倍率 -10% |
+| 粗心大意 II（leader_trait_slipshod_2） | 指挥 · 负面 · T2 | 无 | **负**｜[舰队]舰船装甲倍率 -20%、舰船护盾倍率 -20% |
+| 懒散怠惰（leader_trait_slothful） | 指挥 · 负面 · T1 | 无 | **负**｜[陆军]陆军生命值 -0.1 |
+| 懒散怠惰 II（leader_trait_slothful_2） | 指挥 · 负面 · T2 | 无 | **负**｜[陆军]陆军生命值 -0.3 |
+| 顽固（leader_trait_stubborn） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身]物种领袖经验获取 -10% |
+| 顽固 II（leader_trait_stubborn_2） | 指挥／科学／行政 · 负面 · T2 | 无 | **负**｜[自身]领袖升级特质备选数 -1、物种领袖经验获取 -20% |
+| 药物依赖（leader_trait_substance_abuser） | 指挥／科学／行政 · 负面 · T1 | 无 | **负**｜[自身]领袖寿命 -10；[自身/条件]领袖有效技能等级 +3 |
+
+#### 2.8 负面特质全表（共 91 项）（续表 3：第 81–91 项／共 91 项）
+
+| 官方特质名与脚本 ID | 职业与阶层定位 | 前置／限定 | 评级与精确效果 |
+| --- | --- | --- | --- |
+| 药物依赖 II（leader_trait_substance_abuser_2） | 指挥／科学／行政 · 负面 · T2 | 无 | **负**｜[自身]领袖寿命 -30；[自身/条件]领袖有效技能等级 +3 |
+| 精神创伤（leader_trait_traumatized） | 科学 · 负面 · T1 | 无 | **负**｜异常研究速度 -10%、考古挖掘速度 -30%；星界裂隙探索速度 -30% |
+| 精神创伤 II（leader_trait_traumatized_2） | 科学 · 负面 · T2 | 无 | **负**｜异常研究速度 -20%、考古挖掘速度 -100%；星界裂隙探索速度 -100% |
+| 飞扬跋扈（leader_trait_tyrannical） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁/非格式塔]人口幸福度 -5%；[内阁/格式塔]格式塔舒适度倍率 -5% |
+| 飞扬跋扈 II（leader_trait_tyrannical_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁/非格式塔]人口幸福度 -10%；[内阁/格式塔]格式塔舒适度倍率 -10% |
+| 赏罚无方（leader_trait_uninspiring） | 指挥 · 负面 · T1 | 无 | **负**｜[陆军]陆军士气 -0.15 |
+| 赏罚无方 II（leader_trait_uninspiring_2） | 指挥 · 负面 · T2 | 无 | **负**｜[陆军]陆军士气 -0.4 |
+| 草菅人命（leader_trait_victory_or_death） | 指挥 · 负面 · T1 · 思潮:和平 | 无 | **负**｜[陆军]陆军撤退几率 -30% |
+| 草菅人命 II（leader_trait_victory_or_death_2） | 指挥 · 负面 · T2 | 无 | **负**｜[陆军]陆军撤退几率 -90% |
+| 喜怒无常（leader_trait_volatile） | 行政／科学／指挥 · 负面 · T1 | 无 | **负**｜[内阁]帝国凝聚力产出 -5% |
+| 喜怒无常 II（leader_trait_volatile_2） | 行政／科学／指挥 · 负面 · T2 | 无 | **负**｜[内阁]帝国凝聚力产出 -10% |
+
+---
+
+### 三、全 `189` 个内阁席位与全 `110` 项内阁议程完整图鉴
+
+#### 3.1 内阁席位与议程底层公式
+
+- **席位与缺席重罚**：常规帝国开局为统治者 + `3` 大部长（`国防部长`、`首席科研官`、`国务卿`；《与世隔绝》与《狂热净化者》以国策席位替代国务卿）；`扩大内阁`议程可解锁第 4 席位，**第 5 席位在 4.6 硬性绑定社会学科技《星系管理》（`tech_galactic_administration`）**。三大基础部长席位空缺将各自扣减 **`-25%` 海军容量、`-25%` 研究速度、`-25%` 外交权重**。
+- **议程推进速度公式**：每名内阁成员每月基础贡献 **`10 + 0.5 × 技能等级`** 点议程进度；内阁合法性（`Legitimacy`）在 `0% → 100%` 区间提供 **`-50% → +25%`** 议程速度修正；标准基础花费 **`7,000`**（飞升科技议程半价 **`3,500`**），受[帝国规模](<#10 · 底层演算法与全数值公式手册>)惩罚 **`+0.1%／点`**（超过基础规模后），同议程冷却 **`10,800` 天（`30` 年）**，完成效果持续 **`3,600` 天（`10` 年）**。
+
+#### 3.2 全 `189` 个内阁席位完整图鉴
+
+| 内阁席位名与脚本 ID | 解锁国策／政体／来源 | 允许职业 | 每级技能加成与特殊机制 |
+| --- | --- | --- | --- |
+| 农业长老（councilor_agrarian_idyll） | 田园牧歌 `civic_agrarian_idyll` | 指挥官、行政官 | 每级：农夫产出 +5% |
+| 远古科技秘藏（councilor_ancient_caches_of_technology） | 失落／远古科技特殊国策专属 | 科学官 | 每级：舰船武器伤害 +5% |
+| 海事部长（councilor_anglers） | 渔夫 `civic_anglers` | 行政官 | 每级：农夫食物产出 +2%、工匠消费品产出 +2% |
+| 男总管事（councilor_aristocratic_elite） | 贵族精英 `civic_aristocratic_elite` | 指挥官、科学官、行政官 | 每级：统治阶层产出 +2% |
+| 飞升部长（councilor_ascensionists） | 飞升主义 `civic_ascensionists` | 行政官 | 每级：帝国凝聚力产出 +2% |
+| 资产安全经理（councilor_asset_security_manager） | 资产保护专家 `civic_corporate_hired_guns` | 指挥官、行政官 | 每级：军舰维护费 -0.8% |
+| 首席预测专家（councilor_astrometeorology） | 星际气象研究 `civic_astrometeorology` | 科学官 | 每级：产出的资源 +2% |
+| 首席预测官（councilor_astrometeorology_megacorp） | 气象开发 `civic_astrometeorology_megacorp` | 科学官 | 每级：产出的资源 +2% |
+| 植入体总监（councilor_augmentation_bazaars） | 强化改造集市 `civic_augmentation_bazaars` | 行政官、科学官 | 每级：商人产出 +1% |
+| 掠夺策划者（councilor_barbaric_despoilers） | 野蛮掠夺者 `civic_barbaric_despoilers` | 指挥官 | 每级：轨道轰炸伤害 +2% |
+| 自由卫士（councilor_beacon_of_liberty） | 自由灯塔 `civic_beacon_of_liberty` | 指挥官 | 每级：平等思潮吸引力 +8% |
+| 驯兽领主（councilor_beastmasters） | 万兽之王 `civic_beastmasters` | 指挥官、科学官 | 每级：太空兽群亚光速航速 +2%、太空兽群舰船伤害 +3% |
+| 品牌经理（councilor_brand_loyalty） | 品牌忠诚 `civic_brand_loyalty` | 行政官 | 每级：分部价值 +2% |
+| 行政协调官（councilor_byzantine_bureaucracy） | 拜占庭式官僚 `civic_byzantine_bureaucracy` | 行政官 | 每级：行政官维护费 -2% |
+| 首席催化师（councilor_catalytic_processing） | 催化加工 `civic_catalytic_processing` | 科学官 | 每级：冶金师产出 +2% |
+| 天谕灵媒（councilor_chief_medium） | 迷信者 `civic_superstitious_beliefs` | 指挥官、科学官、行政官 | 每级：行政官维护费 -3.1%、内阁议程推进速度 +1.3%、循环负面效应倍率 -13%；官僚的维护费：-3.13% —内阁议程速度：+1.3% —负面轮回效果：-13% |
+| 虚语者（councilor_chosen） | 天选 `civic_chosen` | 行政官 | 每级：行政官产出 +1% |
+| 大传道士（councilor_chosen_corporate） | 天选主管 `civic_corporate_chosen` | 行政官 | 每级：行政官产出 +1% |
+| 首席征兵官（councilor_citizen_service） | 公民兵役 `civic_citizen_service` | 指挥官 | 每级：陆军初始经验 +25、陆军维护费 -1.5% |
+| 向导大师（councilor_civic_guided_sapience） | 创世向导 `civic_guided_sapience` | 科学官、行政官 | 每级：生物学研究速度 +5% |
+| 向导总监（councilor_civic_guided_sapience_corperate） | 星间创世科技 `civic_corporate_guided_sapience` | 科学官、行政官 | 每级：生物学研究速度 +5% |
+| 首席城市规划师（councilor_civic_megacity_architects） | 巨型城市建筑师 `civic_megacity_architects` | 行政官、科学官 | 每级：理想城建造花费 -4%、区划维护费 -4% |
+| 天际线设计师（councilor_civic_megacity_architects_corporate） | 巨城实业 `civic_megacity_architects_corporate` | 行政官、科学官 | 每级：理想城建造花费 -4%、区划维护费 -4% |
+| 大上师（councilor_civic_path_of_the_self） | 自我之道 `civic_path_of_the_self` | 行政官 | 每级：人口维护费 -2%；灵性修炼 局势速度：+3% —人口维护费：-2% |
+| 资深开悟战略家（councilor_civic_path_of_the_self_corporate） | 神圣解决方案 `civic_path_of_the_self_corporate` | 行政官 | 每级：人口维护费 -2%；灵性修炼 局势速度：+3% —人口维护费：-2% |
+| 首席调停官（councilor_civic_social_concord） | 社会共同体 `civic_social_concord` | 行政官 | 每级：星基升级造价 -2%、改善关系效率 +4% |
+| 首席谈判官（councilor_civic_social_concord_corporate） | 和平网络 `civic_social_concord_corporate` | 行政官 | 每级：星基升级造价 -2%、改善关系效率 +4% |
+| 人事总长（councilor_civic_warmongers） | 战争贩子 `civic_warmongers` | 行政官、指挥官 | 每级：士兵的岗位效率 +2% |
+| 后勤主管（councilor_civic_warmongers_corporate） | 战争董事会 `civic_warmongers_corporate` | 行政官、指挥官 | 每级：[帝国/条件]士兵每100人口贸易产出 +0.2 |
+| 首席海事官（councilor_corporate_anglers） | 网捕作业 `civic_corporate_anglers` | 行政官 | 每级：农夫贸易产出 +2%、工匠贸易产出 +2% |
+| 首席飞升官（councilor_corporate_ascensionists） | 超宇企业 `civic_corporate_ascensionists` | 行政官 | 每级：帝国凝聚力产出 +2% |
+| 首席牧场主（councilor_corporate_beastmasters） | 太空牧场 `civic_corporate_beastmasters` | 行政官、科学官 | 每级：太空兽群成长速率 +2%、太空兽群宰杀收益 +3% |
+| 首席催化官（councilor_corporate_catalytic_processing） | 催化回收 `civic_corporate_catalytic_processing` | 科学官 | 每级：jobs食物维护 -2% |
+| 工匠大师（councilor_corporate_crafters） | 巧手公司 `civic_corporate_crafters` | 行政官 | 每级：舰船装甲倍率 +1% |
+| 理念仲裁官（councilor_corporate_crowdsourcing） | 分布式研发 `civic_corporate_crowdsourcing` | 科学官 | 每级：派系凝聚力产出 +4%、主流思潮吸引力 -1% |
+| 首席休眠官（councilor_corporate_deep_sleep） | 冻结资产 `civic_corporate_deep_sleep` | 行政官、科学官 | 每级：人口维护费 -1.5% |
+| 首席商贸官（councilor_corporate_dominion） | 企业国度 `civic_corporate_dominion` | 行政官 | 每级提供对应岗位／思潮基础增益 |
+| 首席策展官（councilor_corporate_galactic_curators） | 文物专长 `civic_corporate_galactic_curators` | 行政官、科学官 | 每级：的岗位效率 +1% |
+| 序列掮客（councilor_corporate_genetic_identification） | 测序安全 `civic_corporate_genetic_identification` | 科学官、行政官、指挥官 | 每级：生物学研究速度 +2%、行政官维护费 -1.5% |
+| 首席密藏猎手（councilor_corporate_head_treasure_hunter） | 特殊／城邦／飞升席位 | 科学官、指挥官 | 每级：宝藏奖励倍率 +10%、珍宝馆馆长珍宝馆馆长产出 +5%、月度基础能量币 +5 |
+
+#### 3.2 全 `189` 个内阁席位完整图鉴（续表 2：第 41–80 项／共 189 项）
+
+| 内阁席位名与脚本 ID | 解锁国策／政体／来源 | 允许职业 | 每级技能加成与特殊机制 |
+| --- | --- | --- | --- |
+| 首席士气官（councilor_corporate_hedonism） | 企业享乐主义 `civic_corporate_hedonism` | 指挥官、科学官、行政官 | 每级：的岗位效率 +1% |
+| 模拟机构官员（councilor_corporate_imbuement_officer） | 生物金属集团 `civic_corporate_galvanic_symbiosis` | 行政官、科学官 | 每级：岗位物理学产出 +1%、岗位工程学产出 +1% |
+| 首席海事官（councilor_corporate_machine_anglers） | 海事机器人 `civic_corporate_machine_anglers` | 行政官 | 每级：农夫贸易产出 +2%、工匠贸易产出 +2% |
+| 首席提炼官（councilor_corporate_relentless_industrialists） | 股份价值 `civic_corporate_relentless_industrialists` | 指挥官、行政官 | 每级：矿工矿物产出 +2% |
+| 大清道夫（councilor_corporate_scavengers） | 整修部门 `civic_corporate_scavengers` | 指挥官、科学官 | 每级：打捞残骸几率 +1% |
+| 轮值探险官（councilor_corporate_star_seekers） | 星际探险有限公司 `civic_corporate_star_seekers` | 科学官、指挥官 | 每级：科研船勘测速度 +2%、亚光速航速 +1.5% |
+| 首席热能工程师（councilor_corporate_thermal_engineer） | 行星建筑师 `civic_corporate_world_forgers` | 行政官、科学官 | 每级：工业技术研究速度 +2%、热工导师维护费 -2% |
+| 诱变美学家（councilor_corporate_toxic_baths） | 诱变奢享 `civic_corporate_toxic_baths` | 科学官、行政官 | 来自建筑诱变水疗中心的水疗护工岗位：+20 药物依赖产生额外效果： —建筑诱变水疗中心提供的水疗护工岗位：+10 |
+| 终端监视者（councilor_corporate_toxic_baths_individual_machine） | 奢华润滑池 `civic_corporate_toxic_baths_individual_machine` | 科学官、行政官 | 来自建筑超润滑洗槽的水疗护工岗位：+20 药物依赖产生额外效果： —建筑超润滑洗槽提供的水疗护工岗位：+10 |
+| 雇佣委员长（councilor_corvee_system） | 徭役制 `civic_corvee_system` | 指挥官 | 每级：劳工阶层产出 +2% |
+| 工匠大师（councilor_crafters） | 能工巧匠 `civic_crafters` | 行政官 | 每级：舰船装甲倍率 +1% |
+| 罪企代理官（councilor_criminal_heritage） | 罪犯世家 `civic_criminal_heritage` | 指挥官 | 每100犯罪率罪犯从分部产出的贸易额：+0.25 |
+| 创新协调官（councilor_crowdsourcing） | 众源创新 `civic_crowdsourcing` | 科学官 | 每级：派系凝聚力产出 +4%、主流思潮吸引力 -1% |
+| 大指挥官（councilor_crusader_spirit） | 十字军之魂 `civic_crusader_spirit` | 指挥官 | 每级：舰船射速 +1%、陆军伤害 +2% |
+| 私掠收购官（councilor_crusader_spirit_corporate） | 私掠许可 `civic_crusader_spirit_corporate` | 指挥官 | 每级：舰船射速 +1% |
+| 策展人档案员（councilor_curator_archivist） | 特殊／城邦／飞升席位 | 科学官 | 每级：研究员岗位效率 +2%；研究岗位的岗位效率：+2% |
+| 首席发言人（councilor_cutthroat_politics） | 面具帝国 `civic_cutthroat_politics` | 行政官 | 每级：派系凝聚力产出 +3% |
+| 暗影织匠（councilor_dark_consortium） | 暗之联盟 `civic_dark_consortium` | 行政官、科学官 | 每级：暗物质研究站产出 +20% |
+| 暗影协调者（councilor_dark_consortium_corporate） | 暗影公司 `civic_corporate_dark_consortium` | 行政官、科学官 | 每级：暗物质研究站产出 +20% |
+| 死亡先知（councilor_death_cult） | 死亡教团 `civic_death_cult` | 行政官 | 祭献法令效果：+2% |
+| 首席处刑官（councilor_death_cult_corporate） | 死亡教企 `civic_death_cult_corporate` | 行政官 | 祭献法令效果：+2% |
+| 冷冻学主管（councilor_deep_sleep） | 深度睡眠 `civic_deep_sleep` | 行政官、科学官 | 每级：领袖寿命 +2 |
+| 国防部长（councilor_defense） | 三大基础部长席位（缺席扣 25%） | 指挥官 | 每级：舰船维护费 -2%、陆军维护费 -2%、恒星基地维护费 -2% |
+| 战术指挥官（councilor_defense_nomadic） | 三大基础部长席位（缺席扣 25%） | 指挥官 | 每级：舰船维护费 -2%、陆军维护费 -2%、亚光速航速 +2% |
+| 继业者（大可汗继承国席位）（councilor_diadochi） | 大可汗死后继业者帝国专属 | 指挥官 | 每级：厌战度增长 -2.5%、宣称影响力花费 -2.5% |
+| 星界大臣（councilor_dimensional_worship） | 维度崇拜 `civic_dimensional_worship` | 行政官、科学官 | 每级：星界丝缕产出 +2% |
+| 星界大臣（councilor_dimensional_worship_corporate） | 维度企业 `civic_corporate_dimensional_worship` | 行政官、科学官 | 每级：星界丝缕产出 +2% |
+| 首席大使（councilor_diplomatic_corps） | 外交使团 `civic_diplomatic_corps` | 行政官 | 每级：信任度上限 +5 |
+| 舰队总司令（councilor_distinguished_admiralty） | 卓越海军 `civic_distinguished_admiralty` | 指挥官 | 每级：舰船初始经验 +50、海军容量倍率 +1% |
+| 总监察长（councilor_dystopian_society） | 压迫性独裁 `civic_dystopian_society` | 行政官、指挥官 | 每级：幸福度 +1%、的岗位效率 +1% |
+| 探索部长（councilor_eager_explorers） | 渴求的探险家 `civic_eager_explorers` | 科学官 | 每级：异常研究速度 +5%、考古挖掘速度 +5%、跃迁引擎距离 +3% |
+| 官僚主管（councilor_efficient_bureaucracy） | 高效吏治 `civic_efficient_bureaucracy` | 行政官 | 每级：行政官产出 +2% |
+| 贸易联络人（councilor_enclave_trader） | 特殊／城邦／飞升席位 | 行政官 | 每级：帝国贸易产出 +2%、星系市场交易税率 -1% |
+| 能量策展人（councilor_energy_curator） | 饮熵者 `civic_entropy_drinkers` | 指挥官、科学官、行政官 | 每级：物种领袖经验获取 +3% |
+| 首席塑星师（councilor_environmental_architects） | 行星塑造师 `civic_environmental_architects` | 科学官 | 每级：清除障碍花费 -2%、劳工阶层产出 +1% |
+| 首席地景官（councilor_environmental_architects_megacorp） | 地质工程公司 `civic_environmental_architects_megacorp` | 科学官 | 每级：清除障碍花费 -2%、劳工阶层产出 +1% |
+| 首席守望者（councilor_environmentalist） | 环保主义者 `civic_environmentalist` | 科学官 | 每级：人口舒适度消耗 -1.5% |
+| 大祭司（councilor_exalted_priesthood） | 崇高圣职 `civic_exalted_priesthood` | 行政官 | 每级：行政官维护费 -2% |
+| 首席占星官（councilor_executive_astrologist） | 占卜企业 `civic_corporate_superstitious_beliefs` | 指挥官、科学官、行政官 | 每级：行政官维护费 -3.1%、内阁议程推进速度 +1.3%、循环正面效应倍率 +13%；官僚的维护费：-3.13% —内阁议程速度：+1.3% —正面轮回效果：+13% |
+| 人口统计执行官（councilor_executive_of_demographics） | 战略沟通者 `civic_corporate_open_stars_sovereignty` | 行政官 | 每级：[行星/条件]岗位贸易产值 +0.5% |
+
+#### 3.2 全 `189` 个内阁席位完整图鉴（续表 3：第 81–120 项／共 189 项）
+
+| 内阁席位名与脚本 ID | 解锁国策／政体／来源 | 允许职业 | 每级技能加成与特殊机制 |
+| --- | --- | --- | --- |
+| 执行约束总监（councilor_executive_thrall_manager） | 吸血企业 `civic_entropy_drinkers_corporate` | 指挥官、科学官、行政官 | 每级：物种领袖经验获取 +3% |
+| 执行总罐（councilor_executive_vessel） | 企业脑罐 `civic_tankbound_corporate` | 科学官、行政官 | 每级：自动化劳动力效率 +1% |
+| 实验监管官（councilor_experimentation_overseer） | 实验审判 `civic_twisted_experimenters` | 指挥官、科学官、行政官 | 每级：产出的资源 +2%、实验对象死亡率 -0.03 |
+| 战时生产部长（councilor_fanatic_purifiers） | 种族洁癖 `civic_fanatic_purifiers` | 指挥官、行政官 | 每级：帝国合金产出 +2% |
+| 首席纹章官（councilor_feudal_realm） | 封建社会 `civic_feudal_realm` | 指挥官 | 每级：每个附庸月产凝聚力 +5 |
+| 飞行运营总监（councilor_flight_director） | 星际线飞行学院 `civic_corporate_flight_schools` | 指挥官 | 贸易额 恒星基地和驿站机库产生的贸易额：+0.25 |
+| 特许经营开发官（councilor_franchising） | 特许经营 `civic_franchising` | 指挥官、行政官 | 每级：分部帝国规模 -5% |
+| 融合推动者（councilor_free_haven） | 自由庇护所 `civic_free_haven` | 行政官 | 每级：区划帝国规模 -3.5%、区划维护费 -3% |
+| 首席贸易官（councilor_free_traders） | 自由商人 `civic_free_traders` | 行政官 | 每级：商业协定收益 +2% |
+| 建筑大师（councilor_functional_architecture） | 实用建筑 `civic_functional_architecture` | 行政官 | 每级：行星建造速度 +2% |
+| 至高策展人（councilor_galactic_curators） | 星系策展人 `civic_galactic_curators` | 行政官、科学官 | 每级：的岗位效率 +1% |
+| 帝国守望者（councilor_galactic_sovereign） | 星海霸业 `civic_galactic_sovereign` | 指挥官 | 每级：基础情报 +2.5、间谍网每日渗透增长 +2% |
+| 帝国守望者（councilor_galactic_sovereign_megacorp） | 商贾霸权 `civic_galactic_sovereign_megacorp` | 指挥官 | 每级：基础情报 +2.5、间谍网每日渗透增长 +2% |
+| 基因库长（councilor_genetic_identification） | 基因身份 `civic_genetic_identification` | 科学官、行政官、指挥官 | 每级：生物学研究速度 +2%、行政官维护费 -1.5% |
+| 意识节点（councilor_gestalt_cognitive） | 格式塔四大核心节点 | 科学官 | 每级：全系研究速度 +2% |
+| 生长节点（councilor_gestalt_growth） | 格式塔四大核心节点 | 行政官 | 每级：人口增长倍率 +3%、人口组装速度 +3% |
+| 军团节点（councilor_gestalt_legion） | 格式塔四大核心节点 | 指挥官 | 每级：月度基础影响力 +0.1 |
+| 管控节点（councilor_gestalt_regulatory） | 格式塔四大核心节点 | 行政官 | 每级：格式塔异常度 -3 |
+| 执行大祭司（councilor_gospel_of_the_masses） | 百姓福音 `civic_gospel_of_the_masses` | 行政官 | 建筑繁荣神殿产生的思潮转化几率：+5% |
+| 大总罐（councilor_grand_vessel） | 罐中之体 `civic_tankbound` | 科学官、行政官 | 每级：自动化劳动力效率 +1% |
+| 大可汗遗泽（councilor_great_khans_legacy） | 遗珍《可汗王座》／大可汗传承专属 | 指挥官 | 每级：舰船初始经验 +50、陆军初始经验 +50 |
+| 超空间航道控制器（councilor_head_flight_operations） | 飞行学校 `civic_flight_schools` | 指挥官 | 每级：超空间充能时间 -3%、舰载机再生速率 +1% |
+| 教育部长（councilor_head_of_education） | 公民教育 `civic_civil_education` | 科学官、行政官 | 每级：岗位维护费 -0.5% |
+| 首席密藏猎手（councilor_head_treasure_hunter） | 特殊／城邦／飞升席位 | 科学官、指挥官 | 每级：宝藏奖励倍率 +10%、珍宝馆馆长珍宝馆馆长产出 +5%、月度基础能量币 +5 |
+| 大讲古师（councilor_heroic_tales） | 英雄过往 `civic_heroic_tales` | 指挥官、行政官、科学官 | 每级：主流思潮吸引力 +2%、物种领袖经验获取 +2% |
+| 超空间监督者（councilor_hyperspace_specialty） | 超空间特长 `civic_hyperspace_specialty` | 科学官、指挥官 | 每个超空间航道登记处恒星基地建筑同样也能提供+1稳定度 |
+| 超空间监督者（councilor_hyperspace_specialty_corporate） | 超空间贸易 `civic_corporate_hyperspace_specialty` | 科学官、指挥官 | 每个超空间航道登记处恒星基地建筑同样也能提供+1稳定度 |
+| 民权保障官（councilor_idealistic_foundation） | 理想本心 `civic_idealistic_foundation` | 行政官 | 每级：人口舒适度消耗 -1.5% |
+| 绽放先驱（councilor_idyllic_bloom） | 田园绽放 `civic_idyllic_bloom` | 科学官 | 建筑 盖亚播种器的建造花费和维护费：-5% |
+| 模拟监督者（councilor_imbuement_officer） | 电能合成 `civic_galvanic_symbiosis` | 行政官、科学官 | 每级：岗位物理学产出 +1%、岗位工程学产出 +1% |
+| 首席掌礼官（councilor_imperial_cult） | 帝国信仰 `civic_imperial_cult` | 行政官 | 每级：行政官产出 +2% |
+| 资产拨付官（councilor_indentured_assets） | 契约资产 `civic_indentured_assets` | 指挥官 | 每100奴隶产出的贸易额：+0.2 |
+| 首席方法分析师（councilor_individual_machine_predictive_analysis） | 静态研究分析 `civic_individual_machine_predictive_analysis` | 科学官 | 每级：研究员维护费 -2% |
+| 复制协调官（councilor_individual_machine_replication） | 快速复制者 `civic_individual_machine_replication` | 行政官、科学官 | 每级：的维护费 -2% |
+| 战斗后勤家（councilor_individual_machine_warbots） | 战争机器 `civic_individual_machine_warbots` | 指挥官 | 每级：陆军维护费 -5% |
+| 炽炎鼓舞者（councilor_infernal_scorcher） | 炙热星球先驱 `civic_scorched_earth` | 指挥官 | 每级：厌战度增长 -2% |
+| 警卫指挥官（councilor_inwards_perfection） | 内圣之道 `civic_inwards_perfection` | 指挥官 | 每级：防御平台伤害 +3%、防御平台船体 +3% |
+| 海事部长（councilor_machine_anglers） | 海洋机械 `civic_machine_anglers` | 行政官 | 每级：农夫食物产出 +2%、工匠消费品产出 +2% |
+| 火炮大师（councilor_master_gunner） | 虚空掠夺者 `civic_void_reavers` | 指挥官、行政官 | 每级：恒星基地船体 +5%、恒星基地伤害 +5% |
+| 打捞大师（councilor_master_salvager） | 特殊／城邦／飞升席位 | 科学官 | 每级：打捞残骸资源倍率 +10%、友方领空装甲 +2% |
+
+#### 3.2 全 `189` 个内阁席位完整图鉴（续表 4：第 121–160 项／共 189 项）
+
+| 内阁席位名与脚本 ID | 解锁国策／政体／来源 | 允许职业 | 每级技能加成与特殊机制 |
+| --- | --- | --- | --- |
+| 首席营销官（councilor_media_conglomerate） | 传媒集团 `civic_media_conglomerate` | 行政官 | 每级：主流思潮吸引力 +5%、思潮转变速度 +5% |
+| 大策展人（councilor_memorialist） | 记念主义 `civic_memorialist` | 行政官 | 每级：帝国凝聚力产出 +2% |
+| 知识商人（councilor_memory_vault_corporate） | 知识导师制 `civic_memory_vault_corporate` | 科学官 | 每级：领袖维护费 -2%、领袖招募费 -2% |
+| 宝库管理员（councilor_memory_vaults） | 知识宝库 `civic_memory_vault` | 科学官 | 每级：领袖维护费 -2%、领袖招募费 -2% |
+| 贸易主管（councilor_merchant_guilds） | 商人公会 `civic_merchant_guilds` | 行政官 | 每级：政客贸易产值 +3% |
+| 基要教员（councilor_meritocracy） | 精英政治 `civic_meritocracy` | 指挥官、科学官、行政官 | 每级：物种领袖经验获取 +2.5% |
+| 思想监官（councilor_mindwarden） | 特殊／城邦／飞升席位 | 指挥官 | 每级：帝国凝聚力产出 +1%、行星犯罪度 -1、灵能光环抗性 +5% |
+| 矿业主席（councilor_mining_guilds） | 矿业公会 `civic_mining_guilds` | 行政官 | 每100矿工产生的稳定度：+0.05 |
+| 整合部长（councilor_minister_of_integration） | 开放星海主权 `civic_open_stars_sovereignty` | 行政官、科学官 | 每级：[行星/条件]宜居度 +0.5% |
+| 护旗官（councilor_nationalistic_zeal） | 国民主义热忱 `civic_nationalistic_zeal` | 指挥官 | 每级：海军容量倍率 +1.5% |
+| 大基因组学家（councilor_natural_design） | 自然设计 `civic_natural_design` | 行政官、科学官 | 每级：人口幸福度 +2% |
+| 海军采购官（councilor_naval_contractors） | 舰队承包商 `civic_naval_contractors` | 指挥官 | 每级：造船厂建舰速度 +1% |
+| 议会长（councilor_parliamentary_system） | 议会制度 `civic_parliamentary_system` | 行政官 | 每级：内阁议程推进速度 +3% |
+| 军需官（councilor_paymaster） | 枪口朝钱 `civic_hired_guns` | 指挥官、行政官 | 每级：军舰维护费 -0.5%、轰炸陆军伤害 +2.5% |
+| 劳力派遣主管（councilor_permanent_employment） | 永身雇佣制 `civic_permanent_employment` | 行政官 | 每级：人口增长倍率 +1% |
+| 总理大臣（councilor_philosopher_king） | 哲人王 `civic_philosopher_king` | 指挥官、科学官、行政官 | 每级：内阁成员经验获取 +3% |
+| 奢享部长（councilor_pleasure_seekers） | 寻乐者 `civic_pleasure_seekers` | 指挥官、科学官、行政官 | 每级：幸福度 +4% |
+| 秘密警察长（councilor_police_state） | 警察国度 `civic_police_state` | 指挥官 | 每级：主流思潮吸引力 +2%、执法者岗位效率 +1% |
+| 大典礼官（councilor_pompous_purists） | 夸耀纯净派 `civic_pompous_purists` | 指挥官 | 每级：总外交权重 +2.5% |
+| 药业执行官（councilor_private_healthcare_corporate） | 制药邦 `civic_private_healthcare_corporate` | 行政官、科学官 | 每级：逻辑斯蒂人口增长 +1%、宜居度 +1% |
+| 公共安全部长（councilor_private_military_companies） | 私营军事公司 `civic_private_military_companies` | 指挥官 | 每100士兵产生的稳定度：+0.25 |
+| 扩张协调官（councilor_private_prospectors） | 民营勘探者 `civic_private_prospectors` | 指挥官、行政官 | 每级：哨站合金造价 -2%、哨站影响力花费 -2% |
+| 轨道开发官（councilor_privatized_exploration） | 私人探险 `civic_privatized_exploration` | 行政官 | 每级：星基模块造价 -2.5%、星基建筑造价 -2.5%、开采／研究站造价 -2.5% |
+| 神灵的媒介（councilor_psionic_sovereign） | 天选帝君 `civic_psionic_sovereign` | 指挥官、行政官、科学官 | 灵能使产生的灵能人口的岗位效率：+1% |
+| 海外公关官（councilor_public_relations_specialists） | 公共关系专家 `civic_public_relations_specialists` | 指挥官 | 每级：改善关系效率 +5% |
+| 炽焰祭司（councilor_pyromanic_priest） | 火焰教派 `civic_pyrolatry` | 行政官、指挥官、科学官 | 每级：人口维护费 -2% |
+| 死灵大法师（councilor_reanimated_armies） | 逝者军势 `civic_reanimated_armies` | 指挥官、科学官 | 每级：士兵产出 +2% |
+| 首席提炼官（councilor_relentless_industrialists） | 冷酷实业家 `civic_relentless_industrialists` | 指挥官、行政官 | 每级：矿工矿物产出 +2% |
+| 首席科学官（councilor_research） | 三大基础部长席位（缺席扣 25%） | 科学官 | 每级：全系研究速度 +2% |
+| 科学专员（councilor_research_nomadic） | 三大基础部长席位（缺席扣 25%） | 科学官 | 每级：全系研究速度 +2% |
+| 复仇狂热（councilor_revanchist_fervor） | 特殊复兴事件专属 | 指挥官 | 每级：厌战度增长 -5% |
+| 统治者（councilor_ruler_corporate） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：分部价值 +2%、法令经费 +5 |
+| 统治者（councilor_ruler_democratic） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：派系凝聚力产出 +2%、法令经费 +5 |
+| 统治者（councilor_ruler_dictatorial） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：人口舒适度消耗 -2%、法令经费 +10 |
+| 统治者（councilor_ruler_hive_mind） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：帝国凝聚力产出 +2%、法令经费 +5 |
+| 统治者（councilor_ruler_imperial） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：力量投射影响力上限 +0.25、法令经费 +5 |
+| 帝国统治者（councilor_ruler_imperial_cyber） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：统治阶层产出 +10%、法令经费 +5 |
+| 帝国统治者（councilor_ruler_imperial_synth） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：帝国凝聚力产出 +2%、法令经费 +5 |
+| 帝国统治者（councilor_ruler_imperial_transcendent） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：灵能光环效力 +3% |
+| 统治者（councilor_ruler_machine_intelligence） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：人口帝国规模 -1%、格式塔舒适度 +500、法令经费 +5 |
+
+#### 3.2 全 `189` 个内阁席位完整图鉴（续表 5：第 161–189 项／共 189 项）
+
+| 内阁席位名与脚本 ID | 解锁国策／政体／来源 | 允许职业 | 每级技能加成与特殊机制 |
+| --- | --- | --- | --- |
+| 统治者（councilor_ruler_oligarchic） | 政体统治者基础席位 | 行政官、指挥官、科学官 | 每级：内阁成员经验获取 +5%、法令经费 +5 |
+| 办公总长（councilor_ruthless_competition） | 恶性竞争 `civic_ruthless_competition` | 科学官 | 每级：领袖维护费 -2%、领袖招募费 -2% |
+| 大清道夫（councilor_scavengers） | 拾荒者 `civic_scavengers` | 指挥官、科学官 | 每级：打捞残骸几率 +1% |
+| 内应联络人（councilor_secret_societies） | 秘密结社 `civic_secret_societies` | 科学官、行政官、指挥官 | 每级：基础情报 +1、总外交权重 +1%、谍报行动速度 +2.5% |
+| 操弄手联络人（councilor_secret_societies_corporate） | 影响力企业 `civic_secret_societies_corporate` | 科学官、行政官、指挥官 | 每级：基础情报 +1、总外交权重 +1%、谍报行动速度 +2.5% |
+| 亲缘发言人（councilor_selective_kinship） | 选择性亲缘 `civic_selective_kinship` | 行政官 | 每级：公民政治权力 +2% |
+| 影子内阁官员（councilor_shadow_council） | 影子内阁 `civic_shadow_council` | 指挥官、科学官、行政官 | 每级：精英维护费 -4% |
+| 首席仲裁官（councilor_shared_burden） | 同甘共苦 `civic_shared_burden` | 指挥官、行政官 | 每级：劳工阶层产出 +2% |
+| 虚境行者导师（councilor_shroudwalker_teacher） | 特殊／城邦／飞升席位 | 行政官 | 每级：灵能学抽取权重 +5%、帝国凝聚力产出 +1% |
+| 劳工检察长（councilor_slaver_guilds） | 奴贩公会 `civic_slaver_guilds` | 指挥官、行政官 | 每级：奴隶幸福度 +2% |
+| 首席门神（councilor_sovereign_guardianship） | 主权监护 `civic_sovereign_guardianship` | 指挥官 | 每级：防御陆军伤害 +10%、恒星基地船体 +5%、恒星基地装甲 +5%、友方领空护盾倍率 +5%、友方领空射速 +5%、友方领空命中 +5% |
+| 防务秘书（councilor_sovereign_guardianship_corporate） | 企业守护领 `civic_corporate_sovereign_guardianship` | 指挥官 | 每级：防御陆军伤害 +10%、恒星基地船体 +5%、恒星基地装甲 +5%、友方领空护盾倍率 +5%、友方领空射速 +5%、友方领空命中 +5% |
+| 星之发现者（councilor_star_seekers） | 寻星者 `civic_star_seekers` | 科学官、指挥官 | 每级：科研船勘测速度 +2%、亚光速航速 +1.5% |
+| 国务卿（councilor_state） | 三大基础部长席位（缺席扣 25%） | 行政官 | 每级：改善关系效率 +2%、恶化关系效率 +2%、首次接触速度 +2%、间谍网每日渗透增长 +2% |
+| 舰队大使（councilor_state_nomadic） | 三大基础部长席位（缺席扣 25%） | 行政官 | 每级：改善关系效率 +2%、恶化关系效率 +2%、首次接触速度 +2%、间谍网每日渗透增长 +2% |
+| 风暴大掌礼官（councilor_storm_callers） | 风暴热忱 `civic_storm_callers` | 科学官 | 每级：风暴科技建筑维护 -5% |
+| 风暴大主持人（councilor_storm_callers_megacorp） | 风暴艺人 `civic_storm_callers_megacorp` | 科学官 | 每级：风暴科技建筑维护 -5% |
+| 首席派驻官（councilor_task_delegation_corporate） | 精密齿轮 `civic_task_delegation_corporate` | 行政官 | 每级：幸福度 +1%、政治权力 +5% |
+| 高级科研主管（councilor_technocracy） | 技术治国 `civic_technocracy` | 科学官 | 每级：生物学家每100人口物理学产出 +0.05、生物学家每100人口消费品维护 +0.1、工程学家每100人口社会学产出 +0.05、工程学家每100人口消费品维护 +0.1、物理学家每100人口工程学产出 +0.05、物理学家每100人口消费品维护 +0.1；生物学家每100人口产出的物理学：+0.05 工程学家每100人口产出的社会学：+0.05 物理学家每100人口产出的工程学：+0.05 研究人员每100人口消耗的消费品：+0.1 |
+| 实验营销官（councilor_test_marketer） | 司法研发 `civic_twisted_experimenters_corporate` | 指挥官、科学官、行政官 | 每级：产出的资源 +2%、实验对象死亡率 -0.03 |
+| 热能工程师（councilor_thermal_engineer） | 行星锻造者 `civic_world_forgers` | 行政官、科学官 | 每级：工业技术研究速度 +2%、热工导师维护费 -2% |
+| 浴池监管长（councilor_toxic_baths） | 诱变水疗中心 `civic_toxic_baths` | 科学官、行政官 | 来自建筑诱变水疗中心的水疗护工岗位：+20 药物依赖产生额外效果： —建筑诱变水疗中心提供的水疗护工岗位：+10 |
+| 终端监视者（councilor_toxic_baths_individual_machine） | 润滑储罐 `civic_toxic_baths_individual_machine` | 科学官、行政官 | 来自建筑超润滑洗槽的水疗护工岗位：+20 药物依赖产生额外效果： —建筑超润滑洗槽提供的水疗护工岗位：+10 |
+| 贸易后勤协调官（councilor_trading_posts） | 交易所 `civic_trading_posts` | 指挥官 | 每级：贸易中心额外贸易产值 +0.5 |
+| 圣堡守卫（councilor_warden_of_the_citadel） | 特殊／城邦／飞升席位 | 指挥官 | 每级：恒星基地维护费 -5%、友方领空装甲 +1%、深空擎天堡 I 船体 +2%、深空擎天堡 II 船体 +2%、深空擎天堡 III 船体 +2% |
+| 决斗仲裁者（councilor_warrior_culture） | 尚武文化 `civic_warrior_culture` | 指挥官 | 每级：的岗位效率 +1% |
+| 驿站舵手（councilor_waystation_bosun） | 行商师傅 `civic_caravan_masters` | 行政官 | 每级：星基采集星系资源 +2%、游牧工程船储备容量 +2% |
+| 驿站配额审计署（councilor_waystation_quota_auditor） | 动态后勤 `civic_caravan_masters_corporate` | 行政官 | 每级：星基采集星系资源 +2%、游牧工程船储备容量 +2% |
+| 工会常务秘书长（councilor_worker_coop） | 劳工合作社 `civic_worker_coop` | 指挥官、行政官 | 每级：官僚贸易产出 +2% |
+
+#### 3.3 全 `110` 项内阁议程完整图鉴
+
+| 议程名与脚本 ID | 基础花费与前置来源 | 启动准备期效果 | 完成／执行效果 |
+| --- | --- | --- | --- |
+| 崇高理想（agenda_a_higher_purpose） | 花费 `7000` | 人口幸福度 +5%、唯心思潮吸引力 +10% | 完成 10 年：人口幸福度 +5%、唯心思潮吸引力 +40% |
+| 崇高理想（agenda_a_higher_purpose_forceofwill） | 花费 `7000` · DLC:Willpower | 人口幸福度 +5%、唯心思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：人口幸福度 +5%、唯心思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 方舟舰发展（agenda_arkship_engineering_civilian） | 花费 `7000` · 4.6 游牧专属 | — | 推进游牧《方舟建造》《二级方舟》及《民用方舟／三级方舟》等科技进度 `+12.5%` |
+| 精通方舟（agenda_arkship_engineering_mastery） | 花费 `7000` · 4.6 游牧专属 | — | 全部游牧方舟勘测速度 +10%、亚光速航速 +10%、闪避 +10、射速 +10%、储备收集 +10%、探测范围 +2 |
+| 方舟舰发展（agenda_arkship_engineering_military） | 花费 `7000` · 4.6 游牧专属 | — | 推进游牧《方舟建造》《二级方舟》及《军用方舟／三级方舟》等科技进度 `+12.5%` |
+| 方舟舰发展（agenda_arkship_engineering_science） | 花费 `7000` · 4.6 游牧专属 | — | 推进游牧《方舟建造》《二级方舟》及《科研方舟／三级方舟》等科技进度 `+12.5%` |
+| 敏锐观察（agenda_astute_observation） | 花费 `7000` · DLC:Galactic Paragons/Grand Archive | 展品产出 +5%、勘测发现考古点几率 +25% | 完成 10 年：展品产出 +15%、勘测发现考古点几率 +100% |
+| 强化改造产品发布（agenda_augmentation_product_launch） | 花费 `3800` | 生产型岗位产出 -5%、人口消费品维护 +10% | 完成 10 年：生产型岗位产出 +30% |
+| 建立关系（agenda_build_relations） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 月度信任度增长 +25%、总外交权重 +5% | 完成 10 年：月度信任度增长 +100%、总外交权重 +20% |
+| 探明未知（agenda_chart_the_unknown） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 科研船勘测速度 +25%、异常发现概率 +5% | 完成 10 年：科研船勘测速度 +100%、异常发现概率 +5% |
+| 公民排除（agenda_civil_exclusion） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 劳工阶层产出 +5%、奴隶的岗位效率 +5%、行星犯罪度 +10 | 完成 10 年：生产型岗位产出 +15%、奴隶的岗位效率 +10%、行星犯罪度 +10 |
+| 复制倡议（agenda_cloning_replication） | 花费 `7000` · DLC:BioGenesis · 飞升科技半价 | 人口增长倍率 +25% | 完成 10 年：人口增长倍率 +100% |
+| 颁定指令（agenda_codify_directive） | 花费 `7000` · 4.6 信条／意识形态 | 物种领袖经验获取 +15% | 完成 10 年：物种领袖经验获取 +30% |
+| 颁定本能（agenda_codify_instinct） | 花费 `7000` · 4.6 信条／意识形态 | 物种领袖经验获取 +15% | 完成 10 年：物种领袖经验获取 +30% |
+| 信任反常（agenda_confidence_in_variance） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 生产型岗位产出 +4%、格式塔异常度 +10 | 完成 10 年：生产型岗位产出 +15%、格式塔异常度 +10 |
+| 征服自然（agenda_conquer_nature） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 宜居度 +5%、星球环境改造速度 +10% | 完成 10 年：宜居度 +20%、星球环境改造速度 +40% |
+| 征服自然（agenda_conquer_nature_nomads） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 方舟采集资源产出 +10%、星基采集星系资源 +5% | 完成 10 年：方舟采集资源产出 +40%、星基采集星系资源 +20% |
+| 宪法改进（agenda_constitutional_improvement_1） | 花费 `7000` · 4.6 信条／意识形态 | 社会学产出 +5% | 触发信条宪法改良（降低/重置信条改革门槛并获社会学加成） |
+| 宪法改进（agenda_constitutional_improvement_2） | 花费 `7000` · 4.6 信条／意识形态 | 社会学产出 +10% | 触发信条宪法改良（降低/重置信条改革门槛并获社会学加成） |
+| 宪法改进（agenda_constitutional_improvement_3） | 花费 `7000` · 4.6 信条／意识形态 | 社会学产出 +20% | 触发信条宪法改良（降低/重置信条改革门槛并获社会学加成） |
+| 义体进步（agenda_cybernetic_advantage） | 花费 `7000` · 飞升科技半价 | 义体人口维护 -5%、逻辑斯蒂人口增长 +2.5% | 完成 10 年：义体人口维护 -20%、逻辑斯蒂人口增长 +10% |
+| 义体进步（agenda_cybernetic_advantage_assimilator） | 花费 `7000` · 飞升科技半价 | 义体人口维护 -5%、逻辑斯蒂人口增长 +5% | 完成 10 年：义体人口维护 -20%、逻辑斯蒂人口增长 +20% |
+| 暗物质突破（agenda_dark_matter_breakthrough） | 花费 `7000` | — | 为某个随机的暗物质暗物质科技解锁一个研究选项。 |
+| 部门效率（agenda_departmental_efficiency） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 内阁成员经验获取 +20% | 完成 10 年：内阁成员经验获取 +20%、内阁成员有效技能等级 +2 |
+| 裁军（agenda_disarmament_1） | 花费 `7000` · 4.6 信条／意识形态 | 舰船射速 -12%、舰船维护费 -12% | 触发信条裁军协定（启动期军舰射速与维护费大幅同降） |
+| 裁军（agenda_disarmament_2） | 花费 `7000` · 4.6 信条／意识形态 | 舰船射速 -25%、舰船维护费 -25% | 触发信条裁军协定（启动期军舰射速与维护费大幅同降） |
+| 裁军（agenda_disarmament_3） | 花费 `7000` · 4.6 信条／意识形态 | 舰船射速 -50%、舰船维护费 -50% | 触发信条裁军协定（启动期军舰射速与维护费大幅同降） |
+| 力量展示（agenda_display_of_power） | 花费 `7000` | 力量投射影响力上限 +0.25、厌战度增长 -5%、军国思潮吸引力 +10% | 完成 10 年：力量投射影响力上限 +1、厌战度增长 -20%、军国思潮吸引力 +40% |
+| 力量展示（agenda_display_of_power_forceofwill） | 花费 `7000` · DLC:Willpower | 力量投射影响力上限 +0.25、厌战度增长 -5%、军国思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：力量投射影响力上限 +1、厌战度增长 -20%、军国思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 基因重塑（agenda_engineered_evolution） | 花费 `3500` · 飞升科技半价 | — | 推进基因飞升前置科技进度 `+25%`（《基因组测绘》《基因裁切》《腺体适应》等；均已掌握则赠 24 个月社会学研究） |
+| 演化社会（agenda_evolving_society） | 花费 `7000` · 传统解锁 | 帝国凝聚力产出 +10% | 完成 10 年：帝国凝聚力产出 +40% |
+| 聚焦核心（agenda_favor_the_core） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 岗位全产出 +3% | 完成 10 年：专家阶层产出 +5% |
+| 优待社会（agenda_favored_society） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 专家阶层产出 +5% | 完成 10 年：专家阶层产出 +5% |
+| 寻见真知（agenda_finding_the_voice） | 花费 `7000` · 格式塔 | 议程启动凝聚力产出 +5、帝国凝聚力产出 +10% | 完成 10 年：议程启动凝聚力产出 +20、帝国凝聚力产出 +40% |
+| 血肉苦弱（agenda_flesh_is_weak） | 花费 `3500` · 飞升科技半价 | — | 推进义体飞升前置科技进度 `+25%`（《动力外骨骼》《集成神经机械学》《神经量子链接》；均已掌握则赠 24 个月工程学研究） |
+| 星系网捕（agenda_galactic_trawling） | 花费 `7000` · DLC:Galactic Paragons/Grand Archive | 重力陷阱花费 -25%、重力陷阱冷却 -10%、太空兽群宰杀收益 +20% | 完成 10 年：重力陷阱花费 -100%、重力陷阱冷却 -25%、兽群捕获率 +0.05、太空兽群宰杀收益 +50% |
+| 基因追寻（agenda_genetic_pursuit） | 花费 `7000` · 飞升科技半价 | 生物学研究速度 +5%、逻辑斯蒂人口增长 +2.5%、人口增长倍率 +2.5% | 完成 10 年：生物学研究速度 +10%、逻辑斯蒂人口增长 +10%、人口增长倍率 +10% |
+| 意识修订（agenda_gestalt_boost_cognitive） | 花费 `7000` · 传统解锁 | 认知节点经验获取 +20% | 完成 10 年：认知节点经验获取 +100% |
+| 增长修订（agenda_gestalt_boost_growth） | 花费 `7000` · 传统解锁 | 成长节点经验获取 +20% | 完成 10 年：成长节点经验获取 +100% |
+| 军团修订（agenda_gestalt_boost_legion） | 花费 `7000` · 传统解锁 | 军团节点经验获取 +20% | 完成 10 年：军团节点经验获取 +100% |
+
+#### 3.3 全 `110` 项内阁议程完整图鉴（续表 2：第 41–80 项／共 110 项）
+
+| 议程名与脚本 ID | 基础花费与前置来源 | 启动准备期效果 | 完成／执行效果 |
+| --- | --- | --- | --- |
+| 监管修订（agenda_gestalt_boost_regulatory） | 花费 `7000` · 传统解锁 | 调控节点经验获取 +20% | 完成 10 年：调控节点经验获取 +100% |
+| 校正二分法（agenda_gestalt_purge_traits） | 花费 `7000` · 格式塔 | — | 完成 10 年：领袖负面特质上限 -2；清除全部内阁节点负面特质，并按移除条数扣减对应经验（有 `10%` 概率额外消减隐藏负面特质计数） |
+| 互惠互让（agenda_give_and_take） | 花费 `7000` | 派系支持度 +10%、平等思潮吸引力 +10% | 完成 10 年：派系支持度 +25%、派系凝聚力产出 +25%、平等思潮吸引力 +40% |
+| 互惠互让（agenda_give_and_take_forceofwill） | 花费 `7000` · DLC:Willpower | 派系支持度 +10%、平等思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：派系支持度 +25%、派系凝聚力产出 +25%、平等思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 剔除意识节点（agenda_hive_restore_cognitive） | 花费 `7000` | — | 完成 10 年：认知节点经验获取 +50% |
+| 剔除生长节点（agenda_hive_restore_growth） | 花费 `7000` | — | 完成 10 年：成长节点经验获取 +50% |
+| 剔除军团节点（agenda_hive_restore_legion） | 花费 `7000` | — | 完成 10 年：军团节点经验获取 +50% |
+| 剔除管控节点（agenda_hive_restore_regulatory） | 花费 `7000` | — | 完成 10 年：调控节点经验获取 +50% |
+| 固若金汤（agenda_impenetrable_border） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 恒星基地船体 +5%、星基升级造价 -5%、厌战度增长 -5% | 完成 10 年：恒星基地船体 +20%、星基升级造价 -20%、厌战度增长 -20% |
+| 无限机遇（agenda_infinite_opportunities） | 花费 `7000` | 人口幸福度 +4% | 完成 10 年：人口幸福度 +10% |
+| 无限机遇（agenda_infinite_opportunities_gestalt） | 花费 `7000` · 格式塔 | 格式塔舒适度 +400 | 完成 10 年：格式塔舒适度 +1000 |
+| 内在稳定（agenda_inner_stability） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 行星稳定度 +5 | 完成 10 年：行星稳定度 +5 |
+| 欢庆典礼（agenda_jubilee） | 花费 `7000` · 4.6 信条／意识形态 | — | 触发《欢庆典礼》信条庆典终结收益与随机资源大礼 |
+| 领袖适应（agenda_leadership_conditioning） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 物种领袖经验获取 +5% | 完成 10 年：物种领袖经验获取 +20% |
+| 重格式化意识节点（agenda_machine_restore_cognitive） | 花费 `7000` | — | 完成 10 年：认知节点经验获取 +50% |
+| 重格式化生长节点（agenda_machine_restore_growth） | 花费 `7000` | — | 完成 10 年：成长节点经验获取 +50% |
+| 重格式化军团节点（agenda_machine_restore_legion） | 花费 `7000` | — | 完成 10 年：军团节点经验获取 +50% |
+| 重格式化管控节点（agenda_machine_restore_regulatory） | 花费 `7000` | — | 完成 10 年：调控节点经验获取 +50% |
+| 军事准备（agenda_military_buildup） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 造船厂建舰速度 +10%、宣称影响力花费 -10% | 完成 10 年：造船厂建舰速度 +20%、宣称影响力花费 -10%、厌战度增长 -20% |
+| 军事准备（agenda_military_buildup_nomads） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 造船厂建舰速度 +10%、海军容量倍率 +5% | 完成 10 年：造船厂建舰速度 +20%、海军容量倍率 +20% |
+| 心胜于物（agenda_mind_over_matter） | 花费 `3500（条件修正：×0.75（唯心），×2（唯物））` · 飞升科技半价 | — | 推进灵能飞升核心科技进度 `+25%`（依次为《灵能理论》《心灵感应》《思想执法》；均已掌握则赠 24 个月社会学研究） |
+| 形态重塑（agenda_modularity_reshape_form） | 花费 `7000` · DLC:The Machine Age · 飞升科技半价 | 机器人人口维护 -5%、jobs活体金属产出 +5%、每月自动特质改造人口 +100 | 完成 10 年：机器人人口维护 -10%、jobs活体金属产出 +10%、每月自动特质改造人口 +200 |
+| 分化指令（agenda_mutation_divergence） | 花费 `7000` · DLC:BioGenesis · 飞升科技半价 | 每月自动特质改造人口 +200 | 完成 10 年：每月自动特质改造人口 +400 |
+| 演化指令（agenda_mutation_divergence_evo_pred） | 花费 `7000` · DLC:BioGenesis · 飞升科技半价 | 每月自动特质改造人口 +200 | 完成 10 年：每月自动特质改造人口 +400 |
+| 不可阻挡的纳米虫群（agenda_nanotech_unstoppable_swarm） | 花费 `7000` · DLC:The Machine Age · 飞升科技半价 | 纳米集群建造速度 +20%、纳米集群造价 -15% | 完成 10 年：纳米虫群闪避 +20%、纳米虫群追踪 +20% |
+| 敞开怀抱（agenda_open_arms） | 花费 `7000` | 失业人口自动迁入权重 +10%、帝国贸易产出 +5%、亲外思潮吸引力 +10% | 完成 10 年：失业人口自动迁入权重 +40%、岗位贸易产值 +10%、外部领袖招募池上限 +2、亲外思潮吸引力 +40% |
+| 敞开怀抱（agenda_open_arms_forceofwill） | 花费 `7000` · DLC:Willpower | 失业人口自动迁入权重 +10%、帝国贸易产出 +5%、亲外思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：失业人口自动迁入权重 +40%、岗位贸易产值 +10%、外部领袖招募池上限 +2、亲外思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 敞开怀抱（agenda_open_arms_nomads） | 花费 `7000` | 无照驿站规模惩罚 -10%、帝国贸易产出 +5%、亲外思潮吸引力 +10% | 完成 10 年：无照驿站规模惩罚 -25%、岗位贸易产值 +10%、外部领袖招募池上限 +2、亲外思潮吸引力 +40% |
+| 敞开怀抱（agenda_open_arms_nomads_forceofwill） | 花费 `7000` · DLC:Willpower | 无照驿站规模惩罚 -10%、帝国贸易产出 +5%、亲外思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：无照驿站规模惩罚 -25%、岗位贸易产值 +10%、外部领袖招募池上限 +2、亲外思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 开放市场（agenda_open_markets） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 商业协定收益 +20% | 完成 10 年：商业协定收益 +50% |
+| 开放市场（agenda_open_markets_criminal_heritage） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 分部建筑犯罪度 +20% | 完成 10 年：分部建筑犯罪度 +50% |
+| 预防陷落（agenda_oppose_the_fallen） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 对掠夺者伤害 +5%、对大可汗伤害 +5%、对失落帝国伤害 +5%、对觉醒帝国伤害 +5% | 完成 10 年：对掠夺者伤害 +25%、对大可汗伤害 +25%、对失落帝国伤害 +25%、对觉醒帝国伤害 +25% |
+| 有机机械交互（agenda_organo_machine_interfacing） | 花费 `3500` · 飞升科技半价 | — | 推进义体飞升前置科技进度 `+25%`（同《血肉苦弱》科技线；均已掌握则赠 24 个月工程学研究） |
+| 有机机械交互（agenda_organo_machine_interfacing_assimilator） | 花费 `3500` · 飞升科技半价 | — | 推进义体同化前置科技进度 `+25%`（同《血肉苦弱》科技线；均已掌握则赠 24 个月工程学研究） |
+| 先锋政治（agenda_pioneer_politics） | 花费 `7000` · DLC:Federations/Galactic Paragons · 传统解锁 | 议案提案影响力花费 -5%、否决冷却时间 -5% | 完成 10 年：议案提案影响力花费 -20%、否决冷却时间 -20% |
+| 维持秩序（agenda_preserve_the_order） | 花费 `7000` | 劳工阶层产出 +5%、奴隶的岗位效率 +5%、威权思潮吸引力 +10% | 完成 10 年：劳工阶层产出 +10%、奴隶的岗位效率 +10%、政治权力 -0.25、奴隶政治权力 -0.25、威权思潮吸引力 +40% |
+| 维持秩序（agenda_preserve_the_order_forceofwill） | 花费 `7000` · DLC:Willpower | 劳工阶层产出 +5%、奴隶的岗位效率 +5%、威权思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：劳工阶层产出 +10%、奴隶的岗位效率 +10%、政治权力 -0.25、奴隶政治权力 -0.25、威权思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 激进增长（agenda_progressive_growth） | 花费 `7000` | 人口组装速度 +10%、唯物思潮吸引力 +10% | 完成 10 年：人口组装速度 +20%、唯物思潮吸引力 +40% |
+| 激进增长（agenda_progressive_growth_forceofwill） | 花费 `7000` · DLC:Willpower | 人口组装速度 +10%、唯物思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：人口组装速度 +20%、唯物思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 灵能至上（agenda_psionic_supremacy） | 花费 `7000` · 飞升科技半价 | 灵能学研究速度 +10%、灵能人口岗位效率 +5% | 完成 10 年：灵能学研究速度 +40%、帝国凝聚力产出 +10%、灵能人口岗位效率 +20% |
+
+#### 3.3 全 `110` 项内阁议程完整图鉴（续表 3：第 81–110 项／共 110 项）
+
+| 议程名与脚本 ID | 基础花费与前置来源 | 启动准备期效果 | 完成／执行效果 |
+| --- | --- | --- | --- |
+| 灵能至上（agenda_psionic_supremacy_composer） | 花费 `7000` · 飞升科技半价 | 灵能学研究速度 +10%、灵能人口岗位效率 +5% | 完成 10 年：灵能学研究速度 +40%、逻辑斯蒂人口增长 +10%、灵能人口岗位效率 +20% |
+| 灵能至上（agenda_psionic_supremacy_eater） | 花费 `7000` · 飞升科技半价 | 灵能学研究速度 +10%、灵能人口岗位效率 +5% | 完成 10 年：灵能学研究速度 +40%、造船厂建舰速度 +10%、灵能人口岗位效率 +20% |
+| 灵能至上（agenda_psionic_supremacy_instrument） | 花费 `7000` · 飞升科技半价 | 灵能学研究速度 +10%、灵能人口岗位效率 +5% | 完成 10 年：灵能学研究速度 +40%、帝国贸易产出 +25%、灵能人口岗位效率 +20% |
+| 灵能至上（agenda_psionic_supremacy_shroud） | 花费 `7000` · DLC:Shadows of the Shroud · 飞升科技半价 | 灵能学研究速度 +10%、灵能人口岗位效率 +5%、虚境共鸣倍率 +10% | 完成 10 年：灵能学研究速度 +40%、虚境共鸣倍率 +40%、灵能人口岗位效率 +20% |
+| 灵能至上（agenda_psionic_supremacy_whisperers） | 花费 `7000` · 飞升科技半价 | 灵能学研究速度 +10%、灵能人口岗位效率 +5% | 完成 10 年：灵能学研究速度 +40%、谍报行动花费 -30%、灵能人口岗位效率 +20% |
+| 至臻协议（agenda_purity_perfection） | 花费 `7000` · DLC:BioGenesis · 飞升科技半价 | 逻辑斯蒂人口增长 +2.5% | 完成 10 年：逻辑斯蒂人口增长 +10% |
+| 至臻协议（agenda_purity_perfection_wilderness） | 花费 `7000` · DLC:BioGenesis · 飞升科技半价 | 行星建造速度 +10% | 完成 10 年：行星建造速度 +20%、建筑与区划维护费 -20% |
+| 重组内阁（agenda_reorganize_council） | 花费 `7000` · DLC:Galactic Paragons | — | 立即重选内阁国策席位（重置基础席位选择并可重新排布） |
+| 正当索求（agenda_rightful_claims） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 宿敌影响力产出 +20% | 完成 10 年：宿敌影响力产出 +50%、对宿敌伤害 +5%、宣称影响力花费 -20% |
+| 正当索求（agenda_rightful_claims_nomads） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 宿敌影响力产出 +20% | 完成 10 年：宿敌影响力产出 +50%、对宿敌伤害 +5%、驿站影响力花费 -20% |
+| 二次打击（agenda_second_strike） | 花费 `3500` · DLC:Galactic Paragons · 传统解锁 | 亚光速航速 +10%、舰队失踪返航时间 -10% | 完成 10 年：亚光速航速 +25%、脱离战斗判定次数 +1 |
+| 自我维护（agenda_self_maintenance） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 人口组装速度 +2.5%、格式塔舒适度消耗 -5% | 完成 10 年：人口组装速度 +10%、格式塔舒适度消耗 -20% |
+| 武力展示（agenda_show_of_force） | 花费 `7000` · 4.6 信条／意识形态 | — | 部署的舰队越多，我们的安全感和团结感就越强。 |
+| 自立自强（agenda_strong_on_our_own） | 花费 `7000` | 逻辑斯蒂人口增长 +5%、帝国贸易产出 -5%、排外思潮吸引力 +10% | 完成 10 年：逻辑斯蒂人口增长 +10%、行星稳定度 +3、加密等级 +2、岗位贸易产值 -10%、排外思潮吸引力 +40% |
+| 自立自强（agenda_strong_on_our_own_forceofwill） | 花费 `7000` · DLC:Willpower | 逻辑斯蒂人口增长 +5%、帝国贸易产出 -5%、排外思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：逻辑斯蒂人口增长 +10%、行星稳定度 +3、加密等级 +2、岗位贸易产值 -10%、排外思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 高级基础设施（agenda_superior_colonies） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 殖民地建立速度 +25% | 完成 10 年：殖民地建立速度 +50% |
+| 空间站优先（agenda_superior_colonies_nomad） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 星基采集星系资源 +25% | 完成 10 年：星基采集星系资源 +50% |
+| 优选嫩芽（agenda_superior_colonies_wilderness） | 花费 `7000` · DLC:Galactic Paragons · 传统解锁 | 星球环境改造速度 +25% | 完成 10 年：星球环境改造速度 +50% |
+| 合成时代（agenda_synthetic_age） | 花费 `3500` · 飞升科技半价 | — | 属于有机生物的时代已经落幕，宇宙的未来是属于机器的。这是合成时代的黎明。 |
+| 合成进化（agenda_synthetic_evolution） | 花费 `3500` · 飞升科技半价 | — | 是时候舍弃这一副禁锢我们思想和灵魂的血肉皮囊了。通过将我们的神经模式转移到合成人躯干，我们能够进化到全新的阶段。 |
+| 合成红利（agenda_synthetic_yield） | 花费 `7000` · 飞升科技半价 | 月度人口组装 +0.5 | 完成 10 年：月度人口组装 +2 |
+| 发现秘密（agenda_uncover_secrets） | 花费 `7000` · DLC:Galactic Paragons/Nemesis · 传统解锁 | 破译等级 +2、基础情报 +5 | 完成 10 年：破译等级 +2、基础情报 +20 |
+| 扩大内阁（agenda_unlock_slot） | 花费 `7000` · DLC:Galactic Paragons | — | 永久解锁 +1 内阁席位（上限 5 席，第 5 席需《星系管理》） |
+| 优化网络（agenda_virtuality_optimized_network） | 花费 `7000` · DLC:The Machine Age · 飞升科技半价 | 人口岗位效率 +5% | 完成 10 年：破译等级 +1、加密等级 +1、人口岗位效率 +10% |
+| 我们为和平而来（agenda_we_come_in_peace） | 花费 `7000` | 边境摩擦 -10%、信任度上限 +25、海军容量倍率 -25%、和平思潮吸引力 +10% | 完成 10 年：边境摩擦 -50%、信任度上限 +25、海军容量倍率 -25%、和平思潮吸引力 +40% |
+| 我们为和平而来（agenda_we_come_in_peace_forceofwill） | 花费 `7000` · DLC:Willpower | 边境摩擦 -10%、信任度上限 +25、海军容量倍率 -25%、和平思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：边境摩擦 -50%、信任度上限 +25、海军容量倍率 -25%、和平思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 我们为和平而来（agenda_we_come_in_peace_nomads） | 花费 `7000` | 信任度上限 +25、海军容量倍率 -10%、和平思潮吸引力 +10% | 完成 10 年：信任度上限 +25、海军容量倍率 -10%、和平思潮吸引力 +40% |
+| 我们为和平而来（agenda_we_come_in_peace_nomads_forceofwill） | 花费 `7000` · DLC:Willpower | 信任度上限 +25、海军容量倍率 -10%、和平思潮吸引力 +10%、已采纳意识形态维护费 -5%、意识形态辐射范围 +5% | 完成 10 年：信任度上限 +25、海军容量倍率 -10%、和平思潮吸引力 +40%、已采纳意识形态维护费 -10%、意识形态辐射范围 +10% |
+| 斩草除根（origin_delusional_tyrant） | 花费 `7000` | 人口幸福度 -5%、平等思潮吸引力 -10% | 通过在全国范围内逮捕他们的领袖，我们可以削弱改革派的力量，迫使他们按照我们的条件进行谈判。 |
+| 统一承诺（origin_legendary_leader） | 花费 `7000` | 人口幸福度 +5%、内阁议程推进速度 +20% | 40年计划是我们帝国制胜的关键。在光耀者的指导下我们劲往一处使，就会取得远比我们单独行动更伟大的成就。 |
+
+---
+
+### 四、全 `43` 位传奇领袖与著名英杰完整图鉴（6 位传说级＋37 位著名英杰）
+
+> 在 v4.6.1 实装数据 中共收录 **`43`** 名固定模板英杰（**`6` 位传说级（legendary）** ＋ **`37` 位著名英杰（renowned）**）。注：L-星团事件线产物《小灰》在脚本中以动态领袖生成并携带命定特质 `leader_trait_governor_gray`（见第 2.6 节），不占此 43 人静态名单。
+
+#### 4.1 传说级领袖（6 位）与著名英杰（37 位）全表
+
+| 英杰名与脚本 ID | 阶位 · 职业 · 思潮 · 等级 | 初始核心特质（含 ID） | 触发条件与配装评析 |
+| --- | --- | --- | --- |
+| **乍狄伽**（zadigal） `NAME_Formless_leader` | 传说级 · 指挥官 · 亲外 · Lv10 | 空间弯曲者 `leader_trait_spacebender`、舰队司令 `subclass_commander_admiral`、灵媒 `leader_trait_psionic`、声名显赫 II `leader_trait_venerated_2`、侦查专家 II `leader_trait_scout_2`、威风堂堂 II `leader_trait_commanding_presence_2`、能量武器专家 `leader_trait_energy_weapon_specialist` | **S**｜触发：星界裂隙《水晶裂隙》救援无形异使；自带 `空间弯曲者` 专属跃迁减冷与舰队战力，全能高维司令；若与无形异使敌对将离队 |
+| **塞拉伦涅**（Seralune） `NAME_nomadic_princess` | 传说级 · 行政官 · 亲外 · Lv4 | 帝国代表 `subclass_official_delegate`、政治家 `leader_trait_politician`、改革家 `leader_trait_reformer`、失忆 `leader_trait_amnesiac` | **S**｜触发：4.6 游牧城邦《冠军之铸现场秀》16% 概率替代招募；初带负面`失忆`，经星图事件链解锁《正统继承人》与《与生俱来之优雅》双命定特质及 1 艘民用方舟＋建造科技 |
+| **太空创生家艾莎琳**（Astrocreator Azaryn） `NAME_Astrocreator_Azaryn` | 传说级 · 科学官 · 亲外 · Lv7·不朽 | 环境改造之核 `leader_trait_legendary_terraformation_nucleus_3_buds`、异种编目家 `leader_trait_xeno_cataloger`、敏锐导师 `leader_trait_educator`、灵光一闪 `leader_trait_spark_of_genius`、前沿学者 `subclass_scientist_scholar` | **S**｜触发：非军国／非格式塔帝国每 5 年 1% 概率触发 3 阶段科研项目（不朽）；专属科研船可耗 `10,000` 电将 3 颗行星（含荒芜星）改造为带《过度生长》盖亚星，第 3 次后献祭解锁帝国唯一《受控生态圈》 |
+| **凝望者**（The Beholder） `NAME_The_Beholder` | 传说级 · 指挥官 · 无限制 · Lv10·不朽 | 侦查专家 `leader_trait_scout`、能量武器专家 `leader_trait_energy_weapon_specialist`、谨慎 `leader_trait_cautious`、灵媒 `leader_trait_psionic`、舰队司令 `subclass_commander_admiral` | **S**｜触发：《尖峰读数》异常事件调查获得（不朽）；默认驾驶不可合并的专属无敌幽灵战舰（系统内禁用一切护盾、武器无视装甲），也可着陆转为行政官并建《喃喃巨碑》 |
+| **凯德斯，瓦格罗之子嗣**（Keides, Scion of Vagros） `NAME_Exakeides` | 传说级 · 科学官 · 无限制 · Lv1 | 朦胧过往 `leader_trait_legendary_far_from_home` | **A**｜触发：首次调查《杜加尔》星系 20 年后招募（非格式塔）；Lv1 起步，通过完成 3+1 专属项目升级遗珍《钥匙》并在挖掘《瓦格罗遗迹》后获得命定特质《先祖传承》及转职机会 |
+| **斯克兰德·夏普比克**（Skrand Sharpbeak） `NAME_Skrand_Sharpbeak` | 传说级 · 指挥官 · 军国 · Lv8 | 航母专精 `leader_trait_carrier_specialization`、工程师 `leader_trait_engineer`、舰队司令 `subclass_commander_admiral`、快速复原 `leader_trait_resilient`、帝国之盾 `leader_trait_survivalist`、坚强不屈 `leader_trait_unyielding` | **S**｜触发：激活星门 20%／50%（《星门之径》33%／67%）触发工程船修复《魔爪》航母；Lv8 传奇航母司令，附带专属远古羽族泰坦级旗舰《魔爪》（专属斯卡维德舰载机）及多阶段局势解锁该舰载机科技 |
+| **神谕**（Oracle） `NAME_Oracle` | 著名英杰 · 行政官 · 格式塔 · Lv5 | 神谕 `leader_trait_governor_oracle`、产业专员 `subclass_official_governor`、恪守底线 II `leader_trait_principled_2`、城建专家 `leader_trait_urbanist`、建筑学爱好者 `leader_trait_architectural_interest` | **S**｜触发：《古迹》考古点《隐秘世界》挖掘完毕获得；专精理想城与人口产出的机械总督（降犯罪／减维护／加区划与稳定度） |
+| **梅赛德斯·罗梅罗**（Mercedes Romero） `NAME_Mercedes` | 著名英杰 · 行政官 · 极端亲外 · Lv4·不朽 | 布洛葛的洞见 `leader_trait_blorg_insight`、外交使节 `subclass_official_diplomacy_councilor`、耳目众多 II `leader_trait_ambassador_ear_to_the_ground_2`、见机行事 II `leader_trait_ambassador_favor_maker_2` | **A**｜触发：《星界位面》星界裂隙《布洛葛》事件招募（不朽）；全能亲外外交使节，大幅提高信任度增长、人情制造与间谍网情报效率 |
+| **橡树茎**（Oakenstalk） `NAME_Baol_leader` | 著名英杰 · 指挥官 · 格式塔 · Lv5·不朽 | 大监工 `leader_trait_taskmaster`、陆军司令 `subclass_commander_general`、自耕者 `leader_trait_homesteader`、铜墙铁壁 II `leader_trait_reinforcer_2` | **A**｜触发：《星界位面》星界裂隙《巴奥尔》线招募（不朽）；专属陆军将领兼总督特质，兼顾殖民与陆军战力 |
+| **看护者AX7-b**（Caretaker AX7-b） `NAME_Caretaker` | 著名英杰 · 行政官 · 格式塔 · Lv4 | 产业专员 `subclass_official_governor`、守护者 `leader_trait_govenor_caretaker`、知识分子 `leader_trait_intellectual`、服保专员 `leader_trait_settler` | **A**｜触发：《遥远繁星》异常《不明空投仓》招募；优秀工业区划总督，自带《照料者》与《定居者》 |
+| **瑞斯·昂多**（Reth Unddol） `NAME_Reth_Unddol` | 著名英杰 · 指挥官 · 唯物 · Lv5 | 地狱雄心 `leader_trait_admiral_hells_heart`、舰队司令 `subclass_commander_admiral`、物资掠夺 II `leader_trait_corsair_2`、残舰拆解 II `leader_trait_shipbreaker_2` | **B**｜触发：《遥远繁星》异常／星际掠夺事件链招募；擅长缴获与破舰的海盗线舰队司令 |
+| **S875.1战体**（S875.1 Warform） `NAME_S8751` | 著名英杰 · 指挥官 · 格式塔 · Lv5·不朽 | 腐蚀幸存者 `leader_trait_admiral_warform`、舰队司令 `subclass_commander_admiral`、出其不意 `leader_trait_skirmisher`、侦查专家 `leader_trait_scout` | **A**｜触发：《遥远繁星》异常《神秘造物》招募（不朽）；自带专属战舰《S875.1 战体》与《腐蚀幸存者》特质，前期白嫖高战力舰队 |
+| **巴比尔·李‘巴布**（Babil Li'bab） `NAME_babil` | 著名英杰 · 行政官 · 亲外 · Lv5 | 帝国代表 `subclass_official_delegate`、恪守底线 `leader_trait_principled`、善于适应 `leader_trait_adaptable`、袍泽之情 `leader_trait_federal_negotiator`、和谐主义者 `leader_trait_harmonist` | **A**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强亲外主义触发；专属《和谐主义者》多物种外交／星海代表 |
+| **艾法里**（Ephari） `NAME_ephari` | 著名英杰 · 行政官 · 平等 · Lv5 | 帝国代表 `subclass_official_delegate`、上下同心 `leader_trait_bureaucrat`、求知若渴 `leader_trait_eager`、恪守底线 `leader_trait_principled`、袍泽之情 `leader_trait_federal_negotiator`、公民倡导者 `leader_trait_citizen_advocate` | **A**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强平等主义触发；专属《公民倡导者》平等派帝国代表 |
+| **理性的弗鲁林**（Frulin the Logical） `NAME_frulin` | 著名英杰 · 科学官 · 唯物 · Lv5 | 分析专员 `subclass_scientist_governor`、善于适应 `leader_trait_adaptable`、天赋异禀 `leader_trait_gifted`、细致 `leader_trait_meticulous`、推进者 `leader_trait_collaborator`、一锤定音 `leader_trait_the_last_word` | **S**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强唯物主义触发；专属《一锤定音》唯物科研放大器，研究球核心总督 |
+| **火克斯**（Hox） `NAME_hox` | 著名英杰 · 行政官 · 威权 · Lv5 | 产业专员 `subclass_official_governor`、求知若渴 `leader_trait_eager`、正义凌然 `leader_trait_righteous`、建筑学爱好者 `leader_trait_architectural_interest`、资源分发规划 `leader_trait_distribution_lines`、统一行政 `leader_trait_unitary_admin` | **A**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强威权主义触发；专属《一元化管理》威权高效产业总督 |
+| **胡兰迪**（Hulaandi） `NAME_hulaandi` | 著名英杰 · 行政官 · 和平 · Lv5 | 产业专员 `subclass_official_governor`、恪守底线 `leader_trait_principled`、上下同心 `leader_trait_bureaucrat`、快速复原 `leader_trait_resilient`、服保专员 `leader_trait_settler`、安宁治理者 `leader_trait_tranquil_steward` | **A**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强和平主义触发；专属《宁静管家》高稳定度与和平种田产业总督 |
+| **西巴努斯**（Sybanus） `NAME_sybanus` | 著名英杰 · 科学官 · 唯心 · Lv5 | 分析专员 `subclass_scientist_governor`、天赋异禀 `leader_trait_gifted`、上下同心 `leader_trait_bureaucrat`、建筑学爱好者 `leader_trait_architectural_interest`、社会专精 `leader_trait_society_focus`、深藏功名 `leader_trait_reclusive`、唤醒者 `leader_trait_awakener` | **A**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强唯心主义触发；专属《唤醒者》灵能与社会学分析专员 |
+| **塔赫克·卡塔克**（Tahqeq Qattak） `NAME_tahqeq` | 著名英杰 · 指挥官 · 军国 · Lv5 | 舰队司令 `subclass_commander_admiral`、火力全开 `leader_trait_aggressive`、坚强不屈 `leader_trait_unyielding`、大炮兵主义 `leader_trait_artillerist`、哈卡洛器官 `leader_trait_harkaloid_organ` | **A**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强尚武主义触发；专属《哈卡洛德器官》重炮舰队司令 |
+| **TDEC-VII.21797**（TDEC-VII.21797） `NAME_tdec` | 著名英杰 · 指挥官 · 排外 · Lv5 | 陆军司令 `subclass_commander_general`、快速复原 `leader_trait_resilient`、警惕 `leader_trait_restrained`、善于适应 `leader_trait_adaptable`、精准轰炸 `leader_trait_surgical_bombardment`、绑架协议 `leader_trait_abduction_protocol` | **B**｜触发：4.6《意志之力》建星海殿堂＋绝对／高强排外主义触发；专属《绑架协议》掠夺人口＋精密轰炸陆军统帅 |
+| **图伯里克**（Tuborek） `NAME_Tuborek` | 著名英杰 · 指挥官 · 排外 · Lv10 | 舰队司令 `subclass_commander_admiral`、枪炮大师 `leader_trait_master_gunner`、火力全开 `leader_trait_aggressive`、片甲不留 II `leader_trait_wrecker_2`、威风堂堂 II `leader_trait_commanding_presence_2`、快速复原 `leader_trait_resilient` | **S**｜触发：特殊星系事件线招募（Lv10）；满级 Lv10 猛将，自带《枪炮大师》《火力全开》《破舰专家 II》《威风堂堂 II》 |
+| **无名叛教者**（Nameless Apostate） `NAME_Apostate` | 著名英杰 · 指挥官 · 唯心 · Lv5·不朽 | 战略家 `subclass_commander_councilor`、合成人 `leader_trait_synthetic`、海军教官 II `leader_trait_crew_trainer_2`、不圣 `leader_trait_unholy` | **S**｜触发：《机械时代》塞塔娜《面纱神殿》考古挖掘招募（不朽）；虽为唯心思潮却带《合成人》与《亵渎者》，极强内阁战略家与训练官 |
+| **索拉斯单元**（Unit Solace） `NAME_nomadic_caregiver` | 著名英杰 · 行政官 · 唯心 · Lv4 | 产业专员 `subclass_official_governor`、高效委派 `leader_trait_pop_focused`、正义凌然 `leader_trait_righteous`、上下同心 `leader_trait_bureaucrat`、拖延症 `leader_trait_procrastinator`、学习管务员 `leader_trait_nomadic_caregiver` | **B**｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（限游牧）；游牧产业总督，侧重人口照护与方舟秩序 |
+| **萨尔·哈斯克古戎**（Th'aal Hask'Guron） `NAME_nomadic_champion` | 著名英杰 · 指挥官 · 威权 · Lv4 | 陆军司令 `subclass_commander_general`、火力全开 `leader_trait_aggressive`、令人恐惧 `leader_trait_dreaded`、坚韧不拔 `leader_trait_hardy`、草菅人命 `leader_trait_victory_or_death`、欢愉斗士 `leader_trait_nomadic_champion` | **B**｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（非和平游牧）；为首都方舟增添《奖杯陈列厅》行星特征的陆军战神 |
+| **小塞罗**（Sero the Younger） `NAME_nomadic_naturalist` | 著名英杰 · 科学官 · 唯物 · Lv4 | 前沿学者 `subclass_scientist_scholar`、漫游者 `leader_trait_roamer`、细致 `leader_trait_meticulous`、观察敏锐 `leader_trait_observant`、法外之徒 `leader_trait_lawless`、生命轮转 `leader_trait_nomadic_naturalist` | **A**｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（限游牧）；游牧科学官，解锁《异种学》永久备选并赠首都前智人口，深空扫描有 15% 概率再加人口 |
+| **奥伦·维斯**（Orun Veyth） `NAME_nomadic_revenant` | 著名英杰 · 指挥官 · 平等 · Lv4 | 舰队司令 `subclass_commander_admiral`、坚强不屈 `leader_trait_unyielding`、大炮兵主义 `leader_trait_artillerist`、喜怒无常 `leader_trait_volatile`、善于适应 `leader_trait_adaptable`、复仇誓言 `leader_trait_nomadic_revenant` | **A**｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（限游牧）；游牧复仇舰队司令，专精远征与方舟护航 |
+| **亚夏尔**（Ashar） `NAME_nomadic_sage` | 著名英杰 · 行政官 · 和平 · Lv4 | 国务顾问 `subclass_official_economy_councilor`、知识分子 `leader_trait_intellectual`、文宣专精 `leader_trait_cultural_focus`、友善 `leader_trait_irenic`、声名显赫 `leader_trait_venerated`、无重引导 `leader_trait_nomadic_sage` | **A**｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（限游牧）；游牧内阁顾问，稳定凝聚力与文化焦点 |
+| **卡伊·沙**（Kai-Sha） `NAME_authoritarian1` | 著名英杰 · 行政官 · 威权 · Lv4 | 外交使节 `subclass_official_diplomacy_councilor`、影中人 `leader_trait_spymaster`、飞扬跋扈 `leader_trait_tyrannical`、谍战专家 `leader_trait_spycraft` | **A**｜触发：《至臻完人》威权思潮领袖池随机引荐；《间谍大师》内阁情报头子，高破译／加密与潜入速度 |
+| **看守人喀·拉**（Q'la-Minder） `NAME_authoritarian2` | 著名英杰 · 指挥官 · 威权 · Lv4 | 督管专员 `subclass_commander_governor`、冷酷开发者 `leader_trait_arbiter`、残忍 `leader_trait_sadistic`、铁拳 II `leader_trait_iron_fist_2`、私有矿业 II `leader_trait_private_mines_2` | **B**｜触发：《至臻完人》威权思潮领袖池随机引荐；奴隶与矿物压榨专精督管专员 |
+| **基恩**（Jynn） `NAME_egalitarian1` | 著名英杰 · 指挥官 · 平等 · Lv4 | 陆军司令 `subclass_commander_general`、终极战士 `leader_trait_supreme_warrior`、深藏功名 `leader_trait_reclusive`、守护者 `leader_trait_guardian`、重拳出击 `leader_trait_heavy_hitter`、义体人 `leader_trait_cyborg` | **B**｜触发：《至臻完人》平等思潮领袖池随机引荐；义体化高战力陆军将领，适合反攻与防御阵地 |
+| **佐西拉·科顿**（Zosira K'Tun） `NAME_egalitarian2` | 著名英杰 · 科学官 · 平等 · Lv4 | 统计学家 `subclass_scientist_councilor`、致力教育家 `leader_trait_knowledge_for_the_masses`、听风是雨 `leader_trait_gullible`、灵光一闪 `leader_trait_spark_of_genius`、人工智能助理“戈尔基” `leader_trait_gorky` | **S**｜触发：《至臻完人》平等思潮领袖池随机引荐；内阁首席统计学家，大幅拉升科研与民众启蒙速度 |
+| **松达尔**（Xondar） `NAME_materialist1` | 著名英杰 · 指挥官 · 唯物 · Lv4·不朽 | 舰队司令 `subclass_commander_admiral`、维护指挥官 `leader_trait_destiny_engineer`、微操大师 `leader_trait_micromanager`、制导专精 `leader_trait_rocketry_specialization`、侦查专家 `leader_trait_scout`、合成人 `leader_trait_synthetic` | **S**｜触发：《至臻完人》唯物思潮领袖池随机引荐（不朽）；不朽合成导弹航速司令，兼备免费维修与超远索敌 |
+| **博林**（Borin） `NAME_materialist2` | 著名英杰 · 科学官 · 唯物 · Lv5 | 统计学家 `subclass_scientist_councilor`、卓越造船家 `leader_trait_brilliant_shipwright`、药物依赖 `leader_trait_substance_abuser`、打捞者 `leader_trait_salvager`、打捞大师 `leader_trait_master_salvager`、专长：材料科学 `leader_trait_expertise_materials` | **S**｜触发：《至臻完人》唯物思潮领袖池随机引荐；内阁神级《卓越造船家》，减免造船费／加快建造兼顾残骸打捞 |
+| **维克托·夏里登男爵**（Baron Vyctor Jariden） `NAME_militarist1` | 著名英杰 · 指挥官 · 军国 · Lv4 | 战略家 `subclass_commander_councilor`、军事监督者 `leader_trait_military_overseer`、郁郁寡欢 `leader_trait_melancholic`、舰队组织者 `leader_trait_fleet_organizer`、大炮兵主义 `leader_trait_artillerist` | **S**｜触发：《至臻完人》军国思潮领袖池随机引荐；内阁军事监督者，直接减免全军维护并扩充指挥上限 |
+| **基雅·祖蒙**（Gia'Zumon） `NAME_militarist2` | 著名英杰 · 指挥官 · 军国 · Lv4 | 陆军司令 `subclass_commander_general`、奇恩税 `leader_trait_tzrynn_tithe`、纪律涣散 `leader_trait_disorganized`、屠夫 `leader_trait_butcher`、审讯专家 `leader_trait_interrogator` | **B**｜触发：《至臻完人》军国思潮领袖池随机引荐；陆军屠夫＋审讯官，地面攻坚兼顾人口掠夺 |
+| **乌尔德·达格尔大法官**（Judge Uld Dagr） `NAME_pacifist1` | 著名英杰 · 指挥官 · 和平 · Lv4 | 战略家 `subclass_commander_councilor`、和平守护者 `leader_trait_peacekeeper`、懒散怠惰 `leader_trait_lethargic`、快速复原 `leader_trait_resilient`、纪律森严 `leader_trait_martinet` | **A**｜触发：《至臻完人》和平思潮领袖池随机引荐；内阁《和平守护者》，直接压低帝国规模并稳固治安 |
+| **万人迷沃斯**（Vas the Gilded） `NAME_pacifist2` | 著名英杰 · 行政官 · 和平 · Lv4 | 外交使节 `subclass_official_diplomacy_councilor`、外交大师 `leader_trait_master_diplomat`、纸醉金迷 `leader_trait_lavish_lifestyle`、外语学家 `leader_trait_courtroom_training` | **A**｜触发：《至臻完人》和平思潮领袖池随机引荐；顶尖《外交大师》使节，极高信任度与外交协议收益 |
+| **尤拉斯塔尔**（Ulastar） `NAME_spiritualist1` | 著名英杰 · 行政官 · 唯心 · Lv4 | 国务顾问 `subclass_official_economy_councilor`、虚境布道者 `leader_trait_shroud_preacher`、友善 `leader_trait_irenic`、文宣专精 `leader_trait_cultural_focus`、改革家 `leader_trait_reformer`、灵媒 `leader_trait_psionic` | **A**｜触发：《至臻完人》唯心思潮领袖池随机引荐；灵能《虚境布道者》内阁顾问，强力凝聚力与主流思潮放大 |
+| **纳苏兹·德墨忒尔**（Nasuz Demetor） `NAME_spiritualist2` | 著名英杰 · 科学官 · 唯心 · Lv4 | 前沿学者 `subclass_scientist_scholar`、活力讲古人 `leader_trait_midas_touch`、固执己见 `leader_trait_opinionated`、考古学家 II `leader_trait_archaeologist_2`、发掘专家 `leader_trait_academic_dig_site_expert`、快速复原 `leader_trait_resilient` | **A**｜触发：《至臻完人》唯心思潮领袖池随机引荐；专精考古发掘与稀有文物／珍贵点金术的学者 |
+| **李萨拓·辛格**（Lysator Syng） `NAME_xenophile1` | 著名英杰 · 指挥官 · 亲外 · Lv4 | 舰队司令 `subclass_commander_admiral`、游击大师 `leader_trait_guerilla_tactics`、粗心大意 `leader_trait_slipshod`、诡术师 `leader_trait_trickster`、物资掠夺 `leader_trait_corsair` | **B**｜触发：《至臻完人》亲外思潮领袖池随机引荐（25%＋亲外权重）；游击与掠夺型亲外海盗舰队司令 |
+
+#### 4.1 传说级领袖（6 位）与著名英杰（37 位）全表（续表 2：第 41–43 项／共 43 项）
+
+| 英杰名与脚本 ID | 阶位 · 职业 · 思潮 · 等级 | 初始核心特质（含 ID） | 触发条件与配装评析 |
+| --- | --- | --- | --- |
+| **诺那**（Nona） `NAME_xenophile2` | 著名英杰 · 科学官 · 亲外 · Lv4 | 探索者 `subclass_scientist_explorer`、冒险精神 II `leader_trait_adventurous_spirit_2`、贪得无厌 `leader_trait_excessive`、异种编目家 `leader_trait_xeno_cataloger`、资源勘探 II `leader_trait_prospector_2` | **A**｜触发：《至臻完人》亲外思潮领袖池随机引荐；《探险家》＋《异种编目家》，全图跑探与发现奇观／战略资源一流 |
+| **工业人舒拉顿**（Factorator Shuladun） `NAME_xenophobe1` | 著名英杰 · 行政官 · 排外 · Lv4 | 产业专员 `subclass_official_governor`、激人奋进 `leader_trait_galvanizer`、污染者 `leader_trait_polluter`、冶金专精 `leader_trait_forge_focus`、资源分发规划 `leader_trait_distribution_lines` | **A**｜触发：《至臻完人》排外思潮领袖池随机引荐；强力合金铸造球产业总督（工业人），高产出换轻微环境惩罚 |
+| **亚图里昂**（Aturion） `NAME_xenophobe2` | 著名英杰 · 指挥官 · 排外 · Lv4·不朽 | 战略家 `subclass_commander_councilor`、亚图里昂的效率 `leader_trait_aturion_organizer`、心胸狭隘 `leader_trait_intolerant`、合成人 `leader_trait_synthetic` | **S**｜触发：《至臻完人》排外思潮领袖池随机引荐（不朽）；不朽合成人内阁战略家，稳定长期军事工业加成 |
+
+---
+
+#### Wiki 补遗：领袖与内阁机制交叉核验（Leader／Council／Galactic_Paragons／Traits）
+
+> 本补遗交叉核对 Stellaris Paradox Wiki 页面 `Leader`、`Council`、`Galactic_Paragons`、`Paragons`、`Common_leader_traits`、`Commander_traits`、`Official_traits`、`Scientist_traits` 以及 `Patch_4.6`／`Patch_4.6.X`，并与本地 `v4.6.1` 源码逐条校验：
+
+| 核验主题与来源页 | Wiki 描述与常见误区 | 本地 `v4.6.1` 源码实装定论 |
+| --- | --- | --- |
+| 第 5 内阁席位解锁源（Council） · `Patch_4.6`） | 旧版攻略常误写“第 3 个国策槽直接赠送第 5 内阁席位” | 实装由社会学科技 `tech_galactic_administration` 解锁第 2 次`扩大内阁`议程，第 3 国策槽即使通过《包容并蓄》提前拿到也不能跳过该科技 |
+| 哲人王兼任首都总督与双倍经验（Leader） · `Patch_4.6`） | 部分旧表格仅列出`civic_philosopher_king` 的统治者 `+5` 技能 | 实装统治者可兼任首都总督，且 `Patch_4.6` 新增非内阁在岗月度 `+5` XP 叠加（总计 `12 + 5 = 17/月`） |
+| 物种寿命特质与招募权重（Leader） · `Patch_4.6.X`） | `4.6.0` 初版仅学习类与精英类物种特质影响领袖权重 | `4.6.1` 修复使所有改变领袖寿命的物种特质同步赋予 `leader_species_weight_mult`（长寿/卓越抬权、短命降权） |
+| 黄金世代与传统特质协同（Paragons） · `Patch_4.6.X`） | `4.6.0` 时黄金学院学员无法正确吃到部分传统开局赠特质 | `4.6.1` 修复后，`黄金世代` 4 名学员可正常获取`学识渊博`特质，且《天赋》与《优化神经》可正常授予基础特质 |
+| 裁军议程舰队豁免与小灰定位（Council） · `Paragons`） | 玩家常担心《裁军》议程误拆联邦舰队或 GDF | `4.6.1` 明确豁免联邦舰队、雇佣兵舰队与 GDF；L-星团《小灰》为动态生成纳米实体（特质 `leader_trait_governor_gray`）不在静态 `43` 项名单内 |
+
+---
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[08 · 领袖内阁与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ 下一章：[08.2 · 星海共同体与联邦附庸](<#08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴>)
+
+{{||群星知识库/页脚反向链接}}

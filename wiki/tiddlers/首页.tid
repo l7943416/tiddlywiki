@@ -1,5 +1,5 @@
 created: 20261212160000000
-modified: 20261212160000000
+modified: 20261212164756000
 tags: 导航
 title: 首页
 type: text/vnd.tiddlywiki
@@ -19,3 +19,13 @@ type: text/vnd.tiddlywiki
 # 本地启动编辑服务：`npm run dev`（浏览器访问 `http://127.0.0.1:8080`）
 # 本地构建单文件离线版：`npm run build`（输出至 `wiki/output/index.html`）
 # 推送至 `main` 分支后，GitHub Actions 自动构建并发布至 GitHub Pages
+
+<!-- STELLARIS-KB-PORTAL-START -->
+!! 已同步知识库
+
+* ''[[《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]]''（`Corona Borealis v4.6.1`｜全 36 款官方中文 DLC｜15 分卷、66 篇原子章节、4 张高清信息流程图、72 组对称语义双链）
+
+<div class="tc-table-of-contents">
+<<toc-selective-expandable "《群星》Corona Borealis v4.6.1 全量攻略与百科知识库">>
+</div>
+<!-- STELLARIS-KB-PORTAL-END -->

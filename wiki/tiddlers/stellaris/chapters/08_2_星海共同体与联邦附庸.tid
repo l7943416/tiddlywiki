@@ -1,0 +1,784 @@
+caption: 08.2 · 星海共同体与联邦附庸
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 08_百科_领袖内阁共同体联邦与政令.md
+stellaris-anchor: 08_galcom
+stellaris-kind: chapter
+stellaris-order: 08.2
+stellaris-version: 4.6.1
+stellaris-vol: 08
+tags: [[08 · 百科：领袖、内阁、共同体、联邦与政令]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴
+type: text/markdown
+
+> **所属分卷**：[08 · 百科：领袖、内阁、共同体、联邦与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/08_百科_领袖内阁共同体联邦与政令.md`（第 `2/5` 章，原节标题：《群星》4.6 星海共同体、联邦、专精附庸与太空城邦全图鉴）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[08 · 领袖内阁与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ 上一章：[08.1 · 领袖特质与内阁英杰](<#08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴>) ｜ 下一章：[08.3 · 政策法令派系与局势](<#08.3 · 政策、法令、派系、局势与星界文物行动全图鉴>)
+
+## 《群星》4.6 星海共同体、联邦、专精附庸与太空城邦全图鉴
+
+> **基准版本**：`Stellaris Corona Borealis v4.6.1` 实装脚本与官方简体中文逐项核验。
+> **评级图例**：**`S`** = 战略核心／必推必抢；**`A`** = 高收益主力；**`B`** = 常规过渡／按流派选用；**`C`** = 边缘／废除或惩罚条款；**`特`** = 专属／事件／特殊机制。
+
+---
+
+### 一、外交权重公式、表决规则与全 `280` 项星海共同体议案全图鉴
+
+#### 1.1 外交权重公式与星海共同体表决机制
+
+当非格式塔／非净世狂热者国家与全银河至少 `70%` 国家建交（且存在至少 `3` 个非灭绝政权）时，触发成立**星海共同体**；议会表决每轮持续 **`1,440` 天（`4` 年）**，每 `4` 个月可改票一次；星海托管人可在表决过半后提前结束议程。
+
+- **基础外交权重构成**：
+  - **经济权重**：帝国经济实力 × `0.15`（`DIPLOMACY_WEIGHT_ECONOMY_FACTOR = 0.15`）。
+  - **舰队权重**：舰队战力 × `0.025`（`DIPLOMACY_WEIGHT_NAVAL_FACTOR = 0.025`）。
+  - **科技权重**：科技水平 × `0.10`（`DIPLOMACY_WEIGHT_TECHNOLOGY_FACTOR = 0.1`；注：游戏内 relative_power 基准系数经缩放后折算约占科研面板比例）。
+  - **人口权重**：每口按 `0.01 + 2.0 × 人口幸福度`（无幸福度／格式塔固定 `1.0`；`DIPLOMACY_WEIGHT_POP_BASE = 0.01`、`DIPLOMACY_WEIGHT_POP_HAPPINESS = 2.0`）。
+- **关键全局乘区与修正**：
+  - 派驻星海共同体`行政官`代表：每级技能 **`+10%`** 总外交权重（`4.6` 起文本已统一称“代表 Delegate”而非特使）。
+  - 常任星海议会成员表决权重倍率 **`×1.5`**（`COUNCIL_DIPLOMACY_WEIGHT_MODIFIER = 1.5`）；内阁`国务卿`（含格式塔`调控节点`）空缺惩罚 **`-25%`**。
+  - **人情借调（Favors）**：每耗 **`10` 影响力**向投反对／对立票的成员借用 `1` 份人情，为己方附加对方 **`+10%`** 外交权重（不削减对方自身票数），单国上限 `10` 份、单次议案全银河总上限 `100` 份。
+  - **提案赌注**：提案若获通过，提案国获得 6 年 `+5%` 外交权重；若遭否决，承受 6 年 `-5%` 外交权重。
+
+#### 1.2 全 `10` 项星海焦点（`galactic_focuses`）
+
+| 星海焦点名与脚本 ID | 适用范围与激活前置 | 核心效果／战略意义 |
+| --- | --- | --- |
+| 战胜肃正协议（galactic_focus_crisis_contingency） | 肃正协议危机爆发且尚未终结 | **A**｜肃正协议是整个星系面临的真正危机，我们必须团结一致，战胜威胁。 |
+| 战胜大可汗（galactic_focus_crisis_greatkhan） | 大可汗掠夺者危机爆发且尚未终结 | **A**｜大可汗是整个星系面临的真正危机，我们必须团结一致，战胜威胁。 |
+| 战胜灰蛊风暴（galactic_focus_crisis_nanites） | L-星门灰蛊风暴爆发且尚未终结 | **A**｜灰蛊风暴是整个星系面临的真正危机，我们必须团结一致，战胜威胁。 |
+| 战胜虫群天灾（galactic_focus_crisis_prethoryn） | 虫群天灾（索林原虫）入侵且尚未终结 | **A**｜虫群天灾是整个星系面临的真正危机，我们必须团结一致，战胜威胁。 |
+| 战胜塞塔娜（galactic_focus_crisis_synth_queen） | 塞塔娜（合成女王）危机爆发且尚未终结 | **A**｜塞塔娜是整个星系的危机和威胁。我们必须团结起来打败她。 |
+| 战胜破界者（galactic_focus_crisis_unbidden） | 破界者（高维恶魔）入侵且尚未终结 | **A**｜破界者是整个星系面临的真正危机，我们必须团结一致，战胜威胁。 |
+| 击败虚空虫疫（galactic_focus_crisis_voidworm_plague） | 虚空虫疫中期危机爆发期间 | **A**｜虚空虫疫威胁着整个星系。我们必须团结起来，战胜这种寄生虫的威胁。 |
+| 终结天堂之战（galactic_focus_crisis_war_in_heaven） | 天堂之战爆发且尚未终结 | **A**｜神仙打架，凡人遭难。在天堂之战中存活下来。 |
+| 泛星系贸易市场的成立（galactic_focus_form_the_galactic_market） | 泛星系贸易市场竞标提名期间 | **A**｜国际贸易论坛即将成立，而其中央贸易空间站的控制者必将从中获益。 如果我们希望竞争市场东道主的头衔，可以在几年的时间里使用决议来提名我们的一个星球主持泛星系贸易市场空间站。 |
+| 通过一项议案（galactic_focus_pass_a_resolution） | 尚未通过任一项共同体议案时 | **A**｜向那些爱唱反调的人证明星海共同体可以做到同心协力。 |
+
+#### 1.3 全 `280` 项星海共同体议案（按 `37` 组分类）与表决倾向指南
+
+> 本表完整收录 v4.6.1 实装数据 全部 **`280`** 项议案（覆盖全部 **`37`** 组议案类目，含 4.6《游牧》圣武士倡议／危机分析／超国家防卫军、《虚境之影》恶毒光环、《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》意识形态法案／宣告帝国真理与《宇宙风暴》两大气象组）。
+
+##### 组群：贸易与产业（共 31 项｜涵盖类目：星系贸易 `resolution_category_commerce`、工业发展 `resolution_category_industry`、泛星系贸易市场 `resolution_category_market`、制裁：贸易与产业 `resolution_category_sanctions_commerce_industry`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 废除术语标准化（resolution_commerce_repeal_1） | 星系贸易 · 废除 · `100` 影响 | 无违约 | **C**｜自由市场应当保有最大限度的自由，不应被星海共同体干预。 |
+| 废除协同私掠打击（resolution_commerce_repeal_2） | 星系贸易 · 废除 · `150` 影响 | 无违约 | **C**｜术语标准化 +1 |
+| 废除不发达星系利用（resolution_commerce_repeal_3） | 星系贸易 · 废除 · `200` 影响 | 无违约 | **C**｜术语标准化 +1、协同私掠打击 +1 |
+| 废除全局资产协作（resolution_commerce_repeal_4） | 星系贸易 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜术语标准化 +1、协同私掠打击 +1、不发达星系利用 +1 |
+| 废除利润最大化引擎（resolution_commerce_repeal_5） | 星系贸易 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜术语标准化 +1、协同私掠打击 +1、不发达星系利用 +1、全局资产协作 +1 |
+| 术语标准化（resolution_commerce_buzzword_standardization） | 星系贸易 · L1 · `100` 影响 | 需先通过前置 | **B**｜术语标准化 +1 |
+| 协同私掠打击（resolution_commerce_leveraged_privateering） | 星系贸易 · L2 · `150` 影响 | 需先通过前置 | **B**｜术语标准化 +1、协同私掠打击 +1 |
+| 不发达星系利用（resolution_commerce_underdeveloped_system_utilization） | 星系贸易 · L3 · `200` 影响 | 需先通过前置 | **A**｜术语标准化 +1、协同私掠打击 +1、不发达星系利用 +1 |
+| 全局资产协作（resolution_commerce_holistic_asset_coordination） | 星系贸易 · L4 · `250` 影响 | 需先通过前置 · Federations | **A**｜术语标准化 +1、协同私掠打击 +1、不发达星系利用 +1、全局资产协作 +1 |
+| 利润最大化引擎（resolution_commerce_profit_maximization_engines） | 星系贸易 · L5 · `300` 影响 | 需先通过前置 · Federations | **S**｜术语标准化 +1、协同私掠打击 +1、不发达星系利用 +1、全局资产协作 +1、利润最大化引擎 +1 |
+| 废除规则便利化（resolution_industry_repeal_1） | 工业发展 · 废除 · `100` 影响 | 无违约 | **C**｜星海共同体无权干预工业事宜。我们不应该被其他国家强加观点。 |
+| 废除集中废弃物管理（resolution_industry_repeal_2） | 工业发展 · 废除 · `150` 影响 | 无违约 | **C**｜规则便利化 +1 |
+| 废除建设美好明天（resolution_industry_repeal_3） | 工业发展 · 废除 · `200` 影响 | 无违约 | **C**｜规则便利化 +1、集中废弃物管理 +1 |
+| 废除环境条例豁免（resolution_industry_repeal_4） | 工业发展 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜规则便利化 +1、集中废弃物管理 +1、建设美好明天 +1 |
+| 废除丰饶计划（resolution_industry_repeal_5） | 工业发展 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜规则便利化 +1、集中废弃物管理 +1、建设美好明天 +1、环境条例豁免 +1 |
+| 规则便利化（resolution_industry_regulatory_facilitation） | 工业发展 · L1 · `100` 影响 | 需先通过前置 | **B**｜规则便利化 +1 |
+| 集中废弃物管理（resolution_industry_collective_waste_management） | 工业发展 · L2 · `150` 影响 | 需先通过前置 | **B**｜规则便利化 +1、集中废弃物管理 +1 |
+| 建设美好明天（resolution_industry_building_a_better_tomorrow） | 工业发展 · L3 · `200` 影响 | 需先通过前置 | **A**｜规则便利化 +1、集中废弃物管理 +1、建设美好明天 +1 |
+| 环境条例豁免（resolution_industry_environmental_ordinance_waivers） | 工业发展 · L4 · `250` 影响 | 需先通过前置 · Federations | **S**｜规则便利化 +1、集中废弃物管理 +1、建设美好明天 +1、环境条例豁免 +1 |
+| 丰饶计划（resolution_industry_project_cornucopia） | 工业发展 · L5 · `300` 影响 | 需先通过前置 · Federations | **A**｜规则便利化 +1、集中废弃物管理 +1、建设美好明天 +1、环境条例豁免 +1、丰饶计划 +1 |
+| 禁止有机体奴隶贸易（resolution_galactic_market_ban_sentient_organic_slave_trade） | 泛星系贸易市场 · 专项 · `25` 影响 | 无违约 · Federations/Megacorp | **B**｜利用泛星系贸易市场交易有情感的有机体简直可恶至极。我们应该禁止这种行为。 |
+| 允许有机体奴隶贸易（resolution_galactic_market_repeal_sentient_organic_slave_trade） | 泛星系贸易市场 · 废除 · `25` 影响 | 无违约 · Federations/Megacorp | **C**｜经济指标证明，我们先前对有机体奴隶贸易的限制显然大错特错。我们应当废除禁令，看自由市场如何化腐朽为神奇。 |
+| 禁止交易有情感的奴隶（resolution_galactic_market_ban_sentient_slave_trade） | 泛星系贸易市场 · 专项 · `25` 影响 | 无违约 · Federations/Megacorp | **B**｜遗憾的是，我们先前的议案有漏洞，导致有人买卖有情感的机械体或有机体。我们应该亡羊补牢，禁止在泛星系贸易市场上交易任何感性生命体。 |
+| 允许交易有情感的机械奴隶（resolution_galactic_market_allow_sentient_slave_trade） | 泛星系贸易市场 · 专项 · `25` 影响 | 无违约 · Federations/Megacorp | **B**｜创造者应该有权随意处置其所有物，包括能模仿情感的物体。我们应该补偏救弊，废除所谓“有情感的”机器的交易禁令。 |
+| 迁移泛星系贸易市场（resolution_galactic_market_relocate） | 泛星系贸易市场 · 专项 · `100` 影响 | 需先通过前置 · Federations/Megacorp | **B**｜我们很怀疑当前领袖能否为泛星系贸易市场尽心尽力，因此，应当发起新一轮竞争，来决定市场的领袖。 |
+| 废除轻度经济制裁（resolution_sanctions_economic_repeal_1） | 制裁：贸易与产业 · 废除 · `25` 影响 | 无违约 | **C**｜我们对违反星系法的帝国施加的经济制裁过于严苛了。用施加经济负担的方式来解决本可以通过外交手段化解的问题是错误的。 |
+| 废除中度经济制裁（resolution_sanctions_economic_repeal_2） | 制裁：贸易与产业 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜经济制裁 +1 |
+| 废除重度经济制裁（resolution_sanctions_economic_repeal_3） | 制裁：贸易与产业 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜经济制裁 +2 |
+| 轻度经济制裁（resolution_sanctions_economic_1） | 制裁：贸易与产业 · L1 · `25` 影响 | 需先通过前置 | **C**｜经济制裁 +1 |
+| 中度经济制裁（resolution_sanctions_economic_2） | 制裁：贸易与产业 · L2 · `25` 影响 | 需先通过前置 · Federations | **C**｜经济制裁 +2 |
+| 重度经济制裁（resolution_sanctions_economic_3） | 制裁：贸易与产业 · L3 · `25` 影响 | 需先通过前置 · Federations | **C**｜经济制裁 +3 |
+
+##### 组群：政治与文化（共 48 项｜涵盖类目：共同体先锋 `resolution_category_politics_tradition_1`、宪法豁免 `resolution_category_politics_tradition_2`、发展援助 `resolution_category_politics_tradition_3`、星海威胁委员会 `resolution_category_politics_tradition_4`、上上善道 `resolution_category_greatergood`、星系改革 `resolution_category_galacticreforms`、制裁：政治与文化 `resolution_category_sanctions_politics_culture`、谴责 `resolution_category_denouncements`、前超光速文明立场 `resolution_category_pre_ftl_stances`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 共同体先锋（resolution_community_champions） | 共同体先锋 · 专项 · `250` 影响 | 需先通过前置 | **B**｜共同体先锋 +1 |
+| 废除共同体先锋（resolution_community_champions_repeal） | 共同体先锋 · 废除 · `250` 影响 | 无违约 | **C**｜废除共同体先锋议案。 |
+| 宪法豁免（resolution_constitutional_immunity） | 宪法豁免 · 专项 · `250` 影响 | 需先通过前置 · 指定目标国 | **B**｜有时候你需要一双黑手来做好事。我们对那些牺牲了道德来让我们活得更舒适的人应当保有尊敬，让他们免受非难。 |
+| 废除宪法豁免（resolution_constitutional_immunity_repeal） | 宪法豁免 · 废除 · `250` 影响 | 无违约 · 指定目标国 | **C**｜废除宪法豁免议案，该帝国现在又可能被判为违反星系法了。 |
+| 发展援助（resolution_development_aides） | 发展援助 · 专项 · `250` 影响 | 需先通过前置 | **B**｜发展援助 +1 |
+| 废除发展援助（resolution_development_aides_repeal） | 发展援助 · 废除 · `250` 影响 | 无违约 | **C**｜废除发展援助议案 |
+| 星海威胁委员会（resolution_galactic_threats_committee） | 星海威胁委员会 · 专项 · `250` 影响 | 需先通过前置 | **B**｜研究员维护费 +10%、对合成女王伤害 +20%、对虫群天灾伤害 +20%、对破界者伤害 +20%、对异次元恶魔伤害 +20%、对狂热者伤害 +20%、对肃正协议伤害 +20%、对灰蛊伤害 +20%、对玩家天灾伤害 +20% |
+| 废除（resolution_galactic_threats_committee_repeal） | 星海威胁委员会 · 废除 · `250` 影响 | 无违约 | **C**｜废除议案 |
+| 废除工人权宪章（resolution_greatergood_repeal_1） | 上上善道 · 废除 · `100` 影响 | 无违约 | **C**｜星海共同体在教导成员们如何生活的方面做过头了。老实说，这太冒犯了。 |
+| 废除五年计划（resolution_greatergood_repeal_2） | 上上善道 · 废除 · `150` 影响 | 无违约 | **C**｜工人权宪章 +1 |
+| 废除自我升华（resolution_greatergood_repeal_3） | 上上善道 · 废除 · `200` 影响 | 无违约 | **C**｜工人权宪章 +1、五年计划 +1 |
+| 废除不偏不倚（resolution_greatergood_repeal_4） | 上上善道 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜工人权宪章 +1、五年计划 +1、自我升华 +1 |
+| 废除共同富裕（resolution_greatergood_repeal_5） | 上上善道 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜工人权宪章 +1、五年计划 +1、自我升华 +1、不偏不倚 +1 |
+| 工人权宪章（resolution_greatergood_workers_rights） | 上上善道 · L1 · `100` 影响 | 需先通过前置 | **B**｜工人权宪章 +1 |
+| 五年计划（resolution_greatergood_five_year_plans） | 上上善道 · L2 · `150` 影响 | 触发违约制裁 | **B**｜工人权宪章 +1、五年计划 +1 |
+| 自我升华（resolution_greatergood_greater_than_ourselves） | 上上善道 · L3 · `200` 影响 | 触发违约制裁 | **A**｜工人权宪章 +1、五年计划 +1、自我升华 +1 |
+| 不偏不倚（resolution_greatergood_balance_in_the_middle） | 上上善道 · L4 · `250` 影响 | 触发违约制裁 · Federations | **A**｜工人权宪章 +1、五年计划 +1、自我升华 +1、不偏不倚 +1 |
+| 共同富裕（resolution_greatergood_universal_prosperity_mandate） | 上上善道 · L5 · `300` 影响 | 触发违约制裁 · Federations | **S**｜工人权宪章 +1、五年计划 +1、自我升华 +1、不偏不倚 +1、共同富裕 +1 |
+| 撤销理事会常任席位（resolution_galacticreforms_revoke_permanent_seat） | 星系改革 · 专项 · `300` 影响 | 无违约 · 指定目标国 · Federations | **B**｜在换届选举期间星系理事会的成员必须为他们的任何行为负责。该帝国不配拥有常任席位。 |
+| 废除星系理事会（resolution_galacticreforms_abolish_council） | 星系改革 · 专项 · `300` 影响 | 无违约 | **C**｜星系理事会是一个非民主实体，应当被废除。 |
+| 变更理事会规模：1（resolution_galacticreforms_council_size_1） | 星系改革 · 专项 · `200` 影响 | 无违约 | **B**｜我即参议院。 |
+| 变更理事会规模：2（resolution_galacticreforms_council_size_2） | 星系改革 · 专项 · `200` 影响 | 无违约 | **B**｜限制在小规模的民主才是好民主。 |
+| 变更理事会规模：3（resolution_galacticreforms_council_size_3） | 星系改革 · 专项 · `200` 影响 | 无违约 | **B**｜星系理事会由三位成员组成是最理想的状态。 |
+| 变更理事会规模：4（resolution_galacticreforms_council_size_4） | 星系改革 · 专项 · `200` 影响 | 无违约 | **B**｜我们调整星系理事会的席位数是有其必要性的。四位应当是最合适的数量。 |
+| 变更理事会规模：5（resolution_galacticreforms_council_size_5） | 星系改革 · 专项 · `200` 影响 | 无违约 | **B**｜星系理事会中声音越多越好。 |
+| 移除理事会谴责权（resolution_galacticreforms_disable_council_denouncement） | 星系改革 · 专项 · `250` 影响 | 无违约 · Federations | **C**｜星系理事会成员应当有充分的理由才可以提出谴责。我们应当移除这项不平等且独裁的权力。 |
+| 移除理事会否决权（resolution_galacticreforms_disable_council_veto） | 星系改革 · 专项 · `250` 影响 | 无违约 · Federations | **B**｜理事会否决权这件事本身非常荒谬。为什么共同体其他成员的意愿可以被这样随意噤声？必须立刻免除它！ |
+| 理事会常任席位（resolution_galacticreforms_permanent_seat） | 星系改革 · 专项 · `300` 影响 | 无违约 · 指定目标国 · Federations | **B**｜星海共同体在该帝国领导的荫庇之下欣欣向荣。我们应当授予其一个理事会常任席位。 |
+| 设立星系理事会（resolution_galacticreforms_form_council） | 星系改革 · 专项 · `100` 影响 | 需先通过前置 | **S**｜星海共同体必须要有一个领袖的理事会以维系秩序。 |
+| 启用理事会谴责权（resolution_galacticreforms_enable_council_denouncement） | 星系改革 · 专项 · `150` 影响 | 无违约 · Federations | **C**｜我们应该赋予星系理事会给予流氓帝国以惩罚的权力。他们应当可以在共同体中提出谴责。 |
+| 启用理事会否决权（resolution_galacticreforms_enable_council_veto） | 星系改革 · 专项 · `150` 影响 | 无违约 · Federations | **B**｜星系理事会应当拥有移除议案序列中无意义议案的权力。 |
+| 提名监管人（resolution_galacticreforms_nominate_custodian） | 星系改革 · 专项 · `300` 影响 | 需先通过前置 · 指定目标国 | **S**｜需要决定性举措时，可以将一位理事会的成员推举位星海监管人。监管人具有被赋予特殊的权力并可以提出新的强力议案。 |
+| 让监管人下台（resolution_galacticreforms_unseat_custodian） | 星系改革 · 专项 · `200` 影响 | 无违约 · 指定目标国 | **B**｜是时候终结现任监管人的腐朽运作了。他们必须在危害星海共同体之前立刻离任！ |
+| 废除轻度行政制裁（resolution_sanctions_administrative_repeal_1） | 制裁：政治与文化 · 废除 · `25` 影响 | 无违约 | **C**｜我们所施行的行政制裁无法达成预期效果——我们应该充分运用一切可能的外交渠道说服这些帝国配合我们的共同体。 |
+| 废除中度行政制裁（resolution_sanctions_administrative_repeal_2） | 制裁：政治与文化 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜行政制裁 +1 |
+| 废除重度行政制裁（resolution_sanctions_administrative_repeal_3） | 制裁：政治与文化 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜行政制裁 +2 |
+| 轻度行政制裁（resolution_sanctions_administrative_1） | 制裁：政治与文化 · L1 · `25` 影响 | 需先通过前置 | **C**｜行政制裁 +1 |
+| 中度行政制裁（resolution_sanctions_administrative_2） | 制裁：政治与文化 · L2 · `25` 影响 | 需先通过前置 · Federations | **C**｜行政制裁 +2 |
+| 重度行政制裁（resolution_sanctions_administrative_3） | 制裁：政治与文化 · L3 · `25` 影响 | 需先通过前置 · Federations | **C**｜行政制裁 +3 |
+| 征讨（resolution_mutualdefense_castigation_denouncement） | 谴责 · 专项 · `25` 影响 | 无违约 · 指定目标国 · Federations | **C**｜对目标帝国发出正式的谴责声明。该行为可以非星海共同体的国家或违反星系法的帝国为目标发起。 |
+
+#### 组群：政治与文化（共 48 项｜涵盖类目：共同体先锋 `resolution_category_politics_tradition_1`、宪法豁免 `resolution_category_politics_tradition_2`、发展援助 `resolution_category_politics_tradition_3`、星海威胁委员会 `resolution_category_politics_tradition_4`、上上善道 `resolution_category_greatergood`、星系改革 `resolution_category_galacticreforms`、制裁：政治与文化 `resolution_category_sanctions_politics_culture`、谴责 `resolution_category_denouncements`、前超光速文明立场 `resolution_category_pre_ftl_stances`）（续表 2：第 41–48 项／共 48 项）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 理事会谴责（resolution_council_denouncement） | 谴责 · 专项 · `100` 影响 | 需先通过前置 · 指定目标国 | **C**｜星海理事会可以提出一项议案以谴责星海共同体中不友好的成员，如果通过他们则更容易遭受已经推出的制裁。 当然，该权力不会被滥用。 |
+| 谴责意识形态（resolution_council_ideology_denouncement） | 谴责 · 专项 · `100` 影响 | 需先通过前置 · 指定目标国 · Willpower | **C**｜我们有责任揭露和谴责有害的意识形态，以防它们危及无数文明。 |
+| 废除平等相待法案（resolution_pre_ftl_stances_repeal_1） | 前超光速文明立场 · 废除 · `100` 影响 | 无违约 · First Contact Story Pack | **C**｜对那些几乎没有能力离开自己家园的“文明”平等相待简直荒谬至极。星海共同体的帝国应当有权利按各自认为合适的方式对待他们境内的低等文明。 |
+| 废除不予干涉法案（resolution_pre_ftl_stances_repeal_2） | 前超光速文明立场 · 废除 · `100` 影响 | 无违约 · First Contact Story Pack | **C**｜仅仅因为有一些蛮子蹲在上头，就禁止星海共同体的帝国充分利用合法属于他们的资源就是在亵渎我们智慧、侵害发展的权利。 |
+| 废除开发利用法案（resolution_pre_ftl_stances_repeal_3） | 前超光速文明立场 · 废除 · `100` 影响 | 无违约 · First Contact Story Pack | **C**｜只因其科技水平就可以将某个文明视作一种有待开发的资源简直罪不可赦。星海共同体的帝国应当保障那些将会追随我们步入星空的文明享有和其他物种一样的权利。 |
+| 平等相待法案（resolution_pre_ftl_stances_equal_standing） | 前超光速文明立场 · 专项 · `100` 影响 | 触发违约制裁 · First Contact Story Pack | **B**｜潜入类行动难度 +2 |
+| 不予干涉法案（resolution_pre_ftl_stances_non_interference） | 前超光速文明立场 · 专项 · `100` 影响 | 触发违约制裁 · First Contact Story Pack | **B**｜潜入类行动难度 +3 |
+| 开发利用法案（resolution_pre_ftl_stances_exploitation） | 前超光速文明立场 · 专项 · `100` 影响 | 触发违约制裁 · First Contact Story Pack | **B**｜潜入类行动技能 +2 |
+
+##### 组群：环境与科技（共 66 项｜涵盖类目：生态保护 `resolution_category_ecology`、解放知识 `resolution_category_galacticstudies`、生命之神圣 `resolution_category_divinity`、太空兽群 `resolution_category_space_fauna_tiyanki`、制裁：环境与科技 `resolution_category_sanctions_environment_technology`、宇宙气象开发 `resolution_category_space_weather_exploitation_stances`、风暴环保主义 `resolution_category_storm_environmentalists_stances`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 废除泛星系回收倡议（resolution_ecology_repeal_1） | 生态保护 · 废除 · `100` 影响 | 无违约 | **C**｜尽管保护环境的重要性显而易见，星海共同体的各个帝国应得到足够的信任，并自行作出自己的决定。 |
+| 废除自然保护区（resolution_ecology_repeal_2） | 生态保护 · 废除 · `150` 影响 | 无违约 | **C**｜泛星系回收倡议 +1 |
+| 废除一体化园林（resolution_ecology_repeal_3） | 生态保护 · 废除 · `200` 影响 | 无违约 | **C**｜泛星系回收倡议 +1、自然保护区 +1 |
+| 废除环境控制委员会（resolution_ecology_repeal_4） | 生态保护 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜泛星系回收倡议 +1、自然保护区 +1、一体化园林 +1 |
+| 废除天堂计划（resolution_ecology_repeal_5） | 生态保护 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜泛星系回收倡议 +1、自然保护区 +1、一体化园林 +1、环境控制委员会 +1 |
+| 泛星系回收倡议（resolution_ecology_recycling_initiatives） | 生态保护 · L1 · `100` 影响 | 需先通过前置 | **B**｜泛星系回收倡议 +1 |
+| 自然保护区（resolution_ecology_natural_sanctuaries） | 生态保护 · L2 · `150` 影响 | 需先通过前置 | **B**｜泛星系回收倡议 +1、自然保护区 +1 |
+| 一体化园林（resolution_ecology_integrated_gardens） | 生态保护 · L3 · `200` 影响 | 需先通过前置 | **A**｜泛星系回收倡议 +1、自然保护区 +1、一体化园林 +1 |
+| 环境控制委员会（resolution_ecology_environmental_control_board） | 生态保护 · L4 · `250` 影响 | 触发违约制裁 · Federations | **A**｜泛星系回收倡议 +1、自然保护区 +1、一体化园林 +1、环境控制委员会 +1 |
+| 天堂计划（resolution_ecology_paradise_initiative） | 生态保护 · L5 · `300` 影响 | 触发违约制裁 · Federations | **A**｜泛星系回收倡议 +1、自然保护区 +1、一体化园林 +1、环境控制委员会 +1、天堂计划 +1 |
+| 废除科研合作渠道（resolution_galacticstudies_repeal_1） | 解放知识 · 废除 · `100` 影响 | 无违约 | **C**｜星系法正将大量知识产权及国家安全问题置于危险之中。我们必须废除这些误入歧途的法律以便保护我们的民众。 |
+| 废除星型研究网络（resolution_galacticstudies_repeal_2） | 解放知识 · 废除 · `150` 影响 | 无违约 | **C**｜科研合作渠道 +1 |
+| 废除高级异星学（resolution_galacticstudies_repeal_3） | 解放知识 · 废除 · `200` 影响 | 无违约 | **C**｜科研合作渠道 +1、星型研究网络 +1 |
+| 废除重构伦理准则（resolution_galacticstudies_repeal_4） | 解放知识 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜科研合作渠道 +1、星型研究网络 +1、高级异星学 +1 |
+| 废除异次元体实验方法（resolution_galacticstudies_repeal_5） | 解放知识 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜科研合作渠道 +1、星型研究网络 +1、高级异星学 +1、重构伦理准则 +1 |
+| 科研合作渠道（resolution_galacticstudies_cooperative_research_channels） | 解放知识 · L1 · `100` 影响 | 需先通过前置 | **B**｜科研合作渠道 +1 |
+| 星型研究网络（resolution_galacticstudies_astral_studies_network） | 解放知识 · L2 · `150` 影响 | 需先通过前置 | **B**｜科研合作渠道 +1、星型研究网络 +1 |
+| 高级异星学（resolution_galacticstudies_advanced_xenostudies） | 解放知识 · L3 · `200` 影响 | 触发违约制裁 | **A**｜科研合作渠道 +1、星型研究网络 +1、高级异星学 +1 |
+| 重构伦理准则（resolution_galacticstudies_ethical_guideline_refactoring） | 解放知识 · L4 · `250` 影响 | 触发违约制裁 · Federations | **S**｜科研合作渠道 +1、星型研究网络 +1、高级异星学 +1、重构伦理准则 +1 |
+| 异次元体实验方法（resolution_galacticstudies_extradimensional_experimentation） | 解放知识 · L5 · `300` 影响 | 触发违约制裁 · Federations | **S**｜科研合作渠道 +1、星型研究网络 +1、高级异星学 +1、重构伦理准则 +1、异次元体实验方法 +1 |
+| 废除安抚落魄者（resolution_divinity_repeal_1） | 生命之神圣 · 废除 · `100` 影响 | 无违约 | **C**｜这些令人厌恶的歧视性议案每存在一天都会让星海共同体蒙羞。人造生命也是生命。 |
+| 废除无魂之族的贡奉（resolution_divinity_repeal_2） | 生命之神圣 · 废除 · `150` 影响 | 无违约 | **C**｜安抚落魄者 +1 |
+| 废除工作权（resolution_divinity_repeal_3） | 生命之神圣 · 废除 · `200` 影响 | 无违约 | **C**｜安抚落魄者 +1、无魂之族的贡奉 +1 |
+| 废除无魂之族无发言权（resolution_divinity_repeal_4） | 生命之神圣 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜安抚落魄者 +1、无魂之族的贡奉 +1、工作权 +1 |
+| 废除神裁使命（resolution_divinity_repeal_5） | 生命之神圣 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜安抚落魄者 +1、无魂之族的贡奉 +1、工作权 +1、无魂之族无发言权 +1 |
+| 安抚落魄者（resolution_divinity_comfort_the_fallen） | 生命之神圣 · L1 · `100` 影响 | 需先通过前置 | **B**｜安抚落魄者 +1；失业劳工的不满度惩罚减少10%。 |
+| 无魂之族的贡奉（resolution_divinity_tithe_on_the_soulless） | 生命之神圣 · L2 · `150` 影响 | 需先通过前置 | **B**｜安抚落魄者 +1、无魂之族的贡奉 +1 |
+| 工作权（resolution_divinity_right_to_work） | 生命之神圣 · L3 · `200` 影响 | 需先通过前置 | **A**｜安抚落魄者 +1、无魂之族的贡奉 +1、工作权 +1；相较于失业机械人口，失业有机人口享有工作优先权。 |
+| 无魂之族无发言权（resolution_divinity_silence_the_soulless） | 生命之神圣 · L4 · `250` 影响 | 触发违约制裁 · Federations | **A**｜安抚落魄者 +1、无魂之族的贡奉 +1、工作权 +1、无魂之族无发言权 +1；无魂之族无发言权 +1；机械帝国和经历过合成进化的机械体的外交权重减少-25%。；合成进化特殊项目现已禁用。 |
+| 神裁使命（resolution_divinity_a_defined_purpose） | 生命之神圣 · L5 · `300` 影响 | 触发违约制裁 · Federations | **S**｜安抚落魄者 +1、无魂之族的贡奉 +1、工作权 +1、无魂之族无发言权 +1、神裁使命 +1；人工智能公民权人工智能政策现已禁用。；没有失控机仆的机械智能帝国会被认为违反星系法，但是会有机会接纳这条国民理念。 |
+| 废除缇扬奇害兽管制（resolution_repeal_tiyanki_pest_control） | 太空兽群 · 废除 · `25` 影响 | 无违约 | **C**｜星海共同体无权迫使其成员国对缇扬奇格杀勿论。 |
+| 废除缇扬奇保护法（resolution_repeal_tiyanki_conservation_act） | 太空兽群 · 废除 · `25` 影响 | 无违约 | **C**｜星海共同体不该决定其成员国如何对待缇扬奇。 |
+| 废除太空变形虫保护法案（resolution_repeal_amoeba_conservation_act） | 太空兽群 · 废除 · `25` 影响 | 无违约 | **C**｜太空变形虫是害虫，必须将其尽数消灭。 |
+| 废除虚空虫灭绝（resolution_repeal_voidworm_eradication） | 太空兽群 · 废除 · `25` 影响 | 无违约 | **C**｜星海共同体没有权利消灭虚空虫物种。 |
+| 废除岩居兽灭绝（resolution_repeal_cutholoid_eradication） | 太空兽群 · 废除 · `25` 影响 | 无违约 | **C**｜星海共同体的存在并不是为了不分青红皂白强行消灭岩居兽物种的。 |
+| 缇扬奇害兽管制（resolution_tiyanki_pest_control） | 太空兽群 · 专项 · `25` 影响 | 触发违约制裁 · Federations | **B**｜这些漫游的缇扬奇不只惹人厌烦，还实际危害了航行安全。绝不能容忍在星系中愈发繁忙的航道上有这种难以预测的生物存在。 |
+| 缇扬奇保护法（resolution_tiyanki_conservation_act） | 太空兽群 · 专项 · `25` 影响 | 触发违约制裁 · Federations | **B**｜缇扬奇是一种独特的太空生物，我们必须对其进行保护，使之免遭伤害。 |
+| 太空变形虫保护法案（resolution_amoeba_conservation_act） | 太空兽群 · 专项 · `25` 影响 | 触发违约制裁 · Federations | **B**｜尽管外表平平无奇，但与其他所有种群一样，太空变形虫也有在星系中畅游的权利。我们必须将其视为值得珍视的一种生命形态，而非可以随意捕杀的害虫。 |
+| 虚空虫灭绝（resolution_voidworm_eradication） | 太空兽群 · 专项 · `25` 影响 | 触发违约制裁 · Federations/Grand Archive | **B**｜有寄生天性的虚空虫是星系的祸害，对有人居住的世界构成威胁。它们的自然生命周期破坏了星系生态系统的平衡，应该被彻底消灭。 |
+| 岩居兽灭绝（resolution_cutholoid_eradication） | 太空兽群 · 专项 · `25` 影响 | 触发违约制裁 · Federations/Grand Archive | **B**｜不应该容许吞噬舰船的岩居兽在文明的星系内存在。必须不惜一切代价消灭这些生物。 |
+
+#### 组群：环境与科技（共 66 项｜涵盖类目：生态保护 `resolution_category_ecology`、解放知识 `resolution_category_galacticstudies`、生命之神圣 `resolution_category_divinity`、太空兽群 `resolution_category_space_fauna_tiyanki`、制裁：环境与科技 `resolution_category_sanctions_environment_technology`、宇宙气象开发 `resolution_category_space_weather_exploitation_stances`、风暴环保主义 `resolution_category_storm_environmentalists_stances`）（续表 2：第 41–66 项／共 66 项）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 废除轻度科研制裁（resolution_sanctions_tech_repeal_1） | 制裁：环境与科技 · 废除 · `25` 影响 | 无违约 | **C**｜我们对违反星系法的帝国施加的科研制裁过于严苛了。用压制科学进步的方式来解决本可以通过外交手段化解的问题是错误的。 |
+| 废除中度科研制裁（resolution_sanctions_tech_repeal_2） | 制裁：环境与科技 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜科研制裁 +1 |
+| 废除重度科研制裁（resolution_sanctions_tech_repeal_3） | 制裁：环境与科技 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜科研制裁 +2 |
+| 轻度科研制裁（resolution_sanctions_tech_1） | 制裁：环境与科技 · L1 · `25` 影响 | 需先通过前置 | **C**｜科研制裁 +1 |
+| 中度科研制裁（resolution_sanctions_tech_2） | 制裁：环境与科技 · L2 · `25` 影响 | 需先通过前置 · Federations | **C**｜科研制裁 +2 |
+| 重度科研制裁（resolution_sanctions_tech_3） | 制裁：环境与科技 · L3 · `25` 影响 | 需先通过前置 · Federations | **C**｜科研制裁 +3 |
+| 风暴知识分享（resolution_cosmic_storms_shared_knowledge） | 宇宙气象开发 · L1 · `100` 影响 | 需先通过前置 · Cosmic Storms | **B**｜人口外交权重 +10% |
+| 废除风暴知识分享（resolution_cosmic_storms_shared_knowledge_repeal） | 宇宙气象开发 · 废除 · `100` 影响 | 无违约 · Cosmic Storms | **C**｜如何处理宇宙风暴应该是每个国家自己的责任，不应由星海共同体来分担。 |
+| 风暴调查倡议（resolution_cosmic_storms_protection_initiative） | 宇宙气象开发 · L2 · `150` 影响 | 需先通过前置 · Cosmic Storms | **B**｜人口外交权重 +20% |
+| 废除风暴调查倡议（resolution_cosmic_storms_protection_initiative_repeal） | 宇宙气象开发 · 废除 · `150` 影响 | 无违约 · Cosmic Storms | **C**｜如何处理宇宙风暴应该是每个国家自己的责任，不应由星海共同体来分担。 |
+| 星系风暴管理（resolution_cosmic_storms_galactic_management） | 宇宙气象开发 · L3 · `200` 影响 | 需先通过前置 · Cosmic Storms | **A**｜人口外交权重 +30% |
+| 废除星系风暴管理（resolution_cosmic_storms_galactic_management_repeal） | 宇宙气象开发 · 废除 · `200` 影响 | 无违约 · Cosmic Storms | **C**｜如何处理宇宙风暴应该是每个国家自己的责任，不应由星海共同体来分担。 |
+| 风暴利用倡议（resolution_cosmic_storms_utilization_protocols） | 宇宙气象开发 · L4 · `250` 影响 | 触发违约制裁 · Cosmic Storms | **A**｜人口外交权重 +40% |
+| 废除风暴利用倡议（resolution_cosmic_storms_utilization_protocols_repeal） | 宇宙气象开发 · 废除 · `250` 影响 | 无违约 · Cosmic Storms | **C**｜如何处理宇宙风暴应该是每个国家自己的责任，不应由星海共同体来分担。 |
+| 风暴操纵指令（resolution_cosmic_storms_manipulation_mandate） | 宇宙气象开发 · L5 · `300` 影响 | 触发违约制裁 · Cosmic Storms | **A**｜人口外交权重 +50% |
+| 废除风暴操纵指令（resolution_cosmic_storms_manipulation_mandate_repeal） | 宇宙气象开发 · 废除 · `300` 影响 | 无违约 · Cosmic Storms | **C**｜如何处理宇宙风暴应该是每个国家自己的责任，不应由星海共同体来分担。 |
+| 进阶风暴研究（resolution_cosmic_storms_advanced_storm_studies） | 风暴环保主义 · L1 · `100` 影响 | 需先通过前置 · Cosmic Storms | **B**｜人口外交权重 -10%、研究站产出 +10% |
+| 废除进阶风暴研究（resolution_cosmic_storms_advanced_storm_studies_repeal） | 风暴环保主义 · 废除 · `100` 影响 | 无违约 · Cosmic Storms | **C**｜星海共同体不应该决定一个国家如何处理宇宙风暴。 |
+| 星海紧急援助（resolution_cosmic_storms_galactic_emergency_relief） | 风暴环保主义 · L2 · `150` 影响 | 触发违约制裁 · Cosmic Storms | **B**｜人口外交权重 -20%、研究站产出 +20%、舰船维护费 +10% |
+| 废除星海紧急援助（resolution_cosmic_storms_galactic_emergency_relief_repeal） | 风暴环保主义 · 废除 · `150` 影响 | 无违约 · Cosmic Storms | **C**｜星海共同体不应该决定一个国家如何处理宇宙风暴。 |
+| 风暴移动指令（resolution_cosmic_storms_storm_encouragement_mandate） | 风暴环保主义 · L3 · `200` 影响 | 触发违约制裁 · Cosmic Storms | **A**｜人口外交权重 -30%、研究站产出 +30%、舰船维护费 +15% |
+| 废除风暴移动指令（resolution_cosmic_storms_storm_encouragement_mandate_repeal） | 风暴环保主义 · 废除 · `200` 影响 | 无违约 · Cosmic Storms | **C**｜星海共同体不应该决定一个国家如何处理宇宙风暴。 |
+| 风暴操纵控制（resolution_cosmic_storms_control_restrictions） | 风暴环保主义 · L4 · `250` 影响 | 触发违约制裁 · Cosmic Storms | **A**｜人口外交权重 -40%、研究站产出 +40%、舰船维护费 +20% |
+| 废除风暴操纵控制（resolution_cosmic_storms_control_restrictions_repeal） | 风暴环保主义 · 废除 · `250` 影响 | 无违约 · Cosmic Storms | **C**｜星海共同体不应该决定一个国家如何处理宇宙风暴。 |
+| 风暴保护倡议（resolution_cosmic_storms_preservation_initiative） | 风暴环保主义 · L5 · `300` 影响 | 触发违约制裁 · Cosmic Storms | **A**｜人口外交权重 -50%、研究站产出 +50%、舰船维护费 +25% |
+| 废除风暴保护倡议（resolution_cosmic_storms_preservation_initiative_repeal） | 风暴环保主义 · 废除 · `300` 影响 | 无违约 · Cosmic Storms | **C**｜星海共同体不应该决定一个国家如何处理宇宙风暴。 |
+
+##### 组群：防御与战争（共 40 项｜涵盖类目：共同防御 `resolution_category_mutualdefense`、战争规则 `resolution_category_rulesofwar`、天灾指定 `resolution_category_declare_crisis`、制裁：防御与战争 `resolution_category_sanctions_defense_war`、防卫私有化 `resolution_category_defenseprivatization`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 废除常备之盾（resolution_mutualdefense_repeal_1） | 共同防御 · 废除 · `100` 影响 | 无违约 | **C**｜军事事务应当由联邦与防御条约所决定，参议院无权干涉。 |
+| 废除军事准备法案（resolution_mutualdefense_repeal_2） | 共同防御 · 废除 · `150` 影响 | 无违约 | **C**｜常备之盾 +1 |
+| 废除你的敌人就是我的敌人（resolution_mutualdefense_repeal_3） | 共同防御 · 废除 · `200` 影响 | 无违约 | **C**｜常备之盾 +1、舰队实力产生的外交权重 +1 |
+| 废除征讨檄文（resolution_mutualdefense_repeal_4） | 共同防御 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜常备之盾 +1、舰队实力产生的外交权重 +2 |
+| 废除背离遏制理论（resolution_mutualdefense_repeal_5） | 共同防御 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜常备之盾 +1、舰队实力产生的外交权重 +3 |
+| 常备之盾（resolution_mutualdefense_the_readied_shield） | 共同防御 · L1 · `100` 影响 | 需先通过前置 | **S**｜常备之盾 +1 |
+| 军事准备法案（resolution_mutualdefense_military_readiness_act） | 共同防御 · L2 · `150` 影响 | 触发违约制裁 | **B**｜常备之盾 +1、舰队实力产生的外交权重 +1 |
+| 你的敌人就是我的敌人（resolution_mutualdefense_enemy_of_my_enemy） | 共同防御 · L3 · `200` 影响 | 触发违约制裁 | **A**｜常备之盾 +1、舰队实力产生的外交权重 +2 |
+| 征讨檄文（resolution_mutualdefense_castigation_proclamation） | 共同防御 · L4 · `250` 影响 | 触发违约制裁 · Federations | **A**｜常备之盾 +1、舰队实力产生的外交权重 +3 |
+| 背离遏制理论（resolution_mutualdefense_renegade_containment） | 共同防御 · L5 · `300` 影响 | 触发违约制裁 · Federations | **A**｜常备之盾 +1、舰队实力产生的外交权重 +4 |
+| 废除守护天使法案（resolution_rulesofwar_repeal_1） | 战争规则 · 废除 · `100` 影响 | 无违约 | **C**｜强权即公理。通过限制战争来掩盖战争的恐怖不过是自欺欺人罢了。当真正的威胁出现时，我们应该废除这些法条，解除限制。 |
+| 废除敬畏生命（resolution_rulesofwar_repeal_2） | 战争规则 · 废除 · `150` 影响 | 无违约 | **C**｜守护天使法案 +1 |
+| 废除独立军事法庭（resolution_rulesofwar_repeal_3） | 战争规则 · 废除 · `200` 影响 | 无违约 | **C**｜守护天使法案 +1、敬畏生命 +1 |
+| 废除最后手段学说（resolution_rulesofwar_repeal_4） | 战争规则 · 废除 · `250` 影响 | 无违约 · Federations | **C**｜守护天使法案 +1、敬畏生命 +1、独立军事法庭 +1 |
+| 废除部队遣散倡议（resolution_rulesofwar_repeal_5） | 战争规则 · 废除 · `300` 影响 | 无违约 · Federations | **C**｜守护天使法案 +1、敬畏生命 +1、独立军事法庭 +1、最后手段学说 +1 |
+| 守护天使法案（resolution_rulesofwar_guardian_angels） | 战争规则 · L1 · `100` 影响 | 需先通过前置 | **B**｜守护天使法案 +1 |
+| 敬畏生命（resolution_rulesofwar_reverence_for_life） | 战争规则 · L2 · `150` 影响 | 触发违约制裁 | **B**｜守护天使法案 +1、敬畏生命 +1 |
+| 独立军事法庭（resolution_rulesofwar_independent_tribunals） | 战争规则 · L3 · `200` 影响 | 触发违约制裁 | **A**｜守护天使法案 +1、敬畏生命 +1、独立军事法庭 +1 |
+| 最后手段学说（resolution_rulesofwar_last_resort_doctrine） | 战争规则 · L4 · `250` 影响 | 触发违约制裁 · Federations | **A**｜守护天使法案 +1、敬畏生命 +1、独立军事法庭 +1、最后手段学说 +1 |
+| 部队遣散倡议（resolution_rulesofwar_demobilization_initiative） | 战争规则 · L5 · `300` 影响 | 触发违约制裁 · Federations | **C**｜守护天使法案 +1、敬畏生命 +1、独立军事法庭 +1、最后手段学说 +1、部队遣散倡议 +1 |
+| 废止天灾指定（resolution_repeal_crisis） | 天灾指定 · 废除 · `300` 影响 | 无违约 · 指定目标国 · Nemesis | **C**｜事已至此，已经够了。目标帝国现在不再被认定作星系危机，星海共同体全体成员国对其敌对状态必须立马解除。 |
+| 天灾指定（resolution_declare_crisis） | 天灾指定 · 专项 · `300` 影响 | 无违约 · 指定目标国 · Nemesis | **B**｜造船厂建舰速度 +20%、舰船维护费 -10% |
+| 废止天灾指定（resolution_repeal_crisis_empire） | 天灾指定 · 废除 · `300` 影响 | 无违约 · 指定目标国 · Nemesis | **C**｜这个所谓的天灾不再是帝国的威胁了。他们不再值得我们关注。 |
+| 天灾指定（resolution_declare_crisis_empire） | 天灾指定 · 专项 · `300` 影响 | 无违约 · 指定目标国 · Nemesis | **B**｜造船厂建舰速度 +20%、舰船维护费 -10% |
+| 废除轻度军事制裁（resolution_sanctions_military_repeal_1） | 制裁：防御与战争 · 废除 · `25` 影响 | 无违约 | **C**｜限制违反星系法的帝国的海军容量是一种有风险的议案。我们应该选择其他的手段确保他们的遵纪守法。 |
+| 废除中度军事制裁（resolution_sanctions_military_repeal_2） | 制裁：防御与战争 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜军事制裁 +1 |
+| 废除重度军事制裁（resolution_sanctions_military_repeal_3） | 制裁：防御与战争 · 废除 · `25` 影响 | 无违约 · Federations | **C**｜军事制裁 +2 |
+| 轻度军事制裁（resolution_sanctions_military_1） | 制裁：防御与战争 · L1 · `25` 影响 | 需先通过前置 | **C**｜军事制裁 +1 |
+| 中度军事制裁（resolution_sanctions_military_2） | 制裁：防御与战争 · L2 · `25` 影响 | 需先通过前置 · Federations | **C**｜军事制裁 +2 |
+| 重度军事制裁（resolution_sanctions_military_3） | 制裁：防御与战争 · L3 · `25` 影响 | 需先通过前置 · Federations | **C**｜军事制裁 +3 |
+| 废除安全承包商（resolution_defenseprivatization_repeal_1） | 防卫私有化 · 废除 · `100` 影响 | 无违约 · Overlord | **C**｜尽管国防承包商的专业性毋庸置疑，但星海共同体的国家不应当过于依赖私人的安保服务。 |
+| 废除大有可为的保护（resolution_defenseprivatization_repeal_2） | 防卫私有化 · 废除 · `150` 影响 | 无违约 · Overlord | **C**｜安全承包商 +1 |
+| 废除中立防御者（resolution_defenseprivatization_repeal_3） | 防卫私有化 · 废除 · `200` 影响 | 无违约 · Overlord | **C**｜安全承包商 +1、大有可为的保护 +1 |
+| 废除星系风险管控（resolution_defenseprivatization_repeal_4） | 防卫私有化 · 废除 · `250` 影响 | 无违约 · Overlord | **C**｜安全承包商 +1、大有可为的保护 +1、中立防御者 +1 |
+| 废除企业维和（resolution_defenseprivatization_repeal_5） | 防卫私有化 · 废除 · `300` 影响 | 无违约 · Overlord | **C**｜安全承包商 +1、大有可为的保护 +1、中立防御者 +1、星系风险管控 +1 |
+| 安全承包商（resolution_defenseprivatization_defense_contracts） | 防卫私有化 · L1 · `100` 影响 | 需先通过前置 · Overlord | **B**｜安全承包商 +1 |
+| 大有可为的保护（resolution_defenseprivatization_private_support_troops） | 防卫私有化 · L2 · `150` 影响 | 需先通过前置 · Overlord | **B**｜安全承包商 +1、大有可为的保护 +1 |
+| 中立防御者（resolution_defenseprivatization_condottieri） | 防卫私有化 · L3 · `200` 影响 | 触发违约制裁 · Overlord | **A**｜安全承包商 +1、大有可为的保护 +1、中立防御者 +1 |
+| 星系风险管控（resolution_defenseprivatization_security_business） | 防卫私有化 · L4 · `250` 影响 | 触发违约制裁 · Federations/Overlord | **A**｜安全承包商 +1、大有可为的保护 +1、中立防御者 +1、星系风险管控 +1；星系风险管控 +1 |
+| 企业维和（resolution_defenseprivatization_corporate_warlords） | 防卫私有化 · L5 · `300` 影响 | 触发违约制裁 · Federations/Overlord | **S**｜安全承包商 +1、大有可为的保护 +1、中立防御者 +1、星系风险管控 +1、企业维和 +1；星系风险管控 +1、企业维和 +1 |
+
+##### 组群：星系优先事项（共 13 项｜涵盖类目：更改星系焦点 `resolution_category_galactic_focus`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 建立泛星系贸易市场（resolution_galactic_market_form） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 | **B**｜资源储存上限 +10000 |
+| 焦点：虫群天灾（resolution_galactic_focus_crisis_prethoryn） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 | **B**｜虫群天灾对于整个星系的生命体都是威胁。如果我们不团结一致阻止他们，他们就会将我们吞食殆尽。我们应该通过星系焦点处理这一危机。 |
+| 焦点：破界者（resolution_galactic_focus_crisis_unbidden） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 | **B**｜异次元入侵者对于整个星系的生命体都是威胁。如果我们不团结一致阻止他们，他们就会将我们消灭殆尽。我们应该通过星系焦点处理这一危机。 |
+| 焦点：肃正协议（resolution_galactic_focus_crisis_contingency） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 | **B**｜名为肃正协议的人工智能对于整个星系的生命体都是威胁。如果我们不团结一致阻止他们，他们就会将我们毁灭殆尽。我们应该通过星系焦点处理这一危机。 |
+| 焦点：大可汗（resolution_galactic_focus_crisis_greatkhan） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 | **B**｜肆虐的大可汗对于整个星系的自由国度都是威胁。如果我们不团结一致阻止他们，他们的舰队将碾碎我们。我们应该通过星系焦点处理这一危机。 |
+| 焦点：灰蛊风暴（resolution_galactic_focus_crisis_nanites） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 | **B**｜从L-星团中喷涌而出纳米机器人对于整个星系的生命体都是威胁。如果我们不团结一致阻止纳米机群，他们就会将我们毁灭殆尽。我们应该通过星系焦点处理这一危机。 |
+| 焦点：谴责目标（resolution_galactic_focus_war_in_heaven_support_side_1） | 更改星系焦点 · 专项 · `100` 影响 | 触发违约制裁 | **B**｜目标在这场战争中是不义的，我们应该团结一致，公开支持目标。 |
+| 焦点：谴责目标（resolution_galactic_focus_war_in_heaven_support_side_2） | 更改星系焦点 · 专项 · `100` 影响 | 触发违约制裁 | **B**｜目标在这场战争中是不义的，我们应该团结一致，公开支持目标。 |
+| 焦点：谴责觉醒帝国双方（resolution_galactic_focus_war_in_heaven_denounce_both） | 更改星系焦点 · 专项 · `100` 影响 | 触发违约制裁 | **C**｜对觉醒帝国伤害 +25% |
+| 焦点：塞塔娜（resolution_galactic_focus_crisis_synth_queen） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 · The Machine Age | **B**｜塞塔娜对星系都是威胁。如果我们不联合起来阻止她，她会毁灭我们所有人。我们应该把应对这场天灾作为星系的焦点。 |
+| 焦点：虚空虫疫（resolution_galactic_focus_crisis_voidworm_plague） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 · Grand Archive | **B**｜虚空寄生虫对星系构成了威胁。如果我们不团结起来阻止它们，它们会将我们吞噬殆尽。我们应该把应对这场天灾作为星系的焦点。 |
+| 焦点：恶毒光环（resolution_galactic_focus_crisis_malevolent_aura） | 更改星系焦点 · 专项 · `100` 影响 | 无违约 · 指定目标国 · Shadows of the Shroud | **B**｜一股邪恶的灵能光环正在蔓延整个星系，危及所有文明。我们必须团结一致，对抗这种威胁，并打击散发此光环的帝国。这应当成为我们的星系焦点。 |
+| 废除焦点：恶毒光环（resolution_galactic_focus_repeal_crisis_malevolent_aura） | 更改星系焦点 · 废除 · `300` 影响 | 无违约 · 指定目标国 · Shadows of the Shroud | **C**｜事已至此，已经够了。我们现在不应继续将目标帝国视为集体防御的焦点。星海共同体全体成员国与之的敌对状态必须立即解除。 |
+
+##### 组群：星海帝国（共 27 项｜涵盖类目：帝国议会 `resolution_category_imperial_council`、对外关系 `resolution_category_foreign_relations`、帝国改革 `resolution_category_imperial_reforms`、帝国机构 `resolution_category_emperor_imperial_institutions`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 通过选举（resolution_emperor_by_election） | 帝国议会 · 专项 · `200` 影响 | 需先通过前置 | **B**｜如同过去的星系理事会，帝国议会的成员应当依照他们的获得投票数选出。 |
+| 通过钦点（resolution_emperor_by_appointment） | 帝国议会 · 专项 · `200` 影响 | 需先通过前置 | **B**｜帝国议会的成员必须以效忠于他们的帝皇陛下为荣幸，而陛下则可自由地从他的忠诚的臣民中挑选。 |
+| 通过适格试炼（resolution_emperor_trial_of_advancement） | 帝国议会 · 专项 · `200` 影响 | 需先通过前置 | **B**｜应当可以通过适格试炼来挑战帝国议会成员的席位，以免他们因将自身地位视作理所当然而懈怠。骄傲自满和软弱无力都必须从帝国的上层梯队中剔除。 |
+| 废除帝国议会（resolution_emperor_abolish_council） | 帝国议会 · 专项 · `300` 影响 | 无违约 | **C**｜帝国议会和跪在里面的马屁精们不过是陈腐的星海共同体悲剧式的延续。它们在新的星系纪元中没有立足之地。 |
+| 重设帝国议会（resolution_emperor_restore_council） | 帝国议会 · 专项 · `100` 影响 | 无违约 | **B**｜也许解散帝国议会的决定有点……过于仓促。在星海帝国此等庞大的体量之下，下放一定的权力是有必要的。 |
+| 变更理事会规模：1（resolution_emperor_council_size_1） | 帝国议会 · 专项 · `200` 影响 | 无违约 | **B**｜帝国的议会只需要一个忠诚的声音。 |
+| 变更理事会规模：2（resolution_emperor_council_size_2） | 帝国议会 · 专项 · `200` 影响 | 无违约 | **B**｜帝国议会中只要有两位坚定而可靠的成员就足够了。 |
+| 变更理事会规模：3（resolution_emperor_council_size_3） | 帝国议会 · 专项 · `200` 影响 | 无违约 | **B**｜由三名成员组成的帝国议会看起来是最理想的。 |
+| 变更理事会规模：4（resolution_emperor_council_size_4） | 帝国议会 · 专项 · `200` 影响 | 无违约 | **B**｜一些实际需求使我们不得不调整帝国议会的规模。四位是最好的。 |
+| 变更理事会规模：5（resolution_emperor_council_size_5） | 帝国议会 · 专项 · `200` 影响 | 无违约 | **B**｜帝国议会中声音越多就会为帝国带来越多好处。 |
+| 理事会常任席位（resolution_emperor_permanent_seat） | 帝国议会 · 专项 · `300` 影响 | 需先通过前置 · 指定目标国 | **B**｜显而易见，这位议会成员最为帝国的利益殚精极虑。他们应当被授予永久席位。 |
+| 撤销理事会常任席位（resolution_emperor_revoke_permanent_seat） | 帝国议会 · 专项 · `300` 影响 | 无违约 · 指定目标国 | **B**｜这位议会成员已经失去了帝皇陛下对其的热忱。他们的永久席位应当被收回。 |
+| 宣告帝国真理（resolution_emperor_proclaim_imperial_truth） | 帝国议会 · 专项 · `300` 影响 | 需先通过前置 · Willpower | **S**｜帝国欲长存，其皇帝的理想应为全体帝国臣民所共有。 |
+| 大远征（resolution_galactic_empire_imperial_crusade） | 对外关系 · 专项 · `100` 影响 | 需先通过前置 · 指定目标国 | **B**｜这个星系中仍有未被星海帝国所囊括的荒蛮之地，这一现状是有待改善的。帝国发动的大远征，只要获得胜利，便可迫使这一议案的目标加入帝国。 |
+| 统一战线（resolution_emperor_united_front） | 对外关系 · 专项 · `200` 影响 | 需先通过前置 | **B**｜对合成女王伤害 +20%、对虫群天灾伤害 +20%、对破界者伤害 +20%、对异次元恶魔伤害 +20%、对狂热者伤害 +20%、对肃正协议伤害 +20%、对灰蛊伤害 +20%、对玩家天灾伤害 +20%、帝国能量币产出 -3% |
+| 星海帝国治下的和平（resolution_emperor_pax_galactica） | 帝国改革 · 专项 · `200` 影响 | 需先通过前置 | **B**｜为了帝国的永续繁盛，我们绝不能陷入无意义的内斗之中。不允许成员国之间发动战争。 |
+| 废除星海帝国治下的和平（resolution_emperor_repeal_pax_galactica） | 帝国改革 · 废除 · `200` 影响 | 无违约 | **C**｜帝国倘若屈服于和平主义，就将滑向毁灭的深渊。来自内部的冲突终将使我们变得更加强大。 |
+| 帝国海军（resolution_emperor_imperial_armada） | 帝国机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜泛星系防卫军 +1 |
+| 帝国海军扩编（resolution_emperor_expand_ia） | 帝国机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜泛星系防卫军 +1、泛星系防卫军海军容量 +2000 |
+| 建立帝国军团（resolution_emperor_imperial_legions） | 帝国机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜成为帝国军团士兵效忠星系是无上的荣耀。从全帝国的军队中万里挑一，帝国军团将被训练成为极度忠诚的地面部队。 |
+| 帝国导航局（resolution_emperor_ina） | 帝国机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜星际导航局 +1 |
+| 解散帝国导航局（resolution_emperor_disband_ina） | 帝国机构 · 专项 · `200` 影响 | 无违约 | **C**｜星际导航局是一个无效且开支庞大的组织。它没有继续存在下去的必要。 |
+| 星系贸易组织（resolution_emperor_gto） | 帝国机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜星系贸易组织 +1 |
+| 解散星系贸易组织（resolution_emperor_disband_gto） | 帝国机构 · 专项 · `200` 影响 | 无违约 | **C**｜必须阻止星系贸易组织的横加干涉。贸易市场可以产生自范性规则。 |
+| 帝国安全总局（resolution_emperor_isd） | 帝国机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜帝国安全总局 +1 |
+| 帝国特许经营权（resolution_emperor_imperial_charter） | 帝国机构 · 专项 · `200` 影响 | 需先通过前置 · 指定目标国 | **B**｜可以将帝国特许经营权授予寰宇企业，赋予他们特殊的津贴，以及在帝国境内的贸易权利。 |
+| 收回特许经营权（resolution_emperor_revoke_imperial_charter） | 帝国机构 · 专项 · `200` 影响 | 无违约 · 指定目标国 | **B**｜这一安排已经不再符合星海帝国的最高利益。 |
+
+##### 组群：监管人任期（共 42 项｜涵盖类目：任期限制 `resolution_category_term_limits`、监管人改革 `resolution_category_custodian_reforms`、星海机构 `resolution_category_galactic_institutions`、危机分析 `resolution_category_crisis_analysis`、圣武士倡议 `resolution_category_paladins`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 监管人连任（resolution_custodian_extend_custodianship） | 任期限制 · 专项 · `200` 影响 | 无违约 | **B**｜创造一个更好的星系是一件需要持续投入时间的伟大事业。如果有任何持续效应的事务需要完成，那么当前的监管人就需要连任。 |
+| 取消监管人任期限制（resolution_custodian_perpetual_custodianship） | 任期限制 · 专项 · `200` 影响 | 需先通过前置 | **B**｜当前的监管人毫无疑问是共同体不可替代的守护者。他们对星系的忠诚服务应当被允许无限延长。 |
+| 结束监管人任期（resolution_custodian_end_custodianship） | 任期限制 · 专项 · `200` 影响 | 无违约 | **B**｜星海共同体不再需要一位监管人了。为此，当前的任期需要在其自然结束之前提前终止。 |
+| 统一战线（resolution_custodian_united_front） | 监管人改革 · 专项 · `200` 影响 | 需先通过前置 | **B**｜对合成女王伤害 +20%、对虫群天灾伤害 +20%、对破界者伤害 +20%、对异次元恶魔伤害 +20%、对狂热者伤害 +20%、对肃正协议伤害 +20%、对灰蛊伤害 +20%、对玩家天灾伤害 +20%、帝国能量币产出 -3% |
+| 星海动员令（resolution_custodian_galactic_mobilization） | 监管人改革 · 专项 · `200` 影响 | 需先通过前置 | **B**｜星海动员令 +1 |
+| 引入星海标准语（resolution_custodian_galactic_standard） | 监管人改革 · 专项 · `200` 影响 | 需先通过前置 | **B**｜引入星海标准语 +1 |
+| 反海盗倡议（resolution_custodian_anti_piracy） | 监管人改革 · 专项 · `200` 影响 | 需先通过前置 | **B**｜对海盗伤害 +20%、对掠夺者伤害 +20%、对大可汗伤害 +20%、帝国能量币产出 -3% |
+| 宣告星海帝国成立（resolution_custodian_form_empire） | 监管人改革 · 专项 · `200` 影响 | 需先通过前置 · Nemesis | **B**｜尽管监管人尽了极大的努力，星海共同体仍然因为内部各行其是而遭受严重削弱。设想一下，如果整个星系可以被一个强大的领袖团结起来，我们将无所不能。一个前所未有的和平而繁荣的时代近在咫尺。 |
+| 宣告觉醒星海帝国（resolution_awakened_galactic_empire） | 监管人改革 · 专项 · `200` 影响 | 无违约 | **B**｜星系中的这些年轻又天真的小国在蹒跚学步时需要有一双大手来牵着。 |
+| 授权委员会（resolution_custodian_council） | 监管人改革 · 专项 · `300` 影响 | 需先通过前置 | **B**｜授权委员会 +1 |
+| 废除授权委员会（resolution_custodian_reduce_council_power） | 监管人改革 · 专项 · `300` 影响 | 无违约 | **C**｜废除授权委员会议案 |
+| 民主议程（resolution_custodian_democratic_proceedings） | 监管人改革 · 专项 · `300` 影响 | 需先通过前置 | **B**｜议会休会期缩短 +7.5%、议会表决期缩短 +7.5% |
+| 废除民主议程（resolution_custodian_repeal_democratic_proceedings） | 监管人改革 · 废除 · `300` 影响 | 无违约 | **C**｜欲速则不达，冗长的参议院会议在民主上是有价值的，它能提供更多的辩论空间。 |
+| 泛星系防卫军（resolution_custodian_gdf） | 星海机构 · 专项 · `200` 影响 | 需先通过前置 | **S**｜泛星系防卫军 +1 |
+| 泛星系防卫军扩军（resolution_custodian_expand_gdf） | 星海机构 · 专项 · `200` 影响 | 需先通过前置 | **S**｜泛星系防卫军 +1、泛星系防卫军海军容量 +2000 |
+| 超国家防卫军（resolution_custodian_expand_gdf_2） | 星海机构 · 专项 · `300` 影响 | 需先通过前置 | **S**｜超国家防卫军 +1、泛星系防卫军海军容量 +700 |
+| 共同军事操练（resolution_custodian_gdf_drills） | 星海机构 · 专项 · `300` 影响 | 需先通过前置 | **S**｜共同军事操练 +1 |
+| 解散泛星系防卫军（resolution_custodian_disband_gdf） | 星海机构 · 专项 · `200` 影响 | 无违约 | **C**｜泛星系防卫军已经完成了它们的历史使命，现在应当被遣散。 |
+| 圣武士倡议（resolution_custodian_paladin_initiative） | 星海机构 · 专项 · `300` 影响 | 需先通过前置 | **S**｜星系需要鼓舞人心、具有亲切感的形象来为我们的舰队增添亲和力，带领我们的军队走向胜利。 |
+| 解散圣武士团（resolution_custodian_disband_paladin_initiative） | 星海机构 · 专项 · `300` 影响 | 无违约 | **C**｜英雄的时代已经过去。我们感谢圣武士们所做的一切，并知道如果需要，他们将随时准备为我们的安全而战。 |
+| 星际导航局（resolution_custodian_ina） | 星海机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜星际导航局 +1 |
+| 解散星际导航局（resolution_custodian_disband_ina） | 星海机构 · 专项 · `200` 影响 | 无违约 | **C**｜星际导航局是一个无效且开支庞大的组织。它没有继续存在下去的必要。 |
+| 星系贸易组织（resolution_custodian_gto） | 星海机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜星系贸易组织 +1 |
+| 解散星系贸易组织（resolution_custodian_disband_gto） | 星海机构 · 专项 · `200` 影响 | 无违约 | **C**｜必须阻止星系贸易组织的横加干涉。贸易市场可以产生自范性规则。 |
+| 星系刑警组织（resolution_custodian_galpol） | 星海机构 · 专项 · `200` 影响 | 需先通过前置 | **B**｜星系刑警组织 +1 |
+| 解散星系刑警组织（resolution_custodian_disband_galpol） | 星海机构 · 专项 · `200` 影响 | 无违约 | **C**｜决不允许星际刑警组织变成星海共同体统治精英的“秘密警察”。它必须被立刻解散。 |
+| 危机分析：大可汗（resolution_crisis_analysis_khan） | 危机分析 · 专项 · `300` 影响 | 需先通过前置 | **B**｜危机分析维护修正 +1 |
+| 危机分析：灰蛊风暴（resolution_crisis_analysis_tempest） | 危机分析 · 专项 · `300` 影响 | 需先通过前置 | **B**｜危机分析维护修正 +1 |
+| 危机分析：虚空虫（resolution_crisis_analysis_voidworms） | 危机分析 · 专项 · `300` 影响 | 需先通过前置 | **B**｜危机分析维护修正 +1 |
+| 危机分析：合成女王（resolution_crisis_analysis_cetana） | 危机分析 · 专项 · `300` 影响 | 需先通过前置 | **B**｜危机分析维护修正 +1 |
+| 危机分析：虫群天灾（resolution_crisis_analysis_prethoryn） | 危机分析 · 专项 · `300` 影响 | 需先通过前置 | **B**｜危机分析维护修正 +1 |
+| 危机分析：肃正协议（resolution_crisis_analysis_contingency） | 危机分析 · 专项 · `300` 影响 | 需先通过前置 | **B**｜危机分析维护修正 +1 |
+| 危机分析：异次元入侵者（resolution_crisis_analysis_unbidden） | 危机分析 · 专项 · `300` 影响 | 需先通过前置 | **B**｜危机分析维护修正 +1 |
+| 废除危机分析（resolution_repeal_crisis_analysis） | 危机分析 · 废除 · `300` 影响 | 无违约 | **C**｜我们不再需要维持战略委员会这一机构了。 |
+| 圣武士焦点：和睦（resolution_paladin_focus_teamwork） | 圣武士倡议 · 专项 · `300` 影响 | 需先通过前置 | **B**｜圣骑士需要练习并肩作战，以克服最严峻的威胁。 |
+| 圣武士焦点：领导（resolution_paladin_focus_leadership） | 圣武士倡议 · 专项 · `300` 影响 | 需先通过前置 | **B**｜圣武士不仅仅是指挥官。他们是以谋略和坚定勇气领导的楷模，召集盟友，并在最需要的地方坚定不移。 |
+| 圣武士焦点：战场测试（resolution_paladin_focus_last_resort） | 圣武士倡议 · 专项 · `300` 影响 | 需先通过前置 | **B**｜委托给我们圣武士的武器未经测试，危险重重，且破坏力太大，不宜广泛使用。我们现在部署它们是因为情势所迫别无选择，相信我们的圣武士会光荣地使用它们。 |
+| 圣武士训练：联训（resolution_paladin_training_teamwork） | 圣武士倡议 · 专项 · `300` 影响 | 需先通过前置 | **B**｜虽然每位圣武士独自作战时都十分强大，但他们真正的力量在于团结。并肩作战时，他们的勇气不只能鼓舞士气，更是势不可挡的力量。 |
+| 圣武士训练：防御（resolution_paladin_training_defense） | 圣武士倡议 · 专项 · `300` 影响 | 需先通过前置 | **B**｜也许圣武士的陨落也能激发斗志，但只有活着才能保护人民。让他们存续下去不是感情用事，而是战略需要。我们将投入一切必要的资源，让他们活跃在前线。 |
+| 圣武士训练：进攻（resolution_paladin_training_offense） | 圣武士倡议 · 专项 · `300` 影响 | 需先通过前置 | **B**｜和平有时需要超越克制的强大力量。圣武士的出击并非出于愤怒，而是为了维护必须存续的事物。 |
+
+#### 组群：监管人任期（共 42 项｜涵盖类目：任期限制 `resolution_category_term_limits`、监管人改革 `resolution_category_custodian_reforms`、星海机构 `resolution_category_galactic_institutions`、危机分析 `resolution_category_crisis_analysis`、圣武士倡议 `resolution_category_paladins`）（续表 2：第 41–42 项／共 42 项）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 直接指挥（resolution_paladin_direct_command） | 圣武士倡议 · 专项 · `300` 影响 | 需先通过前置 | **B**｜威胁我们的灾厄迫使我们出台紧急措施。我们必须召集圣武士团集结到监管人的麾下。 |
+| 废除直接指挥（resolution_repeal_paladin_direct_command） | 圣武士倡议 · 废除 · `300` 影响 | 无违约 | **C**｜危机时刻已过，对特殊指挥的需求也随之消失。圣武士们现在将回归标准的指挥链，他们的职责已完成。 |
+
+##### 组群：宗主与主权（共 13 项｜涵盖类目：星系间指令 `resolution_category_intergalacticdirective`、官僚监视 `resolution_category_bureaucraticsurveillance`）
+
+| 议案名与脚本 ID | 所属类目 · 阶位 · 提案费 | 违约红线／特殊前置 | 评级与核心修正／效果 |
+| --- | --- | --- | --- |
+| 废除受控增长（resolution_intergalacticdirective_repeal_1） | 星系间指令 · 废除 · `100` 影响 | 无违约 · Overlord | **C**｜尽管一个帝国要求其边境受到尊重是一件理所当然的事情，但星海共同体近期强制执行的指令变得有一些矫枉过正、过分迂腐了。为了确保官僚系统能够顺利运转，是时候废除其中的一些命令了。 |
+| 废除确保主权（resolution_intergalacticdirective_repeal_2） | 星系间指令 · 废除 · `150` 影响 | 无违约 · Overlord | **C**｜尽管一个帝国要求其边境受到尊重是一件理所当然的事情，但星海共同体近期强制执行的指令变得有一些矫枉过正、过分迂腐了。为了确保官僚系统能够顺利运转，是时候废除其中的一些命令了。 |
+| 废除万众之音（resolution_intergalacticdirective_repeal_3） | 星系间指令 · 废除 · `200` 影响 | 无违约 · Overlord | **C**｜尽管一个帝国要求其边境受到尊重是一件理所当然的事情，但星海共同体近期强制执行的指令变得有一些矫枉过正、过分迂腐了。为了确保官僚系统能够顺利运转，是时候废除其中的一些命令了。 |
+| 受控增长（resolution_intergalacticdirective_regulated_growth） | 星系间指令 · L1 · `100` 影响 | 需先通过前置 · Overlord | **B**｜受控增长 +100% |
+| 确保主权（resolution_intergalacticdirective_ensured_sovereignty） | 星系间指令 · L2 · `150` 影响 | 需先通过前置 · Overlord | **B**｜受控增长 +100%、确保主权 +1 |
+| 万众之音（resolution_intergalacticdirective_a_voice_for_all） | 星系间指令 · L3 · `200` 影响 | 需先通过前置 · Overlord | **A**｜受控增长 +100%、确保主权 +1、万众之音 +1 |
+| 意识形态法案（resolution_ideology_act） | 星系间指令 · 专项 · `50` 影响 | 需先通过前置 · 指定目标国 · Willpower | **B**｜让我们的原则引领更广阔的共同体的时刻已经到来。 |
+| 废除行政洞见（resolution_bureaucraticsurveillance_repeal_1） | 官僚监视 · 废除 · `100` 影响 | 无违约 · Overlord | **C**｜我们专注于消除官僚上的繁文缛节，尽管取得了一定的成功，却导致数个成员国抱怨自己的国家主权遭到了侵蚀。他们现在正在提交一份议案，要求恢复部分已经失去的独立自主权利。 |
+| 废除无界权威机构（resolution_bureaucraticsurveillance_repeal_2） | 官僚监视 · 废除 · `150` 影响 | 无违约 · Overlord | **C**｜我们专注于消除官僚上的繁文缛节，尽管取得了一定的成功，却导致数个成员国抱怨自己的国家主权遭到了侵蚀。他们现在正在提交一份议案，要求恢复部分已经失去的独立自主权利。 |
+| 废除直接监察（resolution_bureaucraticsurveillance_repeal_3） | 官僚监视 · 废除 · `200` 影响 | 无违约 · Overlord | **C**｜我们专注于消除官僚上的繁文缛节，尽管取得了一定的成功，却导致数个成员国抱怨自己的国家主权遭到了侵蚀。他们现在正在提交一份议案，要求恢复部分已经失去的独立自主权利。 |
+| 行政洞见（resolution_bureaucraticsurveillance_administrative_insight） | 官僚监视 · L1 · `100` 影响 | 需先通过前置 · Overlord | **B**｜行政洞见 +1 |
+| 无界权威机构（resolution_bureaucraticsurveillance_borderless_authority） | 官僚监视 · L2 · `150` 影响 | 需先通过前置 · Overlord | **B**｜行政洞见 +1、无界权威机构 +1 |
+| 直接监察（resolution_bureaucraticsurveillance_personal_oversight） | 官僚监视 · L3 · `200` 影响 | 需先通过前置 · Overlord | **A**｜行政洞见 +1、无界权威机构 +1、直接监察 +1 |
+
+---
+
+### 二、全 `7` 类联邦、全 `76` 项联邦法律与全 `65` 项联邦特权图鉴
+
+#### 2.1 全 `7` 类联邦类型与升级机制
+
+除特殊事件或霸权强制成立外，创建联邦需开启`外交`传统线《联邦》（或满足特定国策／起源）；联邦每级升级所需累计经验通常为 Lv2 **`1,200`** → Lv3 **`2,400`** → Lv4 **`4,800`** → Lv5 **`7,200`**（或高阶总计 `9,600`），每月经验由凝聚力（`Cohesion`）决定（凝聚力越高，每级升级越快；低于 0 将降级或扣经验）。
+
+| 联邦类型名与脚本 ID | 组建前置／思潮约束 | 1 级被动核心收益 | 战术定位与评级 |
+| --- | --- | --- | --- |
+| 星系联盟（default_federation） | 通用（完成《联邦》传统） | 思潮凝聚力惩罚 `-50%` | **B**｜过渡混编专用，后期宜改制或借星海托管人替换 |
+| 贸易联盟（trade_federation） | 巨企／商人行会／商业传统等 | 自动解锁全体商业协定（及游牧驿站协定）与三选一贸易政策 | **S**｜贸易流核心发动机，自带《贸易联盟》贸易转凝聚力+消费品政策 |
+| 研究合作组织（research_federation） | 唯物主义／《发现》传统或学邦宗主等 | 成员间自动共享研究协定且研究协定效率 `+25%` | **S**｜全游戏最快科研雪球联邦，Lv4 起自带免费循环科研与巨构速度 |
+| 军事同盟（military_federation） | 军国主义／《霸权》或《不屈》传统等 | 成员舰船造价／武器或海军上限与联邦舰容大幅提升 | **A**｜高强度战争推土机，适合高战舰容量贡献压制全银河 |
+| 霸权（hegemony_federation） | 威权主义／《统治》传统或《霸权》起源 | 成员不可擅自退出（需独立战争或同意），霸主强制锁定大量外交／海军红利 | **S**｜单核压榨与外交权重收割机，搭配《霸权》开局极强 |
+| 神圣契约（spiritualist_federation） | 唯心主义／宗教政体或《和谐》传统 | 圣契强化灵能、主流思潮吸引、凝聚力产出与行星飞升收益 | **A**｜唯心／灵能及高凝聚力流派首选，省海量行星飞升成本 |
+| 帝制派（imperial_loyalists_federation） | 仅《帝国忠臣》特殊脚本联邦触发 | 星海帝国时期忠臣协同机制（特殊脚本触发） | **特**｜仅特殊帝国阵营事件启用 |
+
+#### 2.2 全 `65` 项联邦等级特权全表（`federation_perks`）
+
+| 特权名与脚本 ID | 生效对象 | 精确数值修正／激活效果 |
+| --- | --- | --- |
+| 舰队传统（admiral_level_cap_1） | 全体成员 | [全体成员]指挥官初始等级 +1 |
+| 教士赋权（all_the_priests_1） | 全体成员（殖民地规划） | [v4.6.1 实装纠偏] 凝聚力／宗教殖民地规划（`col_bureau`／`col_bureau_spiritualist` 及居住站／游牧方舟对应规划）固定提供 `+200` 官僚岗位（唯心／同化自动转为祭司；格式塔为 `+200` 协调者岗位）。注：Paradox 本地化仍误留 3.x 旧版按人口比例增设祭司的失效文本，以源码实装为准。 |
+| 圣洁阶层（all_the_priests_2） | 全体成员（建筑触发） | [v4.6.1 实装纠偏] 仅复合型行政区 `building_bureaucratic_3` 在源码实装触发 `+100` 政客岗位（`job_politician_add = 100`）；神圣中枢 `building_sacred_nexus` 在 `4.6.1` 源码中未挂载对应触发修正。注：Paradox 本地化误称神圣中枢及等价建筑提供 +100 大司祭。 |
+| 天赐条约（ascension_shared_1） | 全体成员 | [全体成员]行星飞升效果 +20% |
+| 势力范围（claim_cost_1） | 联邦主席 | [主席]宣称影响力花费 -10% |
+| 求同存异（cohesion_failed_vote_1） | 整个联邦 | 联邦投票失败对联邦施加的团结度惩罚减小50%。 |
+| 友善本心（cohesion_join_1） | 整个联邦 | [联邦]新成员入邦思潮惩罚 -50%；新成员国对联邦施加的团结度惩罚减少50%。 |
+| 科研动员（crisis_research_1） | 全体成员（条件） | 终局危机发生期间，全科技研发速度 `+10%` |
+| 必要之恶协议（crisis_research_2） | 全体成员（条件） | 终局危机发生期间，全科技研发速度 `+10%`（可与 1 阶叠加） |
+| 文化促进（culture_workers_1） | 全体成员 | 全部殖民地获得 `+100` 文化工作者岗位（格式塔自动转换对应岗位） |
+| 众志成城（damage_crisis_1） | 全体成员 | [全体成员]对合成女王伤害 +25%、对虫群天灾伤害 +25%、对破界者伤害 +25%、对异次元恶魔伤害 +25%、对狂热者伤害 +25%、对肃正协议伤害 +25%、对灰蛊伤害 +25%、对玩家天灾伤害 +25% |
+| 星系维和（damage_crisis_2） | 全体成员 | [全体成员]对合成女王伤害 +25%、对虫群天灾伤害 +25%、对破界者伤害 +25%、对异次元恶魔伤害 +25%、对狂热者伤害 +25%、对肃正协议伤害 +25%、对灰蛊伤害 +25%、对玩家天灾伤害 +25% |
+| 星系联盟（default_federation_passive） | 整个联邦 | [联邦]联邦思潮凝聚力惩罚 -50%；相异思潮对联邦团结度的影响降低50%。 |
+| 传统盟邦（diplo_weight_1） | 联邦主席 | [主席]总外交权重 +10% |
+| 政治监管（diplomacy_upkeep_1） | 全体成员 | 联邦成员国间的科研协议和移民条约无需花费影响力来维护。 |
+| 联邦牵线（envoy_unity_1） | 全体成员 | 联邦任意成员国每指派一名行政官到联邦将获得2凝聚力以及5%的信任度增长。 |
+| 联邦统一（envoy_unity_2） | 全体成员 | 联邦任意成员国每指派一名行政官到联邦将获得2凝聚力以及提升5点信任度上限。 |
+| 联邦特使（extra_envoy_1） | 联邦主席 | [主席]特使上限 +1 |
+| 神圣职务（extra_influence_1） | 联邦主席 | [主席]联邦月度影响力 +1 |
+| 进攻意识（federation_fire_rate_1） | 全体成员 | [全体成员]舰船射速 +10% |
+| 官员交流（federation_fleet_size_1） | 全体成员 | [全体成员]联邦舰容贡献倍率 +25% |
+| 后勤标准化（federation_fleet_size_2） | 全体成员 | [全体成员]联邦舰容贡献倍率 +25% |
+| 星际信号公司（federation_fleet_size_3） | 全体成员 | [全体成员]联邦舰容贡献倍率 +25% |
+| 盟领航道（federation_fleet_speed_1） | 全体成员 | [全体成员]联邦领空航速 +10% |
+| 团结一心（federation_fleet_unity_1） | 整个联邦 | [联邦]主席舰容缩放倍率 +10%；凝聚力 每月凝聚力收入等于联邦舰队规模的10%。 |
+| 霸权（hegemony_federation_passive） | 全体成员 | 成员国需经主席国批准后方可退出联邦。如主席国拒绝，相应成员国会获得脱离的宣战理由以离开联邦。 |
+| hostile（hostile） | 全体成员（内部保留位） | 恒星基地上限 `+1`（内部默认占位条目） |
+| 团结就是力量（job_output_1） | 联邦主席 | [主席]岗位全产出 -5%；[全体成员]岗位全产出 +5% |
+| 伟大理想（job_output_2） | 联邦主席 | [主席]岗位全产出 -5%；[全体成员]岗位全产出 +5% |
+| 寰宇业务（job_output_3） | 联邦主席 | [主席]岗位全产出 -5%；[全体成员]岗位全产出 +5% |
+| 联合信仰（make_spiritualist_1） | 全体成员 | [v4.6.1 实装纠偏] [全体成员] 逻辑斯蒂人口增长 `+15%`、人口组装需求减免 `+30%`；[全体成员/唯心] 官僚／祭司类岗位基础凝聚力产出 `+1`（每 100 人口基准）；激活时非唯心非格式塔成员的官僚建筑与规划替换为寺庙体系并获赠对应唯心科技。（注：官方本地化存在拼接语序倒装，已按源码校准） |
+| 军事同盟（military_federation_passive） | 全体成员 | [全体成员]舰船初始经验 +100、陆军初始经验 +100、造船厂建舰速度 +25% |
+| neutral（neutral） | 全体成员（内部保留位） | 海军容量 `+20`（内部默认占位条目） |
+| 霸主特权（president_diplo_weight_steal_1） | 整个联邦 | [联邦]主席从成员借外交权重 +10%；每位成员贡献10%的外交权重给联邦主席。 |
+| 臣服或是灭亡（president_hegemony_cb_1） | 联邦主席 | 主席国获得强迫非联邦帝国加入联邦的战争目标。 |
+| 征额豁免（president_keep_navy_1） | 联邦主席 | [主席]联邦舰容贡献折扣 +1；联邦主席国无需削减自身海军容量便能为联邦舰队容量作贡献。 |
+| 战略建设计划（president_megastructure_1） | 联邦主席 | [主席]巨构同时建造上限 +1 |
+| 研发管理处（president_option_1） | 联邦主席 | [主席]科技备选数量 +1 |
+| 传播圣地（president_spiritualist_1） | 联邦主席 | [主席]「生命之神圣」议案表决权重 +25% |
+| 飞升追寻（president_spiritualist_2） | 联邦主席 | [主席]行星飞升花费 -20% |
+
+#### 2.2 全 `65` 项联邦等级特权全表（`federation_perks`）（续表 2：第 41–65 项／共 65 项）
+
+| 特权名与脚本 ID | 生效对象 | 精确数值修正／激活效果 |
+| --- | --- | --- |
+| 虚境深潜（president_spiritualist_3） | 联邦主席 | 潜入虚境冷却时间 `-20%` |
+| 虔诚法令（president_spiritualist_4） | 联邦主席 | [主席]法令经费倍率 +20% |
+| 贸易中心（president_trade_value_1） | 联邦主席 | [主席]帝国贸易产出 +10% |
+| 联盟忠诚（president_unity_1） | 联邦主席 | [主席]帝国凝聚力产出 +10% |
+| 科研灵感（rare_tech_boost） | 全体成员 | 稀有科技已经被其他联邦成员解锁，现在它的出现率是正常情况下的2倍。这一效果会将几率从1%改为2%。 |
+| 实时同行评议（research_boost_1） | 全体成员 | [全体成员]全系研究速度 +5% |
+| 研究合作组织（research_federation_passive） | 整个联邦 | [联邦]联邦研究协定加成 +25%；所有联邦成员国间自动签署免费的科研协议。 |
+| 学术交流（research_share_1） | 整个联邦 | [联邦]联邦研究协定加成 +5%；联邦研究协定让他们的研究速度增加了5%。 |
+| 科学的语言（research_share_2） | 整个联邦 | [联邦]联邦研究协定加成 +5% |
+| 生产许可（research_share_3） | 整个联邦 | [联邦]联邦研究协定加成 +5% |
+| 全民资料库（research_share_4） | 整个联邦 | [联邦]联邦研究协定加成 +5% |
+| 传教士代表（spiritualist_envoys_1） | 整个联邦 | [联邦]联邦特使凝聚力效应 +50%；被派到联邦的 行政官将产出额外50%团结度并使帝国范围内唯心主义思潮吸引力提升20%。 |
+| 神圣契约（spiritualist_federation_passive） | 全体成员 | [全体成员]帝国凝聚力产出 +10% |
+| 技官治国（tech_diplo_weight_1） | 联邦主席 | [主席]科技外交权重 +20% |
+| 内部保留位（temp_remove） | 全体成员（内部保留位） | 信任度月度增长 `+0.05`（内部默认占位条目） |
+| 贸易联盟（trade_federation_passive） | 全体成员 | 能够使用贸易联盟的贸易政策，该政策将收获的贸易额中的50%转化为能量币、凝聚力以及消费品。；所有联邦成员之间免费且自动签订商业协议。 |
+| 航线安全（trade_protection_1） | 全体成员 | [全体成员]岗位贸易产值 +5% |
+| 自由贸易协定（trade_value_1） | 全体成员 | [全体成员]帝国贸易产出 +5% |
+| 度量衡标准化（trade_value_2） | 全体成员 | [全体成员]帝国贸易产出 +5% |
+| 联盟自给（trade_value_3） | 全体成员 | [全体成员]帝国贸易产出 +5% |
+| 贸易条约优待（trade_value_4） | 全体成员 | [全体成员]帝国贸易产出 +5% |
+| 外交信誉（unity_boost_1） | 全体成员 | [全体成员]帝国凝聚力产出 +10% |
+| 权利法案（unity_boost_2） | 全体成员 | [全体成员]帝国凝聚力产出 +10% |
+| 教会预算（unity_trade_1） | 全体成员 | 能够使用神圣契约贸易政策，该政策将我们50%的贸易额转化为凝聚力。 |
+| 泽珞催化（zro_catalysis_1） | 全体成员 | 解锁泽珞催化法令，让我可以将泽珞泽珞转化为资源产出的提升。 |
+
+#### 2.3 全 `76` 项联邦法律（按 `17` 组类目）全表
+
+| 法律名与脚本 ID | 所属类目与集权前置 | 凝聚力影响 | 精确修正与制度效果 |
+| --- | --- | --- | --- |
+| 最低（centralization_minimal） | 联邦集权 · 无集权门槛 | 0 | 联邦对其成员的影响保持在最低水平 |
+| 低（centralization_low） | 联邦集权 · 无集权门槛 | -1／月 | 联邦对成员的影响保持在低水平。 |
+| 中（centralization_medium） | 联邦集权 · 无集权门槛 | -2／月 | 联邦对其成员拥有一定的支配能力，但与此同时成员仍拥有一定自主权。 |
+| 高（centralization_high） | 联邦集权 · 无集权门槛 | -3／月 | 联邦对其成员拥有近乎绝对的支配能力。 |
+| 极高（centralization_very_high） | 联邦集权 · 无集权门槛 | -4／月 | 联邦对其成员有绝对的控制权。 |
+| 星海帝国（centralization_imperial_loyalists） | 联邦集权 · 无集权门槛 | 0 | 这一联邦组建在星海帝国麾下。 |
+| 无（fleet_contribution_none） | 舰队贡献 · 无集权门槛 | 0 | 联邦舰容贡献系数 +0 |
+| 低（fleet_contribution_low） | 舰队贡献 · 集权≥L2 | -0.25／月 | 联邦舰容贡献系数 +0.1、联邦舰队容量 +1000 |
+| 低（fleet_contribution_low_trade） | 舰队贡献 · 集权≥L2 | -0.25／月 | 联邦舰容贡献系数 +0.1、联邦舰队容量 +1000 |
+| 低（fleet_contribution_low_hegemony） | 舰队贡献 · 无集权门槛 | -0.25／月 | 联邦舰容贡献系数 +0.1、联邦舰队容量 +1000 |
+| 低（fleet_contribution_low_research） | 舰队贡献 · 集权≥L3 | -0.25／月 | 联邦舰容贡献系数 +0.1、联邦舰队容量 +1000 |
+| 低（fleet_contribution_low_martial） | 舰队贡献 · 集权≥L1 | -0.25／月 | 联邦舰容贡献系数 +0.1、联邦舰队容量 +1000 |
+| 中（fleet_contribution_medium） | 舰队贡献 · 集权≥L3 | -0.5／月 | 联邦舰容贡献系数 +0.2、联邦舰队容量 +2000 |
+| 中（fleet_contribution_medium_trade） | 舰队贡献 · 集权≥L3 | -0.5／月 | 联邦舰容贡献系数 +0.2、联邦舰队容量 +2000 |
+| 中（fleet_contribution_medium_hegemony） | 舰队贡献 · 集权≥L2 | -0.5／月 | 联邦舰容贡献系数 +0.2、联邦舰队容量 +2000 |
+| 中（fleet_contribution_medium_research） | 舰队贡献 · 集权≥L5 | -0.5／月 | 联邦舰容贡献系数 +0.2、联邦舰队容量 +2000 |
+| 中（fleet_contribution_medium_martial） | 舰队贡献 · 集权≥L2 | -0.5／月 | 联邦舰容贡献系数 +0.2、联邦舰队容量 +2000 |
+| 高（fleet_contribution_high） | 舰队贡献 · 集权≥L4 | -0.75／月 | 联邦舰容贡献系数 +0.3、联邦舰队容量 +3000 |
+| 高（fleet_contribution_high_trade） | 舰队贡献 · 集权≥L5 | -0.75／月 | 联邦舰容贡献系数 +0.3、联邦舰队容量 +3000 |
+| 高（fleet_contribution_high_hegemony） | 舰队贡献 · 集权≥L4 | -0.75／月 | 联邦舰容贡献系数 +0.3、联邦舰队容量 +3000 |
+| 高（fleet_contribution_high_martial） | 舰队贡献 · 集权≥L3 | -0.75／月 | 联邦舰容贡献系数 +0.3、联邦舰队容量 +3000 |
+| 轮换制（succession_type_rotation） | 继任方式 · 无集权门槛 | -0.5／月 | 每当任期结束，主席之位就在成员国间轮换。 |
+| 完全随机（succession_type_random） | 继任方式 · 无集权门槛 | 0 | 当前主席国卸任之后，下一任主席将在其他成员国中随机产生。 |
+| 胜者为王（succession_type_challenge） | 继任方式 · 集权≥L2 | 0 | 联邦将以决斗的方式选出下一任主席。最强的候选者将获胜。 |
+| 意识形态（succession_type_ideology） | 继任方式 · 集权≥L3 | -0.5／月 | 我国官方意识形态的最佳代表将被选为主席。 |
+| 实力至上（succession_type_strongest） | 继任方式 · 集权≥L4 | -1／月 | 拥有最强经济实力的帝国将被选为主席。 |
+| 实力至上（succession_type_strongest_hegemony） | 继任方式 · 无集权门槛 | 0 | 拥有最强经济实力的帝国将被选为主席。 |
+| 无（succession_type_none） | 继任方式 · 无集权门槛 | 0 | 联邦中无继任。 |
+| 经济（succession_power_economy） | 继任实力 · 无集权门槛 | 0 | 主席应当从拥有最强经济实力的帝国中选出。 |
+| 外交权重（succession_power_diplomatic_weight） | 继任实力 · 无集权门槛 | 0 | 主席应当从拥有最高外交权重的帝国中选出。 |
+| 科技（succession_power_tech） | 继任实力 · 无集权门槛 | 0 | 主席应当从拥有最先进科技的帝国中选出。 |
+| 舰队（succession_power_fleet） | 继任实力 · 无集权门槛 | 0 | 主席应当从拥有最大最强海军的帝国中选出。 |
+| 10年（succession_term_years_10） | 主席任期 · 无集权门槛 | 0 | 为确定的继任法设定任期长度。 |
+| 20年（succession_term_years_20） | 主席任期 · 无集权门槛 | 0 | 为确定的继任法设定任期长度。 |
+| 30年（succession_term_years_30） | 主席任期 · 无集权门槛 | 0 | 为确定的继任法设定任期长度。 |
+| 40年（succession_term_years_40） | 主席任期 · 无集权门槛 | 0 | 为确定的继任法设定任期长度。 |
+| 随实力变更（succession_term_status_change） | 主席任期 · 无集权门槛 | 0 | 当一位成员国的实力超出主席国25%时就将顶替其成为新的主席国。 |
+| 无限期（succession_term_perpetual） | 主席任期 · 无集权门槛 | 0 | 联邦中的主席为无限期制，不进行轮换。 |
+| 竞技场战斗（challenge_type_arena_combat） | 继位决斗法 · 无集权门槛 | 0 | 决定谁能领导我们联邦的唯一合理途径就是让所有成员国的统治者在一处大型竞技场中相互决斗，至死方休。最后的生还者将赢得胜利。 胜利将取决于： —统治者的领袖及物种特质 —帝国的思潮和国民理念 格式塔意识没有统治者可以参与，只能放弃决斗。 |
+| 灵能战斗（challenge_type_psionic_battle） | 继位决斗法 · 无集权门槛 | 0 | 由谁来领导我们的联邦兹事体大，不宜在物质领域的平凡限制下决定。每个帝国将派出他们最为强力的灵能者相互战斗，这场激烈的战斗将暂时撕碎现实本身的结构。 胜利将取决于： —具有灵能特质的人口数 —在灵能使岗位工作的人口数 —泽珞供应量 没有灵能人口的帝国无法参与，只能放弃。 |
+
+#### 2.3 全 `76` 项联邦法律（按 `17` 组类目）全表（续表 2：第 41–76 项／共 76 项）
+
+| 法律名与脚本 ID | 所属类目与集权前置 | 凝聚力影响 | 精确修正与制度效果 |
+| --- | --- | --- | --- |
+| 黄金律（challenge_type_bidding_war） | 继位决斗法 · 无集权门槛 | 0 | 所有高级文明的奇迹最终都可以追溯回一个基本概念：大量的资源。因此，统治的正当性不应以脑力或蛮力、而应以口袋的深度来衡量。 胜利将取决于: -可用的能量币。 -已使用的能量币。 投标资金将会集中到转款中。最后所有投标资金的用途由获胜者决定。 |
+| 论文答辩（challenge_type_thesis） | 继位决斗法 · 无集权门槛 | 0 | 象征着领导权的战袍不可落入无知者或者蠢货手中。取而代之的是，我们选择采用科学的试炼：通过公开的审核来使得统治者或者是帝国级的智慧和见识暴露于公众的目光之下，每个领袖都要通过研究最近我们联邦面临的议题进行考验。 胜利将取决于： —统治者的领袖和科学官特质 —科技等级 每篇论文将会被在60天内进行审阅 在考核期间缺乏统治者和至少一个科学官的国家将丧失资格 |
+| 唯心教团（challenge_type_conclave） | 继位决斗法 · 无集权门槛 | 0 | 灵魂的纯洁与对传统价值的追寻当成为我们选举领袖的关键。只有最受到神灵眷顾的才有资格领导我们。 胜利将取决于： - 从事祭司或其他唯心主义岗位的人口比例 - 凝聚力投资（传统、殖民地飞升和可用储备） 每篇论文将会在60天内进行审阅。 在考核期间缺乏统治者和至少一个科学家的国家将丧失资格。 |
+| 所有人（federation_build_fleets_everyone） | 联邦舰队建设 · 无集权门槛 | 0 | 任何成员都可以建造新舰船并将其添加到联邦舰队之中。 |
+| 仅主席（federation_build_fleets_only_leader） | 联邦舰队建设 · 集权≥L2 | 0 | 只有主席被允许建造新舰船并将其添加至联邦舰队之中。 |
+| 反对（allow_subjects_to_join_no） | 附庸可以加入 · 无集权门槛 | 0 | 不允许附庸国加入联邦。 |
+| 赞成（allow_subjects_to_join_yes） | 附庸可以加入 · 无集权门槛 | 0 | 允许附庸国加入联邦。 |
+| 赞成（allow_subjects_to_join_yes_imperial_loyalists） | 附庸可以加入 · 无集权门槛 | 0 | 允许附庸国加入联邦。 |
+| 同等（vote_weight_equal） | 投票权重 · 无集权门槛 | 0 | 所有成员国拥有1票，且每票的效力等同。 |
+| 外交（vote_weight_diplomatic） | 投票权重 · 集权≥L3 | 0 | 投票数由外交权重决定。更具影响力的成员可以行使的权力也更大。 |
+| 外交（vote_weight_diplomatic_imperial_loyalists） | 投票权重 · 无集权门槛 | 0 | 投票数由外交权重决定。更具影响力的成员可以行使的权力也更大。 |
+| 一致通过（declare_war_unanimous_vote） | 宣战方式 · 无集权门槛 | 0 | 只有所有成员一致同意才允许宣战。 |
+| 多数通过（declare_war_majority_vote） | 宣战方式 · 集权≥L2 | 0 | 我们将投票按多数成员国的意愿决定是否宣战。 |
+| 多数通过（declare_war_majority_vote_hegemony） | 宣战方式 · 无集权门槛 | 0 | 我们将投票按多数成员国的意愿决定是否宣战。 |
+| 主席专裁（declare_war_president_vote） | 宣战方式 · 集权≥L4 | -0.5／月 | 由联邦主席决定是否宣战 |
+| 主席专裁（declare_war_president_vote_imperial_loyalists） | 宣战方式 · 无集权门槛 | 0 | 由联邦主席决定是否宣战 |
+| 一致通过（invite_members_unanimous_vote） | 新成员邀请制 · 无集权门槛 | 0 | 新成员想要加入联邦必须征得全体成员的一致同意。 |
+| 多数通过（invite_members_majority_vote） | 新成员邀请制 · 集权≥L2 | 0 | 是否接纳新成员由投票的多数结果决定。 |
+| 主席专裁（invite_members_president_vote） | 新成员邀请制 · 集权≥L4 | -0.25／月 | 由联邦主席决定是否接纳新成员。 |
+| 主席专裁（invite_members_president_vote_hegemony） | 新成员邀请制 · 无集权门槛 | -0.25／月 | 由联邦主席决定是否接纳新成员。 |
+| 主席专裁（invite_members_president_vote_imperial_loyalists） | 新成员邀请制 · 无集权门槛 | 0 | 由联邦主席决定是否接纳新成员。 |
+| 多数通过（kick_members_majority_vote） | 成员开除制 · 无集权门槛 | 0 | 经过投票多数通过后即可开除某位成员。 |
+| 主席专裁（kick_members_president_vote） | 成员开除制 · 集权≥L5 | -0.5／月 | 由联邦主席来决定是否开除某位成员。 |
+| 主席专裁（kick_members_president_vote_hegemony） | 成员开除制 · 无集权门槛 | -0.5／月 | 由联邦主席来决定是否开除某位成员。 |
+| 主席专裁（kick_members_president_vote_imperial_loyalists） | 成员开除制 · 无集权门槛 | 0 | 由联邦主席来决定是否开除某位成员。 |
+| 不干预（free_migration_no） | 自由移民 · 无集权门槛 | 0 | 成员国必须相互签订移民协议。 |
+| 启用（free_migration_yes） | 自由移民 · 集权≥L3 | 0 | 所有成员之间将自动签署移民协议。 |
+| 允许（treaties_separate_yes） | 自主协议 · 无集权门槛 | 0 | 允许联邦成员与非联邦成员签订外交条约。 |
+| 禁止（treaties_separate_no） | 自主协议 · 集权≥L2 | -0.1／月 | 联邦成员不得与联邦以外的帝国签订研究协议、移民协议，或商业协议。 |
+| 禁止（treaties_separate_no_imperial_loyalists） | 自主协议 · 无集权门槛 | 0 | 联邦成员不得与联邦以外的帝国签订研究协议、移民协议，或商业协议。 |
+| 禁用（commercial_pact_no） | 商业协议 · 无集权门槛 | 0 | 成员必须单独协商商业协议。 |
+| 启用（commercial_pact_yes） | 商业协议 · 集权≥L5（星系联盟L4） | 0 | 商业协议在所有联邦成员之间免费且自动生效。 |
+| 禁用（research_pact_no） | 研究协议 · 无集权门槛 | 0 | 成员必须单独协商科研协议。 |
+| 启用（research_pact_yes） | 研究协议 · 集权≥L5（星系联盟L4） | 0 | 所有联邦成员之间将免费自动签订科研协议。 |
+| 无（official_ideology_no） | 官方意识形态 · 无集权门槛 | 0 | 联邦没有官方意识形态，成员国可自由决定其信仰。 |
+| 主席国（official_ideology_leader） | 官方意识形态 · 集权≥L3 | -1／月 | 联邦成员国将采纳主席国当前的意识形态。 拒绝采纳的成员国将会脱离联邦。如果所有成员都脱离，联邦自动解散。处于战争中的成员国会在战争结束后收到该要求。 |
+
+---
+
+### 三、宗藩体系：三大专精附庸、协议条款压榨极限与可交易行动全图鉴
+
+#### 3.1 全 `3` 大专精附庸与全 `47` 项等级特权（`specialist_subject_perks`）
+
+常规附庸（保护国除外，除非《开化》起源）可通过修改协议转化为三大专精附庸之一（基础转化时间 `30` 个月）。专精附庸**不可被宗主整合**，每月获得 **`忠诚度 × 0.1`** 点专精经验（100 忠诚度时需 `10` 年升至 Lv2 `1,200` 经验、`30` 年升至 Lv3 `3,600` 经验）。**超级中继器网络相邻增益**：需宗主与附庸首都通过超空间中继器直连；同一专精类型的宗主自身全局增益**不因多个同类型附庸叠加**。
+
+| 特权名与脚本 ID | 所属专精与解锁等级 | 精确修正与激活机制 |
+| --- | --- | --- |
+| 戍邦加成 I（bulwark_1_modifier） | 戍邦 `specialist_bulwark` · Lv1 | [附庸]防御平台伤害 +50%、防御平台船体 +50%、防御平台上限 +2、恒星基地伤害 +50%、恒星基地船体 +50%、护盾硬化 +5%、装甲硬化 +5% |
+| 戍邦惩罚 I（bulwark_1_penalties） | 戍邦 `specialist_bulwark` · Lv1 | [附庸]帝国能量币产出 -20%、每月矿物 -20%、每月食物 -20% |
+| 戍邦洞见 I（bulwark_1_bulwark_insight） | 戍邦 `specialist_bulwark` · Lv1 | 获得科技：物理学 超光速抑制；添加到可研究科技：工程学 星垒；物理学行星护盾；解锁/赠与科技备选：超光速抑制、星垒、行星护盾 |
+| 戍邦顾问（bulwark_1_overlord_modifier） | 戍邦 `specialist_bulwark` · Lv1 | [宗主]星基升级造价 -20%、星基升级速度 +20% |
+| 戍邦守卫（bulwark_1_neighbor_bonuses） | 戍邦 `specialist_bulwark` · Lv1 | [宗主中继器网]戍邦守卫 +1；宗主国的中继器若连接到附属国的首都将产生如下效应： |
+| 戍邦护盾增强器（bulwark_1_bulwark_array） | 戍邦 `specialist_bulwark` · Lv1 | 位于己方恒星系的友方舰船：护盾承受值：+100%；附庸常规星基获得「戍邦阵列」光环（友舰护盾承受 +100% 等防御增益） |
+| 戍邦加成 II（bulwark_2_modifier） | 戍邦 `specialist_bulwark` · Lv2 | [附庸]防御平台伤害 +75%、防御平台船体 +75%、防御平台上限 +5、恒星基地伤害 +50%、恒星基地船体 +50%、护盾硬化 +15%、装甲硬化 +15% |
+| 戍邦惩罚 II（bulwark_2_penalties） | 戍邦 `specialist_bulwark` · Lv2 | [附庸]帝国能量币产出 -35%、每月矿物 -35%、每月食物 -35% |
+| 戍邦洞见 II（bulwark_2_bulwark_insight） | 戍邦 `specialist_bulwark` · Lv2 | 添加到可研究科技：工程学模块化工程；工程学星堡；解锁/赠与科技备选：模块化工程、星堡 |
+| 戍邦特质（bulwark_2_traits） | 戍邦 `specialist_bulwark` · Lv2 | 指挥官获得一项随机特质：戍邦守望者；位于友方恒星系闪避概率：+15%；位于友方恒星系追踪：+25%；戍邦反击大师；位于友方恒星系舰船武器射速：+30%；戍邦哨兵；在友方恒星系内护盾值：+30%；宗主可从招募池抽取该专精领袖特质 |
+| 戍邦指挥官（bulwark_2_leaders） | 戍邦 `specialist_bulwark` · Lv2 | [附庸]指挥官上限 +1、指挥官初始等级 +1；转移领袖：拥有有戍邦特质的 指挥官可以交换到宗主国。 |
+| 戍邦加成 III（bulwark_3_modifier） | 戍邦 `specialist_bulwark` · Lv3 | [附庸]防御平台伤害 +100%、防御平台船体 +100%、防御平台上限 +8、恒星基地伤害 +75%、恒星基地船体 +75%、护盾硬化 +25%、装甲硬化 +25% |
+| 戍邦惩罚 III（bulwark_3_penalties） | 戍邦 `specialist_bulwark` · Lv3 | [附庸]帝国能量币产出 -50%、每月矿物 -50%、每月食物 -50% |
+| 戍邦洞见 III（bulwark_3_bulwark_insight） | 戍邦 `specialist_bulwark` · Lv3 | 添加到可研究科技：工程学 擎天堡；解锁/赠与科技备选：擎天堡 |
+| 戍邦战匠（bulwark_3_battlewright） | 戍邦 `specialist_bulwark` · Lv3 | 添加到舰船设计： 戍邦战匠；恒星系内所有友方舰船：船体再生率：+5；船体值：+50%；装甲值：+50% |
+| 戍邦解离力场（bulwark_3_disintegrator_field） | 戍邦 `specialist_bulwark` · Lv3 | 位于己方星系的敌方舰船：船体再生率：-30；筑防传统树完成：额外的船体再生率：-20 |
+| 学邦加成 I（scholarium_1_modifier） | 学邦 `specialist_scholarium` · Lv1 | [附庸]社会学产出 +20%、物理学产出 +20%、工程学产出 +20%、科技备选数量 +1；每月科学研究：+20%；备选科技：+1 |
+| 学邦惩罚 I（scholarium_1_penalties） | 学邦 `specialist_scholarium` · Lv1 | [附庸]海军容量倍率 -30%、军用舰船建造花费 +30%、军舰维护费 +30% |
+| 学邦发现 I（scholarium_1_discovery） | 学邦 `specialist_scholarium` · Lv1 | 学邦异常现象可能导致：物理学贮藏；物理学研究：+2000；工程学贮藏：工程学研究：+2000；社会学贮藏：社会学研究：+2000 |
+| 学邦顾问（scholarium_1_overlord_modifier） | 学邦 `specialist_scholarium` · Lv1 | [宗主]社会学产出 +10%、物理学产出 +10%、工程学产出 +10%；每月科学研究：+10% |
+| 学邦指导（scholarium_1_neighbor_bonuses） | 学邦 `specialist_scholarium` · Lv1 | [宗主中继器网]学邦指导 +1；宗主国的中继器若连接到附属国的首都将产生如下效应： |
+| 学邦行星传感器（scholarium_1_planetary_sensors） | 学邦 `specialist_scholarium` · Lv1 | 边境内的行星每年：学邦异常现象发生几率：20% |
+| 学邦加成 II（scholarium_2_modifier） | 学邦 `specialist_scholarium` · Lv2 | [附庸]社会学产出 +30%、物理学产出 +30%、工程学产出 +30%、科技备选数量 +1；每月科学研究：+30%；备选科技：+1 |
+| 学邦惩罚 II（scholarium_2_penalties） | 学邦 `specialist_scholarium` · Lv2 | [附庸]海军容量倍率 -40%、军用舰船建造花费 +40%、军舰维护费 +40% |
+| 学邦发现 II（scholarium_2_discovery） | 学邦 `specialist_scholarium` · Lv2 | 行星传感器回报：研究点数贮藏：+1000 |
+| 学邦特质（scholarium_2_traits） | 学邦 `specialist_scholarium` · Lv2 | 科学官获得一项随机特质：学邦调查员；研究速度：+10%；学邦探索者；调查速度：+20%；学邦观察者；异常现象研究速度：+25%；异常现象发现机会：+5%；宗主可从招募池抽取该专精领袖特质 |
+| 学邦科学官（scholarium_2_leaders） | 学邦 `specialist_scholarium` · Lv2 | [附庸]科学官上限 +1、科学官起始技能等级 +1；转移领袖：拥有有学邦特质的 科学官可以交换到宗主国。 |
+| 学邦加成 III（scholarium_3_modifier） | 学邦 `specialist_scholarium` · Lv3 | [附庸]社会学产出 +40%、物理学产出 +40%、工程学产出 +40%、科技备选数量 +1；每月科学研究：+40%；备选科技：+1 |
+| 学邦惩罚 III（scholarium_3_penalties） | 学邦 `specialist_scholarium` · Lv3 | [附庸]海军容量倍率 -50%、军用舰船建造花费 +50%、军舰维护费 +50% |
+| 学邦发现 III（scholarium_3_discovery） | 学邦 `specialist_scholarium` · Lv3 | 行星传感器回报：探索传统树完成：研究点数贮藏：+1000；行星传感器可能产出：稀有贮藏；增加至可研究科技：物理学 工程学 社会学随机科技 |
+| 学邦拱舟（scholarium_3_arctrellis） | 学邦 `specialist_scholarium` · Lv3 | 添加到舰船设计： 学邦拱架；恒星系中任何由人工智能驾驶的舰船：命中：-25%；舰船武器射速：-25%；基础舰船速度：-25% |
+| 勘探邦加成 I（prospectorium_1_modifier） | 勘探邦 `specialist_prospectorium` · Lv1 | [附庸]开采站建造花费 -10%、帝国能量币产出 +10%、每月矿物 +10%、帝国合金产出 +10%、每月异星天然气 +10%、每月稀有水晶 +10%、每月易爆微粒 +10%；开采站建造花费：-10%；每月能量币：+10%；每月矿物：+10%；每月合金：+10%；每月战略资源：+10% |
+| 勘探邦惩罚 I（prospectorium_1_penalties） | 勘探邦 `specialist_prospectorium` · Lv1 | [附庸]物理学产出 -30%、社会学产出 -30%、工程学产出 -30%；每月科学研究：-30% |
+| 勘探邦矿脉 I（prospectorium_1_deposits） | 勘探邦 `specialist_prospectorium` · Lv1 | 边境内的行星每年：发现额外的资源：20%；能量币；矿物 |
+| 勘探邦顾问（prospectorium_1_overlord_modifier） | 勘探邦 `specialist_prospectorium` · Lv1 | [宗主]开采站建造花费 -20%、开采站建造速度 +20% |
+| 勘探邦供给（prospectorium_1_neighbor_bonuses） | 勘探邦 `specialist_prospectorium` · Lv1 | [宗主中继器网]勘探邦供给 +1；宗主国的中继器若连接到附属国的首都将产生如下效应： |
+| 勘探邦加成 II（prospectorium_2_modifier） | 勘探邦 `specialist_prospectorium` · Lv2 | [附庸]开采站建造花费 -25%、帝国能量币产出 +20%、每月矿物 +20%、帝国合金产出 +20%、每月异星天然气 +20%、每月稀有水晶 +20%、每月易爆微粒 +20%；开采站建造花费：-25%；每月能量币：+20%；每月矿物：+20%；每月合金：+20%；每月战略资源：+20% |
+| 勘探邦惩罚 II（prospectorium_2_penalties） | 勘探邦 `specialist_prospectorium` · Lv2 | [附庸]物理学产出 -40%、社会学产出 -40%、工程学产出 -40%；每月科学研究：-40% |
+| 勘探邦矿脉 II（prospectorium_2_deposits） | 勘探邦 `specialist_prospectorium` · Lv2 | 资源勘探可以产出以下资源之一：合金；稀有水晶 稀有水晶；易爆微粒 易爆微粒；异星天然气 异星天然气 |
+| 勘探邦采矿科技 I（prospectorium_2_mining_tech） | 勘探邦 `specialist_prospectorium` · Lv2 | 添加可研究科技：工程学 稀有水晶开采；物理学 微粒稳定化；工程学 异星天然气开采；解锁/赠与科技备选：稀有水晶开采、微粒稳定化、异星天然气开采 |
+
+#### 3.1 全 `3` 大专精附庸与全 `47` 项等级特权（`specialist_subject_perks`）（续表 2：第 41–47 项／共 47 项）
+
+| 特权名与脚本 ID | 所属专精与解锁等级 | 精确修正与激活机制 |
+| --- | --- | --- |
+| 勘探邦特质（prospectorium_2_traits） | 勘探邦 `specialist_prospectorium` · Lv2 | 行政官获得一项随机特质：勘探绑开采员；岗位产出的能量币：+20%；岗位产出的矿物：+20%；岗位产出的合金：+20%；勘探邦优化员；岗位所需的维护费：-15%；勘探邦精炼师；产出的易爆微粒：+25%；产出的异星天然气：+25%；产出的稀有水晶：+25%；宗主可从招募池抽取该专精领袖特质 |
+| 勘探邦行政官（prospectorium_2_leaders） | 勘探邦 `specialist_prospectorium` · Lv2 | [附庸]行政官上限 +1、行政官初始等级 +1；转移领袖：拥有有勘探邦特质的 行政官可以交换到宗主国。 |
+| 勘探邦加成 III（prospectorium_3_modifier） | 勘探邦 `specialist_prospectorium` · Lv3 | [附庸]开采站建造花费 -50%、帝国能量币产出 +30%、每月矿物 +30%、帝国合金产出 +30%、每月异星天然气 +30%、每月稀有水晶 +30%、每月易爆微粒 +30%；开采站建造花费：-50%；每月能量币：+30%；每月矿物：+30%；每月合金：+30%；每月战略资源：+30% |
+| 勘探邦惩罚 III（prospectorium_3_penalties） | 勘探邦 `specialist_prospectorium` · Lv3 | [附庸]物理学产出 -50%、社会学产出 -50%、工程学产出 -50%；每月科学研究：-50% |
+| 勘探邦矿脉 III（prospectorium_3_deposits） | 勘探邦 `specialist_prospectorium` · Lv3 | 资源勘探可以产出以下资源之一：泽珞 泽珞；暗物质 暗物质；活体金属 活体金属 |
+| 勘探邦采矿科技 II（prospectorium_3_mining_tech） | 勘探邦 `specialist_prospectorium` · Lv3 | 添加到可研究科技：社会学 蒸馏泽珞；物理学 暗物质收集；工程学 活体金属；解锁/赠与科技备选：蒸馏泽珞、暗物质收集、活体金属 |
+| 勘探邦露天采矿（prospectorium_3_strip_mining） | 勘探邦 `specialist_prospectorium` · Lv3 | 添加殖民地决议：露天采矿；移除随机农业地貌特征；添加露天矿井地貌特征；采矿区划最大建造数量：+2 |
+
+#### 3.2 宗藩协议资源压榨极限比例表
+
+资源条款以 **`15%`** 为步进调节：正值代表**附庸向宗主上贡（剥削）**，负值代表**宗主向附庸补贴**。凡非 `0%` 税率的资源类别，双方均禁止通过常规外交贸易直接交易该类资源。
+
+| 附庸类型 | 基础资源（电／矿／粮） | 进阶资源（合金／消费品） | 科研产出与战略资源／凝聚力 |
+| --- | --- | --- | --- |
+| 常规附庸（preset_vassal） | `-45%` ～ `+45%` | `-45%` ～ `+45%` | 科研 `-45%` ～ `+45%`；战略 `-45%` ～ `+45%` |
+| 朝贡国／子公司（preset_tributary） · ／`subsidiary` | **`+30%` ～ `+75%`** | `0%` ～ `+75%` | 科研 `0%` ～ `+75%`；战略 `0%` ～ `+75%` |
+| 勘探邦（specialist_prospectorium） | **`+30%` ～ `+75%`** | **`+15%` ～ `+75%`** | 科研强制补贴 **`-30%/-45%/-60%`～`-75%`**；战略 Lv2/3 必抽 **`+30%`～`+75%`** |
+| 学邦（specialist_scholarium） | `-45%` ～ `+45%` | `-45%` ～ `+45%` | 科研强制上贡 **`+30%` ～ `+75%`**；战略 `-45%` ～ `+45%` |
+| 戍邦（specialist_bulwark） | 强制补贴 **`-30%/-45%/-60%`～`-75%`** | `-75%` ～ `0%` | 科研 `-45%` ～ `+45%`；战略 `-45%` ～ `+45%` |
+| 保护国（preset_protectorate） | `-75%` ～ `+45%` | `-75%` ～ `0%` | 科研／战略 `-75%` ～ `0%`（宗主固定 `+0.25` 影响力，附庸 `-80%` 科研费） |
+| **可汗辖地／光耀域／游牧净化附庸** | 辖地 `+30%`～`+75%`；光耀域全项 `±75%` | 辖地 `0%`～`+45%`；游牧净化独享**凝聚力税** | 辖地战略 `0%`～`+30%`＋`30%` 舰容；`preset_nomadic_purger` 启用 `resource_subsidies_unity` |
+
+#### 3.3 全 `19` 类宗藩协议条款（`50` 项条款值）完整表
+
+| 条款类别与脚本 ID | 可选条款值与脚本 ID | 初始／月度忠诚度 | 精确机制与修正 |
+| --- | --- | --- | --- |
+| 属国特化（specialist_type） | **无** `specialist_none` | 初 0 | 该附属国没有朝任何方面特化。 |
+| 属国特化（specialist_type） | **戍邦** `specialist_bulwark` | 初 0 | 该属国会针对防御能力进行强化，但相应会削弱资源产出。 |
+| 属国特化（specialist_type） | **学邦** `specialist_scholarium` | 初 0 | 该属国会针对科研进行强化，但相应会削弱军事能力。 |
+| 属国特化（specialist_type） | **勘探邦** `specialist_prospectorium` | 初 0 | 该属国会针对矿产和稀有资源的开发进行特化，但相应会削弱研究产出。 |
+| 整合附属国（subject_integration） | **允许整合** `subject_can_be_integrated` | 初 -50 ／ 月 -4 | [附庸]月度附庸忠诚度 -4 |
+| 整合附属国（subject_integration） | **禁止整合** `subject_can_not_be_integrated` | 初 +5 ／ 月 +0.5 | [附庸]月度附庸忠诚度 +0.5 |
+| 外交自由（subject_diplomacy） | **限制外交** `subject_can_not_do_diplomacy` | 初 -15 ／ 月 -1 | [附庸]月度附庸忠诚度 -1 |
+| 外交自由（subject_diplomacy） | **投票受限** `subject_can_do_diplomacy_but_not_vote` | 初 -5 | 附属国可以自由地与大多数其他帝国展开外交，但是在星海共同体中必须跟随其宗主国投票。 这会强制附属国加入宗主国所归属的联邦。 如果宗主国是星海共同体的一员，那么附属国也会强制加入。 |
+| 外交自由（subject_diplomacy） | **独立外交** `subject_can_do_diplomacy` | 初 +5 ／ 月 +0.5 | [附庸]月度附庸忠诚度 +0.5 |
+| 扩张（subject_expand） | **禁止扩张** `subject_cannot_expand` | 初 -15 ／ 月 -1 | [附庸]月度附庸忠诚度 -1 |
+| 扩张（subject_expand） | **受控扩张** `subject_can_expand_with_tithe` | 初 -5 | 附属国可以拓展疆域，但是在修建边境哨站时，必须上缴额外的 影响力贡税给宗主国。 |
+| 扩张（subject_expand） | **允许扩张** `subject_can_expand` | 初 +5 ／ 月 +0.5 | [附庸]月度附庸忠诚度 +0.5 |
+| 贡献（resource_subsidies） | **基础** `resource_subsidies_basic` | 初 0 | 该条款指示附属国每月应当上缴给宗主国的资源数量。这个数字是附属国当前每月生产量的一个百分比。 若此值为负数，意味着宗主国应当给予附属国资源而非反之，数额取决于附属国当前每月的生产量的一定比例。 |
+| 贡献（resource_subsidies） | **进阶** `resource_subsidies_advanced` | 初 0 | 该条款指示附属国每月应当上缴给宗主国的资源数量。这个数字是附属国当前每月生产量的一个百分比。 若此值为负数，意味着宗主国应当给予附属国资源而非反之，数额取决于附属国当前每月的生产量的一定比例。 |
+| 贡献（resource_subsidies） | **研究** `resource_subsidies_research` | 初 0 | 该条款指示附属国每月应当上缴给宗主国的资源数量。这个数字是附属国当前每月生产量的一个百分比。 若此值为负数，意味着宗主国应当给予附属国资源而非反之，数额取决于附属国当前每月的生产量的一定比例。 |
+| 贡献（resource_subsidies） | **战略** `resource_subsidies_strategic` | 初 0 | 该条款指示附属国每月应当上缴给宗主国的资源数量。这个数字是附属国当前每月生产量的一个百分比。 若此值为负数，意味着宗主国应当给予附属国资源而非反之，数额取决于附属国当前每月的生产量的一定比例。 |
+| 贡献（resource_subsidies） | **凝聚力** `resource_subsidies_unity` | 初 0 | 该条款指示附属国每月应当上缴给宗主国的资源数量。这个数字是附属国当前每月生产量的一个百分比。 若此值为负数，意味着宗主国应当给予附属国资源而非反之，数额取决于附属国当前每月的生产量的一定比例。 |
+| 宗主的战争（joins_overlord_wars） | **无** `joins_overlord_wars_none` | 初 0 | 附属国没有责任加入宗主国的任何战争。 |
+| 宗主的战争（joins_overlord_wars） | **防御** `joins_overlord_wars_defensive` | 初 -10 ／ 月 -1 | [附庸]月度附庸忠诚度 -1 |
+| 宗主的战争（joins_overlord_wars） | **进攻** `joins_overlord_wars_offensive` | 初 -20 ／ 月 -2 | [附庸]月度附庸忠诚度 -2 |
+| 宗主的战争（joins_overlord_wars） | **全部** `joins_overlord_wars_all` | 初 -30 ／ 月 -3 | [附庸]月度附庸忠诚度 -3 |
+| 附属国战争（joins_subject_wars） | **无** `joins_subject_wars_none` | 初 -10 | 宗主国没有责任加入附属国的任何战争。 |
+| 附属国战争（joins_subject_wars） | **防御** `joins_subject_wars_defensive` | 初 +5 ／ 月 +0.5 | [附庸]月度附庸忠诚度 +0.5 |
+| 附属国战争（joins_subject_wars） | **进攻** `joins_subject_wars_offensive` | 初 +10 ／ 月 +1 | [附庸]月度附庸忠诚度 +1 |
+| 附属国战争（joins_subject_wars） | **全部** `joins_subject_wars_all` | 初 +15 ／ 月 +1.5 | [附庸]月度附庸忠诚度 +1.5 |
+| 地产上限（subject_holdings_limit） | **无** `subject_holdings_limit_0` | 初 0 | [附庸]附庸宗主地产槽位上限 +0 |
+| 地产上限（subject_holdings_limit） | **1** `subject_holdings_limit_1` | 初 -5 ／ 月 -0.4 | [附庸]月度附庸忠诚度 -0.4、附庸宗主地产槽位上限 +1 |
+| 地产上限（subject_holdings_limit） | **2** `subject_holdings_limit_2` | 初 -15 ／ 月 -1 | [附庸]月度附庸忠诚度 -1、附庸宗主地产槽位上限 +2 |
+| 地产上限（subject_holdings_limit） | **3** `subject_holdings_limit_3` | 初 -30 ／ 月 -2 | [附庸]月度附庸忠诚度 -2、附庸宗主地产槽位上限 +3 |
+| 地产上限（subject_holdings_limit） | **4** `subject_holdings_limit_4` | 初 -50 ／ 月 -4 | [附庸]月度附庸忠诚度 -4、附庸宗主地产槽位上限 +4 |
+| 传感器（subject_sensors） | **独立传感器** `subject_does_not_get_sensors` | 初 -5 | 这个附属国不可以从宗主国处获得传感器 |
+| 传感器（subject_sensors） | **联合传感器** `subject_gets_sensors` | 初 +0 ／ 月 +0.25 | [附庸]月度附庸忠诚度 +0.25 |
+| 基因什一税（subject_dna） | **无基因什一税** `subject_gives_no_evopred_dna` | 初 +0 | 该附属国无需向宗主上交基因信息。 |
+| 基因什一税（subject_dna） | **基因什一税** `subject_gives_evopred_dna` | 初 -5 ／ 月 -0.25 | [附庸]月度附庸忠诚度 -0.25 |
+| 附属国意识形态（subject_ideology） | **意识形态禁令** `subject_ideological_ban` | 初 -15 ／ 月 -1 | [附庸]月度附庸忠诚度 -1 |
+| 附属国意识形态（subject_ideology） | **统一意识形态** `subject_unified_ideology` | 初 -5 | 附属国必须采纳与宗主国相同的意识形态。 |
+| 附属国意识形态（subject_ideology） | **意识形态自由** `subject_ideological_freedom` | 初 +5 ／ 月 +0.5 | [附庸]月度附庸忠诚度 +0.5 |
+| 保护国（protectorate） | **非保护国** `subject_is_not_protectorate` | 初 0 | 常规或专精附庸状态，不启用保护国科技追赶折扣 |
+| 保护国（protectorate） | **保护国** `subject_is_protectorate` | 初 0 | 宗主月产影响力 +0.25；[附庸]可研究科技花费 -80%（含宗主已掌握科技加速追赶） |
+| 附属（subject_loyalty） | **忠诚度联动修正** `subject_loyalty_effects` | 初 0 | 依据当前附庸忠诚度区间动态赋予宗主／附庸基础契约加成 |
+
+#### 3.3 全 `19` 类宗藩协议条款（`50` 项条款值）完整表（续表 2：第 41–50 项／共 50 项）
+
+| 条款类别与脚本 ID | 可选条款值与脚本 ID | 初始／月度忠诚度 | 精确机制与修正 |
+| --- | --- | --- | --- |
+| 边境通行（内部）（has_access） | **允许边境通行** `yes_access` | 初 0 | 内部判定值：宗主与附庸互开边境通行 |
+| 边境通行（内部）（has_access） | **禁止边境通行** `no_access` | 初 0 | 内部判定值：特定契约下封闭边境通行 |
+| 是排外主义（subject_xenophobe） | **排外主义附庸** `subject_is_xenophobe` | 初 0 | 内部判定值：附庸国具有常规排外思潮时的额外忠诚惩罚判定 |
+| 是排外主义（subject_xenophobe） | **极端排外附庸** `subject_is_fanatic_xenophobe` | 初 0 | 内部判定值：附庸国具有极端排外思潮时的双倍忠诚惩罚判定 |
+| 浮夸排外（内部）（subject_pompous） | **浮夸排外（不可联姻）** `subject_is_pompous` | 初 0 | 内部判定值：附庸带有《浮夸》国策时的外交条款兼容性判定 |
+| 海军容量特殊征调（内部）（naval_capacity） | **附属** `naval_cap_unmodified` | 初 0 | [附庸]总外交权重 -50% |
+| 海军容量特殊征调（内部）（naval_capacity） | **辖地** `naval_cap_satrapy` | 初 0 | [附庸]海军容量倍率 -30% |
+| 海军容量特殊征调（内部）（naval_capacity） | **圣物辖地舰容征调** `naval_cap_relic_satrapy` | 初 0 | [附庸]向宗主贡献海军容量 +30%（《可汗王座》遗珍辖地专属） |
+| 无形王座特殊条款（内部）（formless_conditions） | **曙光境** `modifiers_eternal_throne` | 初 0 | [附庸]跃迁引擎距离 +100%、跃迁冷却时间 -90% |
+| 修正（doctrinal_proxy_conditions） | **教义代理国修正** `modifiers_doctrinal_proxy` | 初 0 | [附庸]帝国凝聚力产出 +25%、意识形态强度 +25%、意识形态抗性 -25%、海军容量 -50% |
+
+#### 3.4 全 `8` 项专属可交易行动（`tradable_actions`）
+
+| 行动名与脚本 ID | 触发身份与限制 | 持续／一次性 | 战略效果说明 |
+| --- | --- | --- | --- |
+| 戍邦预设（trade_action_bulwark_prefabs） | 宗藩专属外交通商条款 | 持续协议 | 让这些事情对我们变得简单一点：建造堡垒工事和武备，保护我们合法的一切。 |
+| 戍邦科技（trade_action_bulwark_technology） | 宗藩专属外交通商条款 | 一次性 | 不要将这样的行为视作我们在征用恒星基地科技。要这么看，你们是在放心地把控制权交给更加精明有学识的管理机构。 |
+| 宣誓忠诚（trade_action_pledge_loyalty） | 附庸 → 宗主（提升忠诚） | 持续协议 | 当然，谦卑的附庸想要向高贵的宗主宣誓忠诚。这是对良善和开明的回应！ |
+| 勘探邦技术（trade_action_prospectorium_techniques） | 宗藩专属外交通商条款 | 持续协议 | 我们知道，自己的附庸正在撸起袖子加油开采资源，就让远见卓识的宗主好好地对他们进行管理吧。 |
+| 勘探邦科技（trade_action_prospectorium_technology） | 宗藩专属外交通商条款 | 一次性 | 我们的附庸真是聪明的不要不要的！他们为了学习更好的采矿技术付出了如此大的牺牲。为了尊重他们不倦的努力，我们应当把这项技术充分利用起来。 |
+| 学邦假设（trade_action_scholarium_hypotheses） | 宗藩专属外交通商条款 | 持续协议 | 我们知道，我们的学者附庸无法完全理解他们研究的成果。让我们施加一些更加开明的想法吧。 |
+| 学邦处理器（trade_action_scholarium_processors） | 宗藩专属外交通商条款 | 持续协议 | 我们附庸有限的脑力应该专注在有限的事项上。下等的脑力负责收集数据，上级的宗主更适合权衡利弊。 |
+| 共享帝国数据（trade_action_share_empire_data） | 宗主 ↔ 附庸（互开情报） | 一次性 | 说实话，附庸没有向开明的宗主国隐藏任何秘密的道理。反之亦然，它们也不应当被完全蒙在鼓里！ |
+
+---
+
+### 四、全 `10` 支太空城邦派系、雇佣兵股息与全 `6` 类失落／觉醒帝国全图鉴
+
+#### 4.1 全 `10` 支太空城邦派系服务收益与互斥关系（`enclaves`）
+
+| 城邦派系名与脚本 ID | DLC 与内阁对应 | 核心服务费用、好感门槛与机制要点 |
+| --- | --- | --- |
+| 策展人组织（curator） | `Leviathans`／`Distant Stars`／`Grand Archive` · 内阁 `councilor_curator_archivist`（策展人飞地）／`councilor_galactic_curators`（《星系策展人》国策）＋ 珍品馆辅助收集 | 科研 `+5%`（`10` 年，`500+5×(规模-100)` 电）；对守护者伤害 `+25%`（`1000` 电）；L-星门线索（`5000` 电／10 年）；50 好感解《策展人智库》星基建筑及招募 5 级科学官英杰；`80` 好感解锁《策展人收容协议》；陈列 `3/5/9` 展品购永久产出加成、全息博物馆与 15 件专属遗珍 |
+| 艺术家联盟（artisan） | `Leviathans` · v4.6.1 无专属内阁席位 | 赞助艺术（凝聚力 `+10%` 10 年）；购艺术纪念碑星球决议（`600` 电，限 `5` 次）；50 好感举办《星海狂欢节》（`+15%` 幸福度、`+10%` 增长，有 `10%` 踩踏／移民、`5%` 卷款跑路风险）及《艺术学院》星基建筑 |
+| 里甘商业交易所（trader_riggan） | `Leviathans` · 内阁 `councilor_enclave_trader` | 专营**易爆微粒**（`1–5／月`，预付 `500–2500` 电＋`10–50／月` 维护，每次加好感）；`50` 好感招募贸易联络官解锁专属内阁席位 |
+| 穆塔根商人公会（trader_muutagan） | `Leviathans` · 内阁 `councilor_enclave_trader` | 专营**稀有水晶**（`1–5／月`，费用与上同，能量短缺局势自动中断）；`50` 好感招募贸易联络官 |
+| 雪拉企业（trader_xuracorp） | `Leviathans` · 内阁 `councilor_enclave_trader` | 专营**异星天然气**（`1–5／月`，费用与上同）；`50` 好感招募贸易联络官 |
+| 佣兵飞地（mercenary） | `Overlord` · 非固定星系，玩家主动成立（见 4.2） | 租借 10 年雇佣兵舰队；`20` 好感雇 `5–15` 陆军（L4 解机械化部队）；`30` 好感买 `+15%` 海军容量；`40` 好感解《佣兵驻军》星基建筑；`50` 好感买对中后期天灾 `+15%` 伤害 |
+| 打捞者（salvager） | `Overlord` · 内阁 `councilor_master_salvager` | 拆解舰队返还 `25%` 合金（生物船返食物但多扣 `300` 电）；低价购再生机械战舰；`20` 好感自动分析 3 处残骸＋`+15%` 工程学研速（5 年）；`40` 好感建《打捞工坊》；`50` 好感招《打捞大师》解锁内阁 |
+| 虚境行者（shroudwalker） | `Overlord`／`Shadows of the Shroud` · 内阁 `councilor_shroudwalker_teacher` | 占卜命运局势（`50` 影＋`500／1000` 人口电）；`20` 好感《虚境洞见》（情报／渗透／线人）；`40` 好感建《虚境信标》跨星海虫洞；`50` 好感招教师及开星界裂隙（`500` 丝缕）；接触宗主后每 10 年购共鸣／秘密随机灵能舰船科技；**与灵督城邦完全对立（一方好感升则另一方等量降，满 100 拒绝对话）** |
+| 灵督城邦（mindwarden） | `Shadows of the Shroud` · 内阁 `councilor_mindwarden` | 反灵能／反虚境城邦（灵能／潜灵能物种禁交互）：每 10 年雇舰队打击灵能帝国并建《虚境封印》（`5000` 电＋`50` 影）；用 `100` 泽珞换电；`50` 影＋`1000` 电解《思想警察》决议；解锁《灵能压制》科技永久备选；《灵督》起源击败起始灵能敌后可自建城邦并每 1 年 `1000` 电扩 1 席容量 |
+| 冠军之铸现场秀！比武会（champions_forge） | 《游牧》（`4.6` 新增） · 游牧三级方舟移动比武城邦 | 每 6 个月跳星系、每 20 年举办锦标赛（第 1–5+ 届舰容上限 `50 / 200 / 200 / 500 / 500`），冠军夺 `5,000` 贸易＋《冠军之铸奖杯》遗珍；购对宿敌伤害 `+15%`（`2,500` 贸易）；**游牧帝国可用 `10 × 帝国规模` 电《引荐》招募 5 位游牧英杰或 16% 概率抽传说级《塞拉伦涅》** |
+
+#### 4.2 佣兵城邦建立、升级与股息公式（`Enclaves`）
+
+- **建立条件**：非《净世》《灵督》《常规格式塔》（除非《战术算法》机械智能）在有卫星／小行星且无其他城邦的自有星系，派 **舰容 `≥ 50` 且无隐形模块的指挥官领衔舰队**，耗 `100` 影响力 ＋ `2,000` 合金 ＋ `1,500` 电（生物船为 `1,500` 食物）；星系拥有者成为**赞助人（Patron）**。
+- **股息周期加速器**：基础月进度 **`+0.417`（`20` 年一轮）**，叠加《战争领主》飞升 **`+2.5` 倍**、任意国租用 **`+1` 倍**（非赞助人租用额外 **`+2` 倍**）、每阶等级 **`+0.4` 倍**（5 级 `+2`）、星海《防卫私有化》每级 **`+0.5` 倍**（5 级 `+2.5`），全满极限最短 **`1.83` 年**（自己租用最短 **`2.25` 年**）。
+- **股息奖池概率**：`32%` 基础资源（电／矿／粮）、`32%` 纯能量币、`32%` 科研加能量币、`2%` 暴击大礼包（能量+矿+三系最高 100k 科研）、`2%` 财务危机（收支失衡需补贴换影响力或裁撤）。
+
+#### 4.3 全 `6` 类失落帝国与觉醒／破碎蜂巢全表（`fallen_empires`）
+
+> **数据校验纠偏**：v4.6.1 实装数据 中 `fallen_empire_3` 与 `fallen_empire_4` 的思潮中文标注字段存在交叉错位；已按本地一手脚本核正：`fallen_empire_3` 为 `ethic_fanatic_xenophile`（极端亲外／神秘观察者），`fallen_empire_4` 为 `ethic_fanatic_xenophobe`（极端排外／军事孤立者）。
+
+| 失落帝国类别与脚本 ID | 思潮 · 政体 | 觉醒飞升 | 怒点、请求与觉醒／天堂之战机制 |
+| --- | --- | --- | --- |
+| 唯物主义失落帝国（知识保管者）（fallen_empire_1） | 极端唯物（觉醒转绝对唯物） · 帝国制 | 合成飞升 | 平时要求交出 Lv5+ 科学官；可作为《银河守护者》对抗天灾或参与天堂之战；觉醒后改名《警惕监管者》 |
+| 唯心主义失落帝国（圣地守卫者）（fallen_empire_2） | 极端唯心（觉醒转绝对唯心） · 帝国制 | 灵能飞升 | 严禁殖民圣地（除非持《扎克兰之首》）与研究合成人；炸毁／改造圣地立即觉醒为《教义执行者》强制转化战败失落帝国思潮 |
+| 亲外主义失落帝国（神秘观察者）（fallen_empire_3） | 极端亲外（觉醒转绝对亲外） · 帝国制 | 义体飞升 | 禁止净化（发怒强制要求废除净化）；好感达《庇护》主动开边；可作为《银河守护者》觉醒为《仁慈干涉者》 |
+| 排外主义失落帝国（军事孤立者）（fallen_empire_4） | 极端排外（觉醒转绝对排外） · 帝国制 | 纯净／基因飞升 | 极度厌恶邻接超空间哨站（贴边即勒令拆除并永不开边）；觉醒后改名《沙文收复者》，绝不担任银河守护者 |
+| 机械失落帝国（古老看护者）（fallen_machine_empire） | 格式塔意识（机械智能） · 机械智能 | 纳米／合成飞升 | 无好感条（态度《神秘》）；仅在《肃正协议》激活首座绝育枢纽时觉醒：`66%` 概率转《最终防御协议》护航，**`33%` 概率腐化为《故障看护者》无差别攻击**（开局锁定种子） |
+| 失落蜂巢帝国（破碎蜂巢）（fallen_hive_empire） | 格式塔意识（蜂巢思维） · 蜂巢思维 | 生物／碎片机制 | 《生物创世纪》 DLC 实装：**控制（Stunted）／成长（Unstable）／战争（Hyper-Aggressive）三大碎片**开局同处 5 级星系联盟并共享中央《最后思念》禁区考古星系；仅**战争碎片**可作为银河守护者觉醒；`4.6` 修复双倍节点 BUG |
+
+---
+
+#### Wiki 补遗：星海、联邦、附庸、城邦与失落帝国交叉核验（Galactic_Community／Federation／Subject／Enclaves／Fallen_empire）
+
+> 本补遗交叉核对 Stellaris Paradox Wiki 页面 `Galactic_Community`、`Federation`、`Subject_empire`、`Diplomacy`、`Enclaves`、`Fallen_empire` 以及 `Patch_4.6`／`Patch_4.6.X`，并与v4.6.1 实装说明：
+
+| 核验主题与来源页 | Wiki 描述与机制细节 | v4.6.1 实装说明结论 |
+| --- | --- | --- |
+| 外交权重科技系数与代表称谓（Galactic_Community） · `Patch_4.6`） | Wiki 写“科技占相对科技实力 40%”；早期译名沿用“特使” | 实装原始乘数为经济 `0.15`、舰队 `0.025`、科技 `0.1`、人口 `0.01+2×幸福`；`4.6` 全文已将星海特使更名为“代表（Delegate）” |
+| GDF 生物船舰容漏洞与星海焦点门槛（Galactic_Community） · `Patch_4.6.1`） | 生物船在 GDF 内仅按幼年期计算舰容；星海焦点奖励需大量分数 | `4.6` 起生物船成年后实际耗双倍舰容但 GDF 仍按幼年算使容量价值翻倍；`4.6.1` 将星海焦点 10 级奖励总分由 `1300` 降至 `1125` 且修复 GDF 读档舰容上限 BUG |
+| 战时禁退联邦与游牧附庸类型修复（Federation） · `Patch_4.6`） | 此前意识形态最后通牒或游牧全面战争会产生异常附庸或退邦 | `4.6` 修复游牧全面战争创建附庸不再错配为固定附庸或巨企政体；`4.6.1` 禁止处于战争状态的帝国通过意识形态通牒退出联邦，并修复读档损坏附庸协议 BUG |
+| 失落帝国觉醒与天堂之战触发（Fallen_empire） | 常规觉醒要求全银河帝国舰队达标且未处于天堂之战 | 觉醒后 `20` 年起按宗主与附庸星球总数每月 `0.5% × 星球数` 概率积累《颓废》；《应用无限课题》每次研完有 `1%` 概率无视年份提前触发守护者觉醒；`4.6` 新增失落帝国觉醒时获取传统／飞升天赋 |
+| 城邦对抗与比武会平局机制（Enclaves） | 灵督与虚境行者互锁；《冠军之铸现场秀》允许多种舰船参赛 | 灵督城邦拒绝对话所有灵能／潜灵能物种与满 100 虚境行者好感国；比武会若派遣隐形科研船拖过租期将直接判定平局流局；击毁比武会并夺走奖杯将永久承受全银河 `-50` 好感 |
+
+---
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[08 · 领袖内阁与政令](<#08 · 百科：领袖、内阁、共同体、联邦与政令>) ｜ 上一章：[08.1 · 领袖特质与内阁英杰](<#08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴>) ｜ 下一章：[08.3 · 政策法令派系与局势](<#08.3 · 政策、法令、派系、局势与星界文物行动全图鉴>)
+
+{{||群星知识库/页脚反向链接}}

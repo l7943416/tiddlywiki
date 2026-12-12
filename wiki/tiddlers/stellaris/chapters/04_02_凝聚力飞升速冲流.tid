@@ -1,0 +1,318 @@
+caption: 04.02 · 凝聚力飞升速冲流
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 04_主流流派构筑_运营与环境评价.md
+stellaris-anchor: 04_unity_rush
+stellaris-kind: chapter
+stellaris-order: 04.02
+stellaris-version: 4.6.1
+stellaris-vol: 04
+tags: [[04 · 主流流派构筑、运营与环境评价]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 04.02 · 凝聚力与飞升速冲流最优构筑与竞品对比指南
+type: text/markdown
+
+> **所属分卷**：[04 · 主流流派构筑、运营与环境评价](<#04 · 主流流派构筑、运营与环境评价>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/04_主流流派构筑_运营与环境评价.md`（第 `2/15` 章，原节标题：Stellaris 4.6.1 凝聚力与飞升速冲流最优构筑与竞品对比指南）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[04 · 流派构筑与运营](<#04 · 主流流派构筑、运营与环境评价>) ｜ 上一章：[04.01 · 科技流构筑](<#04.01 · 科技流最优构筑与竞品对比指南>) ｜ 下一章：[04.03 · 军事征服与天灾流](<#04.03 · 军事征服、天灾与野望路线实战构筑指南>)
+
+## Stellaris 4.6.1 凝聚力与飞升速冲流最优构筑与竞品对比指南
+
+> **基准版本**：`Stellaris Corona Borealis v4.6.1`（包含全 36 个 DLC）。文中同步保留 `4.6.0` 历史对照与 `4.6.2 前瞻预览`（官方开发日志 #442）的机制变更与适用边界。
+
+> **阅读导航（总览与前三大维度）**：版本总览与十大 `≤4.5` 纠偏见 `README.md`（详见 [00 · 总索引与版本变更](<#00 · 总索引与版本变更>)）；维度详表见 起源维度（详见 [01 · 核心机制：起源、政体、伦理与思潮](<#01 · 核心机制：起源、政体、伦理与思潮>)）、政体思潮与意识形态（详见 [01 · 核心机制：起源、政体、伦理与思潮](<#01 · 核心机制：起源、政体、伦理与思潮>)）、国策维度（详见 [02 · 国民理念与物种特质](<#02 · 国民理念与物种特质>)）。
+
+> **阅读导航（后三大维度）**：物种与传统飞升详表见 种族与特质（详见 [02 · 国民理念与物种特质](<#02 · 国民理念与物种特质>)）、传统树与优先级（详见 [03 · 传统与飞升天赋](<#03 · 传统与飞升天赋>)）、飞升与天灾路径（详见 [03 · 传统与飞升天赋](<#03 · 传统与飞升天赋>)）。
+
+> **同系列流派构筑**：其余流派见 科技流最优构筑（见本卷对应章节）、军事征服与天灾路线（见本卷对应章节）、精铺巨构与铁乌龟（见本卷对应章节）、游牧巨企与格式塔（见本卷对应章节）。
+
+---
+
+### 总览与版本基线
+
+在 Stellaris 4.6（`意志之力` / `游牧` / 《虚境之影》 / 《生物创世纪》）全 DLC 环境下，凝聚力与飞升速冲流派的核心逻辑发生三项根本性变革：
+
+1. **文化工作者回归与神圣星球确定性化**：纪念碑/论坛/意识形态建筑恢复提供 `100/200/300`（或 `200/400/600`）文化工作者岗位并附加 `+50%` 执政思潮吸引；`ap_consecrated_worlds`（《祝圣星球》）已改为固定帝国修正（`1/2/≥3` 颗固定赋予 `+10%/+20%/+40%` 凝聚力），不再需要看运气刷圣地。
+2. **直通飞升门径与周期对齐**：除常规 3 飞升路径外，《义体信条》（`origin_cybernetic_creed`）、《虚境导师》（`origin_shroudwalker_apprentice`）与《合成繁衍》（`origin_synthetic_fertility`）均跳过前置门槛 AP 直接开启对应飞升传统树；同时 `genetic_ascension_situation`（`1000` 进度、`base = 5`）已对齐义飞/合飞/灵飞基准速率。
+3. **版本硬红线与不可达信条纠偏**：严禁将全 DLC 下因 `priority = low` 永不可达的 `tenet_civility`（《文明守序》）列为常规可刷信条；`v4.6.1` 现行正式版中 `ap_force_of_will`（《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》）仍硬性禁止威权、军国与排外意识形态（`4.6.2 前瞻预览` 拟向威权开放）；第 5 内阁席位已统一改由 `tech_galactic_administration`（《星系管理》）解锁，与第 3 国策槽本身解绑。
+
+| 体系名称 | 核心机制与启动速度 | 峰值定位与版本适配 | 综合评级 |
+| --- | --- | --- | --- |
+| 《自我之道》+《包容并蓄》祭司流 | 5 国策冥想叠加 + `tenet_jubilation` 祭司贸易 | 凝聚力与行星飞升天花板（需严防 `forceofwill.201` 清零） | S 级（T0 凝聚力） |
+| 《神圣之路》游牧祭司方舟 | `is_nomadic = yes` 祝圣社群双产祭司与科研 | 免殖民地铺球，中后期上限略逊多国策定居版 | A+ 级（T1 游牧） |
+| 《义体信条》巨企速飞 | 跳过 `ap_the_flesh_is_weak`，`8–12` 年开局势 | 4 圣殿 + 强化师贸易速冲，`神圣科技企业` 消殖民规模罚 | S 级（T0 速飞） |
+| 《虚境导师》vs《合成繁衍》直飞 | 12–18 年直入虚境 vs 跳过数字化等待直生效合飞 | 前者赢早期光环/泽珞，后者赢人格仓库超高科研上限 | S / A+ 级（双线） |
+| 《寻宝猎人》游牧虚拟龙 | 军事方舟 I 连吃 3 波黑针凝聚力 → 虚拟 + 巨兽 | `同舟共济` 零矿农供养生物船与巨兽，约 `55–70` 年速通 | S 级（T0 速通） |
+
+---
+
+### 构筑一：自我之道 + 包容并蓄多国策祭司凝飞流（定居版）
+
+#### 构筑卡片
+
+- **流派定位**：4.6.1 全能祭司凝聚力、贸易、科研与 `-90%` 行星飞升复合引擎（25x 天灾《意志之力》向）
+- **核心评级**：S 级（T0 凝聚力与行星飞升上限构筑）
+- **适用版本**：`Corona Borealis v4.6.1`
+- **起源**：`包容并蓄` `origin_great_mosaic`（全政体零限制白嫖 `+1` 国策槽）
+- **政体与思潮**：`寡头制` `auth_oligarchic`（非游牧，`is_nomadic = no`）+ `极端唯心主义` `ethic_fanatic_spiritualist`（2 点）+ `平等主义` `ethic_egalitarian`（1 点，合计 3 点；4.6.1 合法兼容 `ap_force_of_will`）｜ 意识形态：`唯心主义` `spiritualist` → 信条：1 槽 `维度主义` `tenet_dimensionalism` → 2 槽 `神圣谏言` `tenet_sacred_counsel` → 3 槽 `欢庆典礼` `tenet_jubilation` → 4 槽（Lv4 `意志之力` 解锁）：`神圣联合` `tenet_sacred_union`
+- **国策**：开局 3 槽：`自我之道` `civic_path_of_the_self`、`崇高圣职` `civic_exalted_priesthood`、`维度崇拜` `civic_dimensional_worship`；第 4 槽补位（研究 `tech_galactic_administration` 解锁第 5 内阁席位）：`飞升主义` `civic_ascensionists`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（0 点）、`节俭` `trait_thrifty`（+2，直接放大《百姓福音》+《欢庆典礼》祭司贸易产出）、`聪慧` `trait_intelligent`（+2）、`传统` `trait_traditional`（+1）、`桀骜不驯` `trait_unruly`（-2）、`孤僻` `trait_solitary`（-1）。核算：`2 - (2 + 2 + 1) + (2 + 1) = 0`，非零槽位 `5 / 5`，零互斥
+- **传统顺序**：1. `治国` `tradition_statecraft` → 2. `和谐` `tradition_harmony` → 3. `商业` `tradition_mercantile` → 4. `克隆` `tradition_cloning` → 5. `繁荣` `tradition_prosperity` → 6. `天赋` `tradition_aptitude` → 7. `支配` `tradition_domination`
+- **飞升路线与天赋**：基因飞升（克隆）+ 天灾/野望路线：`force_of_will_path`；AP 1–8：1. `万众一心` `ap_one_vision` → 2. `卓越学术` `ap_transcendent_learning` → 3. `基因重塑` `ap_engineered_evolution` → 4. `意志之力` `ap_force_of_will`（推荐 Lv4 压级开第 4 信条槽，或备足军力冲 Lv5）→ 5. `理想城计划` `ap_arcology_project` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `考古工程师` `ap_archaeoengineers`
+
+#### 前期（1–25 年）
+
+首月开启 `situation_spirit_cultivation`（《灵性修炼》），基础总进度 `150`（每次完成递增 `25`），同时 `v4.6.1` 赋予 `civic_path_of_the_self` 额外 `+60` 丝缕编织者（`the_composer_of_strands`）虚境超主契合度。由于开局同时带有 `自我之道`、`崇高圣职` 与 `维度崇拜`，单局势即可直接抽取双国策专属冥想修正——`meditation_exalted_priesthood`（满 3 层每名祭司额外 `+1.5` 凝聚力、高阶祭司 `+3` 凝聚力）与 `meditation_dimensional_worship`（满 3 层每名祭司额外 `+0.75` 物理科研，叠加国策本身 `+1` 共 `+1.75` 物理科研）。前期应尽早向外探索并与 AI 建交创立 `唯心主义` 意识形态（**务必先开教再收附庸**），并利用高凝聚力快速点完 `治国` 与 `和谐` 拿满基础行星飞升减费，随后点出 `克隆` 传统爆人口。前期若科研压力不大，可阶段性切换神经钉方针（`+4/月` 进度，代价 `-25%` 科研速度，`4.6.2 前瞻预览` 拟调整该数值）加速叠满通用 `meditation_unity`（上限 `10` 层 `+30%` 凝聚力）与 `meditation_stability`（上限 `5` 层 `+15` 稳定）。
+
+#### 中期（25–75 年）
+
+研究出 `tech_galactic_administration` 解锁第 4 国策槽与第 5 内阁席位后，补入 `飞升主义`（`civic_ascensionists`）继续叠加 `meditation_ascensionist`（满 3 层 `+15%` 行星飞升效果，连同国策 `+25%` 与《和谐》`+25%` 达惊人倍率）。此时玩家可根据局势选择**无损转巨企终极爆发（单次改革同切法）**：
+- 利用  实装的巨企版 `神圣解决方案`（`civic_path_of_the_self_corporate`），在**同一次政体改革**中把政体切为 `auth_corporate` 并将国策同步替换为 `神圣解决方案` + `百姓福音`（`civic_gospel_of_the_masses`）+ `维度企业`（`civic_corporate_dimensional_worship`）+ `超宇企业`（`civic_corporate_ascensionists`）。
+- 切出《百姓福音》后继续推进《灵性修炼》，叠满 3 层 `meditation_gospel_masses`（祭司/官僚岗位贸易产出 **`+300%`**），再与第 3 信条 **`tenet_jubilation`（《欢庆典礼》，T3 每 `100` 名祭司产出 `+4` 贸易）** 形成恐怖乘算！配合《商业》传统的贸易政策将天量祭司贸易转化为凝聚力、消费品与能量，并将核心圣殿理想城升至 Lv10 行星飞升（总减费贴近 `PLANETARY_ASCENSION_COST_REDUCTION_MIN = 0.1` 即 `-90%` 硬上限）。
+
+#### 后期（75 年后）
+
+在核心理想城建造并迁址《星海殿堂》（《自我之道》/《神圣解决方案》造价 `-25%`），同时第 4 AP 槽点出 `ap_force_of_will`（《意志之力》）。若追求稳健种田，可将进度停在 **Lv4（`menp_force_of_will_codification`）** 拿 Lv4 解锁的第 4 信条槽 `tenet_sacred_union`（最高 3 阶，T3 每百名祭司提供 `+1.5%` 繁殖/组装与对应等价修正）与 `+50%` 强度增益而**不触发失落帝国宣战**；若舰队已足以横扫 25x 天灾与失落帝国，则冲刺 Lv5（`星系实力 ≥ 30%`）接下 `forceofwill.6070`向所有非匹配思潮失落帝国触发的全面战争（`7273-7282` 行明确豁免匹配己方意识形态思潮的失落帝国）并赢得意识形态终局胜利。
+
+#### 适用前提、短板与避坑
+
+1. **防清零致命红线（`forceofwill.201` 思潮偏移失效预警）**：
+   - 依据  与 ，`abort_trigger` 持续监测 `is_path_of_the_self_empire = no`。
+   - **一旦帝国发生思潮偏移导致失去极端/绝对唯心，或者在政体改革时出现哪怕一帧未装备有效 `civic_path_of_the_self` / `civic_path_of_the_self_corporate` 而导致国策失效，`forceofwill.201` 将立刻触发并永久清零 `spirit_cultivation`、全部 11 项 `meditation_*` 修正、所有行星《冥想》决议与累计次数变量！** 切巨企时务必在同一改革窗口内同步选入 `civic_path_of_the_self_corporate`。
+2. **`v4.6.1` 现行正式版 vs `4.6.2 前瞻预览` 威权限制**：`v4.6.1` 正式服中 `ap_force_of_will` 仍硬性禁用威权主义，故本卡片选用 `平等主义`；`4.6.2 前瞻预览` 拟开放威权选《意志之力》后方可按需替换副思潮。此外 `v4.6.1` `forceofwill.6070` 升至 Lv5 时已调整为每个非匹配失落帝国触发单场阵营联合战争。
+3. **前期科研偏低短板**：《自我之道》带 `-1` 科研备选惩罚，若滥用神经钉（`-25%` 科研）易导致中期关键工程/物理科技延后，需尽早靠《维度崇拜》祭司物理产出补齐。
+4. **进阶优化：`诡秘直觉`（`trait_uncanny_intuition`）立绘覆写约束**：`灵能`（`PSIONIC`）大类仅作舰船外观使用且无物种原型，不可当作可玩生物大类；若希望开局携带 `trait_uncanny_intuition`（`+3`，`+2` 内阁技能）替换上卡中的 `trait_thrifty` 追求极限内阁等级，可在 `HUM` 大类下选用 `portrait_override` 白名单立绘 `psionic_03` / `psionic_06` / `psionic_09` / `psionic_10`（或改选 `MOL` 配 `psionic_01`、`MAM` 配 `psionic_12`）即可合法开局。
+
+#### 同定位竞品横向对比
+
+| 对比维度 | 本构筑：`包容并蓄` 多国策定居版 | 竞品一：`神圣之路` 游牧祭司方舟 | 竞品二：`义体信条` 巨企 8–12 年速飞 |
+| --- | --- | --- | --- |
+| 国策与冥想池宽度 | **最宽（4 国策齐开 + 可转巨企拿 5 池）** | 受限于普通 2+1 槽（少 1 冥想联动池） | 无《自我之道》冥想池，靠开局 4 圣殿与强化师取胜 |
+| 飞升启动速度 | 常规 3 飞顺序（约 25–32 年进基因局势） | 常规 3 飞顺序，靠方舟 `sacred_path_specialist`（《虔敬行家》）稳推进 | **全游戏最快（8–12 年启动义体化局势）** |
+| 后期凝聚力与行星飞升上限 | **全游戏绝对天花板（-90% 飞升成本 + +300% 祭司贸易）** | 中高（无理想城与第 4 国策槽） | 高（`神圣科技企业` 消殖民规模罚，科研双修更强） |
+
+---
+
+### 构筑一变体：神圣之路游牧祭司方舟（游牧竞品变体）
+
+#### 构筑卡片
+
+- **流派定位**：无殖民地依赖、方舟朝圣双产祭司与科研的游牧凝聚力变体
+- **核心评级**：A+ 级（T1 游牧凝聚力构筑）
+- **适用版本**：`Corona Borealis v4.6.1`（神经钉调整属 `4.6.2 前瞻预览` 计划）
+- **起源**：`神圣之路` `origin_sacred_path`（强制 `游牧体制`，`is_nomadic = yes` 与唯心思潮）
+- **政体与思潮**：`寡头制` `auth_oligarchic`（`游牧体制`，`is_nomadic = yes`）+ `极端唯心主义` `ethic_fanatic_spiritualist`（2 点）+ `平等主义` `ethic_egalitarian`（1 点，合计 3 点）｜ 意识形态：`唯心主义` `spiritualist` → 信条：1 槽 `维度主义` `tenet_dimensionalism` → 2 槽 `神圣谏言` `tenet_sacred_counsel` → 3 槽 `欢庆典礼` `tenet_jubilation` → 4 槽：`神圣联合` `tenet_sacred_union`
+- **国策**：开局 2 槽：`深度睡眠` `civic_deep_sleep`、`自我之道` `civic_path_of_the_self`；第 3 槽补位（研究 `tech_galactic_administration` 后）：`维度崇拜` `civic_dimensional_worship`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `MOL`（软体类，或 `NECROID` 死灵类），非生物船（`country_uses_bio_ships = no`）；开局特质：`方舟偏好` `trait_pc_ark_preference`（0 点，游牧强制且不计入非零槽位）、`有壳` `trait_shelled`（+3）、`传统` `trait_traditional`（+1）、`恐地症` `trait_terraphobic`（-1）、`孤僻` `trait_solitary`（-1）。核算：`2 - (3 + 1) + (1 + 1) = 0`，非零槽位 `4 / 5`，零互斥（避开 `trait_pc_ark_preference` 禁配的 `安土重迁`/`快速复原`/`遗传记忆`）
+- **传统顺序**：1. `治国` `tradition_statecraft` → 2. `繁荣` `tradition_prosperity` → 3. `克隆` `tradition_cloning` → 4. `商业` `tradition_mercantile` → 5. `和谐` `tradition_harmony` → 6. `适应` `tradition_adaptability` → 7. `至高` `tradition_supremacy`（游牧禁止选择筑防传统）
+- **飞升路线与天赋**：基因飞升（克隆）+ 天灾/野望路线：`force_of_will_path`；AP 1–8：1. `浪迹星涯` `ap_wanderlust` → 2. `万众一心` `ap_one_vision` → 3. `基因重塑` `ap_engineered_evolution` → 4. `意志之力` `ap_force_of_will`（Lv4 安全开第 4 信条槽）→ 5. `太空子民` `ap_voidborn` → 6. `卓越学术` `ap_transcendent_learning` → 7. `中央特权` `ap_imperial_prerogative`（游牧版加 `+15%` 统治阶层效率）→ 8. `天机工程` `ap_enigmatic_engineering`
+
+#### 前期（1–25 年）
+
+借助 `origin_sacred_path` 专属区划特化 `zone_ark_sacred_path_pilgrims`（《祝圣社群》，、`main_3_l_simp_chinese.yml:4092`），开局即可将祭司转化为 `sacred_path_specialist`（《虔敬行家》）并附带研究员产出，同时通过朝圣事件获取 `glorious_pilgrims` / `deeply_devoted` / `forever_faithful`等强力修正。搭配 `深度睡眠`（`civic_deep_sleep`）早期减耗控规模（注：`v4.6.1` 下 `councilor_deep_sleep` 已解锁 `科学官` 入座，且新建方舟加装冷冻舱 `decision_install_cryo_pods` 耗 `1500` 合金，任何殖民地仍存 `d_deep_sleep_cryo_pods` 期间无法改革卸除该国策），快速推动 `治国` 与 `灵性修炼` 局势积累第一波冥想层数。
+
+#### 中期（25–75 年）
+
+完成第 3 传统 `克隆`（`tradition_cloning`）配合 `有壳`（`-30%` 住房）在有限的方舟空间内塞入超高密度朝圣人口，并在解锁第 3 国策槽后补入 `维度崇拜`（`civic_dimensional_worship`），让每名祭司/朝圣者同时产出高额凝聚力、物理学与 `欢庆典礼` 贸易值。此时游牧方舟无需向外圈地打殖民战即可依靠单/双星系驿站保持极低[帝国规模](<#10 · 底层演算法与全数值公式手册>)与极高传统推进速度。
+
+#### 后期（75 年后）
+
+通过第 4 AP 槽 `ap_force_of_will`（Lv4 压级）补满第 4 信条 `tenet_sacred_union`，把主力方舟通过行星飞升叠满区划产出，并借助 `ap_imperial_prerogative` 游牧版加成与《星海殿堂》高强度投射完成终局目标。
+
+#### 适用前提、短板与避坑
+
+1. **游牧 AP 与制度硬禁令**：游牧体制（`is_nomadic = yes`）彻底禁止选择 `ap_consecrated_worlds`（《祝圣星球》）、`ap_arcology_project`（《理想城计划》）、`ap_master_builders`（《建筑大师》）与 `ap_galactic_wonders`（《星河奇迹》），且禁选 `tradition_unyielding`；其真实起源脚本 ID 为 `origin_sacred_path`（切勿误将其当作虚境信条）。
+2. **防止 `forceofwill.201` 思潮偏移失效**：与定居版相同，全程严禁脱离极端/绝对唯心或在改革时断开 `civic_path_of_the_self`，否则全部 `meditation_*` 修正立即失效清零。
+
+#### 同定位竞品横向对比
+
+对比《包容并蓄》定居版，`神圣之路` 游牧变体完全免除了寻找高格宜居球与建造理想城的时间成本，前 30 年航行途中即可稳定吃满朝圣事件与《深度睡眠》红利；但因缺失 `origin_great_mosaic` 的第 4 国策槽且无法享受《祝圣星球》`+40%` 凝聚力及理想城容量，75 年后的总产量上限约为定居多国策版的 `65%–75%`。
+
+---
+
+### 构筑二：义体信条巨企 8–12 年极速飞升流
+
+#### 构筑卡片
+
+- **流派定位**：全游戏最快常规稳定飞升模板（约 `8–12` 年开启义体化局势并吃满宗教与贸易双红利）
+- **核心评级**：S 级（T0 前期速飞构筑，兼顾 25x 天灾《[宇宙创生](<#03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径>)》）
+- **适用版本**：`Corona Borealis v4.6.1`
+- **起源**：`义体信条` `origin_cybernetic_creed`（要求唯心且禁用 `MACHINE`）
+- **政体与思潮**：`企业政府` `auth_corporate`（非游牧，`is_nomadic = no`；局势完成后自动进阶为 `auth_cyber_creed_corporate`《神圣科技企业》）+ `极端唯心主义` `ethic_fanatic_spiritualist`（2 点）+ `威权主义` `ethic_authoritarian`（1 点，合计 3 点；因含威权，`v4.6.1` 不可选 `ap_force_of_will`）｜ 意识形态：`唯心主义` `spiritualist`（待阶段 3 事件 `machine_age.1010` 后创立）→ 信条：1 槽 `更高律法` `tenet_higher_law` → 2 槽 `神圣谏言` `tenet_sacred_counsel` → 3 槽 `欢庆典礼` `tenet_jubilation`
+- **国策**：开局 2 槽：`强化改造集市` `civic_augmentation_bazaars`（`modification = no` 永久锁定）、`维度企业` `civic_corporate_dimensional_worship`；第 3 槽补位（研究 `tech_galactic_administration` 解锁第 5 内阁席位）：`百姓福音` `civic_gospel_of_the_masses`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（0 点）、`仪式植入体` `trait_cyborg_ritualistic_implants`（0 点，起源强制）、`聪慧` `trait_intelligent`（+2）、`节俭` `trait_thrifty`（+2）、`传统` `trait_traditional`（+1）、`桀骜不驯` `trait_unruly`（-2）、`孤僻` `trait_solitary`（-1）。核算：`2 - (2 + 2 + 1) + (2 + 1) = 0`，非零槽位 `5 / 5`，零互斥；后期改造：`义体人` `trait_cybernetic`（0 点，局势完成赋予）
+- **传统顺序**：1. `商业` `tradition_mercantile` → 2. `义体` `tradition_cybernetics`（`origin_cybernetic_creed` 跳过 `ap_the_flesh_is_weak`，仅需 `tech_integrated_cybernetics` 即可第 2 槽直开）→ 3. `治国` `tradition_statecraft` → 4. `繁荣` `tradition_prosperity` → 5. `和谐` `tradition_harmony` → 6. `支配` `tradition_domination` → 7. `至高` `tradition_supremacy`
+- **飞升路线与天赋**：义体飞升 + 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `万众一心` `ap_one_vision` → 2. `卓越学术` `ap_transcendent_learning` → 3. `理想城计划` `ap_arcology_project`（注意巨企禁用 `ap_imperial_prerogative`）→ 4. `宇宙创生` `ap_cosmogenesis` → 5. `建筑大师` `ap_master_builders` → 6. `星河奇迹` `ap_galactic_wonders` → 7. `寰宇贸易` `ap_universal_transactions` → 8. `考古工程师` `ap_archaeoengineers`
+
+#### 前期（1–25 年）
+
+开局母星自带 4 座信条圣殿建筑，提供大量兼产凝聚力与工程科研的 **`脏器占卜师`（《脏器占卜师》，`machine_age_l_simp_chinese.yml:603`）** 岗位——在巨企体制下每 `100` 名 `脏器占卜师` 基础产出 `1.5` 凝聚力 + `1.0` 工程科研 + `2` 贸易 + `200` 舒适度。配合 `civic_augmentation_bazaars`赋予的 `强化师`（《强化师》，`machine_age_situations_1_l_simp_chinese.yml:59`，每 `100` 名 `+4` 贸易）以及该国策自身赋予义体化局势的固定 `×1.1` 速度修正（直接检查 `has_valid_civic = civic_augmentation_bazaars`，不随强化师人数叠加），开局工程学家直冲 `tech_powered_exoskeletons` → `tech_colonial_centralization` → **`tech_integrated_cybernetics`**（T2 工程科技 `cost = 3000`）。
+
+第 1 传统开 `商业` 吃贸易政策，约 **第 8–12 年** 点出 `tech_integrated_cybernetics` 后，依据  规则**直接跳过 `ap_the_flesh_is_weak` 在第 2 传统开启 `tradition_cybernetics`**，立刻触发 `machine_age.100` 启动 `situation_cybernetic_creed_cyberization`。阶段 3 事件 `machine_age.1010`五选一推荐 **`诗颂`（`cybernetic_creed_research`，提供 `+10%` 研究员/官僚效率与 `+20%` 领袖权重）** 或 **`统合信条`（`cybernetic_creed_general`，不将 `trait_cyborg_ritualistic_implants` 替换为四教派专属特质，见 ；注：`trait_cyborg_ritualistic_implants` 自身在  设为 `always = no` 不可基因编辑，此处保留的是统一全能底模）**；局势第 6 阶段前务必确保已造好 `building_augmentation_bazaars` 避免卡进度。
+
+#### 中期（25–75 年）
+
+约 2218–2225 年完成局势并触发 `machine_age.1090`，企业政府正式进阶为 **`auth_cyber_creed_corporate`（《神圣科技企业》）**——该进阶政体设置 **`inherit_effects = no` 直接移除普通巨企的 `+50%` 殖民地规模惩罚**，并额外赋予 `+20%` 唯心吸引、`+15%` 义体幸福、`+10%` 派系产出与 `+5%` 全科研速度！此时派系锁定解除，立即创立 `唯心主义` 意识形态。解锁第 3 国策槽补入 `百姓福音`（同时解锁政府称号《强化体教会商团》），配合 `tenet_jubilation`（T3 每百名脏器占卜师 `+4` 贸易），将每组脏器占卜师转化为凝聚力 + 工程 + 物理（维度企业）+ 海量贸易的全能岗位，并依托巨企分部快速扩张经济。
+
+#### 后期（75 年后）
+
+借助无惩罚的商业理想城与满配 `诗颂` 强化件脏器占卜师/研究员集群，第 4 AP 槽切入 `ap_cosmogenesis`（《宇宙创生》）建造突触凝练机与 FE 建筑群，搭配《星河奇迹》与《寰宇贸易》支撑全星海最高密度贸易分部网与神圣科技舰队。
+
+#### 适用前提、短板与避坑
+
+1. **国策锁与派系锁纠偏**：`origin_cybernetic_creed` **并不锁定两个开局国策**，真正带有 `modification = no` 永久锁定的仅 `civic_augmentation_bazaars` 一项；但在完成 `machine_age.1010`（即 `has_made_cyber_creed_faction_choice = no`）之前，系统会锁定普通派系与意识形态创立，故务必高速冲完局势前 3 阶段。
+2. **殖民船模板陷阱**：在阶段 3 选定非统合信条后，新殖民星球若继续使用旧开局物种模板建造殖民船，会导致未转化或旧植入体人口混居；应在 `machine_age.2000` 统一同化完成或切换新义体模板后再大举殖民。
+3. **威权与 `ap_force_of_will` 边界**：因携带威权主义，`v4.6.1` 仍禁止选 `ap_force_of_will`（改走 `ap_cosmogenesis`）；如在 `4.6.2 前瞻预览` 或改配 `ethic_egalitarian` 副思潮后方可转选《意志之力》。
+
+#### 同定位竞品横向对比
+
+对比《自我之道》与《虚境导师》，`义体信条` 巨企拥有全游戏最早的 **8–12 年飞升启动窗口** 与 **零殖民地规模罚的进阶巨企政体**，且脏器占卜师与强化师天生兼具工程/社会科研与贸易，早期抗压与滚雪球全面压制其他快飞路线；短板在于必须永久绑定 `强化改造集市` 国策槽且受限阶段 3 前的意识形态延迟。
+
+---
+
+### 构筑三 A：虚境导师极速直灵流（12–18 年进入虚境）
+
+#### 构筑卡片
+
+- **流派定位**：开局自带灵能理论与高资源信标、跳过前置天赋直冲灵能传统的早熟宗教/军事流
+- **核心评级**：A+ 级（T1 顶尖，零随机卡科技稳定 12–18 年开启进入虚境）
+- **适用版本**：`Corona Borealis v4.6.1`
+- **起源**：`虚境导师` `origin_shroudwalker_apprentice`（注意脚本 ID 为 `origin_shroudwalker_apprentice`，禁用 `MACHINE`）
+- **政体与思潮**：`帝制` `auth_imperial`（非游牧，`is_nomadic = no`；局势完成后进阶为 `auth_shroud_imperial_transcendent` 超凡帝制或 `auth_shroud_imperial_corporeal` 命力帝制）+ `极端唯心主义` `ethic_fanatic_spiritualist`（2 点）+ `威权主义` `ethic_authoritarian`（1 点，合计 3 点；`v4.6.1` 不可选 `ap_force_of_will`）｜ 意识形态：`唯心主义` `spiritualist` → 信条：1 槽 `维度主义` `tenet_dimensionalism` → 2 槽 `神圣谏言` `tenet_sacred_counsel` → 3 槽 `欢庆典礼` `tenet_jubilation`
+- **国策**：开局 2 槽：`拜占庭式官僚` `civic_byzantine_bureaucracy`、`维度崇拜` `civic_dimensional_worship`；第 3 槽补位（研究 `tech_galactic_administration` 后）：`飞升主义` `civic_ascensionists`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（0 点）、`灵能潜势` `trait_latent_psionic`（0 点，起源强制赠送）、`快速繁殖` `trait_rapid_breeders`（+2）、`聪慧` `trait_intelligent`（+2）、`传统` `trait_traditional`（+1）、`桀骜不驯` `trait_unruly`（-2）、`孤僻` `trait_solitary`（-1）。核算：`2 - (2 + 2 + 1) + (2 + 1) = 0`，非零槽位 `5 / 5`，零互斥
+- **传统顺序**：1. `治国` `tradition_statecraft` → 2. `灵能` `tradition_psionics_shroud`（`tr_psionics_adopt_shroudwalker` 跳过 `ap_mind_over_matter`，仅需 `tech_psionic_theory` 即可直开）→ 3. `繁荣` `tradition_prosperity` → 4. `和谐` `tradition_harmony` → 5. `商业` `tradition_mercantile` → 6. `天赋` `tradition_aptitude` → 7. `至高` `tradition_supremacy`
+- **飞升路线与天赋**：灵能飞升 + 天灾/野望路线：`defender_path`；AP 1–8：1. `万众一心` `ap_one_vision` → 2. `卓越学术` `ap_transcendent_learning` → 3. `中央特权` `ap_imperial_prerogative` → 4. `星河卫士` `ap_defender_of_the_galaxy_nomads` → 5. `理想城计划` `ap_arcology_project` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `考古工程师` `ap_archaeoengineers`
+
+#### 前期（1–25 年）
+
+`origin_shroudwalker_apprentice` 开局直接通过  完成与虚境行者城邦建交、把星系内行星转为虚境星，并**直接把 `tech_psionic_theory`（《灵能理论》）塞入永久备选，同时通过 `origin.5605`解锁星基建筑 `shroud_beacon`（《虚境信标》）建造权限并获赠 `25` 稀有水晶**（刚好覆盖其 `500` 合金 + `25` 稀有水晶建造成本，开局并未预建在首都星基内）。前期可按需出售或使用稀有水晶换取初期矿物与能量爆发，同时在首任社会科学家完成 `tech_psionic_theory` 后，直接在第 2 传统开启 `tradition_psionics_shroud`（4.6 灵能重做，跳过 `ap_mind_over_matter` 并白嫖 `tech_telepathy` 选项），于 **12–18 年**触发 `shroud.2750` 启动 `situation_breach_shroud`（`0→500→750→1000`，基础 `5/月`，吃念动/灵视/心灵测绘各 `+5%` 及泽珞/星界线加速）。
+
+#### 中期（25–75 年）
+
+进入虚境局势完成后，帝制将升级为 `auth_shroud_imperial_transcendent`（超凡帝制）或 `auth_shroud_imperial_corporeal`（命力帝制），第一时间连接虚境超主并铺开[灵能光环](<#08.5 · 虚境庇护者、契约与灵能光环全表>)覆盖星域。配合 `拜占庭式官僚`（官僚/祭司产 `+1` 稳定度与 `+1` 凝聚力）与 `维度崇拜`、`飞升主义`，将高阶圣殿星球快速飞升并积累大量天选领袖，依靠超早熟的灵能光环与护盾/跃迁优势压制周边 AI。
+
+#### 后期（75 年后）
+
+第 4 AP 槽点出 `ap_defender_of_the_galaxy_nomads`（《星河卫士》）与《圣盾卫》领袖/减伤体系对抗 25x 天灾，借助灵能重做后的 T7 **`tech_zro_launcher`（`泽珞发射器`）** 与超凡政体加成形成极高单舰质量与稳定防御网。
+
+#### 适用前提、短板与避坑
+
+1. **科研上限偏弱**：相比《合成繁衍》与《吸血企业》，`虚境导师` 缺少强力科研产出乘区，30 年后若不及时补全 `维度崇拜` + 理想城研究所，科研节奏容易被唯物体系反超。
+2. **注意精准脚本 ID**：起源 ID 必须使用 `origin_shroudwalker_apprentice`（游戏内不存在以英文直译拼接的旧误称），且在 `v4.6.1` 带威权副思潮时禁止选 `ap_force_of_will`。此外若转 `auth_shroud_imperial_corporeal`（命力帝制），注意 `v4.6.1` 下 `灵能使` 基础凝聚力产出额外 `-0.5`。
+3. **进阶优化：`诡秘直觉`（`trait_uncanny_intuition`）立绘覆写约束**：`灵能`（`PSIONIC`）大类仅作舰船外观使用且无物种原型，不可当作可玩生物大类；若希望开局携带 `trait_uncanny_intuition`（`+3`，`+2` 内阁技能）替换上卡中的 `trait_rapid_breeders` 并配合 `trait_humanoid_psychological_infertility`（`-2`），须在 `HUM` 大类下选用 `portrait_override` 白名单立绘 `psionic_03` / `psionic_06` / `psionic_09` / `psionic_10`（或改选 `MOL` 配 `psionic_01`、`MAM` 配 `psionic_12`）方可在游戏内合法开局。
+
+#### 同定位竞品横向对比
+
+详见下方“构筑三 B”末尾的三方横向对比总表（《义体信条》 vs 《虚境导师》 vs 《合成繁衍》）。
+
+---
+
+### 构筑三 B：合成繁衍极速直合流（高上限人格仓库合飞）
+
+#### 构筑卡片
+
+- **流派定位**：先抑后扬、跳过数字化等待期直生效合飞的高上限科研凝聚力双引擎（25x 天灾《宇宙创生》主力）
+- **核心评级**：S 级（T0 后期上限直飞构筑）
+- **适用版本**：`Corona Borealis v4.6.1`
+- **起源**：`合成繁衍` `origin_synthetic_fertility`（禁用唯心、格式塔与 `MACHINE`）
+- **政体与思潮**：`寡头制` `auth_oligarchic`（非游牧，`is_nomadic = no`；合飞后进阶为 `auth_synth_oligarchic_virtual` 或 `auth_synth_oligarchic_physical`）+ `极端唯物主义` `ethic_fanatic_materialist`（2 点）+ `平等主义` `ethic_egalitarian`（1 点，合计 3 点）｜ 意识形态：`唯物主义` `materialist` → 信条：1 槽 `开源思想` `tenet_open_sourcing` → 2 槽 `消费主义` `tenet_consumerism` → 3 槽 `技术协同` `tenet_techno_synergy`
+- **国策**：开局 2 槽：`巨型城市建筑师` `civic_megacity_architects`、`拜占庭式官僚` `civic_byzantine_bureaucracy`；第 3 槽补位（研究 `tech_galactic_administration` 解锁第 5 内阁席位）：`技术治国` `civic_technocracy`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（0 点）、`致病基因` `trait_pathogenic_genes`（-1 点，起源强制）、`聪慧` `trait_intelligent`（+2）、`节俭` `trait_thrifty`（+2）、`传统` `trait_traditional`（+1）、`桀骜不驯` `trait_unruly`（-2）。核算：`2 - (2 + 2 + 1) + (1 + 2) = 0`，非零槽位 `5 / 5`，零互斥（避开 `trait_pathogenic_genes` 禁配的 `心理不孕`/`快速繁殖`/`安土重迁`/`水土不服`）
+- **传统顺序**：1. `探索` `tradition_discovery` → 2. `商业` `tradition_mercantile` → 3. `合成` `tradition_synthetics`（`tr_synthetics_adopt` 跳过 `ap_synthetic_evolution`，仅需 `tech_synthetic_workers` 直开且跳过数字化延迟替身）→ 4. `治国` `tradition_statecraft` → 5. `繁荣` `tradition_prosperity` → 6. `和谐` `tradition_harmony` → 7. `至高` `tradition_supremacy`
+- **飞升路线与天赋**：合成飞升（注意走 `tradition_synthetics` 而非机器体专用 `tradition_virtuality`）+ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `万众一心` `ap_one_vision` → 2. `理想城计划` `ap_arcology_project`（`civic_megacity_architects` 降至第 2 槽直点）→ 3. `卓越学术` `ap_transcendent_learning` → 4. `宇宙创生` `ap_cosmogenesis` → 5. `中央特权` `ap_imperial_prerogative` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `考古工程师` `ap_archaeoengineers`
+
+#### 前期（1–25 年）
+
+开局主物种携带强制负面特质 `trait_pathogenic_genes`（无法殖民与自然繁殖且持续消亡），同时起源赋予 `+15%` 计算机科研速度与首都不可拆除的核心建筑 **`building_identity_repository`（《人格仓库》）**。主物种每逝去一部分人口，人格仓库即按 `identity_repository_scaling_mult` 线性叠加全三系科研、凝聚力与贸易值，并为机器人提供岗位[劳动力](<#10 · 底层演算法与全数值公式手册>)加成（`0.000075 × scaling_mult`）。前 20 年核心操作是第一时间造机器人组装厂、签署移民协定或吸收土著/市场人口填补殖民船（主族无法殖民！），并用工程科研全力冲刺 `机器人` → `机械体` → **`tech_synthetic_workers`（《人造管理层》，俗称“合成人”）**。
+
+#### 中期（25–75 年）
+
+一旦点出 `tech_synthetic_workers`，依据 ，第 3 传统开启 **`tradition_synthetics`（《合成》）**——不仅**完全跳过 `ap_synthetic_evolution` 门槛 AP**，且不同于常规合成帝国要经历漫长数字化替身延迟，`origin_synthetic_fertility` 会直接触发 `machine_age.3125` 销毁冗长等待局势，切入总进度 `20`（`2` 阶段、基础 `base = 10`）的 `situation_synthetic_fertility_synthesization`：**仅当主族人口已全部消逝（`machine_age.3200` 置位 `synthetic_fertility_no_bodies_left`）时才会近乎无停顿（约 `2` 个月）跑完；若仍有存活有机主族人口，阶段 1 会置位 `digitization_ongoing` 暂停局势（`mult = 0`）并由 `synth.3`逐月数字化剩余人口后再恢复推进阶段 2**。局势完成触发 `machine_age.3310` → `machine_age.3315` 授予 `synthetic_dawn` 修正与 `trait_robot_synthetic_dawn`（`0` 费合成救赎），且**仅当已完成 `tr_synthetics_finish` 时在 `180` 天后触发 `synth.500`**转入 **`auth_synth_oligarchic_virtual`（监视寡头制）** 或 **`auth_synth_oligarchic_physical`（覆写寡头制）**！随后凭借第 2 AP 早已建成的理想城叠加 `tenet_open_sourcing` + `知识交流` 与超高倍率人格仓库实现科研凝聚力爆发。
+
+#### 后期（75 年后）
+
+第 4 AP 切入 `ap_cosmogenesis`（《宇宙创生》），凭借 `auth_synth_oligarchic_virtual` 或实体合成的巨额加成配合《星河奇迹》与理想城群，以远超常规构筑的科研密度直通几十层循环科技与终局天灾决战。
+
+#### 适用前提、短板与避坑
+
+1. **禁止混淆传统树 ID**：`origin_synthetic_fertility` 走的是常规有机体合成路线 **`tradition_synthetics`**（转入实体/虚拟分支政体由事件自动切换，并无独立物理合成传统树 ID），切勿误以为可直接选用机器体专用的 `tradition_virtuality` 或 `tradition_modularity`。
+2. **严守 `trait_pathogenic_genes` 互斥与殖民禁令**：`trait_pathogenic_genes` 与 `心理不孕`、`快速繁殖`、`安土重迁`、`水土不服` 均在 `opposites` 中互斥，且主族无法殖民和强制迁移，必须尽早用机器组装/外族人口完成殖民。
+3. **前期经济极其紧绷**：前 20 年主族不断萎缩，若未及时建造机器人厂极易发生主力工矿岗位真空。
+
+#### 同定位竞品横向对比
+
+下表对 **三大无门槛 AP 直飞构筑** 进行全面对比：
+
+| 对比维度 | 《义体信条》巨企速飞 | 《虚境导师》直通灵飞 | 《合成繁衍》直通合飞 |
+| --- | --- | --- | --- |
+| **飞升启动时间** | **最快（8–12 年开局势，~20 年转进阶政体）** | 极快（开局带理论，12–18 年开启进入虚境） | 偏慢（需爬到 T3 `tech_synthetic_workers`，约 22–32 年） |
+| **前期抗压与人口** | **高**（开局 4 圣殿 + 强化师贸易自给） | **稳**（赠虚境信标权 + 25 水晶，无人口衰减） | **极紧绷**（主族持续死绝进人格仓库，急需机器人代工） |
+| **中后期上限** | 高（脏器占卜师贸易+诗颂科研双修+无规模罚） | 中高（T7 `泽珞发射器`与光环，科研乘区偏弱） | **全游顶尖**（人格仓库亡灵倍率+理想城+合成进阶政体） |
+| **适用场景** | 快节奏 PVP、早战压制、宗教商团 | 零随机稳出灵能光环与泽珞舰队 | 种田冲科、25x 后期决战、极致单球/理想城爆发 |
+
+---
+
+### 构筑四：寻宝猎人游牧虚拟龙速通（生物船+同舟共济+巨兽终局）
+
+#### 构筑卡片
+
+- **流派定位**：4.6 游牧最快速通路线之一（约 `25–30` 年虚拟飞升、约 `55–70` 年巨兽之怒终局通关）
+- **核心评级**：S 级（T0 游牧速通构筑）
+- **适用版本**：`Corona Borealis v4.6.1`
+- **起源**：`寻宝猎人` `origin_treasure_hunters`（兼容 `is_nomadic = yes` 与[博物天枢](<#09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴>)模块 `arkship_grand_archive`）
+- **政体与思潮**：`企业政府` `auth_corporate`（`游牧体制`，`is_nomadic = yes`，开局必选 `军事方舟 I` `military_arkship_tier_1`）+ `极端平等主义` `ethic_fanatic_egalitarian`（2 点，`v4.6.1` `civic_worker_coop` 硬性前提）+ `唯物主义` `ethic_materialist`（1 点，合计 3 点；禁用亲外与和平以兼容 `ap_behemoths`）｜ 意识形态：`平等主义` `egalitarian` → 信条：1 槽 `自由通行` `tenet_free_passage` → 2 槽 `高效立法` `tenet_efficient_legislature` → 3 槽 `共同参与` `tenet_participation`
+- **国策**：开局 2 槽：`劳工合作社` `civic_worker_coop`、`冻结资产` `civic_corporate_deep_sleep`；第 3 槽补位（研究 `tech_galactic_administration` 后，同开第 5 内阁）：`自由商人` `civic_free_traders`
+- **种族与特质**：原型 `MACHINE`，大类 `MACHINE`（兼容 `auth_corporate` + `is_nomadic = yes`），生物船组（`biogenesis_01` / `biogenesis_02`，`country_uses_bio_ships = yes`）；开局特质：`机械` `trait_machine_unit`（0 点，不计入非零槽位）、`方舟偏好` `trait_pc_ark_preference`（0 点，不计入非零槽位）、`高效处理器` `trait_robot_efficient_processors`（+3）、`贸易算法` `trait_robot_trading_algorithms`（+2）、`奢华` `trait_robot_luxurious`（-2）、`恐地症` `trait_terraphobic`（-1，在 `MACHINE` 合法且[游牧方舟](<#07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴>)零惩罚）、`脆弱底盘` `trait_robot_delicate_frames`（-1）。核算：`1 - (3 + 2) + (2 + 1 + 1) = 0`，非零槽位 `5 / 5`，零互斥
+- **传统顺序**：1. `商业` `tradition_mercantile` → 2. `治国` `tradition_statecraft` → 3. `虚拟` `tradition_virtuality` → 4. `繁荣` `tradition_prosperity` → 5. `适应` `tradition_adaptability` → 6. `至高` `tradition_supremacy` → 7. `天赋` `tradition_aptitude`（游牧禁止选择筑防传统）
+- **飞升路线与天赋**：合成时代（虚拟）+ 天灾/野望路线：`behemoth_path`；AP 1–8：1. `浪迹星涯` `ap_wanderlust` → 2. `太空子民` `ap_voidborn` → 3. `合成时代` `ap_synthetic_age` → 4. `巨兽之怒` `ap_behemoths`（“虚拟龙”核心天灾）→ 5. `卓越学术` `ap_transcendent_learning` → 6. `考古工程师` `ap_archaeoengineers` → 7. `天机工程` `ap_enigmatic_engineering` → 8. `万众一心` `ap_one_vision`
+
+#### 前期（1–25 年）
+
+本构筑完美解决《寻宝猎人》定居痛点并实现“机械养生物龙”的零农夫零矿工经济闭环：
+1. **《同舟共济》零基础资源闭环**：《劳工合作社》开局即解锁贸易政策 `trade_policy_mutual_aid`（《同舟共济》，、：`1` 贸易转化 `0.25` 贸易 + `0.2` 能量 + `0.2` 矿物 + **`0.2` 食物** + `0.075` 凝聚力）。方舟只需堆贸易区划即可同时满足机械人口的电维护与生物船/巨兽的巨额食物维护，完全不需要建任何农业或采矿区划。
+2. **军事方舟 I 三连吃“黑针”凝聚力**：开局选择 `military_arkship_tier_1`，游牧无国界直接跨星域冲向第一个藏宝点，强吃由脚本效果 `create_black_needle_fleet_01`生成的黑针前哨舰队（目标 `event_target:black_needle_fleet`）触发 `grand_archive.8045` 领取第一波 **标准二级凝聚力奖励（`12` 个月凝聚力产出）**；随即建造博物天枢模块（`sm_arkship_grand_archive`《博物天枢》，`nomads_1_l_simp_chinese.yml:2772`、`arkship_grand_archive`）触发 `8090` 再领第二波 `12` 个月凝聚力奖励；再平推黑针基地（`8105`/`8130`）三连收割 `12` 个月凝聚力奖励！三波爆发让非唯心机械巨企在 `25–30` 年极速冲完 `商业` + `治国` 并点出第 3 AP `ap_synthetic_age` 进入 **`tradition_virtuality`（虚拟）**。
+
+#### 中期（25–55 年）
+
+点出 `tradition_virtuality` 后，**严格将总方舟数量控制在 `3–5` 艘**，吃满虚拟高集中度产出加成与零组装负面（`奢华` `-2` 点白嫖），同时保持极低帝国规模。借助高额贸易与方舟研究区划快速补齐生物科技，在第 4 AP 槽准时点出 **`ap_behemoths`（《巨兽之怒》）** 并孵化噬天巨兽，利用游牧方舟的高机动性四处捕食 AI 舰队与土著星系高速积攒 `feral_insight`（野性洞见）。
+
+#### 后期（55 年后）
+
+巨兽路径升至 **Lv5（`crisis_behemoth_level_5`，需 `45,000` 野性洞见与 4 阶项目完成，并在解锁时同步触发 `declare_crisis_effect = yes` 全面天灾宣战）** 解锁 `menp_behemoth_mind_meld` 后，游牧首都方舟的 `district_ark_city` 自动转化为 **`district_mindlink`（《智链都会》）**！由于虚拟人口瞬间自动填满所有空余《移识子个体》（`job_transference_drone`）岗位且不会造成真实常住人口牺牲损失，帝国可在零经济崩盘风险下稳定供养心灵移识链路；同时 `behemoth_finale_situation`（《生长痛》，`biogenesis_l_simp_chinese.yml:2700`）受 `negative_empire_size_percent` 加速缩放，虚拟极低规模使终局《生长痛》局势以最高速率推进，在约 55–70 年击败《原初捕食者》/ 远古虚空孳孽（`NAME_Voidspawn_Boss`，`biogenesis_l_simp_chinese.yml:2441, 2691-2693`）通关。
+
+#### 适用前提、短板与避坑
+
+1. **全套 DLC 刚性依赖**：需同时拥有 《博物天枢》、`游牧`、`The Machine Age`、《生物创世纪》 与 `意志之力`。
+2. **`v4.6.1` 现行正式版 vs `4.6.2 前瞻预览` 平等锁**：在 `v4.6.1` 正式服中，`civic_worker_coop` 仍强制要求 `ethic_fanatic_egalitarian`（常规 `1` 点平等不可选），且 `auth_corporate` 禁用 `ethic_absolute_egalitarian`；`4.6.2 前瞻预览` 拟新增 《拓展辩证法》（4.6.2 前瞻未实装） 允许其跨政体。
+3. **绝对红线**：开局务必勾选生物舰船组（否则锁死 `ap_behemoths`）；严禁选亲外或和平思潮（`ap_behemoths` 硬禁）；严禁造超过 `5–6` 艘方舟稀释虚拟倍率；严禁混用 `origin_forever_cruise`（与《寻宝猎人》不可兼得且防虚拟死循环漏洞）。
+
+#### 同定位竞品横向对比
+
+| 对比维度 | 本构筑：`寻宝猎人` 游牧虚拟龙 | 竞品一：定居机械《巨兽之怒》 | 竞品二：《可汗后裔》传统征服巨企 |
+| --- | --- | --- | --- |
+| 凝聚力与飞升启动速度 | **极快（黑针 3 连 `12` 个月凝聚力奖励直冲 25–30 年虚拟）** | 偏慢（需老老实实造纪念碑与农矿星供给） | 快，但缺少《寻宝猎人》早期凝聚力暴涨事件 |
+| 经济供养方式 | **`同舟共济` 单贸易区划零农矿养生物船+巨兽** | 需专门铺设农业球与矿业球供养巨兽食物 | 常规合金矿工+掠夺进贡经济 |
+| 终局智链与规模优势 | **Lv5 虚拟瞬间填满 `district_mindlink`（《智链都会》）零损人口+极速生长痛通关** | 需消耗真实有机/机械人口填移识岗且规模偏大 | 靠普通舰队推图，通关节奏通常晚于虚拟龙 |
+
+---
+
+### 附录：Wiki 补遗与 4.6.1 机制校勘
+
+#### Wiki 补遗：派系提拔单次费用、`黄金世代`纪念事件与 4.6.1 凝聚力补丁
+
+> 依据 Stellaris Wiki（`Ideology`、`Patch_4.6`、`Patch_4.6.X`）并与本地 `v4.6.1`交叉核验补全：
+
+| 凝聚力 / 意识形态机制 | 本地 `v4.6.1` 核验改动与阈值 | 凝飞流实战规划提示 |
+| --- | --- | --- |
+| （4.6） 派系提拔与镇压改制** | 单次支付 **`1,000` 凝聚力**（移除旧版月度影响力维护），冷却 **`15–25` 年** | 前期强行扶植狂热派系创立意识形态或转思潮前，需在传统点击间隙预留 `1,000` 凝聚力 |
+| **`黄金世代`（origin_golden_generation）事件与博物馆限一** | 招募首名起源完人后 `15–20` 年触发专属纪念信条意识形态创立事件（拒绝则返还大额凝聚力） | **`v4.6.1` 实装修正**：`黄金博物馆`已添加 `empire_limit = { base = 1 }` 全帝国唯一上限，不可再多球复刻刷产出 |
+| （v4.6.1） `命力帝制`与格式塔政策阈值** | `命力帝制`（`auth_shroud_imperial_corporeal`）`灵能使`基础凝聚力 **`-0.5`**；格式塔在 **`750` 强度**提前解锁`意识形态影响`政策 | 灵能凝飞分支核算`灵能使`基数时需计入 `-0.5` 微调；蜂巢/机械凝飞流无需苦等 `1000` 强度即可开启`意识形态影响`转化收益 |
+
+---
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[04 · 流派构筑与运营](<#04 · 主流流派构筑、运营与环境评价>) ｜ 上一章：[04.01 · 科技流构筑](<#04.01 · 科技流最优构筑与竞品对比指南>) ｜ 下一章：[04.03 · 军事征服与天灾流](<#04.03 · 军事征服、天灾与野望路线实战构筑指南>)
+
+{{||群星知识库/页脚反向链接}}

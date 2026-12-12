@@ -1,0 +1,20 @@
+created: 20261212164756000
+modified: 20261212164756000
+stellaris-kind: template
+stellaris-version: 4.6.1
+tags: 群星模板
+title: 群星知识库/页脚反向链接
+type: text/vnd.tiddlywiki
+
+<div class="stellaris-backlinks">
+
+---
+
+!!! 反向链接与知识脉络
+
+* ''反向链接（<$count filter="[all[current]backlinks[]!is[system]]"/> 篇条目指向本页）''：<$list filter="[all[current]backlinks[]!is[system]sort[title]]" emptyMessage="暂无"><span class="stellaris-pill"><$link/></span> </$list>
+<$list filter="[all[current]tagging[]!is[system]limit[1]]" variable="hasChildren">
+* ''下级子条目（<$count filter="[all[current]tagging[]!is[system]]"/> 篇）''：<$list filter="[all[current]tagging[]!is[system]]"><span class="stellaris-pill"><$link/></span> </$list>
+</$list>
+
+</div>

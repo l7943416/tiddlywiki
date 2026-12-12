@@ -1,0 +1,859 @@
+caption: 09.5 · 异常现象与 52 AI 性格
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 09_百科_博物标本风暴地貌地面战谍报与AI性格.md
+stellaris-anchor: 09_anomalies_ai
+stellaris-kind: chapter
+stellaris-order: 09.5
+stellaris-version: 4.6.1
+stellaris-vol: 09
+tags: [[09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格
+type: text/markdown
+
+> **所属分卷**：[09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/09_百科_博物标本风暴地貌地面战谍报与AI性格.md`（第 `5/7` 章，原节标题：图鉴十：全 327 异常现象、首次接触、前超光速文明与全 52 套 AI 性格底层参数图鉴）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[09 · 标本风暴地貌谍报](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>) ｜ 上一章：[09.4 · 谍报行动与隐形反潜](<#09.4 · 谍报行动、线人资产与隐形反潜全图鉴>) ｜ 下一章：[09.6 · 38 类恒星系修正](<#09.6 · 全 38 类恒星系与环境战局修正表>)
+
+## 图鉴十：全 327 异常现象、首次接触、前超光速文明与全 52 套 AI 性格底层参数图鉴
+
+---
+
+### 一、异常现象发现公式、研究耗时表与全 327 项分类图鉴
+
+#### 1. 异常发现概率公式与调查耗时表（实装常量）
+
+- **发现概率动态保底公式**：任意星体首次被任意帝国勘探时，基础异常触发率为 **`5.0%`**（`ANOMALY_SPAWN_CHANCE = 0.050`）；每连续勘探 `1` 颗未出异常的星体，帝国级保底增量 **`+0.25%`**（`ANOMALY_SPAWN_CHANCE_INCREMENT = 0.0025`），一旦出异常即清零重置。实际触发概率 = `(0.05 + 0.0025 × 连续未出星体数) × (1 + 发现修正总和)`（如科学家`细致` `+10%`、`绘制星图`法令 `+10%`、`探索`传统 `+20%`）。已被他国勘探过的星体**无法再由别国刷出异常**（失落帝国与掠夺者境内星系若未勘探仍可触发）。
+- **调查耗时表（`SCIENCE_SHIP_ANOMALY_RESEARCH_DAYS`）**：异常难度分 `1–10` 级，实际耗时仅取决于 **「科学家技能等级 − 异常等级」**（同级为 `120` 天，最低 `+9` 级差压至 `20` 天，最高 `-9` 级差暴涨至 `5,760` 天）；每次成功研究固定给予科学家 **`50` 点经验**（`LEADER_SCIENTIST_SUCCESSFUL_ANOMALY_RESEARCH_EXPERIENCE = 50`）。
+
+| 等级差（高阶侧） | 基础调查耗时 | 等级差（低阶侧） | 基础调查耗时 |
+| --- | --- | --- | --- |
+| +9 | `20` 天 | +8 | `24` 天 |
+| +7 | `30` 天 | +6 | `35` 天 |
+| +5 | `45` 天 | +4 | `55` 天 |
+| +3 | `65` 天 | +2 | `80` 天 |
+| +1 | `100` 天 | 0（同级） | `120` 天 |
+| -1 | `180` 天 | -2 | `300` 天 |
+| -3 | `540` 天 | -4 | `720` 天 |
+| -5 | `1080` 天 | -6 | `1440` 天 |
+| -7 | `2160` 天 | -8 | `2880` 天 |
+| -9 | `5760` 天 | — | — |
+
+#### 2. 高价值奖励池与高风险排查速览
+
+| 高价值／高风险池 | 代表异常与等级 | 核心脚本奖励／风险机制 | 战略应对与跨卷联动 |
+| --- | --- | --- | --- |
+| L-星门线索池（AIANOM_CLUE_CAT） · 等 | Lv5 · `aianom.11` 与《遥远繁星》链 | 直接 `generate_lcluster_clue` 推进 1 条线索，另有 16+ 项常规/远星异常带 `30%` 概率额外触发 `distar.9000` 线索事件 | 集满 7 条解锁开启 L-星团（详情见 `quests/04_precursors_and_side_chains.md`（见 [06.4 · 先驱者与 L-星团](<#06.4 · 全 9 大先驱者、视界信号、L-星团与重大事件链>)）） |
+| 星界细缝与永恒王座链（ASTRAL_SCAR_CAT） | Lv6 · `astral_planes.6000` | 触发裂隙研究加速与早期星界丝缕，作为《星界位面》裂隙探索前置之一 | 澄清：遗珍**永恒王座** (`r_eternal_throne`) 实由**晶体裂隙** (`crystal`) 银心无形异使主线产出，见 `quests/02_astral_rifts.md`（见 [06.2 · 32 处星界裂隙](<#06.2 · 全 32 处星界裂隙攻略、必选分歧与避坑指南>)） |
+| 珍稀星体／资源异常池（WENKWORT_CAT） · 等 | `文科沃特` Lv4 / `深层洞窟` Lv7 / `相变星球` Lv10 / `似是天堂` Lv3 | 分别赠送文科沃特盖亚圣地、活体金属/暗物质/纳米矿藏与稀有科技进度、以及稳定度/科研巨额地貌 | 前期见到 `Lv6+` 先略过，等科学家升到 4–6 级回头补收可将耗时从几年压至 65–120 天 |
+| 高风险阵亡／刷敌异常（the_imitator_category） · 等 | `模仿者` Lv3 / `太空船遗留物` Lv4 / `大气风暴` Lv1 / `休眠者` Lv2 | 特定分支存在科学家阵亡、科研船被毁或直接刷出敌对舰队风险 | 低级科学家探 `cosmic_dawn_sleepers*` 或 `模仿者` 前先备好备用科研船 |
+
+#### 3. 全 327 项异常现象分类完整目录
+
+##### 一、基础异常分类·卷一（小行星与行星常规异常，40 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 坠毁的飞船（crashed_ship_asteroid_category） · （Crashed Ship） | Lv`3` | 事件：`anomaly.35, anomaly.65` | 某架飞船坠毁在了这颗小行星的表面。飞行器的残骸仍能在撞击坑里找到。 |
+| 未知起源（origin_asteroid_category） · （Unknown Origin） | Lv`1` | 事件：`anomaly.1, anomaly.15, distar.225` | 这颗小行星的成分与周围的小行星大不相同。它的起源可能与小行星带上的其他小行星截然不同，应该进行更进一步的研究。 |
+| 覆盖着残骸（debris_asteroid_category） · （Covered in Debris） | Lv`3` | 事件：`anomaly.30, anomaly.6800` | 这颗小行星的表面散步着金属碎片。这些碎片大多看起来属于许多不同的飞船。 |
+| 能量辐射（emissions_asteroid_category） · （Energy Emissions） | Lv`1` | 事件：`anomaly.50, anomaly.60` | 未知来源发出的强大能量辐射使得这颗小行星在众多同类中十分扎眼。 |
+| 对接舱（hatch_asteroid_category） · （Docking Hatch） | Lv`3` | 事件：`anomaly.25, anomaly.5` | 一个通往这颗小行星内部的对接舱坐落在其表面的一个小坑里。舱口似乎被密封过，但之后被微陨石撞开了。 |
+| 小行星碰撞（collision_asteroid_category） · （Asteroid Collision） | Lv`1` | [国限1次] 事件：`anomaly.55, anomaly.6805` | 这颗小行星最近被小行星带里的一颗行星撞击了。其表面留下了一个巨大的撞击坑，同时轨道也有所偏离。 |
+| 废弃空间站（station_asteroid_category） · （Abandoned Station） | Lv`3` | [国限1次] 事件：`anomaly.40, anomaly.6810` | 这颗小行星的轨道上运行着一个小型空间站。似乎已经废弃。 |
+| 生命迹象（life_asteroid_category） · （Life Signs） | Lv`2` | [国限1次] 事件：`anomaly.10, anomaly.6825` | 我们接收到这颗小行星内部有着某种生命迹象。强烈建议深入调查。 |
+| 大气层中的物体（object_gasgiant_category） · （Atmospheric Object） | Lv`4` | 事件：`anomaly.325, anomaly.335` | 传感器回波表明这颗庞大的气态巨行星的大气层内存在不明物体。 |
+| 潜力巨大的卫星（moon_gasgiant_category） · （Promising Moon） | Lv`1` | [国限1次] 事件：`anomaly.340, anomaly.6840` | 一颗小型卫星正环绕这颗气态巨行星运行，这颗小卫星可能蕴藏大量矿藏。需要进行一次彻底的调查，对开采行动的可能性进行研究。 |
+| 生命迹象（life_gasgiant_category） · （Life Signs） | Lv`2` | [国限1次] 事件：`anomaly.300, anomaly.6845` | 这颗气态巨行星的大气层内部检测到了生命迹象。这是否表明是有生物圈存在？ |
+| 大气风暴（storms_gasgiant_category） · （Atmospheric Storms） | Lv`1` | 事件：`anomaly.330, anomaly.6855` | 可以看到这颗气态巨行星的上层大气中发生了大风暴。进行深入研究可能十分有价值。 |
+| 飞行器结构（aerostat_gasgiant_category） · （Aerostat Structures） | Lv`1` | 事件：`anomaly.310, anomaly.315` | 某种未知结构正漂浮在这颗气态巨行星的上层大气中。似乎是用到了空气静力学的原理来维持漂浮。 |
+| 货舱（cargo_gasgiant_category） · （Cargo Pod） | Lv`1` | 事件：`anomaly.305, anomaly.6865` | 有一个小型货舱被遗落在了这颗气态巨行星的上方空间。它被行星的重力所捕获，最终将被拖入其大气。 |
+| 太空碎片（debris_gasgiant_category） · （Space Debris） | Lv`1` | 事件：`anomaly.320, distar.1055` | 这颗气态巨行星周围存在大量碎片。大部分来自各种规格的失事星舰。 |
+| 巨大撞击（impact_uninhabitable_category） · （Massive Impact） | Lv`2` | 事件：`anomaly.600, anomaly.605` | 巨大的撞击坑表明某种大型物体曾撞击星球表面。 |
+| 异常能源示数（energy_uninhabitable_category） · （Unusual Energy Readings） | Lv`2` | 事件：`anomaly.610, anomaly.615, anomaly.655, distar.1040` | 我们短暂地接收到了非比寻常的能源示数，发射源来自星球。这有可能是我们的系统出现了故障，也有可能预示着我们发现了不得了的东西。 |
+| 微弱的信号（signal_uninhabitable_category） · （Weak Signal） | Lv`2` | 事件：`anomaly.625, anomaly.630` | 我们在调查星球时偶然接收到了一个微弱的外星信号。信号源似乎是轨道上的一个小物品。信号没有包含信息——难道是遇险应答器吗？ |
+| 轨道小行星（asteroid_uninhabitable_category） · （Asteroid in Orbit） | Lv`1` | 事件：`anomaly.660, anomaly.6875` | 一枚12级小行星围绕着星球的轨道运行。这枚小行星的轨道实在太过稳定了，难以相信是自然形成的。 |
+| 太阳帆（solar_uninhabitable_category） · （Solar Sailer） | Lv`2` | 事件：`anomaly.650` | 一艘被遗弃的飞船漫无目的地漂浮在星球上空。巨大的帆耸立于舰体之上，这表明其动力是太阳能。 |
+| 生命迹象（life_toxic_category） · （Life Signs） | Lv`2` | 事件：`anomaly.6895, anomaly.690` | 尽管星球的大气中含有剧毒成分，且气压极高，但仍然能检测到强烈的生命迹象。 |
+| 生命迹象（life_frozen_category） · （Life Signs） | Lv`2` | 事件：`anomaly.2510, anomaly.6900` | 乍看上去，星球似乎不能支持生命的存在，但我们探测到了从冰冻的地表以下发出的生命信号。 |
+| 生命迹象（life_barren_category） · （Life Signs） | Lv`2` | 事件：`anomaly.695` | 我们在星球贫瘠的不毛之地下方探测到了生命的迹象。到底是怎样的有机体才有可能生存在那里面呢？ |
+| 战争迹象（battle_uninhabitable_category） · （Signs of Battle） | Lv`4` | 事件：`anomaly.2530` | 星球的轨道上存在着大量的飞船残骸。这有可能是某次大型舰队行动遗留下来的。 |
+| 远古船坞（shipyard_uninhabitable_category） · （Ancient Shipyard） | Lv`4` | 事件：`anomaly.2550` | 此世界的上方静静地飘着一座远古轨道船坞。它在战争中严重受损，多个部位缺失。 |
+| 前人殖民的迹象（inhabited_toxic_category） · （Signs of Former Habitation） | Lv`1` | 事件：`anomaly.670, anomaly.685` | 这个寸草不生的世界似乎曾居住着的前太空时代文明。其城市的废墟还在该行星表面随处可见。 |
+| 地表文字（writing_uninhabitable_category） · （Surface Writing） | Lv`2` | 事件：`anomaly.635` | 该星球的地表上有着巨大的裂痕，从其图案判断，不可能是自然形成的。从轨道上看，这些裂痕看起来像是文字。 |
+| 地表信标（beacon_uninhabitable_category） · （Surface Beacon） | Lv`1` | 事件：`anomaly.705` | 我们在星球地表探测到了微弱的信号。信号源似乎是某种追踪信标。 |
+| 成因奇怪的山脉（mountain_uninhabitable_category） · （Strange Mountain Formation） | Lv`3` | 事件：`anomaly.2520, anomaly.6905` | 我们在努力测绘这个星球的地表，结果在南半球发现了一条奇怪的山脉。它看上去不像是通过自然过程形成的。 |
+| 未知物体（object_uninhabitable_category） · （Unidentified Object） | Lv`2` | 事件：`anomaly.2540` | 星球地表上一个小的矩形物体就像镜面一样反射各种探测射线。我们的探测器无法探测出其组成成分。 |
+| 气态巨行星信号（signal_gasgiant_category） · （Gas Giant Signal） | Lv`5` | [全图1次] 事件：`anomaly.5000` | 我们接收到这颗气态巨行星的大气内发射出来的微弱信号。可能是什么人，或者是什么东西正在试图建立联系？ |
+| 气态巨行星飞船（ship_gasgiant_category） · （Gas Giant Ship） | Lv`5` | 事件：`anomaly.2560` | 传感器显示，我们在这颗气态巨行星的上层大气内短暂探测到了一艘中型飞船。 |
+| 终结轨道（terminal_gasgiant_category） · （Terminal Orbit） | Lv`5` | 事件：`anomaly.2570` | 一颗环绕着此气态巨行星的小型卫星似乎很快就要撞上这个巨行星了。 |
+| 核废墟（sol_wasteland_category） · （Nuclear Wasteland） | Lv`1` | 事件：`galactic_features.104` | 这个世界已经在使用核武的战争灰飞烟灭了。 |
+| 奇特的撞击坑（living_metal_category） · （Peculiar Crater） | Lv`7` | 事件：`anomaly.2576` | 我们发现了一个巨大的撞击坑，这似乎不是自然形成的。 |
+| 古生命迹象（the_lonely_bot_category） · （Signs of Ancient Life） | Lv`3` | [全图1次] 事件：`anomaly.2580` | 有迹象表明，目标曾是某个古代文明的家园。 |
+| 怪异辐射（fungal_emitters_category） · （Strange Emissions） | Lv`4` | 事件：`anomaly.6755, anomaly.6760, anomaly.6765` | 从目标的底下洞穴中发出的意料之外的辐射。这会不会是什么东西发出的信号？ |
+| 迷路灵魂（lost_soul_cat） · （Lost Soul） | Lv`2` | 事件：`anomaly.6786` | 在太空中我们发现了一个严重损毁的双足机器人。我们尚不清楚它的能源，但我们可以从它的记忆体中获取一些信息。 |
+| 在恒星帆上（on_solar_sails_cat） · （On Solar Sails） | Lv`2` | [全图1次] 事件：`anomaly.7020` | 我们找到了一艘设计独特的古代太空舰船的残骸。但我们不确定它的推进系统如何工作。 |
+| 失事地点（on_crashed_ship_cat） · （Crash Site） | Lv`2` | 事件：`anomaly.7030` | 我们发现了一艘古老的外星人星舰，它被半掩埋在一个小行星撞击坑中间。 |
+
+##### 二、基础异常分类·卷二（行星与远古遗迹异常，41 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 小行星电波（AST_WAVELENGTHS_1_CAT） · （Asteroid Waves） | Lv`1` | 事件：`anomaly.115, anomaly.130, anomaly.3065, anomaly.75` | 目标小行星正在发射受控脉冲辐射。是不是有什么人，还是说有什么东西，想要和我们交谈？ |
+| 残骸场（AST_DEBRIS_FIELD_1_CAT） · （Debris Field） | Lv`3` | [国限1次] 事件：`anomaly.100, anomaly.105, anomaly.3040, anomaly.95` | 传感器报告目标周围的重重废墟中可能存在有趣的东西。 |
+| 丰饶的星球（HBL_LUSH_PLANET_1_CAT） · （A Lush Planet） | Lv`4` | 事件：`anomaly.110, anomaly.3130, anomaly.85, anomaly.90` | 目标的颜色格外碧绿，初步扫描表明其表面可能存在一些有趣的物品。 |
+| 碑塔（UHB_ANCIENT_RUINS_1_CAT） · （Monoliths） | Lv`3` | 事件：`anomaly.120` | 目标表面散布着十分惊人的建筑，请求立即进行考古工作。 |
+| 令人玩味的遗迹（GEN_PLAYGROUND_CAT） · （Playful Ruins） | Lv`3` | 事件：`anomaly.135` | 目标表面一小块地方散布着十分惊人的建筑，请求立即进行考古工作。 |
+| 被雕琢的小行星（AST_SHRINE_1_CAT） · （An Asteroid, Carved） | Lv`3` | 事件：`anomaly.140` | 目标被部分掏空，并且进行了精致细密的雕琢。岩石上的纹路有些眼熟…… |
+| 深夜天籁（HBL_MUSIC_1_CAT） · （What Hums in the Night） | Lv`5` | 事件：`anomaly.145, anomaly.3080` | 目标上有不同寻常的声波活动。 |
+| 冰冻冰巨星（GAS_ZRO_ICE_CAT） · （Ice Ice Giant） | Lv`6` | 事件：`anomaly.150` | 目标缺乏氢和氦，无法被归为气态巨行星，而是冰冻巨行星。 |
+| 辐射小行星（AST_ILLICIT_DARK_CAT） · （Radiating Asteroid） | Lv`7` | 事件：`anomaly.155` | 目标周期性地向太空发射出骇人的粒子辐射混合体。 |
+| 斑斓毒星（TOX_PURPLE_RAIN_CAT） · （Pigment Poison） | Lv`7` | 事件：`anomaly.160` | 目标充满毒性的生物环境赋予这颗行星一片独特的景貌。 |
+| 冰冻荒原（FROZ_BASE_CAT） · （Cold Wastes） | Lv`2` | 事件：`anomaly.170, anomaly.175` | 传感器在目标冰冻表面的偏僻之处检测到出乎意料的活动。 |
+| 疾行（TROP_PETS_CAT） · （Scurrying） | Lv`4` | 事件：`anomaly.180` | 目标茂密的热带丛林灌木中检测到了不规则的运动模式。 |
+| 荒芜平原（BARR_BASE_CAT） · （On the Barren Plains） | Lv`5` | [全图1次] 事件：`anomaly.185` | 粗略扫描显示，行星表面有一个不断向茫茫太空发射的脉冲信号。 |
+| 奇异无比（PROJ_MOON_CAT） · （Projecting） | Lv`3` | 事件：`anomaly.190` | 根据初步扫描，目标有一些奇怪的特性，它的读数与我们对此类行星的预估相去甚远…… |
+| 变幻莫测（SEA_CAT） · （Kaleidoscopic） | Lv`2` | 事件：`anomaly.195` | 一个模糊的身影在目标的大海洋流之下翻腾着。 |
+| 剧热律动（MOLTEN_BASE_CAT） · （Heated Rhythm） | Lv`2` | 事件：`anomaly.200` | 传感器在目标剧热的表面扫描出有节奏的运动。 |
+| 蒸汽翻腾（LEVELED_CAT） · （Steamrolled） | Lv`1` | 事件：`anomaly.205` | 目标似乎有且只有一个有趣的地质特征…… |
+| 维度扰动（DIMENSIONAL_POCKET_CAT） · （Dimensional Disturbance） | Lv`6` | 事件：`anomaly.210, anomaly.295` | 目标所在的残骸场在某种未知力量的影响下翻滚。 |
+| 点点绿意（HAB_CORN_CAT） · （Spotty Greenery） | Lv`4` | 事件：`anomaly.215, anomaly.3025` | 光学扫描显示，目标表面有几处不同寻常的翠绿。 |
+| 金属闪烁（HAB_MAT_CAT） · （A Glint of Metal） | Lv`4` | 事件：`anomaly.220` | 反向散射能谱传感器显示行星地壳中存在珍贵物质。 |
+| 大气异常现象（ATM_ANOMALY_CAT） · （Atmospheric Anomaly） | Lv`3` | 事件：`anomaly.225` | 目标大气的实际读数与模拟数值不同。 |
+| 瞬息万变（FRBR_GRIMACING_CAT） · （Winking） | Lv`5` | 事件：`anomaly.230` | 对目标表面进行的反复扫描给出的读数都不一致，似乎行星本身就在不停发生剧变。 |
+| 冰雪发光（FROZ_ILLUMINATED_CAT） · （Ice Lit） | Lv`3` | 事件：`anomaly.235` | 目标表面到处都是无法解释的光学现象，从太空中清晰可见。 |
+| 云舞（GAS_CLOUDY_CAT） · （Clouds Dance） | Lv`1` | 事件：`anomaly.240` | 目标的大气特征在中等规模的气态巨行星中很不寻常。 |
+| 似是天堂（GAIA_MOVE_CAT） · （Paradise Anticipated） | Lv`3` | 事件：`anomaly.245` | 这是一颗盖亚级行星，目标预计会有丰富的生命体…… |
+| 暗藏玄机（FROZ_BOX_CAT） · （Something Smells） | Lv`2` | 事件：`anomaly.250` | 扫描显示在目标众多冰封的山巅之上存在异乎寻常的外星造物。 |
+| 行星伤痕（CONT_SIGNS_CAT） · （Planetary Scars） | Lv`4` | 事件：`anomaly.255` | 目标的表面似乎布满凹痕，也并非不寻常。 不寻常的是这些伤痕的形状，无规律的分布。不太可能是陨石撞击的结果。 |
+| 冰雪平原（FROZ_BASE2_CAT） · （Icy Plains） | Lv`4` | 事件：`anomaly.260` | 传感器在目标极地表面的偏僻之处检测到出乎意料的活动。 |
+| 尘暴区（AST_CRATER_CAT） · （Dustbowl） | Lv`1` | 事件：`anomaly.265, anomaly.270, anomaly.275` | 目标上有一系列撞击坑。但在其中较大的一个坑里，有什么东西带来了视觉上的不一致感…… |
+| 俯瞰（BAR_COLONY_CAT） · （Looking Down） | Lv`6` | 事件：`anomaly.285, anomaly.3015` | 在目标荒芜的表面上，光学传感器发现了一些可能是建筑的东西。 |
+| 剧毒外表（TOX_MAT_CAT） · （Poison-coated） | Lv`2` | 事件：`anomaly.290` | 反向散射能谱传感器显示目标的剧毒大气之下存在珍贵物质。 |
+| 矿群（AST_CLUSTER_CAT） · （Mineral Cluster） | Lv`3` | 事件：`anomaly.3000, anomaly.3005, anomaly.3010, anomaly.3085` | 一群排列整齐的矿物飘过目标的残骸带，可能来自于外星人。 |
+| 扫雷（GAEA_CHECKERED_CAT） · （Minesweeper） | Lv`2` | 事件：`anomaly.3020` | 对目标的图像扫描显示，整颗行星覆盖着网格般的纹路。 |
+| 停泊（GEN_ABANDONED_SHIP_CAT） · （Parked） | Lv`8` | 事件：`anomaly.3030` | 对目标粗略扫描有了令人震惊的结果。 似乎有东西也在扫描我们…… |
+| 沙丘（GEN_DESERT_CAT） · （Dunes） | Lv`3` | 事件：`anomaly.3035, anomaly.3060, anomaly.3135` | 目标的大气极其稀薄，但似乎有风一样的东西在吹拂着它表面的沙海。 |
+| 剧毒建筑（TOX_STRUCTURES_CAT） · （Toxic Construction） | Lv`8` | 事件：`anomaly.3050` | 目标的毒云之下，某种非自然建筑结构伫立在剧毒的地表之上。 |
+| 森林国度（TROP_WOODS_CAT） · （Wooden Hegemony） | Lv`3` | 事件：`anomaly.3055` | 目标表面被一种外形奇特的树木覆盖着。 |
+| 黑暗中的彩虹（HOLE_RADIATION_CAT） · （Rainbow in the Dark） | Lv`5` | 事件：`anomaly.3070, anomaly.3075` | 传感器在目标周边发现不寻常的读数，不该在离黑洞这么近的地方出现。 |
+| 多普勒效应（UHB_BUOY_CAT） · （Doppler Effect） | Lv`3` | 事件：`anomaly.3090` | 一个摇摆不定的信号萦绕在目标，而且并不来自星球表面。 |
+| 破釜沉舟（GAIA_RECORD_CAT） · （Rubiconian Shores） | Lv`7` | 事件：`anomaly.3110` | 目标充满绿意的平原十分寂静，除了那微弱但稳定的信标信号。 |
+
+#### 二、基础异常分类·卷二（行星与远古遗迹异常，41 项）（续表 2：第 41–41 项／共 41 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 古代工厂（CRYSTAL_MANUFACTORY_CAT） · （Ancient Manufactory） | Lv`3` | 事件：`anomaly.3125` | 一个古老、似乎被遗弃的建造结构漂浮在目标上空，除此之外那便是一颗普通的小行星。 |
+
+##### 三、基础异常分类·卷三（气态巨星、恒星与人类特殊异常，39 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 热带奇谭（TROP_BIOLOGY_CAT） · （Tropical Oddities） | Lv`3` | 事件：`anomaly.4000` | 我们从目标上热带森林收集到的初始数据表明，这里有一些异常的东西。 |
+| 留心矿物（AST_MINING_CAT） · （Mind the Minerals） | Lv`2` | 事件：`anomaly.4005` | 我们对小行星的成分进行了初步的分析，有了一些有趣的发现。 |
+| 求救信号（GEN_DERELICT_SHIP_CAT） · （Distress Signal） | Lv`2` | 事件：`anomaly.4010` | 经过初步探测，我们在求救频率中发现了异常的信号。 |
+| 古怪读数（GEN_LOST_CARGO_CAT） · （Odd Readings） | Lv`6` | 事件：`anomaly.4015, anomaly.4085` | 在扫描小行星带的时候，我们的科研小队发现了一些不寻常的东西。 |
+| 钢之追寻（GEN_OLD_WAR_CAT） · （A Feel For Steel） | Lv`2` | 事件：`anomaly.4020, anomaly.4165` | 目标上矿物的成分和预期并不相符。 |
+| 沙中迷藏（DES_BURIED_CAT） · （Buried in the Sand） | Lv`4` | [国限1次] 事件：`anomaly.4030, anomaly.4135` | 沙漠星球目标似乎埋藏着一些秘密。 |
+| 令人疑惑的宇宙射线（SUN_RAYS_CAT） · （Confounding Cosmic Rays） | Lv`5` | [国限1次] 事件：`anomaly.4035, anomaly.4040` | 我们探测到了奇怪的宇宙射线，科学专员要求对其进行调查。 |
+| 沧海一粟（WAT_PLANET_CAT） · （Drops in the Ocean） | Lv`3` | 事件：`anomaly.4045` | 在对目标进行扫描之后，我们得到了一些关于地表下事物的微妙读数。 |
+| 潜在发现（COLD_RESEARCH_CAT） · （Cold Hard Potential） | Lv`3` | 事件：`anomaly.4055, anomaly.4075, anomaly.4120, anomaly.4140` | 科学专员发现了一个异常现象。需要进行更广泛的探测，也许会有大量新发现。 |
+| 不可能的轨道（SUN_TEAPOT_CAT） · （Improbable Orbit） | Lv`5` | 事件：`anomaly.4060` | 扫描这颗恒星时发现一个小型物体。它处在高速轨道上，体积又实在太小，令探测器难以仔细分辨。 |
+| 惊人的小行星（AST_GEAR_CAT） · （Astonishing Asteroids） | Lv`6` | 事件：`anomaly.4065` | 我们观测了大量小行星目标，有了一些发现…… 还有待进一步的调查。 |
+| 丛林之间（TROP_CONDITIONS_CAT） · （Among the Vines and Trees） | Lv`3` | 事件：`anomaly.4070` | 目标上的浓密丛林里似乎隐藏着有趣的东西。 |
+| 荒无人烟（ARID_SENSOR_CAT） · （Arid and Abandoned） | Lv`6` | 事件：`anomaly.4080` | 我们在贫瘠的星球上发现了异乎寻常的东西。似乎有人在此之前就来过这里了。具体情况有待进一步调查。 |
+| 大陆上的发现（CON_BIOLOGY_CAT） · （Continental Findings） | Lv`1` | 事件：`anomaly.4095, anomaly.4100, anomaly.4115, anomaly.4150` | 这颗微型行星上的森林预示着有趣的发现。 |
+| 毒性（TOX_PLANET_CAT） · （Toxicity） | Lv`3` | 事件：`anomaly.4105` | 这颗星球上面有人造的建筑，说明上面曾有过一段失落的历史。 |
+| 荒凉沙漠（DES_PLANET_CAT） · （Desolate Sands） | Lv`1` | 事件：`anomaly.4110` | 目标上的高温尚在预料范围之内。但是，我们的队伍还收集到了很多反常数据。在完成最终报告之前，还需要深入研究。 |
+| 谜团（GEN_MYSTICAL_CAT） · （Mystical） | Lv`7` | 事件：`anomaly.4130` | 我们的科研团队调查到了一些“谜团”。需要得到这种现象的更多细节，才能真正解开这个谜团。 |
+| 末日之冬（NUKE_PLANET_CAT） · （The Winter of the Fallen） | Lv`5` | 事件：`anomaly.4155` | 这片核废土是这里逝去文明的佐证。我们应该进一步调查那些探测器探测到的有活动迹象的地点。 |
+| 放射性行星（RADIOACTIVE_PLANET_CAT） · （Radioactive Planet） | Lv`2` | 事件：`anomaly.680` | 我们发现有一颗行星含有大量严重衰变的放射性同位素。建议进行更深入的调查。 |
+| 干燥的废土（ARID_PLANET_CAT） · （Arid Wastes） | Lv`3` | 事件：`anomaly.4170` | 星球并非气候宜人之地，但如果我们最初的侦测结果无误，它上面可能有一些珍贵资源。 |
+| 荒芜的沙漠（NANO_SWARM_CAT） · （Deserted Desert） | Lv`6` | 事件：`anomaly.6700` | 目标有显著的水体，同时其大陆部分是了无生机的荒漠。已授权进一步研究。 |
+| 怪异共鸣（STAR_RESONANCE_CAT） · （A Strange Resonance） | Lv`2` | 事件：`anomaly.6740` | 我们的科学专员发现，在目标的日冕附近出现的疑似传感器故障在重启之后仍然留存在。已批准进一步研究。 |
+| 稳态（ALPHA_CENTAURI_CAT） · （Stasis） | Lv`1` | 事件：`anomaly.6745, anomaly.6750` | 目标环绕红矮星的奇特轨道使得这颗行星处于潮汐锁定的状态，具有进一步调查的价值。 |
+| 异常时间波动（TEMPORAL_PRISM_CAT） · （Unusual Temporal Fluctuations） | Lv`5` | 事件：`anomaly.6788` | 在目标的周边地区探测到异常的时空波动。需要进一步分析。 |
+| 一份邀请（VENDING_MACHINE_CAT） · （An Invitation） | Lv`3` | [国限1次] 事件：`anomaly.7000` | 一座信标围绕着目标，召唤着路过的人靠近。在这个小行星上，有一座巨大的金属碑塔赫然耸立，它的作用尚不明确。 |
+| 活体小行星（TIYANKI_ASTEROID_CAT） · （Living Asteroid） | Lv`3` | [国限1次] 事件：`anomaly.7100` | 从小行星带取回的岩石样本包含大量的生物组织，这让人始料未及。 |
+| 奇怪的残骸（UBUME_BABY_CAT） · （Strange Debris） | Lv`3` | 事件：`anomaly.6791` | 扫描发现了一片来源不确定的残骸场。这会和在此恒星系中巡逻的被抛弃的科研船有关吗？ |
+| 古战场（UNIQUE_SYSTEM_BATTLE_CAT） · （Ancient Battlefield） | Lv`5` | 事件：`unique.125` | 这是一片古战场。在此处，古老的帝国们为了争夺星海的至上霸权相互碾轧。现在，帝国已然是过往云烟，只剩下这些挂着旗帜的战舰残骸。 |
+| 怪异读数（SINGING_PLANET_CAT） · （Strange Readings） | Lv`7` | [国限1次] 事件：`anomaly.7101` | 这颗行星发射出怪异的磁力波，与我们目前为止所知的一切均大不相同，几乎可以说它就像想要与我们沟通一般。唯有对这一不同寻常的现象进行调查方才符合逻辑——我们可能遇上了一个行星大小生物形态的绝佳个例。 |
+| 神秘热源（FROZEN_SPRINGS_CAT） · （Mysterious Heat） | Lv`2` | 事件：`anomaly.3140` | 科研团队在调查目标的时候发现了一处来自行星的冰层之下的异常热信号。 |
+| 失踪的行星（SOLARPUNK_CAT） · （The Missing Planets） | Lv`7` | 事件：`fircon.5010` | 这个星系中有大量的超空间航道。通常情况下，我们会认为它们太小了，宇宙飞船无法在其中航行，但是它们的数量本身就很惊人。 |
+| 薄冰（DATA_DIAMOND_CAT） · （Thin Ice） | Lv`4` | [全图1次] 事件：`anomaly.3145` | 目标地表冰层的最上层覆盖着规模异常巨大的晶体沉积。我们还检测到了一个微弱的信号存在。 |
+| 球体（INTEMPORAL_ORB_CAT） · （The Orb） | Lv`2` | [全图1次] 事件：`anomaly.7105` | 我们发现了外形类似球体的高密度能量信号。建议进行更深入的调查。 |
+| 迅速荒漠化（RAPID_DESERTIFICATION_CAT） · （Rapid Desertification） | Lv`1` | [全图1次] 事件：`anomaly.7135` | 行星的航拍图像显示，其迅速减少的植被可能表明，该行星表面存在一种未知的生命形式栖息在此。 |
+| 发现宇宙裂口（BREACHSEALER_CAT） · （Universe Breach Detected） | Lv`1` | 事件：`anomaly.7200` | 暗淡的瑟顿星系潜藏着一处宇宙织构的裂痕。更不同寻常的是这个裂口本身正在收缩，似乎有什么东西或是什么人正在修复它。 |
+| 天体星仪（GEOCENTRIC_EXPERIMENT_CAT） · （Celestial Orrery） | Lv`5` | 事件：`anomaly.8000` | 在恒星系恒星系中探测到了许多怪异的重力读数，从内小行星带到恒星系中心的荒芜行星四处闪烁着这些信号。 |
+| 神秘的岩石形态（MYSTERIOUS_ROCK_CAT） · （Mysterious Rock Formation） | Lv`3` | 事件：`anomaly.2000` | 在调查目标的时候，我们发现了一种怪异的岩石形态，矗立在这颗本以为空无一物的荒凉行星上。 |
+| 寒冷的发现（ICY_FLOWERS_CAT） · （A Cold Discovery） | Lv`3` | 事件：`anomaly.2010` | 对目标地表厚重冰层多次进行扫描，仪器均产生了杂乱数据及异常干扰模式。冰层之下存在某种持续干扰探测设备的物体，我们建议进一步调查。 |
+| 辐射激增（THE_JUDGE_CAT） · （Radiation Spikes） | Lv`5` | 事件：`anomaly.9000, anomaly.9002` | 目标附近突然探测到一处激增的辐射。调查时得多加小心。 |
+
+##### 四、《遥远繁星》扩展异常分类（含 L-星团线索池，64 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 补给船残骸（DISTAR_WRECK_CAT） · （Supply Ship Wreckage） | Lv`2` | 事件：`distar.1` | 传感器在目标轨道上检测到了不明来源舰体的遗骸。 |
+| 文明的遗踪（DISTAR_FLARE_CAT） · （Traces of Civilization） | Lv`1` | 事件：`distar.6` | 虽然目标这颗星球上缺乏大气，但地表上有人造设施的遗迹，说明过去这里曾有文明。 |
+| 黑暗中的彩虹（DISTAR_RAINBOW_CAT） · （Rainbow in the Dark） | Lv`4` | 事件：`distar.15` | 目标周围的吸积盘呈现出绚丽的折射光谱，与彩虹的无异。造成这种现象的原因会是什么？ |
+| 舰队的信号（DISTAR_HOLO_CAT） · （Fleet Signatures） | Lv`4` | 事件：`distar.20` | 我们发现目标的轨道上有未知舰队，我们向他们发出联络，但他们没有回复。 |
+| 对称结构（DISTAR_ROBO_CAT） · （Symmetrical Structures） | Lv`1` | 事件：`distar.25` | 探测器发现在目标的地表有着异常高的对称性。 |
+| 灰蛊（DISTAR_NANO_CAT） · （Gray Goo） | Lv`4` | [国限1次] 事件：`distar.40` | 目标这个行星体的表面覆盖着某种灰色物质，该灰色物质拥有十分怪异的性质和复杂多变的金属成分。 |
+| 异常的读数（DISTAR_FLOW_CAT） · （Heavy Readings） | Lv`2` | [国限1次] 事件：`distar.45` | 目标周围有着高度异常的重力读数。 |
+| 云中的动静（DISTAR_LOST_CAT） · （Movement in the Clouds） | Lv`2` | 事件：`distar.50` | 在目标的上层大气中发现有东西在移动，好像是一艘舰船在云层中高速穿梭。 |
+| 舰船碎片（DISTAR_TIME_CAT） · （Ship Fragments） | Lv`1` | [全图1次] 事件：`distar.60` | 在目标的近距离轨道上发现不明舰体的碎片。 |
+| 可疑的舱体（DISTAR_CLONE_CAT） · （Murky Vats） | Lv`6` | [全图1次] 事件：`distar.70` | 对废弃的环形世界目标的初步成像显示出在某些毁坏的区段上有着大量完好无损的舱体。这些舱体里装载的东西未知是什么。 |
+| 隐秘核心（DISTAR_GEODE_CAT） · （Secret Heart） | Lv`5` | 事件：`distar.75` | 目标小行星的共振成像显示其内部含有稀有水晶。 |
+| 沉默巨兽（DISTAR_DEAD_GOD_CAT） · （Silent Behemoth） | Lv`2` | 事件：`distar.80` | 目标具有显著的非球面特征，其地表有着巨大且完全不符合地理学模型的构造。 |
+| 网状构造（DISTAR_ELECTRO_CAT） · （Webwork） | Lv`2` | 事件：`distar.85` | 从某个未知源点发散的网状结构在目标的表面周期性发光。 |
+| 熟悉的化合物（DISTAR_RUM_CAT） · （Familiar Compounds） | Lv`2` | 事件：`distar.90, distar.91` | 目标的发射光谱表明这颗气态巨行星的主要构成成分拥有和某种流行的酒类饮料相同的分子结构。 |
+| 共鸣水晶（DISTAR_SOOTHE_CAT） · （Resonant Crystals） | Lv`1` | 事件：`distar.95` | 对目标进行扫描后发现该星球地壳中有不少共鸣水晶，我们应该能对此加以利用。 |
+| 高强磁性（DISTAR_SOOTHE_GC_CAT） · （Attractive Magnetism） | Lv`1` | 事件：`distar.100` | 目标的磁层对我们的研究用无人机产生了强大的吸引力，原因不明。我们应该进行进一步的调查。 |
+| 奇异的植物毯子（DISTAR_EXO_CAT） · （Bizarre Blanket） | Lv`1` | 事件：`distar.105` | 目标的地表上覆盖了一层非常奇特的植物，这与该星球上的其他植物都不相同。 |
+| 不一致的读数（DISTAR_ICE_CAT） · （Inconsistent Readings） | Lv`1` | 事件：`distar.110` | 目标的地表是冻土，但测量到的表面温度却高达上百度，是什么造成了这种不一致的现象呢？ |
+| 干扰云层（DISTAR_METAL_CAT） · （Impenetrable Clouds） | Lv`1` | 事件：`distar.115` | 目标的大气将我们的传感器在无线电频段的扫描全数反射。在这下方有着什么东西在持续干扰我们的信号。 |
+| 深层隧道（DISTAR_OCEAN_CAT） · （Deep Tunnels） | Lv`1` | 事件：`distar.120` | 扫描显示在目标的水层之下隐藏着一个错综复杂的隧道系统。是谁创造了它们？ |
+| 荒废站点（DISTAR_COLLAPSE_CAT） · （Dilapidated Station） | Lv`6` | 事件：`distar.125` | 一座荒废的空间站悬浮在轨道上，无力地环绕着目标，身披数个世纪里被残骸冲撞而留下的伤痕。考虑到它破损的状态和无法识别的科技，我们需要一个专家团队来对它进行调查。 |
+| 二重身（DISTAR_FOES_CAT） · （Doppelgangers） | Lv`3` | 事件：`distar.131` | 这些在目标遍布灰尘的地表上勉强度日的土著和我们在同一个星系的另一个死寂星球上发现的物种具有惊人的相似性。 |
+| 超重脉冲（DISTAR_DIAMOND_CAT） · （Heavy Pulse） | Lv`2` | 事件：`distar.140` | 目标的脉冲十分稳定，其日震研究表明它的内部构成物质的密度比我们所预计要大得多。是什么赋予了它这种令人惊异的密度？ |
+| 火山喷口（DISTAR_MOLTEN_CAT） · （Volcanic Vents） | Lv`1` | 事件：`distar.145` | 目标地表上有许多火山口喷出热气，这对于熔融星球来说是不常见的，部分喷出的热气有较高的工业价值。 |
+| 深层洞窟（DISTAR_MERCURY_CAT） · （Deep Caverns） | Lv`7` | 事件：`distar.150` | 目标的内部扫描图像表明星球地表之下有非常巨大的地下洞窟，它们可能值得调查。 |
+| 神秘构造（DISTAR_WARFORM_CAT） · （Mysterious Construct） | Lv`5` | [全图1次] 事件：`distar.155` | 一些人工构造从目标的剧毒云层中挺立而出。 |
+| 废弃聚落（DISTAR_BRAINSLUG_CAT） · （Abandoned Settlements） | Lv`4` | [全图1次] 事件：`distar.170` | 目标的扫描结果标示了一些被土著居民抛弃的聚落。在聚落的建造者身上究竟发生了什么事情？ |
+| 干涸峡谷（DISTAR_THIRSTY_CAT） · （Waterless Canyons） | Lv`1` | 事件：`distar.180` | 深到能从轨道直接进行观察的峡谷勾勒出了目标表面的纹路，但是这颗行星却像风沙侵蚀区一样干燥。曾经如此强烈地侵蚀了目标岩层的那些水怎么了呢？ |
+| 巨型植被（DISTAR_FLYTRAP_CAT） · （Megaflora） | Lv`1` | 事件：`distar.185` | 目标的植物数量多到惊人地充斥了整个地表，这些植物体积庞大且拥有鲜艳的颜色，我们的异星生物学家对此很感兴趣。 |
+| 彷徨海（DISTAR_LIVING_CAT） · （Haunting Sea） | Lv`5` | 事件：`distar.190` | 有种不同寻常的东西，仿佛催眠了目标上海洋的潮起潮落一般。海洋的运动模式与我们目前所知的所有潮汐行为均不相同。 |
+| 遗世废墟（DISTAR_ZONE_CAT） · （Isolated Ruin） | Lv`2` | [国限1次] 事件：`distar.220` | 传感器显示在目标上有一个孤立的针状人工结构。 |
+| 残毁首都（DISTAR_RAT_CAT） · （Ruined Capital） | Lv`2` | [国限1次] 事件：`distar.231` | 我们对目标的初步调查显示了该行星是某个亡故帝国的旧都，我们之前遇到的垃圾场正是属于这个帝国的。对其进行更彻底的调查或许能获得更多的信息。 |
+| 神秘箱体（DISTAR_MED_CAT） · （Mysterious Tanker） | Lv`5` | 事件：`distar.244` | 一个来源不明的箱体围绕着目标旋转，其中大量贮藏了某种有机物质。 |
+| 不明吊舱（DISTAR_POD_CAT） · （Unidentified Drop Pods） | Lv`3` | 事件：`distar.245` | 一群静止的吊舱环绕着目标，我们开始时以为这是个小行星带。 |
+| 相变星球（DISTAR_PHASE_CAT） · （Phased Planet） | Lv`10` | 事件：`distar.250, distar.302, distar.303` | 目标附近有非常奇特的能源信号，好像整个星球都在时隐时现一样。 |
+| 杂草丛生的遗迹（DISTAR_SOY_CAT） · （Overgrown Ruins） | Lv`6` | 事件：`distar.261` | 传感器显示在目标厚密的植被之下埋藏着人工构造。 |
+| 干扰（DISTAR_SIGNAL_CAT） · （Interference） | Lv`1` | [国限1次] 事件：`distar.265` | 舰船传感器在该恒星星系检测到了一种无法解释的信号干扰模式。 |
+| 无法扫描的物体（DISTAR_PUZZLE_CAT） · （Unscannable Object） | Lv`1` | [国限1次] 事件：`distar.270` | 我们在该恒星星系的小行星群，靠近目标的地方定位了一个反射了我们传感器信号的物体。通过肉眼观察发现该物体具有多边形外形，但因为缺乏扫描数据，我们对它所知甚少。 |
+| 金属晶体结构（DISTAR_NANOCITY_CAT） · （Metallic Crystal Formations） | Lv`2` | [国限1次] 事件：`distar.275` | 目标的地表被某种银色的巨型金属晶体所支配了，这种晶体的体积十分巨大，前所未见。从轨道上看，很像是摩天大楼，有必要接近调查下。 |
+| 金属沙子（DISTAR_NANOSAND_CAT） · （Metallic Sands） | Lv`2` | [国限1次] 事件：`distar.280` | 扫描发现目标的沙丘主要由罕见的颗粒状金属构成，里面可能含有非常珍贵的资源，我们应该提取出来纳为己用。 |
+
+#### 四、《遥远繁星》扩展异常分类（含 L-星团线索池，64 项）（续表 2：第 41–64 项／共 64 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 坚固的核心（DISTAR_MEDGAS_CAT） · （Solid Core） | Lv`3` | [国限1次] 事件：`distar.285` | 和预想的不同，目标的厚厚的大气层之下有着一个异常巨大的坚固内核，我们的科学家建议对此进行深入调查。 |
+| 远古船壳（debris_gasgiant_category_temp） · （Ancient Hulk） | Lv`8` | [全图1次] 事件：`distar.1000` | 一座巨大的远古船骸围绕目标漂浮。 |
+| 废弃外星平台（star_lifting_category） · （Deserted Star Platform） | Lv`4` | [全图1次] 事件：`distar.1020` | 一个废弃外星平台正围绕一颗恒星漫无目的地漂浮。仔细研究或许可以揭示其作用。 |
+| 废弃观测站（abandoned_outpost_category） · （Abandoned Observation Post） | Lv`4` | [全图1次] 事件：`distar.1030` | 一座破旧的观测站围绕着目标旋转，但地表上并没有智慧生命存在的迹象。进一步调查或许可以得知原因。 |
+| 残骸场（ast_debris_field_1_cat_2） · （Debris Field） | Lv`3` | [国限1次] 事件：`distar.1050, distar.1080, distar.2000` | 传感器报告目标周围的重重废墟中可能存在有趣的东西。 |
+| 残骸场（atomic_clock_cat） · （Debris Field） | Lv`3` | [国限1次] 事件：`distar.1045` | 传感器报告目标周围的重重废墟中可能存在有趣的东西。 |
+| 外星人活动（gaia_planet_cat） · （Alien Activity） | Lv`3` | [全图1次] 事件：`distar.1060` | 我们的探测器在目标上侦测到了表明外星人活动迹象的能源放射。 |
+| 调查数据损坏（corrupt_data_cat） · （Corrupt Survey Data） | Lv`4` | [全图1次] 事件：`distar.1065` | 恒星系星系中有什么东西在损坏我们的探测器数据。这一异常现象的原因似乎是目标星球。 |
+| 异常能源放射（irregular_energy_cat） · （Irregular Energy Emissions） | Lv`4` | [全图1次] 事件：`distar.1070` | 我们的探测器发现目标的能源放射规律存在异常。 |
+| 奇怪的图案（peculiar_patterns_cat） · （Peculiar Patterns） | Lv`3` | 事件：`distar.1090, distar.1095, distar.2010` | 目标的地表上出现了奇怪的图案，从太空中都可以明显观察到。 |
+| 死寂星球（tomb_world_cat） · （Tomb World） | Lv`4` | 事件：`distar.2005, distar.2015` | 异常读数表明，这座荒凉的星球或许不只是表面上看起来那样而已。 |
+| 外星生命（alien_life_cat） · （Alien Life） | Lv`3` | 事件：`distar.2020` | 来自目标的初步探测读数表明它可以支持外星生命。 |
+| 奇特卫星（moon_cat） · （Unusual Moon） | Lv`3` | [全图1次] 事件：`distar.2025` | 这颗卫星有些不太寻常。 |
+| 屏障星球（time_loop_world） · （Shielded World） | Lv`4` | [全图1次] 事件：`distar.2030` | 出于未知的原因，目标笼罩在一道不可穿透的护盾内，而且护盾正在开裂。 |
+| 武装舰船（stolen_ship_cat） · （Armed Vessel） | Lv`3` | [全图1次] 事件：`distar.2040` | 目标在初步扫描后发现一艘全副武装的舰船正位于小行星带的轨道中，我们必须小心行事。 |
+| 加密通讯（transmitter_cat） · （Encrypted Transmission） | Lv`2` | [全图1次] 事件：`distar.2045` | 我们碰巧收到来自目标上的某个地方的加密讯息。 |
+| 未知内部（disco_trojan_asteroid_cat） · （Unknown Insides） | Lv`3` | 事件：`distar.3000` | 对目标的初步扫描结果表明，其内部含有大量致密的精加工金属，也许是某种机械或其他科技。若要获得更多细节数据，则需进行进一步扫描。 |
+| 不可能的有机体（disco_impossible_organism_cat） · （Impossible Organism） | Lv`6` | [全图1次] 事件：`distar.3010` | 在对有毒星球目标的调查中发现了意料之外的生命迹象。虽然迹象并不明显，但意义非凡。 |
+| 太空船遗留物（disco_stranded_scientist_cat） · （Spacecraft Remains） | Lv`4` | [全图1次] 事件：`distar.3020` | 目标表面发现了类似舰船的物体，且周围散落着小块金属。遗迹似乎没有生命迹象，但却依旧有能源读数反应。 |
+| 可能的居民（disco_molluscoid_miners_cat） · （Possible Inhabitants） | Lv`3` | 事件：`distar.3030` | 对目标的光学扫描中，在其部分表面发现了类似小屋的建筑结构，证明此处之前可能有生物居住。 |
+| 外星机器（disco_alien_machine_cat） · （Alien Machine） | Lv`3` | 事件：`distar.3040` | 在目标表面坐落着一座类似大型机器的物体，其来源与功用尚未查明。 |
+| 轨道高速妖（disco_speed_demon_cat） · （Orbital Speed Demon） | Lv`4` | 事件：`distar.3050` | 目标的轨道俘获了一个小型未知物体，其正以难以置信的高速移动。 |
+| 光学现象（disco_breathing_rift_cat） · （Light Phenomenon） | Lv`3` | 事件：`distar.3060` | 在目标附近发现了未知的现象。该现象正导致光线频繁折射，有时甚至被完全遮蔽。 |
+| 地表信号（disco_gray_cat） · （Surface Signature） | Lv`3` | 事件：`graygoo.400` | 目标荒芜的地表上传来一道奇特的能源信号。 |
+
+##### 五、五大经典先驱者异常分类（60 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 先驱者的活动迹象（vultaum_1_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.5` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_2_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.10` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_3_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.15` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_4_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.20` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_5_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.25` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_6_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.30` | 这颗气态巨行星附近有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_7_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.35` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_8_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.40` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_9_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.45` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_10_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.50` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（vultaum_11_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.55` | 这颗小行星上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_1_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.505` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_2_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.510` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_3_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.515` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_4_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.520` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_5_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.525` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_6_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.530` | 这颗气态巨行星附近有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_7_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.535` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_8_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.540` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（yuht_9_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.545` | 这颗小行星上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_1_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.1005` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_2_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.1010` | 这颗气态巨行星附近有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_3_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1015` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_4_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1020` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_5_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1025` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_6_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1030` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_7_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1035` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_8_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1040` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_9_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1045` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_10_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1050` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_11_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1055` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_12_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1060` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_13_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1065` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（league_14_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.1070` | 这颗小行星上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_1_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.1505` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_2_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.1510` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_3_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1515` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_4_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1520` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_5_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1525` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_6_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1530` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+
+#### 五、五大经典先驱者异常分类（60 项）（续表 2：第 41–60 项／共 60 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 先驱者的活动迹象（irassian_7_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1535` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_8_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1540` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_9_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.1545` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_10_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.1550` | 这颗小行星上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（irassian_11_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.1555` | 这颗气态巨行星附近有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_1_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.2005` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_2_cat） · （Signs of Precursor Activity） | Lv`6` | 事件：`precursor.2010` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_3_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.2015` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_4_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.2020` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_5_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.2025` | 这个宜居星球上存在古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_6_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.2030` | 这颗小行星上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_7_cat） · （Signs of Precursor Activity） | Lv`10` | 事件：`precursor.2035` | 这颗气态巨行星附近有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_8_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.2040` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_9_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.2045` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_10_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.2050` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 先驱者的活动迹象（cybrex_11_cat） · （Signs of Precursor Activity） | Lv`8` | 事件：`precursor.2055` | 在这颗荒凉的巨石上有着古代先驱者文明活动的迹象。 |
+| 沃陶穆尔主星（VULTAUMAR） · （Vultaumar Prime） | Lv`8` | 事件：`precursor.101` | 远古时期沃陶姆的母星。昔日辉煌尚可见一斑。 |
+| 大尤特安星（YUHTAAN） · （Yuhtaan Majoris） | Lv`8` | 事件：`precursor.601` | 此世界曾经是古代尤特族的首都，曾经生生不息的繁华世界如今已经变成阴森恐怖的不毛之地。 |
+| 哈本尼斯之泽（FEN_HABBANIS） · （Fen Habbanis） | Lv`8` | 事件：`precursor.1101` | 哈本尼斯之泽III，或古时候居民简称的“芬-哈本尼斯”，曾经是第一联盟的首都。 |
+| 伊拉西亚（IRASSIA） · （Irassia） | Lv`8` | 事件：`precursor.1601` | 无论这个世界的生物圈里面生活着什么，现在一切都已经逝去了。 |
+
+##### 六、《Extreme Frontiers》极端天体异常分类（35 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 悸动之物（PULSATING_OBJECT_TOXIC_CAT） · （Pulsating Object） | Lv`2` | 事件：`extreme_frontiers.100` | 对目标的初步扫描发现了一个特殊的空中物体，漂浮在对流层中，随着位置的改变而涨缩。为探明其性质，需要进行进一步的调查。 |
+| 极端熔岩流（MOLTEN_METAL_OCEAN_CAT） · （Extreme Molten Currents） | Lv`3` | 事件：`extreme_frontiers.110` | 对目标地表的初步调查发现这里经常发生一种含有高浓度重金属的超热熔岩海啸。必须通过进一步分析才能完全理解这种现象。 |
+| 大蓝点（GREAT_BLUE_SPOTS_CAT） · （Great Blue Spots） | Lv`2` | 事件：`extreme_frontiers.120` | 目标的地表分布着泾渭分明的两种色彩以极快的速度串联移动着，在太空中亦清晰可见。这些蓝色的结构相当有趣，值得进一步研究。 |
+| 热脉冲（FROZEN_INFERNO_CAT） · （Heat Spikes） | Lv`3` | [国限1次] 事件：`extreme_frontiers.130` | 对目标的初步扫描发现在这颗冰冻的天体上存在极不正常的热量峰值。这种温度异常亟待进一步的调查。 |
+| 毒性大气（POISONED_ATMOSPHERE_CAT） · （Poisoned Atmosphere） | Lv`3` | 事件：`extreme_frontiers.140` | 在目标的上层大气探测到了高浓度的毒性有机分子。 |
+| 核心一瞥（GLIMPSE_CORE_CAT） · （A Glimpse of the Core） | Lv`5` | 事件：`extreme_frontiers.150` | 目标外层气体的怪异活动打开了一些极深的开口，短暂地暴露出行星的固体核心。这一独特现象值得进一步研究。 |
+| 闪烁地表（OPTICAL_PHENOMENA_CAT） · （Glimmering Surface） | Lv`6` | [国限1次] 事件：`extreme_frontiers.160` | 对目标的影像扫描显示行星表面有极其活跃的光学现象，尽管这些颜色图案的成因在轨道距离上尚未探明。 |
+| 轨道等离子体（PLASMA_VOLCANO_CAT） · （Orbital Plasma） | Lv`6` | [国限1次] 事件：`extreme_frontiers.170` | 我们目睹了敏感的超热等离子体喷发到目标的上层大气中。 大气层中浓厚的火山灰让我们无法从轨道上辨识这些喷射源，但近距离研究似乎存在危险。 |
+| 黑云（BLACK_CLOUDS_CAT） · （Black Clouds） | Lv`5` | 事件：`extreme_frontiers.180` | 在目标的大气中发现了浓厚的黑云，它们无视行星的风速和风向以极不正常的方式运动着。这些黑云只在我们的成像扫描中短暂出现，并且总是在行星昼夜周期的同一时间点上出现。 |
+| 冰下振动（SUBGLACIAL_VIBRATIONS_CAT） · （Subglacial Vibrations） | Lv`3` | [全图1次] 事件：`extreme_frontiers.190` | 目标的冰冻荒原之下潜藏着巨大的冰下海洋。在深深的永冻层下探测到的隆隆震动，从本质上无法被归类为地震。 |
+| 带电海洋（ELECTRIC_WATERS_CAT） · （Electrical Waters） | Lv`4` | [国限1次] 事件：`extreme_frontiers.200` | 对目标的轨道扫描检测到这颗行星深深的冰洋之下有异常的电信号。 对这种水中自然现象进行进一步研究可以获得更多发现。 |
+| 闪光地景（OBSIDIAN_PLANET_CAT） · （Glistening Landscape） | Lv`4` | [国限1次] 事件：`extreme_frontiers.210` | 对目标进行视觉扫描发现黑曜岩大陆板块覆盖着这颗行星贫瘠的表面，上层大气中残留着大量的硫。 专项地质调查将让我们得到更多结果。 |
+| 失去联络（SHEARING_FORCE_CAT） · （Lost Communications） | Lv`6` | [国限1次] 事件：`extreme_frontiers.220` | 释放到目标大气层中的探测器停止了一切通讯。我们失去了该硬件的行踪。 需要对该行星进行近距离调查才能取回这些数据。 |
+| 缺失质量（MISSING_MASS_CAT） · （Missing Mass） | Lv`4` | 事件：`extreme_frontiers.230` | 目标的质量读数远低于一颗同等尺寸岩质行星预期范围。建议进一步调查。 |
+| 黑夜生灵（LIFE_IN_DARKNESS_CAT） · （Life in Darkness） | Lv`2` | 事件：`extreme_frontiers.240` | 目标被潮汐锁定了，有一半永远处于黑夜之中。红外扫描发现这片漆黑贫瘠的区域竟是某种活跃的有机生态系统所在。 |
+| 荧光之河（RAINBOW_RIVERS_CAT） · （Fluorescent Rivers） | Lv`4` | [国限1次] 事件：`extreme_frontiers.250` | 目标的初步扫描发现，遍流行星表面的荧光河不停地在整个光谱中变化。 进一步的研究会加深我们对这个异常自然现象的了解。 |
+| 气态金属（GASEOUS_METALS_CAT） · （Gaseous Metals） | Lv`6` | 事件：`extreme_frontiers.260` | 目标的大气主要由各种气态金属构成。进一步了解这颗行星的严苛条件后我们或许就能提取这些有价值的化合物。 |
+| 碳的同素异形体（CARBON_ALLOTROPES_CAT） · （Carbon Allotropes） | Lv`5` | 事件：`extreme_frontiers.270` | 目标的波谱信号表明行星上的一种成分富含某种稀有而复杂的碳同素异形体。为了更彻底的分类，需要更仔细的检查。 |
+| 高速物质（DIAMOND_DUST_CAT） · （High Velocity Mass） | Lv`5` | [国限1次] 事件：`extreme_frontiers.280` | 对目标的质量扫描发现对流层下层有大量快速移动的物质。 如果没有更详细的调查，这些异常读数的来源很难加以确认。 |
+| 极端地质应力（GEOLOGICAL_TENSION_CAT） · （Extreme Geological Tension） | Lv`3` | 事件：`extreme_frontiers.290` | 对目标的地质扫描表明这颗熔融星球的地壳承受着非常巨大的构造应力。可能有重大的地质事件即将发生。 |
+| 喷发巨行星（LAYERED_ATMOSPHERE_CAT） · （Erupting Giant） | Lv`6` | [国限1次] 事件：`extreme_frontiers.300` | 对目标的扫描发现可燃气体在整颗行星上零星喷发，给远程观测带来了挑战。 需要进行近距离调查。 |
+| 能量波动（PLASMA_TRAILS_CAT） · （Erratic Surges） | Lv`5` | [国限1次] 事件：`extreme_frontiers.310` | 沿目标的构造断层线探测到了不稳定的能量波动。 这些波动的根源无法从轨道上加以确定。需要近距离研究才能弄清该现象的源头。 |
+| 冷火山活动（CRYSTALLINE_PLAINS_CAT） · （Cryovolcanic Activity） | Lv`5` | [国限1次] 事件：`extreme_frontiers.320` | 对目标的地质分析在全星球发现了性质异常的显著冰火山活动。 |
+| 超大质量巨行星（SUPERMASSIVE_GIANT_CAT） · （Supermassive Giant） | Lv`3` | 事件：`extreme_frontiers.330` | 目标是一颗超大质量气态巨行星，其强大的引力井将数千物体吸引到其轨道上。将其进行分类编目应该会很有价值。 |
+| 轨道不规则（INVISIBLE_PLANET_CAT） · （Orbit Irregularity） | Lv`6` | 事件：`extreme_frontiers.340` | 目标的轨道路径上有一个反复出现的微小震荡。这表明它有规律地受到某种大型未知引力的影响。 建议对其周边环境进行进一步研究。 |
+| 改造的外勤站（SURVIVAL_POD_WARM_CAT） · （Repurposed Field Station） | Lv`8` | [全图1次] 事件：`extreme_frontiers.350` | 对目标贫瘠地表的勘测显示出一个被改造的外勤站，这最初只是一座临时研究实验室，如今早已超出预期寿命。微弱的热辐射表明，该设施的部分区域依然处于活跃状态。 |
+| 极端温度（INFERNAL_TORNADOES_CAT） · （Extreme Temperatures） | Lv`6` | [国限1次] 事件：`extreme_frontiers.360` | 对目标的扫描显示了大面积快速迁移的高压力风暴。 这些风暴释放着极强的热信号。需要着重研究才能揭示该现象是自然发生或是由某种至今未知的生命形式引起。 |
+| 不稳地质（MAGMA_MEGAFAUNA_CAT） · （Unstable Geography） | Lv`4` | [国限1次] 事件：`extreme_frontiers.370` | 对目标的扫描显示熔融行星的表面持续不断地在长距离漂移。 需要进行近距离研究才能理解这一异常地理现象。 |
+| 漂浮装置（PLANET_THRUSTERS_CAT） · （Suspended Equipment） | Lv`5` | 事件：`extreme_frontiers.380` | 目标的上层大气中悬浮着一系列大型圆柱体机械。其中没有任何操作员，看起来未在运转。 |
+| 逆行轨道（BACKWARDS_ORBIT_CAT） · （Backwards Orbit） | Lv`3` | 事件：`extreme_frontiers.390` | 目标环绕恒星的方向与恒星系内其他行星相反，这说明它和伴随的天体并不是同时同地形成的。 需要进一步调查来了解该行星的起源。 |
+| 羽状蒸汽（VAPOR_PLUMES_CAT） · （Vapor Plumes） | Lv`2` | 事件：`extreme_frontiers.400` | 在目标的地表上观测到有成千上万的异常蒸汽羽状物升起，延伸到其稀薄大气的顶层。 建议对该现象进行深入调查。 |
+| 扫描失败（FIBROUS_ATMOSPHERE_CAT） · （Corrupted Survey） | Lv`5` | [国限1次] 事件：`extreme_frontiers.410` | 对目标的初步扫描结果是损坏的，我们的仪器无法清晰解读。这一干扰的来源尚不明确；或许需要近距离调查 。 |
+| 强热脉冲（EXPLODING_SKIES_CAT） · （Intense Heat Spikes） | Lv`6` | [国限1次] 事件：`extreme_frontiers.420` | 对目标的扫描追踪到了极端的气象现象，地表分布着零星但强烈的热脉冲。 需要进一步调查。 |
+| 冥界生物（CHTHONIAN_PRESERVATION_CAT） · （Chthonian Biomass） | Lv`5` | [国限1次] 事件：`extreme_frontiers.430` | 对目标的扫描显示这是一颗死亡行星，它曾经是气态巨行星，但大气层被星际强烈的辐射剥离了。 尽管如此，它的地表上还是探测到了非常痕量的生物质，需要进一步调查。 |
+| 黄金比例（ORBITAL_RESONANCE_CAT） · （Perfect Ratio） | Lv`2` | 事件：`extreme_frontiers.440` | 恒星系内的公转周期展现出了引人注目的规律。每颗环绕恒星的行星都以两倍其相邻行星的周期公转着，精确到千分之一秒。 这种怪异的精确比值值得调查。 |
+
+##### 七、《宇宙风暴》及风暴双先驱异常分类（16 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 远古庇护所（STORMS_PREC_WM_ONE） · （Ancient Shelter） | Lv`6` | [国限1次] 事件：`cstorms.105` | 我们辨别出了一些隐藏于行星地下的结构，似乎有着很悠久的历史。应该借此机会进行调查。 |
+| 远古信号（STORMS_PREC_ONE） · （Ancient Signals） | Lv`6` | [国限1次] 事件：`cstorms.205` | 在这个星系中我们截获了一系列怪异的电磁信号。初步数据分析表明这些发报器也许有数千年的历史。我们的船员渴望找到它的源头。 |
+| 猩红地表（crimson_crawlers_category） · （Crimson Coverage） | Lv`3` | [全图1次] 事件：`cstorms.1255` | 我们在该恒星恒星系中发现了一颗红色的行星，颜色很深。我们应该对此开展调查。 |
+| 有机彗星（STORMS_ANOM_ANTS） · （The Organic Comet） | Lv`3` | [全图1次] 事件：`cstorms.5020` | 宇宙风暴经过后，出现了一颗组成成分极不寻常的彗星。它似乎是由有机材料组成的。我们的科学家迫切想要进行调查。 |
+| 存在主义耗散（STORMS_ANOM_BRAIN） · （Existentialist Dissipation） | Lv`5` | [全图1次] 事件：`cstorms.5025` | 自从一场虚境风暴肆虐该恒星系后，我们就开始不断收到一些奇怪的信号。然而，当我们的科学家想要回应这些呼叫时，信号又中断了。科学家们建议派出一艘科研船进行调查。 |
+| 令人费解的组成（STORMS_ANOM_STAT） · （Confusing Composition） | Lv`3` | [全图1次] 事件：`cstorms.5030` | 轨道上的这个物体是途经的宇宙风暴带来的。它看上去像是一座空间站，但是对其结构组成的扫描结果却有点令人费解。我们建议对此开展调查。 |
+| 但它们实在太可爱了！（but_they_are_cute_category） · （But They're Cute!） | Lv`2` | [国限1次] 事件：`cstorms.1500` | 在调查完行星后，我们发现了一种奇特的生物。尽管我们只和它们相处了一会，但这已经激发了我们的保护欲。建议开展进一步的研究。 |
+| 天文望远镜（terrestial_telescope_category） · （Terrestrial Telescopes） | Lv`3` | 事件：`cstorms.1605` | 我们科研船的扫描表明，该恒星恒星系中存在一座废弃空间站。 看起来它是被途径的宇宙风暴卷到这里来的。里面没有探测到生命，也没有任何形式的能量信号。空间站两侧则伸出来一对巨大的望远镜。这对光学设备看起来很先进，不过其尺寸相对于空间站而言还是显得太大了。整个空间站的所展现的科技与结构对于我们而言还是比较陌生。 我们可以试着重启这组望远镜，这或许能给我们带来一些有趣的洞见。 |
+| 模仿者（the_imitator_category） · （The Imitator） | Lv`3` | [国限1次] 事件：`cstorms.1550` | 在最近的一次调查中发现了一个单独的逃生舱。奇怪的是，这个逃生舱用与我们相同的数据签名向我们打招呼。这个逃生舱似乎是被最近一场穿过这个星系的宇宙风暴所带过来的。建议进行更深入的调查。 |
+| 多彩之星（STORMS_ANOM_POLYCHROMATIC） · （Polychromatic Star） | Lv`2` | [国限1次] 事件：`cstorms.5035` | 宇宙风暴过境恒星系星系时改变了该恒星的外观。在风暴的余波过后，这颗恒星的日冕层呈现出异彩纷呈的漩涡，向四面八方喷射出五光十色的耀斑。这一现象值得进一步分析。 |
+| 小行星三姊妹（STORMS_ANOM_TRIPLETS） · （Asteroid Triplets） | Lv`2` | [国限1次] 事件：`cstorms.5040` | 一场路过的宇宙风暴致使恒星系星系中产生了三颗新的小行星。这些天体容易发生难以解释的方向变化，因此无法预测它们的轨迹。此事需要进一步的研究。 |
+| 余波求助信号（STORMS_ANOM_TRAVELLERS） · （Aftermath Distress Signal） | Lv`2` | [国限1次] 事件：`cstorms.5050` | 在宇宙风暴的余波中，从恒星系星系上侦测到了一个未识别的求助信号。 |
+| 宇宙污泥（STORMS_COSMIC_SLUDGE） · （Cosmic Sludge） | Lv`2` | [国限1次] 事件：`cstorms.5060` | 宇宙风暴的余波中，监测恒星系的质量探测器得到了异常读数。 系统性诊断没有发现设备存在技术故障，所以这些读数需要进行进一步调查。 |
+| 破碎的卫星（STORMS_SHATTERED_SATTELITE） · （Shattered Satellite） | Lv`2` | [国限1次] 事件：`cstorms.5070` | 在宇宙风暴的余波中，恒星系星系内探测到了一个不明物体。对该碎片的进一步研究可以提供宝贵的洞见。 |
+| 异物（STORMS_EVISCERATED_FAUNA） · （Foreign Object） | Lv`2` | [全图1次] 事件：`cstorms.5080` | 恒星系星系中的探测器发现一个近期被宇宙风暴带进这个恒星系的不明物体。 需要近距离调查以验证该异常物体的本质。 |
+| 走失的缇扬奇（STORMS_DISPLACED_TIYANKI） · （Displaced Tiyanki） | Lv`2` | [全图1次] 事件：`cstorms.5090` | 我的探测器从宇宙风暴的余波中在恒星系星系发现了三个缇扬奇信号。 |
+
+##### 八、《地狱物种包》火山与宇宙黎明异常分类（12 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 光之尖塔（spires_of_light_category） · （Spires of Light） | Lv`3` | 事件：`infernals.500` | 初步扫描显示，一系列高耸发光结构耸立于一片平凡的地貌。其起源和用途仍不明确，但其幽光说示这不仅仅是自然现象。 |
+| 地狱绿洲（infernal_oasis_category） · （Infernal Oasis） | Lv`3` | [全图1次] 事件：`infernals.505` | 令人震惊的目标图像显示，一颗燃烧熔融星球上突然出现一片大陆大小的明亮绿色地带。这一罕见景象表明其地表存在极其异常的情况。 |
+| 气体释放（outgassing_category） · （Outgassing） | Lv`3` | 事件：`infernals.1001` | 对行星的例行扫描发现大气中存在异常强烈的化学波动。深入调查或能揭示真相。 |
+| 晶体熔岩湖（crystal_lava_lakes_category） · （Crystal Lava Lakes） | Lv`3` | 事件：`infernals.1002` | 该行星表面似有大片自由流动的熔岩池，或具备资源开采潜力，值得深入调查。 |
+| 生物适应性植被（bioadaptive_flora_category） · （Bioadaptive Flora） | Lv`3` | 事件：`infernals.1003` | 行星看似典型的火山荒原，但氧气含量却异常之高，一定是有特殊生物在产生氧气。 |
+| 构造破冰活动（tectonic_icebreaker_category） · （Tectonic Icebreaker） | Lv`4` | 事件：`infernals.1004` | 在行星的风化层中发现异常低温现象，某种过程或物体可能正在导致地表部分区域降温。钻探勘测将揭示更多信息。 |
+| 熔岩漩涡（lava_whirlpool_category） · （Lava Whirlpool） | Lv`3` | 事件：`infernals.56` | 对行星的首次勘测发现，行星的主熔岩海洋中存在一种奇特的风暴状形态，极为罕见，值得深入研调查。 |
+| 神秘鸣响（mysterious_ringing_category） · （Mysterious Ringing） | Lv`4` | 事件：`infernals.3210` | 科学家在行星某一地点捕捉到规律性的电波峰，似与信号源从夜到昼的交替时间同步。 |
+| 分形熵（fractalized_entropy_category） · （Fractalized Entropy） | Lv`3` | 事件：`infernals.3205` | 探测器发现一奇异物体在小行星带中漂移。其来源未知，但轨迹稳定，表明可拦截检查。 |
+| 与世隔绝的休眠者（cosmic_dawn_sleepers_category） · （Isolated Sleepers） | Lv`2` | [全图1次] 事件：`infernals.2525` | 这些坐标位置上的行星据说藏有大量休眠者和技术，我们应该展开彻底调查。 |
+| 警惕的休眠者（cosmic_dawn_sleepers2_category） · （Wary Sleepers） | Lv`2` | [全图1次] 事件：`infernals.2530` | 这些坐标位置上的行星据说藏有大量休眠者和技术，我们应该展开彻底调查。 |
+| 休眠者星港（cosmic_dawn_sleepers3_category） · （Sleeper Starport） | Lv`3` | [全图1次] 事件：`infernals.2535` | 这些坐标位置上的行星据说藏有大量休眠者和技术，我们应该展开彻底调查。 |
+
+##### 九、《星界位面》星界细缝与黑洞异常分类（4 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 星界细缝（ASTRAL_SCAR_CAT） · （Astral Scar） | Lv`6` | [全图1次] 事件：`astral_planes.6000` | 我们发现了一个时空中的异常裂缝。我们越靠近，已知的物理相对论定律越不适用。 研究这一现象很可能将推动我们对宇宙机制的科学理解提升到一个更高的水平。 |
+| 探测到光亮物体（GREATEST_SHOW_CAT） · （Bright Object Detected） | Lv`2` | [国限1次] 事件：`astral_planes.6010` | 恒星系的一颗小行星内我们探测到了一个光亮四溢的物体。 由高度先进材料构建，它正在所有频率上广播稳定的无线电波。我们的扫描仪显示其内部没有含有爆炸性或挥发性化合物。看起来我们可以安全接近并进一步开展研究。 |
+| 不稳定黑洞（BLACK_HOLE_INSTABLE_CAT） · （Black Hole Instability） | Lv`5` | [国限1次] 事件：`astral_planes.6020` | 我们的扫描仪检测到了恒星系恒星系中黑洞的物理特性与预期相比存在显著偏差。它的引力不可预测的，这导致空间中一个点到另一个点在时间上表现出显著的不一致性。 |
+| 自发爆炸（SPONTANEOUS_EXPLOSIONS_CAT） · （Spontaneous Explosions） | Lv`3` | [国限1次] 事件：`astral_planes.6060` | 我们检测到目标地表上的自发爆炸！在没有在轨战舰或可探测到的地表生命的情况下，这些巨大爆炸的产生原因仍然未知。 |
+
+##### 十、智械黎明与 L-星门线索专属异常分类（4 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 轨道残骸（AIANOM_LUMP_CAT） · （Orbital Debris） | Lv`1` | 事件：`aianom.1, aianom.2, aianom.3, aianom.4, aianom.5` | 传感器表明在目标轨道上存在有潜在价值的实体。 |
+| 地表读数（AIANOM_MININGDEPO_CAT） · （Surface Pings） | Lv`1` | 事件：`aianom.6, aianom.7` | 传感器表明在目标地表存在有潜在价值的发现。 |
+| 地表读数（AIANOM_RESEARCHDEPO_CAT） · （Surface Pings） | Lv`2` | 事件：`aianom.10, aianom.8, aianom.9` | 传感器表明在目标地表存在有潜在价值的发现。 |
+| L-星门线索（AIANOM_CLUE_CAT） · （L-Gate Insight） | Lv`5` | 事件：`aianom.11` | 我们已经获悉在星系边缘的某个地方有一个神秘的星团。我们只能通过L-星门到达该星团，这是一种在特定恒星系中发现的人造亚空间入口。 这些星门已经被人蓄意地关闭了，并且现在我们对解除禁制所需要的亚空间原理缺乏足够的理解。 |
+
+##### 十一、《Unplugged》机械遗产异常分类（4 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 机械遗产（MACHINE_LEGACY_MAKERS_UNPLUGGED_CAT） · （A Machine Legacy） | Lv`1` | [国限1次] 事件：`unplugged.2005` | 对目标的轨道扫描后我们的系统瞬间被有益的固件更新包轰炸。我们的船现在运行得比以前平稳得多，但这些数据包的性质表明这个星球曾经属于目标。 |
+| 机械遗产（MACHINE_LEGACY_MAKERS_CAT） · （A Machine Legacy） | Lv`1` | [国限1次] 事件：`unplugged.2006` | 我们对目标的扫描发现该行星上有大量被抛弃的科技产物，而且是近期遗弃于此。整个星球上仍跃动着电脉冲信号，许多遥感探测器因此难以维持稳定的朝向。这片错综复杂的电磁场迷雾中究竟潜藏着什么不为人知的秘密呢？ |
+| 具现时代悖论（MACHINE_LEGACY_TAKEN_CAT） · （Embodied Anachronisms） | Lv`1` | [国限1次] 事件：`unplugged.2105` | 对目标初步扫描的结果令人费解。它的大气中包含着痕量来自原始冶金技术的污染物，然而表面扫描却发现了复杂的太空级合金。航拍图像上可以看到前超光速文明社会的聚落，然而堡垒建筑上却装有面对空激光武器。我们建议对这一不一致性进行进一步研究。 |
+| 蒙尘监视器（MACHINE_LEGACY_CREATORS_CAT） · （Dust Monitor） | Lv`3` | [国限1次] 事件：`unplugged.2200` | 在一个别无值得一提的星系中，有一座复杂的监测站孤零零地矗立着，它早已荒废到难以修复的程度。它在监测什么，它又为什么会聚焦在目标中这样一个狭小的区域呢？ |
+
+##### 十二、《纵横捭阖》专属异常分类（含文科沃特花园，3 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 令人好奇的信号（strange_signal_category） · （A Curious Signal） | Lv`2` | 事件：`federations2.1` | 尽管目标看上去荒无人烟，但我们的扫描仪却接收了一段被加密的信号，正是从这上面发射出来的。 |
+| 漂浮珍宝（SEA_CRYSTAL_CAT） · （Floating Value） | Lv`3` | [全图1次] 事件：`federations3.100` | 在目标表面的大洋之下，有一个不同寻常的巨大物体正在发出星星点点的光芒。 |
+| 行星花园（WENKWORT_CAT） · （Planetscape Garden） | Lv`4` | [全图1次] 事件：`federations3.115` | 这颗行星有着令人难以置信的异乎寻常的美景。这到底是什么样的力量塑造而成的？ |
+
+##### 十三、《上古之遗》文物与大典仪专属异常分类（3 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 武器痕迹（ANCREL_RUBRICATOR_CAT） · （Weapon Trails） | Lv`4` | [国限1次/全图1次] 事件：`ancrel.4010` | 在目标我们检测到了军事舰船武器的微量辐射痕迹。 |
+| 外星遗址（ANCREL_ARC_CAT） · （Alien Site） | Lv`3` | 事件：`ancrel.107` | 查看这条外星信号 |
+| 行星规模的机器（ANCREL_MECHANO_CAT） · （A Planetary Machine） | Lv`5` | 事件：`ancrel.2050` | 这颗行星两极之间的所有表面均被锈迹斑斑的古老机械所覆盖，而这些机械中的大部分包裹着一种不明的有机组织。如此技术奇观是出自什么样的生物之手？他们又发生了什么？ |
+
+##### 十四、《银河典范》传奇领袖异常分类（1 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 峰值读数（paragon_beholder_category） · （Spiky Readings） | Lv`2` | [全图1次] 事件：`paragon.3` | 我们探测到了来自这颗星球的间歇性能量峰值。这些读数表明了一些强大的、远超我们所观察到的未开智物种所具有能力的某种东西。 |
+
+##### 十五、新手引导异常分类（1 项）
+
+| 异常分类官方名与脚本 ID | 等级 | 唯一性与成功事件 ID | 官方描述 |
+| --- | --- | --- | --- |
+| 离开家园（TUTORIAL_CAT） · （Leaving Home） | Lv`1` | 事件：`tutorial.52, tutorial.53, tutorial.54` | 在调查母星系时，我们在目标上面找到了一些东西，和我们早先从母星上观测的结果间存在一定的偏差。 |
+
+---
+
+### 二、首次接触全 100 阶段节点与前超光速文明（观测·觉醒·13 项洞察科技）
+
+#### 1. 首次接触底层公式、谨慎／主动／侵略策略差值与影响力收割
+
+- **掷骰与洞察机制**：玩家每 **`80` 天**掷骰一次（AI 为 `110` 天，确保玩家抢占先手高影响力奖励）；总分 = `1d10 + 我方破译 + 首次接触技能奖励 - 阶段难度`。总分 **`≥ 10`** 完成当前阶段；`5–9` 得 **`2`** 点洞见，`0–4` 得 **`1`** 点洞见（洞见永久叠加至本阶段结束）。每完成 `1` 个常规帝国接触，技能点数 `+2`（非帝国目标 `+1`），每满 `3` 点总技能提供 `+1` 掷骰加成（最高 **`+5`**，需 `12` 点技能）。
+| 首次接触政策 | 抢先完成影响力收割 | 建交外交／谍报修正 | 实战时机推荐 |
+| --- | --- | --- | --- |
+| 主动协议（first_contact_proactive） | 常规/失落：`15×` 月产（`60–150`）；其他：`9×` 月产（`30–120`） | 完成建交给予对方 **`+50`** 临时好感；阶段难度通常比谨慎低 `2` 点 | 早期抢破局影响力爆发首选（前 4 接触即可换 `300–600` 影响力狂铺星系） |
+| 谨慎协议（first_contact_cautious） | 常规/失落：`10×` 月产（`40–100`）；其他：`6×` 月产（`20–80`） | 对方对我方间谍网渗透增速 **`-33%`** 持续 `15` 年；阶段难度多 `+2` | 高难 AI 邻居环伺、防偷科技与防被提前摸清战力时使用 |
+| 侵略协议（first_contact_attack_allowed） | 常规/失落：`10×`（`40–100`）；其他：`6×`（`20–80`）；掠船/绑人可选`吃掉俘虏`另获 `50` 影响 | 可未宣战强袭未知船/殖民地并劫船绑架；成功审讯得 `5–15` 情报 + 偷科技备选；**活体解剖**另获 **`内部器官`** 线人（`-500` 好感） | 战狂/嗜杀/演化猎手前期白嫖基因与科研的神器；注意失落帝国不可强劫 |
+
+#### 2. 全 100 项首次接触阶段节点总览
+
+##### 常规帝国接触与对话支线（64 项）
+
+| 阶段脚本 ID | 基础难度 | 关联阶段事件 | 阶段官方摘要 |
+| --- | --- | --- | --- |
+| `base_contact_set` | 难度 `2` | `8` 项（`first_contact.1, first_contact.3000, first_contact.2000, first_contact.4000, origin.5065...`） | 我们在恒星系恒星系遭遇了未知的外星人。 |
+| `default_stage_1` | 难度 `5` | `5` 项（`first_contact.5, first_contact.10, first_contact.15, first_contact.20, first_contact.25`） | 我们确定目标是前所未知的太空文明。 |
+| `default_stage_2` | 难度 `7` | `13` 项（`first_contact.50, first_contact.60, first_contact.380, first_contact.390, first_contact.350...`） | 我们在努力拦截通信信号时，遇到了延误。 |
+| `default_hacking_stage_main` | 难度 `7` | `4` 项（`first_contact.200, first_contact.205, first_contact.210, first_contact.215`） | 我们骇入目标的尝试成功了。 |
+| `default_end_stage_hacking` | 难度 `1` | `1` 项（`first_contact.220`） | 与目标的通讯已建立。 |
+| `default_end_stage_same_species` | 难度 `3` | `1` 项（`first_contact.101`） | 与目标的通讯已建立。 |
+| `default_end_stage_hostile_same_species` | 难度 `3` | `1` 项（`first_contact.101`） | 与目标的通讯已建立。 |
+| `default_end_stage_both_machines` | 难度 `6` | `2` 项（`first_contact.102, first_contact.1020`） | 与目标的通讯已建立。 |
+| `default_end_stage_both_hive_minds` | 难度 `7` | `1` 项（`first_contact.105`） | 与目标的通讯已建立。 |
+| `default_end_stage_proactive` | 难度 `5` | `3` 项（`first_contact.100, first_contact.103, first_contact.104`） | 与目标的通讯已建立。 |
+| `default_end_stage_cautious` | 难度 `7` | `3` 项（`first_contact.100, first_contact.103, first_contact.104`） | 与目标的通讯已建立。 |
+| `default_hostile_ship_stage` | 难度 `2` | `4` 项（`first_contact.250, first_contact.260, first_contact.270, first_contact.280`） | 我们捕获目标舰船的尝试成功了。 |
+| `default_end_stage_hostile_with_crew` | 难度 `2` | `1` 项（`first_contact.285`） | 我们已从对主体物种的审问中获得丰富的信息。 |
+| `default_end_stage_hostile_with_crew_easy` | 难度 `0` | `1` 项（`first_contact.285`） | 我们已从对主体物种的审问中获得丰富的信息。 |
+| `default_end_stage_hostile_with_crew_hard` | 难度 `5` | `1` 项（`first_contact.285`） | 我们已从对主体物种的审问中获得丰富的信息。 |
+| `default_end_stage_hostile_with_vivisection` | 难度 `3` | `1` 项（`first_contact.290`） | 我们从对主体物种的活体解剖中获得了丰富的信息。 |
+| `default_end_stage_hostile_no_crew` | 难度 `5` | `1` 项（`first_contact.295`） | 与目标的通讯已建立。 |
+| `default_hostile_systems_stage` | 难度 `2` | `3` 项（`first_contact.321, first_contact.320, first_contact.330`） | 我们从这一外星物种中绑架一个个体的尝试滑稽收场了。 |
+| `default_end_stage_riddles_proactive` | 难度 `5` | `1` 项（`first_contact.355`） | 我们面临怎么欢迎主体物种的选择。 |
+| `default_end_stage_riddles_cautious` | 难度 `7` | `1` 项（`first_contact.355`） | 我们面临怎么欢迎主体物种的选择。 |
+| `default_monstrous_noises_notification_stage` | 难度 `0` | `1` 项（`first_contact.370`） | 目标对于我们信号的回应很神秘。 |
+| `default_monstrous_noises_end_stage` | 难度 `3` | `3` 项（`first_contact.375, first_contact.376, first_contact.377`） | 通讯已建立，不幸的是，主体物种希望我们都去死。 |
+| `default_monstrous_noises_no_action_end_stage_proactive` | 难度 `5` | `2` 项（`first_contact.378, first_contact.379`） | 交流渠道已建立。由于我们没有回应，主体物种认为我们是懦夫。 |
+| `default_monstrous_noises_no_action_end_stage_cautious` | 难度 `7` | `2` 项（`first_contact.378, first_contact.379`） | 交流渠道已建立。由于我们没有回应，主体物种认为我们是懦夫。 |
+| `hive_meets_default_end_stage_proactive` | 难度 `5` | `1` 项（`first_contact.385`） | 与目标的通讯已建立。 |
+| `hive_meets_default_end_stage_cautious` | 难度 `7` | `1` 项（`first_contact.385`） | 与目标的通讯已建立。 |
+| `machine_meets_hive_end_stage_proactive` | 难度 `7` | `1` 项（`first_contact.395`） | 与目标的通讯已建立。 |
+| `machine_meets_default_end_stage_proactive` | 难度 `7` | `1` 项（`first_contact.397`） | 与目标的通讯已建立。 |
+| `machine_meets_hive_end_stage_cautious` | 难度 `7` | `1` 项（`first_contact.395`） | 与目标的通讯已建立。 |
+| `machine_meets_default_end_stage_cautious` | 难度 `7` | `1` 项（`first_contact.397`） | 与目标的通讯已建立。 |
+| `default_apparent_hostility_end_stage` | 难度 `5` | `2` 项（`first_contact.405, first_contact.406`） | 通讯已建立。主体物种似乎视我们为宿敌。 |
+| `default_apparent_hostility_no_action_end_stage_proactive` | 难度 `5` | `2` 项（`first_contact.410, first_contact.411`） | 交流渠道已建立。由于我们没有回应，主体物种认为我们是懦夫。 |
+| `default_apparent_hostility_no_action_end_stage_cautious` | 难度 `7` | `2` 项（`first_contact.410, first_contact.411`） | 交流渠道已建立。由于我们没有回应，主体物种认为我们是懦夫。 |
+| `default_hummers_end_stage_proactive` | 难度 `5` | `1` 项（`first_contact.420`） | 与目标的通讯已建立。 |
+| `default_hummers_end_stage_cautious` | 难度 `7` | `1` 项（`first_contact.420`） | 与目标的通讯已建立。 |
+| `default_hummers_no_action_end_stage_proactive` | 难度 `8` | `1` 项（`first_contact.425`） | 与目标的通讯已建立。 |
+| `default_hummers_no_action_end_stage_cautious` | 难度 `10` | `1` 项（`first_contact.425`） | 与目标的通讯已建立。 |
+| `default_octopodes_end_stage_proactive` | 难度 `5` | `1` 项（`first_contact.435`） | 与目标的通讯已建立。 |
+| `default_octopodes_end_stage_cautious` | 难度 `7` | `1` 项（`first_contact.435`） | 与目标的通讯已建立。 |
+| `default_octopodes_no_action_end_stage_proactive` | 难度 `8` | `1` 项（`first_contact.440`） | 与目标的通讯已建立。 |
+
+#### 常规帝国接触与对话支线（64 项）（续表 2：第 41–64 项／共 64 项）
+
+| 阶段脚本 ID | 基础难度 | 关联阶段事件 | 阶段官方摘要 |
+| --- | --- | --- | --- |
+| `default_octopodes_no_action_end_stage_cautious` | 难度 `10` | `1` 项（`first_contact.440`） | 与目标的通讯已建立。 |
+| `default_end_stage_colorful_linguistics_proactive` | 难度 `5` | `1` 项（`first_contact.5071`） | 我们需要做出一个外交决定。 |
+| `default_end_stage_colorful_linguistics_cautious` | 难度 `7` | `1` 项（`first_contact.5071`） | 我们需要做出一个外交决定。 |
+| `default_poetry_end_stage_hostile` | 难度 `5` | `1` 项（`first_contact.475`） | 与目标的通讯已建立。 |
+| `default_poetry_end_stage` | 难度 `3` | `1` 项（`first_contact.480`） | 与目标的通讯已建立。 |
+| `default_poetry_end_stage_flowery` | 难度 `3` | `1` 项（`first_contact.490`） | 与目标的通讯已建立。 |
+| `default_poetry_end_stage_dada` | 难度 `12` | `1` 项（`first_contact.485`） | 与目标的通讯已建立。 |
+| `default_xeno_dinner_party_stage` | 难度 `0` | `1` 项（`first_contact.1120`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_we_said_yes_stage` | 难度 `-10` | `1` 项（`first_contact.1125`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_we_said_no_stage` | 难度 `-10` | `1` 项（`first_contact.1135`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_pre_game_stage` | 难度 `2` | `1` 项（`first_contact.1130`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_second_chances_stage` | 难度 `4` | `1` 项（`first_contact.1135`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_we_got_caught_spying_end_stage` | 难度 `5` | `1` 项（`first_contact.1140`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_we_spying_end_stage` | 难度 `5` | `1` 项（`first_contact.1145`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_life_of_the_party_end_stage` | 难度 `5` | `1` 项（`first_contact.1150`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_wet_towel_end_stage` | 难度 `5` | `1` 项（`first_contact.1155`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_hungry_for_connection_end_stage` | 难度 `5` | `1` 项（`first_contact.1160`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_xeno_dinner_party_no_means_no_end_stage` | 难度 `0` | `1` 项（`first_contact.1165`） | 一个外星帝国派遣了一艘舰船抵达我们的边境来开启外交通讯。 |
+| `default_trial_wait_proactive` | 难度 `5` | `1` 项（`first_contact.5085`） | 等待之地 |
+| `default_trial_wait_cautious` | 难度 `7` | `1` 项（`first_contact.5085`） | 等待之地 |
+| `default_trial_method_proactive` | 难度 `5` | `1` 项（`first_contact.5090`） | 手段 |
+| `default_trial_method_cautious` | 难度 `7` | `1` 项（`first_contact.5090`） | 手段 |
+| `default_trial_verdict_proactive` | 难度 `5` | `1` 项（`first_contact.5095`） | 判决 |
+| `default_trial_verdict_cautious` | 难度 `7` | `1` 项（`first_contact.5095`） | 判决 |
+
+##### 太空生物与中立城邦／劫掠者（25 项）
+
+| 阶段脚本 ID | 基础难度 | 关联阶段事件 | 阶段官方摘要 |
+| --- | --- | --- | --- |
+| `enclave_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.1`） | 我们发现目标建立在恒星系恒星系的一个单一的太空站上。 |
+| `enclave_stage_2` | 难度 `5` | `1` 项（`first_contact_critters.5`） | 与目标的通讯已建立。 |
+| `tiyanki_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.10`） | 我们发现目标是前所未知的太空文明。 |
+| `tiyanki_stage_2` | 难度 `3` | `1` 项（`first_contact_critters.15`） | 目标被确认为“太空鲸”，也就是所谓的缇扬奇。 |
+| `amoeba_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.20`） | 我们发现目标是前所未知的太空文明。 |
+| `amoeba_stage_2` | 难度 `3` | `1` 项（`first_contact_critters.25`） | 目标被识别为称为“太空变形虫”的具有敌意的有机生命。 |
+| `crystals_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.30`） | 我们发现目标是前所未知的太空文明。 |
+| `crystals_stage_2` | 难度 `3` | `1` 项（`first_contact_critters.35`） | 目标被识别为怪异的有生命的太空晶体。 |
+| `drones_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.40`） | 目标似乎是具有自我意识的无人机器。 |
+| `drones_stage_2` | 难度 `5` | `1` 项（`first_contact_critters.45`） | 我们将目标识别为用于采矿的机器人，其拥有者已经离开很久了。 |
+| `marauders_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.50`） | 目标似乎是一个具有完全智能但高度进攻性的文明的一部分。 |
+| `marauders_stage_2` | 难度 `5` | `1` 项（`first_contact_critters.55`） | 与目标的通讯已建立。 |
+| `pirates_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.60`） | 目标似乎是一个具有完全智能但高度进攻性的文明的一部分。 |
+| `pirates_stage_2` | 难度 `5` | `1` 项（`first_contact_critters.65`） | 与目标的通讯已建立。 |
+| `neutrals_stage_1` | 难度 `2` | `1` 项（`first_contact_critters.100`） | 我们所认为的目标存在于典型太空文明的边界之外。 |
+| `neutrals_stage_2` | 难度 `4` | `1` 项（`first_contact_critters.105`） | 与目标的通讯已建立。 |
+| `caravaneers_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.70`） | 目标被观测到是一帮穿梭在星系的行商。 |
+| `caravaneers_stage_2` | 难度 `5` | `1` 项（`first_contact_critters.75`） | 与目标的通讯已建立。 |
+| `void_clouds_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.80`） | 我们发现目标是前所未知的太空文明。 |
+| `void_clouds_stage_2` | 难度 `3` | `1` 项（`first_contact_critters.85`） | 目标被识别成具有敌意，可能有自我意识的空间碎片云。 |
+| `nomad_stage_1` | 难度 `3` | `1` 项（`first_contact_critters.90`） | 目标被观测到是一帮穿梭在星系的行商。 |
+| `nomad_stage_2` | 难度 `7` | `1` 项（`first_contact_critters.95`） | 与目标的通讯已建立。 |
+| `voidworms_stage_1` | 难度 `3` | `1` 项（`grand_archive.2000`） | 我们发现目标是前所未知的太空文明。 |
+| `voidworms_stage_2` | 难度 `7` | `1` 项（`grand_archive.2005`） | 目标被鉴定为叫做“虚空虫”的星际寄生虫。 |
+| `cutholoids_stage_1` | 难度 `3` | `1` 项（`grand_archive.2901`） | 我们发现目标是前所未知的太空文明。 |
+
+##### 起源／剧情专属首次接触（11 项）
+
+| 阶段脚本 ID | 基础难度 | 关联阶段事件 | 阶段官方摘要 |
+| --- | --- | --- | --- |
+| `origin_dragon_stage_1` | 难度 `3` | `1` 项（`aquatics.255`） | 我们已经开始尝试与龙交流，不过目前进展甚微。 |
+| `origin_dragon_stage_2` | 难度 `8` | `1` 项（`aquatics.260`） | 尽管龙相当配合，但是它的沟通方式仍令我们一头雾水。 |
+| `origin_dragon_finish` | 难度 `8` | `1` 项（`aquatics.265`） | 我们已经破解了与龙沟通的秘密。它似乎有什么事想告诉我们。 |
+| `slavers_stage_1` | 难度 `3` | `2` 项（`origin.5065, origin.4200`） | 与目标的通讯已建立。 |
+| `slavers_stage_2` | 难度 `3` | `2` 项（`origin.5070, origin.4205`） | 与目标的通讯已建立。 |
+| `slavers_finish` | 难度 `5` | `2` 项（`origin.5075, origin.4210`） | 与目标的通讯已建立。 |
+| `jaunting_traveler_stage_1` | 难度 `3` | `1` 项（`fircon.1210`） | 一个未知来源的巨型生物突然现身我们的首都。目前它正被约束在我们的一处研究设施内。 |
+| `jaunting_traveler_stage_2` | 难度 `2` | `1` 项（`fircon.1211`） | 一个未知来源的巨型生物突然现身我们的首都。目前它正被约束在我们的一处研究设施内。 |
+| `jaunting_traveler_finish` | 难度 `3` | `1` 项（`fircon.1212`） | 一个未知来源的巨型生物突然现身我们的首都。目前它正被约束在我们的一处研究设施内。 |
+| `exiled_stage_1` | 难度 `3` | `1` 项（`shroud.6115`） | 我们尚未与目标建立联系。特使报告了对他们团队的担忧。 |
+| `exiled_stage_2` | 难度 `7` | `1` 项（`shroud.6120`） | 在这场令人痛苦的任务之后，我们的团队在没有与目标达成联络便启程回家了。 |
+
+#### 3. 前超光速文明时代演进、暴露度与全 3 类观测站任务
+
+- **10 大时代演进与核毁灭／AI 叛乱风险**：从`石器时代`（`400` 人口）起历经`青铜`、`铁器`、`中世纪晚期`、`文艺复兴`、`蒸汽`、`工业`、`机器`、`原子`至`太空时代早期`（`2,800` 人口）；进入中期年份后演进速度翻倍。`原子时代`起每 `50` 年有 `30%` 概率触发核战自毁（和平主义降为 `15%`，有观测站可耗法干涉阻止）。升入超光速时有 `20%` 概率爆发机器叛乱（叛乱胜利概率 `50%`）。
+- **5 档觉醒度（`AWARENESS`）与文化休克**：`0`（完全未察觉，`50` 年文化休克）、`1–29`（低觉醒，`30` 年）、`30–59`（部分觉醒，`15` 年）、`60–99`（高觉醒，`5` 年）、`100`（完全觉醒，`0` 年休克但停止产出洞察进度）。建有未隐形的观测站每年 `+2` 觉醒度、未隐形工程/科研船入系 `+1`（勘探 `+2`）、行星改造/炸星 `+20`；**为观测站装备隐形发生器或执行`传播假情报`可压低觉醒度长期白嫖洞察**。
+| 观测站任务与脚本 ID | 开启前提与政策要求 | 产出与间谍网缩放公式 |
+| --- | --- | --- |
+| 外交使馆（no_observation） · （Diplomatic Embassy） | 目标前超光速觉醒度已达 `100`（完全觉醒） | 协调已完全觉醒文明外交/商业协定；《外交》传统`外交网络`提供 `+3` 凝聚力；有商业协定产能量/消费品/团结及决议战略资源 |
+| 被动观测（passive_observation） · （Passive Observation） | 未完全觉醒；干涉政策非`激进干涉` | 基础 `+8` 社会学（按 `pre_ftl_spy_network_mult` = `0.5 + 0.1×floor(渗透/10)` 缩放，最高 `1.5×`）；共同体`先进异星研究`再 `+4` 社会学；`开发法案`再 `+4` 物/工 |
+| 主动观测（specimen_collection） · （Aggressive Observation） | 未完全觉醒；干涉政策为`主动`或`激进干涉`且未被拒探 | 基础 `+10` 社会学（同样受间谍网 `0.5×–1.5×` 缩放）与双倍洞察进度；`先进异星研究`再 `+6` 社；`开发法案`再 `+5` 物/工（v4.6.1 源码实测非 Wiki 6/6） |
+
+#### 4. 全 13 项前超光速洞察科技（Insight Techs）完整表
+
+> 全部 `13` 项均为 **T2 阶、基础成本 `3,000`、零常规抽卡权重（`weight = 0`）** 的洞察独占科技，每完成 1 项均额外永久奖励 **`+0.25`**（物理/工程）或 **`+0.5`**（社会）名特使上限（集齐多条即可稳定白嫖整名特使）！
+
+| 洞察科技官方名与脚本 ID | 研究领域／阶位／成本 | 核心永久效果与特使加成 |
+| --- | --- | --- |
+| 异常传感（tech_unusual_senses） · （Unusual Senses） | 物理学 T2 · `3000` | 每 `3` 座`探测阵列`使`监听哨站`额外 `+1` 探测强度与 `+1` 探测范围；特使 `+0.25` |
+| 新数字（tech_new_numbers） · （New Numbers） | 物理学 T2 · `3000` | 全科技研究速度 `+5%`；特使 `+0.25` |
+| 三元计算技术（tech_trinary_computing） · （Trinary Computing） | 物理学 T2 · `3000` | 谍报行动速度 `+10%`、行动难度 **`-1`**；特使 `+0.25` |
+| 大气轨道力学（tech_atmospheric_orbital_mechanics） · （Atmospheric Orbital Mechanics） | 物理学 T2 · `3000` | 空间站维护费 **`-50%`**，采矿/科研站产出 `+5%`；特使 `+0.25` |
+| 掠食策略（tech_predatory_tactics） · （Predatory Tactics） | 社会学 T2 · `3000` | 因隐形造成的亚光速航速惩罚 **`-50%`**；特使 `+0.5` |
+| 令人满意的侮辱技巧（tech_satisfying_insults） · （Satisfying Insults） | 社会学 T2 · `3000` | 外交侮辱效率与效果 `+50%`；特使 `+0.5` |
+| 蜗居（tech_compact_living） · （Compact Living） | 社会学 T2 · `3000` | 帝国规模惩罚 **`-5%`**（稀有减乘区）；特使 `+0.5` |
+| 外星地形学（tech_alien_topography） · （Alien Topography） | 社会学 T2 · `3000` | 所有非人工宜居星球最大区划上限 **`+1`**（顶级种田神技）；特使 `+0.5` |
+| 异星美学（tech_xeno_aesthetics） · （Xeno-Aesthetics） | 社会学 T2 · `3000` | 对宿敌舰船武器伤害 `+10%`；特使 `+0.5` |
+| 失落建筑模式（tech_lost_building_methods） · （Lost Building Methods） | 工程学 T2 · `3000` | 区划帝国规模 **`-30%`**、区划建造成本 `-30%`（顶级减规模）；特使 `+0.25` |
+| 终极合金（tech_supreme_alloy） · （Supreme Alloy） | 工程学 T2 · `3000` | 全冶金师基础合金产出 **`+0.25`**（极强工业质变）；特使 `+0.25` |
+| 有序撤退（tech_ordered_retreat） · （Ordered Retreat） | 工程学 T2 · `3000` | 舰队 MIA 失踪返航时间 **`-15%`**；特使 `+0.25` |
+| 交通神殿（tech_temple_of_transportation） · （Temple of Transportation） | 工程学 T2 · `3000` | 每座`超空间中继器`额外产出 `+1` 凝聚力；特使 `+0.25` |
+
+---
+
+### 三、全 52 套 AI 性格底层参数完整图鉴
+
+> **核心机制说明**：开局或思潮/飞升变动时，系统对所有满足 `allow` 条件的性格计算 `weight_modifier`，取最高权重者生效。未显式写入脚本的权重项默认值为 **`1.0`**（条约接受度默认 `0`）。**勇敢度阈值**：`≤0.5` 绝不主动宣战同级；`≥1.5` 敢宣战上级；`≥2.5` 敢宣战压倒级；**战斗勇敢度 `1.0`** 在舰队战损约 `50%` 时撤退，`≥2.0` 近乎死战。
+
+#### 1. 全 52 套 AI 性格战斗预算、武器倾向与触发条件详表
+
+| AI 性格官方名与脚本 ID | 思潮／国策／政体触发限制 | 侵略・勇敢・战勇・军费・殖民权重 | 武器与甲盾配比倾向 |
+| --- | --- | --- | --- |
+| 荣耀战士（honorbound_warriors） · （Honorbound Warriors） | 极端军国+(唯心/平等/亲外)，或极端亲外+军国，或`战争贩子`(基础权重`50`，`战争贩子`权重`1000`) | 侵略 `1.75` · 勇敢 `1.5` · 战勇 `2.0` · 军费 `1.2` · 殖民 `0.9` | 能量武器 · 甲 `0.4` / 盾 `0.4` / 船体 `0.2` |
+| 狂热传教士（evangelising_zealots） · （Evangelizing Zealots） | 含唯心且非和平(可为流亡国)，兼威权/排外/军国/绝对唯心(基础权重`10`；狂热唯心/威权各`+2`) | 侵略 `1.25` · 勇敢 `1.0` · 战勇 `1.0` · 军费 `1.1` · 殖民 `1.1` | 动能武器 · 甲 `0.5` / 盾 `0.4` / 船体 `0.1` |
+| 博学探险家（erudite_explorers） · （Erudite Explorers） | 含唯物，且非排外/非和平/非军国(基础权重`10`；狂热唯物/聪慧/科学理事会各`+2`) | 侵略 `0.75` · 勇敢 `0.75` · 战勇 `1.0` · 军费 `0.9` · 殖民 `1.0` | 能量武器 · 甲 `0.3` / 盾 `0.7` / 船体 `0.0` |
+| 灵体探求者（spiritual_seekers） · （Spiritual Seekers） | 含唯心且非排外/非军国，兼平等/和平/亲外/绝对唯心(基础权重`10`；狂热和平/亲外/极易适应各`+2`) | 侵略 `0.25` · 勇敢 `0.75` · 战勇 `1.0` · 军费 `0.8` · 殖民 `1.0` | 能量武器 · 甲 `0.4` / 盾 `0.4` / 船体 `0.2` |
+| 冷酷资本大亨（ruthless_capitalists） · （Ruthless Capitalists） | 非和平，且含军国或非亲外，兼巨企/`企业国度`/`节俭`(权重`100`) | 侵略 `1.0` · 勇敢 `0.5` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.1` | 动能武器 · 甲 `0.4` / 盾 `0.5` / 船体 `0.1` |
+| 和平贸易者（peaceful_traders） · （Peaceful Traders） | 含和平，或无军国+亲外，兼巨企/`企业国度`/`节俭`(权重`100`) | 侵略 `0.5` · 勇敢 `0.5` · 战勇 `1.0` · 军费 `0.9` · 殖民 `1.1` | 舰载机 · 甲 `0.4` / 盾 `0.5` / 船体 `0.1` |
+| 霸权帝国主义者（hegemonic_imperialists） · （Hegemonic Imperialists） | 非和平，含军国/威权/排外之一(基础权重`5`；`野蛮掠夺者`权重`1000`) | 侵略 `1.5` · 勇敢 `1.0` · 战勇 `1.0` · 军费 `1.1` · 殖民 `1.0` | 能量武器 · 甲 `0.5` / 盾 `0.5` / 船体 `0.0` |
+| 奴隶暴君（slaving_despots） · （Slaving Despots） | 含`奴贩公会`国策，且非和平/非亲外(权重`200`) | 侵略 `1.5` · 勇敢 `0.5` · 战勇 `1.0` · 军费 `1.1` · 殖民 `0.9` | 导弹／爆炸 · 甲 `0.3` / 盾 `0.4` / 船体 `0.3` |
+| 颓败等级制度（decadent_hierarchy） · （Decadent Hierarchy） | 含`奴贩公会`国策，且兼有和平或亲外(权重`200`) | 侵略 `0.5` · 勇敢 `0.5` · 战勇 `1.0` · 军费 `1.1` · 殖民 `0.9` | 动能武器 · 甲 `0.3` / 盾 `0.5` / 船体 `0.2` |
+| 民主十字军（democratic_crusaders） · （Democratic Crusaders） | 平等+军国+非排外+民主选举制度(权重`100`) | 侵略 `1.0` · 勇敢 `1.25` · 战勇 `1.0` · 军费 `1.2` · 殖民 `1.0` | 动能武器 · 甲 `0.5` / 盾 `0.4` / 船体 `0.1` |
+| 和谐集体主义者（harmonious_hierarchy） · （Harmonious Collective） | 威权+非排外+非军国+(和平或亲外)(基础权重`10`；`从众`/独裁各`+1`) | 侵略 `0.5` · 勇敢 `0.75` · 战勇 `1.0` · 军费 `0.8` · 殖民 `1.1` | 导弹／爆炸 · 甲 `0.6` / 盾 `0.4` / 船体 `0.0` |
+| 联邦组建者（federation_builders） · （Federation Builders） | 非排外/非威权/非军国；极端亲外/极端平等/绝对和平或双亲和思潮(权重`5`) | 侵略 `0.75` · 勇敢 `1.25` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.0` | 能量武器 · 甲 `0.3` / 盾 `0.6` / 船体 `0.1` |
+| 排外孤立主义（xenophobic_isolationists） · （Xenophobic Isolationists） | 和平+排外(基础权重`10`；持`内圣之道`国策权重`+1000`) | 侵略 `0.5` · 勇敢 `0.75` · 战勇 `1.0` · 军费 `1.2` · 殖民 `1.0` | 导弹／爆炸 · 甲 `0.3` / 盾 `0.6` / 船体 `0.1` |
+| 种族洁癖（fanatic_purifiers） · （Fanatical Purifiers） | 持`种族洁癖`国策(权重`1000`) | 侵略 `2.0` · 勇敢 `1.0` · 战勇 `1.25` · 军费 `1.2` · 殖民 `1.2` | 动能武器 · 甲 `0.4` / 盾 `0.5` / 船体 `0.1` |
+| 蜂巢思维（hive_mind） · （Hive Mind） | 蜂巢思维，无`噬杀蜂群`与`如镜中面`(权重`1000`) | 侵略 `2.0` · 勇敢 `1.0` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.2` | 动能武器 · 甲 `0.2` / 盾 `0.4` / 船体 `0.4` |
+| 噬杀蜂群（devouring_swarm） · （Devouring Swarm） | 常规蜂巢思维+`噬杀蜂群`(非生体荒野，权重`1000`) | 侵略 `3.0` · 勇敢 `1.1` · 战勇 `1.25` · 军费 `1.2` · 殖民 `1.2` | 舰载机 · 甲 `0.2` / 盾 `0.4` / 船体 `0.4` |
+| 迁徙族群（migrating_flock） · （Migratory Flock） | (亲外+和平 或 绝对亲外/绝对和平) 且 物种含`快速繁殖`/`四海为家`/`好生养`(权重`50`) | 侵略 `0.25` · 勇敢 `0.5` · 战勇 `1.0` · 军费 `0.8` · 殖民 `1.2` | 舰载机 · 甲 `0.4` / 盾 `0.4` / 船体 `0.2` |
+| 金属脑袋（metalhead） · （Metalheads） | 军国+唯物+排外(1+1+1)+生物(`勤勉`+`强壮/非常强壮`)或个体机械(`战争机器`+`动力钻头`)(权重`1000`) | 侵略 `10.0` · 勇敢 `10.0` · 战勇 `10.0` · 军费 `1.2` · 殖民 `1.2` | 能量武器 · 甲 `0.5` / 盾 `0.0` / 船体 `0.5` |
+| 机械智能（machine_intelligence） · （Machine Intelligence） | 机械智能，无`失控机仆`/`同化斗士`/`铁心灭绝者`(权重`1000`) | 侵略 `1.0` · 勇敢 `1.0` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.2` | 能量武器 · 甲 `0.4` / 盾 `0.4` / 船体 `0.2` |
+| 同化斗士（assimilators） · （Driven Assimilators） | 持`同化斗士`国策(权重`1000`) | 侵略 `2.0` · 勇敢 `0.8` · 战勇 `1.0` · 军费 `1.2` · 殖民 `1.2` | 动能武器 · 甲 `0.5` / 盾 `0.3` / 船体 `0.2` |
+| 铁心灭绝者（exterminators） · （Determined Exterminators） | 持`铁心灭绝者`国策(权重`1000`) | 侵略 `2.0` · 勇敢 `1.0` · 战勇 `1.5` · 军费 `1.2` · 殖民 `1.2` | 导弹／爆炸 · 甲 `0.4` / 盾 `0.5` / 船体 `0.1` |
+| 失控机仆（servitors） · （Rogue Servitors） | 持`失控机仆`国策(权重`100`) | 侵略 `0.75` · 勇敢 `1.25` · 战勇 `1.0` · 军费 `1.1` · 殖民 `1.1` | 能量武器 · 甲 `0.4` / 盾 `0.6` / 船体 `0.0` |
+| 激进示好者（fanatic_befrienders） · （Fanatical Befrienders） | 军国+极端亲外+物种同时含`令人厌恶`+`孤僻`+`尊者`(权重`100`) | 侵略 `2.0` · 勇敢 `1.5` · 战勇 `1.0` · 军费 `1.2` · 殖民 `1.0` | 能量武器 · 甲 `0.4` / 盾 `0.5` / 船体 `0.1` |
+| 天灾使徒（became_the_crisis） · （Crisis Aspirant） | 《Nemesis》；常规国点出`星海天罚`飞升天赋(权重`10000`) | 侵略 `2.0` · 勇敢 `1.0` · 战勇 `2.0` · 军费 `2.0` · 殖民 `0.5` | 导弹／爆炸 · 甲 `0.4` / 盾 `0.5` / 船体 `0.1` |
+| 泛星系防卫军（galactic_defense_force） · （Galactic Defense Force） | 特殊国家类型 `gdf`(泛星系防卫军，权重`10000`) | 侵略 `1.0` · 勇敢 `1.0` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 乌托邦传教士（utopian_missionaries） · （Utopian Missionaries） | 《Willpower》；达到二阶危机/天命 `crisis_force_of_will_level_2`(权重`10000`) | 侵略 `2.0` · 勇敢 `1.0` · 战勇 `1.0` · 军费 `1.3` · 殖民 `1.3` | 导弹／爆炸 · 甲 `0.4` / 盾 `0.6` / 船体 `0.0` |
+| 天朝上国（imperial_origin_overlord_ai） · （Indolent Overlord） | 《帝国领主》起源专属宗主国 `origin_imperial_vassal_overlord`(权重`10000`) | 侵略 `0.1` · 勇敢 `0.5` · 战勇 `0.5` · 军费 `1.0` · 殖民 `0.5` | 无固定偏好 · 默认配比 |
+| 协作多重体（hive_mind_friend） · （Cooperative Multitude） | 蜂巢思维+`如镜中面`或`心有灵犀`国策(权重`1000`) | 侵略 `1.25` · 勇敢 `1.25` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.2` | 舰载机 · 甲 `0.2` / 盾 `0.4` / 船体 `0.4` |
+| 仁善企业（decadent_capitalists） · （Benevolent Corporation） | 《通天之梯》起源 `origin_slavers`(权重`10000`) | 侵略 `0.25` · 勇敢 `0.25` · 战勇 `0.25` · 军费 `0.25` · 殖民 `0.5` | 能量武器 · 甲 `0.2` / 盾 `0.7` / 船体 `0.1` |
+| 炽焰毁灭者（scorching_infernals） · （Blazing Devastators） | 《地狱物种包》；持`炙热星球先驱`或`纵火本能`国策(权重`1000`) | 侵略 `2.0` · 勇敢 `1.0` · 战勇 `1.25` · 军费 `1.35` · 殖民 `1.15` | 动能武器 · 甲 `0.4` / 盾 `0.5` / 船体 `0.1` |
+| 热力帝国（hyperthermia_empire） · （Thermarchy） | 《地狱物种包》；点出`星系热症`飞升天赋(权重`10000`) | 侵略 `2.0` · 勇敢 `1.0` · 战勇 `2.0` · 军费 `2.0` · 殖民 `0.5` | 动能武器 · 甲 `0.6` / 盾 `0.4` / 船体 `0.1` |
+| 圣地守护者（fallen_empire_spiritualist） · （Holy Guardians） | 失落帝国(极端唯心，或宇宙创生 FE 含唯心；权重`100`) | 侵略 `1.5` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 知识管理者（fallen_empire_materialist） · （Keepers of Knowledge） | 失落帝国(极端唯物，或宇宙创生 FE 含唯物/蜂巢；权重`100`) | 侵略 `1.0` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 军事孤立者（fallen_empire_xenophobe） · （Militant Isolationists） | 失落帝国(极端排外，或宇宙创生 FE 含排外/无亲外唯物唯心；权重`100`) | 侵略 `2.0` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 神秘观察者（fallen_empire_xenophile） · （Enigmatic Observers） | 失落帝国(极端亲外，或宇宙创生 FE 含亲外；权重`100`) | 侵略 `0.5` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 教义执行者（awakened_fallen_empire_spiritualist） · （Doctrinal Enforcers） | 觉醒帝国(极端唯心／宇宙创生觉醒唯心；权重`100`) | 侵略 `1.5` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 警觉调整者（awakened_fallen_empire_materialist） · （Watchful Regulators） | 觉醒帝国(极端唯物／宇宙创生觉醒唯物；权重`100`) | 侵略 `1.0` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 沙文复兴者（awakened_fallen_empire_xenophobe） · （Jingoistic Reclaimers） | 觉醒帝国(极端排外／宇宙创生觉醒排外；权重`100`) | 侵略 `2.0` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 仁慈干涉者（awakened_fallen_empire_xenophile） · （Benevolent Interventionists） | 觉醒帝国(极端亲外／宇宙创生觉醒亲外；权重`100`) | 侵略 `0.5` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 上古看护者（fallen_empire_machine） · （Ancient Caretakers） | 失落机械帝国(上古看护者；权重`100`) | 侵略 `1.0` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+
+#### 1. 全 52 套 AI 性格战斗预算、武器倾向与触发条件详表（续表 2：第 41–52 项／共 52 项）
+
+| AI 性格官方名与脚本 ID | 思潮／国策／政体触发限制 | 侵略・勇敢・战勇・军费・殖民权重 | 武器与甲盾配比倾向 |
+| --- | --- | --- | --- |
+| 星际监护者（awakened_fallen_empire_machine） · （Galactic Custodians） | 觉醒机械帝国+`最终防御指令`(守护者；权重`100`) | 侵略 `1.0` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 屠戮机器（berserk_fallen_empire_machine） · （Rampaging Machines） | 觉醒机械帝国+`崩坏的防御指令`(狂暴屠戮；权重`100`) | 侵略 `10.0` · 勇敢 `10.0` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 意识碎片（fallen_empire_hive_mind） · （Shattered Fragment） | 失落蜂巢帝国(意识碎片；权重`100`) | 侵略 `0.5` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 重铸之剑（awakened_fallen_empire_hive_mind_war） · （Reforged Sword） | 觉醒蜂巢+`远古战争记忆`(重铸之剑；权重`100`) | 侵略 `10.0` · 勇敢 `10.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 重铸之犁（awakened_fallen_empire_hive_mind_growth） · （Reforged Plow） | 觉醒蜂巢+`远古增长记忆`(重铸之犁；权重`100`) | 侵略 `10.0` · 勇敢 `1.1` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 重铸之鞭（awakened_fallen_empire_hive_mind_control） · （Reforged Whip） | 觉醒蜂巢+`远古掌控记忆`(重铸之鞭；权重`100`) | 侵略 `1.0` · 勇敢 `2.0` · 战勇 `1.25` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 割裂的族裔（pre_ftl_splintered） · （Splintered Species） | 前超光速文明国家类型 `primitive`(权重`100`) | 侵略 `1.0` · 勇敢 `1.0` · 战勇 `1.0` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 镜像帝国（mirrored_empire_spiritualist） · （Mirror Empire） | 《星界》镜像帝国(极端唯心；权重`101`) | 侵略 `1.5` · 勇敢 `0.0` · 战勇 `0.0` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 镜像帝国（mirrored_empire_xenophobe） · （Mirror Empire） | 《星界》镜像帝国(极端排外；权重`101`) | 侵略 `2.0` · 勇敢 `0.0` · 战勇 `0.0` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 镜像帝国（mirrored_empire_default） · （Mirror Empire） | 《星界》镜像帝国(通用默认；权重`100`) | 侵略 `0.0` · 勇敢 `0.0` · 战勇 `0.0` · 军费 `1.0` · 殖民 `1.0` | 无固定偏好 · 默认配比 |
+| 谐和荒野（benevolent_wilderness） · （Harmonic Wilderness） | 《生体荒野》帝国且非`噬杀蜂群`(权重`1000`) | 侵略 `0.5` · 勇敢 `1.25` · 战勇 `1.0` · 军费 `1.0` · 殖民 `2.0` | 动能武器 · 甲 `0.2` / 盾 `0.4` / 船体 `0.4` |
+| 狂乱荒野（rampant_wilderness） · （Rampant Wilderness） | 《生体荒野》帝国+`噬杀蜂群`国策(权重`1000`) | 侵略 `3.0` · 勇敢 `1.1` · 战勇 `1.25` · 军费 `1.2` · 殖民 `1.2` | 导弹／爆炸 · 甲 `0.2` / 盾 `0.2` / 船体 `0.6` |
+
+#### 2. 全 52 套 AI 性格外交条约接受度、高级开局率与行动倾向表
+
+| AI 性格官方名与脚本 ID | 核心同盟／安全条约接受度 | 经济科研条约与贸易／忠诚系数 | 行为标签与高级开局率 |
+| --- | --- | --- | --- |
+| 荣耀战士（honorbound_warriors） | 联邦 `0` · 互不侵犯 `-100` · 防御 `+20` | 商业 `-20` · 科研 `0` · 移民 `0` · 贸易 `0.7` · 忠诚 `1.0` | 征服、附庸、启蒙、抗天灾 · 高级开局 `75%` |
+| 狂热传教士（evangelising_zealots） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `-20` · 科研 `-20` · 移民 `0` · 贸易 `0.75` · 忠诚 `1.0` | 征服、奴役、抗天灾 · 高级开局 `50%` |
+| 博学探险家（erudite_explorers） | 联邦 `0` · 互不侵犯 `+5` · 防御 `+5` | 商业 `+10` · 科研 `+50` · 移民 `0` · 贸易 `0.9` · 忠诚 `2.0` | 征服、附庸、启蒙、渗透、抗天灾 · 高级开局 `25%` |
+| 灵体探求者（spiritual_seekers） | 联邦 `0` · 互不侵犯 `+20` · 防御 `+10` | 商业 `+10` · 科研 `+10` · 移民 `+20` · 贸易 `0.9` · 忠诚 `1.0` | 解放、启蒙、渗透、抗天灾 · 高级开局 `10%` |
+| 冷酷资本大亨（ruthless_capitalists） | 联邦 `0` · 互不侵犯 `-10` · 防御 `0` | 商业 `+20` · 科研 `+10` · 移民 `0` · 贸易 `1.0` · 忠诚 `0.5` | 征服、附庸、奴役、渗透、抗天灾 · 高级开局 `25%` |
+| 和平贸易者（peaceful_traders） | 联邦 `0` · 互不侵犯 `+20` · 防御 `0` | 商业 `+20` · 科研 `+10` · 移民 `+20` · 贸易 `1.0` · 忠诚 `1.0` | 解放、启蒙、抗天灾 · 高级开局 `10%` |
+| 霸权帝国主义者（hegemonic_imperialists） | 联邦 `0` · 互不侵犯 `-10` · 防御 `+10` | 商业 `-10` · 科研 `-10` · 移民 `-50` · 贸易 `0.8` · 忠诚 `1.0` | 征服、附庸、奴役、抗天灾 · 高级开局 `50%` |
+| 奴隶暴君（slaving_despots） | 联邦 `0` · 互不侵犯 `-20` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `-100` · 贸易 `0.8` · 忠诚 `0.25` | 征服、附庸、奴役、抗天灾 · 高级开局 `50%` |
+| 颓败等级制度（decadent_hierarchy） | 联邦 `0` · 互不侵犯 `+20` · 防御 `-10` | 商业 `0` · 科研 `0` · 移民 `-100` · 贸易 `0.9` · 忠诚 `0.5` | 奴役、渗透、抗天灾 · 高级开局 `10%` |
+| 民主十字军（democratic_crusaders） | 联邦 `0` · 互不侵犯 `0` · 防御 `+20` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.9` · 忠诚 `2.0` | 征服、解放、启蒙、渗透、抗天灾 · 高级开局 `50%` |
+| 和谐集体主义者（harmonious_hierarchy） | 联邦 `0` · 互不侵犯 `+20` · 防御 `0` | 商业 `+10` · 科研 `+10` · 移民 `-10` · 贸易 `0.9` · 忠诚 `2.0` | 启蒙、渗透、抗天灾 · 高级开局 `10%` |
+| 联邦组建者（federation_builders） | 联邦 `0` · 互不侵犯 `+25` · 防御 `+25` | 商业 `+15` · 科研 `+15` · 移民 `+10` · 贸易 `0.95` · 忠诚 `2.0` | 解放、启蒙、抗天灾 · 高级开局 `25%` |
+| 排外孤立主义（xenophobic_isolationists） | 联邦 `0` · 互不侵犯 `+20` · 防御 `-20` | 商业 `-20` · 科研 `-20` · 移民 `-100` · 贸易 `0.5` · 忠诚 `0.25` | 孤立、抗天灾 · 高级开局 `10%` |
+| 种族洁癖（fanatic_purifiers） | 联邦 `-1000` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `-1000` · 贸易 `0.5` · 忠诚 `0.25` | 征服、奴役、净化、袭中立 · 高级开局 `100%` |
+| 蜂巢思维（hive_mind） | 联邦 `0` · 互不侵犯 `-10` · 防御 `-10` | 商业 `0` · 科研 `0` · 移民 `-100` · 贸易 `0.7` · 忠诚 `1.0` | 征服、奴役、抗天灾 · 高级开局 `75%` |
+| 噬杀蜂群（devouring_swarm） | 联邦 `-1000` · 互不侵犯 `-1000` · 防御 `-1000` | 商业 `-1000` · 科研 `-1000` · 移民 `-1000` · 贸易 `0.0` · 忠诚 `0.25` | 征服、净化、袭中立 · 高级开局 `100%` |
+| 迁徙族群（migrating_flock） | 联邦 `0` · 互不侵犯 `+20` · 防御 `0` | 商业 `+20` · 科研 `+20` · 移民 `+100` · 贸易 `1.1` · 忠诚 `0.5` | 启蒙、渗透、抗天灾 · 高级开局 `10%` |
+| 金属脑袋（metalhead） | 联邦 `-1000` · 互不侵犯 `-1000` · 防御 `-1000` | 商业 `-1000` · 科研 `-1000` · 移民 `-1000` · 贸易 `0.0` · 忠诚 `1.0` | 征服、净化、袭中立 · 高级开局 `100%` |
+| 机械智能（machine_intelligence） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.8` · 忠诚 `1.0` | 征服、奴役、渗透、抗天灾 · 高级开局 `50%` |
+| 同化斗士（assimilators） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 征服、抗天灾 · 高级开局 `100%` |
+| 铁心灭绝者（exterminators） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `1.0` · 忠诚 `0.25` | 征服、净化、袭中立 · 高级开局 `100%` |
+| 失控机仆（servitors） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.9` · 忠诚 `2.0` | 征服、附庸、启蒙、渗透、抗天灾 · 高级开局 `25%` |
+| 激进示好者（fanatic_befrienders） | 联邦 `0` · 互不侵犯 `+50` · 防御 `+50` | 商业 `+50` · 科研 `+50` · 移民 `+50` · 贸易 `1.0` · 忠诚 `2.0` | 征服、附庸、启蒙、渗透、抗天灾 · 高级开局 `25%` |
+| 天灾使徒（became_the_crisis） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `0.25` | 征服、附庸、净化、袭中立 · 高级开局 `100%` |
+| 泛星系防卫军（galactic_defense_force） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `1.0` · 忠诚 `1.0` | 抗天灾、领袖抗灾 · 高级开局 `默认` |
+| 乌托邦传教士（utopian_missionaries） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `-20` · 科研 `-20` · 移民 `0` · 贸易 `0.75` · 忠诚 `1.5` | 征服、附庸、启蒙、抗天灾 · 高级开局 `50%` |
+| 天朝上国（imperial_origin_overlord_ai） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.25` · 忠诚 `0.5` | 抗天灾 · 高级开局 `默认` |
+| 协作多重体（hive_mind_friend） | 联邦 `+70` · 互不侵犯 `+15` · 防御 `+15` | 商业 `0` · 科研 `+10` · 移民 `-100` · 贸易 `0.95` · 忠诚 `1.0` | 解放、奴役、渗透、抗天灾 · 高级开局 `25%` |
+| 仁善企业（decadent_capitalists） | 联邦 `0` · 互不侵犯 `+20` · 防御 `-10` | 商业 `+50` · 科研 `+10` · 移民 `+10` · 贸易 `0.75` · 忠诚 `0.5` | 附庸、奴役、启蒙、渗透、抗天灾 · 高级开局 `25%` |
+| 炽焰毁灭者（scorching_infernals） | 联邦 `-1000` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `-1000` · 贸易 `0.25` · 忠诚 `0.25` | 征服、奴役、净化、袭中立 · 高级开局 `100%` |
+| 热力帝国（hyperthermia_empire） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `0.25` | 征服、附庸 · 高级开局 `100%` |
+| 圣地守护者（fallen_empire_spiritualist） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.33` · 忠诚 `1.0` | 护圣地、孤立 · 高级开局 `默认` |
+| 知识管理者（fallen_empire_materialist） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 被动/常规 · 高级开局 `默认` |
+| 军事孤立者（fallen_empire_xenophobe） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.0` · 忠诚 `1.0` | 奴役、净边境、孤立 · 高级开局 `默认` |
+| 神秘观察者（fallen_empire_xenophile） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 解放 · 高级开局 `默认` |
+| 教义执行者（awakened_fallen_empire_spiritualist） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.33` · 忠诚 `1.0` | 征服、渗透 · 高级开局 `默认` |
+| 警觉调整者（awakened_fallen_empire_materialist） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 征服、附庸、抗天灾、领袖抗灾 · 高级开局 `默认` |
+| 沙文复兴者（awakened_fallen_empire_xenophobe） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.0` · 忠诚 `1.0` | 征服、奴役、孤立 · 高级开局 `默认` |
+| 仁慈干涉者（awakened_fallen_empire_xenophile） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 附庸、启蒙、抗天灾、领袖抗灾 · 高级开局 `默认` |
+| 上古看护者（fallen_empire_machine） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 净化 · 高级开局 `默认` |
+
+#### 2. 全 52 套 AI 性格外交条约接受度、高级开局率与行动倾向表（续表 2：第 41–52 项／共 52 项）
+
+| AI 性格官方名与脚本 ID | 核心同盟／安全条约接受度 | 经济科研条约与贸易／忠诚系数 | 行为标签与高级开局率 |
+| --- | --- | --- | --- |
+| 星际监护者（awakened_fallen_empire_machine） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 净化、抗天灾、领袖抗灾、监护 · 高级开局 `默认` |
+| 屠戮机器（berserk_fallen_empire_machine） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.0` · 忠诚 `1.0` | 净化、狂暴 · 高级开局 `默认` |
+| 意识碎片（fallen_empire_hive_mind） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 被动/常规 · 高级开局 `默认` |
+| 重铸之剑（awakened_fallen_empire_hive_mind_war） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.0` · 忠诚 `1.0` | 征服、渗透、孤立、领袖抗灾、抗天灾 · 高级开局 `默认` |
+| 重铸之犁（awakened_fallen_empire_hive_mind_growth） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.0` · 忠诚 `1.0` | 征服、净化、袭中立 · 高级开局 `默认` |
+| 重铸之鞭（awakened_fallen_empire_hive_mind_control） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.33` · 忠诚 `1.0` | 征服、附庸、奴役、渗透、抗天灾 · 高级开局 `默认` |
+| 割裂的族裔（pre_ftl_splintered） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `1.0` · 忠诚 `1.0` | 被动/常规 · 高级开局 `默认` |
+| 镜像帝国（mirrored_empire_spiritualist） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.33` · 忠诚 `1.0` | 孤立 · 高级开局 `默认` |
+| 镜像帝国（mirrored_empire_xenophobe） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.0` · 忠诚 `1.0` | 孤立 · 高级开局 `默认` |
+| 镜像帝国（mirrored_empire_default） | 联邦 `0` · 互不侵犯 `0` · 防御 `0` | 商业 `0` · 科研 `0` · 移民 `0` · 贸易 `0.5` · 忠诚 `1.0` | 孤立 · 高级开局 `默认` |
+| 谐和荒野（benevolent_wilderness） | 联邦 `+70` · 互不侵犯 `+15` · 防御 `+15` | 商业 `0` · 科研 `+10` · 移民 `-100` · 贸易 `0.95` · 忠诚 `1.0` | 解放、奴役、渗透、抗天灾 · 高级开局 `0%` |
+| 狂乱荒野（rampant_wilderness） | 联邦 `-1000` · 互不侵犯 `-1000` · 防御 `-1000` | 商业 `-1000` · 科研 `-1000` · 移民 `-1000` · 贸易 `0.0` · 忠诚 `0.25` | 征服、净化、袭中立 · 高级开局 `100%` |
+
+#### 3. 与自定义高难强敌模板（`meta/02_custom_boss_ai_templates.md`（见 [04.12 · 高难强敌 AI 预设](<#04.12 · 自定义高难强敌 AI 底层推论与 9 套合法预设模板>)））的锁人格联动技巧
+
+- **精确锁死 `金属脑袋`（`metalhead`）**：常规生物须严守 `军国(1)+唯物(1)+排外(1)` 且物种带 `勤勉 + 强壮/非常强壮`；`v4.6.1` 个体机械则可带 `战争机器`（`0` 点）+ `动力钻头`（`+2`）直接触发 `10.0` 侵略/勇敢/战勇与 `100%` 高级开局。
+- **用 `+1000` 国策权重防歪性格**：非灭绝强敌携带 `尚武文化` / `战争贩子` 可锁死 `荣耀战士`（战勇 `2.0`、`75%` 高级开局）；携带 `野蛮掠夺者` 可锁死 `霸权帝国主义者`；《地狱物种包》带 `炙热星球先驱` / `纵火本能` 锁死 `炽焰毁灭者`（权重 `1000`，同轴心可互相结盟）。
+- **[终局天灾](<#04.10 · 全四大天灾、失落与觉醒帝国实战打法与反制配装>)性格跳变**：一旦 AI 点出 `星海天罚`、`星系热症` 或二阶 `银河天命`，其权重直接跳至 **`10000`** 并覆盖原有性格（分别转为 `天灾使徒`、`热力帝国`、`乌托邦传教士`），详细捏人卡直接参考 `meta/02_custom_boss_ai_templates.md`（详见 [04 · 主流流派构筑、运营与环境评价](<#04 · 主流流派构筑、运营与环境评价>)）。
+
+---
+
+### 四、全 54 个官方预设帝国速查表
+
+> **说明**：v4.6.1 实装数据 共收录 `54` 条官方预设帝国定义，其中含 `6` 组因不同 DLC 组合（如《The Machine Age》或人类双版本）并存的变体条目（`humans1`/`humans1_1`、`humans2`/`humans2_1`、`zrobots`/`zrobots_machine_age`、`tebrid`/`tebrid_machine_age`、`custodianship`/`custodianship_machine_age`、`xt489`/`xt489_machine_age`）。人类预设帝国不会完全随机刷出，而是通过选用联动生成（如选 `地球联合国` 必伴生 `人类联邦` 或 `20%` 改为 `刚德森研究学会`，并有 `50%` 伴生 `忒伊亚保护者联邦`）。
+
+| 预设帝国官方名与脚本 ID | 政体与起源 | 思潮与国民理念组合 | 母星类型与星系名称 |
+| --- | --- | --- | --- |
+| 地球联合国（humans1） · （United Nations of Earth） | 民主制 · 起源：`繁荣一统` | 思潮：亲外主义 + 极端平等主义 ｜ 国策：自由灯塔 + 理想本心 | 陆地星球（地球 / 太阳） |
+| 人类联邦（humans2） · （Commonwealth of Man） | 独裁制 · 起源：`失落行星` | 思潮：排外主义 + 极端军国主义 ｜ 国策：国民主义热忱 + 卓越海军 | 陆地星球（联合 / 天津四） |
+| 地球联合国（humans1_1） · （United Nations of Earth） | 民主制 · 起源：`繁荣一统` | 思潮：亲外主义 + 极端平等主义 ｜ 国策：自由灯塔 + 理想本心 | 陆地星球（地球 / 太阳） |
+| 人类联邦（humans2_1） · （Commonwealth of Man） | 独裁制 · 起源：`失落行星` | 思潮：排外主义 + 极端军国主义 ｜ 国策：国民主义热忱 + 卓越海军 | 陆地星球（联合 / 天津四） |
+| 刚德森研究学会（humans3） · （Gundersen Research Society） | 帝制 · 起源：`失落行星` | 思潮：威权主义 + 亲外主义 + 唯物主义 ｜ 国策：哲人王 + 寻星者 | 方舟（风信子 / 维拉X-1） |
+| 忒伊亚保护者联邦（lithoid_humans） · （Federated Theian Preservers） | 寡头制 · 起源：`降世灾星` | 思潮：和平主义 + 极端唯物主义 ｜ 国策：矿业公会 + 精英政治 | 沙漠星球（忒伊亚 / 天大将军六） |
+| 盖伊娅之花（plantoid_humans） · （Blooms of Gaea） | 民主制 · 起源：`硕果协作` | 思潮：和平主义 + 极端平等主义 ｜ 国策：环保主义者 + 催化加工 | 热带星球（盖伊娅 / 太阳） |
+| 扎匹尔主权阵线（warmongers） · （Zharpir Sovereign Array） | 独裁制 · 起源：`黄金世代` | 思潮：排外主义 + 极端军国主义 ｜ 国策：战争贩子 + 卓越海军 | 草原星球（乌帕萨斯 / 维鲁斯） |
+| 加拉马里开放联盟（open_stars） · （Galmari Welcoming Union） | 民主制 · 起源：`包容并蓄` | 思潮：平等主义 + 极端亲外主义 ｜ 国策：开放星海主权 + 议会制度 + 精英政治 | 陆地星球（霍茨·毕拉克斯 / 波尔·佳里斯） |
+| 皮拉格图尔行星锻造者（pyrragthul） · （Pyrrag'Thul Planet Forgers） | 帝制 · 起源：`红巨星` | 思潮：威权主义 + 极端唯物主义 ｜ 国策：电能合成 + 行星锻造者 | 火山星球（恩布隆 / 恩布拉拉） |
+| 乞利丹监护国（mindwardens） · （Krijdex Wardenship） | 寡头制 · 起源：`灵督` | 思潮：威权主义 + 军国主义 + 唯物主义 ｜ 国策：实验审判 + 警察国度 | 热带星球（朵伊豪姆 / 勒博瑞恩） |
+| 诺尔姆神谕国（tankbound） · （Oracularity of Noerm） | 民主制 · 起源：`繁荣一统` | 思潮：亲外主义 + 和平主义 + 唯心主义 ｜ 国策：迷信者 + 罐中之体 | 沙漠星球（诺尔姆 / 厄尔丰） |
+| 约迩伏开采领（zrobots） · （Yorphian Extractorate） | 机械智能 · 起源：`虚境铸就` | 思潮：格式塔意识 ｜ 国策：能量汲取机 + 超负荷工厂 | 极地星球（约迩菲亚 / 葛魔祀） |
+| 约迩伏开采领（zrobots_machine_age） · （Yorphian Extractorate） | 机械智能 · 起源：`虚境铸就` | 思潮：格式塔意识 ｜ 国策：能量汲取机 + 超负荷工厂 | 极地星球（约迩菲亚 / 葛魔祀） |
+| 花锻忒尔隆之野葶（zhardmehka） · （Bloomwrought Wildscape of Tellon） | 蜂巢思维 · 起源：`生体荒野` | 思潮：格式塔意识 ｜ 国策：空天适应 + 天然神经网络 | 热带星球（忒尔隆 / 塔特拉） |
+| 詹因自治领（djunnetic） · （Djunnetic Dominion） | 帝制 · 起源：`演化猎手` | 思潮：威权主义 + 排外主义 + 唯心主义 ｜ 国策：众源创新 + 哲人王 | 海洋星球（福尔斯 / 博阿斯·辛德） |
+| 奥维隆公会（oviron_lodge） · （Oviron Lodge） | 寡头制 · 起源：`寻宝猎人` | 思潮：威权主义 + 极端唯物主义 ｜ 国策：星系策展人 + 矿业公会 | 高山星球（阿拉图斯 / 阿科忒雷亚） |
+| 格拉帕克斯荒原潜兵（graparx_trophy_hunters） · （Graparx Primal Stalkers） | 寡头制 · 起源：`野性呼唤` | 思潮：排外主义 + 极端军国主义 ｜ 国策：万兽之王 + 公民兵役 | 热带星球（西弗兰 / 阳丝夫然） |
+| 雅顿安激进派（yatunan_radicals） · （Yatunan Radicals） | 寡头制 · 起源：`追风者` | 思潮：亲外主义 + 军国主义 + 唯心主义 ｜ 国策：星际气象研究 + 风暴热忱 | 海洋星球（雅顿尼亚 / 科恩·塔尔·莫） |
+| 巴席德里斯义体圣教会（basidrix_cyber_ecclesia） · （Basidrix Cyber Ecclesia） | 寡头制 · 起源：`义体信条` | 思潮：极端唯心主义 + 排外主义 ｜ 国策：崇高圣职 + 面具帝国 | 干旱星球（那瑞迪西斯 / 巴索卢克斯） |
+| 拉瑟坦科技守护领（lacertan_techno_protectorate） · （Lacertan Techno-Protectorate） | 民主制 · 起源：`合成繁衍` | 思潮：亲外主义 + 和平主义 + 唯物主义 ｜ 国策：技术治国 + 自由庇护所 | 热带星球（拉瑟蒂斯 / 拉瑟坦之光） |
+| 日建提升者（free_sunbuilt_uplifters） · （Sunbuilt Uplifters） | 帝制 · 起源：`繁荣一统` | 思潮：极端唯心主义 + 亲外主义 ｜ 国策：创世向导 + 实用建筑 | 沙漠星球（卢克索里亚 / 卡纳科尔） |
+| 瑟特兰圣约国（certeran_covenant） · （Certeran Covenant） | 民主制 · 起源：`裂隙当空` | 思潮：亲外主义 + 极端唯心主义 ｜ 国策：维度崇拜 + 飞升主义 | 高山星球（瑟特兰 / 芮尼） |
+| 尼尔守护者（guardianship_of_nyrr） · （Guardianship of Nyrr） | 帝制 · 起源：`繁荣一统` | 思潮：威权主义 + 极端军国主义 ｜ 国策：主权监护 + 尚武文化 | 沙漠星球（尼拉 / 尼拉斯特） |
+| 罗鹏抵抗组织（resistance） · （Roccan Resistance） | 民主制 · 起源：`血债血偿` | 思潮：极端平等主义 + 军国主义 ｜ 国策：国民主义热忱 + 公民兵役 | 干旱星球（诺格 / 诺格之炎） |
+| 自由民降临国（broken_shackles） · （Free Peoples of the Fall） | 民主制 · 起源：`粉碎的枷锁` | 思潮：平等主义 + 极端亲外主义 ｜ 国策：自由灯塔 + 自由庇护所 | 陆地星球（自由降地 / 伊卡祖里） |
+| 戈提坎同盟（gorthikan） · （Gorthikan Alliance） | 民主制 · 起源：`强夺天工` | 思潮：极端平等主义 + 唯物主义 ｜ 国策：拾荒者 + 诱变水疗中心 | 高山星球（戈西霍德 / 无望灯盏） |
+| 旋桌骑士高阶领主国（knights） · （Rototavuul High Suzerainty） | 帝制 · 起源：`毒圣骑士` | 思潮：威权主义 + 军国主义 + 唯心主义 ｜ 国策：封建社会 + 贵族精英 | 沙漠星球（剑栏 / 卡美洛） |
+| 萨提雷尔之赐（sathyrel） · （Sathyrelian Bliss） | 独裁制 · 起源：`海洋天堂` | 思潮：排外主义 + 极端和平主义 ｜ 国策：渔夫 + 环保主义者 | 海洋星球（河涧地 / 罗尔纳尔） |
+| 法莎提吸收者（pasharti） · （Pasharti Absorbers） | 独裁制 · 起源：`食尸文化` | 思潮：极端排外主义 + 军国主义 ｜ 国策：逝者军势 + 面具帝国 | 苔原星球（塔拉隆 / 阿卡纳） |
+| 阿韦邦守护者（khennet） · （Keepers of Ave'brenn） | 帝制 · 起源：`繁荣一统` | 思潮：和平主义 + 极端唯心主义 ｜ 国策：哲人王 + 环保主义者 | 干旱星球（阿韦邦 / 巴拉 洛汗） |
+| 齐里克合作社（kilik） · （Kilik Cooperative） | 民主制 · 起源：`繁荣一统` | 思潮：极端平等主义 + 唯物主义 ｜ 国策：同甘共苦 + 实用建筑 | 热带星球（不碎之集 / 原初之颂） |
+| 奥比斯客户协同社（orbis） · （Orbis Customer Synergies） | 企业政府 · 起源：`繁荣一统` | 思潮：威权主义 + 亲外主义 + 唯物主义 ｜ 国策：品牌忠诚 + 传媒集团 | 海洋星球（塞拉菲斯主星 / 塞拉菲斯） |
+| 齐诺尔联合集团（chinorr） · （Chinorr Combine） | 企业政府 · 起源：`繁荣一统` | 思潮：军国主义 + 极端唯物主义 ｜ 国策：民营勘探者 + 恶性竞争 | 干旱星球（齐克拉 / 齐克娜） |
+| 哈兹布赞联合会（hazbuzan） · （Hazbuzan Syndicate） | 企业政府 · 起源：`繁荣一统` | 思潮：极端军国主义 + 唯心主义 ｜ 国策：罪犯世家 + 特许经营 | 草原星球（祖马卡星 / 布布兹诺） |
+| 沃尔科技独裁国（voor） · （Voor Technocracy） | 独裁制 · 起源：`繁荣一统` | 思潮：威权主义 + 极端唯物主义 ｜ 国策：技术治国 + 环保主义者 | 极地星球（严冬星 / 侵蚀星系） |
+| 泰伯尔同族体（tebrid） · （Tebrid Homolog） | 机械智能 · 起源：`繁荣一统` | 思潮：格式塔意识 ｜ 国策：同化斗士 + 静态研究分析 | 海洋星球（泰伯尔星 / 泰伯隆） |
+| 地球监护者（custodianship） · （Earth Custodianship） | 机械智能 · 起源：`繁荣一统` | 思潮：格式塔意识 ｜ 国策：失控机仆 + 模块化功能 | 陆地星球（地球 / 太阳） |
+| XT-489灭绝单位（xt489） · （XT-489 Eliminator） | 机械智能 · 起源：`繁荣一统` | 思潮：格式塔意识 ｜ 国策：铁心灭绝者 + 战争机器 | 沙漠星球（XT-489.00 / 系.XT-489） |
+| 泰伯尔同族体（tebrid_machine_age） · （Tebrid Homolog） | 机械智能 · 起源：`繁荣一统` | 思潮：格式塔意识 ｜ 国策：同化斗士 + 静态研究分析 | 海洋星球（泰伯尔星 / 泰伯隆） |
+
+#### 四、全 54 个官方预设帝国速查表（续表 2：第 41–54 项／共 54 项）
+
+| 预设帝国官方名与脚本 ID | 政体与起源 | 思潮与国民理念组合 | 母星类型与星系名称 |
+| --- | --- | --- | --- |
+| 地球监护者（custodianship_machine_age） · （Earth Custodianship） | 机械智能 · 起源：`繁荣一统` | 思潮：格式塔意识 ｜ 国策：失控机仆 + 模块化功能 | 陆地星球（地球 / 太阳） |
+| XT-489灭绝单位（xt489_machine_age） · （XT-489 Eliminator） | 机械智能 · 起源：`繁荣一统` | 思潮：格式塔意识 ｜ 国策：铁心灭绝者 + 战争机器 | 沙漠星球（XT-489.00 / 系.XT-489） |
+| 泽尼德宗主国（xanid） · （Xanid Suzerainty） | 独裁制 · 起源：`协同进化` | 思潮：极端威权主义 + 排外主义 ｜ 国策：徭役制 + 面具帝国 | 干旱星球（泽尼斯 / 迪尔-泽尼） |
+| 洛克机械师工会（lokken） · （Lokken Mechanists） | 民主制 · 起源：`机械师` | 思潮：平等主义 + 极端唯物主义 ｜ 国策：技术治国 + 精英政治 | 干旱星球（洛库尔 / 达尔-洛库尔） |
+| 伊科斯'伊达集合体（ixidar） · （Ix'Idar Star Collective） | 蜂巢思维 · 起源：`繁荣一统` | 思潮：格式塔意识 ｜ 国策：天然神经网络 + 集中知识 | 极地星球（伊克斯'阿斯拉克 / 阿斯拉克） |
+| 冒维尔守护者（maweer） · （Maweer Caretakers） | 独裁制 · 起源：`繁荣一统` | 思潮：排外主义 + 极端和平主义 ｜ 国策：田园绽放 + 田园牧歌 | 热带星球（郁郁庭院 / 冒维尔） |
+| 奇恩帝国（tzynn） · （Tzynn Empire） | 帝制 · 起源：`繁荣一统` | 思潮：威权主义 + 极端军国主义 ｜ 国策：警察国度 + 奴贩公会 | 沙漠星球（奇恩尼亚 / 萨尔'奇恩） |
+| 勇达里姆王国（yondar） · （Kingdom of Yondarim） | 帝制 · 起源：`繁荣一统` | 思潮：威权主义 + 极端唯心主义 ｜ 国策：帝国信仰 + 贵族精英 | 高山星球（勇达里姆 / 勇达） |
+| 伊菲雷西联合舰队（iferyx） · （Iferyx Amalgamated Fleets） | 寡头制 · 起源：`繁荣一统` | 思潮：平等主义 + 唯心主义 + 和平主义 ｜ 国策：企业国度 + 影子内阁 | 苔原星球（伊菲雷西亚 / 伊菲雷斯） |
+| 格莱博赛基金会（glebsig） · （Glebsig Foundation） | 寡头制 · 起源：`繁荣一统` | 思潮：极端亲外主义 + 唯心主义 ｜ 国策：崇高圣职 + 高效吏治 | 高山星球（拉德纳 / 拉德纳威格） |
+| 杰赫特玛主权国（jehetma） · （Jehetma Dominion） | 独裁制 · 起源：`繁荣一统` | 思潮：威权主义 + 极端和平主义 ｜ 国策：环保主义者 + 哲人王 | 苔原星球（杰赫特主星 / 杰赫特） |
+| 塞可达瑞联邦（scyldari） · （Scyldari Confederacy） | 民主制 · 起源：`繁荣一统` | 思潮：唯心主义 + 和平主义 + 亲外主义 ｜ 国策：环保主义者 + 自由庇护所 | 海洋星球（塞可达瑞亚 / 塞可冬） |
+| 科尔-阿赞共和国（kel_azaan） · （Kel-Azaan Republic） | 寡头制 · 起源：`繁荣一统` | 思潮：平等主义 + 极端军国主义 ｜ 国策：尚武文化 + 公民兵役 | 草原星球（阿扎克 / 科尔-阿扎克） |
+| 布洛葛合众国（blorg） · （Blorg Commonality） | 寡头制 · 起源：`繁荣一统` | 思潮：极端亲外主义 + 军国主义 ｜ 国策：自由庇护所 + 卓越海军 | 热带星球（布洛葛 / 布洛葛） |
+
+---
+
+#### Wiki 补遗：探索概率、观测产出与 AI 性格 `v4.6.1` 交叉校勘
+
+> 依据 Stellaris Wiki `Exploration`、`Discovery`、`Anomalies`、`First_Contact`、`Pre-FTL_species`、`AI_personalities` 与 `Preset_empires` 页面，对照v4.6.1 实装说明补遗如下：
+
+| 核验条目 | Wiki 页面描述 | 本地 `v4.6.1` 源码实测 | 校勘与实战结论 |
+| --- | --- | --- | --- |
+| **异常保底递增率差异** | Wiki `Exploration` 页仍写失败后每次 `+0.5%`，同站 `Discovery` 页写 `+0.25%` | 实装 `ANOMALY_SPAWN_CHANCE_INCREMENT = 0.0025`（即 **`+0.25%`**） | 以 `0.25%` 为准（未出异常第 10 次涨至 `7.5%`） |
+| **前超光速`主动观测`科技产出** | Wiki `Pre-FTL_species` 页标注`开发法案`决议下提供 `+6` 物理/工程 | 实装基础为 **`+5` 物理 / `+5` 工程**（仅叠加`先进异星研究`后再 `+3/+3`） | 按 `v4.6.1` 实装 `5+3` 分档计入 |
+| （4.6） 新增 AI 性格与预设帝国** | Wiki `AI_personalities` 已标注 `4.6` 但部分新条目（如 `炽焰毁灭者`、`热力帝国`、`失落/觉醒蜂巢`）行为细节简略 | 本地 完整实装 `52` 套性格及 `10000` 权重的天灾覆盖逻辑；`prescripted_countries/` 含 `54` 项（含《Willpower》《Infernals》《Nomads》新预设） | 本章已全量收录 `52` 性格与 `54` 预设帝国 |
+| **首次接触影响与 AI 滞后机制** | Wiki 说明玩家可抢先手，但未注明 AI 具体周期常数 | 实装玩家 `80` 天/轮 vs AI `110` 天/轮 | 前中期切记给未知接触稳定指派特使抢占先手影响力 |
+
+---
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[09 · 标本风暴地貌谍报](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>) ｜ 上一章：[09.4 · 谍报行动与隐形反潜](<#09.4 · 谍报行动、线人资产与隐形反潜全图鉴>) ｜ 下一章：[09.6 · 38 类恒星系修正](<#09.6 · 全 38 类恒星系与环境战局修正表>)
+
+{{||群星知识库/页脚反向链接}}

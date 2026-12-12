@@ -1,0 +1,60 @@
+caption: 12.4 · 帝国焦点保底科技
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 12_全实体数值计算明细_科技陆战与AI性格参数_v4.6.1.md
+stellaris-anchor: 12_empire_focus
+stellaris-kind: chapter
+stellaris-order: 12.4
+stellaris-version: 4.6.1
+stellaris-vol: 12
+tags: [[12 · 全实体数值计算明细：科技、陆战与AI性格参数]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 12.4 · 4.x 帝国焦点保底科技解锁矩阵
+type: text/markdown
+
+> **所属分卷**：[12 · 全实体数值计算明细：科技、陆战与AI性格参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/12_全实体数值计算明细_科技陆战与AI性格参数_v4.6.1.md`（第 `4/5` 章，原节标题：四、4.x 帝国焦点（Empire Focus）保底科技解锁矩阵）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[12 · 科技陆战AI参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ 上一章：[12.3 · 52 AI 性格参数矩阵](<#12.3 · 全 52 套 AI 性格底层参数矩阵>) ｜ 下一章：[12.5 · 72 项外交接受度表](<#12.5 · 全 72 项外交行动基础接受度与前置条件表>)
+
+## 四、4.x 帝国焦点（Empire Focus）保底科技解锁矩阵
+
+### 全 30 项帝国焦点奖励与保底科技表（共 30 项）
+
+| 焦点里程碑（ID） | 路线类别 | 点数花费·左右分支 | 必出保底研究选项（Tech） | 附加效果 |
+| --- | --- | --- | --- | --- |
+| 征服焦点 1级（conquest_rewards_1） | conquest | 费45｜right | 学说：舰队支援（tech_doctrine_navy_size_1） | 仅解锁选项 |
+| 征服焦点 2级（conquest_rewards_2） | conquest | 费60｜left | 特种作战计算机（tech_combat_computers_1） | 仅解锁选项 |
+| 征服焦点 3级（conquest_rewards_3） | conquest | 费75｜right | 学说：太空战斗（tech_doctrine_fleet_size_1） | 仅解锁选项 |
+| 征服焦点 4级（conquest_rewards_4） | conquest | 费90｜left | 驱逐舰（tech_destroyers）；改进织蛛孵化（tech_weaver_growth_1） | 仅解锁选项 |
+| 征服焦点 5级（conquest_rewards_5） | conquest | 费105｜right | 学说：支援船队（tech_doctrine_navy_size_2） | 仅解锁选项 |
+| 征服焦点 6级（conquest_rewards_6） | conquest | 费120｜left | 学说：灵巧编队（tech_doctrine_fleet_size_2） | 仅解锁选项 |
+| 征服焦点 7级（conquest_rewards_7） | conquest | 费135｜right | 巡洋舰（tech_cruisers）；孵后（tech_harbingers） | 仅解锁选项 |
+| 征服焦点 8级（conquest_rewards_8） | conquest | 费150｜left | 拓展战斗算法（tech_combat_computers_2） | 仅解锁选项 |
+| 征服焦点 9级（conquest_rewards_9） | conquest | 费165｜right | 战列舰（tech_battleships）；刺蜂（tech_stingers） | 仅解锁选项 |
+| 征服焦点 10级（conquest_rewards_10） | conquest | 费180｜end | 存亡运动（tech_existential_campaigns） | 仅解锁选项 |
+| 发展焦点 1级（development_rewards_1） | development | 费45｜right | 社会统一（tech_planetary_unification） | 仅解锁选项 |
+| 发展焦点 2级（development_rewards_2） | development | 费60｜left | 灵活机构（tech_adaptive_bureaucracy） | 仅解锁选项 |
+| 发展焦点 3级（development_rewards_3） | development | 费75｜right | 殖民集中（tech_colonial_centralization）；联邦程序（tech_federation_code） | 仅解锁选项 |
+| 发展焦点 4级（development_rewards_4） | development | 费90｜left | 方舟建造（tech_arkship_construction）；星垒（tech_starbase_3） | 仅解锁选项 |
+| 发展焦点 5级（development_rewards_5） | development | 费105｜right | 自主代理（tech_autonomous_agents）；人工道德规范（tech_artificial_moral_codes）；异种外交（tech_xeno_diplomacy） | 仅解锁选项 |
+| 发展焦点 6级（development_rewards_6） | development | 费120｜left | 高效吏治（tech_effective_bureaucracy） | 仅解锁选项 |
+| 发展焦点 7级（development_rewards_7） | development | 费135｜right | 方舟工程（tech_arkship_tier_2）；星堡（tech_starbase_4） | 仅解锁选项 |
+| 发展焦点 8级（development_rewards_8） | development | 费150｜left | 星系管理（tech_galactic_administration）；异星关系学（tech_xeno_relations） | 仅解锁选项 |
+| 发展焦点 9级（development_rewards_9） | development | 费165｜right | 精通方舟（tech_arkship_tier_3）；擎天堡（tech_starbase_5） | 仅解锁选项 |
+| 发展焦点 10级（development_rewards_10） | development | 费180｜end | 行星再处理器（tech_arkship_planetary_refinery）；巨型结构工程（tech_mega_engineering） | 仅解锁选项 |
+| 探索焦点 1级（exploration_rewards_1） | exploration | 费45｜right | 自动探索协议（tech_automated_exploration） | 仅解锁选项 |
+| 探索焦点 2级（exploration_rewards_2） | exploration | 费60｜left | 外星材料实验室（tech_basic_science_lab_2） | 仅解锁选项 |
+| 探索焦点 3级（exploration_rewards_3） | exploration | 费75｜right | 管理型人工智能（tech_administrative_ai） | 仅解锁选项 |
+| 探索焦点 4级（exploration_rewards_4） | exploration | 费90｜left | 超空间航道突破点（tech_hyper_drive_2） | 仅解锁选项 |
+| 探索焦点 5级（exploration_rewards_5） | exploration | 费105｜right | 行星工程学（tech_planetary_engineering）；地表塑造（tech_terrestrial_sculpting） | 仅解锁选项 |
+| 探索焦点 6级（exploration_rewards_6） | exploration | 费120｜left | 自我演化逻辑（tech_self_aware_logic） | 仅解锁选项 |
+| 探索焦点 7级（exploration_rewards_7） | exploration | 费135｜right | 超空间滑流（tech_hyper_drive_3） | 仅解锁选项 |
+| 探索焦点 8级（exploration_rewards_8） | exploration | 费150｜left | 多维研究（tech_basic_science_lab_3） | 仅解锁选项 |
+| 探索焦点 9级（exploration_rewards_9） | exploration | 费165｜right | 正电子人工智能（tech_sapient_ai） | 仅解锁选项 |
+| 探索焦点 10级（exploration_rewards_10） | exploration | 费180｜end | 跃迁引擎（tech_jump_drive_1） | 仅解锁选项 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[12 · 科技陆战AI参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ 上一章：[12.3 · 52 AI 性格参数矩阵](<#12.3 · 全 52 套 AI 性格底层参数矩阵>) ｜ 下一章：[12.5 · 72 项外交接受度表](<#12.5 · 全 72 项外交行动基础接受度与前置条件表>)
+
+{{||群星知识库/页脚反向链接}}

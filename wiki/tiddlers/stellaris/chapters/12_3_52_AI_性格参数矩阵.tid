@@ -1,0 +1,89 @@
+caption: 12.3 · 52 AI 性格参数矩阵
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 12_全实体数值计算明细_科技陆战与AI性格参数_v4.6.1.md
+stellaris-anchor: 12_ai_matrix
+stellaris-kind: chapter
+stellaris-order: 12.3
+stellaris-version: 4.6.1
+stellaris-vol: 12
+tags: [[12 · 全实体数值计算明细：科技、陆战与AI性格参数]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 12.3 · 全 52 套 AI 性格底层参数矩阵
+type: text/markdown
+
+> **所属分卷**：[12 · 全实体数值计算明细：科技、陆战与AI性格参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/12_全实体数值计算明细_科技陆战与AI性格参数_v4.6.1.md`（第 `3/5` 章，原节标题：三、全 52 套 AI 性格底层参数矩阵）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[12 · 科技陆战AI参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ 上一章：[12.2 · 陆军与轰炸数值表](<#12.2 · 全 70 陆军模板与 13 轨道轰炸姿态原始数值表>) ｜ 下一章：[12.4 · 帝国焦点保底科技](<#12.4 · 4.x 帝国焦点保底科技解锁矩阵>)
+
+## 三、全 52 套 AI 性格底层参数矩阵
+
+### 全 AI 性格底层数值参数表（共 52 项）
+
+| AI 性格名称（ID） | 侵略·贸易·勇敢·战勇 | 军费·殖民·联邦·互不侵犯 | 威胁·摩擦·宣称·甲盾船配比·武器偏好 | 核心行为标签（behaviour） |
+| --- | --- | --- | --- | --- |
+| 同化斗士（assimilators） | 侵2 贸0.5 勇0.8 战勇1 | 军1.2 殖1.2 盟0 互不0 | 威0.75 摩1.25 宣2｜甲0.5/盾0.3/船0.2｜kinetic | conqueror、opportunist、dominator、robot_liberator、propagator、crisis_fighter、sneak_attacker |
+| 重铸之鞭（awakened_fallen_empire_hive_mind_control） | 侵1 贸0.33 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | conqueror、subjugator、slaver、dominator、infiltrator、multispecies、crisis_fighter |
+| 重铸之犁（awakened_fallen_empire_hive_mind_growth） | 侵10 贸0 勇1.1 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | conqueror、opportunist、purger、dominator、multispecies、attack_neutrals |
+| 重铸之剑（awakened_fallen_empire_hive_mind_war） | 侵10 贸0 勇10 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | conqueror、infiltrator、multispecies、isolationist、crisis_leader、crisis_fighter |
+| 星际监护者（awakened_fallen_empire_machine） | 侵1 贸0.5 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | purger、robot_liberator、crisis_fighter、crisis_leader、custodian、enigmatic、limited |
+| 警觉调整者（awakened_fallen_empire_materialist） | 侵1 贸0.5 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | conqueror、subjugator、opportunist、robot_exploiter、crisis_fighter、crisis_leader |
+| 教义执行者（awakened_fallen_empire_spiritualist） | 侵1.5 贸0.33 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | conqueror、infiltrator |
+| 仁慈干涉者（awakened_fallen_empire_xenophile） | 侵0.5 贸0.5 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威1 摩0 宣0｜甲0/盾0/船0｜无 | subjugator、opportunist、uplifter、crisis_fighter、crisis_leader |
+| 沙文复兴者（awakened_fallen_empire_xenophobe） | 侵2 贸0 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | conqueror、slaver、dominator、isolationist |
+| 天灾使徒（became_the_crisis） | 侵2 贸0.5 勇1 战勇2 | 军2 殖0.5 盟0 互不0 | 威0 摩0 宣0｜甲0.4/盾0.5/船0.1｜explosive | conqueror、subjugator、opportunist、purger、dominator、robot_exploiter、attack_neutrals |
+| 谐和荒野（benevolent_wilderness） | 侵0.5 贸0.95 勇1.25 战勇1 | 军1 殖2 盟70 互不15 | 威0.75 摩0.5 宣1｜甲0.2/盾0.4/船0.4｜kinetic | liberator、opportunist、slaver、displacer、infiltrator、propagator、crisis_fighter |
+| 屠戮机器（berserk_fallen_empire_machine） | 侵10 贸0 勇10 战勇0 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | purger、robot_liberator、berserker、enigmatic、limited |
+| 仁善企业（decadent_capitalists） | 侵0.25 贸0.75 勇0.25 战勇0.25 | 军0.25 殖0.5 盟0 互不20 | 威1 摩0.5 宣1.5｜甲0.2/盾0.7/船0.1｜energy | subjugator、opportunist、slaver、uplifter、infiltrator、robot_exploiter、crisis_fighter、wants_tribute、sneak_attacker |
+| 颓败等级制度（decadent_hierarchy） | 侵0.5 贸0.9 勇0.5 战勇1 | 军1.1 殖0.9 盟0 互不20 | 威1.1 摩0.75 宣1.5｜甲0.3/盾0.5/船0.2｜kinetic | opportunist、slaver、infiltrator、robot_exploiter、crisis_fighter、sneak_attacker |
+| 民主十字军（democratic_crusaders） | 侵1 贸0.9 勇1.25 战勇1 | 军1.2 殖1 盟0 互不0 | 威1.1 摩0.75 宣0.75｜甲0.5/盾0.4/船0.1｜kinetic | conqueror、liberator、uplifter、infiltrator、robot_liberator、multispecies、crisis_fighter |
+| 噬杀蜂群（devouring_swarm） | 侵3 贸0 勇1.1 战勇1.25 | 军1.2 殖1.2 盟-1000 互不-1000 | 威0 摩0 宣0｜甲0.2/盾0.4/船0.4｜strike_craft | conqueror、opportunist、purger、dominator、attack_neutrals |
+| 博学探险家（erudite_explorers） | 侵0.75 贸0.9 勇0.75 战勇1 | 军0.9 殖1 盟0 互不5 | 威1.2 摩0.5 宣1｜甲0.3/盾0.7/船0｜energy | conqueror、subjugator、opportunist、uplifter、infiltrator、robot_liberator、multispecies、crisis_fighter、sneak_attacker |
+| 狂热传教士（evangelising_zealots） | 侵1.25 贸0.75 勇1 战勇1 | 军1.1 殖1.1 盟0 互不0 | 威0.9 摩1.2 宣1.5｜甲0.5/盾0.4/船0.1｜kinetic | conqueror、opportunist、slaver、dominator、crisis_fighter |
+| 铁心灭绝者（exterminators） | 侵2 贸1 勇1 战勇1.5 | 军1.2 殖1.2 盟0 互不0 | 威0 摩0 宣0｜甲0.4/盾0.5/船0.1｜explosive | conqueror、opportunist、purger、dominator、robot_liberator、attack_neutrals |
+| 意识碎片（fallen_empire_hive_mind） | 侵0.5 贸0.5 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣10｜甲0/盾0/船0｜无 | multispecies |
+| 上古看护者（fallen_empire_machine） | 侵1 贸0.5 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | purger、robot_liberator、enigmatic |
+| 知识管理者（fallen_empire_materialist） | 侵1 贸0.5 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣10｜甲0/盾0/船0｜无 | robot_exploiter |
+| 圣地守护者（fallen_empire_spiritualist） | 侵1.5 贸0.33 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣10｜甲0/盾0/船0｜无 | holy_planets、isolationist |
+| 神秘观察者（fallen_empire_xenophile） | 侵0.5 贸0.5 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣10｜甲0/盾0/船0｜无 | liberator、multispecies |
+| 军事孤立者（fallen_empire_xenophobe） | 侵2 贸0 勇2 战勇1.25 | 军0 殖0 盟0 互不0 | 威0 摩0 宣10｜甲0/盾0/船0｜无 | slaver、demands_clear_borders、isolationist |
+| 激进示好者（fanatic_befrienders） | 侵2 贸1 勇1.5 战勇1 | 军1.2 殖1 盟0 互不50 | 威0.5 摩0 宣0.25｜甲0.4/盾0.5/船0.1｜energy | conqueror、subjugator、opportunist、uplifter、infiltrator、multispecies、crisis_fighter |
+| 种族洁癖（fanatic_purifiers） | 侵2 贸0.5 勇1 战勇1.25 | 军1.2 殖1.2 盟-1000 互不0 | 威0 摩0 宣0｜甲0.4/盾0.5/船0.1｜kinetic | conqueror、opportunist、slaver、purger、dominator、robot_exploiter、attack_neutrals |
+| 联邦组建者（federation_builders） | 侵0.75 贸0.95 勇1.25 战勇1 | 军1 殖1 盟0 互不25 | 威1.2 摩0.25 宣0.75｜甲0.3/盾0.6/船0.1｜energy | liberator、opportunist、uplifter、robot_liberator、multispecies、crisis_fighter |
+| 泛星系防卫军（galactic_defense_force） | 侵0 贸0 勇0 战勇0 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | crisis_fighter、crisis_leader |
+| 和谐集体主义者（harmonious_hierarchy） | 侵0.5 贸0.9 勇0.75 战勇1 | 军0.8 殖1.1 盟0 互不20 | 威0.75 摩0.5 宣0.75｜甲0.6/盾0.4/船0｜explosive | uplifter、infiltrator、robot_exploiter、multispecies、crisis_fighter |
+| 霸权帝国主义者（hegemonic_imperialists） | 侵1.5 贸0.8 勇1 战勇1 | 军1.1 殖1 盟0 互不-10 | 威1 摩1.5 宣1.5｜甲0.5/盾0.5/船0｜energy | conqueror、subjugator、opportunist、slaver、dominator、robot_exploiter、crisis_fighter |
+| 蜂巢思维（hive_mind） | 侵2 贸0.7 勇1 战勇1 | 军1 殖1.2 盟0 互不-10 | 威0.75 摩1.5 宣1.5｜甲0.2/盾0.4/船0.4｜kinetic | conqueror、opportunist、slaver、displacer、propagator、crisis_fighter |
+| 协作多重体（hive_mind_friend） | 侵1.25 贸0.95 勇1.25 战勇1 | 军1 殖1.2 盟70 互不15 | 威1.2 摩0.5 宣1｜甲0.2/盾0.4/船0.4｜strike_craft | liberator、opportunist、slaver、displacer、infiltrator、propagator、crisis_fighter |
+| 荣耀战士（honorbound_warriors） | 侵1.75 贸0.7 勇1.5 战勇2 | 军1.2 殖0.9 盟0 互不-100 | 威0.75 摩1 宣2｜甲0.4/盾0.4/船0.2｜energy | conqueror、subjugator、uplifter、multispecies、crisis_fighter |
+| 热力帝国（hyperthermia_empire） | 侵2 贸0.5 勇1 战勇2 | 军2 殖0.5 盟0 互不0 | 威0 摩0 宣0｜甲0.6/盾0.4/船0.1｜kinetic | conqueror、subjugator、opportunist、dominator |
+| 天朝上国（imperial_origin_overlord_ai） | 侵0.1 贸0.25 勇0.5 战勇0.5 | 军1 殖0.5 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | crisis_fighter |
+| 机械智能（machine_intelligence） | 侵1 贸0.8 勇1 战勇1 | 军1 殖1.2 盟0 互不0 | 威0.75 摩1.25 宣1.25｜甲0.4/盾0.4/船0.2｜energy | conqueror、opportunist、slaver、displacer、infiltrator、robot_liberator、crisis_fighter |
+| 金属脑袋（metalhead） | 侵10 贸0 勇10 战勇10 | 军1.2 殖1.2 盟-1000 互不-1000 | 威0 摩0 宣0｜甲0.5/盾0/船0.5｜energy | conqueror、opportunist、purger、dominator、robot_liberator、attack_neutrals |
+| 迁徙族群（migrating_flock） | 侵0.25 贸1.1 勇0.5 战勇1 | 军0.8 殖1.2 盟0 互不20 | 威1.1 摩0 宣0.5｜甲0.4/盾0.4/船0.2｜strike_craft | uplifter、infiltrator、robot_liberator、multispecies、crisis_fighter、sneak_attacker |
+| 镜像帝国（mirrored_empire_default） | 侵0 贸0.5 勇0 战勇0 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | isolationist |
+
+#### 全 AI 性格底层数值参数表（续表 2：第 41–52 项／共 52 项）
+
+| AI 性格名称（ID） | 侵略·贸易·勇敢·战勇 | 军费·殖民·联邦·互不侵犯 | 威胁·摩擦·宣称·甲盾船配比·武器偏好 | 核心行为标签（behaviour） |
+| --- | --- | --- | --- | --- |
+| 镜像帝国（mirrored_empire_spiritualist） | 侵1.5 贸0.33 勇0 战勇0 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | isolationist |
+| 镜像帝国（mirrored_empire_xenophobe） | 侵2 贸0 勇0 战勇0 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | isolationist |
+| 和平贸易者（peaceful_traders） | 侵0.5 贸1 勇0.5 战勇1 | 军0.9 殖1.1 盟0 互不20 | 威1.3 摩0.25 宣1｜甲0.4/盾0.5/船0.1｜strike_craft | liberator、opportunist、uplifter、robot_liberator、multispecies、crisis_fighter、wants_tribute |
+| 割裂的族裔（pre_ftl_splintered） | 侵0 贸0 勇0 战勇0 | 军0 殖0 盟0 互不0 | 威0 摩0 宣0｜甲0/盾0/船0｜无 | 默认 |
+| 狂乱荒野（rampant_wilderness） | 侵3 贸0 勇1.1 战勇1.25 | 军1.2 殖1.2 盟-1000 互不-1000 | 威0 摩0 宣0｜甲0.2/盾0.2/船0.6｜explosive | conqueror、opportunist、purger、dominator、attack_neutrals |
+| 冷酷资本大亨（ruthless_capitalists） | 侵1 贸1 勇0.5 战勇1 | 军1 殖1.1 盟0 互不-10 | 威1 摩0.5 宣1.5｜甲0.4/盾0.5/船0.1｜kinetic | conqueror、subjugator、opportunist、slaver、infiltrator、robot_exploiter、multispecies、crisis_fighter、wants_tribute、sneak_attacker |
+| 炽焰毁灭者（scorching_infernals） | 侵2 贸0.25 勇1 战勇1.25 | 军1.35 殖1.15 盟-1000 互不0 | 威0 摩0 宣0｜甲0.4/盾0.5/船0.1｜kinetic | conqueror、opportunist、slaver、purger、dominator、robot_exploiter、attack_neutrals |
+| 失控机仆（servitors） | 侵0.75 贸0.9 勇1.25 战勇1 | 军1.1 殖1.1 盟0 互不0 | 威0.75 摩0 宣0.75｜甲0.4/盾0.6/船0｜energy | conqueror、subjugator、opportunist、uplifter、infiltrator、robot_liberator、crisis_fighter |
+| 奴隶暴君（slaving_despots） | 侵1.5 贸0.8 勇0.5 战勇1 | 军1.1 殖0.9 盟0 互不-20 | 威1 摩1 宣2｜甲0.3/盾0.4/船0.3｜explosive | conqueror、subjugator、opportunist、slaver、dominator、crisis_fighter、sneak_attacker |
+| 灵体探求者（spiritual_seekers） | 侵0.25 贸0.9 勇0.75 战勇1 | 军0.8 殖1 盟0 互不20 | 威1.1 摩0.25 宣1｜甲0.4/盾0.4/船0.2｜energy | liberator、uplifter、infiltrator、robot_exploiter、multispecies、crisis_fighter |
+| 乌托邦传教士（utopian_missionaries） | 侵2 贸0.75 勇1 战勇1 | 军1.3 殖1.3 盟0 互不0 | 威0.9 摩1.2 宣1.5｜甲0.4/盾0.6/船0｜explosive | conqueror、subjugator、opportunist、uplifter、robot_liberator、multispecies、crisis_fighter |
+| 排外孤立主义（xenophobic_isolationists） | 侵0.5 贸0.5 勇0.75 战勇1 | 军1.2 殖1 盟0 互不20 | 威0.75 摩2 宣5｜甲0.3/盾0.6/船0.1｜explosive | opportunist、displacer、robot_exploiter、isolationist、crisis_fighter、wants_tribute、sneak_attacker |
+
+---
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[12 · 科技陆战AI参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ 上一章：[12.2 · 陆军与轰炸数值表](<#12.2 · 全 70 陆军模板与 13 轨道轰炸姿态原始数值表>) ｜ 下一章：[12.4 · 帝国焦点保底科技](<#12.4 · 4.x 帝国焦点保底科技解锁矩阵>)
+
+{{||群星知识库/页脚反向链接}}

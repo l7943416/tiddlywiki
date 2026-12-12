@@ -1,0 +1,395 @@
+caption: 11.2 · 320 舰船尺寸数值
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md
+stellaris-anchor: 11_ships
+stellaris-kind: chapter
+stellaris-order: 11.2
+stellaris-version: 4.6.1
+stellaris-vol: 11
+tags: [[11 · 全实体数值计算明细：武器、舰船与甲盾组件]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 11.2 · 全舰船尺寸原始数值表（共 320 项）
+type: text/markdown
+
+> **所属分卷**：[11 · 全实体数值计算明细：武器、舰船与甲盾组件](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md`（第 `2/5` 章，原节标题：二、全舰船尺寸原始数值表（共 320 项））
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[11 · 武器舰船甲盾明细](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ 上一章：[11.1 · 652 武器原始数值](<#11.1 · 全武器与舰载机原始数值表（共 652 项）>) ｜ 下一章：[11.3 · 854 甲盾辅件数值](<#11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）>)
+
+## 二、全舰船尺寸原始数值表（共 320 项）
+
+### 可设计主力舰船与生物舰（Designable Military & Bio Ships）（共 71 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 纳米虫群（nanite_swarmer） | shipclass_military/可设/常规 | 船体50｜速140｜舰容1｜占槽1 | 脱战1｜工期24天｜ship_evasion_add=60；ship_hull_regen_add_static=5；ship_armor_add=100；ship_armor_regen_add_static=5 | 纳米500｜无 |
+| 密文颚蚁（cosmo_crisis_mauler） | shipclass_military/可设/常规 | 船体600｜速160｜舰容4｜占槽1 | 脱战1｜工期300天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 合金200 粮350｜无 |
+| 威慑级护卫舰（crisis_corvette） | shipclass_military/可设/常规 | 船体200｜速160｜舰容4｜占槽1 | 脱战1｜工期30天｜ship_armor_add=3；ship_evasion_add=60 | 矿300｜无 |
+| 成长体颚蚁（mauler_stage_1） | shipclass_military/可设/生物 | 船体300｜速140｜舰容4｜占槽1 | 脱战1｜工期75天｜ship_evasion_add=40 | 粮140｜tech_maulers |
+| 成熟体颚蚁（mauler_stage_2） | shipclass_military/可设/生物 | 船体450｜速140｜舰容4｜占槽1 | 脱战1｜工期150天｜ship_evasion_add=30；ship_reactor_power_mult=0.25；mod_ship_naval_cap_usage_mult=0.5 | 粮280｜tech_mauler_growth_1 |
+| 完全体颚蚁（mauler_stage_3） | shipclass_military/可设/生物 | 船体600｜速140｜舰容4｜占槽1 | 脱战1｜工期300天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 粮560｜tech_mauler_growth_2 |
+| 成长体颚蚁子嗣（offspring_mauler_stage_1） | shipclass_military/可设/生物 | 船体300｜速140｜舰容4｜占槽1 | 脱战1｜工期75天｜ship_evasion_add=40；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 粮140｜tech_maulers |
+| 成熟体颚蚁子嗣（offspring_mauler_stage_2） | shipclass_military/可设/生物 | 船体450｜速140｜舰容4｜占槽1 | 脱战1｜工期150天｜ship_evasion_add=30；ship_reactor_power_mult=0.25；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮280｜tech_mauler_growth_1 |
+| 完全体颚蚁子嗣（offspring_mauler_stage_3） | shipclass_military/可设/生物 | 船体600｜速140｜舰容4｜占槽1 | 脱战1｜工期300天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮560｜tech_mauler_growth_2 |
+| 护卫舰（corvette） | shipclass_military/可设/常规 | 船体200｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 合金40｜tech_corvettes |
+| 小型蓝水晶碎片（crystal_ship_small_blue） | shipclass_military/可设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 子嗣护卫舰（offspring_corvette） | shipclass_military/可设/常规 | 船体200｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 合金30｜tech_corvettes |
+| 太空变形虫（space_amoeba） | shipclass_military/可设/常规 | 船体300｜速100｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=65；ship_armor_add=100 | 粮450｜无 |
+| 太空巨鲸幼体（space_whale_3） | shipclass_military/可设/常规 | 船体500｜速80｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=25；ship_armor_add=200 | 粮495｜无 |
+| 虚空虫蛹（voidworms_small） | shipclass_military/可设/常规 | 船体400｜速100｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=70 | 矿225 粮225｜无 |
+| 困境织蛛（cosmo_crisis_weaver） | shipclass_military/可设/常规 | 船体1200｜速140｜舰容8｜占槽2 | 脱战1.5｜工期480天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 合金200 粮350｜无 |
+| 威慑级驱逐舰（crisis_destroyer） | shipclass_military/可设/常规 | 船体1200｜速140｜舰容8｜占槽2 | 脱战1｜工期60天｜ship_evasion_add=25；ship_armor_add=15 | 矿550｜无 |
+| 雷击舰（frigate） | shipclass_military/可设/常规 | 船体600｜速140｜舰容8｜占槽1 | 脱战1｜工期90天｜ship_evasion_add=20 | 合金60｜tech_torpedoes_1 |
+| 成长体织蛛子嗣（offspring_weaver_stage_1） | shipclass_military/可设/生物 | 船体600｜速140｜舰容8｜占槽2 | 脱战1.5｜工期120天｜ship_evasion_add=35；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 粮280｜tech_weavers |
+| 成熟体织蛛子嗣（offspring_weaver_stage_2） | shipclass_military/可设/生物 | 船体900｜速140｜舰容8｜占槽2 | 脱战1.5｜工期240天｜ship_evasion_add=35；ship_reactor_power_mult=0.25；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮560｜tech_weaver_growth_1 |
+| 完全体织蛛子嗣（offspring_weaver_stage_3） | shipclass_military/可设/生物 | 船体1200｜速140｜舰容8｜占槽2 | 脱战1.5｜工期480天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮1120｜tech_weaver_growth_2 |
+| 成长体织蛛（weaver_stage_1） | shipclass_military/可设/生物 | 船体600｜速140｜舰容8｜占槽2 | 脱战1.5｜工期120天｜ship_evasion_add=35 | 粮280｜tech_weavers |
+| 成熟体织蛛（weaver_stage_2） | shipclass_military/可设/生物 | 船体900｜速140｜舰容8｜占槽2 | 脱战1.5｜工期240天｜ship_evasion_add=35；ship_reactor_power_mult=0.25；mod_ship_naval_cap_usage_mult=0.5 | 粮560｜tech_weaver_growth_1 |
+| 完全体织蛛（weaver_stage_3） | shipclass_military/可设/生物 | 船体1200｜速140｜舰容8｜占槽2 | 脱战1.5｜工期480天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 粮1120｜tech_weaver_growth_2 |
+| 密语护航舰（cosmo_crisis_destroyer） | shipclass_military/可设/常规 | 船体2000｜速140｜舰容10｜占槽2 | 脱战1.5｜工期200天｜ship_evasion_add=50；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1 | 合金500｜无 |
+| 蓝水晶碎片（crystal_ship_medium_blue） | shipclass_military/可设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 岩居兽幼体（cutholoids_hatchling） | shipclass_military/可设/常规 | 船体200｜速120｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=15；ship_armor_add=1000 | 矿1080｜tech_improved_incubators |
+| 驱逐舰（destroyer） | shipclass_military/可设/常规 | 船体1200｜速140｜舰容10｜占槽2 | 脱战1.5｜工期120天｜ship_evasion_add=35 | 合金240｜tech_destroyers |
+| 子嗣驱逐舰（offspring_destroyer） | shipclass_military/可设/常规 | 船体1200｜速140｜舰容10｜占槽2 | 脱战1.5｜工期120天｜ship_evasion_add=35；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 合金60｜tech_destroyers |
+| 圣武士舰船（paladin_ship） | shipclass_military/可设/常规 | 船体1500｜速120｜舰容10｜占槽2 | 脱战1.5｜工期480天｜ship_evasion_add=50；ship_target_weight_mult=-0.5 | 合金2000｜无 |
+| 太空巨鲸幼崽（space_whale_4） | shipclass_military/可设/常规 | 船体1100｜速80｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=20；ship_armor_add=300 | 粮990｜tech_improved_incubators |
+| 虚空幼虫（voidworms_medium） | shipclass_military/可设/常规 | 船体800｜速100｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35；ship_armor_add=200 | 矿450 粮450｜tech_improved_incubators |
+| 纳米拦截舰（nanite_interdictor） | shipclass_military/可设/常规 | 船体2000｜速120｜舰容15｜占槽6 | 脱战1.25｜工期240天｜ship_evasion_add=20；ship_hull_regen_add_static=15；ship_armor_add=1500；ship_armor_regen_add_static=15 | 纳米7500｜无 |
+| 迷宫孵后（cosmo_crisis_harbinger） | shipclass_military/可设/常规 | 船体3600｜速120｜舰容16｜占槽3 | 脱战1.5｜工期960天｜ship_evasion_add=5；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 合金500 粮875｜无 |
+| 威慑级巡洋舰（crisis_cruiser） | shipclass_military/可设/常规 | 船体2400｜速140｜舰容16｜占槽4 | 脱战1｜工期120天｜ship_evasion_add=10；ship_armor_add=34 | 矿900｜无 |
+| 成长体孵后（harbinger_stage_1） | shipclass_military/可设/生物 | 船体1800｜速120｜舰容16｜占槽3 | 脱战1.5｜工期240天｜ship_evasion_add=10 | 粮700｜tech_harbingers |
+| 成熟体孵后（harbinger_stage_2） | shipclass_military/可设/生物 | 船体2700｜速120｜舰容16｜占槽3 | 脱战1.5｜工期480天｜ship_evasion_add=10；ship_reactor_power_mult=0.25；mod_ship_naval_cap_usage_mult=0.5 | 粮1400｜tech_harbinger_growth_1 |
+| 完全体孵后（harbinger_stage_3） | shipclass_military/可设/生物 | 船体3600｜速120｜舰容16｜占槽3 | 脱战1.5｜工期960天｜ship_evasion_add=5；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 粮2800｜tech_harbinger_growth_2 |
+| 成长体孵后子嗣（offspring_harbinger_stage_1） | shipclass_military/可设/生物 | 船体1800｜速120｜舰容16｜占槽3 | 脱战1.5｜工期240天｜ship_evasion_add=10；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 粮700｜tech_harbingers |
+| 成熟体孵后子嗣（offspring_harbinger_stage_2） | shipclass_military/可设/生物 | 船体2700｜速120｜舰容16｜占槽3 | 脱战1.5｜工期480天｜ship_evasion_add=10；ship_reactor_power_mult=0.25；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮1400｜tech_harbinger_growth_1 |
+
+#### 可设计主力舰船与生物舰（Designable Military & Bio Ships）（续表 2：第 41–71 项／共 71 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 完全体孵后子嗣（offspring_harbinger_stage_3） | shipclass_military/可设/生物 | 船体3600｜速120｜舰容16｜占槽3 | 脱战1.5｜工期960天｜ship_evasion_add=5；ship_reactor_power_mult=0.5；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮2800｜tech_harbinger_growth_2 |
+| 巡洋舰（cruiser） | shipclass_military/可设/常规 | 船体2400｜速120｜舰容20｜占槽3 | 脱战1.5｜工期240天｜ship_evasion_add=10 | 合金720｜tech_cruisers |
+| 蓝水晶精髓（crystal_ship_large_blue） | shipclass_military/可设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 青年岩居兽（cutholoids_juvenile） | shipclass_military/可设/常规 | 船体400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=10；ship_armor_add=2600 | 矿1890｜tech_metabolic_gases |
+| 余烬巡洋舰（ember_cruiser） | shipclass_military/可设/常规 | 船体2400｜速120｜舰容20｜占槽3 | 脱战1.5｜工期240天｜ship_evasion_add=10 | entropy_crystals225｜无 |
+| 子嗣巡洋舰（offspring_cruiser） | shipclass_military/可设/常规 | 船体2400｜速120｜舰容20｜占槽3 | 脱战1.5｜工期240天｜ship_evasion_add=10；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 合金120｜tech_cruisers |
+| 太空变形虫母（space_amoeba_mother） | shipclass_military/可设/常规 | 船体2000｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15；ship_armor_add=1500 | 粮1710｜tech_metabolic_gases |
+| 雌性太空巨鲸（space_whale_1） | shipclass_military/可设/常规 | 船体2400｜速80｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=8；ship_armor_add=500 | 粮1530｜tech_metabolic_gases |
+| 神秘刺蜂（cosmo_crisis_stinger） | shipclass_military/可设/常规 | 船体6000｜速120｜舰容32｜占槽4 | 脱战1.25｜工期1920天｜ship_evasion_add=5；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 合金2500 粮4375｜无 |
+| 成长体刺蜂子嗣（offspring_stinger_stage_1） | shipclass_military/可设/生物 | 船体3000｜速100｜舰容32｜占槽4 | 脱战1.25｜工期480天｜ship_evasion_add=10；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 粮1260｜tech_stingers |
+| 成熟体刺蜂子嗣（offspring_stinger_stage_2） | shipclass_military/可设/生物 | 船体4500｜速100｜舰容32｜占槽4 | 脱战1.25｜工期960天｜ship_evasion_add=10；ship_reactor_power_mult=0.25；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮2520｜tech_stinger_growth_1 |
+| 完全体刺蜂子嗣（offspring_stinger_stage_3） | shipclass_military/可设/生物 | 船体6000｜速100｜舰容32｜占槽4 | 脱战1.25｜工期1920天｜ship_evasion_add=5；ship_reactor_power_mult=0.5；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；等共7项 | 粮5040｜tech_stinger_growth_2 |
+| 成长体刺蜂（stinger_stage_1） | shipclass_military/可设/生物 | 船体3000｜速120｜舰容32｜占槽4 | 脱战1.25｜工期480天｜ship_evasion_add=10 | 粮1260｜tech_stingers |
+| 成熟体刺蜂（stinger_stage_2） | shipclass_military/可设/生物 | 船体4500｜速120｜舰容32｜占槽4 | 脱战1.25｜工期960天｜ship_evasion_add=10；ship_reactor_power_mult=0.25；mod_ship_naval_cap_usage_mult=0.5 | 粮2520｜tech_stinger_growth_1 |
+| 完全体刺蜂（stinger_stage_3） | shipclass_military/可设/生物 | 船体6000｜速120｜舰容32｜占槽4 | 脱战1.25｜工期1920天｜ship_evasion_add=5；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 粮5040｜tech_stinger_growth_2 |
+| 战列舰（battleship） | shipclass_military/可设/常规 | 船体4800｜速100｜舰容40｜占槽4 | 脱战1.25｜工期480天｜ship_evasion_add=5 | 合金1920｜tech_battleships |
+| 神秘战巡舰（cosmo_crisis_battlecruiser） | shipclass_military/可设/常规 | 船体10000｜速100｜舰容40｜占槽4 | 脱战1｜工期600天｜ship_evasion_add=10；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1 | 合金2000｜无 |
+| 岩居兽（cutholoids） | shipclass_military/可设/常规 | 船体800｜速80｜舰容40｜占槽8 | 脱战1｜工期480天｜ship_evasion_add=5；ship_armor_add=4500 | 矿3330｜tech_metabolic_gases |
+| 余烬战列舰（ember_battleship） | shipclass_military/可设/常规 | 船体4800｜速100｜舰容40｜占槽4 | 脱战1.25｜工期480天｜ship_evasion_add=5 | entropy_crystals550｜无 |
+| 子嗣战列舰（offspring_battleship） | shipclass_military/可设/常规 | 船体4800｜速100｜舰容40｜占槽4 | 脱战1.25｜工期480天｜ship_evasion_add=5；ship_hull_mult=0.5；ship_weapon_range_mult=0.25；ship_shield_mult=0.5；等共5项 | 合金240｜tech_battleships |
+| 雄性太空巨鲸（space_whale_5） | shipclass_military/可设/常规 | 船体5000｜速80｜舰容40｜占槽8 | 脱战1｜工期480天｜ship_evasion_mult=-1；ship_armor_add=1500 | 粮2970｜tech_metabolic_gases |
+| 焚天神兵（star_eater） | shipclass_military_special/可设/常规 | 船体150000｜速120｜舰容40｜占槽8 | 脱战1｜工期6000天｜ship_evasion_add=5；ship_armor_add=100000；ships_upkeep_mult=-1 | 暗物质10000｜无 |
+| 虚空成虫（voidworms_large） | shipclass_military/可设/常规 | 船体4000｜速100｜舰容40｜占槽8 | 脱战1｜工期240天｜ship_evasion_add=10；ship_armor_add=1000 | 矿1440 粮1440｜tech_metabolic_gases |
+| 深空擎天堡 II（starbase_deep_space_citadel_2） | shipclass_starbase/可设/常规 | 船体40000｜速0｜舰容60｜占槽2 | 脱战1｜工期1080天｜starbase_building_capacity_add=2；starbase_defense_platform_capacity_add=12；ship_sensor_range_add=1；ideological_push_mult=0.1；等共11项 | 凝2500 稀有水晶100 合金3750 粮4375｜tech_deep_space_citadel |
+| 泰坦（bio_titan） | shipclass_military/可设/常规 | 船体20000｜速100｜舰容80｜占槽8 | 脱战1.25｜工期1800天｜ship_evasion_add=5 | 粮16800｜tech_titans |
+| 悖论泰坦舰（cosmo_crisis_titan） | shipclass_military/可设/常规 | 船体40000｜速100｜舰容80｜占槽8 | 脱战0.5｜工期1800天｜ship_evasion_add=2；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1 | 合金10000｜tech_cosmogenesis_FE_titan |
+| 深空擎天堡 III（starbase_deep_space_citadel_3） | shipclass_starbase/可设/常规 | 船体80000｜速0｜舰容80｜占槽2 | 脱战1｜工期1440天｜starbase_building_capacity_add=4；starbase_defense_platform_capacity_add=15；ship_sensor_range_add=1；ideological_push_mult=0.15；等共11项 | 凝5000 稀有水晶500 合金7500 粮8750｜tech_deep_space_citadel |
+| 泰坦（titan） | shipclass_military/可设/常规 | 船体20000｜速100｜舰容80｜占槽8 | 脱战1.25｜工期1800天｜ship_evasion_add=5 | 合金4800｜tech_titans |
+| 虚空三头虫（voidworms_titan） | shipclass_military/可设/常规 | 船体12000｜速100｜舰容80｜占槽16 | 脱战1｜工期480天｜ship_evasion_add=10；ship_armor_add=3000 | 矿4050 粮4050｜tech_metabolic_gases |
+| 巨像（colossus） | shipclass_military_special/可设/常规 | 船体30000｜速80｜舰容100｜占槽32 | 脱战1｜工期3600天｜ship_evasion_add=2 | 合金10000｜tech_colossus |
+| 主宰（juggernaut） | shipclass_starbase/可设/常规 | 船体100000｜速100｜舰容100｜占槽32 | 脱战1｜工期3600天｜ship_evasion_add=2；starbase_shipyard_capacity_add=10 | 合金10000｜tech_juggernaut |
+
+### 空间站、星基与防御平台（Space Stations & Platforms）（共 47 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 导管（conduit_station） | shipclass_military_station/预设/常规 | 船体7500｜速0｜舰容0｜占槽0 | 脱战-1｜工期0天｜ship_armor_add=3500；ship_shield_add=3500；ship_weapon_damage=0.5；ship_fire_rate_mult=0.5 | 无｜无 |
+| 防御平台（military_station_small） | shipclass_military_station/可设/常规 | 船体3000｜速6｜舰容1｜占槽2 | 脱战1｜工期60天｜ship_evasion_mult=-1；ships_upkeep_mult=-0.25；ship_weapon_range_mult=0.3 | 合金360 粮420｜tech_space_defense_station_1 |
+| 开采站（mining_station） | shipclass_mining_station/预设/常规 | 船体2000｜速0｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_armor_add=1000；ship_evasion_mult=-1 | 矿100 粮125 凝10｜无 |
+| 观测站（observation_station） | shipclass_observation_station/预设/常规 | 船体2000｜速0｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_armor_add=1000；ship_evasion_mult=-1 | 矿100 粮125｜无 |
+| 研究站（research_station） | shipclass_research_station/预设/常规 | 船体2000｜速0｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_armor_add=1000；ship_evasion_mult=-1 | 矿100 粮125 凝10｜无 |
+| 防御站（military_station_medium） | shipclass_military_station/预设/常规 | 船体15000｜速6｜舰容2｜占槽4 | 脱战1｜工期360天｜ship_evasion_mult=-1；ship_armor_add=30；ship_shield_mult=1；ships_upkeep_mult=-0.25；等共5项 | 合金720 粮840｜无 |
+| 堡垒（military_station_large） | shipclass_military_station/预设/常规 | 船体25000｜速6｜舰容4｜占槽8 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=44；ship_shield_mult=1；ships_upkeep_mult=-0.25；等共5项 | 无｜无 |
+| 驿站（starbase_waystation_1） | shipclass_starbase/预设/常规 | 船体5000｜速0｜舰容4｜占槽2 | 脱战1｜工期180天｜ship_evasion_mult=-1；ship_armor_add=2000；starbase_module_capacity_add=2；ship_sensor_range_add=1；等共6项 | 无｜tech_waystation_1 |
+| 驿港（starbase_waystation_2） | shipclass_starbase/预设/常规 | 船体10000｜速0｜舰容4｜占槽2 | 脱战1｜工期360天｜ship_evasion_mult=-1；ship_armor_add=5000；starbase_module_capacity_add=4；ship_sensor_range_add=1；等共5项 | 影50 合金375 粮437.5｜tech_waystation_2 |
+| 驿垒（starbase_waystation_3） | shipclass_starbase/预设/常规 | 船体20000｜速0｜舰容4｜占槽2 | 脱战1｜工期360天｜ship_evasion_mult=-1；ship_armor_add=10000；starbase_module_capacity_add=6；ship_sensor_range_add=1；等共6项 | 影50 合金375 粮437.5｜tech_waystation_3 |
+| 远古哨兵（station_xs） | shipclass_military_station/预设/常规 | 船体1250｜速0｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_mult=-1 | 合金5000 暗物质200｜无 |
+| 离子加农炮台（ion_cannon） | shipclass_military_station/可设/常规 | 船体10000｜速6｜舰容8｜占槽40 | 脱战1｜工期480天｜ship_evasion_mult=-1；ship_weapon_range_mult=0.2 | 合金1000｜tech_titans |
+| 女王之塔（defense_platform_synth_queen） | shipclass_military_station/预设/常规 | 船体15000｜速6｜舰容10｜占槽1 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1；ships_upkeep_mult=-0.25；等共5项 | 无｜无 |
+| 传感器空间站（sensor_station_01） | shipclass_military_station/预设/常规 | 船体1000｜速0｜舰容10｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=5；ships_upkeep_mult=-0.25 | 无｜无 |
+| 远古防卫者（station_s） | shipclass_military_station/预设/常规 | 船体5000｜速0｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_mult=-1 | 合金5000 暗物质200｜无 |
+| 居住站中心复合体（habitat_central_complex） | shipclass_habitat_station/预设/常规 | 船体4000｜速0｜舰容20｜占槽2 | 脱战1｜工期0天｜无 | 无｜tech_habitat_1 |
+| 小行星哨站（marauder_station） | shipclass_military_station/预设/常规 | 船体2000｜速0｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=1300；ship_weapon_range_mult=0.2；ships_upkeep_mult=-1 | 无｜无 |
+| 哨站（military_station_small_fallen_empire） | shipclass_military_station/预设/常规 | 船体15000｜速6｜舰容20｜占槽2 | 脱战1｜工期360天｜ship_evasion_mult=-1；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1；ships_upkeep_mult=-0.25；等共5项 | 合金1000｜无 |
+| 小行星哨站（pirate_station） | shipclass_military_station/预设/常规 | 船体2000｜速0｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=35；ships_upkeep_mult=-0.25；ship_weapon_range_mult=0.2 | 无｜无 |
+| 恒星基地（station_generic_01） | shipclass_military_station/预设/常规 | 船体4000｜速0｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=11；ships_upkeep_mult=-0.25 | 无｜无 |
+| 远古看守者（station_m） | shipclass_military_station/预设/常规 | 船体10000｜速0｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1 | 合金5000 暗物质200｜无 |
+| 核心（blue_core_ai） | shipclass_military_station/预设/常规 | 船体40000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=100；ship_weapon_range_mult=0.2 | 合金200｜无 |
+| 重型基地（blue_military_station_large_ai） | shipclass_military_station/预设/常规 | 船体20000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=45；ship_weapon_range_mult=0.2 | 合金200｜无 |
+| 轻型基地（blue_military_station_small_ai） | shipclass_military_station/预设/常规 | 船体10000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=20；ship_weapon_range_mult=0.2 | 合金50｜无 |
+| 蜂巢小行星（hive_asteroid） | shipclass_military_station/预设/常规 | 船体20000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=10000 | 无｜无 |
+| 虚空居所（marauder_void_dwelling） | shipclass_military_station/预设/常规 | 船体8000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=400；ships_upkeep_mult=-1 | 无｜无 |
+| 节点（military_station_large_ai） | shipclass_military_station/预设/常规 | 船体4000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_weapon_range_mult=0.2 | 合金200｜无 |
+| 防火墙（military_station_small_ai） | shipclass_military_station/预设/常规 | 船体2000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_weapon_range_mult=0.2 | 合金50｜无 |
+| 早期空间站（primitive_space_station） | shipclass_military_station/预设/常规 | 船体100｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ships_upkeep_mult=-0.25 | 无｜无 |
+| 哨兵空间站（sentinel_station） | shipclass_military_station/预设/常规 | 船体40000｜速0｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ships_upkeep_mult=-0.25 | 无｜无 |
+| 深空擎天堡 I（starbase_deep_space_citadel_1） | shipclass_starbase/可设/常规 | 船体20000｜速0｜舰容40｜占槽2 | 脱战1｜工期720天｜starbase_building_capacity_add=1；starbase_defense_platform_capacity_add=9；ship_sensor_range_add=1；ideological_push_mult=0.05；等共11项 | 合金750 粮875｜tech_deep_space_citadel |
+| 星火炮（starfire_cannon） | shipclass_military_station/预设/常规 | 船体15000｜速0｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=2500；ship_shield_add=5000；ship_weapon_range_mult=0.2 | 无｜tech_starfire_cannon |
+| 远古守护者（station_l） | shipclass_military_station/预设/常规 | 船体20000｜速0｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_mult=-1 | 合金5000 暗物质200｜无 |
+| 异次元传送门（dimensional_portal_ed） | shipclass_military_station/预设/常规 | 船体150000｜速0｜舰容80｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ships_upkeep_mult=-0.25 | 能1000 泽洛100｜无 |
+| 行商太空站（caravaneer_station_01） | shipclass_military_station/预设/常规 | 船体40000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1 | 无｜无 |
+| 水晶巢穴（crystal_station_large） | shipclass_military_station/预设/常规 | 船体40000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=5000；ships_upkeep_mult=-0.25 | 矿450 稀有水晶45｜无 |
+| 佣兵恒星基地（enclave_mercenary_station） | shipclass_starbase/预设/常规 | 船体40000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜starbase_shipyard_capacity_add=4；starbase_defense_platform_capacity_add=8；ship_evasion_mult=-1；ship_armor_mult=1；等共6项 | 无｜无 |
+| 灵督空间站（enclave_mindwarden_station） | shipclass_starbase/预设/常规 | 船体40000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜starbase_shipyard_capacity_add=4；starbase_defense_platform_capacity_add=8；ship_evasion_mult=-1；ship_armor_mult=1；等共6项 | 无｜无 |
+| 打捞者恒星基地（enclave_salvager_station） | shipclass_starbase/预设/常规 | 船体40000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜starbase_shipyard_capacity_add=4；starbase_defense_platform_capacity_add=8；ship_evasion_mult=-1；ship_armor_mult=1；等共6项 | 无｜无 |
+| 虚境行者恒星基地（enclave_shroudwalker_station） | shipclass_starbase/预设/常规 | 船体40000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜starbase_shipyard_capacity_add=4；starbase_defense_platform_capacity_add=8；ship_evasion_mult=-1；ship_armor_mult=1；等共6项 | 无｜无 |
+
+#### 空间站、星基与防御平台（Space Stations & Platforms）（续表 2：第 41–47 项／共 47 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 太空城邦（enclave_station） | shipclass_military_station/预设/常规 | 船体40000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_mult=1；ship_shield_mult=1；ship_fire_rate_mult=1 | 无｜无 |
+| 主基地（homebase） | shipclass_military_station/预设/常规 | 船体30000｜速0｜舰容100｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=10000 | 无｜无 |
+| 堡垒（military_station_large_fallen_empire） | shipclass_military_station/预设/常规 | 船体25000｜速6｜舰容100｜占槽4 | 脱战1｜工期720天｜ship_evasion_mult=-1；ships_upkeep_mult=-0.25；ship_weapon_range_mult=0.2 | 合金5000｜无 |
+| 远古堡垒（station_xl） | shipclass_military_station/预设/常规 | 船体50000｜速0｜舰容100｜占槽16 | 脱战1｜工期0天｜ship_evasion_mult=-1 | 合金5000 暗物质200｜无 |
+| 工厂（graygoo_factory） | shipclass_military_station/预设/常规 | 船体100000｜速0｜舰容160｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=50000；ships_upkeep_mult=-1 | 纳米100｜无 |
+| 核心（core_ai） | shipclass_military_station/预设/常规 | 船体50000｜速0｜舰容200｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_weapon_range_mult=0.2 | 合金200｜无 |
+| 主核（final_core_ai） | shipclass_military_station/预设/常规 | 船体140000｜速0｜舰容200｜占槽4 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_armor_add=100；ship_weapon_range_mult=0.2 | 合金200｜无 |
+
+### 天灾、堕落帝国、星神兽与事件舰船（Crisis / FE / NPC）（共 202 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 重力陷阱（gravity_snare） | shipclass_gravity_snare/预设/常规 | 船体100｜速210｜舰容0｜占槽0 | 脱战1.5｜工期0天｜ship_armor_add=100；ship_evasion_add=70 | 无｜无 |
+| 运输船（blue_transport_ship_ai） | shipclass_transport/预设/常规 | 船体400｜速4｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=70；ship_armor_add=10 | 合金100｜无 |
+| 虚空塑造者（construction_ship_ed） | shipclass_constructor/预设/常规 | 船体1200｜速100｜舰容1｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=30 | 能250 泽洛25｜无 |
+| 工虫（construction_ship_swarm） | shipclass_constructor/预设/常规 | 船体300｜速100｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=300 | 粮500｜无 |
+| 工程船（constructor） | shipclass_constructor/预设/常规 | 船体300｜速140｜舰容1｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=25 | 合金150 粮175｜无 |
+| 文化特使船（cultural_envoy_ship） | shipclass_cultural_envoy/预设/常规 | 船体300｜速160｜舰容1｜占槽1 | 脱战2｜工期180天｜ship_evasion_add=40；ship_hyperlane_range_add=1 | 影50 合金250 消500｜tech_cultural_envoys |
+| 工程船（engineer_vessel） | shipclass_constructor/预设/常规 | 船体100｜速140｜舰容1｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=25 | 合金75 粮87.5｜无 |
+| 探险船（explorer_vessel） | shipclass_science_ship/预设/常规 | 船体100｜速160｜舰容1｜占槽1 | 脱战2｜工期60天｜ship_evasion_add=25；ship_hyperlane_range_add=1 | 合金75 粮87.5｜tech_space_exploration |
+| 后勤船（nomads_constructor） | shipclass_constructor/预设/常规 | 船体300｜速140｜舰容1｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=25 | 合金150 粮175｜无 |
+| “后勤”船（nomads_engineer_vessel） | shipclass_constructor/预设/常规 | 船体100｜速140｜舰容1｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=25 | 合金75 粮87.5｜无 |
+| 早期化学能飞船（pre_ftl_chemical_ship） | shipclass_constructor/预设/常规 | 船体300｜速｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=25 | 无｜无 |
+| 早期激光飞船（pre_ftl_laser_ship） | shipclass_constructor/预设/常规 | 船体300｜速80｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=25 | 无｜无 |
+| 深空探测器（probe） | shipclass_military/预设/常规 | 船体600｜速160｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_armor_add=10；ship_evasion_add=60 | 无｜无 |
+| 科研船（science） | shipclass_science_ship/预设/常规 | 船体300｜速160｜舰容1｜占槽1 | 脱战2｜工期60天｜ship_evasion_add=40；ship_hyperlane_range_add=1 | 合金150 粮175｜tech_space_exploration |
+| 企业政府资产（security_system_drone） | shipclass_military/预设/常规 | 船体240｜速160｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=60 | 无｜无 |
+| 运输舰（transport） | shipclass_transport/预设/常规 | 船体100｜速160｜舰容1｜占槽1 | 脱战1.5｜工期0天｜ship_armor_add=100；ship_evasion_add=70 | 无｜无 |
+| 智械运输船（transport_ship_ai） | shipclass_transport/预设/常规 | 船体400｜速140｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=70 | 合金100｜无 |
+| 运输虫（transport_ship_swarm） | shipclass_transport/预设/常规 | 船体200｜速140｜舰容1｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=70；ship_armor_add=300 | 粮1000｜无 |
+| 喰煞之齿（tooth_eater） | shipclass_military/预设/常规 | 船体200｜速160｜舰容2｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=60；mod_ship_naval_cap_usage_mult=-1 | 无｜无 |
+| 战列舰（abandoned_ship） | shipclass_military/预设/常规 | 船体1200｜速100｜舰容4｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=20；ship_armor_add=40 | 无｜无 |
+| 通讯船（alien_racing_ship） | shipclass_science_ship/预设/常规 | 船体300｜速200｜舰容4｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=3 | 无｜无 |
+| 远古颚蚁（large_fallen_mauler） | shipclass_military/预设/常规 | 船体600｜速160｜舰容4｜占槽1 | 脱战1｜工期300天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 粮560｜tech_mauler_growth_2 |
+| 成长体织蛛（small_fallen_weaver） | shipclass_military/预设/常规 | 船体600｜速140｜舰容4｜占槽2 | 脱战1.5｜工期120天｜ship_evasion_add=35 | 粮280｜tech_weavers |
+| 古代战斗无人机（ancient_corvette） | shipclass_military/预设/常规 | 船体450｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=2；ship_evasion_add=60 | 矿250 合金100｜无 |
+| 古代采矿无人机（ancient_mining_drone） | shipclass_military/预设/常规 | 船体200｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=6；ship_evasion_add=60 | 矿250 合金100｜无 |
+| 古代采矿扩张无人机（ancient_mining_expansion_drone） | shipclass_military/预设/常规 | 船体150｜速100｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=10；ship_evasion_add=50 | 合金1000 矿1000｜无 |
+| 武装快船（bemat_corvette） | shipclass_military/预设/常规 | 船体200｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=6；ship_evasion_add=50 | 无｜无 |
+| 巡洋舰（bemat_cruiser） | shipclass_military/预设/常规 | 船体2400｜速140｜舰容5｜占槽3 | 脱战1｜工期0天｜ship_armor_add=25；ship_evasion_add=15 | 无｜无 |
+| 驱逐舰（bemat_destroyer） | shipclass_military/预设/常规 | 船体1200｜速140｜舰容5｜占槽2 | 脱战1｜工期0天｜ship_armor_add=25；ship_evasion_add=25 | 无｜无 |
+| 行商货船（caravaneer_cargoship_01） | shipclass_military/预设/常规 | 船体2000｜速140｜舰容5｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=30 | 无｜无 |
+| 智械工程船（construction_ship_ai） | shipclass_constructor/预设/常规 | 船体400｜速100｜舰容5｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=10 | 合金50｜无 |
+| 小型精英蓝水晶碎片（crystal_ship_small_blue_elite） | shipclass_military/预设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 小型绿水晶碎片（crystal_ship_small_green） | shipclass_military/预设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 小型精英绿水晶碎片（crystal_ship_small_green_elite） | shipclass_military/预设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 小型红水晶碎片（crystal_ship_small_red） | shipclass_military/预设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 小型精英红水晶碎片（crystal_ship_small_red_elite） | shipclass_military/预设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 小型黄水晶碎片（crystal_ship_small_yellow） | shipclass_military/预设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 小型精英黄水晶碎片（crystal_ship_small_yellow_elite） | shipclass_military/预设/常规 | 船体300｜速160｜舰容5｜占槽1 | 脱战1｜工期60天｜ship_evasion_add=60 | 矿270 稀有水晶13.5｜无 |
+| 护卫舰（eventship_02） | shipclass_military/预设/常规 | 船体240｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=71；ship_armor_add=5 | 无｜无 |
+| 科伯恩公司战斗无人机（geocorp_corvette） | shipclass_military/预设/常规 | 船体450｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=2；ship_evasion_add=60 | 矿250 合金100｜无 |
+
+#### 天灾、堕落帝国、星神兽与事件舰船（Crisis / FE / NPC）（续表 2：第 41–80 项／共 202 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 幽灵船（ghost_ship） | shipclass_science_ship/预设/常规 | 船体500｜速80｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=-1；ship_armor_add=3 | 无｜无 |
+| lesser_messenger_01 | shipclass_military/预设/常规 | 船体1200｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=150；ship_evasion_add=60 | 无｜无 |
+| 掠袭艇（marauder_corvette） | shipclass_military/预设/常规 | 船体350｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=200；ship_evasion_add=60；ships_upkeep_mult=-1 | 无｜无 |
+| 掠袭艇（pirate_corvette） | shipclass_military/预设/常规 | 船体200｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=3；ship_evasion_add=60 | 无｜无 |
+| 岩居兽幼体（reanimated_cutholoids_hatchling） | shipclass_military/预设/常规 | 船体200｜速120｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=1000 | 无｜无 |
+| 太空变形虫（reanimated_space_amoeba） | shipclass_military/预设/常规 | 船体300｜速100｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=65；ship_armor_add=100 | 无｜无 |
+| 太空巨鲸幼体（reanimated_space_whale_3） | shipclass_military/预设/常规 | 船体500｜速80｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=200 | 无｜无 |
+| 太空巨鲸幼崽（reanimated_space_whale_4） | shipclass_military/预设/常规 | 船体1100｜速80｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=20；ship_armor_add=300 | 无｜无 |
+| 虚空幼虫（reanimated_voidworms_medium） | shipclass_military/预设/常规 | 船体800｜速100｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=35；ship_armor_add=200 | 无｜无 |
+| 虚空虫蛹（reanimated_voidworms_small） | shipclass_military/预设/常规 | 船体400｜速100｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=70 | 无｜无 |
+| 星达广场停泊无人机（star_mall_drone） | shipclass_military/预设/常规 | 船体250｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=25 | 无｜无 |
+| 训练目标（training_target） | shipclass_military/预设/常规 | 船体200｜速160｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=50；ship_evasion_add=80；ship_shield_add=120；ship_speed_mult=1.25 | 无｜无 |
+| 园艺无人机（wenkwort_drone） | shipclass_military/预设/常规 | 船体1200｜速80｜舰容5｜占槽1 | 脱战1｜工期0天｜ship_armor_add=16；ship_evasion_add=80 | 无｜无 |
+| 远古织蛛（large_fallen_weaver） | shipclass_military/预设/常规 | 船体1200｜速140｜舰容8｜占槽2 | 脱战1.5｜工期480天｜ship_evasion_add=20；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 粮1120｜tech_weaver_growth_2 |
+| 古代驱逐舰（ancient_destroyer） | shipclass_military/预设/常规 | 船体900｜速160｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_armor_add=10；ship_evasion_add=30 | 矿500 合金250｜无 |
+| 远古空间站（ancient_drone_station） | shipclass_constructor/预设/常规 | 船体6000｜速120｜舰容10｜占槽1 | 脱战1｜工期0天｜ship_evasion_mult=100 | 无｜无 |
+| 古代采矿扩张驳船（ancient_mining_expansion_barge） | shipclass_military/预设/常规 | 船体1200｜速100｜舰容10｜占槽10 | 脱战0.5｜工期0天｜ship_armor_add=150；ship_evasion_add=10 | 合金1000 矿1000｜无 |
+| 行商驱逐舰（caravaneer_destroyer_01） | shipclass_military/预设/常规 | 船体1200｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=35 | 无｜无 |
+| 精英蓝水晶碎片（crystal_ship_medium_blue_elite） | shipclass_military/预设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 绿水晶碎片（crystal_ship_medium_green） | shipclass_military/预设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 精英绿水晶碎片（crystal_ship_medium_green_elite） | shipclass_military/预设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 红水晶碎片（crystal_ship_medium_red） | shipclass_military/预设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 精英红水晶碎片（crystal_ship_medium_red_elite） | shipclass_military/预设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 黄水晶碎片（crystal_ship_medium_yellow） | shipclass_military/预设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 精英绿水晶碎片（crystal_ship_medium_yellow_elite） | shipclass_military/预设/常规 | 船体650｜速140｜舰容10｜占槽2 | 脱战1｜工期120天｜ship_evasion_add=35 | 矿450 稀有水晶22.5｜tech_improved_incubators |
+| 驱逐舰（eventship_06） | shipclass_military/预设/常规 | 船体480｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=14 | 无｜无 |
+| 驱逐舰（eventship_07） | shipclass_military/预设/常规 | 船体480｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=14 | 无｜无 |
+| 炮艇（marauder_destroyer） | shipclass_military/预设/常规 | 船体700｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=500；ships_upkeep_mult=-1 | 无｜无 |
+| 驱逐舰（nomad_destroyer） | shipclass_military/预设/常规 | 船体1000｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=35 | 无｜无 |
+| 炮艇（pirate_destroyer） | shipclass_military/预设/常规 | 船体1200｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=15 | 无｜无 |
+| 青年岩居兽（reanimated_cutholoids_juvenile） | shipclass_military/预设/常规 | 船体400｜速100｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=10；ship_armor_add=2600 | 无｜无 |
+| 太空变形虫母（reanimated_space_amoeba_mother） | shipclass_military/预设/常规 | 船体2000｜速100｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=1500 | 无｜无 |
+| 雌性太空巨鲸（reanimated_space_whale_1） | shipclass_military/预设/常规 | 船体2400｜速80｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=8；ship_armor_add=500 | 无｜无 |
+| 雄性太空巨鲸（reanimated_space_whale_2） | shipclass_military/预设/常规 | 船体2400｜速80｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=8；ship_armor_add=500 | 无｜无 |
+| 搜寻器（small_ship_ai） | shipclass_military/预设/常规 | 船体800｜速120｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=25 | 合金50｜无 |
+| 异次元护航舰（small_ship_ed） | shipclass_military/预设/常规 | 船体1200｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=20 | 能250 泽洛25｜无 |
+| 护航舰（small_ship_fallen_empire） | shipclass_military/预设/常规 | 船体2000｜速140｜舰容10｜占槽2 | 脱战1.5｜工期200天｜ship_evasion_add=50；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1；ship_weapon_range_mult=0.2 | 合金500｜无 |
+| 幼虫（small_ship_swarm） | shipclass_military/预设/常规 | 船体200｜速140｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_evasion_add=65；ship_armor_add=1000；ships_upkeep_mult=-1 | 粮500｜无 |
+| 女王哨兵（small_ship_synth_queen） | shipclass_military/预设/常规 | 船体800｜速160｜舰容10｜占槽2 | 脱战1｜工期0天｜ship_base_speed_mult=0.5；ship_evasion_add=75；ship_disengage_chance_mult=2；ship_disengage_opportunities_add=2 | 合金500｜无 |
+| 远古孵后（large_fallen_harbinger） | shipclass_military/预设/常规 | 船体3600｜速120｜舰容16｜占槽3 | 脱战1.5｜工期960天｜ship_evasion_add=5；ship_reactor_power_mult=0.5 | 粮2800｜tech_harbingers |
+
+#### 天灾、堕落帝国、星神兽与事件舰船（Crisis / FE / NPC）（续表 3：第 81–120 项／共 202 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 行商巡洋舰（caravaneer_cruiser_01） | shipclass_military/预设/常规 | 船体2400｜速140｜舰容20｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=30 | 无｜无 |
+| 货船（civilian_freighter） | shipclass_military/预设/常规 | 船体240｜速100｜舰容20｜占槽3 | 脱战1｜工期60天｜ship_evasion_add=5；ship_armor_add=3 | 无｜无 |
+| 殖民船（colonizer） | shipclass_colonizer/预设/常规 | 船体500｜速80｜舰容20｜占槽1 | 脱战0.5｜工期360天｜ship_evasion_add=10 | 合金550 消300 粮1225 矿700 能2400｜tech_colonization_1 |
+| 智械殖民船（colony_ship_ai） | shipclass_colonizer/预设/常规 | 船体400｜速100｜舰容20｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=10 | 合金100｜无 |
+| 感染虫（colony_ship_swarm） | shipclass_colonizer/预设/常规 | 船体500｜速100｜舰容20｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=300 | 粮1000｜无 |
+| 殖民船只（colony_vessel） | shipclass_colonizer/预设/常规 | 船体100｜速140｜舰容20｜占槽1 | 脱战0.5｜工期360天｜ship_evasion_add=10 | 合金587.5 消300 粮700 矿700 能2200｜tech_colonization_1 |
+| 精英蓝水晶精髓（crystal_ship_large_blue_elite） | shipclass_military/预设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 绿水晶精髓（crystal_ship_large_green） | shipclass_military/预设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 精英绿水晶精髓（crystal_ship_large_green_elite） | shipclass_military/预设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 红水晶精髓（crystal_ship_large_red） | shipclass_military/预设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 精英红水晶精髓（crystal_ship_large_red_elite） | shipclass_military/预设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 黄水晶精髓（crystal_ship_large_yellow） | shipclass_military/预设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 精英黄水晶精髓（crystal_ship_large_yellow_elite） | shipclass_military/预设/常规 | 船体1400｜速100｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=15 | 矿630 稀有水晶31.5｜tech_metabolic_gases |
+| 蓝水晶精髓（crystal_splitter_ship_large_blue） | shipclass_military/预设/常规 | 船体2400｜速100｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=10 | 合金1000 矿1000｜无 |
+| 导管（entropy_conduit） | shipclass_entropy_conduit/预设/常规 | 船体7500｜速175｜舰容20｜占槽4 | 脱战-1｜工期0天｜ship_armor_add=3500；ship_shield_add=3500；ship_weapon_damage=0.25；ship_fire_rate_mult=0.15 | 无｜无 |
+| 巡洋舰（eventship_01） | shipclass_military/预设/常规 | 船体2000｜速140｜舰容20｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=15 | 无｜无 |
+| 巡洋舰（eventship_05） | shipclass_military/预设/常规 | 船体1800｜速140｜舰容20｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=30 | 无｜无 |
+| 拦截舰（graygoo_interdictor） | shipclass_military/预设/常规 | 船体2400｜速140｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=20；ships_upkeep_mult=-1 | 纳米50｜无 |
+| 创世方舟（guided_sapience_colonizer） | shipclass_colonizer/预设/常规 | 船体500｜速80｜舰容20｜占槽1 | 脱战0.5｜工期360天｜ship_evasion_add=10 | 合金900 消300 粮1750 矿700 能2000｜tech_colonization_1 |
+| 虚空之云（lesser_space_cloud） | shipclass_military/预设/常规 | 船体2000｜速80｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=65；ship_shield_add=2000；ship_shield_regen_add_static=20 | 能100 暗物质10｜无 |
+| 石质生物陨石（lithoid_colonizer） | shipclass_colonizer/预设/常规 | 船体500｜速160｜舰容20｜占槽1 | 脱战0.2｜工期150天｜ship_evasion_add=10 | 矿500｜tech_colonization_1 |
+| 巡洋舰（marauder_cruiser） | shipclass_military/预设/常规 | 船体2000｜速140｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=10；ship_armor_add=1300；ships_upkeep_mult=-1 | 无｜无 |
+| 实验性巡洋舰（maven_cruiser_01） | shipclass_military/预设/常规 | 船体2400｜速140｜舰容20｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=30 | 无｜无 |
+| 异次元巡洋舰（medium_ship_ed） | shipclass_military/预设/常规 | 船体2400｜速120｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=25 | 能500 泽洛50｜无 |
+| 星环基地（orbital_ring_tier_1） | shipclass_starbase/预设/常规 | 船体5000｜速0｜舰容20｜占槽2 | 脱战1｜工期720天｜starbase_defense_platform_capacity_add=2；starbase_module_capacity_add=2；starbase_building_capacity_add=0；ideological_push_mult=0.05；等共8项 | 影50 合金1500 粮1750｜tech_orbital_ring_tier_1 |
+| 海盗巡洋舰（pirate_cruiser） | shipclass_military/预设/常规 | 船体2400｜速140｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=10；ship_armor_add=34 | 无｜无 |
+| 岩居兽（reanimated_cutholoids） | shipclass_military/预设/常规 | 船体800｜速80｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=5；ship_armor_add=4500 | 无｜无 |
+| 百岁太空变形虫（reanimated_space_amoeba_centenarian） | shipclass_military/预设/常规 | 船体2000｜速120｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=1500 | 无｜无 |
+| 虚空成虫（reanimated_voidworms_large） | shipclass_military/预设/常规 | 船体4000｜速100｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=10；ship_armor_add=1000 | 无｜无 |
+| 百岁太空变形虫（space_amoeba_centenarian） | shipclass_military/预设/常规 | 船体2000｜速100｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=1500 | 粮5000 异星天然气1000｜无 |
+| 星际方舟（space_ark） | shipclass_military/预设/常规 | 船体1500｜速140｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=30 | 无｜无 |
+| 虚空之云（space_cloud） | shipclass_military/预设/常规 | 船体4000｜速80｜舰容20｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=65；ship_shield_add=10000；ship_shield_regen_add_static=20 | 能250 暗物质25｜无 |
+| 雄性太空巨鲸（space_whale_2） | shipclass_military/预设/常规 | 船体2400｜速80｜舰容20｜占槽4 | 脱战1｜工期240天｜ship_evasion_add=8；ship_armor_add=500 | 粮1530｜tech_metabolic_gases |
+| 私人殖民船（sponsored_colonizer） | shipclass_colonizer/预设/常规 | 船体500｜速80｜舰容20｜占槽1 | 脱战0.5｜工期360天｜ship_evasion_add=10 | 贸500｜tech_colonization_1 |
+| 哨站（starbase_fe_outpost） | shipclass_starbase/预设/常规 | 船体5000｜速0｜舰容20｜占槽2 | 脱战1｜工期360天｜starbase_defense_platform_capacity_add=3；ship_sensor_range_add=1；ship_evasion_mult=-1；ship_armor_add=2000；等共6项 | 合金250｜tech_starbase_1 |
+| 哨站（starbase_outpost） | shipclass_starbase/预设/常规 | 船体5000｜速0｜舰容20｜占槽2 | 脱战1｜工期360天｜starbase_defense_platform_capacity_add=3；ship_sensor_range_add=1；ship_evasion_mult=-1；ship_armor_add=2000；等共6项 | 合金225 粮262.5｜tech_starbase_1 |
+| 园林看守者（wenkwort_enforcer） | shipclass_military/预设/常规 | 船体2400｜速140｜舰容20｜占槽3 | 脱战1｜工期0天｜ship_evasion_add=15 | 无｜无 |
+| 缇扬奇族母（leviathan_01_elder_tiyanki） | shipclass_military/预设/常规 | 船体125000｜速60｜舰容30｜占槽32 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=3000 | 粮5000 异星天然气1000｜无 |
+| 缇扬奇族母（reanimated_leviathan_01_elder_tiyanki） | shipclass_military/预设/常规 | 船体125000｜速80｜舰容30｜占槽32 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=3000 | 无｜无 |
+| 远古刺蜂（large_fallen_stinger） | shipclass_military/预设/常规 | 船体6000｜速120｜舰容32｜占槽4 | 脱战1.25｜工期1920天｜ship_evasion_add=5；ship_reactor_power_mult=0.5；mod_ship_naval_cap_usage_mult=1 | 粮5040｜tech_stinger_growth_2 |
+
+#### 天灾、堕落帝国、星神兽与事件舰船（Crisis / FE / NPC）（续表 4：第 121–160 项／共 202 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 油轮（civilian_tanker） | shipclass_military/预设/常规 | 船体240｜速100｜舰容40｜占槽3 | 脱战1｜工期60天｜ship_evasion_add=5；ship_armor_add=3 | 无｜无 |
+| 战列舰（eventship_03） | shipclass_military/预设/常规 | 船体1920｜速120｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=15；ship_armor_add=37 | 无｜无 |
+| 战列舰（eventship_04） | shipclass_military/预设/常规 | 船体1920｜速120｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=8；ship_armor_add=90 | 无｜无 |
+| 战体（large_ship_ai） | shipclass_military/预设/常规 | 船体2000｜速100｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=10 | 合金200｜无 |
+| 育母（large_ship_carrier_swarm） | shipclass_military/预设/常规 | 船体4800｜速100｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=5；ship_armor_add=3000；ships_upkeep_mult=-1 | 粮2000｜无 |
+| 异次元战列舰（large_ship_ed） | shipclass_military/预设/常规 | 船体4800｜速100｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=15 | 能1000 泽洛100｜无 |
+| 战列巡洋舰（large_ship_fallen_empire） | shipclass_military/预设/常规 | 船体10000｜速100｜舰容40｜占槽4 | 脱战1｜工期600天｜ship_evasion_add=10；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1；ship_weapon_range_mult=0.2 | 合金2000｜无 |
+| 战士（large_ship_swarm） | shipclass_military/预设/常规 | 船体4800｜速100｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=5；ship_armor_add=3000；ships_upkeep_mult=-1 | 粮2000｜无 |
+| 女王捍卫者（large_ship_synth_queen） | shipclass_military/预设/常规 | 船体22500｜速100｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=10 | 合金2000｜无 |
+| 蝗灾（lost_swarm_adult） | shipclass_military/预设/常规 | 船体8000｜速100｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=5；ship_armor_add=4000；ships_upkeep_mult=-1 | 无｜无 |
+| 加列战船（marauder_galleon） | shipclass_military/预设/常规 | 船体40000｜速80｜舰容40｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=35；ships_upkeep_mult=-1 | 无｜无 |
+| 二级星环基地（orbital_ring_tier_2） | shipclass_starbase/预设/常规 | 船体10000｜速0｜舰容40｜占槽2 | 脱战1｜工期900天｜starbase_defense_platform_capacity_add=4；starbase_module_capacity_add=3；starbase_building_capacity_add=1；ideological_push_mult=0.1；等共8项 | 影100 合金3750 粮4375｜tech_starbase_4 |
+| 客轮（passenger_liner） | shipclass_military/预设/常规 | 船体240｜速100｜舰容40｜占槽3 | 脱战1｜工期60天｜ship_evasion_add=5；ship_armor_add=3 | 无｜无 |
+| 虫后（queen_swarm） | shipclass_military/预设/常规 | 船体20000｜速100｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=5；ship_armor_add=6000；ships_upkeep_mult=-1 | 粮2000｜无 |
+| 虚空三头虫（reanimated_voidworms_titan） | shipclass_military/预设/常规 | 船体12000｜速100｜舰容40｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=10；ship_armor_add=3000 | 无｜无 |
+| 雏龙（space_dragon_origin_baby） | shipclass_military/预设/常规 | 船体10000｜速200｜舰容40｜占槽8 | 脱战1｜工期1800天｜ship_evasion_add=25；ships_upkeep_mult=-1 | 稀有水晶500 异星天然气500 活体金属100｜无 |
+| 星港（starbase_starport） | shipclass_starbase/预设/常规 | 船体10000｜速0｜舰容40｜占槽2 | 脱战1｜工期360天｜starbase_module_capacity_add=2；starbase_building_capacity_add=1；starbase_defense_platform_capacity_add=6；ship_sensor_range_add=1；等共9项 | 合金375 粮437.5｜tech_starbase_2 |
+| 星垒（starbase_starhold） | shipclass_starbase/预设/常规 | 船体20000｜速0｜舰容60｜占槽2 | 脱战1｜工期720天｜starbase_module_capacity_add=4；starbase_building_capacity_add=2；starbase_defense_platform_capacity_add=9；ship_sensor_range_add=1；等共9项 | 合金1500 粮1750｜tech_starbase_3 |
+| I级噬天巨兽（behemoth_01） | shipclass_military_special/预设/常规 | 船体175000｜速120｜舰容80｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=60；ship_armor_add=100000；ship_hull_regen_add_perc=0.1；ship_disengage_chance_mult=-0.5；等共7项 | 粮5000｜无 |
+| 女王城垣（big_starbase_synth_queen） | shipclass_starbase/预设/常规 | 船体100000｜速0｜舰容80｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；starbase_defense_platform_capacity_add=12；ship_evasion_mult=-1；ship_armor_add=150000；等共7项 | 无｜无 |
+| 民用方舟 I（civilian_arkship_tier_1） | shipclass_starbase/预设/常规 | 船体2500｜速100｜舰容80｜占槽8 | 脱战2｜工期0天｜ship_evasion_add=5；ship_armor_add=1250；ship_shield_add=1250；ship_shield_regen_add_static=4.375；等共10项 | 无｜tech_civilian_arkship |
+| 恶堕化身（corrupted_avatar） | shipclass_military/预设/常规 | 船体20000｜速160｜舰容80｜占槽16 | 脱战1｜工期0天｜ship_evasion_add=25；ship_shield_add=75000；ship_shield_regen_add_static=225 | 泽洛100｜无 |
+| 利爪号（first_claw） | shipclass_military/预设/常规 | 船体15000｜速100｜舰容80｜占槽16 | 脱战1｜工期0天｜ship_evasion_add=15 | 无｜无 |
+| 母舰（graygoo_mothership） | shipclass_military/预设/常规 | 船体30000｜速120｜舰容80｜占槽16 | 脱战1｜工期0天｜ship_evasion_add=10；ships_upkeep_mult=-1 | 纳米100｜无 |
+| 军事方舟 I（military_arkship_tier_1） | shipclass_starbase/预设/常规 | 船体2500｜速100｜舰容80｜占槽8 | 脱战2｜工期0天｜ship_evasion_add=5；ship_armor_add=1250；ship_shield_add=1250；ship_shield_regen_add_static=4.375；等共11项 | 无｜tech_military_arkship |
+| L-星龙（nanite_space_dragon_baby） | shipclass_military/预设/常规 | 船体10000｜速200｜舰容80｜占槽16 | 脱战1｜工期0天｜ship_evasion_add=25；ships_upkeep_mult=-1 | 合金2500 纳米500｜无 |
+| 三级星环基地（orbital_ring_tier_3） | shipclass_starbase/预设/常规 | 船体20000｜速0｜舰容80｜占槽2 | 脱战1｜工期1080天｜starbase_defense_platform_capacity_add=6；starbase_module_capacity_add=4；starbase_building_capacity_add=2；ideological_push_mult=0.15；等共8项 | 影150 合金7500 粮8750｜tech_starbase_5 |
+| 启蒙舰船（payback_warship） | shipclass_military/预设/常规 | 船体20000｜速100｜舰容80｜占槽8 | 脱战1.25｜工期1800天｜ship_evasion_add=5 | 无｜无 |
+| 虚境化身（psionic_avatar） | shipclass_military/预设/常规 | 船体4800｜速160｜舰容80｜占槽16 | 脱战1｜工期0天｜ship_evasion_add=15；ship_shield_add=45000；ship_shield_regen_add_static=225 | 无｜无 |
+| 科研方舟 I（science_arkship_tier_1） | shipclass_starbase/预设/常规 | 船体2500｜速100｜舰容80｜占槽8 | 脱战2｜工期0天｜ship_evasion_add=5；ship_armor_add=1250；ship_shield_add=1250；ship_shield_regen_add_static=4.375；等共11项 | 无｜tech_science_arkship |
+| 虚境显圣（shroud_manifestation） | shipclass_military/预设/常规 | 船体20000｜速140｜舰容80｜占槽16 | 脱战1｜工期0天｜ship_evasion_add=25；ship_shield_add=75000；ship_shield_regen_add_static=225 | 泽洛50｜无 |
+| 以太龙幼体（space_dragon_baby） | shipclass_military/预设/常规 | 船体10000｜速200｜舰容80｜占槽16 | 脱战1｜工期0天｜ship_evasion_add=25；ships_upkeep_mult=-1 | 无｜无 |
+| 肃正核心（starbase_ai） | shipclass_starbase/预设/常规 | 船体20000｜速0｜舰容80｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；ship_evasion_mult=-1；ship_armor_add=40000；ship_shield_add=20000；等共5项 | 无｜无 |
+| 虚空巢穴（starbase_exd_0） | shipclass_starbase/预设/常规 | 船体20000｜速0｜舰容80｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；ship_evasion_mult=-1；ship_shield_add=40000；ship_weapon_range_mult=0.2 | 无｜无 |
+| 擎天堡（starbase_gatebuilders） | shipclass_starbase/预设/常规 | 船体20000｜速0｜舰容80｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；ship_evasion_mult=-1；ship_shield_add=10000；ship_armor_add=20000；等共5项 | 无｜无 |
+| 废弃孵化器（starbase_hatchery） | shipclass_starbase/预设/常规 | 船体80000｜速0｜舰容80｜占槽2 | 脱战1｜工期1440天｜starbase_module_capacity_add=6；starbase_building_capacity_add=4；starbase_defense_platform_capacity_add=15；ship_sensor_range_add=1；等共8项 | 无｜无 |
+| 堡垒（starbase_marauder） | shipclass_starbase/预设/常规 | 船体20000｜速0｜舰容80｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；ship_evasion_mult=-1；ship_shield_add=10000；ship_armor_add=20000；等共5项 | 无｜无 |
+| 星堡（starbase_starfortress） | shipclass_starbase/预设/常规 | 船体40000｜速0｜舰容80｜占槽2 | 脱战1｜工期1080天｜starbase_module_capacity_add=6；starbase_building_capacity_add=3；starbase_defense_platform_capacity_add=12；ship_sensor_range_add=1；等共9项 | 合金3750 粮4375｜tech_starbase_4 |
+| 星巢（starbase_swarm） | shipclass_starbase/预设/常规 | 船体30000｜速0｜舰容80｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；ship_evasion_mult=-1；ship_armor_add=60000；ship_weapon_range_mult=0.2 | 无｜无 |
+| 女王壁垒（starbase_synth_queen） | shipclass_starbase/预设/常规 | 船体50000｜速0｜舰容80｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；starbase_defense_platform_capacity_add=3；ship_evasion_mult=-1；ship_armor_add=100000；等共7项 | 无｜无 |
+
+#### 天灾、堕落帝国、星神兽与事件舰船（Crisis / FE / NPC）（续表 5：第 161–200 项／共 202 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 凝望者（temple_of_whispers） | shipclass_military/预设/常规 | 船体10000｜速80｜舰容80｜占槽8 | 脱战1｜工期0天｜无 | 无｜无 |
+| 民用方舟 II（civilian_arkship_tier_2） | shipclass_starbase/预设/常规 | 船体5000｜速100｜舰容100｜占槽16 | 脱战2｜工期900天｜ship_evasion_add=5；ship_armor_add=2500；ship_shield_add=2500；ship_shield_regen_add_static=8.75；等共10项 | 合金5000 影250｜tech_arkship_tier_2 |
+| 加列战船（galleon） | shipclass_military/预设/常规 | 船体40000｜速80｜舰容100｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=5 | 合金5000｜无 |
+| 军事方舟 III（military_arkship_champions_forge） | shipclass_starbase/预设/常规 | 船体10000｜速100｜舰容100｜占槽32 | 脱战2｜工期1080天｜ship_evasion_add=5；ship_armor_add=20000；ship_shield_add=20000；ship_shield_regen_add_static=70；等共8项 | 无｜无 |
+| 军事方舟 II（military_arkship_tier_2） | shipclass_starbase/预设/常规 | 船体5000｜速100｜舰容100｜占槽16 | 脱战2｜工期900天｜ship_evasion_add=5；ship_armor_add=2500；ship_shield_add=2500；ship_shield_regen_add_static=8.75；等共11项 | 合金5000 影250｜tech_arkship_tier_2 |
+| 科研方舟 II（science_arkship_tier_2） | shipclass_starbase/预设/常规 | 船体5000｜速100｜舰容100｜占槽16 | 脱战2｜工期900天｜ship_evasion_add=5；ship_armor_add=2500；ship_shield_add=2500；ship_shield_regen_add_static=8.75；等共11项 | 合金5000 影250｜tech_arkship_tier_2 |
+| 擎天堡（starbase_citadel） | shipclass_starbase/预设/常规 | 船体80000｜速0｜舰容100｜占槽2 | 脱战1｜工期1440天｜starbase_module_capacity_add=6；starbase_building_capacity_add=4；starbase_defense_platform_capacity_add=15；ship_sensor_range_add=1；等共9项 | 合金7500 粮8750｜tech_starbase_5 |
+| 次元锚（starbase_exd） | shipclass_starbase/预设/常规 | 船体120000｜速0｜舰容100｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；ship_evasion_mult=-1；ship_shield_add=80000；ship_armor_add=20000；等共6项 | 无｜无 |
+| II级噬天巨兽（behemoth_02） | shipclass_military_special/预设/常规 | 船体437500｜速120｜舰容120｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=40；ship_armor_add=437500；ship_hull_regen_add_perc=0.15；ship_weapon_damage=1.5；等共7项 | 粮10000｜无 |
+| 民用方舟 III（civilian_arkship_tier_3） | shipclass_starbase/预设/常规 | 船体10000｜速100｜舰容120｜占槽32 | 脱战2｜工期1080天｜ship_evasion_add=5；ship_armor_add=5000；ship_shield_add=5000；ship_shield_regen_add_static=17.5；等共10项 | 合金5000 影250｜tech_arkship_tier_3 |
+| 泰坦（massive_ship_fallen_empire） | shipclass_military/预设/常规 | 船体40000｜速100｜舰容120｜占槽16 | 脱战0.5｜工期1800天｜ship_evasion_add=2；ship_hull_regen_add_perc=0.1；ship_armor_regen_add_perc=0.1；ship_weapon_range_mult=0.2 | 合金10000｜无 |
+| 军事方舟 III（military_arkship_tier_3） | shipclass_starbase/预设/常规 | 船体10000｜速100｜舰容120｜占槽32 | 脱战2｜工期1080天｜ship_evasion_add=5；ship_armor_add=5000；ship_shield_add=5000；ship_shield_regen_add_static=17.5；等共11项 | 合金5000 影250｜tech_arkship_tier_3 |
+| 科研方舟 III（science_arkship_tier_3） | shipclass_starbase/预设/常规 | 船体10000｜速100｜舰容120｜占槽32 | 脱战2｜工期1080天｜ship_evasion_add=5；ship_armor_add=5000；ship_shield_add=5000；ship_shield_regen_add_static=17.5；等共11项 | 合金5000 影250｜tech_arkship_tier_3 |
+| 穹顶舰（azaryn_dome） | shipclass_science_ship/预设/常规 | 船体40000｜速80｜舰容160｜占槽0 | 脱战1｜工期0天｜无 | 无｜无 |
+| III级噬天巨兽（behemoth_03） | shipclass_military_special/预设/常规 | 船体1000000｜速120｜舰容160｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=1000000；ship_hull_regen_add_perc=0.2；ship_windup_mult=0.5；等共8项 | 粮25000｜无 |
+| 拾荒机器人（leviathan_01_scavenger_bot） | shipclass_military/预设/常规 | 船体100000｜速60｜舰容160｜占槽4 | 脱战1｜工期0天｜ships_upkeep_mult=-1；ship_shield_add=50000；ship_armor_add=50000 | 合金5000 矿5000｜无 |
+| 扭曲意识（warped_consciousness） | shipclass_military/预设/常规 | 船体20000｜速80｜舰容160｜占槽32 | 脱战1｜工期0天｜ship_evasion_add=25；ship_hull_add=985000；ship_shield_add=2000000；ship_shield_hardening_add=1 | 泽洛100｜无 |
+| 小行星（asteroid） | shipclass_military/预设/常规 | 船体9000｜速｜舰容200｜占槽1 | 脱战1｜工期0天｜ship_evasion_mult=-1 | 无｜无 |
+| 以太巨龙（space_dragon_red） | shipclass_military/预设/常规 | 船体150000｜速160｜舰容200｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000 | 无｜无 |
+| 无限神机（sphere） | shipclass_military/预设/常规 | 船体50000｜速80｜舰容200｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=35；ship_armor_add=20000 | 合金5000｜无 |
+| 噬星者（stellarite） | shipclass_military/预设/常规 | 船体200000｜速30｜舰容200｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=30 | 能5000｜无 |
+| 位面之魇（dimensional_horror） | shipclass_military/预设/常规 | 船体100000｜速0｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_shield_add=100000；ship_armor_add=100000；ship_weapon_range_mult=0.5 | 暗物质200｜无 |
+| 探测器个体（enigmatic_cache） | shipclass_science_ship/预设/常规 | 船体1000｜速60｜舰容250｜占槽1 | 脱战1｜工期0天｜ship_evasion_add=50；ship_armor_add=200 | 合金5000 暗物质1000｜无 |
+| 虚空孳孽（leviathan_01_voidspawn） | shipclass_military/预设/常规 | 船体100000｜速100｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000；ships_upkeep_mult=-1 | 粮5000｜无 |
+| 无畏战舰（npc_warship_01） | shipclass_military/预设/常规 | 船体20000｜速100｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=2；ships_upkeep_mult=-1；ship_weapon_damage=2；ship_shield_mult=3；等共5项 | 合金5000｜无 |
+| 虚空孳孽（reanimated_leviathan_01_voidspawn） | shipclass_military/预设/常规 | 船体100000｜速120｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000；ships_upkeep_mult=-1 | 无｜无 |
+| 巨龙（reanimated_space_dragon_blue） | shipclass_military/预设/常规 | 船体150000｜速160｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000 | 无｜无 |
+| 天龙（reanimated_space_dragon_origin） | shipclass_military/预设/常规 | 船体150000｜速160｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000 | 无｜无 |
+| 以太巨龙（reanimated_space_dragon_red） | shipclass_military/预设/常规 | 船体150000｜速160｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000 | 无｜无 |
+| 巨龙（space_dragon_blue） | shipclass_military/预设/常规 | 船体150000｜速160｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000 | 无｜无 |
+| 天龙（space_dragon_origin） | shipclass_military/预设/常规 | 船体150000｜速160｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=25；ship_armor_add=100000 | 无｜无 |
+| 贸易站（starbase_caravaneer） | shipclass_starbase/预设/常规 | 船体40000｜速0｜舰容250｜占槽2 | 脱战1｜工期720天｜ship_evasion_mult=-1；ship_shield_add=10000；ship_armor_add=10000；ship_weapon_range_mult=0.2 | 无｜无 |
+| 剧毒的半神（toxic_demigod） | shipclass_military_special/预设/常规 | 船体150000｜速160｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_shield_add=150000；ship_armor_add=50000；ship_weapon_range_mult=0.5 | 无｜无 |
+| 毒圣（toxic_god） | shipclass_military_special/预设/常规 | 船体150000｜速160｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_mult=-1；ship_shield_add=150000；ship_armor_add=50000；ship_weapon_range_mult=0.5 | 无｜无 |
+| 虚空虫巢穴（voidworm_nest） | shipclass_starbase/预设/常规 | 船体30000｜速0｜舰容250｜占槽2 | 脱战1｜工期720天｜ship_sensor_range_add=1；ship_evasion_mult=-1；ship_armor_add=60000；ship_weapon_range_mult=0.2 | 无｜无 |
+| 蓝色幽魂（wraith_01_blue） | shipclass_military/预设/常规 | 船体80000｜速80｜舰容250｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=75；ship_armor_add=10000 | 能5000｜无 |
+| 幽魂（wraith_01_red） | shipclass_military/预设/常规 | 船体80000｜速80｜舰容250｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=75；ship_armor_add=10000 | 能5000｜无 |
+| 幽魂（wraith_01_yellow） | shipclass_military/预设/常规 | 船体80000｜速80｜舰容250｜占槽4 | 脱战1｜工期0天｜ship_evasion_add=75；ship_armor_add=10000 | 能5000｜无 |
+| IV级噬天巨兽（behemoth_04） | shipclass_military_special/预设/常规 | 船体1000000｜速120｜舰容320｜占槽8 | 脱战1｜工期0天｜ship_evasion_add=35；ship_armor_add=1000000；ship_hull_regen_add_perc=0.25；ship_windup_mult=0.5；等共8项 | 粮50000｜无 |
+| 视界刺针（monadic_qerr） | shipclass_military_special/预设/常规 | 船体1000000｜速80｜舰容320｜占槽0 | 脱战1｜工期0天｜ship_evasion_add=2；ship_armor_add=500000 | 无｜无 |
+
+#### 天灾、堕落帝国、星神兽与事件舰船（Crisis / FE / NPC）（续表 6：第 201–202 项／共 202 项）
+
+| 舰船名称（ID） | 舰级／可设计／生物舰 | 船体·航速·舰容(size)·指挥占槽 | 脱战系数·基础工期(天)·闪避与核心修正 | 基础造价与前置 |
+| --- | --- | --- | --- | --- |
+| 觉醒体（voidspawn_boss） | shipclass_military_special/预设/常规 | 船体1500000｜速80｜舰容500｜占槽100 | 脱战1｜工期0天｜ship_armor_add=1500000；ship_disengage_chance_mult=-2 | 无｜无 |
+| 女王泰坦（synth_queen_titan） | shipclass_military_special/预设/常规 | 船体1750000｜速120｜舰容640｜占槽8 | 脱战1｜工期6000天｜ship_evasion_add=5；ship_armor_add=1250000；ship_shield_add=500000；ships_upkeep_mult=-1；等共8项 | 无｜无 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[11 · 武器舰船甲盾明细](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ 上一章：[11.1 · 652 武器原始数值](<#11.1 · 全武器与舰载机原始数值表（共 652 项）>) ｜ 下一章：[11.3 · 854 甲盾辅件数值](<#11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）>)
+
+{{||群星知识库/页脚反向链接}}

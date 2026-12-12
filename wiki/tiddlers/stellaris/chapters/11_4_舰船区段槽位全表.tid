@@ -1,0 +1,138 @@
+caption: 11.4 · 舰船区段槽位全表
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md
+stellaris-anchor: 11_sections
+stellaris-kind: chapter
+stellaris-order: 11.4
+stellaris-version: 4.6.1
+stellaris-vol: 11
+tags: [[11 · 全实体数值计算明细：武器、舰船与甲盾组件]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 11.4 · 主力舰船与方舟生物舰区段槽位全表
+type: text/markdown
+
+> **所属分卷**：[11 · 全实体数值计算明细：武器、舰船与甲盾组件](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md`（第 `4/5` 章，原节标题：四、主力舰船与方舟／生物舰区段槽位全表（Section Templates））
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[11 · 武器舰船甲盾明细](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ 上一章：[11.3 · 854 甲盾辅件数值](<#11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）>) ｜ 下一章：[11.5 · 天灾堕落敌方配装](<#11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表>)
+
+## 四、主力舰船与方舟／生物舰区段槽位全表（Section Templates）
+
+### 全 98 项主力舰／生物舰／方舟区段槽位矩阵（共 98 项）
+
+| 区段名称（ID） | 适用舰型／插槽位 | 武器槽位配置 | 甲盾防御／辅助槽位 | 基础造价 |
+| --- | --- | --- | --- | --- |
+| 齐射舰艏（BATTLESHIP_BOW_L1M1S2） | battleship / bow | L×1 M×1 S×2 | 大3 中0 小0 辅0 | alloys:640 |
+| 巨炮舰艏（BATTLESHIP_BOW_L2） | battleship / bow | L×2 | 大3 中0 小0 辅0 | alloys:640 |
+| 格纳库舰艏（BATTLESHIP_BOW_M1S2SHB） | battleship / bow | H×1 M×1 P×2 | 大3 中0 小0 辅0 | alloys:640 |
+| 脊峰舰艏（BATTLESHIP_BOW_M2S4） | battleship / bow | X×1 | 大3 中0 小0 辅0 | alloys:640 |
+| 齐射核心（BATTLESHIP_MID_L2M2） | battleship / mid | L×2 M×2 | 大3 中0 小0 辅0 | alloys:640 |
+| 巨炮核心（BATTLESHIP_MID_L3） | battleship / mid | L×3 | 大3 中0 小0 辅0 | alloys:640 |
+| 格纳库核心（BATTLESHIP_MID_M4SHB） | battleship / mid | H×1 M×4 | 大3 中0 小0 辅0 | alloys:640 |
+| 航母核心（BATTLESHIP_MID_S4LHB） | battleship / mid | H×2 S×2 P×2 | 大3 中0 小0 辅0 | alloys:640 |
+| 巨炮舰艉（BATTLESHIP_STERN_L1） | battleship / stern | L×1 | 大0 中0 小0 辅2 | alloys:640 |
+| 齐射舰艉（BATTLESHIP_STERN_M2） | battleship / stern | M×2 | 大0 中0 小0 辅3 | alloys:640 |
+| 泰坦舰艏（BIO_TITAN_BOW） | bio_titan / bow | T×1 | 大6 中0 小0 辅0 | food:1600 mult:3.5 |
+| 泰坦核心（BIO_TITAN_MID） | bio_titan / mid | L×4 | 大6 中0 小0 辅0 | food:1600 mult:3.5 |
+| 泰坦舰艉（BIO_TITAN_STERN） | bio_titan / stern | L×2 | 大0 中0 小0 辅3 | food:1600 mult:3.5 |
+| 巨像区段（SHIP_COLOSSUS_SECTION） | colossus / ship | T×1 | 大6 中0 小0 辅0 | 随船体计 |
+| 导管核心（entropy_conduit_key） | conduit_station / core | X×1 | 大0 中0 小0 辅1 | 随船体计 |
+| 哨卫核心（CORVETTE_MID_S2PD1） | corvette / mid | S×2 P×1 | 大0 中0 小3 辅1 | alloys:40 |
+| 拦截者核心（CORVETTE_MID_S3） | corvette / mid | S×3 | 大0 中0 小3 辅1 | alloys:40 |
+| 炮击框架（COSMO_CRISIS_BATTLECRUISER_2H1X2L4M） | cosmo_crisis_battlecruiser / mid | X×2 H×2 L×2 M×4 | 大8 中0 小0 辅3 | alloys:1200 |
+| 雷击框架（COSMO_CRISIS_BATTLECRUISER_2H1X4G4M） | cosmo_crisis_battlecruiser / mid | X×2 H×2 M×8 | 大8 中0 小0 辅3 | alloys:1200 |
+| 炮击框架（COSMO_CRISIS_DESTROYER_1L4S4P） | cosmo_crisis_destroyer / mid | L×2 S×4 P×4 | 大0 中6 小0 辅2 | alloys:600 |
+| 雷击框架（COSMO_CRISIS_DESTROYER_2G4S4P） | cosmo_crisis_destroyer / mid | M×3 S×4 P×4 | 大0 中6 小0 辅2 | alloys:600 |
+| 远古孵后（COSMO_CRISIS_HARBINGER_SECTION） | cosmo_crisis_harbinger / mid | H×6 | 大6 中0 小0 辅3 | food:800 mult:5 |
+| 远古颚蚁（COSMO_CRISIS_MAULER_SECTION） | cosmo_crisis_mauler / mid | S×2 P×2 | 大0 中0 小8 辅2 | food:160 mult:5 |
+| 远古刺蜂（COSMO_CRISIS_STINGER_SECTION） | cosmo_crisis_stinger / mid | T×2 X×4 L×4 | 大12 中0 小0 辅3 | food:1440 mult:5 |
+| 悖论泰坦舰（COSMO_CRISIS_TITAN_1T8L4M4H） | cosmo_crisis_titan / mid | T×2 H×4 L×8 M×4 | 大20 中0 小0 辅4 | alloys:8000 |
+| 远古织蛛（COSMO_CRISIS_WEAVER_SECTION） | cosmo_crisis_weaver / mid | M×6 P×6 | 大0 中4 小2 辅3 | food:320 mult:5 |
+| 巨炮舰艏（CRUISER_BOW_L1） | cruiser / bow | L×1 | 大0 中4 小0 辅0 | alloys:240 |
+| 鱼雷舰艏（CRUISER_BOW_M1S2） | cruiser / bow | M×1 S×2 | 大0 中4 小0 辅0 | alloys:240 |
+| 齐射舰艏（CRUISER_BOW_M2） | cruiser / bow | M×2 | 大0 中4 小0 辅0 | alloys:240 |
+| 巨炮核心（CRUISER_MID_L1M1） | cruiser / mid | L×1 M×1 | 大0 中4 小0 辅0 | alloys:240 |
+| 鱼雷核心（CRUISER_MID_M2S2） | cruiser / mid | M×2 S×2 | 大0 中4 小0 辅0 | alloys:240 |
+| 齐射核心（CRUISER_MID_M3） | cruiser / mid | M×3 | 大0 中4 小0 辅0 | alloys:240 |
+| 格纳库核心（CRUISER_MID_S2HB） | cruiser / mid | H×1 P×2 | 大0 中4 小0 辅0 | alloys:240 |
+| 齐射舰艉（CRUISER_STERN_M1） | cruiser / stern | M×1 | 大0 中0 小0 辅2 | alloys:240 |
+| 炮艇舰艉（CRUISER_STERN_S2） | cruiser / stern | S×2 | 大0 中0 小0 辅3 | alloys:240 |
+| 巨炮舰艏（DESTROYER_BOW_L1） | destroyer / bow | L×1 | 大0 中0 小6 辅0 | alloys:120 |
+| 炮艇舰艏（DESTROYER_BOW_M1S2） | destroyer / bow | M×1 S×2 | 大0 中0 小6 辅0 | alloys:120 |
+| 哨卫舰艏（DESTROYER_BOW_S3） | destroyer / bow | S×2 P×1 | 大0 中0 小6 辅0 | alloys:120 |
+| 炮艇舰艉（DESTROYER_STERN_M1） | destroyer / stern | M×1 | 大0 中0 小0 辅1 | alloys:120 |
+| 哨卫舰艉（DESTROYER_STERN_PD2） | destroyer / stern | P×2 | 大0 中0 小0 辅1 | alloys:120 |
+
+#### 全 98 项主力舰／生物舰／方舟区段槽位矩阵（续表 2：第 41–80 项／共 98 项）
+
+| 区段名称（ID） | 适用舰型／插槽位 | 武器槽位配置 | 甲盾防御／辅助槽位 | 基础造价 |
+| --- | --- | --- | --- | --- |
+| 拦截者舰艉（DESTROYER_STERN_S2） | destroyer / stern | S×2 | 大0 中0 小0 辅2 | alloys:120 |
+| 齐射舰艏（EMBER_BATTLESHIP_BOW_L1M1S2） | ember_battleship / bow | L×1 M×1 S×2 | 大3 中0 小0 辅0 | 随船体计 |
+| 巨炮舰艏（EMBER_BATTLESHIP_BOW_L2） | ember_battleship / bow | L×2 | 大3 中0 小0 辅0 | 随船体计 |
+| 格纳库舰艏（EMBER_BATTLESHIP_BOW_M1S2SHB） | ember_battleship / bow | H×1 M×1 P×2 | 大3 中0 小0 辅0 | 随船体计 |
+| 脊峰舰艏（EMBER_BATTLESHIP_BOW_XL） | ember_battleship / bow | X×1 | 大3 中0 小0 辅0 | 随船体计 |
+| 齐射核心（EMBER_BATTLESHIP_MID_L2M2） | ember_battleship / mid | L×2 M×2 | 大3 中0 小0 辅0 | 随船体计 |
+| 巨炮核心（EMBER_BATTLESHIP_MID_L3） | ember_battleship / mid | L×3 | 大3 中0 小0 辅0 | 随船体计 |
+| 格纳库核心（EMBER_BATTLESHIP_MID_M4SHB） | ember_battleship / mid | H×1 M×4 | 大3 中0 小0 辅0 | 随船体计 |
+| 航母核心（EMBER_BATTLESHIP_MID_S4LHB） | ember_battleship / mid | H×2 S×2 P×2 | 大3 中0 小0 辅0 | 随船体计 |
+| 巨炮舰艉（EMBER_BATTLESHIP_STERN_L1） | ember_battleship / stern | L×1 | 大0 中0 小0 辅2 | 随船体计 |
+| 齐射舰艉（EMBER_BATTLESHIP_STERN_M2） | ember_battleship / stern | M×2 | 大0 中0 小0 辅3 | 随船体计 |
+| 巨炮舰艏（EMBER_CRUISER_BOW_L1） | ember_cruiser / bow | L×1 | 大0 中4 小0 辅0 | 随船体计 |
+| 鱼雷舰艏（EMBER_CRUISER_BOW_M1S2） | ember_cruiser / bow | M×1 S×2 | 大0 中4 小0 辅0 | 随船体计 |
+| 齐射舰艏（EMBER_CRUISER_BOW_M2） | ember_cruiser / bow | M×2 | 大0 中4 小0 辅0 | 随船体计 |
+| 巨炮核心（EMBER_CRUISER_MID_L1M1） | ember_cruiser / mid | L×1 M×1 | 大0 中4 小0 辅0 | 随船体计 |
+| 鱼雷核心（EMBER_CRUISER_MID_M2S2） | ember_cruiser / mid | M×2 S×2 | 大0 中4 小0 辅0 | 随船体计 |
+| 齐射核心（EMBER_CRUISER_MID_M3） | ember_cruiser / mid | M×3 | 大0 中4 小0 辅0 | 随船体计 |
+| 格纳库核心（EMBER_CRUISER_MID_S2HB） | ember_cruiser / mid | H×1 P×2 | 大0 中4 小0 辅0 | 随船体计 |
+| 齐射舰艉（EMBER_CRUISER_STERN_M1） | ember_cruiser / stern | M×1 | 大0 中0 小0 辅2 | 随船体计 |
+| 炮艇舰艉（EMBER_CRUISER_STERN_S2） | ember_cruiser / stern | S×2 | 大0 中0 小0 辅3 | 随船体计 |
+| NOMAD_CRUISER_MID | eventship_05 / mid | L×1 M×2 S×3 | 大0 中6 小0 辅1 | 随船体计 |
+| 鱼雷核心（CORVETTE_MID_M1S1） | frigate / mid | M×1 S×1 | 大0 中0 小5 辅2 | alloys:60 |
+| 成长体（炮击）（HARBINGER_STAGE_1_artillery） | harbinger_stage_1 / mid | H×2 | 大0 中8 小0 辅2 | food:200 mult:3.5 |
+| 成长体（哨戒）（HARBINGER_STAGE_1_picket） | harbinger_stage_1 / mid | H×2 P×4 | 大0 中8 小0 辅2 | food:200 mult:3.5 |
+| 成熟体（炮击）（HARBINGER_STAGE_2_artillery） | harbinger_stage_2 / mid | H×3 | 大4 中2 小0 辅2 | food:400 mult:3.5 |
+| 成熟体（线列）（HARBINGER_STAGE_2_picket） | harbinger_stage_2 / mid | H×3 P×6 | 大4 中2 小0 辅2 | food:400 mult:3.5 |
+| 完全体（炮击）（HARBINGER_STAGE_3_artillery） | harbinger_stage_3 / mid | H×4 | 大6 中0 小0 辅3 | food:800 mult:3.5 |
+| 完全体（线列）（HARBINGER_STAGE_3_picket） | harbinger_stage_3 / mid | H×4 P×8 | 大6 中0 小0 辅3 | food:800 mult:3.5 |
+| 主宰（CORE_JUGGERNAUT_SECTION） | juggernaut / core | X×2 H×6 M×5 | 大21 中0 小0 辅4 | alloys:10000 |
+| large_fallen_harbinger_section | large_fallen_harbinger / mid | H×6 | 大6 中0 小0 辅3 | food:800 mult:3.5 |
+| 远古颚蚁（large_fallen_mauler） | large_fallen_mauler / mid | S×4 | 大0 中0 小8 辅2 | food:160 mult:3.5 |
+| large_fallen_stinger_section | large_fallen_stinger / mid | T×2 X×4 L×4 | 大12 中0 小0 辅3 | food:1440 mult:3.5 |
+| large_fallen_weaver_section | large_fallen_weaver / mid | M×6 P×6 | 大0 中4 小2 辅3 | food:320 mult:3.5 |
+| 成长体（哨戒）（MAULER_STAGE_1_picket） | mauler_stage_1 / mid | P×1 | 大0 中0 小2 辅1 | food:40 mult:3.5 |
+| 成长体（蜂拥）（MAULER_STAGE_1_swarm） | mauler_stage_1 / mid | S×1 | 大0 中0 小2 辅1 | food:40 mult:3.5 |
+| 成熟体（线列）（MAULER_STAGE_2_picket） | mauler_stage_2 / mid | P×2 | 大0 中0 小4 辅1 | food:80 mult:3.5 |
+| 成熟体（蜂拥）（MAULER_STAGE_2_swarm） | mauler_stage_2 / mid | S×2 | 大0 中0 小4 辅1 | food:80 mult:3.5 |
+| 完全体（线列）（MAULER_STAGE_3_picket） | mauler_stage_3 / mid | P×2 | 大0 中0 小6 辅2 | food:160 mult:3.5 |
+| 完全体（蜂拥）（MAULER_STAGE_3_swarm） | mauler_stage_3 / mid | S×2 | 大0 中0 小6 辅2 | food:160 mult:3.5 |
+| monadic_qerr_section | monadic_qerr / mid | 无武器槽 | 大20 中0 小0 辅0 | 随船体计 |
+
+#### 全 98 项主力舰／生物舰／方舟区段槽位矩阵（续表 3：第 81–98 项／共 98 项）
+
+| 区段名称（ID） | 适用舰型／插槽位 | 武器槽位配置 | 甲盾防御／辅助槽位 | 基础造价 |
+| --- | --- | --- | --- | --- |
+| NOMAD_DESTROYER_MID | nomad_destroyer / mid | L×1 S×2 | 大0 中3 小0 辅0 | 随船体计 |
+| small_fallen_weaver_section | small_fallen_weaver / mid | M×2 P×4 | 大0 中0 小8 辅2 | food:80 mult:3.5 |
+| 星火炮核心（starfire_cannon_key） | starfire_cannon / ship | X×1 | 大0 中0 小0 辅3 | 随船体计 |
+| 成长体（炮击）（STINGER_STAGE_1_artillery） | stinger_stage_1 / mid | X×2 L×2 | 大5 中0 小0 辅1 | food:360 mult:3.5 |
+| 成长体（线列）（STINGER_STAGE_1_line） | stinger_stage_1 / mid | L×3 M×6 | 大5 中0 小0 辅1 | food:360 mult:3.5 |
+| 成熟体（炮击）（STINGER_STAGE_2_artillery） | stinger_stage_2 / mid | X×3 L×3 | 大7 中0 小0 辅2 | food:720 mult:3.5 |
+| 成熟体（线列）（STINGER_STAGE_2_line） | stinger_stage_2 / mid | L×9 | 大7 中0 小0 辅2 | food:720 mult:3.5 |
+| 完全体（炮击）（STINGER_STAGE_3_artillery） | stinger_stage_3 / mid | X×4 L×4 | 大9 中0 小0 辅3 | food:1440 mult:3.5 |
+| 完全体（线列）（STINGER_STAGE_3_line） | stinger_stage_3 / mid | L×12 | 大9 中0 小0 辅3 | food:1440 mult:3.5 |
+| 泰坦舰艏（TITAN_BOW） | titan / bow | T×1 | 大6 中0 小0 辅0 | alloys:1600 |
+| 泰坦核心（TITAN_MID） | titan / mid | L×4 | 大6 中0 小0 辅0 | alloys:1600 |
+| 泰坦舰艉（TITAN_STERN） | titan / stern | L×2 | 大0 中0 小0 辅3 | alloys:1600 |
+| 成长体（支援）（WEAVER_STAGE_1_buffer） | weaver_stage_1 / mid | M×2 P×2 | 大0 中0 小6 辅2 | food:80 mult:3.5 |
+| 成长体（压制）（WEAVER_STAGE_1_debuffer） | weaver_stage_1 / mid | M×2 P×2 | 大0 中0 小6 辅2 | food:80 mult:3.5 |
+| 成熟体（支援）（WEAVER_STAGE_2_buffer） | weaver_stage_2 / mid | M×3 P×3 | 大0 中2 小4 辅2 | food:160 mult:3.5 |
+| 成熟体（压制）（WEAVER_STAGE_2_debuffer） | weaver_stage_2 / mid | M×3 P×3 | 大0 中2 小4 辅2 | food:160 mult:3.5 |
+| 完全体（支援）（WEAVER_STAGE_3_buffer） | weaver_stage_3 / mid | M×4 P×4 | 大0 中4 小2 辅3 | food:320 mult:3.5 |
+| 完全体（压制）（WEAVER_STAGE_3_debuffer） | weaver_stage_3 / mid | M×4 P×4 | 大0 中4 小2 辅3 | food:320 mult:3.5 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[11 · 武器舰船甲盾明细](<#11 · 全实体数值计算明细：武器、舰船与甲盾组件>) ｜ 上一章：[11.3 · 854 甲盾辅件数值](<#11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）>) ｜ 下一章：[11.5 · 天灾堕落敌方配装](<#11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表>)
+
+{{||群星知识库/页脚反向链接}}

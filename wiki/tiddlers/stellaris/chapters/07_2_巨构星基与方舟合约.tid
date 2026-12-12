@@ -1,0 +1,884 @@
+caption: 07.2 · 巨构星基与方舟合约
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 07_百科_星球建筑区划与巨构星基.md
+stellaris-anchor: 07_megastructures
+stellaris-kind: chapter
+stellaris-order: 07.2
+stellaris-version: 4.6.1
+stellaris-vol: 07
+tags: [[07 · 百科：星球建筑、区划与巨构星基]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴
+type: text/markdown
+
+> **所属分卷**：[07 · 百科：星球建筑、区划与巨构星基](<#07 · 百科：星球建筑、区划与巨构星基>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/07_百科_星球建筑区划与巨构星基.md`（第 `2/2` 章，原节标题：百科二：Stellaris 4.6.1 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[07 · 建筑区划与巨构](<#07 · 百科：星球建筑、区划与巨构星基>) ｜ 上一章：[07.1 · 行星建筑与区划岗位](<#07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴>)
+
+## 百科二：Stellaris 4.6.1 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴
+
+> **基准版本**：`Stellaris Corona Borealis v4.6.1` 实装脚本全量提取（收录 **`75` 组巨构/千兆结构家族（`173` 阶段）**、**`9` 项星海殿堂模块**、**`12` 项巨型结构超频模式**、**`41` 级星基/星环/方舟等级**、**`132` 项星基与方舟模块**、**`119` 项星基与方舟建筑**、**`73` 项游牧合约** 与 **`23` 项游牧任务**）。
+
+> **定名校准**：`dyson_gun` 游戏内官方简体中文译名为 **`星际大炮`**（非民间俗称“戴森炮”）；`deep_space_citadel` 官方译名为 **`深空擎天堡`**；`grand_archive` 官方译名为 **`博物天枢`**；`galactic_halls` 官方译名为 **`星海殿堂`**；`galactic_crucible` 官方译名为 **`星系熔炉`**。
+
+---
+
+### 一、全 75 组巨型/千兆结构家族（`173` 建造阶段）与星海殿堂 `9` 模块全图鉴
+
+#### 1.1 全 75 组巨构/千兆结构家族总索引（`megastructure_families`）
+
+| 巨构家族（ID） | 阶段数 | 包含阶段 ID | 源码文件与前置 |
+| --- | --- | --- | --- |
+| 方舟（arkship） | 1 | `arkship_ruined` | · 无前置 |
+| 民用方舟（arkship_civilian_dummy） | 1 | `arkship_civilian_dummy` | · 无前置 |
+| 军事方舟（arkship_military_dummy） | 1 | `arkship_military_dummy` | · 无前置 |
+| 科研方舟（arkship_science_dummy） | 1 | `arkship_science_dummy` | · 无前置 |
+| 破碎的巨兽卵（behemoth_big_egg） | 1 | `behemoth_big_egg_ruined` | · 无前置 |
+| 噬天巨兽蛹（behemoth_chrysalis） | 1 | `behemoth_chrysalis` | · 无前置 |
+| 噬天巨兽蛹（behemoth_chrysalis_big） | 1 | `behemoth_chrysalis_big` | · 无前置 |
+| 生长成熟（behemoth_chrysalis_big_hatch） | 1 | `behemoth_chrysalis_big_hatch` | · 无前置 |
+| 生长成熟（behemoth_chrysalis_hatch） | 1 | `behemoth_chrysalis_hatch` | · 无前置 |
+| 噬天巨兽卵（behemoth_egg） | 2 | `behemoth_egg` → `behemoth_egg_ruined` | · 无前置 |
+| 孵化巨兽卵（behemoth_egg_hatch） | 1 | `behemoth_egg_hatch` | · 无前置 |
+| 孵化兽卵（behemoth_fast_egg_hatch） | 1 | `behemoth_fast_egg_hatch` | · 无前置 |
+| 噬天巨兽卵（behemoth_fleet_egg） | 1 | `behemoth_fleet_egg` | · 无前置 |
+| 孵化兽卵（behemoth_slow_egg_hatch） | 1 | `behemoth_slow_egg_hatch` | · 无前置 |
+| 孵化兽卵（behemoth_strong_egg_hatch） | 1 | `behemoth_strong_egg_hatch` | · 无前置 |
+| 方舟（民用）（civilian_arkship_megastructure） | 1 | `civilian_arkship_megastructure` | · 无前置 |
+| 节肢类（collossus_arthropoid_dummy） | 1 | `collossus_arthropoid_dummy` | · 无前置 |
+| 鸟类（collossus_avian_dummy） | 1 | `collossus_avian_dummy` | · 无前置 |
+| 真菌类（collossus_fungoid_dummy） | 1 | `collossus_fungoid_dummy` | · 无前置 |
+| 哺乳类（collossus_mammalian_dummy） | 1 | `collossus_mammalian_dummy` | · 无前置 |
+| 软体类（collossus_molluscoid_dummy） | 1 | `collossus_molluscoid_dummy` | · 无前置 |
+| 爬行类（collossus_reptile_dummy） | 1 | `collossus_reptile_dummy` | · 无前置 |
+| 视界刺针（cosmogenesis_needle） | 1 | `cosmogenesis_needle` | · 无前置 |
+| 突触凝练机（cosmogenesis_world） | 2 | `cosmogenesis_world_0` → `cosmogenesis_world_ruined` | · 科技:可缩放储备池计算 |
+| 以太相引擎框架（crisis_sphere） | 6 | `crisis_sphere_0` → `crisis_sphere_1` → `crisis_sphere_2` …共6项 | · 无前置 |
+| 深空擎天堡（deep_space_citadel） | 1 | `deep_space_citadel_0` | · 科技:深空擎天堡 |
+| 星际大炮（dyson_gun） | 5 | `dyson_gun_0` → `dyson_gun_1` → `dyson_gun_2` …共5项 | · 科技:星际大炮 |
+| 星际大炮（dyson_gun_0） | 1 | `dyson_gun_0_restored` | · 无前置 |
+| 戴森球基址（dyson_sphere） | 9 | `dyson_sphere_0` → `dyson_sphere_1` → `dyson_sphere_2` …共9项 | · 科技:戴森球 |
+| 奇迹球（dyson_sphere_disco） | 2 | `dyson_sphere_disco` → `dyson_sphere_disco_restored` | · DLC:复仇女神 |
+| 戴森云：阵列（dyson_swarm） | 3 | `dyson_swarm_1` → `dyson_swarm_2` → `dyson_swarm_3` | · 科技:戴森云 · DLC:机械时代 |
+| 星系熔炉框架（galactic_crucible） | 7 | `galactic_crucible_0` → `galactic_crucible_1` → `galactic_crucible_2` …共7项 | · 无前置 |
+| 星系熔炉（galactic_crucible_dummy） | 1 | `galactic_crucible_dummy` | · 无前置 |
+| 星海殿堂（galactic_halls_0_authoritarian） | 1 | `galactic_halls_0_authoritarian` | · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_egalitarian） | 1 | `galactic_halls_0_egalitarian` | · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_empty） | 1 | `galactic_halls_0_empty` | · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_materialist） | 1 | `galactic_halls_0_materialist` | · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_militarist） | 1 | `galactic_halls_0_militarist` | · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_pacifist） | 1 | `galactic_halls_0_pacifist` | · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_spiritualist） | 1 | `galactic_halls_0_spiritualist` | · 科技:星海殿堂 |
+
+#### 1.1 全 75 组巨构/千兆结构家族总索引（`megastructure_families`）（续表 2：第 41–75 项／共 75 项）
+
+| 巨构家族（ID） | 阶段数 | 包含阶段 ID | 源码文件与前置 |
+| --- | --- | --- | --- |
+| 星海殿堂（galactic_halls_0_xenophile） | 1 | `galactic_halls_0_xenophile` | · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_xenophobe） | 1 | `galactic_halls_0_xenophobe` | · 科技:星海殿堂 |
+| 星门基址（gateway） | 3 | `gateway_0` → `gateway_ruined` → `gateway_restored` | · 无前置 |
+| 废弃星门（gateway_derelict） | 1 | `gateway_derelict` | · 无前置 |
+| 星门（gateway_final） | 1 | `gateway_final` | · 无前置 |
+| 失效的星门（gateway_ness） | 2 | `gateway_ness_ruined` → `gateway_ness_restored` | · 无前置 |
+| 博物天枢（grand_archive） | 1 | `grand_archive_0` | · 科技:星系归档 |
+| 居住站中心复合体（habitat_central_complex） | 3 | `habitat_central_complex` → `habitat_central_complex_ruined` → `habitat_central_complex_restored` | habitats.txt · 无前置 |
+| 大型轨道站（habitat_major_orbital） | 1 | `habitat_major_orbital` | habitats.txt · 无前置 |
+| 小型轨道站（habitat_minor_orbital） | 1 | `habitat_minor_orbital` | habitats.txt · 无前置 |
+| 超空间中继器（hyper_relay） | 3 | `hyper_relay` → `hyper_relay_ruined` → `hyper_relay_restored` | · 无前置 |
+| 星际集会基址（interstellar_assembly） | 8 | `interstellar_assembly_0` → `interstellar_assembly_1` → `interstellar_assembly_2` …共8项 | · 科技:星际集会 |
+| L-星门（lgate_base） | 1 | `lgate_base` | lgate.txt · 无前置 |
+| 物质解压器 基址（matter_decompressor） | 8 | `matter_decompressor_0` → `matter_decompressor_1` → `matter_decompressor_2` …共8项 | · 科技:物质解压器 |
+| 巨型艺术设施基址（mega_art_installation） | 8 | `mega_art_installation_0` → `mega_art_installation_1` → `mega_art_installation_2` …共8项 | · 科技:巨型艺术设施 |
+| 巨型艺术设施（mega_art_installation_restored） | 1 | `mega_art_installation_restored_2` | · 科技:巨型艺术设施 · DLC:远古遗珍 |
+| 巨型船坞基址（mega_shipyard） | 7 | `mega_shipyard_0` → `mega_shipyard_1` → `mega_shipyard_2` …共7项 | · 科技:巨型船坞 |
+| 方舟（军事）（military_arkship_megastructure） | 1 | `military_arkship_megastructure` | · 无前置 |
+| 电弧熔炉：赤道环带（orbital_arc_furnace） | 6 | `orbital_arc_furnace_1` → `orbital_arc_furnace_2` → `orbital_arc_furnace_3` …共6项 | · 科技:电弧熔炉 |
+| 星环基地（orbital_ring） | 3 | `orbital_ring` → `orbital_ring_ruined` → `orbital_ring_restored` | · 无前置 |
+| 圣武士舰船（paladin_dummy） | 1 | `paladin_dummy` | · 无前置 |
+| 量子弹弓基址（quantum_catapult） | 7 | `quantum_catapult_0` → `quantum_catapult_1` → `quantum_catapult_2` …共7项 | · 科技:量子弹弓 |
+| 量子弹弓（quantum_catapult_improved_slingshot） | 1 | `quantum_catapult_improved_slingshot` | · 科技:量子弹弓 |
+| 量子弹弓双排扭力透镜（quantum_catapult_restored_slingshot） | 1 | `quantum_catapult_restored_slingshot` | · 无前置 |
+| 被毁的量子弹弓（quantum_catapult_ruined_slingshot） | 1 | `quantum_catapult_ruined_slingshot` | · 无前置 |
+| 环形世界基址（ring_world） | 4 | `ring_world_1` → `ring_world_2` → `ring_world_ruined` …共4项 | · 科技:环形区段 |
+| 环形世界框架（ring_world_2_intermediate） | 1 | `ring_world_2_intermediate` | · 科技:环形区段 |
+| 已完成的环形世界区段（ring_world_3_intermediate） | 1 | `ring_world_3_intermediate` | · 科技:环形区段 |
+| 方舟（科研）（science_arkship_megastructure） | 1 | `science_arkship_megastructure` | · 无前置 |
+| 虚境封印（shroud_seal） | 1 | `shroud_seal` | · 科技:灵能压制 |
+| 哨兵阵列基址（spy_orb） | 8 | `spy_orb_0` → `spy_orb_1` → `spy_orb_2` …共8项 | · 科技:哨兵阵列 |
+| 焚天神兵（star_eater_dummy） | 1 | `star_eater_dummy` | · 无前置 |
+| 战略指挥中心 基址（strategic_coordination_center） | 7 | `strategic_coordination_center_0` → `strategic_coordination_center_1` → `strategic_coordination_center_2` …共7项 | · 科技:战略指挥中心 |
+| 科学枢纽基址（think_tank） | 8 | `think_tank_0` → `think_tank_1` → `think_tank_2` …共8项 | · 科技:科学枢纽 |
+| 驿站（waystation_megastructure） | 1 | `waystation_megastructure` | · 科技:驿站 |
+
+#### 1.2 全 173 项巨构阶段造价 / 工期 / 产出 / 选址全表（`megastructures`）
+
+| 巨构阶段（ID） | 造价 / 工期 / 维护 | 帝国/星系修正与产出 | 家族/前置/选址条件 |
+| --- | --- | --- | --- |
+| 民用方舟（arkship_civilian_dummy） | 造:无/特例｜维:0 | — | 家族:arkship_civilian_dummy · 起始阶段/独立 |
+| 军事方舟（arkship_military_dummy） | 造:无/特例｜维:0 | — | 家族:arkship_military_dummy · 起始阶段/独立 |
+| 损毁的方舟（arkship_ruined） | 造:无/特例｜维:0 | 昔日辉煌的方舟巨舰残骸，如今寂静地漂流着。无论它遭遇了怎样的命运，都几乎没有留下任何痕迹。 | 家族:arkship · 起始阶段/独立 |
+| 科研方舟（arkship_science_dummy） | 造:无/特例｜维:0 | — | 家族:arkship_science_dummy · 起始阶段/独立 |
+| 破碎的巨兽卵（behemoth_big_egg_ruined） | 造:无/特例｜维:0 | 噬天巨兽诞生后只剩下这些残骸。 | 家族:behemoth_big_egg · 起始阶段/独立 |
+| 噬天巨兽蛹（behemoth_chrysalis） | 造:0 食物；1天｜维:0 | 一个巨大的有机容器，其中孵育着一只噬天巨兽。 | 家族:behemoth_chrysalis · 起始阶段/独立 · 定居 |
+| 噬天巨兽蛹（behemoth_chrysalis_big） | 造:0 食物；1天｜维:0 | 一个巨大的有机容器，其中孵育着一只噬天巨兽。 | 家族:behemoth_chrysalis_big · 起始阶段/独立 · 定居 |
+| 生长成熟（behemoth_chrysalis_big_hatch） | 造:125000 食物；1080天｜维:0 | 启动一只噬天巨兽的新生。 | 家族:behemoth_chrysalis_big_hatch · ←behemoth_chrysalis_big |
+| 生长成熟（behemoth_chrysalis_hatch） | 造:75000 食物；1080天｜维:0 | 启动一只噬天巨兽的新生。 | 家族:behemoth_chrysalis_hatch · ←behemoth_chrysalis |
+| 噬天巨兽卵（behemoth_egg） | 造:50000 食物、300 影响力；3600天｜维:0 | 一个巨大的有机容器，其中孵育着一只噬天巨兽。 | 家族:behemoth_egg · 起始阶段/独立 · 定居/gas_giant |
+| 孵化巨兽卵（behemoth_egg_hatch） | 造:100000 食物、150 影响力；3600天｜维:0 | 启动一只噬天巨兽的新生。 | 家族:behemoth_egg_hatch · ←behemoth_egg |
+| 破碎的巨兽卵（behemoth_egg_ruined） | 造:无/特例｜维:0 | 噬天巨兽诞生后只剩下这些残骸。 | 家族:behemoth_egg · 起始阶段/独立 |
+| 孵化兽卵（behemoth_fast_egg_hatch） | 造:10000 食物；180天｜维:0 | 开始诞生一支小型的生物舰船舰队（32） 孵化出的舰船取决于我们的兽卵发育政策。 | 家族:behemoth_fast_egg_hatch · ←behemoth_fleet_egg |
+| 噬天巨兽卵（behemoth_fleet_egg） | 造:1天｜维:0 | 该巨大的有机结构由IV级噬天巨兽产下。 | 家族:behemoth_fleet_egg · 起始阶段/独立 · gas_giant |
+| 孵化兽卵（behemoth_slow_egg_hatch） | 造:40000 食物；360天｜维:0 | 开始诞生一支大型的生物舰船舰队（96） 孵化出的舰船取决于我们的兽卵发育政策。 | 家族:behemoth_slow_egg_hatch · ←behemoth_fleet_egg |
+| 孵化兽卵（behemoth_strong_egg_hatch） | 造:90000 食物；720天｜维:0 | 启动一只噬天巨兽的新生。。 | 家族:behemoth_strong_egg_hatch · ←behemoth_fleet_egg |
+| 方舟（民用）（civilian_arkship_megastructure） | 造:500 影响力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；720天｜维:0 | 民用方舟舰不仅仅是一艘飞船，它本身就是一个独立的世界。其基础设施足以支撑一个航行中的完整社 | 家族:civilian_arkship_megastructure · 起始阶段/独立 · 游牧/synthetic_fertility |
+| 节肢类（collossus_arthropoid_dummy） | 造:无/特例｜维:0 | — | 家族:collossus_arthropoid_dummy · 起始阶段/独立 |
+| 鸟类（collossus_avian_dummy） | 造:无/特例｜维:0 | — | 家族:collossus_avian_dummy · 起始阶段/独立 |
+| 真菌类（collossus_fungoid_dummy） | 造:无/特例｜维:0 | — | 家族:collossus_fungoid_dummy · 起始阶段/独立 |
+| 哺乳类（collossus_mammalian_dummy） | 造:无/特例｜维:0 | — | 家族:collossus_mammalian_dummy · 起始阶段/独立 |
+| 软体类（collossus_molluscoid_dummy） | 造:无/特例｜维:0 | — | 家族:collossus_molluscoid_dummy · 起始阶段/独立 |
+| 爬行类（collossus_reptile_dummy） | 造:无/特例｜维:0 | — | 家族:collossus_reptile_dummy · 起始阶段/独立 |
+| 视界刺针（cosmogenesis_needle） | 造:17500 高阶逻辑、1000 暗物质；机械船:50000 合金；生物船:50000 合金(×0.5)；生物船:50000 食物(×1.75)；4800天｜维:0 | 这艘飞船拥有编辑现实的能力，是公然的对宇宙法则的违反。其功能是穿透黑洞的视界，进入奇点的中 | 家族:cosmogenesis_needle · 起始阶段/独立 · 定居 |
+| 突触凝练机（cosmogenesis_world_0） | 造:300 影响力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；2400天｜维:0 | 一台尺寸大得难以理解的计算机，它把感性生物当作处理芯片进行研究和产出超然逻辑，并逐渐将他们 | 家族:cosmogenesis_world · 起始阶段/独立 · 定居/cosmogenesis_world · 科技:可缩放储备池计算 |
+| 被毁的突触凝练机（cosmogenesis_world_ruined） | 造:无/特例｜维:0 | 一座突触凝练机的断壁残垣。它曾是一台将感性物种当做芯片以揭开宇宙奥秘的巨大计算机。 | 家族:cosmogenesis_world · 起始阶段/独立 |
+| 以太相引擎框架（crisis_sphere_0） | 造:20000 暗物质；3600天｜维:0 | +200 海军容量；产出:+250 矿物、+100 能量 | 家族:crisis_sphere · ←crisis_sphere_ruined |
+| 部分以太相引擎（crisis_sphere_1） | 造:20000 暗物质；3600天｜维:0 | +300 海军容量；产出:+500 矿物、+200 能量 | 家族:crisis_sphere · ←crisis_sphere_0 |
+| 部分以太相引擎（crisis_sphere_2） | 造:30000 暗物质；3600天｜维:0 | +400 海军容量；产出:+1000 矿物、+400 能量 | 家族:crisis_sphere · ←crisis_sphere_1 |
+| 部分以太相引擎（crisis_sphere_3） | 造:40000 暗物质；3600天｜维:0 | +500 海军容量；产出:+2000 矿物、+800 能量 | 家族:crisis_sphere · ←crisis_sphere_2 |
+| 以太相引擎（crisis_sphere_4） | 造:50000 暗物质；3600天｜维:0 | 完成了。 | 家族:crisis_sphere · ←crisis_sphere_3 |
+| 被毁的以太相引擎框架（crisis_sphere_ruined） | 造:无/特例｜维:0 | 这座被毁的巨型结构是某个文明曾尝试撕裂现实织构的扭曲企图所留下的残余。 | 家族:crisis_sphere · 起始阶段/独立 |
+| 深空擎天堡（deep_space_citadel_0） | 造:2500 凝聚力；机械船:1000 合金；生物船:1000 合金(×0.5)；生物船:1000 食物(×1.75)；1080天｜维:0 | 这座后勤资源仓库课用作未来建造深空擎天堡的基址。 | 家族:deep_space_citadel · 起始阶段/独立 · 科技:深空擎天堡 |
+| 星际大炮（dyson_gun_0） | 造:2000 合金、300 影响力；机械船:2000 合金；生物船:2000 合金(×0.5)；生物船:2000 食物(×1.75)；1800天｜维:25 能量 | 我们星际加农炮的支架 | 家族:dyson_gun · 起始阶段/独立 · 定居/cosmogenesis_world · 科技:星际大炮 |
+| 修复的星际大炮（dyson_gun_0_restored） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:50 能量 | +5% 舰船射速；+25 弹弓基础散射；+750 弹弓基础射程；-50% 弹弓充能 | 家族:dyson_gun_0 · ←dyson_gun_ruined |
+| 星际大炮1（dyson_gun_1） | 造:机械船:3000 合金；生物船:3000 合金(×0.5)；生物船:3000 食物(×1.75)；1800天｜维:50 能量 | +5% 舰船射速；+5000 能量储量上限；+50 弹弓基础散射；+300 弹弓基础射程 等5项 | 家族:dyson_gun · ←dyson_gun_0 · 科技:星际大炮 |
+| 星际大炮2（dyson_gun_2） | 造:机械船:3000 合金；生物船:3000 合金(×0.5)；生物船:3000 食物(×1.75)；1800天｜维:60 能量 | +10% 舰船射速；+10000 能量储量上限；+25 弹弓基础散射；+450 弹弓基础射程 等5项 | 家族:dyson_gun · ←dyson_gun_1 · 科技:星际大炮 |
+| 星际大炮3（dyson_gun_3） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:75 能量 | +15% 舰船射速；+20000 能量储量上限；+5 弹弓基础散射；+750 弹弓基础射程 等5项 | 家族:dyson_gun · ←dyson_gun_2 · 科技:星际大炮 |
+| 毁坏的星际大炮（dyson_gun_ruined） | 造:无/特例｜维:0 | 星际大炮的废墟残骸 | 家族:dyson_gun · 起始阶段/独立 |
+| 戴森球基址（dyson_sphere_0） | 造:1000 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 | 此施工场地可用作未来建造戴森球的基址。 | 家族:dyson_sphere · 起始阶段/独立 · cosmogenesis_world · 科技:戴森球 |
+
+#### 1.2 全 173 项巨构阶段造价 / 工期 / 产出 / 选址全表（`megastructures`）（续表 2：第 41–80 项／共 173 项）
+
+| 巨构阶段（ID） | 造价 / 工期 / 维护 | 帝国/星系修正与产出 | 家族/前置/选址条件 |
+| --- | --- | --- | --- |
+| 戴森球框架（dyson_sphere_1） | 造:5000 凝聚力、10000 合金；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:0 | 这个是未来戴森球的框架基础，还不会生产任何能量。 | 家族:dyson_sphere · ←dyson_sphere_0 · 科技:戴森球 |
+| 戴森球：初始（dyson_sphere_2） | 造:5000 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:0 | 产出:+1000 能量 | 家族:dyson_sphere · ←dyson_sphere_1/dyson_swarm_3 · 科技:戴森球 |
+| 戴森球：中段（dyson_sphere_3） | 造:5000 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:0 | 产出:+2000 能量 | 家族:dyson_sphere · ←dyson_sphere_2 · 科技:戴森球 |
+| 戴森球：将成（dyson_sphere_4） | 造:5000 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:0 | 产出:+3000 能量 | 家族:dyson_sphere · ←dyson_sphere_3 · 科技:戴森球 |
+| 戴森球（dyson_sphere_5） | 造:5000 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:0 | 产出:+4000 能量 | 家族:dyson_sphere · ←dyson_sphere_4 · 科技:戴森球 |
+| 奇迹球（dyson_sphere_disco） | 造:2500 稀有水晶、3000 凝聚力；360天｜维:30 能量 | +30% 舒适度修正；产出:+750 凝聚力 | 家族:dyson_sphere_disco · ←dyson_sphere_5 · DLC:复仇女神 |
+| 奇迹球（dyson_sphere_disco_restored） | 造:2500 稀有水晶、3000 凝聚力；360天｜维:30 能量 | +30% 舒适度修正；产出:+500 凝聚力 | 家族:dyson_sphere_disco · ←dyson_sphere_restored · DLC:复仇女神 |
+| 废弃的戴森球（dyson_sphere_permanently_ruined） | 造:无/特例｜维:0 | 一个被摧毁的戴森球，粉碎得无法维修。 | 家族:dyson_sphere · 起始阶段/独立 |
+| 戴森球（dyson_sphere_restored） | 造:7500 凝聚力；机械船:20000 合金；生物船:20000 合金(×0.5)；生物船:20000 食物(×1.75)；7200天｜维:0 | 产出:+4000 能量 | 家族:dyson_sphere · ←dyson_sphere_ruined |
+| 废弃的戴森球（dyson_sphere_ruined） | 造:无/特例｜维:0 | 一个废弃的戴森球。尽管它已经年久失修，但这个庞然大物的基本结构大部分完好无损。通过必要的科 | 家族:dyson_sphere · 起始阶段/独立 |
+| 戴森云：阵列（dyson_swarm_1） | 造:1000 凝聚力；机械船:500 合金；生物船:500 合金(×0.5)；生物船:500 食物(×1.75)；1080天｜维:5 合金 | 戴森云是一大组设计用于提升恒星产出的互联卫星。 | 家族:dyson_swarm · 起始阶段/独立 · 定居/protostar · 科技:戴森云 · DLC:机械时代 |
+| 戴森云：星座（dyson_swarm_2） | 造:2500 凝聚力；机械船:1000 合金；生物船:1000 合金(×0.5)；生物船:1000 食物(×1.75)；1080天｜维:10 合金 | 戴森云是一大组设计用于提升恒星产出的互联卫星。 | 家族:dyson_swarm · ←dyson_swarm_1 · 科技:戴森云 |
+| 戴森云（dyson_swarm_3） | 造:5000 凝聚力；机械船:1500 合金；生物船:1500 合金(×0.5)；生物船:1500 食物(×1.75)；1080天｜维:20 合金 | 戴森云是一大组设计用于提升恒星产出的互联卫星。 | 家族:dyson_swarm · ←dyson_swarm_2 · 科技:戴森云 |
+| 星系熔炉框架（galactic_crucible_0） | 造:500 结晶熵、2500 合金；720天｜维:0 | 星系熔炉的基础结构，用以支持并引导整座空间站的建造。 | 家族:galactic_crucible · 起始阶段/独立 · 定居/cosmogenesis_world |
+| 星系熔炉底盘（galactic_crucible_1） | 造:5000 结晶熵；3600天｜维:0 | +150 海军容量 | 家族:galactic_crucible · ←galactic_crucible_0 |
+| 星系熔炉核心（galactic_crucible_2） | 造:7500 结晶熵；3600天｜维:0 | +225 海军容量 | 家族:galactic_crucible · ←galactic_crucible_1 |
+| 星系熔炉枢纽（galactic_crucible_3） | 造:12500 结晶熵；3600天｜维:0 | +300 海军容量 | 家族:galactic_crucible · ←galactic_crucible_2 |
+| 星系熔炉（galactic_crucible_4） | 造:15000 结晶熵；3600天｜维:0 | +375 海军容量 | 家族:galactic_crucible · ←galactic_crucible_3 |
+| 星系熔炉研究院（galactic_crucible_5） | 造:15000 结晶熵；3600天｜维:0 | 产出:+350 合金 | 家族:galactic_crucible · ←galactic_crucible_2 |
+| 星系熔炉（galactic_crucible_dummy） | 造:无/特例｜维:0 | — | 家族:galactic_crucible_dummy · 起始阶段/独立 |
+| 废弃星系熔炉（galactic_crucible_ruined） | 造:无/特例｜维:0 | 废弃的造船厂，曾经为实现失落帝国的炽热野心而建。 | 家族:galactic_crucible · 起始阶段/独立 |
+| 星海殿堂（galactic_halls_0_authoritarian） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | +15% 统治者岗位效率；(格式塔)-5% 维护费；+1500 舒适度；(格式塔)+1500 维护舒适度 等7项 | 家族:galactic_halls_0_authoritarian · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_egalitarian） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | +0.25 人口政治权力；(格式塔)+15% 的岗位效率；+1500 舒适度；(格式塔)+1500 维护舒适度 等7项 | 家族:galactic_halls_0_egalitarian · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_empty） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)｜维:0 | 作为文明最基本价值观和信仰的物质证明，这座雄伟的建筑激发了新的意识形态信念水平。 | 家族:galactic_halls_0_empty · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_materialist） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | +15% 机器人专家的岗位效率；(格式塔)+10% 物理脑部子个体的岗位效率、+10% 生物脑部子个体的岗位效率、+10% 工程脑部子个体的岗位效率；+1500 舒适度；(格式塔)+1500 维护舒适度 等7项 | 家族:galactic_halls_0_materialist · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_militarist） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | -15% 的维护费；+1500 舒适度；(格式塔)+1500 维护舒适度；+25% 行星飞升效果 等6项 | 家族:galactic_halls_0_militarist · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_pacifist） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | +10% 幸福度；(格式塔)+4 稳定度；+1500 舒适度；(格式塔)+1500 维护舒适度 等7项 | 家族:galactic_halls_0_pacifist · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_spiritualist） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | +15% 岗位凝聚力产出；+1500 舒适度；(格式塔)+1500 维护舒适度；+25% 行星飞升效果 等6项 | 家族:galactic_halls_0_spiritualist · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_xenophile） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | +15% 岗位贸易产出；+1500 舒适度；(格式塔)+1500 维护舒适度；+25% 行星飞升效果 等6项 | 家族:galactic_halls_0_xenophile · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星海殿堂（galactic_halls_0_xenophobe） | 造:5000 凝聚力、500 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:2 能量；1 能量(×帝国：max(0, ⌊意识形态强度 × 0.01⌋)) | +10% 逻辑人口增长；+1500 舒适度；(格式塔)+1500 维护舒适度；+25% 行星飞升效果 等6项 | 家族:galactic_halls_0_xenophobe · 起始阶段/独立 · 定居 · 科技:星海殿堂 |
+| 星门基址（gateway_0） | 造:75 影响力；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1080天｜维:0 | 这个初始基址将作为日后星门的建设基地。 | 家族:gateway · 起始阶段/独立 · 定居 |
+| 废弃星门（gateway_derelict） | 造:无/特例｜维:0 | 一条穿梭于亚空间基本结构的管道，通过其能够快速到达其他星门。 | 家族:gateway_derelict · 起始阶段/独立 |
+| 星门（gateway_final） | 造:6000 能量；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；1800天｜维:0 | 一条穿梭于亚空间基本结构的管道，通过其能够快速到达其他星门。 | 家族:gateway_final · ←gateway_0 |
+| 星门（gateway_ness_restored） | 造:6000 能量；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；720天｜维:0 | 一条穿梭于亚空间基本结构的管道，通过其能够快速到达其他星门。 | 家族:gateway_ness · ←gateway_ness_ruined |
+| 失效的星门（gateway_ness_ruined） | 造:无/特例｜维:0 | 这个古老的遗迹似乎是星门之类的东西。若能修复的话，舰船就可以通过其快速前往其它功能正常的星 | 家族:gateway_ness · 起始阶段/独立 |
+| 星门（gateway_restored） | 造:6000 能量；机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；720天｜维:0 | 一条穿梭于亚空间基本结构的管道，通过其能够快速到达其他星门。 | 家族:gateway · ←gateway_ruined |
+| 失效的星门（gateway_ruined） | 造:无/特例｜维:0 | 这个古老的遗迹似乎是星门之类的东西。若能修复的话，舰船就可以通过其快速前往其它功能正常的星 | 家族:gateway · 起始阶段/独立 |
+| 博物天枢（grand_archive_0） | 造:机械船:1000 合金；生物船:500 合金、500 食物；1800天｜维:10 能量 | +250 生态馆容量；+20% 执政思潮吸引；+10% 意识形态推送 | 家族:grand_archive · 起始阶段/独立 · 定居/荒野 · 科技:星系归档 |
+| 居住站中心复合体（habitat_central_complex） | 造:200 影响力；机械船:1500 合金；生物船:1500 合金(×0.5)；生物船:1500 食物(×1.75)；1800天｜维:0 | 居住站复合体的核心轨道站，可以容纳若干人口并在非宜居行星的轨道上为建筑和区划提供空间。 | 家族:habitat_central_complex · 起始阶段/独立 · habitat |
+| 居住站中心复合体（habitat_central_complex_restored） | 造:200 影响力；机械船:1500 合金；生物船:1500 合金(×0.5)；生物船:1500 食物(×1.75)；1800天｜维:0 | 居住站复合体的核心轨道站，可以容纳若干人口并在非宜居行星的轨道上为建筑和区划提供空间。 | 家族:habitat_central_complex · ←habitat_central_complex_ruined |
+
+#### 1.2 全 173 项巨构阶段造价 / 工期 / 产出 / 选址全表（`megastructures`）（续表 3：第 81–120 项／共 173 项）
+
+| 巨构阶段（ID） | 造价 / 工期 / 维护 | 帝国/星系修正与产出 | 家族/前置/选址条件 |
+| --- | --- | --- | --- |
+| 被毁的居住站中心复合体（habitat_central_complex_ruined） | 造:无/特例｜维:0 | 居住站中心复合体可能一度是一座门庭若市熙熙攘攘的建筑。如今却只剩下一座破败零碎的空城。 | 家族:habitat_central_complex · 起始阶段/独立 |
+| 大型轨道站（habitat_major_orbital） | 造:900天｜维:0 | 一座设计用于为当地居住站中心复合体的人口提供额外居住和工作空间。大型轨道站。 | 家族:habitat_major_orbital · 起始阶段/独立 |
+| 小型轨道站（habitat_minor_orbital） | 造:900天｜维:0 | 一座设计用于为当地居住站中心复合体的人口提供额外居住和工作空间。小型轨道站。 | 家族:habitat_minor_orbital · 起始阶段/独立 |
+| 超空间中继器（hyper_relay） | 造:100 稀有水晶、25 影响力；机械船:500 合金；生物船:500 合金(×0.5)；生物船:500 食物(×1.75)；360天｜维:2 能量 | +20% 意识形态推送；+5% 意识形态推送 | 家族:hyper_relay · 起始阶段/独立 · 定居 |
+| 超空间中继器（hyper_relay_restored） | 造:100 稀有水晶、500 能量；机械船:500 合金；生物船:500 合金(×0.5)；生物船:500 食物(×1.75)；180天｜维:2 能量 | +20% 意识形态推送 | 家族:hyper_relay · ←hyper_relay_ruined |
+| 损毁的超空间中继器（hyper_relay_ruined） | 造:无/特例｜维:0 | 这座损毁的结构曾一度是一条可以在沿途提供快速旅行的超空间中继链路的一部分。 | 家族:hyper_relay · 起始阶段/独立 |
+| 星际集会基址（interstellar_assembly_0） | 造:2500 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 | 此施工场地可用作未来建造星际集会的基址。 | 家族:interstellar_assembly · 起始阶段/独立 · cosmogenesis_world · 科技:星际集会 |
+| 星际集会：基座（interstellar_assembly_1） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:10 能量 | +10% 外交权重；+10% 意识形态推送 | 家族:interstellar_assembly · ←interstellar_assembly_0 · 科技:星际集会 |
+| 星际集会：领事环（interstellar_assembly_2） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:20 能量 | +20% 外交权重；-5% 帝国规模修正；+1 可用特使；+20% 意识形态推送 | 家族:interstellar_assembly · ←interstellar_assembly_1 · 科技:星际集会 |
+| 星际集会：会议广场模块（interstellar_assembly_3） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:30 能量 | +30% 外交权重；-5% 帝国规模修正；+1 可用特使；+30% 意识形态推送 | 家族:interstellar_assembly · ←interstellar_assembly_2 · 科技:星际集会 |
+| 星际集会（interstellar_assembly_4） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:40 能量 | +40% 外交权重；-10% 帝国规模修正；+2 可用特使；+40% 意识形态推送 | 家族:interstellar_assembly · ←interstellar_assembly_3 · 科技:星际集会 |
+| 被毁的星际集会（interstellar_assembly_permanently_ruined） | 造:无/特例｜维:0 | 星际集会的残垣断壁遍布于此。空间站的壳体遭到严重损伤，无法修复。 | 家族:interstellar_assembly · 起始阶段/独立 |
+| 星际集会（interstellar_assembly_restored） | 造:3200 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:40 能量 | +40% 外交权重；-10% 帝国规模修正；+2 可用特使 | 家族:interstellar_assembly · ←interstellar_assembly_ruined |
+| 被毁的星际集会（interstellar_assembly_ruined） | 造:无/特例｜维:0 | 一处古代星际会议厅的遗址。 | 家族:interstellar_assembly · 起始阶段/独立 |
+| L-星门（lgate_base） | 造:无/特例｜维:0 | 一系列抽象亚空间路径的端点，从普通空间无法进入。 | 家族:lgate_base · 起始阶段/独立 |
+| 物质解压器 基址（matter_decompressor_0） | 造:5000 合金、5000 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 | 此施工场地可用作未来建造物质解压器：锚定的基址。 | 家族:matter_decompressor · 起始阶段/独立 · cosmogenesis_world · 科技:物质解压器 |
+| 物质解压器：锚定（matter_decompressor_1） | 造:12500 合金、5000 凝聚力；机械船:12500 合金；生物船:12500 合金(×0.5)；生物船:12500 食物(×1.75)；3600天｜维:25 能量 | 产出:+500 矿物 | 家族:matter_decompressor · ←matter_decompressor_0 · 科技:物质解压器 |
+| 物质解压器：透镜（matter_decompressor_2） | 造:5000 凝聚力；机械船:12500 合金；生物船:12500 合金(×0.5)；生物船:12500 食物(×1.75)；3600天｜维:50 能量 | 产出:+1000 矿物 | 家族:matter_decompressor · ←matter_decompressor_1 · 科技:物质解压器 |
+| 物质解压器：钻孔（matter_decompressor_3） | 造:5000 凝聚力；机械船:12500 合金；生物船:12500 合金(×0.5)；生物船:12500 食物(×1.75)；3600天｜维:75 能量 | 产出:+1500 矿物 | 家族:matter_decompressor · ←matter_decompressor_2 · 科技:物质解压器 |
+| 物质解压器（matter_decompressor_4） | 造:5000 凝聚力；机械船:12500 合金；生物船:12500 合金(×0.5)；生物船:12500 食物(×1.75)；3600天｜维:100 能量 | 产出:+2000 矿物 | 家族:matter_decompressor · ←matter_decompressor_3 · 科技:物质解压器 |
+| 被毁的物质解压器（matter_decompressor_permanently_ruined） | 造:无/特例｜维:0 | 一座破损严重的轨道空间站，这座物质解压器曾经从该星系的黑洞中回收物质，几乎是游离在物理法则 | 家族:matter_decompressor · 起始阶段/独立 |
+| 物质解压器（matter_decompressor_restored） | 造:7500 凝聚力；机械船:20000 合金；生物船:20000 合金(×0.5)；生物船:20000 食物(×1.75)；4800天｜维:100 能量 | 产出:+2000 矿物 | 家族:matter_decompressor · ←matter_decompressor_ruined |
+| 被毁的物质解压器（matter_decompressor_ruined） | 造:无/特例｜维:0 | 一座破损严重的轨道空间站，这座物质解压器曾经从该星系的黑洞中回收物质，几乎是游离在物理法则 | 家族:matter_decompressor · 起始阶段/独立 |
+| 巨型艺术设施基址（mega_art_installation_0） | 造:2500 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 | 此施工场地可用作未来建造巨型艺术设施的基址。 | 家族:mega_art_installation · 起始阶段/独立 · cosmogenesis_world · 科技:巨型艺术设施 |
+| 艺术设施：初始（mega_art_installation_1） | 造:2500 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:10 能量 | +5% 舒适度修正；-5% 行星飞升花费；+10% 意识形态推送；产出:+100 凝聚力 | 家族:mega_art_installation · ←mega_art_installation_0 · 科技:巨型艺术设施 |
+| 艺术设施：成品（mega_art_installation_2） | 造:2500 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:20 能量 | +10% 舒适度修正；-10% 行星飞升花费；+20% 意识形态推送；产出:+200 凝聚力 | 家族:mega_art_installation · ←mega_art_installation_1 · 科技:巨型艺术设施 |
+| 巨型艺术设施（mega_art_installation_3） | 造:2500 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:30 能量 | +15% 舒适度修正；-15% 行星飞升花费；+30% 意识形态推送；产出:+300 凝聚力 | 家族:mega_art_installation · ←mega_art_installation_2 · 科技:巨型艺术设施 |
+| 巨型艺术设施：完工（mega_art_installation_4） | 造:2000 小型遗物、2500 凝聚力；3600天｜维:30 能量 | +20% 舒适度修正；-20% 行星飞升花费；+40% 意识形态推送；产出:+400 凝聚力 | 家族:mega_art_installation · ←mega_art_installation_3 · 科技:巨型艺术设施 · DLC:远古遗珍 |
+| 被毁的巨型艺术设施（mega_art_installation_permanently_ruined） | 造:无/特例｜维:0 | 不知道这件恒星内艺术品是不是坏了。但是多半是坏了。没有任何希望修复它。 | 家族:mega_art_installation · 起始阶段/独立 |
+| 巨型艺术设施（mega_art_installation_restored） | 造:3200 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；4800天｜维:30 能量 | +15% 舒适度修正；-15% 行星飞升花费；产出:+300 凝聚力 | 家族:mega_art_installation · ←mega_art_installation_ruined · DLC:远古遗珍 |
+| 巨型艺术设施：完工（mega_art_installation_restored_2） | 造:2000 小型遗物、3200 凝聚力；3600天｜维:30 能量 | +20% 舒适度修正；-20% 行星飞升花费；产出:+400 凝聚力 | 家族:mega_art_installation_restored · ←mega_art_installation_restored · 科技:巨型艺术设施 · DLC:远古遗珍 |
+| 被毁的巨型艺术设施（mega_art_installation_ruined） | 造:无/特例｜维:0 | 不知道这件恒星内艺术品是不是坏了。但是多半是坏了。 | 家族:mega_art_installation · 起始阶段/独立 |
+| 巨型船坞基址（mega_shipyard_0） | 造:2500 凝聚力；机械船:3000 合金；生物船:3000 合金(×0.5)；生物船:3000 食物(×1.75)；1800天｜维:5 能量 | 这一建造基址站点会作为巨型船坞未来建造的基础使用。 | 家族:mega_shipyard · 起始阶段/独立 · cosmogenesis_world · 科技:巨型船坞 |
+| 巨型船坞框架（mega_shipyard_1） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:10 能量 | +33% 造船速度；+5 船坞并行槽位；+100 舰船初始经验 | 家族:mega_shipyard · ←mega_shipyard_0 · 科技:巨型船坞 |
+| 巨型船坞核心（mega_shipyard_2） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:20 能量 | +67% 造船速度；+10 船坞并行槽位；+100 舰船初始经验 | 家族:mega_shipyard · ←mega_shipyard_1 · 科技:巨型船坞 |
+| 巨型船坞（mega_shipyard_3） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:40 能量 | +100% 造船速度；+20 船坞并行槽位；+100 舰船初始经验 | 家族:mega_shipyard · ←mega_shipyard_2 · 科技:巨型船坞 |
+| 被毁的巨型船坞（mega_shipyard_permanently_ruined） | 造:无/特例｜维:0 | 这座被彻底摧毁的船坞再也无法建造船只。它的损害无法修复。 | 家族:mega_shipyard · 起始阶段/独立 |
+| 巨型船坞（mega_shipyard_restored） | 造:3200 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:40 能量 | +100% 造船速度；+20 船坞并行槽位；+100 舰船初始经验 | 家族:mega_shipyard · ←mega_shipyard_ruined |
+| 被毁的巨型船坞（mega_shipyard_ruined） | 造:无/特例｜维:0 | 除非经过全面维修，否则这一巨型船坞将无法建造任何舰船。 | 家族:mega_shipyard · 起始阶段/独立 |
+| 方舟（军事）（military_arkship_megastructure） | 造:500 影响力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；720天｜维:0 | 军事方舟舰是游牧帝国的装甲核心。它们专为战斗而建，无论舰队航向何方，都能带来毁灭性的火力。 | 家族:military_arkship_megastructure · 起始阶段/独立 · 游牧/synthetic_fertility |
+
+#### 1.2 全 173 项巨构阶段造价 / 工期 / 产出 / 选址全表（`megastructures`）（续表 4：第 121–160 项／共 173 项）
+
+| 巨构阶段（ID） | 造价 / 工期 / 维护 | 帝国/星系修正与产出 | 家族/前置/选址条件 |
+| --- | --- | --- | --- |
+| 电弧熔炉：赤道环带（orbital_arc_furnace_1） | 造:500 凝聚力；机械船:500 合金；生物船:500 合金(×0.5)；生物船:500 食物(×1.75)；360天｜维:20 能量 | 使用熔融星球的洪荒之力，电弧熔炉解锁了此前无法获取的矿物，并提升了整个恒星系的采矿作业能力 | 家族:orbital_arc_furnace · 起始阶段/独立 · 定居/molten · 科技:电弧熔炉 |
+| 电弧熔炉：钻井泵机（orbital_arc_furnace_2） | 造:1000 凝聚力；机械船:1000 合金；生物船:1000 合金(×0.5)；生物船:1000 食物(×1.75)；1080天｜维:40 能量 | 使用熔融星球的洪荒之力，电弧熔炉解锁了此前无法获取的矿物，并提升了整个恒星系的采矿作业能力 | 家族:orbital_arc_furnace · ←orbital_arc_furnace_1 · 科技:电弧熔炉 |
+| 电弧熔炉：超深钻提取（orbital_arc_furnace_3） | 造:2000 凝聚力；机械船:1500 合金；生物船:1500 合金(×0.5)；生物船:1500 食物(×1.75)；1080天｜维:80 能量 | 使用熔融星球的洪荒之力，电弧熔炉解锁了此前无法获取的矿物，并提升了整个恒星系的采矿作业能力 | 家族:orbital_arc_furnace · ←orbital_arc_furnace_2 · 科技:电弧熔炉 |
+| 电弧熔炉（orbital_arc_furnace_4） | 造:4000 凝聚力；机械船:2000 合金；生物船:2000 合金(×0.5)；生物船:2000 食物(×1.75)；1080天｜维:100 能量 | 使用熔融星球的洪荒之力，电弧熔炉解锁了此前无法获取的矿物，并提升了整个恒星系的采矿作业能力 | 家族:orbital_arc_furnace · ←orbital_arc_furnace_3 · 科技:电弧熔炉 |
+| 被毁的电弧熔炉（orbital_arc_furnace_destroyed） | 造:无/特例｜维:0 | 电弧熔炉残骸 | 家族:orbital_arc_furnace · 起始阶段/独立 |
+| 电弧熔炉（orbital_arc_furnace_restored） | 造:3000 合金、2000 凝聚力；720天｜维:100 能量 | 使用熔融星球的洪荒之力，电弧熔炉解锁了此前无法获取的矿物，并提升了整个恒星系的采矿作业能力 | 家族:orbital_arc_furnace · ←orbital_arc_furnace_destroyed · 科技:电弧熔炉 |
+| 星环基地（orbital_ring） | 造:50 影响力；机械船:1000 合金；生物船:1000 合金(×0.5)；生物船:1000 食物(×1.75)；720天｜维:0 | 一种环绕行星的恒星基地，提供安装模块、建筑和防御平台的空间。 | 家族:orbital_ring · 起始阶段/独立 |
+| 星环基地（orbital_ring_restored） | 造:50 影响力；机械船:500 合金；生物船:500 合金(×0.5)；生物船:500 食物(×1.75)；720天｜维:0 | 星环基地是一种环绕行星的环带状恒星基地，可以提供防卫以及其他各种特化功能。 | 家族:orbital_ring · ←orbital_ring_ruined |
+| 废弃的星环基地（orbital_ring_ruined） | 造:无/特例｜维:0 | 这个曾环绕行星运转的环状空间站提供了各种防卫和基础设施增益。破损和老化破坏了其结构完整性， | 家族:orbital_ring · 起始阶段/独立 |
+| 圣武士舰船（paladin_dummy） | 造:无/特例｜维:0 | — | 家族:paladin_dummy · 起始阶段/独立 |
+| 量子弹弓基址（quantum_catapult_0） | 造:2000 合金、300 影响力；机械船:2000 合金；生物船:2000 合金(×0.5)；生物船:2000 食物(×1.75)；1800天｜维:25 能量 | 这个简洁的补给仓库集中了所有人力物力，用于建设量子弹弓所需的超大型聚焦透镜一期工程。 | 家族:quantum_catapult · 起始阶段/独立 · 定居/cosmogenesis_world · 科技:量子弹弓 |
+| 量子弹弓单阵列（quantum_catapult_1） | 造:机械船:3000 合金；生物船:3000 合金(×0.5)；生物船:3000 食物(×1.75)；1800天｜维:50 能量 | -10% 失踪归航时间；+50 弹弓基础散射；+300 弹弓基础射程；+0% 弹弓充能 | 家族:quantum_catapult · ←quantum_catapult_0 · 科技:量子弹弓 |
+| 量子弹弓双排扭力透镜（quantum_catapult_2） | 造:机械船:3000 合金；生物船:3000 合金(×0.5)；生物船:3000 食物(×1.75)；1800天｜维:60 能量 | -20% 失踪归航时间；+35 弹弓基础散射；+450 弹弓基础射程；-25% 弹弓充能 | 家族:quantum_catapult · ←quantum_catapult_1 · 科技:量子弹弓 |
+| 量子弹弓（quantum_catapult_3） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:75 能量 | -30% 失踪归航时间；+25 弹弓基础散射；+750 弹弓基础射程；-50% 弹弓充能 | 家族:quantum_catapult · ←quantum_catapult_2 · 科技:量子弹弓 |
+| 量子弹弓（quantum_catapult_improved_slingshot） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:50 能量 | -30% 失踪归航时间；+25 弹弓基础散射；+750 弹弓基础射程；-60% 弹弓充能 | 家族:quantum_catapult_improved_slingshot · ←quantum_catapult_restored_slingshot · 科技:量子弹弓 |
+| 被毁的量子弹弓（quantum_catapult_permanently_ruined） | 造:无/特例｜维:0 | 给量子弹弓提供扭矩的恒星遭到了毁灭，这个弹弓再也没法发射了。造成的损毁无法修复。 | 家族:quantum_catapult · 起始阶段/独立 |
+| 量子弹弓（quantum_catapult_restored） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:50 能量 | -30% 失踪归航时间；+25 弹弓基础散射；+750 弹弓基础射程；-50% 弹弓充能 | 家族:quantum_catapult · ←quantum_catapult_ruined |
+| 量子弹弓双排扭力透镜（quantum_catapult_restored_slingshot） | 造:机械船:2500 合金；生物船:2500 合金(×0.5)；生物船:2500 食物(×1.75)；3600天｜维:30 能量 | -20% 失踪归航时间；+35 弹弓基础散射；+450 弹弓基础射程；-30% 弹弓充能 | 家族:quantum_catapult_restored_slingshot · ←quantum_catapult_ruined_slingshot · star_slingshot |
+| 被毁的量子弹弓（quantum_catapult_ruined） | 造:无/特例｜维:0 | 这个大型透镜阵列是用于聚合其围绕的恒星的能量。这样一股强大的能源足以投射舰船穿过星际空间— | 家族:quantum_catapult · 起始阶段/独立 |
+| 被毁的量子弹弓（quantum_catapult_ruined_slingshot） | 造:无/特例｜维:0 | 这个大型透镜阵列是用于聚合其围绕的恒星的能量。这样一股强大的能源足以投射舰船穿过星际空间— | 家族:quantum_catapult_ruined_slingshot · 起始阶段/独立 |
+| 环形世界基址（ring_world_1） | 造:300 影响力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 | 这个设施将作为集结地、资源仓库，并为成千上万的环形世界建设者提供居住区。 | 家族:ring_world · 起始阶段/独立 · cosmogenesis_world · 科技:环形区段 |
+| 环形世界区段框架（ring_world_2） | 造:无/特例｜维:0 | 这个框架结构大体上构成了未完成的环形世界的总表面区域的四分之一。其中较小型的宜居区块的建设 | 家族:ring_world · ←ring_world_2_intermediate |
+| 环形世界框架（ring_world_2_intermediate） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；4800天｜维:0 | 这个初期的框架结构环绕着星系内的恒星，并会作为我们最后建设完整宜居带的平台。 | 家族:ring_world_2_intermediate · ←ring_world_1 · 科技:环形区段 |
+| 已完成的环形世界区段（ring_world_3_intermediate） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:0 | 一个功能完整的环形世界区段、包含了一个可供居住的活跃生态圈。 | 家族:ring_world_3_intermediate · ←ring_world_2 · 科技:环形区段 |
+| 已完成的环形世界区段（ring_world_restored） | 造:机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；3600天｜维:0 | 一个功能完整的环形世界区段、包含了一个可供居住的活跃生态圈。 | 家族:ring_world · ←ring_world_ruined |
+| 废弃的环形世界区段（ring_world_ruined） | 造:无/特例｜维:0 | 这个环形世界区段曾容纳过一个功能齐全的居住地，但现在已经废弃。在理论它修复还可以被修复，但 | 家族:ring_world · 起始阶段/独立 |
+| 方舟（科研）（science_arkship_megastructure） | 造:500 影响力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；720天｜维:0 | 科研方舟将游牧生活的机动性与专业研究机构的完整资源结合在一起，使我们造访的每一个恒星系都成 | 家族:science_arkship_megastructure · 起始阶段/独立 · 游牧/synthetic_fertility |
+| 虚境封印（shroud_seal） | 造:500 合金、100 泽珞；1800天｜维:5 能量 | +10 海军容量；+0.75 虚境风暴驱斥；产出:+25 凝聚力 | 家族:shroud_seal · 起始阶段/独立 · 定居 · 科技:灵能压制 |
+| 哨兵阵列基址（spy_orb_0） | 造:2500 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:20 能量 | 这个建筑平台空间站将作为未来装配哨兵阵列的基础。 | 家族:spy_orb · 起始阶段/独立 · cosmogenesis_world · 科技:哨兵阵列 |
+| 哨兵中心（spy_orb_1） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:40 能量 | +10 基础情报等级；-5% 超空间跃迁充能时间 | 家族:spy_orb · ←spy_orb_0 · 科技:哨兵阵列 |
+| 哨兵尖顶（spy_orb_2） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:60 能量 | +20 基础情报等级；-10% 超空间跃迁充能时间；+1 破译 | 家族:spy_orb · ←spy_orb_1 · 科技:哨兵阵列 |
+| 哨兵天线（spy_orb_3） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:80 能量 | +30 基础情报等级；-15% 超空间跃迁充能时间；+1 破译 | 家族:spy_orb · ←spy_orb_2 · 科技:哨兵阵列 |
+| 哨兵阵列（spy_orb_4） | 造:2500 凝聚力；机械船:10000 合金；生物船:10000 合金(×0.5)；生物船:10000 食物(×1.75)；1800天｜维:100 能量 | +40 基础情报等级；-20% 超空间跃迁充能时间；+2 破译 | 家族:spy_orb · ←spy_orb_3 · 科技:哨兵阵列 |
+| 废弃的哨兵阵列（spy_orb_permanently_ruined） | 造:无/特例｜维:0 | 曾经十分强大的哨兵阵列现在已成为遍布四处的残骸。这个巨型结构已经无法修复了。 | 家族:spy_orb · 起始阶段/独立 |
+| 哨兵阵列（spy_orb_restored） | 造:3500 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；4800天｜维:100 能量 | +40 基础情报等级；-20% 超空间跃迁充能时间；+2 破译 | 家族:spy_orb · ←spy_orb_ruined |
+| 废弃的哨兵阵列（spy_orb_ruined） | 造:无/特例｜维:0 | 这个破碎的残骸曾是一个无比强大的哨兵阵列。尽管已经老化，它的主体大部分都保持完好。运用适当 | 家族:spy_orb · 起始阶段/独立 |
+| 焚天神兵（star_eater_dummy） | 造:无/特例｜维:0 | — | 家族:star_eater_dummy · 起始阶段/独立 |
+| 战略指挥中心 基址（strategic_coordination_center_0） | 造:5000 合金、2500 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 | 此施工场地可用作未来建造战略指挥中心的基址。 | 家族:strategic_coordination_center · 起始阶段/独立 · cosmogenesis_world · 科技:战略指挥中心 |
+| 战略指挥中心：外结构（strategic_coordination_center_1） | 造:2500 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:25 能量 | +200 海军容量；+2 恒星基地容量；+4 防御平台上限；+5% 亚光速航速 | 家族:strategic_coordination_center · ←strategic_coordination_center_0 · 科技:战略指挥中心 |
+| 战略指挥中心：通讯（strategic_coordination_center_2） | 造:2500 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:50 能量 | +200 海军容量；+4 恒星基地容量；+8 防御平台上限；+10% 亚光速航速 | 家族:strategic_coordination_center · ←strategic_coordination_center_1 · 科技:战略指挥中心 |
+
+#### 1.2 全 173 项巨构阶段造价 / 工期 / 产出 / 选址全表（`megastructures`）（续表 5：第 161–173 项／共 173 项）
+
+| 巨构阶段（ID） | 造价 / 工期 / 维护 | 帝国/星系修正与产出 | 家族/前置/选址条件 |
+| --- | --- | --- | --- |
+| 战略指挥中心（strategic_coordination_center_3） | 造:2500 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:75 能量 | +300 海军容量；+6 恒星基地容量；+12 防御平台上限；+15% 亚光速航速 | 家族:strategic_coordination_center · ←strategic_coordination_center_2 · 科技:战略指挥中心 |
+| 被毁的战略指挥中心（strategic_coordination_center_permanently_ruined） | 造:无/特例｜维:0 | 一处古代军事通讯站的遗址。损伤十分严重，没有可能修复。 | 家族:strategic_coordination_center · 起始阶段/独立 |
+| 战略指挥中心（strategic_coordination_center_restored） | 造:3200 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；4800天｜维:75 能量 | +300 海军容量；+6 恒星基地容量；+12 防御平台上限；+15% 亚光速航速 | 家族:strategic_coordination_center · ←strategic_coordination_center_ruined |
+| 被毁的战略指挥中心（strategic_coordination_center_ruined） | 造:无/特例｜维:0 | 一处古代军事通讯站的遗址。 | 家族:strategic_coordination_center · 起始阶段/独立 |
+| 科学枢纽基址（think_tank_0） | 造:5000 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 | 这个初步的基址将会担任起未来科学枢纽的建设基础。 | 家族:think_tank · 起始阶段/独立 · cosmogenesis_world · 科技:科学枢纽 |
+| 科学枢纽中心（think_tank_1） | 造:5000 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:25 能量 | +5% 全研究速度；+5% 意识形态推送；产出:+100 社会、+100 工程、+100 物理 | 家族:think_tank · ←think_tank_0 · 科技:科学枢纽 |
+| 科学枢纽研发辅翼（think_tank_2） | 造:5000 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:50 能量 | +10% 全研究速度；+10% 意识形态推送；产出:+200 社会、+200 工程、+200 物理 | 家族:think_tank · ←think_tank_1 · 科技:科学枢纽 |
+| 科学枢纽（think_tank_3） | 造:5000 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；3600天｜维:75 能量 | +15% 全研究速度；+15% 意识形态推送；产出:+300 社会、+300 工程、+300 物理 | 家族:think_tank · ←think_tank_2 · 科技:科学枢纽 |
+| 葛洛亦克枢纽（think_tank_4） | 造:20天｜维:100 能量 | +15% 全研究速度；+20% 意识形态推送；产出:+350 社会、+350 工程、+350 物理 | 家族:think_tank · ←think_tank_3 · 科技:科学枢纽 |
+| 废弃的科学枢纽（think_tank_permanently_ruined） | 造:无/特例｜维:0 | 损毁的科学枢纽仅留空壳。它的主体结构已经无法修复。 | 家族:think_tank · 起始阶段/独立 |
+| 科学枢纽（think_tank_restored） | 造:3200 凝聚力；机械船:15000 合金；生物船:15000 合金(×0.5)；生物船:15000 食物(×1.75)；4800天｜维:75 能量 | +15% 全研究速度；产出:+300 社会、+300 工程、+300 物理 | 家族:think_tank · ←think_tank_ruined |
+| 废弃的科学枢纽（think_tank_ruined） | 造:无/特例｜维:0 | 一个废弃的科学枢纽。尽管它的内部已经被掠夺者抢夺一空，但这个庞然大物的主体大部分都保持完好 | 家族:think_tank · 起始阶段/独立 |
+| 驿站（waystation_megastructure） | 造:100 影响力；50 影响力；机械船:250 合金；生物船:250 合金(×0.5)；生物船:250 食物(×1.75)；180天｜维:0 | 驿站收集天体资源并建立星际贸易路线。 | 家族:waystation_megastructure · 起始阶段/独立 · 游牧 · 科技:驿站 |
+
+#### 1.3 《星海殿堂》专属 `9` 项模块（`megastructure_modules`）
+
+`星海殿堂`（`4.6 意志之力` 新增可迁移核心奇观：耗时 `5` 年、`500` 影响 + `5000` 凝聚 + `2500` 合金；每 `10` 年可耗 `2000` 能量迁移至疆域内任意殖民地；《意识形态投射》与《意识形态增幅》各强化 `+25%` 殿堂效果并分别解锁第 2、第 3 座大厅模块槽位；游牧帝国改由方舟专属模块提供等效能力）。
+
+| 星海殿堂模块（ID） | 造价与维护 | 模块效果 | 思潮与前置限制 |
+| --- | --- | --- | --- |
+| 商业厅（galactic_hall_module_commerce） | 造:50 合金｜维:1 能量 | +1.5 商贩贸易产出；+0.15 商贩消费品维护；(机械)+0.3 商贩能量维护；(蜂巢)+0.42 商贩矿物维护 | 无前置 |
+| 文化厅（galactic_hall_module_culture） | 造:50 合金｜维:1 能量 | 每月凝聚力每100 人口： +0.5；+0.5 基础凝聚力产出；+0.25 人口消费品维护；(机械)+0.5 人口能量维护；(蜂巢)+0.67 人口矿物维护 | 无前置 |
+| 防务厅（galactic_hall_module_defense） | 造:50 合金｜维:1 能量 | +0.5 冶金师合金产出；+1 士兵凝聚力产出；+1 冶金师矿物维护 | 无前置 |
+| 信息厅（galactic_hall_module_information） | 造:50 合金｜维:1 能量 | +0.75 物理学家物理产出；+0.75 生物学家社会产出；+0.75 工程学家工程产出；+0.25 研究员消费品维护；(机械)+0.5 研究员能量维护 等6项 | 无前置 |
+| 团结厅（galactic_hall_module_integration） | 造:50 合金｜维:1 能量 | -10% 人口维护费 | 无前置 |
+| 和平厅（galactic_hall_module_peace） | 造:50 合金｜维:1 能量 | -25% 殖民地帝国规模 | 无前置 |
+| 宣传厅（galactic_hall_module_propagation） | 造:50 合金｜维:1 能量 | 每月机械人口组装：+1.5 克隆仓额外产生+1.5每月有机人口增长。；+1.5 月度人口组装 | 无前置 |
+| 司法厅（galactic_hall_module_truth） | 造:50 合金｜维:1 能量 | +1.5 执法者凝聚力产出；+0.5 执法者能量维护 | 无前置 |
+| 福利厅（galactic_hall_module_welfare） | 造:50 合金｜维:1 能量 | 每100 人口产生的贸易额： +1；+1 基础贸易产出；+0.25 人口消费品维护；(机械)+0.5 人口能量维护；(蜂巢)+0.67 人口矿物维护 | 无前置 |
+
+---
+
+### 二、全 12 项巨型结构超频模式（`megastructure_overclock_types`）机制与收益表
+
+当前游戏内共有 **`电弧熔炉`（III/IV 阶各 4 种模式，共 8 项）** 与 **`星系熔炉`（《星系热症》天灾 4 种模式）** 共 **`12`** 项超频模式：`电弧熔炉`每次切换消耗 **`500` 能量** 并共享 **`720` 天（2 年）** 冷却（AI 权重最高为`常规` `200`）；`星系熔炉`则用于在合金转`结晶熵`产能、导管速刷与本土决战 `+20%` 射速间切换。
+
+| 超频模式（ID） | 切换/月维护 | 核心产出与修正 | 说明 |
+| --- | --- | --- | --- |
+| 工艺：合金锻造（overclock_arc_furnace_3_alloys） | 100 电（维护 +25%） | 全星系矿藏 +2 合金；最省矿直产合金模式 | 锻炉超负荷运转，加工从地壳中提取的每一粒原子。 |
+| 工艺：常规（overclock_arc_furnace_3_balanced） | 80 电（标准维护） | 全星系矿藏 +2 矿物、+1 合金；AI 默认权重 200 | 电弧熔炉按规格运转，在不造成过重负担的情况下为锻炉供料。 |
+| 工艺：矿物提取（overclock_arc_furnace_3_minerals） | 60 电（维护 -25%） | 全星系矿藏 +4 矿物；500 电切换 / 720 天冷却 | 锻炉低温运转，矿石保持原状，经散装运出。 |
+| 工艺：商品制造（overclock_arc_furnace_3_obsessional_directive） | 90 电（维护 +12.5%） | 全星系矿藏 +5 消费品（限《执念指令》国策） | 电弧熔炉的全部产出都被转化为高品质消费品。 |
+| 工艺：合金锻造（overclock_arc_furnace_4_alloys） | 125 电（维护 +25%） | 全星系矿藏 +3 合金（单星系多天体直产几十合金） | 锻炉超负荷运转，加工从地壳中提取的每一粒原子。 |
+| 工艺：常规（overclock_arc_furnace_4_balanced） | 100 电（标准维护） | 全星系矿藏 +2 矿物、+2 合金（最均衡） | 电弧熔炉按规格运转，在不造成过重负担的情况下为锻炉供料。 |
+| 工艺：矿物提取（overclock_arc_furnace_4_minerals） | 75 电（维护 -25%） | 全星系矿藏 +6 矿物（IV 阶全星系开采站 +100%） | 锻炉低温运转，矿石保持原状，经散装运出。 |
+| 工艺：商品制造（overclock_arc_furnace_4_obsessional_directive） | 112.5 电（维护 +12.5%） | 全星系矿藏 +7.5 消费品（限《执念指令》国策） | 电弧熔炉的全部产出都被转化为高品质消费品。 |
+| 模式：默认（overclock_gc_default） | 10 合金 | 产出:+5 结晶熵 | 稳定且适度地产出结晶熵。 |
+| 模式：产能（overclock_gc_eco） | 45 合金 | 产出:+50 结晶熵 | 大量合金投资，提高结晶熵产量。 |
+| 模式：超频（overclock_gc_high） | 50 结晶熵 | -20 熵导管建造时间 | 利用大量储能，提高导管建造速度。 |
+| 模式：协调中心（overclock_gc_war） | 35 能量 | +20% 本土射速；-1 导管生成开关 | 星系熔炉可为附近舰船大量供应备用能量，最大化防御舰队战力。 |
+
+---
+
+### 三、全 41 级星基/星环/方舟等级、全 132 项模块与全 119 项建筑全图鉴
+
+#### 3.1 全 41 级星基 / 星环 / 深空擎天堡 / 驿站 / 方舟等级（`starbase_levels`）
+
+| 星基等级（ID） | 船体 ID 与升级链 | 基础船体与工期 | 造价与月维护 |
+| --- | --- | --- | --- |
+| 肃正核心（starbase_level_ai） | `starbase_ai`｜下一阶:终阶/独立 | 船体:20000｜工期:720天 | 造:—｜维:— |
+| 贸易站（starbase_level_caravaneer） | `starbase_caravaneer`｜下一阶:终阶/独立 | 船体:40000｜工期:720天 | 造:—｜维:— |
+| 擎天堡（starbase_level_citadel） | `starbase_citadel`｜下一阶:终阶/独立 | 船体:80000｜工期:1440天 | 造:7500 合金、8750 食物｜维:5 能量 |
+| 民用方舟 I（starbase_level_civilian_arkship_1） | `civilian_arkship_tier_1`｜下一阶:`starbase_level_civilian_arkship_2` | 船体:2500｜工期:0天 | 造:—｜维:1.5 合金、1.5 能量 |
+| 民用方舟 II（starbase_level_civilian_arkship_2） | `civilian_arkship_tier_2`｜下一阶:`starbase_level_civilian_arkship_3` | 船体:5000｜工期:900天 | 造:5000 合金、250 影响力｜维:3 合金、3 能量 |
+| 民用方舟 III（starbase_level_civilian_arkship_3） | `civilian_arkship_tier_3`｜下一阶:终阶/独立 | 船体:10000｜工期:1080天 | 造:5000 合金、250 影响力｜维:4.5 合金、4.5 能量 |
+| 深空擎天堡 I（starbase_level_deep_space_citadel_1） | `starbase_deep_space_citadel_1`｜下一阶:`starbase_level_deep_space_citadel_2` | 船体:20000｜工期:720天 | 造:750 合金、875 食物｜维:5 合金、10 能量 |
+| 深空擎天堡 II（starbase_level_deep_space_citadel_2） | `starbase_deep_space_citadel_2`｜下一阶:`starbase_level_deep_space_citadel_3` | 船体:40000｜工期:1080天 | 造:2500 凝聚力、100 稀有水晶、3750 合金、4375 食物｜维:10 合金、15 能量、2 稀有水晶 |
+| 深空擎天堡 III（starbase_level_deep_space_citadel_3） | `starbase_deep_space_citadel_3`｜下一阶:终阶/独立 | 船体:80000｜工期:1440天 | 造:5000 凝聚力、500 稀有水晶、7500 合金、8750 食物｜维:20 合金、30 能量、5 稀有水晶 |
+| 佣兵恒星基地（starbase_level_enclave_mercenary_station） | `enclave_mercenary_station`｜下一阶:终阶/独立 | 船体:40000｜工期:0天 | 造:—｜维:— |
+| 灵督空间站（starbase_level_enclave_mindwarden_station） | `enclave_mindwarden_station`｜下一阶:终阶/独立 | 船体:40000｜工期:0天 | 造:—｜维:— |
+| 打捞者恒星基地（starbase_level_enclave_salvager_station） | `enclave_salvager_station`｜下一阶:终阶/独立 | 船体:40000｜工期:0天 | 造:—｜维:— |
+| 虚境行者恒星基地（starbase_level_enclave_shroudwalker_station） | `enclave_shroudwalker_station`｜下一阶:终阶/独立 | 船体:40000｜工期:0天 | 造:—｜维:— |
+| 次元锚（starbase_level_exd） | `starbase_exd`｜下一阶:终阶/独立 | 船体:120000｜工期:720天 | 造:—｜维:— |
+| 虚空巢穴（starbase_level_exd_0） | `starbase_exd_0`｜下一阶:`starbase_level_exd` | 船体:20000｜工期:720天 | 造:—｜维:— |
+| 哨站（starbase_level_fe_outpost） | `starbase_fe_outpost`｜下一阶:`starbase_level_starport` | 船体:5000｜工期:360天 | 造:250 合金｜维:1 能量 |
+| 擎天堡（starbase_level_gatebuilders） | `starbase_gatebuilders`｜下一阶:终阶/独立 | 船体:20000｜工期:720天 | 造:—｜维:— |
+| 废弃孵化器（starbase_level_hatchery） | `starbase_hatchery`｜下一阶:终阶/独立 | 船体:80000｜工期:1440天 | 造:—｜维:— |
+| 主宰（starbase_level_juggernaut） | `juggernaut`｜下一阶:终阶/独立 | 船体:100000｜工期:3600天 | 造:10000 合金｜维:32 能量、16 合金 |
+| 堡垒（starbase_level_marauder） | `starbase_marauder`｜下一阶:终阶/独立 | 船体:20000｜工期:720天 | 造:—｜维:— |
+| 军事方舟 I（starbase_level_military_arkship_1） | `military_arkship_tier_1`｜下一阶:`starbase_level_military_arkship_2` | 船体:2500｜工期:0天 | 造:—｜维:1.5 合金、1.5 能量 |
+| 军事方舟 II（starbase_level_military_arkship_2） | `military_arkship_tier_2`｜下一阶:`starbase_level_military_arkship_3` | 船体:5000｜工期:900天 | 造:5000 合金、250 影响力｜维:3 合金、3 能量 |
+| 军事方舟 III（starbase_level_military_arkship_3） | `military_arkship_tier_3`｜下一阶:终阶/独立 | 船体:10000｜工期:1080天 | 造:5000 合金、250 影响力｜维:4.5 合金、4.5 能量 |
+| 军事方舟 III（starbase_level_military_arkship_champions_forge） | `military_arkship_champions_forge`｜下一阶:终阶/独立 | 船体:10000｜工期:1080天 | 造:—｜维:— |
+| 星环基地（starbase_level_orbital_ring_tier_1） | `orbital_ring_tier_1`｜下一阶:`starbase_level_orbital_ring_tier_2` | 船体:5000｜工期:720天 | 造:50 影响力、1500 合金、1750 食物｜维:2 能量 |
+| 二级星环基地（starbase_level_orbital_ring_tier_2） | `orbital_ring_tier_2`｜下一阶:`starbase_level_orbital_ring_tier_3` | 船体:10000｜工期:900天 | 造:100 影响力、3750 合金、4375 食物｜维:3 能量 |
+| 三级星环基地（starbase_level_orbital_ring_tier_3） | `orbital_ring_tier_3`｜下一阶:终阶/独立 | 船体:20000｜工期:1080天 | 造:150 影响力、7500 合金、8750 食物｜维:4 能量 |
+| 哨站（starbase_level_outpost） | `starbase_outpost`｜下一阶:`starbase_level_starport` | 船体:5000｜工期:360天 | 造:225 合金、262.5 食物｜维:1 能量 |
+| 科研方舟 I（starbase_level_science_arkship_1） | `science_arkship_tier_1`｜下一阶:`starbase_level_science_arkship_2` | 船体:2500｜工期:0天 | 造:—｜维:1.5 合金、1.5 能量 |
+| 科研方舟 II（starbase_level_science_arkship_2） | `science_arkship_tier_2`｜下一阶:`starbase_level_science_arkship_3` | 船体:5000｜工期:900天 | 造:5000 合金、250 影响力｜维:3 合金、3 能量 |
+| 科研方舟 III（starbase_level_science_arkship_3） | `science_arkship_tier_3`｜下一阶:终阶/独立 | 船体:10000｜工期:1080天 | 造:5000 合金、250 影响力｜维:4.5 合金、4.5 能量 |
+| 星堡（starbase_level_starfortress） | `starbase_starfortress`｜下一阶:`starbase_level_citadel` | 船体:40000｜工期:1080天 | 造:3750 合金、4375 食物｜维:4 能量 |
+| 星垒（starbase_level_starhold） | `starbase_starhold`｜下一阶:`starbase_level_starfortress` | 船体:20000｜工期:720天 | 造:1500 合金、1750 食物｜维:3 能量 |
+| 星港（starbase_level_starport） | `starbase_starport`｜下一阶:`starbase_level_starhold` | 船体:10000｜工期:360天 | 造:375 合金、437.5 食物｜维:2 能量 |
+| 星巢（starbase_level_swarm） | `starbase_swarm`｜下一阶:终阶/独立 | 船体:30000｜工期:720天 | 造:—｜维:— |
+| 女王壁垒（starbase_level_synth_queen） | `starbase_synth_queen`｜下一阶:终阶/独立 | 船体:50000｜工期:720天 | 造:—｜维:— |
+| 女王城垣（starbase_level_synth_queen_big） | `big_starbase_synth_queen`｜下一阶:终阶/独立 | 船体:100000｜工期:720天 | 造:—｜维:— |
+| 虚空虫巢穴（starbase_level_voidworm_nest） | `voidworm_nest`｜下一阶:终阶/独立 | 船体:30000｜工期:720天 | 造:—｜维:— |
+| 驿站（starbase_level_waystation_1） | `starbase_waystation_1`｜下一阶:`starbase_level_waystation_2` | 船体:5000｜工期:180天 | 造:—｜维:2 贸易、1 能量、1 食物 |
+| 驿港（starbase_level_waystation_2） | `starbase_waystation_2`｜下一阶:`starbase_level_waystation_3` | 船体:10000｜工期:360天 | 造:50 影响力、375 合金、437.5 食物｜维:4 贸易、2 能量、2 食物 |
+
+#### 3.1 全 41 级星基 / 星环 / 深空擎天堡 / 驿站 / 方舟等级（`starbase_levels`）（续表 2：第 41–41 项／共 41 项）
+
+| 星基等级（ID） | 船体 ID 与升级链 | 基础船体与工期 | 造价与月维护 |
+| --- | --- | --- | --- |
+| 驿垒（starbase_level_waystation_3） | `starbase_waystation_3`｜下一阶:终阶/独立 | 船体:20000｜工期:360天 | 造:50 影响力、375 合金、437.5 食物｜维:8 贸易、4 能量、4 食物 |
+
+#### 3.2 全 132 项星基、星环、驿站与方舟模块（`starbase_modules`）
+
+##### 常规恒星基地模块（21 项）
+
+| 模块（ID） | 造价 / 工期 / 维护 | 效果与产出 | 挂载区段与前置 |
+| --- | --- | --- | --- |
+| 锚地（anchorage） | 造:50 合金；180天｜维:1 能量、4 贸易；2 贸易 | +5 海军容量；+3 海军容量 | 区段:ANCHORAGE_STARBASE_SECTION |
+| 远古壁垒（archaeo_rampart） | 造:50 合金、125 小型遗物；180天｜维:1 能量 | (ap_archaeoengineers)+15% 空间站船体值、+15% 空间站装甲、+2 防御平台上限；(ap_archaeoengineers)+15% 空间站船体值、+20% 空间站装甲、+0.1 空间站装甲硬化 | 区段:ANCHORAGE_STARBASE_SECTION |
+| 航天采矿湾（astromining_bay） | 造:25 合金；180天｜维:0 | +15% 开采站产出；+10% 开采站产出；产出:+5 能量；+6 能量 | 区段:REFINERY_STARBASE_SECTION · machine_astromining_drones |
+| 兽坞（beastport） | 造:50 合金；180天｜维:1 能量 | +25 生态馆容量；兽坞建造及克隆能力：+1；+1 船坞并行槽位 | 区段:ASSEMBLYYARD_STARBASE_SECTION |
+| 探测阵列（detection_array） | 造:100 合金；180天｜维:1 能量 | +1 探测强度 | 区段:SCIENCE_STARBASE_SECTION |
+| 船坞（shipyard） | 造:50 合金；180天｜维:1 能量 | +1 船坞并行槽位 | 区段:ASSEMBLYYARD_STARBASE_SECTION |
+| 太阳能电池板（solar_panel_network） | 造:50 合金；180天｜维:0 | 产出:+6 能量；+6 能量 | 区段:SCIENCE_STARBASE_SECTION · machine_astromining_drones |
+| 变形虫鞭毛机库（starbase_amoeba_hangar_bay） | 造:120 合金；180天｜维:1 能量 | +10% 船体值；+10% 装甲值 | 区段:HANGAR_STARBASE_SECTION |
+| 远古钻孔机无人机机库（starbase_archaeo_hangar_bay） | 造:120 合金、45 小型遗物；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:HANGAR_STARBASE_SECTION |
+| 远古穴蚀炮阵（starbase_archaeo_laser_battery） | 造:120 合金、45 小型遗物；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:BATTERY_STARBASE_SECTION |
+| 远古巨炮组（starbase_archaeo_mass_driver_battery） | 造:120 合金、45 小型遗物；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:BATTERY_STARBASE_SECTION |
+| 机库（starbase_hangar_bay） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值；产出:+0.25 贸易(×帝国·内阁席位领袖等级(councilor_flight_director)) | 区段:HANGAR_STARBASE_SECTION |
+| 激光炮阵（starbase_laser_battery） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:BATTERY_STARBASE_SECTION |
+| 物质投射炮阵（starbase_mass_driver_battery） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:BATTERY_STARBASE_SECTION |
+| 粒子发射炮阵（starbase_particle_launcher） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:MISSILE_STARBASE_SECTION |
+| 灵能轰炸机库（starbase_psionic_hangar_bay） | 造:120 合金、100 泽珞；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:HANGAR_STARBASE_SECTION |
+| 泽珞发射炮阵（starbase_psionic_torpedo） | 造:120 合金、100 泽珞；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:MISSILE_STARBASE_SECTION |
+| 虫灾导弹（starbase_scourge_missile_battery） | 造:120 合金；180天｜维:1 能量 | +10% 船体值；+10% 装甲值 | 区段:MISSILE_STARBASE_SECTION |
+| 虫群舰载机机库（starbase_swarm_hangar_bay） | 造:120 合金；180天｜维:1 能量 | +10% 船体值；+10% 装甲值 | 区段:HANGAR_STARBASE_SECTION |
+| 蜂群导弹（starbase_swarmer_missile_battery） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +10% 船体值；+10% 装甲值 | 区段:BATTERY_STARBASE_SECTION |
+| 贸易中心（trading_hub） | 造:50 合金；180天｜维:2 能量 | 产出:+8 贸易；+4 贸易；+2 贸易 | 区段:REFINERY_STARBASE_SECTION |
+
+##### 星环基地模块（18 项）
+
+| 模块（ID） | 造价 / 工期 / 维护 | 效果与产出 | 挂载区段与前置 |
+| --- | --- | --- | --- |
+| 变形虫鞭毛机库（orbital_ring_amoeba_hangar_bay） | 造:120 合金；180天｜维:1 能量 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:HANGAR_ORBITAL_RING_SECTION |
+| 轨道锚地（orbital_ring_anchorage） | 造:50 合金；180天｜维:1 能量、4 贸易；2 贸易 | +5 海军容量；+3 海军容量 | 区段:ANCHORAGE_ORBITAL_RING_SECTION |
+| 远古钻孔机无人机机库（orbital_ring_archaeo_hangar_bay） | 造:120 合金、45 小型遗物；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:HANGAR_ORBITAL_RING_SECTION |
+| 远古穴蚀炮阵（orbital_ring_archaeo_laser_battery） | 造:120 合金、45 小型遗物；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:GUN_BATTERY_ORBITAL_RING_SECTION |
+| 远古巨炮组（orbital_ring_archaeo_mass_driver_battery） | 造:120 合金、45 小型遗物；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:GUN_BATTERY_ORBITAL_RING_SECTION |
+| 轨道兽坞（orbital_ring_beastport） | 造:50 合金；180天｜维:1 能量 | +25 生态馆容量；兽坞建造及克隆能力：+1；+1 船坞并行槽位 | 区段:SHIPYARD_ORBITAL_RING_SECTION |
+| 居住模块（orbital_ring_habitation） | 造:200 合金、25 影响力；360天｜维:2 能量 | +1 区划上限；+0.5 区划上限 | 区段:HABITAT_ORBITAL_RING_SECTION |
+| 行星防御机库（orbital_ring_hangar_bay） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:HANGAR_ORBITAL_RING_SECTION |
+| 激光炮阵（orbital_ring_laser_battery） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:GUN_BATTERY_ORBITAL_RING_SECTION |
+| 物质投射炮阵（orbital_ring_mass_driver_battery） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:GUN_BATTERY_ORBITAL_RING_SECTION |
+| 粒子发射炮阵（orbital_ring_particle_launcher） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:MISSILE_BATTERY_ORBITAL_RING_SECTION |
+| 灵能轰炸机库（orbital_ring_psionic_hangar_bay） | 造:120 合金、100 泽珞；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:HANGAR_ORBITAL_RING_SECTION |
+| 泽珞发射炮阵（orbital_ring_psionic_torpedo） | 造:120 合金、100 泽珞；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:MISSILE_BATTERY_ORBITAL_RING_SECTION |
+| 虫灾导弹（orbital_ring_scourge_missile_battery） | 造:120 合金；180天｜维:1 能量 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:MISSILE_BATTERY_ORBITAL_RING_SECTION |
+| 轨道船坞（orbital_ring_shipyard） | 造:50 合金；180天｜维:1 能量 | +1 船坞并行槽位 | 区段:SHIPYARD_ORBITAL_RING_SECTION |
+| 虫群舰载机机库（orbital_ring_swarm_hangar_bay） | 造:120 合金；180天｜维:1 能量 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:HANGAR_ORBITAL_RING_SECTION |
+| 蜂群导弹（orbital_ring_swarmer_missile_battery） | 造:120 合金；180天｜维:(机械船)1 能量；(生物船)1 食物 | +20% 船体值；+20% 装甲值；+1 防御平台上限 | 区段:GUN_BATTERY_ORBITAL_RING_SECTION |
+| 轨道生态园储箱（orbital_ring_vivarium_tank） | 造:50 合金；180天｜维:1 能量 | +50 生态馆容量 | 区段:HANGAR_ORBITAL_RING_SECTION · primal_calling |
+
+##### 游牧驿站模块（53 项）
+
+| 模块（ID） | 造价 / 工期 / 维护 | 效果与产出 | 挂载区段与前置 |
+| --- | --- | --- | --- |
+| 生态园储箱（vivarium_tank） | 造:50 合金；180天｜维:1 能量 | +50 生态馆容量 | 区段:SCIENCE_STARBASE_SECTION · primal_calling |
+| 以太相锚定（waystation_aetherophasic_anchor） | 造:100 合金、500 暗物质；180天｜维:2 贸易 | 此设施将我们漂泊的舰队扎根于宇宙中的一个固定点位。借助锚定于此的驿站，我们指定此恒星系为以 | 区段:SCIENCE_STARBASE_SECTION · 游牧/ap_become_the_crisis |
+| 变形虫鞭毛机库（waystation_amoeba_hangar_bay） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 舰载机伤害 等5项 | 区段:HANGAR_STARBASE_SECTION |
+| 远古钻孔机无人机机库（waystation_archaeo_hangar_bay） | 造:150 合金、45 小型遗物；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 舰载机伤害 等5项 | 区段:HANGAR_STARBASE_SECTION |
+| 远古穴蚀炮阵（waystation_archaeo_laser_battery） | 造:150 合金、45 小型遗物；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 能量武器伤害 等5项 | 区段:BATTERY_STARBASE_SECTION |
+| 远古巨炮组（waystation_archaeo_mass_driver_battery） | 造:150 合金、45 小型遗物；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 动能武器伤害 等5项 | 区段:BATTERY_STARBASE_SECTION |
+| 艺术学院（waystation_art_college） | 造:100 合金；180天｜维:2 贸易 | +10 已收集凝聚力 凝聚力；欢乐启蒙的祝福；中途产生的增益；+5 已收集凝聚力 凝聚力 等5项 | 区段:SCIENCE_STARBASE_SECTION |
+| 灵能投射器（waystation_aura_emitter） | 造:500 合金；180天｜维:2 贸易、1 泽珞 | 灵能投射器可以建立灵能能量的投射通路，使得恒星基地也能释放灵能光环。 | 区段:SCIENCE_STARBASE_SECTION · DLC:虚境幽影 |
+| 隐形场发生器（waystation_cloaking） | 造:50 合金；180天｜维:2 贸易 | 一个局部的隐形场使驿站避开了远距离传感器的探测。我们照常行事。他人仍对此一无所知。 | 区段:CLOAKING_WAYSTATION_SECTION |
+| 匿踪力场（waystation_concealment_field） | 造:150 合金；180天｜维:2 贸易 | +20% 船体值；+1 隐形强度 | 区段:CLOAKING_WAYSTATION_SECTION |
+| 虫草复苏设施（waystation_cordyceptic_reanimation_facility） | 造:100 合金；180天｜维:2 贸易 | 通常我们需要寻找新近死亡的生物让我们用来进行复苏，但占据了孕育生命的星系后我们便可以在更早 | 区段:SHIPYARD_STARBASE_SECTION · hive_cordyceptic_drones |
+| 策展人智库（waystation_curator_think_tank） | 造:100 合金；180天｜维:2 贸易 | +5 已收集物理 物理学研究；+5 已收集社会 社会学研究；+5 已收集工程 工程学研究；欢乐启蒙的祝福 等9项 | 区段:SCIENCE_STARBASE_SECTION |
+| 赛博勒克斯采矿核心（waystation_cybrex_mining_hub） | 造:100 合金、50 小型遗物；180天｜维:2 贸易 | +100% 驿站收集效率 | 区段:ASSEMBLYYARD_STARBASE_SECTION |
+| 维度神庙（waystation_dimensional_shrine） | 造:100 合金；180天｜维:2 贸易 | +10 已收集凝聚力 凝聚力；欢乐启蒙的祝福；中途产生的增益；+5 已收集凝聚力 凝聚力 等7项 | 区段:SCIENCE_STARBASE_SECTION |
+| 太阳能阵列（waystation_energy_module） | 造:100 合金；180天｜维:2 贸易 | 开采站产出的能量币 -25% 如果我们能够与恒星系所有者签署驿道条约，这项惩罚被移除。；-25% 开采站产出的能量；通过轨道资源点收集 能量币；+500 能量库存上限 等9项 | 区段:SCIENCE_STARBASE_SECTION |
+| 引力离心机（waystation_gravitational_centrifuge） | 造:100 合金；180天｜维:2 贸易 | 该结构利用强引力梯度，在分子层面分解废料，将其转化为可结晶的熵等离子体以备储存与利用。 | 区段:SCIENCE_STARBASE_SECTION · 游牧 |
+| 发育室（waystation_growth_chamber） | 造:200 食物、50 异星天然气；180天｜维:10 食物、2 异星天然气 | 建造生长舱可以在舰队内对生物舰船进行有机培养。 | 区段:SHIPYARD_STARBASE_SECTION · 生物船 |
+| 机库（waystation_hangar_bay） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 舰载机伤害 等5项；产出:+0.25 贸易(×帝国·内阁席位领袖等级(councilor_flight_director)) | 区段:HANGAR_STARBASE_SECTION |
+| 水培舱（waystation_hydroponics_module） | 造:50 合金；180天｜维:2 贸易 | +10 已收集食物 食物；+500 食物库存上限；欢乐启蒙的祝福；中途产生的增益 等6项 | 区段:REFINERY_STARBASE_SECTION |
+| 超空间航道推销（waystation_hyperlane_detailer） | 造:150 合金、45 小型遗物；180天｜维:2 贸易 | +10% 亚光速航速 | 区段:SCIENCE_STARBASE_SECTION |
+| 意识形态阵列（waystation_ideology_array） | 造:100 合金；180天｜维:0 | 一座专用通信阵列，负责将我们方舟的意识形态信息中继传输至邻近恒星系。 | 游牧 · DLC:意志之力 |
+| 激光炮阵（waystation_laser_battery） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 能量武器伤害 等5项 | 区段:BATTERY_STARBASE_SECTION |
+| 后勤枢纽（waystation_logistics_hub） | 造:50 合金；180天｜维:2 贸易(×星基网络规模) | +1 后勤船上限 | 区段:SHIPYARD_STARBASE_SECTION |
+| 物质投射炮阵（waystation_mass_driver_battery） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 动能武器伤害 等5项 | 区段:BATTERY_STARBASE_SECTION |
+| 采矿阵列（waystation_mining_module） | 造:100 合金；180天｜维:2 贸易 | 矿物 食物 消费品 开采站产出的合金-25% 如果我们能够与恒星系所有者签署驿道条约，这项惩罚被移除。；-25% 开采站产出的矿物；-25% 开采站产出的食物；-25% 开采站产出的消费品 等15项 | 区段:REFINERY_STARBASE_SECTION |
+| 纳米机器人中心（waystation_nanotech_module） | 造:500 合金；180天｜维:4 贸易(×星系天体权重和) | 开采站产出的纳米机器人 -25% 如果我们能够与恒星系所有者签署驿道条约，这项惩罚被移除。；-25% 开采站产出的纳米机器人；允许收集纳米机器人；+500 纳米机器人库存上限 | 区段:SCIENCE_STARBASE_SECTION |
+| 星云精炼厂（waystation_nebula_refinery） | 造:100 合金；180天｜维:2 贸易 | +10 已收集矿物 矿物；+1 已收集异星天然气 异星天然气；欢乐启蒙的祝福；+10 已收集异星天然气 异星天然气 等7项 | 区段:REFINERY_STARBASE_SECTION |
+| 观星站（waystation_observatory） | 造:100 合金；180天｜维:2 贸易 | 产出取决于当地恒星等级；+1 已收集物理 物理学研究；+1 已收集工程 工程学研究；+1 已收集异星天然气 异星天然气 等16项 | 区段:SCIENCE_STARBASE_SECTION |
+| 粒子发射炮阵（waystation_particle_launcher） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 能量武器伤害 等5项 | 区段:MISSILE_STARBASE_SECTION |
+| 海盗藏身处（waystation_pirate_hideout） | 造:150 合金；180天｜维:8 贸易 | +1000 驿站库存上限；+0.015 每月殖民地进贡；掠夺者要塞产生的额外效果： | 区段:HANGAR_STARBASE_SECTION |
+| 灵能轰炸机库（waystation_psionic_hangar_bay） | 造:150 合金、100 泽珞；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 舰载机伤害 等5项 | 区段:HANGAR_STARBASE_SECTION |
+| 泽珞发射炮阵（waystation_psionic_torpedo） | 造:150 合金、100 泽珞；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 能量武器伤害 等5项 | 区段:MISSILE_STARBASE_SECTION |
+| 熔岩碎屑共振器（waystation_pyroclastic_resonator） | 造:100 合金；180天｜维:1 异星天然气 | +10 已收集能量 能量币；+5 已收集能量 能量币 | 区段:REFINERY_STARBASE_SECTION · DLC:虚境幽影 |
+| 掠夺者要塞（waystation_reaver_stronghold） | 造:1500 合金；180天｜维:50 贸易 | +25% 船体值；+25% 舰船射速；+30% 伤害减免；-6 隐形强度 等8项 | 区段:HANGAR_STARBASE_SECTION |
+| 星际招募办公室（waystation_recruitment_office） | 造:50 合金；180天｜维:2 贸易 | 每类别的可招募外来领袖：+1 领袖经验获得：+10% 提升著名领袖联络我们的概率。；+1 外部领袖招募池；+10% 领袖经验获取 | 区段:ANCHORAGE_STARBASE_SECTION |
+| 加工区（waystation_refinery_module） | 造:100 合金；180天｜维:2 贸易 | 异星天然气 稀有水晶 开采站产出的易爆微粒-25% 如果我们能够与恒星系所有者签署驿道条约，这项惩罚被移除。；-25% 开采站产出的异星天然气；-25% 开采站产出的稀有水晶；-25% 开采站产出的易爆微粒 等17项 | 区段:REFINERY_STARBASE_SECTION |
+| 维修舱（waystation_repair_bay） | 造:50 合金；180天｜维:2 贸易 | 我们在此为友方舰船提供服务，在它们继续航行前修复船体与系统。 | 区段:SHIPYARD_STARBASE_SECTION |
+| 研究观测站（waystation_research_module） | 造:100 合金；180天｜维:2 贸易 | 研究站产出的资源 -25% 如果我们能够与恒星系所有者签署驿道条约，这项惩罚被移除。；-25% 研究站产出；通过轨道资源点收集物理学 社会学 研究；+375 物理库存上限 等43项 | 区段:SCIENCE_STARBASE_SECTION |
+| 资源仓库（waystation_resource_silo） | 造:50 合金；180天｜维:0 | +500 运行储备容量；+1000 运行储备容量；+5000 驿站库存上限；+10000 驿站库存上限 | 区段:REFINERY_STARBASE_SECTION |
+| 维修工坊（waystation_salvager_workshop） | 造:100 合金；180天｜维:2 贸易 | +5 已收集合金 合金；欢乐启蒙的祝福；+10 已收集合金 合金；中途产生的增益 等5项 | 区段:SHIPYARD_STARBASE_SECTION |
+
+#### 游牧驿站模块（53 项）（续表 2：第 41–53 项／共 53 项）
+
+| 模块（ID） | 造价 / 工期 / 维护 | 效果与产出 | 挂载区段与前置 |
+| --- | --- | --- | --- |
+| 虫灾导弹（waystation_scourge_missile_battery） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 爆炸武器伤害 等5项 | 区段:MISSILE_STARBASE_SECTION |
+| 虫群舰载机机库（waystation_swarm_hangar_bay） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 舰载机伤害 等5项 | 区段:HANGAR_STARBASE_SECTION |
+| 蜂群导弹（waystation_swarmer_missile_battery） | 造:150 合金；180天｜维:2 贸易 | +10% 船体值；+10% 装甲值；接纳混沌导致的效果增强；+5% 爆炸武器伤害 等5项 | 区段:BATTERY_STARBASE_SECTION |
+| 贸易中心（waystation_trade_module） | 造:100 合金；180天｜维:0 | +375 贸易库存上限；+5 已收集贸易 贸易；欢乐启蒙的祝福；+10 已收集贸易 贸易 等6项 | 区段:REFINERY_STARBASE_SECTION |
+| 贸易代理人办公室（waystation_trader_proxy_office） | 造:100 合金；180天｜维:2 贸易 | -5% 市场交易税率；+5 已收集贸易 贸易；欢乐启蒙的祝福；+3 已收集异星天然气 异星天然气 等14项 | 区段:ANCHORAGE_STARBASE_SECTION |
+| 贡品宝库（waystation_treasure_vault） | 造:150 合金；180天｜维:4 贸易 | +500 驿站库存上限；+0.01 每月殖民地进贡；(heirs_of_the_khan)来自可汗后裔的额外效果：、+250 驿站库存上限、+0.04 每月殖民地进贡；来自辖地的额外效果： 等12项 | 区段:REFINERY_STARBASE_SECTION |
+| 虚空诱饵（晶态实体）（waystation_voidlure_crystalline_entity） | 造:100 合金；180天｜维:2 贸易 | +25 生态馆容量 | 区段:SCIENCE_STARBASE_SECTION · primal_calling |
+| 虚空诱饵（岩居兽）（waystation_voidlure_cutholoid） | 造:100 合金；180天｜维:2 贸易 | +25 生态馆容量 | 区段:SCIENCE_STARBASE_SECTION · primal_calling |
+| 虚空诱饵（太空变形虫）（waystation_voidlure_space_amoeba） | 造:100 合金；180天｜维:2 贸易 | +25 生态馆容量 | 区段:SCIENCE_STARBASE_SECTION · primal_calling |
+| 虚空诱饵（缇扬奇）（waystation_voidlure_tiyanki） | 造:100 合金；180天｜维:2 贸易 | +25 生态馆容量 | 区段:SCIENCE_STARBASE_SECTION · primal_calling |
+| 虚空诱饵（虚空虫）（waystation_voidlure_voidworm） | 造:100 合金；180天｜维:2 贸易 | +25 生态馆容量 | 区段:SCIENCE_STARBASE_SECTION · primal_calling |
+| 尤特天文干涉仪（waystation_yuht_detection_array） | 造:100 合金、125 小型遗物；180天｜维:2 贸易 | (ap_archaeoengineers)+7 侦测范围、+14 超空间探测范围；(ap_archaeoengineers)+10 侦测范围、+20 超空间探测范围 | 区段:SCIENCE_STARBASE_SECTION |
+| 泽珞风暴投射器（waystation_zroni_storm_caster） | 造:100 合金、125 小型遗物、100 泽珞；180天｜维:20 能量、1 泽珞 | 风暴投射器并不完全是泽珞族的科技。我们只是发现将泽珞暴露在极端环境下将会以一种极度混沌的形 | 区段:SCIENCE_STARBASE_SECTION |
+
+##### 游牧方舟专属模块与脊髓挂载（40 项）
+
+| 模块（ID） | 造价 / 工期 / 维护 | 效果与产出 | 挂载区段与前置 |
+| --- | --- | --- | --- |
+| 变形虫鞭毛机库（arkship_amoeba_hangar_bay） | 造:120 合金；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_HANGAR_MODULE |
+| 电弧挂载（arkship_arc_emitter_battery） | 造:300 合金、150 稀有水晶；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_XL_TURRET_MODULE |
+| 远古钻孔机无人机机库（arkship_archaeo_hangar_bay） | 造:250 合金、75 小型遗物；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_HANGAR_MODULE |
+| 远古穴蚀炮阵（arkship_archaeo_laser_battery） | 造:250 合金、75 小型遗物；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_MEDIUM_TURRET_MODULE |
+| 远古饱和剂发射炮（arkship_archaeo_mass_accelerator） | 造:825 合金、125 小型遗物；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_XL_TURRET_MODULE |
+| 远古巨炮组（arkship_archaeo_mass_driver_battery） | 造:250 合金、75 小型遗物；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_MEDIUM_TURRET_MODULE |
+| 远古纳米导弹云发射器（arkship_archaeo_missile_battery） | 造:250 合金、150 小型遗物；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_SMALL_TURRET_MODULE |
+| 远古防御投网机（arkship_archaeo_pd_battery） | 造:100 合金、400 小型遗物；180天｜维:0 | 来源不明的古老点防御阵列，依然如上次开火那天般有效。 | 区段:ARKSHIP_PD_TURRET_MODULE |
+| 兽坞（arkship_beastport） | 造:100 合金；180天｜维:2 能量 | +1 建造队列上限；+30 生态馆容量；+50 士兵岗位；+50 骑士岗位 等5项 | 区段:ARKSHIP_CONSTRUCTION_MODULE |
+| 主力舰船坞（arkship_capital_shipyard） | 造:5000 合金、500 易爆微粒、500 凝聚力；1800天｜维:5 能量、2 易爆微粒 | +4 建造队列上限；+50% 建筑建造速度；+50 士兵岗位；+50 骑士岗位 等8项 | 区段:ARKSHIP_SPINAL_SHIPYARD |
+| 停泊区（arkship_docking_bay） | 造:50 合金；180天｜维:1 能量、4 贸易 | +5 海军容量；+10% 驿站资源转让率 | 区段:ARKSHIP_FACTORY_MODULE |
+| 工程港（arkship_engineering_bay） | 造:100 合金；180天｜维:2 能量 | +1 建造队列上限；+50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 等5项 | 区段:ARKSHIP_CONSTRUCTION_MODULE |
+| 大迁徙跃迁协调仪（arkship_exodus_jump） | 造:5000 合金、500 稀有水晶、250 影响力；1800天｜维:10 能量、2 稀有水晶 | +25 弹弓基础散射；+300 弹弓基础射程；+450 弹弓基础射程；+600 弹弓基础射程 等5项 | 区段:ARKSHIP_SPINAL_CATAPULT |
+| 高射炮（arkship_flak_battery） | 造:85 合金；180天｜维:0 | 专门针对来袭的舰载机和导弹，在它们触及舰体前将其粉碎的点防御集群。 | 区段:ARKSHIP_PD_TURRET_MODULE |
+| 星海殿堂（arkship_galactic_hall） | 造:100 稀有水晶、1000 合金、2500 凝聚力、500 影响力；1800天｜维:10 能量 | +1500 舒适度；(格式塔)+1500 维护舒适度；+25% 行星飞升效果；+50% 执政思潮吸引 等39项 | 区段:ARKSHIP_LIVING_SPACE_MODULE |
+| 博物天枢（arkship_grand_archive） | 造:500 合金、100 易爆微粒；1800天｜维:10 能量 | +250 生态馆容量 | 区段:ARKSHIP_LIVING_SPACE_MODULE |
+| 居住模块（arkship_habitation_module） | 造:200 合金、25 影响力、25 异星天然气；180天｜维:2 能量、1 异星天然气 | +1 区划上限；+5% 宜居度 | 区段:ARKSHIP_LIVING_SPACE_MODULE |
+| 机库（arkship_hangar_bay） | 造:250 合金、45 异星天然气；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_HANGAR_MODULE |
+| 动能火炮（arkship_kinetic_artillery_battery） | 造:175 合金、150 易爆微粒；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_LARGE_TURRET_MODULE |
+| 光矛挂载（arkship_lance_battery） | 造:300 合金、150 稀有水晶；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_XL_TURRET_MODULE |
+| 激光炮阵（arkship_laser_battery） | 造:100 合金、45 稀有水晶；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_MEDIUM_TURRET_MODULE |
+| 重塑投射加速器（arkship_lm_accelerator） | 造:500 活体金属、350 易爆微粒；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_LARGE_TURRET_MODULE |
+| 物质加速器（arkship_mass_accelerator） | 造:300 合金、150 易爆微粒；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_XL_TURRET_MODULE |
+| 物质投射炮阵（arkship_mass_driver_battery） | 造:100 合金、45 易爆微粒；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_MEDIUM_TURRET_MODULE |
+| 行星工程学实验室（arkship_mining_array） | 造:100 合金、25 易爆微粒；180天｜维:2 能量 | +5% 从收割行动中获得的资源 | 区段:ARKSHIP_CONSTRUCTION_MODULE |
+| 导弹发射台（arkship_missile_battery） | 造:65 合金、45 易爆微粒；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_SMALL_TURRET_MODULE |
+| 粒子发射炮阵（arkship_particle_launcher） | 造:500 合金、250 异星天然气；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_TORPEDO_TURRET_MODULE |
+| 点防御炮台（arkship_pd_battery） | 造:85 合金；180天｜维:0 | 覆盖舰体的密集近防武器系统网络，能够在来袭的威胁到达舰船之前对其进行追踪与拦截。 | 区段:ARKSHIP_PD_TURRET_MODULE |
+| 行星再处理器（arkship_planetary_refinery） | 造:5000 合金、500 易爆微粒、500 凝聚力；1800天｜维:5 能量、1 易爆微粒 | +25% 从收割行动中获得的资源 | 区段:ARKSHIP_SPINAL_REFINERY |
+| 灵能轰炸机库（arkship_psionic_hangar_bay） | 造:550 合金、25 泽珞；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_HANGAR_MODULE |
+| 灵能雷霆炮阵（arkship_psionic_lightning_battery） | 造:175 合金、25 泽珞；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_LARGE_TURRET_MODULE |
+| 泽珞发射炮阵（arkship_psionic_torpedo） | 造:825 合金、250 泽珞；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_TORPEDO_TURRET_MODULE |
+| 虫灾导弹（arkship_scourge_missile_battery） | 造:150 合金、45 异星天然气；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_TORPEDO_TURRET_MODULE |
+| 先进传感阵列（arkship_sensor_array） | 造:100 合金、25 稀有水晶；180天｜维:2 能量 | +1 侦测范围；+1 超空间探测范围；+15% 调查速度 | 区段:ARKSHIP_SCIENCE_MODULE |
+| 毁灭者挂载（arkship_spinal_devastator_mount） | 造:5000 合金、500 稀有水晶、500 凝聚力；1800天｜维:0 | 它的电力需求如此巨大，以至于仅一次发射就让数百万家庭陷入数小时的黑暗。下达开火的决议从来不 | 区段:ARKSHIP_SPINAL_DEVASTATOR |
+| 恒星引擎（arkship_stellar_igniter） | 造:5000 合金、500 异星天然气、500 凝聚力；1800天｜维:5 能量、1 异星天然气 | 一个能够触发恒星级聚变事件的暗物质注入系统。这玩意可没有安全保险。 | 区段:ARKSHIP_SPINAL_SCIENCE |
+| 蜂群导弹（arkship_swamer_missile_battery） | 造:120 合金、65 易爆微粒；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_MEDIUM_TURRET_MODULE |
+| 虫群舰载机机库（arkship_swarm_hangar_bay） | 造:85 合金、45 异星天然气；180天｜维:0 | +50 士兵岗位；+50 骑士岗位；(格式塔)+50 作战子个体岗位 | 区段:ARKSHIP_HANGAR_MODULE |
+| 亚空间成像阵列（arkship_system_scanner） | 造:5000 合金、500 异星天然气、500 凝聚力；1800天｜维:5 能量、1 异星天然气 | +5 基础情报等级；+3 侦测范围；+6 超空间探测范围；+15 追踪 等5项 | 区段:ARKSHIP_SPINAL_SENSORS |
+| 虚空诱饵阵列（arkship_voidlure） | 造:100 合金；180天｜维:2 能量 | +50 生态馆容量 | 区段:ARKSHIP_SCIENCE_MODULE · primal_calling |
+
+#### 3.3 全 119 项星基、星环、擎天堡、驿站与方舟建筑（`starbase_buildings`）
+
+##### 常规恒星基地建筑（28 项）
+
+| 建筑（ID） | 造价 / 工期 / 维护 | 效果与产出 | 前置与适用对象 |
+| --- | --- | --- | --- |
+| 远古护盾超频器（archaeo_overcharger） | 造:100 合金、125 小型遗物；360天｜维:15 能量、2 异星天然气 | (ap_archaeoengineers)+33% 护盾承受值、+0.33 护盾硬化；(ap_archaeoengineers)+50% 护盾承受值、+0.5 护盾硬化 | 无前置 |
+| 艺术学院（art_college） | 造:100 合金；360天｜维:2 能量 | 产出:+10 凝聚力；+10 凝聚力 | 无前置 |
+| 航天采矿核心（astromining_hub） | 造:50 合金；360天｜维:0 | 这些办公室和处理设施为我们在星系中采集资源的工作提供工程师和协调员。精心优化的卓越仓储流程 | machine_astromining_drones |
+| 灵能投射器（aura_emitter） | 造:500 合金；180天｜维:3 能量、1 泽珞 | 灵能投射器可以建立灵能能量的投射通路，使得恒星基地也能释放灵能光环。 | DLC:虚境幽影 |
+| 主力舰组装厂（capital_yards） | 造:1250 合金；720天｜维:25 能量 | 船坞：允许建造主力舰；+2 船坞并行槽位 | 无前置 |
+| 策展人智库（curator_think_tank） | 造:100 合金；360天｜维:2 能量 | 产出:+5 物理、+5 社会、+5 工程；+5 物理、+5 社会、+5 工程 | 无前置 |
+| 赛博勒克斯采矿核心（cybrex_mining_hub） | 造:100 合金、50 小型遗物；360天｜维:1 能量 | (ap_archaeoengineers)+100% 开采站产出；(ap_archaeoengineers)+150% 开采站产出 | 无前置 |
+| 暗物质共振室（dark_matter_detector） | 造:500 合金、25 暗物质；360天｜维:5 能量、0.25 暗物质 | +1 探测强度 | 无前置 |
+| 暗物质监听哨站（dark_matter_listening_post） | 造:500 合金、50 暗物质；360天｜维:10 能量、0.5 暗物质 | +2 侦测范围；+4 超空间探测范围；+6 探测强度；+1 侦测范围 等5项 | 无前置 |
+| 星种花园（feeder） | 造:50 合金；180天｜维:1 能量 | 产出:+5 食物 | 无前置 |
+| 舰队学院（fleet_academy） | 造:100 合金；360天｜维:2 能量 | +100 舰船初始经验 | 无前置 |
+| 引力离心机（gravitational_centrifuge） | 造:100 合金；360天｜维:2 能量 | 该结构利用强引力梯度，在分子层面分解废料，将其转化为可结晶的熵等离子体以备储存与利用。 | 无前置 |
+| 发育室（growth_chamber） | 造:100 合金、50 异星天然气；360天｜维:10 食物、2 异星天然气 | +2 船坞并行槽位 | 无前置 |
+| 意识形态信标（ideology_beacon） | 造:100 合金；360天｜维:2 能量 | +25% 意识形态推送；产出:+1 凝聚力 | 无前置 |
+| 移民局（immigration_bureau） | 造:50 合金；180天｜维:1 能量 | +10% 人口规模修正；+10% 自动强制迁移目标概率 | 无前置 |
+| 伊拉斯人海军船坞（irassian_naval_yards） | 造:100 合金、125 小型遗物；360天｜维:2 能量 | (ap_archaeoengineers)+20% 造船速度；(ap_archaeoengineers)+30% 造船速度 | 无前置 |
+| 监听哨站（listening_post） | 造:100 合金；360天｜维:2 能量 | +2 侦测范围；+4 超空间探测范围；每3探测阵列提供： 探测强度：+1 探测范围：+1；+1 探测强度 等7项 | 无前置 |
+| 纳米机器人收割机（nanite_harvester） | 造:500 合金；360天｜维:4 能量(×星系天体权重和) | — | 无前置 |
+| 外星贸易公司（offworld_trading_company） | 造:100 合金；360天｜维:1 能量 | +5% 意识形态推送 | 无前置 |
+| 熔岩碎屑共振器（pyroclastic_resonator） | 造:100 合金；360天｜维:1 异星天然气 | 产出:+10 能量；+5 能量(×星系内目标天体数) | DLC:虚境幽影 |
+| 维修工坊（salvager_workshop） | 造:100 合金；360天｜维:3 能量 | 产出:+5 合金 | 无前置 |
+| 虚境信标（shroud_beacon） | 造:500 合金、25 稀有水晶；720天｜维:3 能量 | 一座用于在该星系中生成一处虚境隧道的灵能信标。虚境信标被拆解或毁坏时，隧道也会被移除。 | 无前置 |
+| 风暴吸引阵列（storm_attraction_computer） | 造:100 合金；storm_chasers:25 稀有水晶；360天｜维:5 能量；(storm_chasers)0.75 稀有水晶 | +0.8 风暴吸引场 | DLC:宇宙风暴 |
+| 风暴驱斥阵列（storm_repelling_computer） | 造:100 合金、25 稀有水晶；360天｜维:5 能量、0.75 稀有水晶 | +0.8 风暴排斥场 | DLC:宇宙风暴 |
+| 贸易代理人办公室（trader_proxy_office） | 造:100 合金；360天｜维:0 | -5% 市场交易税率；产出:+5 贸易 | 无前置 |
+| 超空间航道登记处（warp_fluctuator） | 造:100 合金；180天｜维:2 能量 | +1 稳定度；+5% 意识形态推送 | 无前置 |
+| 尤特天文干涉仪（yuht_detection_array） | 造:100 合金、125 小型遗物；360天｜维:2 能量 | (ap_archaeoengineers)+7 侦测范围、+14 超空间探测范围；(ap_archaeoengineers)+10 侦测范围、+20 超空间探测范围 | 无前置 |
+| 泽珞风暴投射器（zroni_storm_caster） | 造:100 合金、125 小型遗物、100 泽珞；360天｜维:20 能量、1 泽珞 | 风暴投射器并不完全是泽珞族的科技。我们只是发现将泽珞暴露在极端环境下将会以一种极度混沌的形 | 无前置 |
+
+##### 星环基地专属建筑（43 项）
+
+| 建筑（ID） | 造价 / 工期 / 维护 | 效果与产出 | 前置与适用对象 |
+| --- | --- | --- | --- |
+| 观星站（black_hole_observatory） | 造:100 合金；360天｜维:2 能量 | 产出取决于当地恒星等级；产出:+1 物理(×条件修正：+1〈star〉，+3〈star〉，+5〈star〉 等4项)；+1 工程(×条件修正：+5〈star〉)；等5项条件产出 | 无前置 |
+| 指挥中心（command_center） | 造:250 合金；360天｜维:5 能量 | 所有系内防御都是由这个深藏于恒星基地内部的大型设施所协调的。星图阵列和立体投影使任何时间所 | 无前置 |
+| 通讯扰乱装置（communications_jammer） | 造:50 合金；180天｜维:1 能量 | 这些强力的扰乱装置干扰了舰艇间的通讯，使得协调舰队行动变得十分困难。 | 无前置 |
+| 虫草复苏设施（cordyceptic_reanimation_facility） | 造:100 合金；180天｜维:10 食物 | 通常我们需要寻找新近死亡的生物让我们用来进行复苏，但占据了孕育生命的星系后我们便可以在更早 | hive_cordyceptic_drones |
+| 船员居住舱（crew_quarters） | 造:50 合金；180天｜维:1 能量 | 为星舰舰员提供便利和补给以减少舰队停泊于此地的后勤负担。 | 无前置 |
+| 防御网超级电脑（defense_grid） | 造:150 合金；360天｜维:2 能量 | +8 防御平台上限 | 无前置 |
+| 维度神庙（dimensional_shrine） | 造:100 合金；360天｜维:3 能量 | 产出:+10 凝聚力 | 无前置 |
+| 干扰力场发生器（disruption_field） | 造:100 合金；180天｜维:2 能量 | 通过激发星系内敌方舰船周围亚原子的局域场，能够显著地弱化他们护盾的效果。 | 无前置 |
+| 龙孵化器（dragon_hatchery） | 造:750 合金；720天｜维:10 能量 | 用于抚养幼龙的先进设备。 | 无前置 |
+| 水培舱（hydroponics_bay） | 造:50 合金；180天｜维:1 能量 | 产出:+10 食物 | 无前置 |
+| 超空间航道推销（hyperlane_detailer） | 造:150 合金、45 小型遗物；180天｜维:5 能量 | +10% 亚光速航速 | 无前置 |
+| 冰开采站（ice_mining_station） | 造:100 合金；360天｜维:0 | +15% 开采站产出 | ap_hydrocentric |
+| 雇佣兵军营（mercenary_garrison） | 造:100 合金；360天｜维:10 能量、5 贸易 | +5 海军容量 | 无前置 |
+| 舰队后勤办公室（naval_logistics_office） | 造:100 合金；360天｜维:2 能量 | 一个不值一提但仍存在的官僚机构，理论上提高了恒星基地锚地的容量。 | 无前置 |
+| 星云精炼厂（nebula_refinery） | 造:100 合金；360天｜维:2 能量 | 产出:+10 矿物；+1 异星天然气 | 无前置 |
+| 子嗣瞭望台（offspring_outlook） | 造:150 合金；180天｜维:2 能量 | 能够让子嗣监管并指挥恒星系内正在进行的战斗的恒星基地模块。 | progenitor_hive |
+| 星际招募办公室（recruitment_office） | 造:50 合金；720天｜维:2 能量 | 每类别的可招募外来领袖：+1 领袖经验获得：+10% 提升著名领袖联络我们的概率。；+1 外部领袖招募池；+10% 领袖经验获取；+5% 意识形态推送 | 无前置 |
+| 资源仓库（resource_silo） | 造:50 合金；180天｜维:0 | +5000 全资源储量上限；+10000 全资源储量上限 | 无前置 |
+| 合金处理工厂（ring_alloys_hub） | 造:200 合金、300 易爆微粒；360天｜维:5 能量、2 易爆微粒 | +0.5 冶金师合金产出；+2 冶金师矿物维护；(催化)+0.5 冶金师合金产出、+2 冶金师食物维护 | 无前置 |
+| 灵能投射器（ring_aura_emitter） | 造:500 合金；180天｜维:3 能量、1 泽珞 | 灵能投射器可以建立灵能能量的投射通路，使得恒星基地也能释放灵能光环。 | DLC:虚境幽影 |
+| 在轨归档系统（ring_bureaucracy_hub） | 造:200 合金、300 稀有水晶；360天｜维:2 能量、1 稀有水晶 | +0.5 官僚凝聚力产出 | 无前置 |
+| 在轨物流系统（ring_consumer_goods_hub） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +0.5 工匠消费品产出；+1 工匠矿物维护；(催化)+0.5 工匠消费品产出、+1 工匠食物维护 | 无前置 |
+| 轨道大使馆复合体（ring_embassy_complex） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +2 可用特使；+100 政客岗位；+100 官僚岗位 | 常规 |
+| 平流层离子化电热丝（ring_energy_hub） | 造:100 合金、100 异星天然气；360天｜维:2 能量、1 异星天然气 | +0.5 技工能量产出 | 无前置 |
+| 轨道花园（ring_feeder） | 造:50 合金、50 易爆微粒；360天｜维:1 能量、1 易爆微粒 | +0.5 农夫食物产出 | 无前置 |
+| 气候优化站（ring_food_hub） | 造:100 合金、100 易爆微粒；360天｜维:2 能量、1 易爆微粒 | +0.5 农夫食物产出 | 无前置 |
+| 轨道证券交易所（ring_galactic_stock_exchange） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +400 商贩岗位；+10% 岗位贸易产出 | 无前置 |
+| 轨道发育室（ring_growth_chamber） | 造:100 合金、50 异星天然气；360天｜维:10 食物、2 异星天然气 | +2 船坞并行槽位 | 无前置 |
+| 在轨维护投放系统（ring_maintenance_hub） | 造:200 合金、300 异星天然气；360天｜维:2 能量、1 异星天然气 | 每100维护子个体产生的舒适度：+100 | 机械 |
+| 低重力巨型精炼器（ring_minerals_hub） | 造:100 合金、100 易爆微粒；360天｜维:2 能量、1 易爆微粒 | +0.5 矿工矿物产出 | 无前置 |
+| 贵族庄园（ring_noble_estates） | 造:200 合金、300 异星天然气；360天｜维:5 能量、2 异星天然气 | +200 住房；+200 政客岗位；+200 官僚岗位 | aristocratic_elite |
+| 轨道护盾产生器（ring_orbital_shield_generator） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +25% 护盾承受值；+0.25 护盾硬化 | 无前置 |
+| 轨道灵能军团（ring_psi_corps） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +2 稳定度；(dystopian_society)+200 灵能使岗位；(格式塔)+200 灵能使子个体岗位；+100% 灵能人口的岗位效率 | endbringers |
+| 轨道奴隶处理中心（ring_slave_processing_facility） | 造:200 合金、300 易爆微粒；360天｜维:5 能量、2 易爆微粒 | +10% 奴隶的岗位效率；-0.25 奴隶政治权力；-50% 失业自动迁移率 | 常规 |
+| 突触中继器（ring_synapse_hub） | 造:200 合金、300 异星天然气；360天｜维:2 能量、1 异星天然气 | 每100突触子个体产出的凝聚力：+1；+0.5 官僚凝聚力产出 | 荒野/蜂巢 |
+| 超巨型商场（ring_trade_hub） | 造:100 合金、100 稀有水晶；360天｜维:2 能量、1 稀有水晶 | +5% 岗位贸易产出；每100商贩产生的舒适度：+100 | 无前置 |
+| 目标上行计算机（target_uplink_computer） | 造:100 合金；360天｜维:2 能量 | +50% 武器射程 | 无前置 |
+| 运输枢纽（transit_hub） | 造:100 合金；180天｜维:3 能量 | +200% 失业自动迁移率 | 荒野 |
+| 虚空诱饵（晶态实体）（voidlure_crystalline_entity） | 造:100 合金；360天｜维:5 能量 | +25 生态馆容量 | 定居/primal_calling |
+| 虚空诱饵（岩居兽）（voidlure_cutholoid） | 造:100 合金；360天｜维:5 能量 | +25 生态馆容量 | 定居/primal_calling |
+
+#### 星环基地专属建筑（43 项）（续表 2：第 41–43 项／共 43 项）
+
+| 建筑（ID） | 造价 / 工期 / 维护 | 效果与产出 | 前置与适用对象 |
+| --- | --- | --- | --- |
+| 虚空诱饵（太空变形虫）（voidlure_space_amoeba） | 造:100 合金；360天｜维:5 能量 | +25 生态馆容量 | 定居/primal_calling |
+| 虚空诱饵（缇扬奇）（voidlure_tiyanki） | 造:100 合金；360天｜维:5 能量 | +25 生态馆容量 | 定居/primal_calling |
+| 虚空诱饵（虚空虫）（voidlure_voidworm） | 造:100 合金；360天｜维:5 能量 | +25 生态馆容量 | 定居/primal_calling |
+
+##### 游牧方舟殖民替代与组件建筑（46 项）
+
+| 建筑（ID） | 造价 / 工期 / 维护 | 效果与产出 | 前置与适用对象 |
+| --- | --- | --- | --- |
+| 加力燃烧室（arkship_afterburner） | 造:10 合金；180天｜维:0 | 当常规推进器不足时，用于拉近距离或脱离交战的紧急推力系统。 | 无前置 |
+| 高能熔炉（arkship_alloys_hub） | 造:200 合金、300 易爆微粒；360天｜维:5 能量、2 易爆微粒 | +0.5 冶金师合金产出；+2 冶金师矿物维护；(催化)+0.5 冶金师合金产出、+2 冶金师食物维护 | 无前置 |
+| 远古脉冲装甲（arkship_archaeo_armor） | 造:340 合金、100 小型遗物；180天｜维:0 | 挖掘出的未知合金成分制造的舰壳板。无论是什么文明建造了这些飞船，都没打算让它们轻易被摧毁。 | 无前置 |
+| 远古护盾超频器（arkship_archaeo_overcharger） | 造:100 合金、125 小型遗物；360天｜维:15 能量、2 异星天然气 | (ap_archaeoengineers)+33% 护盾承受值、+0.33 护盾硬化；(ap_archaeoengineers)+50% 护盾承受值、+0.5 护盾硬化 | 无前置 |
+| 远古延留力场（arkship_archaeo_shield） | 造:225 合金、100 小型遗物；180天｜维:0 | 打捞回收的未知设计的护盾发生器，比现代工程学制造的任何设备都要高效。 | 无前置 |
+| 装甲覆层（arkship_armor） | 造:250 合金；180天｜维:0 | 厚重的装甲板用螺栓固定在方舟舰最暴露的部位。这些重量对各个系统提出了更高的要求，但方舟舰承 | 无前置 |
+| 装甲硬化（arkship_armor_hardener） | 造:20 稀有水晶；180天｜维:0 | 能够在撞击前的瞬间选择性硬化船体的反应装甲。 | 无前置 |
+| 军火工厂（arkship_aura_bombardment） | 造:500 合金；180天｜维:0 | 由方舟舰部署的火控中继提升了整个舰队的轨道轰炸精度。 | 无前置 |
+| 亚空间增强器（arkship_aura_hyperlane） | 造:500 合金；180天｜维:0 | 方舟舰投射的导航信标改进了舰队中所有舰船的超空间引擎计算。 | 无前置 |
+| 电子对抗发射器（arkship_aura_pd_penetration） | 造:500 合金；180天｜维:0 | 方舟舰发出的电子反制广播扰乱了敌方的点防御瞄准，使我方武器得以突破拦截。 | 无前置 |
+| 目标获取阵列（arkship_aura_range） | 造:500 合金；180天｜维:0 | 方舟舰阵列共享的瞄准数据扩大了舰队中每艘舰船的有效交战距离。 | 无前置 |
+| 舰载机指挥部（arkship_aura_strike_craft） | 造:500 合金；180天｜维:0 | 方舟舰广播飞行协调信号，提升附近友方舰载机的战斗力。 | 无前置 |
+| 行政协调中心（arkship_bureaucracy_hub） | 造:200 合金、300 稀有水晶；360天｜维:2 能量、1 稀有水晶 | +0.5 官僚凝聚力产出 | 无前置 |
+| 产业装配线（arkship_consumer_goods_hub） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +0.5 工匠消费品产出；+1 工匠矿物维护；(催化)+0.5 工匠消费品产出、+1 工匠食物维护 | 无前置 |
+| 水晶复合镀层（arkship_crystal_plating） | 造:2.5 稀有水晶；180天｜维:0 | 致密的晶体复合面板附着在外部船体上，可针对所有形式的来袭伤害提供强大的防护。 | 无前置 |
+| 暗物质共振室（arkship_dark_matter_detector） | 造:500 合金、25 暗物质；360天｜维:5 能量、0.25 暗物质 | +1 探测强度 | 无前置 |
+| 深空黑点（arkship_deep_space_black_site） | 造:100 合金；360天｜维:2 能量 | +25% 执政思潮吸引；+2 稳定度；产出:+1 凝聚力 | 无前置 |
+| 探测阵列（arkship_detection_array） | 造:100 合金；180天｜维:1 能量 | +1 探测强度 | 无前置 |
+| 使馆综合体（arkship_embassy_complex） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +2 可用特使；+100 政客岗位；+100 官僚岗位 | 常规 |
+| 超导线圈（arkship_energy_hub） | 造:100 合金、100 异星天然气；360天｜维:2 能量、1 异星天然气 | +0.5 技工能量产出 | 无前置 |
+| 舰队学院（arkship_fleet_academy） | 造:100 合金；360天｜维:2 能量 | +100 舰船初始经验 | 无前置 |
+| 气候优化控制站（arkship_food_hub） | 造:100 合金、100 易爆微粒；360天｜维:2 能量、1 易爆微粒 | +0.5 农夫食物产出 | 无前置 |
+| 证券交易所（arkship_galactic_stock_exchange） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +400 商贩岗位；+10% 岗位贸易产出 | 无前置 |
+| 发育室（arkship_growth_chamber） | 造:250 食物、45 异星天然气；180天｜维:0 | 建造生长舱可以在舰队内对生物舰船进行有机培养。 | 生物船 |
+| 采集品处理阵列（arkship_harvest_processing_arrays） | 造:100 合金、100 易爆微粒；360天｜维:2 能量、1 易爆微粒 | (常规)+200 宇航采收工岗位；(格式塔)+200 宇航采收子个体岗位 | 无前置 |
+| 扩建栽培甲板（arkship_hydroponics_bay） | 造:100 合金、100 异星天然气；360天｜维:2 能量、1 异星天然气 | (常规)+200 农夫岗位；+200 犁耕侍者岗位；(格式塔)+200 农耕子个体岗位 | 无前置 |
+| 伊拉斯人海军船坞（arkship_irassian_naval_yards） | 造:100 合金、125 小型遗物；360天｜维:2 能量 | (ap_archaeoengineers)+2 建造队列上限；(ap_archaeoengineers)+3 建造队列上限；(ap_archaeoengineers)+20% 造船速度；(ap_archaeoengineers)+30% 造船速度 | 无前置 |
+| 监听哨站（arkship_listening_post） | 造:100 合金；180天｜维:2 能量 | +2 侦测范围；+4 超空间探测范围；每3探测阵列提供： 探测强度：+1 探测范围：+1；+1 探测强度 等7项 | 无前置 |
+| 再生装甲覆层（arkship_lm_armor） | 造:265 活体金属；180天｜维:0 | 活体金属穿梭于舰体装甲之中，在缺口出现的瞬间便将其封闭。 | 无前置 |
+| 维护中枢（arkship_maintenance_hub） | 造:200 合金、300 异星天然气；360天｜维:2 能量、1 异星天然气 | 每100维护子个体产生的舒适度：+100 | 机械 |
+| 贵族庄园（arkship_noble_estates） | 造:200 合金、300 异星天然气；360天｜维:5 能量、2 异星天然气 | +200 住房；+200 政客岗位；+200 官僚岗位 | aristocratic_elite |
+| 子嗣瞭望台（arkship_offspring_outlook） | 造:100 合金、45 稀有水晶；180天｜维:5 能量 | (蜂巢)+100 繁殖子个体岗位；+200 强化子个体岗位 | progenitor_hive |
+| 灵能军团（arkship_psi_corps） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +2 稳定度；(dystopian_society)+200 灵能使岗位；(格式塔)+200 灵能使子个体岗位；+100% 灵能人口的岗位效率 | endbringers |
+| 灵能护盾（arkship_psi_shield） | 造:150 合金、75 泽珞；180天｜维:0 | 灵能护盾触及了常规偏导护盾无法触碰的现实层面。本该命中的冲击，却落空了。 | 无前置 |
+| 量子去稳器（arkship_quantum_destabilizer） | 造:500 合金；180天｜维:0 | 方舟舰的质量使其能够投射出力场，干扰附近敌舰的武器系统，从而降低其射速。 | 无前置 |
+| 资源仓库（arkship_resource_silo） | 造:100 合金；180天｜维:0 | +5000 全资源储量上限；+500 运行储备容量；+10000 全资源储量上限；+1000 运行储备容量 | 无前置 |
+| 护盾阵列（arkship_shield） | 造:65 合金、45 异星天然气；180天｜维:0 | 遍布舰体的发射器阵列投射出重叠的护盾力场，吸收敌人向我们倾泻的最猛烈的火力。 | 无前置 |
+| 护盾抑制器（arkship_shield_dampener） | 造:500 合金；180天｜维:0 | 安装在舰体各处的干扰发射器会压制附近敌舰的护盾，限制其最大防护能力。 | 无前置 |
+| 护盾增幅器（arkship_shield_generator） | 造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 | +25% 护盾承受值；+0.25 护盾硬化 | 无前置 |
+| 护盾硬化（arkship_shield_hardener） | 造:20 异星天然气；180天｜维:0 | 能够在战斗中切换护盾谐波的频率调制器，可降低那些旨在绕过护盾的武器所造成的穿透力。 | 无前置 |
+
+#### 游牧方舟殖民替代与组件建筑（46 项）（续表 2：第 41–46 项／共 46 项）
+
+| 建筑（ID） | 造价 / 工期 / 维护 | 效果与产出 | 前置与适用对象 |
+| --- | --- | --- | --- |
+| 轨道奴隶处理中心（arkship_slave_processing_facility） | 造:200 合金、300 易爆微粒；360天｜维:5 能量、2 易爆微粒 | +10% 奴隶的岗位效率；-0.25 奴隶政治权力；-50% 失业自动迁移率 | 常规 |
+| 亚空间陷阱（arkship_subspace_snare） | 造:500 合金；180天｜维:0 | 由方舟舰投射的子空间锚定场，可阻止敌方舰船通过超光速手段逃脱。 | 无前置 |
+| 突触中继器（arkship_synapse_hub） | 造:200 合金、300 异星天然气；360天｜维:2 能量、1 异星天然气 | +0.5 官僚凝聚力产出 | 荒野/蜂巢 |
+| 外部后勤系统（arkship_trade_hub） | 造:100 合金、100 稀有水晶；360天｜维:2 能量、1 稀有水晶 | +5% 岗位贸易产出；每100商贩产生的舒适度：+100 | 无前置 |
+| 超空间航道登记处（arkship_warp_fluctuator） | 造:100 合金；360天｜维:2 能量 | +1 稳定度 | 无前置 |
+| 尤特天文干涉仪（arkship_yuht_detection_array） | 造:100 合金、125 小型遗物；360天｜维:2 能量 | (ap_archaeoengineers)+7 侦测范围、+14 超空间探测范围；(ap_archaeoengineers)+10 侦测范围、+20 超空间探测范围 | 无前置 |
+
+##### 深空擎天堡与游牧驿站建筑（2 项）
+
+| 建筑（ID） | 造价 / 工期 / 维护 | 效果与产出 | 前置与适用对象 |
+| --- | --- | --- | --- |
+| 深空黑点（deep_space_black_site） | 造:100 合金；360天｜维:2 能量 | +25% 执政思潮吸引；+2 稳定度；+10% 意识形态推送；产出:+1 凝聚力 | 无前置 |
+| 补给港湾（reloading_bay） | 造:100 合金；360天｜维:2 能量 | +25% 舰船射速；+2 防御平台上限 | 无前置 |
+
+---
+
+### 四、4.6 游牧方舟甲板配置、全 73 项游牧合约（`contracts`）与全 23 项游牧任务（`nomad_missions`）
+
+#### 4.1 游牧方舟三型三阶核心定位与指令规则
+
+| 方舟型号 / 指令 | 建造造价与容量 | 核心属性与效果 | 实战操作要点 |
+| --- | --- | --- | --- |
+| **民用方舟** I–III | I 阶 500 影响 + 10K 合金（生物 5K 合金 + 17.5K 食物）；II/III 阶各 250 影响 + 5K 合金 | 全帝国 +2500 运行储备上限；每阶采集行动产出 `+5%`；III 阶 12 系统/6 模块/24 区划 | 承载主力人口、消费品与贸易额，配合《行星再处理器》暴采天体资源 |
+| **科研方舟** I–III | 同阶通用（720/900/1080 天） | 每阶 +1 侦测/超空间探测范围、+5% 调查速度与深度扫描成功率 | 开局先手探图与深扫出异常/考古，配科学家总督兼顾勘探与船内研究 |
+| **军事方舟** I–III | 同阶通用；III 阶额外提供脊髓武器挂载 | 每阶 +5% 射速与武器射程；III 阶达 `6H + 8L + 16PD` 槽位 | 《寻宝猎人》或《毒圣骑士》主力移动要塞；打不过天灾时切勿拿唯一民用方舟硬刚 |
+| **资源采集指令** | 常规免费 90 天（100%）；条带采矿 500 储备 180 天（250%）；行星再处理 5000 储备 720 天（600%） | 采集后天体附加 20/50/200 年资源枯竭（采矿站 `-75%`），在他国境内无合约触发 `-75/-150/-300` 好感 | 科研与贸易矿点无法直接采集；`星体点燃`对木星使用会把木卫二变成带暗物质巨石的热带星球 |
+| **合约缩放公式** | 同时只能接取每种类型合约各 1 份；违约取消扣 `-75`～`-125` 好感 | 常规合约倍率 = `(1 + 已完成数/10) × (1 + 合约价值加成)` 封顶 `50×`（违停惩罚降为 `0.75×` 上限 `25×`） | 《永恒巡游》巡游合约倍率 = `(1 + 已完成数/4) × 加成` 封顶 `100×`，滚雪球极强 |
+
+#### 4.2 全 73 项游牧合约（`contracts`）全表
+
+##### 资源类外交合约（14 项）
+
+| 合约（ID） | 接取费用与时限 | 完成奖励与效果 | 合约说明 |
+| --- | --- | --- | --- |
+| 清理障碍（contract_clear_blockers） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 矿物(可缩放)；+5 信任/+50 好感 | 清理该帝国的殖民地上所有的行星自然障碍。 |
+| 收集：合金（contract_harvest_alloys） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 合金(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 可以从该恒星系收集高价值的合金。 |
+| 收集：消费品（contract_harvest_consumer_goods） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 消费品(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 收集该恒星系内可用的消费品。 |
+| 收集：能量（contract_harvest_energy） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 能量(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 采集该恒星系中的可用能量。 |
+| 收集：异星天然气（contract_harvest_exotic_gases） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 异星天然气(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 这里可以找到罕见的异星天然气。应当采集它们。 |
+| 收集：矿物（contract_harvest_minerals） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 矿物(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 该恒星系中有可采集的高价值矿物。 |
+| 收集：纳米机器人（contract_harvest_nanites） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 纳米机器人(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 这里可以收获纳米机器人。 |
+| 收集：稀有水晶（contract_harvest_rare_crystals） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 稀有水晶(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 该恒星系已探测到稀有水晶。采集它们。 |
+| 收集：活体金属（contract_harvest_sr_living_metal） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 活体金属(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 根据扫描结果，该恒星系中存在活体金属。 |
+| 收集：易爆微粒（contract_harvest_volatile_motes） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 易爆微粒(可缩放)；+5 信任/+50 好感；降低乘客满意度/推进船员线 | 该恒星系中可以找到罕见的易爆微粒。 |
+| 远程能量建模（contract_onboard_energy_resource） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 能量(可缩放)；+5 信任/+50 好感；6月能量 | 开展 物理学研究研究以改进该恒星系中现有的 能量币来源。 |
+| 远程食品评估（contract_onboard_food_resource） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 食物(可缩放)；+5 信任/+50 好感；6月食物 | 在方舟舰上研究 社会学研究，以提高该星系中可开发的 食物储量。 |
+| 远程矿产评估（contract_onboard_minerals_resource） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 矿物(可缩放)；+5 信任/+50 好感；6月矿物 | 在方舟舰上研究 工程学研究，以改善该恒星系现有的 矿物矿脉分布。 |
+| 点星器（contract_stellar_ignition） | 费用:1000 贸易｜接取窗:1800天 | 基准 3250 贸易(可缩放)；+650 物理(可缩放)；+10 信任/+100 好感 | 使用方舟舰的恒星引擎将气态巨行星转化为新生恒星，为该恒星系解锁海量资源。 |
+
+##### 外交与支援合约（8 项）
+
+| 合约（ID） | 接取费用与时限 | 完成奖励与效果 | 合约说明 |
+| --- | --- | --- | --- |
+| 殖民地启动（contract_colony_startup） | 费用:500 贸易｜接取窗:1800天 | 基准 750 贸易(可缩放)；+150 社会(可缩放)；+5 信任/+50 好感 | 协助让这个新殖民地设立且高效地运转起来。 |
+| 外交支持（contract_diplomatic_support） | 费用:500 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 凝聚力(可缩放)；+5 信任/+50 好感 | 将代表团运输至恒星系星系的该星球。 |
+| 谍报支援（contract_espionage_support） | 费用:500 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+35 影响力(可缩放)；+10 情报；+10 信任/+100 好感 | 通过保障目标间谍网的扩张，来支援其情报工作。 |
+| 谍报支援（contract_espionage_support_2） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+35 影响力(可缩放)；+20 情报；+10 信任/+100 好感 | 通过保障目标间谍网的扩张，来支援其情报工作。 |
+| 谍报支援（contract_espionage_support_3） | 费用:1500 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+35 影响力(可缩放)；+30 情报；+10 信任/+100 好感 | 通过保障目标间谍网的扩张，来支援其情报工作。 |
+| 谍报支援（contract_espionage_support_4） | 费用:2000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+35 影响力(可缩放)；+40 情报；+10 信任/+100 好感 | 通过保障目标间谍网的扩张，来支援其情报工作。 |
+| 囚犯处置（contract_prisoner_disposal） | 费用:500 贸易｜接取窗:1800天 | 基准 750 贸易(可缩放)；+150 凝聚力(可缩放)；+5 信任/+50 好感 | 从目标接收罪犯。我们将按认为合适的方式驱逐他们，并可以选择将他们留在船上或送往另一个殖民地 |
+| 观光旅行（contract_sightseeing_tour） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 凝聚力(可缩放)；+10 信任/+100 好感；提升乘客满意度；永久修正:nomad_contract_sightseeing；永久修正:opinion_completed_contract_regular | 带领一群游客进行一场银河观光之旅。 |
+
+##### 科研与勘探合约（7 项）
+
+| 合约（ID） | 接取费用与时限 | 完成奖励与效果 | 合约说明 |
+| --- | --- | --- | --- |
+| 建造驿站（contract_build_waystation） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+35 影响力(可缩放)；+5 信任/+50 好感 | 在此帝国的某个恒星系中建造一座驿站。 |
+| 深度扫描（contract_deep_scan） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 物理(可缩放)；+5 信任/+50 好感 | 对该系统进行深度扫描，以评估其资源和战略相关性。 |
+| 巨型结构支援（contract_megastructure_support） | 费用:1000 贸易｜接取窗:360天 | 基准 4250 贸易(可缩放)；+850 工程(可缩放)；+5 信任/+50 好感 | 支援巨型结构的建造。 |
+| 远程工程学研究（contract_onboard_engineering_research） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 工程(可缩放)；+5 信任/+50 好感；18月工程；12月工程 | 代表合约发布方在方舟舰上研究 工程学研究。 |
+| 远程物理学研究（contract_onboard_physics_research） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 物理(可缩放)；+5 信任/+50 好感；18月物理；12月物理 | 代表合约发布方在方舟舰上研究 物理学研究。 |
+| 远程社会学研究（contract_onboard_society_research） | 费用:1000 贸易｜接取窗:1800天 | 基准 1750 贸易(可缩放)；+350 社会(可缩放)；+5 信任/+50 好感；18月社会；12月社会 | 代表合约发布方在方舟舰上研究 社会学研究。 |
+| 扫描残骸（contract_scan_debris） | 费用:1000 贸易｜接取窗:360天 | 基准 1750 贸易(可缩放)；+350 工程(可缩放)；+5 信任/+50 好感 | 扫描一场战斗之后留下的残骸。 |
+
+##### 军事雇佣合约（3 项）
+
+| 合约（ID） | 接取费用与时限 | 完成奖励与效果 | 合约说明 |
+| --- | --- | --- | --- |
+| 加入战争（contract_join_war） | 费用:10000 贸易｜接取窗:1800天 | 基准 25000 贸易(可缩放)；+5000 合金(可缩放)；+150 影响力；永久修正:hired_guns_modifier；永久修正:opinion_completed_contract_large | 加入目标的所有战争。 |
+| 害虫防治（contract_pest_control） | 费用:1500 贸易｜接取窗:1800天 | 基准 3750 贸易(可缩放)；+750 社会(可缩放)；+50 影响力；+5 信任/+50 好感；永久修正:hired_guns_modifier；永久修正:opinion_completed_contract_small | 该恒星系的太空兽群正给我们带来麻烦。请铲除它们。 |
+| 袭击行星（contract_raid_planet_small） | 费用:5000 贸易｜接取窗:1800天 | 基准 12500 贸易(可缩放)；+2500 合金(可缩放)；+150 影响力；永久修正:hired_guns_modifier；永久修正:opinion_completed_contract_large | 代表目标轰炸属于目标的任何殖民地，以增加荒废度。 |
+
+##### 游牧内部自发合约（7 项）
+
+| 合约（ID） | 接取费用与时限 | 完成奖励与效果 | 合约说明 |
+| --- | --- | --- | --- |
+| 外交示好（contract_arkship_diplomatic_envoy） | 费用:0 贸易｜接取窗:1800天 | +5 信任/+50 好感；12月影响力；6月贸易 | 前往目标帝国的恒星系并进行正式外交接触。 |
+| 永恒合唱（contract_eternal_chorus） | 费用:0 贸易｜接取窗:1800天 | 6月贸易；18月社会 | 应科学家目标的请求，我们将进入黑洞近地轨道并尝试解码该信号。 |
+| 合金贮藏（contract_find_resources_alloys_internal） | 费用:0 贸易｜接取窗:1800天 | +300 合金 | 我们的工程师认为在该恒星系内有藏有一批 合金。 |
+| 能量贮藏（contract_find_resources_energy_internal） | 费用:0 贸易｜接取窗:1800天 | +300 能量 | 我们的工程师认为在该恒星系内有藏有一批 能量币。 |
+| 矿物贮藏（contract_find_resources_minerals_internal） | 费用:0 贸易｜接取窗:1800天 | +300 矿物 | 我们的工程师认为在该恒星系内有藏有一批 矿物。 |
+| 科学工程观察（contract_scientific_observation_engineering_research_internal） | 费用:0 贸易｜接取窗:1800天 | +300 工程 | 我们的科学家想要观测这个星系的恒星。 |
+| 科学物理观察（contract_scientific_observation_physics_research_internal） | 费用:0 贸易｜接取窗:1800天 | +300 物理 | 我们的科学家想要观测这个星系的恒星。 |
+
+##### 《永恒巡游》乘客与船员专属合约（30 项）
+
+| 合约（ID） | 接取费用与时限 | 完成奖励与效果 | 合约说明 |
+| --- | --- | --- | --- |
+| 侦察恒星系（contract_espionage_support_crew_1） | 费用:特殊/免费｜接取窗:1800天 | +10 目标国情报；降低乘客满意度/推进船员线 | 船员们对于在这个恒星系遭遇干扰的担忧是合情合理的。侦察卫星能对任何可能打乱我们行程的情况提 |
+| 外交监听（contract_espionage_support_crew_2） | 费用:特殊/免费｜接取窗:1800天 | +10 目标国情报；降低乘客满意度/推进船员线 | 停靠权和边境通行权可能会在毫无预警的情况下被撤销。一颗监控政府通信的监视卫星将告诉我们，这 |
+| 路线安全（contract_espionage_support_crew_3） | 费用:特殊/免费｜接取窗:1800天 | +10 目标国情报；降低乘客满意度/推进船员线 | 我们预定航线上的舰队动向、边界变动与军事集结可能会使飞船受困于敌对星区。侦察卫星将为导航提 |
+| 贸易杠杆（contract_espionage_support_crew_4） | 费用:特殊/免费｜接取窗:1800天 | +10 目标国情报；降低乘客满意度/推进船员线 | 当采购部门了解真实价格时，供应谈判会进展得更加顺利。一颗监控贸易渠道和资源流向的监视卫星， |
+| 威胁评估（contract_espionage_support_crew_5） | 费用:特殊/免费｜接取窗:1800天 | +10 目标国情报；降低乘客满意度/推进船员线 | 该地区出现了反游牧情绪的相关报道。侦察卫星将确认这一局势仅仅是空谈，还是正在成为当地的政策 |
+| 谍报剧院（contract_espionage_support_passenger_1） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 为了娱乐乘客，我们将在指定的恒星系中部署一颗非功能性的“间谍卫星”。 |
+| 线人（contract_espionage_support_passenger_2） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 我们正在策划一场全舰范围的情报行动。船员志愿者将被安插在各个甲板上，作为“叛逃者”向乘客小 |
+| 突发线索（contract_espionage_support_passenger_3） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 乘客们在导游的带领下前往下方的城市游览，船组特工已在预定地点放置了虚假的情报包裹，供他们去 |
+| 抓内鬼（contract_espionage_support_passenger_4） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 全船各层甲板已通报发生一起模拟的安全事件。乘客们被招募参与一场全船范围的调查游戏，以找出安 |
+| 拦截信号（contract_espionage_support_passenger_5） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 观景台已被改造为监听站。乘客们驻守在这些站点，破译着船员们从底层甲板秘密发送的、预先编排好 |
+| 泊岸小憩（contract_shoreleave_crew_1） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线 | 船员们需要休息。我们将停靠港口，给船员们一些时间去踏上并非他们亲手建造的土地，去见见他们还 |
+| 幸运间断（contract_shoreleave_crew_2） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线 | 当地娱乐区现已营业。船员们正轮班登陆星球，在游戏厅和竞技场里碰碰运气。 |
+| 补给品扫货（contract_shoreleave_crew_3） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线 | 储备即将耗尽。船组小队将前往星球表面寻找备件、原材料，以及飞船制造机在几个周期前就已停止生 |
+| 技术交换（contract_shoreleave_crew_4） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线 | 当地工程师已开放他们的设施供考察。他们对常见工程问题的解决方案与我们的模型存在显著差异，而 |
+| 船员的才艺展示（contract_shoreleave_crew_5） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线 | 定居点已向船员开放其露天剧场、广场和公共舞台。 |
+| 落脚点（contract_shoreleave_passenger_1） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 乘客们渴望踏上坚实的土地，去探索下方的外星城市。我们已经安排了由向导带领的进城游览。 |
+| 当地的珍馐（contract_shoreleave_passenger_2） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 下方星球上的著名餐饮区已同意接待乘客，为他们举办一场由向导带领的当地美食品鉴之旅。 |
+| 文化考察（contract_shoreleave_passenger_3） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 该星球的首都设有一座享誉星系的博物馆。乘客们一直在请愿，要求安排带有导游的游览活动，以参观 |
+| 集市日（contract_shoreleave_passenger_4） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 地表上一个庞大的露天市场交易着来自整个星域的商品。乘客们迫不及待地想要去逛一逛并讨价还价。 |
+| 邂逅野物（contract_shoreleave_passenger_5） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 下方星球上的自然保护区提供穿越其外星荒野的导览服务。乘客们可以从导览步道上近距离观赏外星动 |
+| 发电机维护（contract_suntrip_crew_1） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线；6月能量 | 在主发电机进行计划维护期间，我们需要环绕该星系的恒星运行，并依靠太阳能供电。 |
+| 船体重新校准（contract_suntrip_crew_2） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线；6月能量 | 外层船体板需要在持续的恒星照射下进行热荷载测试。为确保安全，朝向恒星一侧的所有舷窗都将被遮 |
+| 冲洗冷却管（contract_suntrip_crew_3） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线；6月能量 | 冷却系统需要在热负载下进行一次完整的排空循环。近恒星轨道能让我们高效地冲洗管线，尽管甲板温 |
+| 敏感器校正（contract_suntrip_crew_4） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线；6月能量 | 导航阵列必须在近距离根据实时恒星信号进行校准。此过程将占用娱乐系统的带宽。 |
+| 水循坏利用（contract_suntrip_crew_5） | 费用:特殊/免费｜接取窗:1800天 | 降低乘客满意度/推进船员线；6月能量 | 水循环系统需要进行一次高强度的紫外线杀菌，此过程只有在近恒星轨道上才能高效完成。疗愈中心与 |
+| 日光游（contract_suntrip_passenger_1） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 我们将进入轨道，让乘客们沉浸在陌生太阳的光辉之中。 |
+| 观星站（contract_suntrip_passenger_2） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 乘客中的业余天文学家发现了该星系中罕见的太阳活动，目前正在请愿要求在驻留轨道期间获得前排的 |
+| 向阳飞船竞速赛（contract_suntrip_passenger_3） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 巡游舰正在举办一场围绕该星系恒星的穿梭机比赛。乘客们纷纷下注，挤满了每一个舷窗。 |
+| 日光疗愈度假（contract_suntrip_passenger_4） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 疗愈中心需要长时间暴露在未经过滤的恒星辐射下，以进行乘客们一直要求的一种奇特的焕新理疗。 |
+| 星光盛典（contract_suntrip_passenger_5） | 费用:特殊/免费｜接取窗:1800天 | 基准 2500 贸易(巡游缩放)；提升乘客满意度 | 一场盛大的正式舞会将在观景甲板上举行，沐浴在直射的星光下。这是此次航程中的社交盛事。 |
+
+##### 继承者与冠铸秀锦标赛特殊合约（4 项）
+
+| 合约（ID） | 接取费用与时限 | 完成奖励与效果 | 合约说明 |
+| --- | --- | --- | --- |
+| 焚掠巢穴（contract_destroy_station_heirs） | 费用:0 贸易｜接取窗:1800天 | 脚本事件奖励 | 看来目标已在此恒星系建立了一处哨站。我们应该在他们站稳脚跟前将其铲除。 |
+| 焚掠巢穴（contract_destroy_station_heirs_start） | 费用:0 贸易｜接取窗:1800天 | +1000 贸易 | 看来目标已在此恒星系建立了一处哨站。我们应该在他们站稳脚跟前将其铲除。 |
+| 提名冠铸秀锦标赛的举办恒星系（contract_host_cfl_tournament） | 费用:特殊/免费｜接取窗:100天 | 事件链推进／里程碑结算 | 我们已经购买了下一届“冠军之铸现场秀！”锦标赛的场地权。或许我们可以利用这一点为我们谋取优 |
+| 拦截袭击（contract_intercept_raid_heirs） | 费用:0 贸易｜接取窗:1800天 | +500 贸易(×defeated_heirs_hunters) | 我们获得可靠情报，目标的掠夺舰队将经过此恒星系。这将是一个埋伏他们的绝佳机会。 |
+
+#### 4.3 全 23 项游牧探索与自检任务（`nomad_missions`）
+
+| 任务（ID） | 所属事件链 | 完成奖励 | 任务描述 |
+| --- | --- | --- | --- |
+| 同僚之首（MISSION_BE_CUSTODIAN） | defender_of_the_galaxy_chain | 事件链推进／里程碑结算 | 监管人的身份是一个负担。但为了星系，我们责无旁贷。 要成为监管人，我们必须： —在星海共同体中通过提 |
+| 星海理事（MISSION_BE_ON_GALACTIC_COUNCIL） | defender_of_the_galaxy_chain | 事件链推进／里程碑结算 | 设立星系理事会是建立星系安全流程的必要步骤。 若要被选为理事会成员，我们必须： —在星海共同体中通过 |
+| 成为星海共同体的成员国（MISSION_JOIN_GALACTIC_COMMUNITY） | defender_of_the_galaxy_chain | 事件链推进／里程碑结算 | 若想驾驭星系的民主机器，我们首先需确保有一席之地。 |
+| 清理机库（NOMAD_CHECKLIST_CLEAR_HANGAR_BAYS） | nomad_checklist_chain | 完成方舟自检清单项 | 该星球效果每个障碍 隔间： 舰载机伤害：-25% 要求： 正在清理障碍 凌乱不堪的机库隔间。 |
+| 解析自复制信号（NOMAD_CHECKLIST_DECIPHER_SIGNAL） | nomad_checklist_chain | 完成方舟自检清单项 | 效果： 特使容量：-1 舰船后勤维护费：+25% 要求： 满足以下任一条件： —探索异常信号的来源。 |
+| 腐蚀性冷却液（NOMAD_CHECKLIST_FLUSH_COOLANT） | nomad_checklist_chain | 完成方舟自检清单项 | 该星球效果： 船体值：-50% 装甲值：-50% 要求： 当处于黑洞恒星系中执行更换冷却液决议。 |
+| 资源采集（NOMAD_CHECKLIST_HARVEST_RESOURCES） | nomad_checklist_chain | 完成方舟自检清单项 | 要求： —从气态巨行星或者剧毒星球采集 异星天然气。 —从冰封星球采集 稀有水晶。 —从熔融星球采集 |
+| 敏感器校正（NOMAD_CHECKLIST_SENSOR_CALIBRATION） | nomad_checklist_chain | 完成方舟自检清单项 | 该星球效果： 探测范围：-1 追踪：-5 调查速度：-10% 要求： 在该星球中调查4种不同类型的恒 |
+| 护盾重调（NOMAD_CHECKLIST_SHIELD_REALIGNMENT） | nomad_checklist_chain | 完成方舟自检清单项 | 该星球效果： 护盾承受值：-50% 护盾再生速度：-50% 要求： 满足以下条件之一： —在脉冲星恒 |
+| 上古奇迹（NOMAD_EXPLORATION_ANCIENT_WONDERS） | nomad_exploration_chain | 永久修正:ancient_wonders_modifier | 要求： 已探索相应数值/相应数值个恒星系。 在星系中探索上古奇迹恒星系。 上古奇迹是昔日文明的成就。 |
+| 远古威胁（NOMAD_EXPLORATION_ANTIQUE_THREAT） | nomad_exploration_chain | 永久修正:antique_threat_modifier | 要求： 已探索 相应数值/相应数值个恒星系。 探索星系中的远古威胁恒星系。 远古威胁是游荡在虚空中的 |
+| 太空城邦恒星系（NOMAD_EXPLORATION_ENCLAVE） | nomad_exploration_chain | 永久修正:enclave_modifier | 要求： 已探索相应数值/相应数值个恒星系。 探索星系中的太空城邦恒星系。 太空城邦是有趣的潜在合作伙 |
+| 星海地标（NOMAD_EXPLORATION_GALACTIC_LANDMARK） | nomad_exploration_chain | 永久修正:galactic_landmark_modifier | 要求： 已探索相应数值/相应数值 个恒星系。 在星系中探索星海地标恒星系。 星海地标包含了一些引人注 |
+| 掠夺者星系（NOMAD_EXPLORATION_MARAUDER） | nomad_exploration_chain | 永久修正:marauder_modifier | 要求： 已探索相应数值/相应数值个恒星系。 在星系中探索掠夺者恒星系。 掠夺者是好战的虚空居者和海盗 |
+| 自然胜景（NOMAD_EXPLORATION_NATURAL_SPECTACLE） | nomad_exploration_chain | 永久修正:natural_spectacle_modifier | 要求： 已探索相应数值/相应数值个恒星系。 探索星系中的自然胜景恒星系。 自然胜景是宇宙中自然形成的 |
+| 先驱遗迹（NOMAD_EXPLORATION_PRECURSOR） | nomad_exploration_chain | 永久修正:precursor_modifier | 要求： 已探索相应数值/相应数值个星系。 探索星系中的先驱遗迹恒星系。 先驱遗迹是早已消亡帝国的残余 |
+| 空间生态学（NOMAD_EXPLORATION_SPACE_ECOLOGY） | nomad_exploration_chain | 永久修正:space_ecology_modifier | 要求： 已探索相应数值/相应数值个恒星系。 在星系中探索空间生态学恒星系。 空间生态学恒星系在太空生 |
+| 繁星之典：多星系统（NOMAD_STAR_JOURNAL_BINARY_TRINARY） | nomad_star_journal_chain | 事件链推进／里程碑结算 | 不是所有恒星都是独居的隐士，有些恒星渴望陪伴，哪怕彼此之间是撕裂的命运。 |
+| 繁星之典：黑洞（NOMAD_STAR_JOURNAL_BLACK_HOLES） | nomad_star_journal_chain | 事件链推进／里程碑结算 | 星系中最黑暗的宝石，闪烁着无限重力之光。 |
+| 繁星之典：利维坦（NOMAD_STAR_JOURNAL_MIGHTY_BEASTS） | nomad_star_journal_chain | 事件链推进／里程碑结算 | 在深空之中，有这样一群四处漫游的生物，它们轻而易举地跨越了生物学的边界，仿佛是神话中的造物。 |
+| 繁星之典：中子星（NOMAD_STAR_JOURNAL_NEUTRON_STAR） | nomad_star_journal_chain | 事件链推进／里程碑结算 | 有的星辰以激情陨落。余下的则以坚韧长存。 |
+| 繁星之典：脉冲星（NOMAD_STAR_JOURNAL_PULSAR） | nomad_star_journal_chain | 事件链推进／里程碑结算 | 文明的灯塔，照亮了无尽的虚空。 |
+| 繁星之典：未知景象（NOMAD_STAR_JOURNAL_UNKNOWN_SIGHTS） | nomad_star_journal_chain | 12月凝聚力 | 我们内心深处知道，外面有更多未知。 |
+
+---
+
+#### Wiki 补遗：巨型结构、轨道站、恒星基地、方舟与合约核对（`Megastructures` / `Orbital_stations` / `Starbase` / `Arkship` / `Contracts`）
+
+以下机制对照 Stellaris Wiki `Megastructures`、`Orbital_stations`、`Starbase`、`Arkship` 与 `Contracts` 五页，并与v4.6.1 实装说明对齐：
+
+| 核对维度（Wiki 源页） | Wiki 记载规则 | 本地 v4.6.1 源码核验结论 | 实战运营启示 |
+| --- | --- | --- | --- |
+| 星基容量与超限惩罚（Starbase） | 基础 3 + 每 10 星系 +1；每超 1 座全星基维护 `+25%`；瘫痪 30 天按 5% 船体恢复 | `STARBASE_CAPACITY_BASE=3`、`SYSTEM_MULT=0.10`、上限 `999`；星基天生 `+50%` 射速与 `+20%` 射程 | 仅哨站不占容量；4.6 脱战自修提速为 `5×`，咽喉`擎天堡`配合`星环`与`深空擎天堡`防线硬度极高 |
+| 观测站与前超光速（Orbital_stations） | 被动产 8 社会 + 0.5 洞察；主动产 10 社会 + 1 洞察；决议可额外产物理/工程/消费品 | 采矿/研究站可采集含稀有资源与星界丝缕/小型遗物；观测站可隐身阻断土著暴露度上涨 | 研究站在游戏设定中可被自动化或科技叠加倍增，与`戴森云`/`电弧熔炉`叠加收益惊人 |
+| 戴森云/电弧熔炉与戴森球（Megastructures） | 有《机械时代》时须先建`戴森云`再直升`戴森球 II 阶`（不占戴森云上限） | `dyson_swarm_3` 满级为恒星 `+3000%`（×30）；`orbital_arc_furnace` 与`星系熔炉`互斥 | 建`戴森球`会冻结同星系岩质行星并移除`环境改造候选`修正；星海殿堂可每 10 年耗 2000 电搬家 |
+| 方舟战损与天体点燃（Arkship） | 被普通外交国击败瘫痪至停战；被灭绝/天灾击败直接毁灭（灭绝政体可打捞 1000–4000 合金） | 气态巨行星点星化为原恒星（10 电 + 20 物理）并抹除卫星，唯木星点星使木卫二变成热带星且含`暗物质巨石` | 外逃跳跃（`Exodus Jump`）对起点和终点星系所有舰船造成 10000 伤与 33% 轨道轰炸损毁并掉 `-300` 好感 |
+| 游牧合约上限与惩罚（Contracts） | 同一时间每种合约类型只能接取 1 份；违约掉好感 | 实装常规合约最高 50×、`永恒巡游`最高 100×；发生停摆惩罚降为 0.75×/上限 25× | 开局沿 AI 首都线刷完低门槛收集/勘探合约叠满 `contract_completed` 层数，中后期单次合约收益极度暴涨 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[07 · 建筑区划与巨构](<#07 · 百科：星球建筑、区划与巨构星基>) ｜ 上一章：[07.1 · 行星建筑与区划岗位](<#07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴>)
+
+{{||群星知识库/页脚反向链接}}

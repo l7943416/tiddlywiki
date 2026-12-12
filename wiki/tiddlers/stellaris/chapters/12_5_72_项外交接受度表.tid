@@ -1,0 +1,107 @@
+caption: 12.5 · 72 项外交接受度表
+created: 20261212164756000
+modified: 20261212164756000
+source-file: 12_全实体数值计算明细_科技陆战与AI性格参数_v4.6.1.md
+stellaris-anchor: 12_diplo_actions
+stellaris-kind: chapter
+stellaris-order: 12.5
+stellaris-version: 4.6.1
+stellaris-vol: 12
+tags: [[12 · 全实体数值计算明细：科技、陆战与AI性格参数]] 群星 Stellaris v4.6.1 攻略百科 群星章节 agent-inbox
+title: 12.5 · 全 72 项外交行动基础接受度与前置条件表
+type: text/markdown
+
+> **所属分卷**：[12 · 全实体数值计算明细：科技、陆战与AI性格参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ **版本**：`Corona Borealis v4.6.1`
+> **同步来源**：`stellaris-4.6-guide/notebooklm_export/12_全实体数值计算明细_科技陆战与AI性格参数_v4.6.1.md`（第 `5/5` 章，原节标题：五、全 72 项外交行动基础接受度与前置条件表）
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[12 · 科技陆战AI参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ 上一章：[12.4 · 帝国焦点保底科技](<#12.4 · 4.x 帝国焦点保底科技解锁矩阵>)
+
+## 五、全 72 项外交行动基础接受度与前置条件表
+
+### 全外交行动权限与接受度参数表（共 72 项）
+
+| 外交行动（ID） | 自动接受·需特使 | 需和平·需独立 | AI 基础接受度 | 前置科技（ID） |
+| --- | --- | --- | --- | --- |
+| action_improve_relation | 自动 / 需特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| action_build_spy_network | 自动 / 需特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 管理间谍网（action_manage_spy_network） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| action_harm_relation | 自动 / 需特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 宣战（action_declare_war） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 发动代理人战争（action_start_proxy_war） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 议和（action_offer_peace） | 需同意 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 求和（action_offer_peace_diplomacy_view） | 需同意 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 制造宣称（action_make_claims_diplomacy_view） | 需同意 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 提出贸易协定（action_offer_trade_deal） | 需同意 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 取消贸易协议（action_cancel_trade_deal） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 宣布宿敌（action_make_rival） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 结束宿敌（action_end_rivalry） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 宣布意识形态宿敌（action_declare_ideological_rival） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 结束意识形态宿敌（action_end_ideological_rivalry） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 缔结防御条约（action_form_defensive_pact） | 需同意 / 免特使 | 需和平 / 己独立 | -50 | 无 |
+| 撕毁防御条约（action_break_defensive_pact） | 自动 / 免特使 | 需和平 / 己独立 | 0 | 无 |
+| 缔结互不侵犯条约（action_form_non_aggression_pact） | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| 撕毁互不侵犯条约（action_break_non_aggression_pact） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 签订商业协议（action_form_commercial_pact） | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| 撕毁商业协议（action_break_commercial_pact） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 签订驿道条约（action_form_waystation_pact） | 需同意 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 撕毁驿道条约（action_break_waystation_pact） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 签订科研协议（action_form_research_agreement） | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| 撕毁科研协议（action_break_research_agreement） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 保障独立（action_guarantee_independence） | 需同意 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 撤回保证（action_break_guarantee） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 支持独立（action_support_independence） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 撤回支持（action_break_support） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 提出移民协议（action_form_migration_pact） | 需同意 / 免特使 | 战时可用 / 附庸可用 | -50 | 无 |
+| 撕毁移民协议（action_break_migration_pact） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| action_offer_federation_association_status | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| action_revoke_federation_association_status | 自动 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| action_ask_for_federation_association_status | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| action_end_federation_association_status | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 邀请加入联邦（action_invite_to_federation） | 需同意 / 免特使 | 需和平 / 己独立 | -50 | 无 |
+| 对联邦法律投票（action_vote_for_federation_law） | 自动 / 免特使 | 战时可用 / 附庸可用 | -50 | 无 |
+| 贸易协定（action_accept_trade_deal_vote） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 对联邦类型投票（action_vote_for_federation_type） | 自动 / 免特使 | 战时可用 / 附庸可用 | -50 | 无 |
+| 踢出联邦（action_kick_from_federation） | 自动 / 免特使 | 需和平 / 己独立 | -50 | 无 |
+
+#### 全外交行动权限与接受度参数表（续表 2：第 41–72 项／共 72 项）
+
+| 外交行动（ID） | 自动接受·需特使 | 需和平·需独立 | AI 基础接受度 | 前置科技（ID） |
+| --- | --- | --- | --- | --- |
+| 请求加入联邦（action_ask_to_join_federation） | 需同意 / 免特使 | 需和平 / 己独立 | -50 | 无 |
+| 离开联邦（action_leave_federation） | 自动 / 免特使 | 需和平 / 己独立 | 0 | 无 |
+| 请求离开联邦（action_ask_to_leave_federation） | 需同意 / 免特使 | 需和平 / 己独立 | 0 | 无 |
+| 开放边境（action_open_borders） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 关闭边境（action_close_borders） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 提议臣服（action_demand_subjugation） | 需同意 / 免特使 | 需和平 / 己独立 | -50 | 无 |
+| 请求成为他们的附属（action_ask_to_become_subjugated） | 需同意 / 免特使 | 需和平 / 己独立 | -50 | 无 |
+| 释放附属国（action_release_subject） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 请求独立（action_ask_to_be_released_subject） | 需同意 / 免特使 | 战时可用 / 附庸可用 | -50 | 无 |
+| 协议谈判（action_negotiate_existing_agreement） | 需同意 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 羞辱（action_insult） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 合并附庸（action_integrate_subject） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 取消整合（action_cancel_subject_integration） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 请求加入星海帝国（action_ask_to_join_galactic_empire） | 需同意 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 增补入帝国议会（action_add_imperial_council_member） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 踢出帝国议会（action_remove_imperial_council_member） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 播种和平（action_sow_peace） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 建立大使馆（action_embassy） | 需同意 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 撤销大使馆（action_recall_embassy） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 秘密宣誓效忠（action_pledge_secret_fealty） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 提议秘密宣誓效忠（action_propose_secret_fealty） | 需同意 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 终止秘密效忠（action_break_secret_fealty） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 结束秘密效忠（action_propose_to_break_secret_fealty） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 宣示我方存在（action_reveal_presence） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 提供社会指导（action_societal_enlightenment） | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| 停止社会指导（action_stop_societal_enlightenment） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 提供科技（action_open_technological_enlightenment） | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| 停止提供科技（action_stop_open_technological_enlightenment） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 缔结商贸协定（action_pre_ftl_trade） | 需同意 / 免特使 | 战时可用 / 己独立 | -50 | 无 |
+| 撕毁商贸协定（action_stop_pre_ftl_trade） | 自动 / 免特使 | 战时可用 / 己独立 | 0 | 无 |
+| 前往殖民地（action_open_pre_ftl_homeworld） | 自动 / 免特使 | 战时可用 / 附庸可用 | 0 | 无 |
+| 邀请采纳意识形态（action_invite_adopt_ideology） | 需同意 / 免特使 | 战时可用 / 附庸可用 | -50 | 无 |
+
+---
+
+> **章节导航**：[← 知识库总览](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>) ｜ 所属分卷：[12 · 科技陆战AI参数](<#12 · 全实体数值计算明细：科技、陆战与AI性格参数>) ｜ 上一章：[12.4 · 帝国焦点保底科技](<#12.4 · 4.x 帝国焦点保底科技解锁矩阵>)
+
+{{||群星知识库/页脚反向链接}}
