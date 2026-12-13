@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 飞升天赋 / 行星类别 / 殖民地专精
+entity-category: 飞升天赋
+entity-en: Hive Worlds
+entity-ids: ap_hive_worlds, col_hiv, pc_hive
+entity-summary: 提升岗位效率低级子个体的岗位效率。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
+title: 蜂巢星球
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

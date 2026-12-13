@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 岗位职业 / 线人资产
+entity-category: 岗位职业
+entity-en: Clerk
+entity-ids: clerk, asset_clerk
+entity-summary: 对于任何一个体系庞杂的工作环境来说，白领职员负责处理的管理行政类工作都是至关重要的。真是一个毫无希望且即将淘汰的职业啊。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
+title: 职员
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]

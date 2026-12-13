@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 核心机制术语 / 科技
+entity-category: 核心机制术语
+entity-en: Psionic Auras
+entity-ids: tech_psionic_aura, psionic_aura
+entity-summary: 社会学 · 灵能理论 · Tier 3
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
+title: 灵能光环
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.3 · 社会学科技全图鉴（全 316 项）与优先级评析]]
+* [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]

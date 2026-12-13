@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
+entity-category: 甲盾与辅件
+entity-en: Advanced Energy Skin
+entity-ids: ADVANCED_ENERGY_SKIN, ADVANCED_ENERGY_SKIN_SMALL, ADVANCED_ENERGY_SKIN_MEDIUM, ADVANCED_ENERGY_SKIN_LARGE, ADVANCED_ENERGY_SKIN_EXTRA_LARGE, advanced_energy_skin
+entity-summary: 增强生物能上皮的能量输出能创造更强大的防御场。只有持续不断的火力可以击穿此屏障。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 先进高能皮肤
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

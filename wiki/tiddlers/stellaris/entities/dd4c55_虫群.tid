@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 天灾与星神兽 / 物种大类
+entity-category: 天灾与星神兽
+entity-en: Swarm
+entity-ids: SWARM, swarm
+entity-summary: 终局天灾普雷索林虫群简称，纯装甲高船体配装。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/天灾与星神兽 Stellaris v4.6.1 agent-inbox
+title: 虫群
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[04.10 · 全四大天灾、失落与觉醒帝国实战打法与反制配装]]
+* [[11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表]]
+* [[10 · 底层演算法与全数值公式手册]]

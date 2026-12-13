@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 科技 / 舰船与星基
+entity-category: 科技
+entity-ids: tech_battleships, battleship, abandoned_ship, eventship_03, eventship_04
+entity-summary: 工程学 · 宇航技术 · Tier 4
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
+title: 战列舰
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.4 · 工程学科技全图鉴（全 199 项）与优先级评析]]
+* [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+* [[05.7 · 全舰船、失落舰、方舟、巨兽与星基完整图鉴（320 船体）]]
+* [[11.2 · 全舰船尺寸原始数值表（共 320 项）]]
+* [[12.4 · 4.x 帝国焦点保底科技解锁矩阵]]

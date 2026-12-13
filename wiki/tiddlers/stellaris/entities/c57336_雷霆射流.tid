@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Focused Lightning Emitter
+entity-ids: FOCUSED_LIGHTNING_EMITTER, BIO_ARC_EMITTER_2, FOCUSED_LIGHTNING_EMITTER_SMALL, FOCUSED_LIGHTNING_EMITTER_MEDIUM, FOCUSED_LIGHTNING_EMITTER_LARGE, FOCUSED_LIGHTNING_EMITTER_EXTRA_LARGE
+entity-summary: 将突变的电发射器器官稳定化可以提高精度和强度，将狂野的闪电电弧变成精确的纯电破坏光束。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 雷霆射流
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

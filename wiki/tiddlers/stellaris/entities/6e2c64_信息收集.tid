@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 谍报行动
+entity-en: Gather Information
+entity-ids: operation_gather_information
+entity-summary: 我们的特工会针对目标编纂信息，并在编纂完毕后发送一份情报报告。这将会暴露对方的弱点，在一定时间内增加我方的最大渗透等级。 指派一名线人执行这样的行动可能会有悖于他们的利益。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/谍报行动 Stellaris v4.6.1 agent-inbox
+title: 信息收集
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]

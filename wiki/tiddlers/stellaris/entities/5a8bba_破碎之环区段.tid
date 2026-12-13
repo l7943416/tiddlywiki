@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Shattered Ring Segment
+entity-ids: pc_shattered_ring_habitable
+entity-summary: 一个绕恒星公转的巨大的环状人造星体，也是一个环形世界的一部分。 这个巨型结构的这片区段存在着严重损伤 ——尤其是一些先进区划——但这并非无法修复。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: 破碎之环区段
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

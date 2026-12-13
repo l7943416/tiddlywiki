@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 行星类别 / 考古遗址
+entity-category: 行星类别
+entity-en: Shrouded World
+entity-ids: pc_shrouded, the_shrouded_world_site
+entity-summary: 我们的探测器不能穿透围绕在这个行星周围的迷雾。进入迷雾的舰船有去无回。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: 虚境星球
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[06.1 · 全 124 处考古遗址名称、分歧与奖励图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

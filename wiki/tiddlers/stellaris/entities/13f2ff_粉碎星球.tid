@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Shattered World
+entity-ids: pc_shattered, pc_shattered_2
+entity-summary: 曾经是一颗星球的焦黑残骸。一股巨大的能源波动引爆了这颗星球的核心，只剩下了漂浮的石块。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: 粉碎星球
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 起源 / 扩展包 DLC
+entity-category: 起源
+entity-en: Lost Makers
+entity-ids: origin_lost_makers
+entity-summary: 《群星》官方中文9 个 `tenet_lost_makers_*` 仅查 `lost_maker_precursor_<name>`，过早污染选项池（**`4.6.1` 正式版已修复信条池**：9 项信条均补检 `lost_maker_directive_reinstated` 并补全奴隶价格；事件漏洞 B/C 仍未修）。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
+title: 失落造主
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[01.1 · 起源全解析与 S–D 强度梯度]]
+* [[00 · 总索引与版本变更]]
+* [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

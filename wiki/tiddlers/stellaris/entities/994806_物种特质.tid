@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 核心机制术语
+entity-en: Species Traits
+entity-ids: species_trait
+entity-summary: 决定人口岗位效率、增长、寿命与改造路线的全 1,167 项生物/机械/石质/虚拟特质。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
+title: 物种特质
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]

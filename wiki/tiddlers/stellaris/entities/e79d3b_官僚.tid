@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 岗位职业 / 线人资产
+entity-category: 岗位职业
+entity-en: Bureaucrat
+entity-ids: bureaucrat, primitive_bureaucrat, asset_bureaucrat
+entity-summary: 完成帝国的管理职责非同小可，这需要那些敬业而且接受过良好训练的人员来承担职责。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
+title: 官僚
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]

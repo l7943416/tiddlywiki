@@ -1,5 +1,5 @@
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 stellaris-kind: template
 stellaris-version: 4.6.1
 tags: $:/tags/Stylesheet 群星模板
@@ -30,7 +30,8 @@ type: text/css
   border: 1px solid #d0d7de;
   border-radius: 6px;
 }
-.stellaris-meta {
+.stellaris-meta,
+.stellaris-entity-card {
   border-left: 4px solid #3b82f6;
   padding: 8px 12px;
   margin: 0.6em 0 1em 0;
@@ -55,6 +56,28 @@ type: text/css
   border-radius: 10px;
   background: rgba(59, 130, 246, 0.10);
 }
+.stellaris-entity-pill {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.10);
+  font-size: 0.9em;
+}
+.stellaris-entity-drawer {
+  margin-top: 0.6em;
+  padding: 6px 10px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 6px;
+}
+.stellaris-entity-drawer summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.stellaris-entity-drawer-body {
+  margin-top: 0.5em;
+  line-height: 1.8;
+}
 .stellaris-expand-bar {
   margin: 0.8em 0;
 }
@@ -62,4 +85,11 @@ type: text/css
   padding: 5px 12px;
   border-radius: 6px;
   cursor: pointer;
+}
+.stellaris-glossary-search input {
+  width: 100%;
+  max-width: 480px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #94a3b8;
 }

@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 武器与组件
+entity-category: 甲盾与辅件
+entity-ids: COLD_FUSION_REACTOR, CORVETTE_COLD_FUSION_REACTOR, DESTROYER_COLD_FUSION_REACTOR, CRUISER_COLD_FUSION_REACTOR, BATTLESHIP_COLD_FUSION_REACTOR, TITAN_COLD_FUSION_REACTOR
+entity-summary: 低温核聚变技术将促进新一代舰载聚变反应堆诞生。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 冷核聚变反应堆
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]

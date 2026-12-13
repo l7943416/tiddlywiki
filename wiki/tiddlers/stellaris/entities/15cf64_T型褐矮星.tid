@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Class T Brown Dwarf
+entity-ids: pc_t_star
+entity-summary: 褐矮星是缺乏足够大质量来维持氢融合反应的次恒星。尽管尺寸上和气态巨行星相差无几，但其密度要远大于后者。由于光强较弱且产生热量很少，褐矮星几乎无法给环绕它的行星提供维持生命必须的环境。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: T型褐矮星
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

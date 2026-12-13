@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 传统树 / 联邦法律
+entity-category: 传统树
+entity-en: Diplomacy
+entity-ids: tradition_diplomacy, vote_weight_diplomatic, vote_weight_diplomatic_imperial_loyalists
+entity-summary: 投票数由外交权重决定。更具影响力的成员可以行使的权力也更大。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
+title: 外交
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+* [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]

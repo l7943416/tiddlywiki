@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 行星地貌 / 考古遗址
+entity-category: 行星地貌
+entity-en: Crashed Slaver Ship
+entity-ids: d_crashed_slaver_ship, broken_shackles_digsite
+entity-summary: 虽然坠毁产生的碎片七零八落，散落得到处都是，但这艘船还是有相当一大部分保留了下来，搜刮它的零件或许能发现什么有价值得东西。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星地貌 Stellaris v4.6.1 agent-inbox
+title: 坠毁的运奴船
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[06.1 · 全 124 处考古遗址名称、分歧与奖励图鉴]]

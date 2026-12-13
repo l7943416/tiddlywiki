@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 谍报行动
+entity-en: Acquire Asset
+entity-ids: operation_acquire_asset
+entity-summary: 我们可以引诱或胁迫对我们的情报行动有用的特工和其他线人，以一定的代价招募他们。 指派一名线人执行这样的行动可能会有悖于他们的利益。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/谍报行动 Stellaris v4.6.1 agent-inbox
+title: 招募线人
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]

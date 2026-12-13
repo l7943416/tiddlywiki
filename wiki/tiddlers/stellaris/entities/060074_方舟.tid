@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 巨型结构 / 行星类别
+entity-category: 巨型结构
+entity-en: arkship
+entity-ids: arkship, pc_ark
+entity-summary: 聚星球于一舟，化一舟为星球。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
+title: 方舟
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[10 · 底层演算法与全数值公式手册]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

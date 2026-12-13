@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 岗位职业 / 线人资产
+entity-category: 岗位职业
+entity-en: Warrior Drone
+entity-ids: warrior_drone, primitive_hive_warrior_2, asset_warrior_drone
+entity-summary: 专门训练军事无人机与舰队终端的军事专业化无人机。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
+title: 作战子个体
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]

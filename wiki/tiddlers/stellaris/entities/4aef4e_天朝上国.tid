@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: AI 性格 / 政府类型
+entity-category: AI 性格
+entity-en: Celestial Empire
+entity-ids: gov_celestial_empire, imperial_origin_overlord_ai
+entity-summary: 该帝国极其依赖于他们的附庸，很少关心母星系之外发生的事情，也不会与他国交战，更不会主动去扩张疆域，除非迫不得已。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 [[词条/AI 性格]] Stellaris v4.6.1 agent-inbox
+title: 天朝上国
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]

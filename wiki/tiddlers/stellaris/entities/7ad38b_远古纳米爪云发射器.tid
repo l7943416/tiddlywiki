@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Ancient Nano-Talon Cloud Launcher
+entity-ids: ANCIENT_NANO_TALON_CLOUD_LAUNCHER, ANCIENT_NANO_TALON_CLOUD_LAUNCHER_SMALL, ANCIENT_NANO_TALON_CLOUD_LAUNCHER_MEDIUM, ANCIENT_NANO_TALON_CLOUD_LAUNCHER_LARGE, ANCIENT_NANO_TALON_CLOUD_LAUNCHER_EXTRA_LARGE, ancient_nano_talon_cloud_launcher
+entity-summary: 仿照一份远古设计图，这种类似雄蕊的器官会发射出大量的微型生物鱼雷孢子。其较小的口径能让弹药直接切断外部防御和破坏关键的内部系统。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 远古纳米爪云发射器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

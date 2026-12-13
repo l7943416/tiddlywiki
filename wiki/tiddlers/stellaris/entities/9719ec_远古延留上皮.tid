@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
+entity-category: 甲盾与辅件
+entity-en: Ancient Suspension Epidermis
+entity-ids: ANCIENT_SUSPENSION_EPIDERMIS, ANCIENT_SUSPENSION_EPIDERMIS_SMALL, ANCIENT_SUSPENSION_EPIDERMIS_MEDIUM, ANCIENT_SUSPENSION_EPIDERMIS_LARGE, ANCIENT_SUSPENSION_EPIDERMIS_EXTRA_LARGE, ancient_suspension_epidermis
+entity-summary: 受古代悬浮场启发，这种屏障表皮中存在的生物生成器能够在接触时抵御穿透性弹药。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 远古延留上皮
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

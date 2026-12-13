@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Class K Star
+entity-ids: pc_k_star
+entity-summary: 这些主序星通常被称作橙矮星，它们在宇宙中非常普遍。它们可以在主序星列中至少存在三百亿年，这意味着K型恒星的行星上的生命可以拥有一个非常漫长又安稳的进化过程。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: K型恒星
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

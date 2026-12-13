@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 游牧任务
+entity-en: Decipher the Replicating Signal
+entity-ids: NOMAD_CHECKLIST_DECIPHER_SIGNAL
+entity-summary: 效果： 特使容量：-1 舰船后勤维护费：+25% 要求： 满足以下任一条件： —探索异常信号的来源。 —通过第一次接触解析信号。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/游牧任务 Stellaris v4.6.1 agent-inbox
+title: 解析自复制信号
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[06.4 · 全 9 大先驱者、视界信号、L-星团与重大事件链]]

@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 天灾野望路径 / 飞升天赋
+entity-category: 天灾野望路径
+entity-en: Cosmogenesis
+entity-ids: ap_cosmogenesis, cosmogenesis_path
+entity-summary: 《机械时代》科技飞升型玩家天灾路径，解锁突触凝练机与失落帝国级舰船/建筑科技。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/天灾野望路径 Stellaris v4.6.1 agent-inbox
+title: 宇宙创生
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[04.03 · 军事征服、天灾与野望路线实战构筑指南]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

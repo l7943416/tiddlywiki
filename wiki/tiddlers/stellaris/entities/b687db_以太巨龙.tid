@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 天灾与星神兽 / 舰船与星基
+entity-category: 天灾与星神兽
+entity-en: Ether Drake
+entity-ids: space_dragon_red, reanimated_space_dragon_red, guardian_dragon
+entity-summary: 星神兽之一，击杀后可解锁龙鳞装甲与巨龙孵化事件。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/天灾与星神兽 Stellaris v4.6.1 agent-inbox
+title: 以太巨龙
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.7 · 全舰船、失落舰、方舟、巨兽与星基完整图鉴（320 船体）]]
+* [[11.2 · 全舰船尺寸原始数值表（共 320 项）]]
+* [[06.4 · 全 9 大先驱者、视界信号、L-星团与重大事件链]]

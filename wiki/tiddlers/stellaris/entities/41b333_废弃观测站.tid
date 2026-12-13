@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 异常现象 / 考古遗址
+entity-category: 异常现象
+entity-en: Abandoned Observation Post
+entity-ids: abandoned_outpost_category, site_the_chosen_backstory
+entity-summary: 一座破旧的观测站围绕着目标旋转，但地表上并没有智慧生命存在的迹象。进一步调查或许可以得知原因。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/异常现象 Stellaris v4.6.1 agent-inbox
+title: 废弃观测站
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[06.1 · 全 124 处考古遗址名称、分歧与奖励图鉴]]

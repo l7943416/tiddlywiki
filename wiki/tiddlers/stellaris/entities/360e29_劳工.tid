@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 岗位职业
+entity-en: Laborer
+entity-ids: low_tech_laborer
+entity-summary: 作为契约奴隶，他们将工作刻到了自己的骨子里。现在，随着自由的到来，他们有了新的奋斗目标，这是任何奴隶都无法企及的干劲。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
+title: 劳工
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[10 · 底层演算法与全数值公式手册]]

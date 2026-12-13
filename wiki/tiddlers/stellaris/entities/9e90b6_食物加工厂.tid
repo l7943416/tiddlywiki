@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 星球建筑
+entity-en: Food Processing Facilities
+entity-ids: building_food_processing_facility
+entity-summary: 在这些设施内加工过的食物的营养成分将大大增加。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
+title: 食物加工厂
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]

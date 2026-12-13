@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Energy Siphon
+entity-ids: ENERGY_SIPHON, ENERGY_SIPHON_SMALL, ENERGY_SIPHON_MEDIUM, ENERGY_SIPHON_LARGE, ENERGY_SIPHON_EXTRA_LARGE, energy_siphon
+entity-summary: 来自缇杨绮的天然武器，这种变异可以新增加一个能汲取附近敌人能量的器官。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 能量虹吸
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

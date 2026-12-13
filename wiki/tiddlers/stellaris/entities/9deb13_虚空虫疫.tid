@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 局势
+entity-en: Voidworm Plague
+entity-ids: situation_voidworm_plague
+entity-summary: 虚空虫瘟疫正在肆虐。 这些生物不再将宿主星球作为繁殖地。我们必须消灭它们，否则我们的殖民地将面临风险。 每消灭一个虚空虫都会加速局势进展。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/局势 Stellaris v4.6.1 agent-inbox
+title: 虚空虫疫
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+* [[06.4 · 全 9 大先驱者、视界信号、L-星团与重大事件链]]

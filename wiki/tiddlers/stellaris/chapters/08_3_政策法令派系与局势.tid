@@ -1,6 +1,6 @@
 caption: 08.3 · 政策法令派系与局势
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 08_百科_领袖内阁共同体联邦与政令.md
 stellaris-anchor: 08_policies
 stellaris-kind: chapter
@@ -18,57 +18,57 @@ type: text/markdown
 
 ## 百科六：全 61 组政策、183 项法令、42 类派系、92 项局势与星界／文物行动全图鉴
 
-> **百科全书导航**：总览 README（详见 [00 · 总索引与版本变更](<#00 · 总索引与版本变更>)） · 第五篇：博物天枢与生态园全图鉴（详见 [09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>)） · **本篇（政策法令派系局势）**
+> **百科全书导航**：总览 README（详见 [00 · 总索引与版本变更](<#00 · 总索引与版本变更>)） · 第五篇：[博物天枢](<#博物天枢>)与生态园全图鉴（详见 [09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格](<#09 · 百科：博物标本、风暴、地貌、地面战、谍报与AI性格>)） · **本篇（政策法令派系局势）**
 
 ---
 
 ### 一、全 61 组帝国政策完整图鉴与开局必调清单
 
 #### 1.1 开局第 1 天必调政策清单与 4.6.1 核心新政策
-- **开局第 1 天必调清单（10 年冷却机制）**：政策每次调整均锁定 `10` 年（`3,600` 天），开局务必立即检查：**经济政策**（缺消费品切`民用经济`，爆舰切`军事经济`）、**贸易政策**（传统或《开源》信条解锁后立刻切`消费者利益`/`智囊市场`/`知识交流`）、**外交姿态**（前期探图改`扩张主义`降哨站影响力，种田改`乐于合作`，备战切`霸权主义`）、**战争哲学**（防和平派系掉支持或按需切`解放战争`/`无限制战争`）、**奴隶制／强制迁移／难民**（不需奴隶直接`禁止`取悦平等派；通常保持`允许`强制迁移与`欢迎难民`吸人口）。
-- **4.6.1 贸易《知识交流》（`trade_policy_knowledge_exchange`）**：由《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》信条《开源》（`open_sourcing_policy_unlock`）解锁，`set_trade_conversions` 将贸易额转化为 **`50%` 贸易额 + `30%` 能量币 + 每月三系各 `20%` 科研**（即每 `1` 贸易额产出 `0.5` 贸易、`0.3` 能量币与 `0.2` 物理 + `0.2` 社科 + `0.2` 工程），是贸易科研流核心乘区。
-- **4.6.1《意识形态影响》（`ideological_leverage`）与格式塔 `750` 强度解锁门槛**：常规帝国通过绝对思潮／意识形态事件（`forceofwill.2010` / `2015`）解锁；**格式塔帝国因无法成为绝对思潮，`v4.6.1` 在  实装为意识形态强度达到 `750` 时触发解锁**。解锁后，当意识形态强度触及上限 `1,000` 时自动消耗 `-250` 强度，按所选条款触发`理想巡礼`（常规国，意识形态人口 >30% 殖民地获 3 年加成）、`理想共振`（格式塔全殖民地获 3 年加成）、`兑现人情`（向各采纳国索取 `+1` 人情）或`保留影响力`。
+- **开局第 1 天必调清单（10 年冷却机制）**：政策每次调整均锁定 `10` 年（`3,600` 天），开局务必立即检查：**[经济政策](<#经济政策>)**（缺消费品切`民用经济`，爆舰切`军事经济`）、**[贸易政策](<#贸易政策>)**（传统或《开源》信条解锁后立刻切`消费者利益`/`智囊市场`/`知识交流`）、**[外交姿态](<#外交姿态>)**（前期探图改`扩张主义`降哨站影响力，种田改`乐于合作`，备战切`霸权主义`）、**[战争哲学](<#战争哲学>)**（防和平派系掉支持或按需切`解放战争`/`无限制战争`）、**[奴隶制](<#奴隶制>)／[强制迁移](<#强制迁移>)／难民**（不需奴隶直接`禁止`取悦平等派；通常保持`允许`强制迁移与`欢迎难民`吸人口）。
+- **4.6.1 贸易《[知识交流](<#知识交流>)》（`trade_policy_knowledge_exchange`）**：由《[意志之力](<#意志之力>)》信条《开源》（`open_sourcing_policy_unlock`）解锁，`set_trade_conversions` 将贸易额转化为 **`50%` 贸易额 + `30%` 能量币 + 每月三系各 `20%` 科研**（即每 `1` 贸易额产出 `0.5` 贸易、`0.3` 能量币与 `0.2` 物理 + `0.2` 社科 + `0.2` 工程），是贸易科研流核心乘区。
+- **4.6.1《[意识形态影响](<#意识形态影响>)》（`ideological_leverage`）与格式塔 `750` 强度解锁门槛**：常规帝国通过绝对思潮／[意识形态](<#意识形态>)事件（`forceofwill.2010` / `2015`）解锁；**格式塔帝国因无法成为绝对思潮，`v4.6.1` 在  实装为意识形态强度达到 `750` 时触发解锁**。解锁后，当意识形态强度触及上限 `1,000` 时自动消耗 `-250` 强度，按所选条款触发`理想巡礼`（常规国，意识形态人口 >30% 殖民地获 3 年加成）、`理想共振`（格式塔全殖民地获 3 年加成）、`兑现人情`（向各采纳国索取 `+1` 人情）或`保留影响力`。
 
 #### 1.2 基础核心政策（外交／经济／战争／科研／社会，36 组）
 
 | 政策名称与脚本 ID | 适用范围 | 全部可选条款与前置限制 | 核心数值效果 |
 | --- | --- | --- | --- |
-| 外交姿态（diplomatic_stance） | 全体帝国 | **恃强凌弱** `diplo_stance_belligerent`（定居／含灭绝判定） | 厌战度获得 -10%；海军容量 +10%；宣称影响力花费 -10%；外部领袖池上限 -1；意识形态输出 +5%；意识形态抵抗 +5%；外部意识形态影响 +5% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **乐于合作** `diplo_stance_cooperative`（定居） | 外交权重 +25%；改善关系效率 +50%；边境摩擦 -50%；行动花费 +25%；行动维护费 +25%；外部领袖池上限 +1；意识形态抵抗 -10%；外部意识形态影响 +10% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **孤立主义** `diplo_stance_isolationist`（定居／含灭绝判定） | 帝国凝聚力产出 +10%；外交权重 -25%；外交协议维护费 +100%；主流思潮吸引力 +25%；边境摩擦 +200%；外部领袖池上限 -2；意识形态输出 -10%；意识形态抵抗 +20%；外部意识形态影响 -50% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **扩张主义** `diplo_stance_expansionist`（定居／含灭绝判定） | 哨站建造花费 -10%；殖民地发展速度 +15%；边境摩擦 +100%；意识形态输出 +10%；外部意识形态影响 +5% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **扩张主义** `diplo_stance_expansionist_wilderness`（含灭绝判定） | 哨站建造花费 -10%；环境改造速度 +15%；边境摩擦 +100%；意识形态输出 +10%；外部意识形态影响 +5% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **经贸至上** `diplo_stance_mercantile`（非格式塔／含灭绝判定） | 经济产生的外交权重 +25%；每月 贸易 +10%；外部领袖池上限 +1；外部意识形态影响 +5% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **霸权主义** `diplo_stance_supremacist`（定居／含灭绝判定／霸权传统） | 舰队实力产生的外交权重 +100%；经济产生的外交权重 -50%；科技产生的外交权重 -50%；厌战度获得 -20%；海军容量 +20%；宣称影响力花费 -10%；意识形态输出 +10%；意识形态抵抗 +10%；外部意识形态影响 +10% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **对立主义** `diplo_stance_animosity`（定居／含灭绝判定） | 宿敌上限 +2；宿敌产生的凝聚力 +10；边境摩擦 +100%；每个宿敌产生的外交权重 +5%；意识形态输出 +10%；意识形态抵抗 +10%；外部意识形态影响 -20% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **如饥似渴** `diplo_stance_hunger`（常规条件） | 该帝国饥渴而贪婪，吞噬一切。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **赶尽杀绝** `diplo_stance_extermination`（常规条件） | 该帝国意图摧毁所有的有机生物。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **涤净宇内** `diplo_stance_purification`（含灭绝判定） | 该帝国认为敌人存在的唯一价值就是被毁灭，而他们则正是该施行毁灭的人选。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **韬光养晦** `diplo_stance_isolationist_fallen_empire`（常规条件） | 该帝国早已陷入了长久的黑暗时代，并且几乎将自己从整个星系中隔绝出来。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **愚昧无知** `diplo_stance_ignorant`（常规条件） | 该前超光速文明对其引力井之外的事实一无所知。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **向上求索** `diplo_stance_questioning`（常规条件） | 该前超光速文明开始探寻在他们的恒星系之外到底存在着什么。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **求知若渴** `diplo_stance_eager`（常规条件） | 该前超光速文明亟待启程去往繁星，探访星系的其他部分。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **惊恐万状** `diplo_stance_fearful`（常规条件） | 该前超光速文明恐惧星系中存在的外星威胁。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **犹豫不决** `diplo_stance_uncertain`（常规条件） | 该前超光速文明对如何与外星社会接触毫无头绪。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **星际文化冲击** `diplo_stance_culture_shock`（常规条件） | 外交接受度 -100 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **毁灭者** `diplo_stance_devastators`（常规条件） | 此帝国致力于彻底毁灭外星行星。 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **恃强凌弱** `diplo_stance_belligerent_nomad`（游牧／含灭绝判定） | 厌战度获得 -10%；海军容量 +10%；驿站维护费 -20%；驿站模块维护 -20%；外部领袖池上限 -1 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **乐于合作** `diplo_stance_cooperative_nomad`（游牧） | 外交权重 +25%；改善关系效率 +50%；未经审批的驿站导致的评价惩罚 -50%；行动花费 +25%；行动维护费 +25%；外部领袖池上限 +1 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **孤立主义** `diplo_stance_isolationist_nomad`（游牧／含灭绝判定） | 帝国凝聚力产出 +10%；外交权重 -25%；外交协议维护费 +100%；主流思潮吸引力 +25%；未经审批的驿站导致的评价惩罚 +200%；外部领袖池上限 -2 |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **霸权主义** `diplo_stance_supremacist_nomad`（游牧／含灭绝判定／霸权传统） | 舰队实力产生的外交权重 +100%；经济产生的外交权重 -50%；科技产生的外交权重 -50%；厌战度获得 -20%；海军容量 +20%；驿站维护费 -20%；驿站模块维护 -20% |
-| ↳ 外交姿态（diplomatic_stance） | 全体帝国 | **对立主义** `diplo_stance_animosity_nomad`（游牧／含灭绝判定） | 宿敌上限 +2；宿敌产生的凝聚力 +10；未经审批的驿站导致的评价惩罚 +100%；每个宿敌产生的外交权重 +5% |
-| 战争哲学（war_philosophy） | 全体帝国 | **无限制战争** `unrestricted_wars`（非和平） | 对于未谙兵事之国，战争理应为其时常品尝的佳肴。 无限制宣称星系 |
-| ↳ 战争哲学（war_philosophy） | 全体帝国 | **解放战争** `liberation_wars`（格式塔／非和平／含灭绝判定） | 我们必须进一步巩固我们的利益，哪怕是跟其他人的利益有所冲突。 只有在防御战争中或者在对战蜂巢意识帝国时方可以占据他国的星系 可对主流思潮不同的帝国使用意识形态宣战理由 |
-| ↳ 战争哲学（war_philosophy） | 全体帝国 | **防御战争** `no_wars`（含灭绝判定） | 暴力是保障我们国家完整的最后手段 只有在防御性战争中才能宣称他国的星系 |
-| 战争学说（war_doctrine） | 全体帝国 | **纵深防御** `defense_in_depth_doctrine`（霸权传统） | 本土作战射速 +10% |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **一击脱离** `hit_and_run_doctrine`（霸权传统） | 脱战判定次数 +2；战斗撤离几率 +33%；紧急超空间跃迁冷却/损失 -25% |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **快速部署** `rapid_deployment_doctrine`（霸权传统） | 亚光速航速 +25%；舰船武器射程 +10% |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **死战不退** `no_retreat_doctrine`（格式塔／军国／含灭绝判定／霸权传统） | 撤离几率减成 +100%；紧急超光速脱离冷却 +50%；舰船武器射速 +33% |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **撕剥噬尽** `rip_and_tear`（常规条件） | 舰船武器射速 +7%；舰船武器伤害 +7%；舰船船体值 -15% |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **贪婪猛攻** `ravenous_onslaught`（常规条件） | 窃取敌舰概率 +5%；战斗撤离几率 +33%；舰船武器射程 -25% |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **崇高牺牲** `final_price_doctrine`（常规条件） | 撤离几率减成 +100%；舰船武器射速 +15%；阵亡自爆随机邻近敌舰 +0.5 |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **保存实力** `force_preservation_doctrine`（常规条件） | 战斗撤离几率 +50%；伤害减免 +10%；舰船武器射程 +10% |
-| ↳ 战争学说（war_doctrine） | 全体帝国 | **维和行动** `peacekeeping`（常规条件） | 每 1% 意识形态星系影响力：造船厂建造速度 +0.5%、对不同思潮/意识形态敌舰伤害 +0.35% |
+| [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **恃强凌弱** `diplo_stance_belligerent`（定居／含灭绝判定） | 厌战度获得 -10%；海军容量 +10%；宣称影响力花费 -10%；外部领袖池上限 -1；意识形态输出 +5%；意识形态抵抗 +5%；外部意识形态影响 +5% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **乐于合作** `diplo_stance_cooperative`（定居） | 外交权重 +25%；改善关系效率 +50%；边境摩擦 -50%；行动花费 +25%；行动维护费 +25%；外部领袖池上限 +1；意识形态抵抗 -10%；外部意识形态影响 +10% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **孤立主义** `diplo_stance_isolationist`（定居／含灭绝判定） | 帝国凝聚力产出 +10%；外交权重 -25%；外交协议维护费 +100%；主流思潮吸引力 +25%；边境摩擦 +200%；外部领袖池上限 -2；意识形态输出 -10%；意识形态抵抗 +20%；外部意识形态影响 -50% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **扩张主义** `diplo_stance_expansionist`（定居／含灭绝判定） | 哨站建造花费 -10%；殖民地发展速度 +15%；边境摩擦 +100%；意识形态输出 +10%；外部意识形态影响 +5% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **扩张主义** `diplo_stance_expansionist_wilderness`（含灭绝判定） | 哨站建造花费 -10%；环境改造速度 +15%；边境摩擦 +100%；意识形态输出 +10%；外部意识形态影响 +5% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **经贸至上** `diplo_stance_mercantile`（非格式塔／含灭绝判定） | 经济产生的外交权重 +25%；每月 贸易 +10%；外部领袖池上限 +1；外部意识形态影响 +5% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **霸权主义** `diplo_stance_supremacist`（定居／含灭绝判定／霸权传统） | 舰队实力产生的外交权重 +100%；经济产生的外交权重 -50%；科技产生的外交权重 -50%；厌战度获得 -20%；海军容量 +20%；宣称影响力花费 -10%；意识形态输出 +10%；意识形态抵抗 +10%；外部意识形态影响 +10% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **对立主义** `diplo_stance_animosity`（定居／含灭绝判定） | 宿敌上限 +2；宿敌产生的凝聚力 +10；边境摩擦 +100%；每个宿敌产生的外交权重 +5%；意识形态输出 +10%；意识形态抵抗 +10%；外部意识形态影响 -20% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **如饥似渴** `diplo_stance_hunger`（常规条件） | 该帝国饥渴而贪婪，吞噬一切。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **赶尽杀绝** `diplo_stance_extermination`（常规条件） | 该帝国意图摧毁所有的有机生物。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **涤净宇内** `diplo_stance_purification`（含灭绝判定） | 该帝国认为敌人存在的唯一价值就是被毁灭，而他们则正是该施行毁灭的人选。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **韬光养晦** `diplo_stance_isolationist_fallen_empire`（常规条件） | 该帝国早已陷入了长久的黑暗时代，并且几乎将自己从整个星系中隔绝出来。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **愚昧无知** `diplo_stance_ignorant`（常规条件） | 该前超光速文明对其引力井之外的事实一无所知。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **向上求索** `diplo_stance_questioning`（常规条件） | 该前超光速文明开始探寻在他们的恒星系之外到底存在着什么。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **求知若渴** `diplo_stance_eager`（常规条件） | 该前超光速文明亟待启程去往繁星，探访星系的其他部分。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **惊恐万状** `diplo_stance_fearful`（常规条件） | 该前超光速文明恐惧星系中存在的外星威胁。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **犹豫不决** `diplo_stance_uncertain`（常规条件） | 该前超光速文明对如何与外星社会接触毫无头绪。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **星际文化冲击** `diplo_stance_culture_shock`（常规条件） | 外交接受度 -100 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **毁灭者** `diplo_stance_devastators`（常规条件） | 此帝国致力于彻底毁灭外星行星。 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **恃强凌弱** `diplo_stance_belligerent_nomad`（游牧／含灭绝判定） | 厌战度获得 -10%；海军容量 +10%；驿站维护费 -20%；驿站模块维护 -20%；外部领袖池上限 -1 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **乐于合作** `diplo_stance_cooperative_nomad`（游牧） | 外交权重 +25%；改善关系效率 +50%；未经审批的驿站导致的评价惩罚 -50%；行动花费 +25%；行动维护费 +25%；外部领袖池上限 +1 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **孤立主义** `diplo_stance_isolationist_nomad`（游牧／含灭绝判定） | 帝国凝聚力产出 +10%；外交权重 -25%；外交协议维护费 +100%；主流思潮吸引力 +25%；未经审批的驿站导致的评价惩罚 +200%；外部领袖池上限 -2 |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **霸权主义** `diplo_stance_supremacist_nomad`（游牧／含灭绝判定／霸权传统） | 舰队实力产生的外交权重 +100%；经济产生的外交权重 -50%；科技产生的外交权重 -50%；厌战度获得 -20%；海军容量 +20%；驿站维护费 -20%；驿站模块维护 -20% |
+| ↳ [外交姿态](<#外交姿态>)（diplomatic_stance） | 全体帝国 | **对立主义** `diplo_stance_animosity_nomad`（游牧／含灭绝判定） | 宿敌上限 +2；宿敌产生的凝聚力 +10；未经审批的驿站导致的评价惩罚 +100%；每个宿敌产生的外交权重 +5% |
+| [战争哲学](<#战争哲学>)（war_philosophy） | 全体帝国 | **无限制战争** `unrestricted_wars`（非和平） | 对于未谙兵事之国，战争理应为其时常品尝的佳肴。 无限制宣称星系 |
+| ↳ [战争哲学](<#战争哲学>)（war_philosophy） | 全体帝国 | **解放战争** `liberation_wars`（格式塔／非和平／含灭绝判定） | 我们必须进一步巩固我们的利益，哪怕是跟其他人的利益有所冲突。 只有在防御战争中或者在对战蜂巢意识帝国时方可以占据他国的星系 可对主流思潮不同的帝国使用意识形态宣战理由 |
+| ↳ [战争哲学](<#战争哲学>)（war_philosophy） | 全体帝国 | **防御战争** `no_wars`（含灭绝判定） | 暴力是保障我们国家完整的最后手段 只有在防御性战争中才能宣称他国的星系 |
+| [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **纵深防御** `defense_in_depth_doctrine`（霸权传统） | 本土作战射速 +10% |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **一击脱离** `hit_and_run_doctrine`（霸权传统） | 脱战判定次数 +2；战斗撤离几率 +33%；紧急超空间跃迁冷却/损失 -25% |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **快速部署** `rapid_deployment_doctrine`（霸权传统） | 亚光速航速 +25%；舰船武器射程 +10% |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **死战不退** `no_retreat_doctrine`（格式塔／军国／含灭绝判定／霸权传统） | 撤离几率减成 +100%；紧急超光速脱离冷却 +50%；舰船武器射速 +33% |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **撕剥噬尽** `rip_and_tear`（常规条件） | 舰船武器射速 +7%；舰船武器伤害 +7%；舰船船体值 -15% |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **贪婪猛攻** `ravenous_onslaught`（常规条件） | 窃取敌舰概率 +5%；战斗撤离几率 +33%；舰船武器射程 -25% |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **崇高牺牲** `final_price_doctrine`（常规条件） | 撤离几率减成 +100%；舰船武器射速 +15%；阵亡自爆随机邻近敌舰 +0.5 |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **保存实力** `force_preservation_doctrine`（常规条件） | 战斗撤离几率 +50%；伤害减免 +10%；舰船武器射程 +10% |
+| ↳ [战争学说](<#战争学说>)（war_doctrine） | 全体帝国 | **维和行动** `peacekeeping`（常规条件） | 每 1% 意识形态星系影响力：造船厂建造速度 +0.5%、对不同思潮/意识形态敌舰伤害 +0.35% |
 | 要求臣服战争条款（subjugation_war_terms） | 全体帝国 | **压迫型臣属** `oppressive_terms`（常规条件） | 这些拜于我们脚下的蝼蚁唯一存在的价值是乖乖闭嘴，然后交上他们可悲的贡品。初始附属国协议条款 允许整合 限制外交 禁止扩张 加入宗主国战争：所有 加入附属国战争：防御性 附属国地产限制：1 |
 | ↳ 要求臣服战争条款（subjugation_war_terms） | 全体帝国 | **平衡型臣属** `balanced_terms`（常规条件） | 假以时日他们会幡然悔悟，明白我们的道路的智慧。初始附属国协议条款 禁止整合 投票受限 受控扩张 加入宗主国战争：防御性 加入附属国战争：防御性 附属国地产限制：1 |
 | ↳ 要求臣服战争条款（subjugation_war_terms） | 全体帝国 | **施恩型臣属** `benevolent_terms`（常规条件） | 我们的附属国与我们是唇亡齿寒的关系，只要他们成功我们也算赢，所以我们要齐头并进。初始附属国协议条款 禁止整合 独立外交 允许扩张 加入宗主国战争：防御性 加入附属国战争：防御性 附属国地产限 |
@@ -84,8 +84,8 @@ type: text/markdown
 | ↳ 轨道轰炸（orbital_bombardment） | 全体帝国 | **无差别** `orbital_bombardment_indiscriminate`（常规条件） | 允许使用所有类型的轨道轰炸武器，不考虑被轰炸地表的人员伤亡。 允许“无差别”轨道轰炸策略。 |
 | ↳ 轨道轰炸（orbital_bombardment） | 全体帝国 | **末日审判** `orbital_bombardment_armageddon`（含灭绝判定） | 允许使用所有类型的轨道轰炸武器，不考虑行星上居民的生命安全。以完全消灭所有居民为目标。 允许“无差别”和“末日审判”轰炸方式。 |
 | ↳ 轨道轰炸（orbital_bombardment） | 全体帝国 | **荒废度** `orbital_bombardment_devastation`（常规条件） | 允许全面使用轨道武器，旨在毁坏地表。 开启“毁灭”轨道轰炸姿态。 |
-| 在轨受降（orbital_bombardment_accept_surrender） | 全体帝国 | **禁止** `orbital_bombardment_surrender_forbidden`（常规条件） | 我们不接受投降，轨道轰炸将会无限期持续下去。 只能通过地面部队对行星的登陆获取敌对行星的控制权。 |
-| ↳ 在轨受降（orbital_bombardment_accept_surrender） | 全体帝国 | **允许** `orbital_bombardment_surrender_allowed`（含灭绝判定） | 外国公民有权投降。 在对没有防御部队的敌对行星进行轨道轰炸的过程中，若他们选择投降我们将获得其控制权。 |
+| [在轨受降](<#在轨受降>)（orbital_bombardment_accept_surrender） | 全体帝国 | **禁止** `orbital_bombardment_surrender_forbidden`（常规条件） | 我们不接受投降，轨道轰炸将会无限期持续下去。 只能通过地面部队对行星的登陆获取敌对行星的控制权。 |
+| ↳ [在轨受降](<#在轨受降>)（orbital_bombardment_accept_surrender） | 全体帝国 | **允许** `orbital_bombardment_surrender_allowed`（含灭绝判定） | 外国公民有权投降。 在对没有防御部队的敌对行星进行轨道轰炸的过程中，若他们选择投降我们将获得其控制权。 |
 | 前超光速文明干涉（interference） | 全体帝国 | **不予干涉** `interference_not_allowed`（含灭绝判定） | 观察，但绝不干涉。—仅能对前超光速文明进行被动观测 —不能针对前超光速文明进行谍报行动 —不能在前超光速文明面前揭示我们的存在 —不能入侵前超光速文明 |
 | ↳ 前超光速文明干涉（interference） | 全体帝国 | **轻微干涉** `interference_subtle`（含灭绝判定） | 我们可以通过微调将他们引导到正确的发展道路上，但是我们的染指不能太多。—仅能对前超光速文明进行被动观测 —可以针对前超光速文明进行部分谍报行动 —仅能对高觉醒度的前超光速文明揭示我们的存在 |
 | ↳ 前超光速文明干涉（interference） | 全体帝国 | **主动干涉** `interference_active`（含灭绝判定） | 为了解开宇宙的奥秘，应该让一切有趣课题的研究得以自由展开。—可以对前超光速文明进行主动或被动观测 —可以针对前超光速文明进行一切谍报行动 —可以对前超光速文明宣示我们的存在 —不能入侵前超光 |
@@ -93,16 +93,16 @@ type: text/markdown
 | 前超光速文明启蒙（enlightenment） | 全体帝国 | **禁止** `enlightenment_not_allowed`（常规条件） | 这个社会还没有准备好接受我们所发现的科技奇迹。现在就告知他们真理可能会给所有相关人员带来巨大风险。 不能对前超光速文明进行启蒙 |
 | ↳ 前超光速文明启蒙（enlightenment） | 全体帝国 | **仅限秘密** `enlightenment_covert_only`（含灭绝判定） | 向前超光速文明宣示我们的存在会打乱他们发展的自然进程。我们应该帮助他们，但不能暴露我们的存在。 仅能通过谍报行动进行前超光速文明启蒙 |
 | ↳ 前超光速文明启蒙（enlightenment） | 全体帝国 | **允许** `enlightenment_allowed`（含灭绝判定） | 通过分享我们的知识，我们可以积极地鼓励那些欠发达的社会在星海共同体中找到属于自己的位置。 可以通过谍报行动和外交手段对前超光速文明进行启蒙 |
-| 强制迁移（resettlement） | 全体帝国 | **禁止** `resettlement_not_allowed`（常规条件） | 自动重新安置几率 +100% |
-| ↳ 强制迁移（resettlement） | 全体帝国 | **允许** `resettlement_allowed`（常规条件） | 可以强制人口在行星之间进行迁移。 |
+| [强制迁移](<#强制迁移>)（resettlement） | 全体帝国 | **禁止** `resettlement_not_allowed`（常规条件） | 自动重新安置几率 +100% |
+| ↳ [强制迁移](<#强制迁移>)（resettlement） | 全体帝国 | **允许** `resettlement_allowed`（常规条件） | 可以强制人口在行星之间进行迁移。 |
 | 土地征用（appropriation） | 定居 | **禁止** `appropriation_not_allowed`（常规条件） | 我们帝国内的土地都属于它的原住民。 让新获得的星球上的人口保持原样。 |
 | ↳ 土地征用（appropriation） | 定居 | **允许** `appropriation_allowed`（常规条件） | 低等物种无法有效善用的土地理应交给高等物种去开发使用。 从非公民物种手中攻占下来的行星上，最多500 人口将会被驱逐并由我们从其他行星移民过来的公民人口所取代。 |
-| 领袖强化（leader_enhancement） | 科技:《择优血脉》 | **自然选择** `leader_enhancement_natural_selection`（常规条件） | 顺其自然好了——天才是在严峻的考验中锻炼出来的。 领袖没有获得额外的加成奖励 |
-| ↳ 领袖强化（leader_enhancement） | 科技:《择优血脉》 | **择优血脉** `leader_enhancement_selected_lineages`（常规条件） | 领袖起始技能等级 +1；领袖寿命 +10；领袖花费 +100%；领袖维护费 +50% |
-| ↳ 领袖强化（leader_enhancement） | 科技:《择优血脉》 | **能力增强** `leader_enhancement_capacity_boosters`（常规条件） | 领袖起始技能等级 +2；领袖寿命 +20；领袖花费 +200%；领袖维护费 +100% |
-| 第一次接触协议（first_contact_protocol） | 全体帝国 | **积极** `first_contact_proactive`（含灭绝判定） | 第一次接触速度 +10% |
-| ↳ 第一次接触协议（first_contact_protocol） | 全体帝国 | **谨慎** `first_contact_cautious`（含灭绝判定） | 第一次接触目标难度 +2 |
-| ↳ 第一次接触协议（first_contact_protocol） | 全体帝国 | **敌意** `first_contact_attack_allowed`（含灭绝判定） | 繁星若海，却危机四伏。为保证生存之延续，我们必须随时准备发动攻击，切勿犹豫。 -可以攻击中立的实体 -允许敌意性初接触选项，例如绑架和解剖 |
+| 领袖强化（leader_enhancement） | 科技:《[择优血脉](<#择优血脉>)》 | **自然选择** `leader_enhancement_natural_selection`（常规条件） | 顺其自然好了——天才是在严峻的考验中锻炼出来的。 领袖没有获得额外的加成奖励 |
+| ↳ 领袖强化（leader_enhancement） | 科技:《[择优血脉](<#择优血脉>)》 | **择优血脉** `leader_enhancement_selected_lineages`（常规条件） | 领袖起始技能等级 +1；领袖寿命 +10；领袖花费 +100%；领袖维护费 +50% |
+| ↳ 领袖强化（leader_enhancement） | 科技:《[择优血脉](<#择优血脉>)》 | **能力增强** `leader_enhancement_capacity_boosters`（常规条件） | 领袖起始技能等级 +2；领袖寿命 +20；领袖花费 +200%；领袖维护费 +100% |
+| [第一次接触协议](<#第一次接触协议>)（first_contact_protocol） | 全体帝国 | **积极** `first_contact_proactive`（含灭绝判定） | 第一次接触速度 +10% |
+| ↳ [第一次接触协议](<#第一次接触协议>)（first_contact_protocol） | 全体帝国 | **谨慎** `first_contact_cautious`（含灭绝判定） | 第一次接触目标难度 +2 |
+| ↳ [第一次接触协议](<#第一次接触协议>)（first_contact_protocol） | 全体帝国 | **敌意** `first_contact_attack_allowed`（含灭绝判定） | 繁星若海，却危机四伏。为保证生存之延续，我们必须随时准备发动攻击，切勿犹豫。 -可以攻击中立的实体 -允许敌意性初接触选项，例如绑架和解剖 |
 | 初始边境状态（border_policy） | 定居 | **开放** `border_policy_open`（含灭绝判定／游牧） | 封闭引发怀疑，怀疑引发冲突。让我们向邻国展示出我们对其毫无保留。 默认向其它势力开放边境 |
 | ↳ 初始边境状态（border_policy） | 定居 | **关闭** `border_policy_closed`（定居） | 我们帝国的边境必须严加监管，以免受到潜在的威胁。只有那些证明自己价值的人才允许进入我们的领域。 默认向其他势力关闭边境。 |
 | 粮食政策（food_policy） | 全体帝国 | **严格配给** `food_policy_rationing`（常规条件） | 人口食物消耗 -25%；人口矿物消耗 -25%；逻辑人口增长 -10%；生物人口幸福度 -10%；石质类人口幸福度 -10% |
@@ -133,34 +133,34 @@ type: text/markdown
 | 研究限制（research_restriction_policy） | 全体帝国 | **重构限制** `research_restriction_dangerous_encouraged`（常规条件） | 危险科技刷出权重 +25%；稀有科技刷出权重 +5%；研究员维护费 +10% |
 | ↳ 研究限制（research_restriction_policy） | 全体帝国 | **无限制** `research_restriction_no_restriction`（常规条件） | 这个星系既浩瀚无垠又充满无数奇迹；扼杀研究人员的机遇将是错误之举。 |
 | ↳ 研究限制（research_restriction_policy） | 全体帝国 | **已施加限制** `research_restriction_dangerous_forbidden`（常规条件） | 危险科技刷出权重 -100%；稀有科技刷出权重 -20% |
-| 经济政策（economic_policy） | 全体帝国 | **民用经济** `economic_policy_civilian`（常规条件） | 岗位消费品产出 +25%；岗位合金产出 -25% |
-| ↳ 经济政策（economic_policy） | 全体帝国 | **混合经济** `economic_policy_balanced`（常规条件） | 完全为战争或为和平去发展是非常狭窄的想法。我们必须做好面对一切可能性的准备。 资源生产没有面临任何加成或惩罚。 |
-| ↳ 经济政策（economic_policy） | 全体帝国 | **军事经济** `economic_policy_military`（常规条件） | 岗位消费品产出 -25%；岗位合金产出 +25% |
-| 贸易政策（trade_policy） | 全体帝国 | **财富生产** `trade_policy_default`（常规条件） | 贸易转化：贸易额×0.5、能量币×0.5（收获的贸易额中的50%将转化为 能量币） |
-| ↳ 贸易政策（trade_policy） | 全体帝国 | **消费者利益** `trade_policy_consumer_goods`（商业传统／贸易联盟联邦／合作社） | 贸易转化：贸易额×0.5、消费品×0.25（收获的贸易额中的50%将转化为 消费品。） |
-| ↳ 贸易政策（trade_policy） | 全体帝国 | **智囊市场** `trade_policy_unity`（商业传统／贸易联盟联邦／合作社） | 贸易转化：贸易额×0.5、凝聚力×0.125（收获的贸易额中的50%将转化为 凝聚力。） |
-| ↳ 贸易政策（trade_policy） | 全体帝国 | **贸易联盟** `trade_policy_trade_league`（贸易联盟联邦） | 贸易转化：贸易额×0.5、能量币×0.15、消费品×0.15、凝聚力×0.075（收获贸易额的50%将转化为 能量币、 凝聚力以及 消费品每贸易额1可以获得能量币0.3、凝聚力0.15以及消费品0.3。） |
-| ↳ 贸易政策（trade_policy） | 全体帝国 | **神圣契约** `trade_policy_holy_covenant`（常规条件） | 贸易转化：贸易额×0.5、凝聚力×0.1875（收获的贸易额中的50%将转化为 凝聚力。） |
-| ↳ 贸易政策（trade_policy） | 全体帝国 | **同舟共济** `trade_policy_mutual_aid`（合作社） | 贸易转化：贸易额×0.25、能量币×0.2、矿物×0.2、食物×0.2、凝聚力×0.075（收获的贸易额中的75%将转化为 能量币、 矿物、 食物以及 凝聚力。） |
-| ↳ 贸易政策（trade_policy） | 全体帝国 | **知识交流** `trade_policy_knowledge_exchange`（《开源》信条） | 贸易转化：保留 50% 贸易额；每 1 转化贸易额产出 0.3 能量币 + 物理学/社会学/工程学各 0.2（合计 0.6 研究） |
+| [经济政策](<#经济政策>)（economic_policy） | 全体帝国 | **民用经济** `economic_policy_civilian`（常规条件） | 岗位消费品产出 +25%；岗位合金产出 -25% |
+| ↳ [经济政策](<#经济政策>)（economic_policy） | 全体帝国 | **混合经济** `economic_policy_balanced`（常规条件） | 完全为战争或为和平去发展是非常狭窄的想法。我们必须做好面对一切可能性的准备。 资源生产没有面临任何加成或惩罚。 |
+| ↳ [经济政策](<#经济政策>)（economic_policy） | 全体帝国 | **军事经济** `economic_policy_military`（常规条件） | 岗位消费品产出 -25%；岗位合金产出 +25% |
+| [贸易政策](<#贸易政策>)（trade_policy） | 全体帝国 | **财富生产** `trade_policy_default`（常规条件） | 贸易转化：贸易额×0.5、能量币×0.5（收获的贸易额中的50%将转化为 能量币） |
+| ↳ [贸易政策](<#贸易政策>)（trade_policy） | 全体帝国 | **消费者利益** `trade_policy_consumer_goods`（商业传统／贸易联盟联邦／合作社） | 贸易转化：贸易额×0.5、消费品×0.25（收获的贸易额中的50%将转化为 消费品。） |
+| ↳ [贸易政策](<#贸易政策>)（trade_policy） | 全体帝国 | **智囊市场** `trade_policy_unity`（商业传统／贸易联盟联邦／合作社） | 贸易转化：贸易额×0.5、凝聚力×0.125（收获的贸易额中的50%将转化为 凝聚力。） |
+| ↳ [贸易政策](<#贸易政策>)（trade_policy） | 全体帝国 | **贸易联盟** `trade_policy_trade_league`（贸易联盟联邦） | 贸易转化：贸易额×0.5、能量币×0.15、消费品×0.15、凝聚力×0.075（收获贸易额的50%将转化为 能量币、 凝聚力以及 消费品每贸易额1可以获得能量币0.3、凝聚力0.15以及消费品0.3。） |
+| ↳ [贸易政策](<#贸易政策>)（trade_policy） | 全体帝国 | **神圣契约** `trade_policy_holy_covenant`（常规条件） | 贸易转化：贸易额×0.5、凝聚力×0.1875（收获的贸易额中的50%将转化为 凝聚力。） |
+| ↳ [贸易政策](<#贸易政策>)（trade_policy） | 全体帝国 | **同舟共济** `trade_policy_mutual_aid`（合作社） | 贸易转化：贸易额×0.25、能量币×0.2、矿物×0.2、食物×0.2、凝聚力×0.075（收获的贸易额中的75%将转化为 能量币、 矿物、 食物以及 凝聚力。） |
+| ↳ [贸易政策](<#贸易政策>)（trade_policy） | 全体帝国 | **知识交流** `trade_policy_knowledge_exchange`（《开源》信条） | 贸易转化：保留 50% 贸易额；每 1 转化贸易额产出 0.3 能量币 + 物理学/社会学/工程学各 0.2（合计 0.6 研究） |
 | 后勤政策（logistics_policy） | 格式塔 | **后勤政策** `logistics_policy_gestalt`（格式塔） | 贸易转化：贸易额×1 |
 | 生产政策（drone_policy） | 全体帝国 | **均衡生产** `drone_policy_balanced`（常规条件） | 蜂巢思维专注于原材料和制成品的产出。 资源生产没有任何加成或惩罚。 |
 | ↳ 生产政策（drone_policy） | 全体帝国 | **专注精炼** `drone_policy_worker`（常规条件） | 基础工蜂产出 +20%；复杂工蜂产出 -20% |
 | ↳ 生产政策（drone_policy） | 全体帝国 | **专注制造** `drone_policy_thinker`（常规条件） | 基础工蜂产出 -20%；复杂工蜂产出 +20% |
-| 生产政策（symbiont_policy） | 生体荒野 | **均衡生产** `symbiont_policy_balanced`（常规条件） | 荒野致力于均等得生产原始资源和产成品。 资源生产没有任何加成或惩罚。 |
-| ↳ 生产政策（symbiont_policy） | 生体荒野 | **专注精炼** `symbiont_policy_worker`（常规条件） | 基础工蜂产出 +20%；复杂工蜂产出 -20% |
-| ↳ 生产政策（symbiont_policy） | 生体荒野 | **专注制造** `symbiont_policy_thinker`（常规条件） | 基础工蜂产出 -20%；复杂工蜂产出 +20% |
-| 人工智能（artificial_intelligence_policy） | 全体帝国 | **非法** `ai_outlawed`（常规条件） | 智慧人工智能助手将会被自动拆解。智慧作战电脑将会被禁止研究 |
-| ↳ 人工智能（artificial_intelligence_policy） | 全体帝国 | **侍从** `ai_servitude`（常规条件） | 无论机器拥有自主意识与否，它们的最终目的都是为了服务主人、执行主人指派的一切任务。 人工生命形式仅拥有有限的自由意识，他们的资源产出会获得提升，但是无法从事 精英岗位。 |
-| ↳ 人工智能（artificial_intelligence_policy） | 全体帝国 | **公民权** `ai_full_rights`（常规条件） | 任何拥有真正人工智能的自我意识机器都被视为一个独立的个体，享有所有应有的权利和义务。 人工生命形式被赋予完整的公民权，因此会消耗消费品。 |
-| 机器人劳工（robot_pop_policy） | 全体帝国 | **非法** `robot_pops_outlawed`（常规条件） | 自动化机器人不仅对我们的生计造成威胁，更有可能破坏社会结构。我们不可以让自己被它们取代。 机器人口和机器人军队会被自动解散。 |
-| ↳ 机器人劳工（robot_pop_policy） | 全体帝国 | **允许** `robot_pops_allowed`（常规条件） | 自动化很明显前途无量。为了人们的未来，我们不能忽视科技带来的机遇。 |
-| 未开智物种（pre_sapients） | 全体帝国 | **受保护** `pre_sapients_protect`（含灭绝判定） | 可以在有未开智生物的行星上建造异星动物园。改变这项政策会在没有偏僻山谷资源或牲口存在的星球上移除的异星动物园 |
-| ↳ 未开智物种（pre_sapients） | 全体帝国 | **容忍** `pre_sapients_allow`（含灭绝判定） | 动物再聪明不也还是动物么。忽视它们不会有什么危险。 |
-| ↳ 未开智物种（pre_sapients） | 全体帝国 | **猎杀** `pre_sapients_eat`（含灭绝判定） | 没有智慧的动物完全算不上是我们帝国的一部分，但它们也许可以以另一种形式促进我们的发展…… 居住在我们殖民地上的未开智物种会被做成食物，它们的数量会慢慢减少。 |
-| ↳ 未开智物种（pre_sapients） | 全体帝国 | **灭绝** `pre_sapients_purge`（常规条件） | 一切权利源自理性。动物就只是动物，而挡着我们路的动物就是害虫。 生存在我们殖民地上的所有未开智物种都会被净化 |
-| 断连工蜂（disconnected_drones） | 全体帝国 | **维持** `disconnected_drones_sustain`（含灭绝判定） | 尽管从集体意识中分离，这些工蜂还是维持了生存。 为断连工蜂解锁公民权类型 |
-| ↳ 断连工蜂（disconnected_drones） | 全体帝国 | **灭绝** `disconnected_drones_purge`（常规条件） | 智慧生物的权利对这些没有理智的东西不成立。没有中央意识的控制，这些工蜂就是一群动物，而碍事的动物就该死。 所有生活在我们殖民地的工蜂将会被灭绝。 |
+| 生产政策（symbiont_policy） | [生体荒野](<#生体荒野>) | **均衡生产** `symbiont_policy_balanced`（常规条件） | 荒野致力于均等得生产原始资源和产成品。 资源生产没有任何加成或惩罚。 |
+| ↳ 生产政策（symbiont_policy） | [生体荒野](<#生体荒野>) | **专注精炼** `symbiont_policy_worker`（常规条件） | 基础工蜂产出 +20%；复杂工蜂产出 -20% |
+| ↳ 生产政策（symbiont_policy） | [生体荒野](<#生体荒野>) | **专注制造** `symbiont_policy_thinker`（常规条件） | 基础工蜂产出 -20%；复杂工蜂产出 +20% |
+| [人工智能](<#人工智能>)（artificial_intelligence_policy） | 全体帝国 | **非法** `ai_outlawed`（常规条件） | 智慧人工智能助手将会被自动拆解。智慧作战电脑将会被禁止研究 |
+| ↳ [人工智能](<#人工智能>)（artificial_intelligence_policy） | 全体帝国 | **侍从** `ai_servitude`（常规条件） | 无论机器拥有自主意识与否，它们的最终目的都是为了服务主人、执行主人指派的一切任务。 人工生命形式仅拥有有限的自由意识，他们的资源产出会获得提升，但是无法从事 精英岗位。 |
+| ↳ [人工智能](<#人工智能>)（artificial_intelligence_policy） | 全体帝国 | **公民权** `ai_full_rights`（常规条件） | 任何拥有真正人工智能的自我意识机器都被视为一个独立的个体，享有所有应有的权利和义务。 人工生命形式被赋予完整的公民权，因此会消耗消费品。 |
+| [机器人劳工](<#机器人劳工>)（robot_pop_policy） | 全体帝国 | **非法** `robot_pops_outlawed`（常规条件） | 自动化机器人不仅对我们的生计造成威胁，更有可能破坏社会结构。我们不可以让自己被它们取代。 机器人口和机器人军队会被自动解散。 |
+| ↳ [机器人劳工](<#机器人劳工>)（robot_pop_policy） | 全体帝国 | **允许** `robot_pops_allowed`（常规条件） | 自动化很明显前途无量。为了人们的未来，我们不能忽视科技带来的机遇。 |
+| [未开智物种](<#未开智物种>)（pre_sapients） | 全体帝国 | **受保护** `pre_sapients_protect`（含灭绝判定） | 可以在有未开智生物的行星上建造异星动物园。改变这项政策会在没有偏僻山谷资源或牲口存在的星球上移除的异星动物园 |
+| ↳ [未开智物种](<#未开智物种>)（pre_sapients） | 全体帝国 | **容忍** `pre_sapients_allow`（含灭绝判定） | 动物再聪明不也还是动物么。忽视它们不会有什么危险。 |
+| ↳ [未开智物种](<#未开智物种>)（pre_sapients） | 全体帝国 | **猎杀** `pre_sapients_eat`（含灭绝判定） | 没有智慧的动物完全算不上是我们帝国的一部分，但它们也许可以以另一种形式促进我们的发展…… 居住在我们殖民地上的未开智物种会被做成食物，它们的数量会慢慢减少。 |
+| ↳ [未开智物种](<#未开智物种>)（pre_sapients） | 全体帝国 | **灭绝** `pre_sapients_purge`（常规条件） | 一切权利源自理性。动物就只是动物，而挡着我们路的动物就是害虫。 生存在我们殖民地上的所有未开智物种都会被净化 |
+| [断连工蜂](<#断连工蜂>)（disconnected_drones） | 全体帝国 | **维持** `disconnected_drones_sustain`（含灭绝判定） | 尽管从集体意识中分离，这些工蜂还是维持了生存。 为断连工蜂解锁公民权类型 |
+| ↳ [断连工蜂](<#断连工蜂>)（disconnected_drones） | 全体帝国 | **灭绝** `disconnected_drones_purge`（常规条件） | 智慧生物的权利对这些没有理智的东西不成立。没有中央意识的控制，这些工蜂就是一群动物，而碍事的动物就该死。 所有生活在我们殖民地的工蜂将会被灭绝。 |
 | 残骸（debris） | 全体帝国 | **研究残骸** `research_debris`（常规条件） | 我们将从敌人舰船的残留物中研究敌人的科技。 |
 | ↳ 残骸（debris） | 全体帝国 | **打捞残骸** `scavenge_debris`（常规条件） | 我们将从敌人舰船的残留物中回收资源。 |
 
@@ -174,19 +174,19 @@ type: text/markdown
 | ↳ 难民（refugees） | 全体帝国 | **欢迎难民** `refugees_allowed`（常规条件） | 这些逃离暴君的死亡与迫害之手的人应当被迎入我国国境。 其它帝国的难民可能会来到我们的帝国 |
 | 人口控制（population_controls） | 全体帝国 | **禁止** `population_controls_not_allowed`（常规条件） | 繁殖与繁衍自己的物种是每一个公民所拥有的基本权益。 不能使用非自愿性的物种/行星人口控制 不能选择性增长/减少物种人口 |
 | ↳ 人口控制（population_controls） | 全体帝国 | **允许** `population_controls_allowed`（常规条件） | 难民吸引力 -10% |
-| 奴隶制（slavery） | 全体帝国 | **禁止** `slavery_not_allowed`（常规条件） | 奴隶市场价格 +100% |
-| ↳ 奴隶制（slavery） | 全体帝国 | **允许** `slavery_allowed`（常规条件） | 难民吸引力 -40% |
-| 净化（purge） | 全体帝国 | **禁止** `purge_not_allowed`（格式塔／含灭绝判定） | 净化将始终被视为一种残忍的行为。 无法进行净化 |
-| ↳ 净化（purge） | 全体帝国 | **仅限驱逐** `purge_displacement_only`（含灭绝判定） | 难民吸引力 -25% |
-| ↳ 净化（purge） | 全体帝国 | **允许** `purge_allowed`（格式塔） | 难民吸引力 -90% |
-| 全面战争行径（nomad_total_war） | 游牧 | **降服** `nomad_total_war_subject`（含灭绝判定） | 新征服的土地应由效忠于我们的附属国统治。 在全面战争中占领行星时自动生成附庸 |
-| ↳ 全面战争行径（nomad_total_war） | 游牧 | **驱逐** `nomad_total_war_displace`（含灭绝判定） | 外星生命理应继续存在，但我们附近的星球确实应当被腾空。 自动生成临时的附属国以负责将当地人口迁走，完成任务后他们将自动解散 |
-| ↳ 全面战争行径（nomad_total_war） | 游牧 | **净化** `nomad_total_war_purge`（格式塔／含灭绝判定） | 困于行星的生命是如此残缺，让我们将其从星系中彻底抹除。 自动生成临时的附属国以负责将当地人口净化，完成后他们将自行解散并移交积累的资源 |
-| 骑士职责（knightly_duties） | 起源:《毒圣骑士》 | **誓言试炼骑士** `questing_knights`（常规条件） | 科研船调查速度 +15%；异常现象发现机会 +5% |
-| ↳ 骑士职责（knightly_duties） | 起源:《毒圣骑士》 | **骑士指挥官** `military_knights`（定居） | 本土作战射速 +20%；舰船武器射速 +10%；陆军伤害 +10% |
-| ↳ 骑士职责（knightly_duties） | 起源:《毒圣骑士》 | **骑士指挥官** `military_knights_nomad`（游牧） | 舰船武器射速 +15%；陆军伤害 +10% |
-| ↳ 骑士职责（knightly_duties） | 起源:《毒圣骑士》 | **宫廷骑士** `diplomats_knights`（常规条件） | 外交权重 +10% |
-| ↳ 骑士职责（knightly_duties） | 起源:《毒圣骑士》 | **传令骑士** `herald_knights`（常规条件） | 法令花费 -15%；法令维护费 -15% |
+| [奴隶制](<#奴隶制>)（slavery） | 全体帝国 | **禁止** `slavery_not_allowed`（常规条件） | 奴隶市场价格 +100% |
+| ↳ [奴隶制](<#奴隶制>)（slavery） | 全体帝国 | **允许** `slavery_allowed`（常规条件） | 难民吸引力 -40% |
+| [净化](<#净化>)（purge） | 全体帝国 | **禁止** `purge_not_allowed`（格式塔／含灭绝判定） | 净化将始终被视为一种残忍的行为。 无法进行净化 |
+| ↳ [净化](<#净化>)（purge） | 全体帝国 | **仅限驱逐** `purge_displacement_only`（含灭绝判定） | 难民吸引力 -25% |
+| ↳ [净化](<#净化>)（purge） | 全体帝国 | **允许** `purge_allowed`（格式塔） | 难民吸引力 -90% |
+| 全面战争行径（nomad_total_war） | [游牧](<#游牧>) | **降服** `nomad_total_war_subject`（含灭绝判定） | 新征服的土地应由效忠于我们的附属国统治。 在全面战争中占领行星时自动生成附庸 |
+| ↳ 全面战争行径（nomad_total_war） | [游牧](<#游牧>) | **驱逐** `nomad_total_war_displace`（含灭绝判定） | 外星生命理应继续存在，但我们附近的星球确实应当被腾空。 自动生成临时的附属国以负责将当地人口迁走，完成任务后他们将自动解散 |
+| ↳ 全面战争行径（nomad_total_war） | [游牧](<#游牧>) | **净化** `nomad_total_war_purge`（格式塔／含灭绝判定） | 困于行星的生命是如此残缺，让我们将其从星系中彻底抹除。 自动生成临时的附属国以负责将当地人口净化，完成后他们将自行解散并移交积累的资源 |
+| 骑士职责（knightly_duties） | 起源:《[毒圣骑士](<#毒圣骑士>)》 | **誓言试炼骑士** `questing_knights`（常规条件） | 科研船调查速度 +15%；异常现象发现机会 +5% |
+| ↳ 骑士职责（knightly_duties） | 起源:《[毒圣骑士](<#毒圣骑士>)》 | **骑士指挥官** `military_knights`（定居） | 本土作战射速 +20%；舰船武器射速 +10%；陆军伤害 +10% |
+| ↳ 骑士职责（knightly_duties） | 起源:《[毒圣骑士](<#毒圣骑士>)》 | **骑士指挥官** `military_knights_nomad`（游牧） | 舰船武器射速 +15%；陆军伤害 +10% |
+| ↳ 骑士职责（knightly_duties） | 起源:《[毒圣骑士](<#毒圣骑士>)》 | **宫廷骑士** `diplomats_knights`（常规条件） | 外交权重 +10% |
+| ↳ 骑士职责（knightly_duties） | 起源:《[毒圣骑士](<#毒圣骑士>)》 | **传令骑士** `herald_knights`（常规条件） | 法令花费 -15%；法令维护费 -15% |
 | 工业化（relentless_industrialists_policy） | 全体帝国 | **全速前进** `relentless_industrialists_full_steam_ahead`（常规条件） | 我们的工业不应该受制于任何限制。 增加协同物流中心提供的产出增益。 |
 | ↳ 工业化（relentless_industrialists_policy） | 全体帝国 | **为了科学！** `relentless_industrialists_study`（常规条件） | 将一个星球辐射化，这个过程中有太多我们可以学习的知识。 允许我们将行星环境改造成为死寂星球。 减少协同物流中心造成的宜居性惩罚。 |
 | ↳ 工业化（relentless_industrialists_policy） | 全体帝国 | **清理** `relentless_industrialists_cleanup`（常规条件） | 我们应当采取措施，缓解我们在大自然身体上留下的伤痕。 拥有协同物流中心的行星不再随时间推移会被转化为死寂星球，但是该建筑现在会要消耗 凝聚力维护费。 |
@@ -195,12 +195,12 @@ type: text/markdown
 
 | 政策名称与脚本 ID | 适用范围 | 全部可选条款与前置限制 | 核心数值效果 |
 | --- | --- | --- | --- |
-| 舰队学说（fleet_doctrine） | 全体帝国 | **先锋学说** `spearhead_fleet_doctrine`（常规条件） | 自动化设计下的舰艇逼近至近乎贴身的距离，前锋发动近战攻击，主力则提供直接火力支援。 |
-| ↳ 舰队学说（fleet_doctrine） | 全体帝国 | **战列线学说** `battleline_fleet_doctrine`（常规条件） | 自动化设计的舰船组成战列线，以进行持续的中距离火力输出，是一种灵活的全能阵型。 |
-| ↳ 舰队学说（fleet_doctrine） | 全体帝国 | **弹幕学说** `barrage_fleet_doctrine`（常规条件） | 自动化设计的舰船在远处待命，以提供远程轰击，并由一层屏卫掩护射击线。 |
-| ↳ 舰队学说（fleet_doctrine） | 全体帝国 | **舰载机打击学说** `strike_wing_fleet_doctrine`（常规条件） | 自动化设计的舰船会以波次发射舰载机，并由屏卫舰守护舰艇编队。 |
-| ↳ 舰队学说（fleet_doctrine） | 全体帝国 | **伏击学说** `ambush_fleet_doctrine`（常规条件） | 自动化设计的舰船从隐蔽中突袭，以重型开场齐射开路，并由远程火力予以支援。 |
-| ↳ 舰队学说（fleet_doctrine） | 全体帝国 | **方阵学说** `phalanx_fleet_doctrine`（常规条件） | 自动化设计的舰船维持一道坚韧的防御屏障，由支援火力予以支撑，并在消耗战中占据优势。 |
+| [舰队学说](<#舰队学说>)（fleet_doctrine） | 全体帝国 | **先锋学说** `spearhead_fleet_doctrine`（常规条件） | 自动化设计下的舰艇逼近至近乎贴身的距离，前锋发动近战攻击，主力则提供直接火力支援。 |
+| ↳ [舰队学说](<#舰队学说>)（fleet_doctrine） | 全体帝国 | **战列线学说** `battleline_fleet_doctrine`（常规条件） | 自动化设计的舰船组成战列线，以进行持续的中距离火力输出，是一种灵活的全能阵型。 |
+| ↳ [舰队学说](<#舰队学说>)（fleet_doctrine） | 全体帝国 | **弹幕学说** `barrage_fleet_doctrine`（常规条件） | 自动化设计的舰船在远处待命，以提供远程轰击，并由一层屏卫掩护射击线。 |
+| ↳ [舰队学说](<#舰队学说>)（fleet_doctrine） | 全体帝国 | **舰载机打击学说** `strike_wing_fleet_doctrine`（常规条件） | 自动化设计的舰船会以波次发射舰载机，并由屏卫舰守护舰艇编队。 |
+| ↳ [舰队学说](<#舰队学说>)（fleet_doctrine） | 全体帝国 | **伏击学说** `ambush_fleet_doctrine`（常规条件） | 自动化设计的舰船从隐蔽中突袭，以重型开场齐射开路，并由远程火力予以支援。 |
+| ↳ [舰队学说](<#舰队学说>)（fleet_doctrine） | 全体帝国 | **方阵学说** `phalanx_fleet_doctrine`（常规条件） | 自动化设计的舰船维持一道坚韧的防御屏障，由支援火力予以支撑，并在消耗战中占据优势。 |
 | 武器偏好（舰队）（weapon_preference） | 全体帝国 | **能量武器** `weapon_preference_energy`（常规条件） | 自动舰船设计与武器研究计划会偏好能量武器。 |
 | ↳ 武器偏好（舰队） `weapon_preference` | 全体帝国 | **动能武器** `weapon_preference_kinetic`（常规条件） | 自动舰船设计与武器研究计划 会偏好动能武器。 |
 | ↳ 武器偏好（舰队） `weapon_preference` | 全体帝国 | **高爆武器** `weapon_preference_explosive`（常规条件） | 自动舰船设计与武器研究计划 会偏好高爆武器。 |
@@ -214,12 +214,12 @@ type: text/markdown
 | 防御偏好（恒星基地）（starbase_defense_preference） | 定居 | **护盾优先** `starbase_shields_preference`（常规条件） | 恒星基地会优先护盾生成器。 备注：恒星基地会避免在护盾无效化恒星系内装备护盾。 |
 | ↳ 防御偏好（恒星基地） `starbase_defense_preference` | 定居 | **均衡防御** `starbase_balanced_defenses`（常规条件） | 恒星基地会均分使用护盾与护甲。 注意：恒星基地会避免在护盾无效化恒星系内装备护盾。 |
 | ↳ 防御偏好（恒星基地） `starbase_defense_preference` | 定居 | **装甲优先** `starbase_armor_preference`（常规条件） | 恒星基地会优先装甲覆层。 |
-| 武器偏好（方舟）（arkship_weapon_preference） | 游牧 | **匹配舰队** `arkship_weapon_preference_fleet`（常规条件） | 方舟将遵循武器偏好（舰队）政策。 |
-| ↳ 武器偏好（方舟） `arkship_weapon_preference` | 游牧 | **能量武器** `arkship_weapon_preference_energy`（常规条件） | 方舟将偏向于点防御系统。 军事方舟将为其军事武备偏向于能量武器。 |
-| ↳ 武器偏好（方舟） `arkship_weapon_preference` | 游牧 | **动能武器** `arkship_weapon_preference_kinetic`（常规条件） | 方舟将倾向于防空炮台。 军事方舟将为其军事武备倾向于动能武器。 |
-| 防御偏好（驿站）（waystation_defense_preference） | 游牧 | **护盾优先级** `waystation_shields_preference`（常规条件） | 驿站会优先护盾生成器。 注意：驿站会避免在护盾无效化恒星系内装备护盾。 |
-| ↳ 防御偏好（驿站） `waystation_defense_preference` | 游牧 | **均衡防御** `waystation_balanced_defenses`（常规条件） | 驿站会均分使用护盾与护甲。 注意：驿站会避免在护盾无效化恒星系内装备护盾。 |
-| ↳ 防御偏好（驿站） `waystation_defense_preference` | 游牧 | **装甲优先** `waystation_armor_preference`（常规条件） | 驿站会优先装甲覆层。 |
+| 武器偏好（方舟）（arkship_weapon_preference） | [游牧](<#游牧>) | **匹配舰队** `arkship_weapon_preference_fleet`（常规条件） | 方舟将遵循武器偏好（舰队）政策。 |
+| ↳ 武器偏好（方舟） `arkship_weapon_preference` | [游牧](<#游牧>) | **能量武器** `arkship_weapon_preference_energy`（常规条件） | 方舟将偏向于点防御系统。 军事方舟将为其军事武备偏向于能量武器。 |
+| ↳ 武器偏好（方舟） `arkship_weapon_preference` | [游牧](<#游牧>) | **动能武器** `arkship_weapon_preference_kinetic`（常规条件） | 方舟将倾向于防空炮台。 军事方舟将为其军事武备倾向于动能武器。 |
+| 防御偏好（驿站）（waystation_defense_preference） | [游牧](<#游牧>) | **护盾优先级** `waystation_shields_preference`（常规条件） | 驿站会优先护盾生成器。 注意：驿站会避免在护盾无效化恒星系内装备护盾。 |
+| ↳ 防御偏好（驿站） `waystation_defense_preference` | [游牧](<#游牧>) | **均衡防御** `waystation_balanced_defenses`（常规条件） | 驿站会均分使用护盾与护甲。 注意：驿站会避免在护盾无效化恒星系内装备护盾。 |
+| ↳ 防御偏好（驿站） `waystation_defense_preference` | [游牧](<#游牧>) | **装甲优先** `waystation_armor_preference`（常规条件） | 驿站会优先装甲覆层。 |
 | 武器偏好（防御平台）（platform_weapon_preference） | 定居 | **能量武器** `platform_weapon_preference_energy`（常规条件） | 自动防御平台设计 会偏好能量武器。 |
 | ↳ 武器偏好（防御平台） `platform_weapon_preference` | 定居 | **动能武器** `platform_weapon_preference_kinetic`（常规条件） | 自动防御平台设计 会偏好动能武器。 |
 | ↳ 武器偏好（防御平台） `platform_weapon_preference` | 定居 | **爆炸性武器** `platform_weapon_preference_explosive`（常规条件） | 自动防御平台设计 会偏好高爆武器。 |
@@ -237,28 +237,28 @@ type: text/markdown
 
 | 政策名称与脚本 ID | 适用范围 | 全部可选条款与前置限制 | 核心数值效果 |
 | --- | --- | --- | --- |
-| 合成人格（synthetic_identities_policy） | 科技:《复制人格》 | **复制人格** `identity_copy`（常规条件） | 机械人口幸福度 -5% |
-| ↳ 合成人格（synthetic_identities_policy） | 科技:《复制人格》 | **人格融合** `identity_fusion`（常规条件） | 将两个或更多合成人的人格和记忆组合进一个机械躯体里能创造新的且有一定独立性的人格。 机械人口 组装花费：+10% 人格融合策略被应用于合成人组装过程中 |
-| ↳ 合成人格（synthetic_identities_policy） | 科技:《复制人格》 | **人格初始化** `identity_initialization`（常规条件） | 机械人口幸福度 +5%；机械和机械人口的岗位效率 +5% |
+| 合成人格（synthetic_identities_policy） | 科技:《[复制人格](<#复制人格>)》 | **复制人格** `identity_copy`（常规条件） | 机械人口幸福度 -5% |
+| ↳ 合成人格（synthetic_identities_policy） | 科技:《[复制人格](<#复制人格>)》 | **人格融合** `identity_fusion`（常规条件） | 将两个或更多合成人的人格和记忆组合进一个机械躯体里能创造新的且有一定独立性的人格。 机械人口 组装花费：+10% 人格融合策略被应用于合成人组装过程中 |
+| ↳ 合成人格（synthetic_identities_policy） | 科技:《[复制人格](<#复制人格>)》 | **人格初始化** `identity_initialization`（常规条件） | 机械人口幸福度 +5%；机械和机械人口的岗位效率 +5% |
 | 关注计算核心（computation_core_allocation） | 全体帝国 | **生产流程精简** `computation_core_production`（常规条件） | 利用空余的处理周期来精简生产流程。 效果： —每100机器人专家和人格设计师使冶金师和工匠的岗位效率提升+2.5% |
 | ↳ 关注计算核心（computation_core_allocation） | 全体帝国 | **稳定性分析** `computation_core_stability`（常规条件） | 调用资源来监视违规行为的社会信息流。 效果： —每100机器人专家和人格设计师使官僚的岗位效率提升+2.5% |
 | ↳ 关注计算核心（computation_core_allocation） | 全体帝国 | **研究处理** `computation_core_research`（常规条件） | 为性能密集型研究服务器分配额外的运算周期。 效果： —每100机器人专家和人格设计师使物理学家、生物学家、以及工程学家的岗位效率提升+2.5% |
-| 义体化标准（cyberization_standards） | 全体帝国 | **完全义体化** `cyberization_standards_full`（非格式塔） | 所有个体都应进行全套的义体植入体安装。 义体唯心主义领袖特质：义体人 义体唯心主义人口受到义体人口的岗位效率增益作用 |
-| ↳ 义体化标准（cyberization_standards） | 全体帝国 | **半义体化** `cyberization_standards_limited`（非格式塔） | 完全强化改造的反对者可以安装一套有限的义体植入体。 义体唯心主义领袖特质：半义体人 义体唯心主义人口不受义体人口的岗位效率增益作用 |
+| 义体化标准（cyberization_standards） | 全体帝国 | **完全义体化** `cyberization_standards_full`（非格式塔） | 所有个体都应进行全套的义体植入体安装。 义体唯心主义领袖特质：[义体人](<#义体人>) 义体唯心主义人口受到义体人口的岗位效率增益作用 |
+| ↳ 义体化标准（cyberization_standards） | 全体帝国 | **半义体化** `cyberization_standards_limited`（非格式塔） | 完全强化改造的反对者可以安装一套有限的义体植入体。 义体唯心主义领袖特质：[半义体人](<#半义体人>) 义体唯心主义人口不受义体人口的岗位效率增益作用 |
 | ↳ 义体化标准（cyberization_standards） | 全体帝国 | **完全义体化** `cyberization_standards_full_hive`（格式塔） | 淘汰那些拒绝向体内进行义体植入的无人机是为了提高效率而做出的牺牲。 义体工蜂得到义体人口的岗位效率的全部增益，但受到-5%人口增长速度。 |
 | ↳ 义体化标准（cyberization_standards） | 全体帝国 | **半义体化** `cyberization_standards_limited_hive`（格式塔） | 为缺陷工蜂安装有限的义体植入体，使其能够继续贡献力量。 义体工蜂的岗位效率：-5% |
 | 虚拟专注政策（virtuality_focus） | 全体帝国 | **虚拟研究专注** `virtuality_research_focus`（常规条件） | 岗位产出的物理学研究 +80%；岗位产出的社会学研究 +80%；岗位产出的工程学研究 +80%；岗位凝聚力产出 -50%；领袖经验获取 -50%；有效内阁官员技能 -1 |
 | ↳ 虚拟专注政策（virtuality_focus） | 全体帝国 | **虚拟凝聚专注** `virtuality_unity_focus`（常规条件） | 岗位凝聚力产出 +80%；岗位产出的物理学研究 -50%；岗位产出的社会学研究 -50%；岗位产出的工程学研究 -50%；领袖经验获取 -50%；有效内阁官员技能 -1 |
 | ↳ 虚拟专注政策（virtuality_focus） | 全体帝国 | **虚拟领袖专注** `virtuality_leader_focus`（常规条件） | 领袖经验获取 +25%；内阁议程速度 +25%；有效内阁官员技能 +2；岗位产出的物理学研究 -50%；岗位产出的社会学研究 -50%；岗位产出的工程学研究 -50%；岗位凝聚力产出 -50% |
-| 代谢调控（metabolic_regulation） | 全体帝国 | **无调控** `no_metabolic_regulation`（常规条件） | 我们不应当调控太空兽群的自然代谢。 |
-| ↳ 代谢调控（metabolic_regulation） | 全体帝国 | **营养配给** `nutrient_rationing`（常规条件） | 太空兽群维护费 -30% |
-| ↳ 代谢调控（metabolic_regulation） | 全体帝国 | **繁育加速剂** `growth_accelerant`（常规条件） | 太空兽群成长速度 +50%；太空兽群维护费 +30% |
+| [代谢调控](<#代谢调控>)（metabolic_regulation） | 全体帝国 | **无调控** `no_metabolic_regulation`（常规条件） | 我们不应当调控太空兽群的自然代谢。 |
+| ↳ [代谢调控](<#代谢调控>)（metabolic_regulation） | 全体帝国 | **营养配给** `nutrient_rationing`（常规条件） | 太空兽群维护费 -30% |
+| ↳ [代谢调控](<#代谢调控>)（metabolic_regulation） | 全体帝国 | **繁育加速剂** `growth_accelerant`（常规条件） | 太空兽群成长速度 +50%；太空兽群维护费 +30% |
 | 太空兽群繁育（space_fauna_growth） | 全体帝国 | **受控** `controlled_space_fauna_growth`（常规条件） | 太空兽群不会增长超过海军容量。 |
 | ↳ 太空兽群繁育（space_fauna_growth） | 全体帝国 | **过度** `excessive_space_fauna_growth`（常规条件） | 太空兽群可以增长超过海军容量。 |
-| 展览重点（exhibition_focus） | 全体帝国 | **着重美学大观** `aesthetic_wonders_focus`（常规条件） | 美学大观标本产出 +50%；异星奇景标本产出 -25%；星海往事标本产出 -25% |
-| ↳ 展览重点（exhibition_focus） | 全体帝国 | **着重星海往事** `galactic_history_focus`（常规条件） | 星海往事标本产出 +50%；异星奇景标本产出 -25%；美学大观标本产出 -25% |
-| ↳ 展览重点（exhibition_focus） | 全体帝国 | **着重异星奇景** `xenogeology_focus`（常规条件） | 异星奇景标本产出 +50%；美学大观标本产出 -25%；星海往事标本产出 -25% |
-| ↳ 展览重点（exhibition_focus） | 全体帝国 | **雨露均沾** `no_focus`（常规条件） | 我们不会强调任一种类的标本。 |
+| [展览重点](<#展览重点>)（exhibition_focus） | 全体帝国 | **着重美学大观** `aesthetic_wonders_focus`（常规条件） | 美学大观标本产出 +50%；异星奇景标本产出 -25%；星海往事标本产出 -25% |
+| ↳ [展览重点](<#展览重点>)（exhibition_focus） | 全体帝国 | **着重星海往事** `galactic_history_focus`（常规条件） | 星海往事标本产出 +50%；异星奇景标本产出 -25%；美学大观标本产出 -25% |
+| ↳ [展览重点](<#展览重点>)（exhibition_focus） | 全体帝国 | **着重异星奇景** `xenogeology_focus`（常规条件） | 异星奇景标本产出 +50%；美学大观标本产出 -25%；星海往事标本产出 -25% |
+| ↳ [展览重点](<#展览重点>)（exhibition_focus） | 全体帝国 | **雨露均沾** `no_focus`（常规条件） | 我们不会强调任一种类的标本。 |
 | 克隆体保险（replicatory_association_insurance） | 全体帝国 | **星际保险** `replicatory_association_insurance_stellar`（常规条件） | 领袖每技能等级的能量币维护费：+2 领袖备用克隆体的劣化将会减少 |
 | ↳ 克隆体保险（replicatory_association_insurance） | 全体帝国 | **铂金保险** `replicatory_association_insurance_platinium`（常规条件） | 领袖内阁官员每技能等级的能量币维护费：+2 内阁官员备用克隆体的劣化将会减少 |
 | ↳ 克隆体保险（replicatory_association_insurance） | 全体帝国 | **基本保险** `replicatory_association_insurance_basic`（常规条件） | 领袖统治者每技能等级的能量币维护费：+2 帝国统治者的备用克隆体遭到了劣化 |
@@ -276,101 +276,101 @@ type: text/markdown
 | ↳ 灵能唱诗（psionic_choir） | 全体帝国 | **奢靡之歌** `song_of_luxury`（非格式塔） | 岗位消费品产出 +25%；与欲望之器每月调和度 +1 |
 | ↳ 灵能唱诗（psionic_choir） | 全体帝国 | **奢靡之歌** `song_of_luxury_gestalt`（格式塔） | 每月 贸易 +25%；与欲望之器每月调和度 +1 |
 | ↳ 灵能唱诗（psionic_choir） | 全体帝国 | **全知颂歌** `song_of_knowing`（常规条件） | 岗位产出的物理学研究 +15%；岗位产出的社会学研究 +15%；岗位产出的工程学研究 +15%；研究员维护费 +15%；与虚空低语者每月调和度 +1 |
-| 灵能压制（psionic_suppression_policy） | 全体帝国 | **拆解** `psionic_suppression_dismantle`（常规条件） | 压制灵能光环的装置将被自动拆解。 |
+| [灵能压制](<#灵能压制>)（psionic_suppression_policy） | 全体帝国 | **拆解** `psionic_suppression_dismantle`（常规条件） | 压制灵能光环的装置将被自动拆解。 |
 
 #### 1.4 DLC 专属政策（机械时代／博物天枢／创生纪元／虚境／游牧／意志之力，15 组）（续表 2：第 41–51 项／共 51 项）
 
 | 政策名称与脚本 ID | 适用范围 | 全部可选条款与前置限制 | 核心数值效果 |
 | --- | --- | --- | --- |
-| ↳ 灵能压制（psionic_suppression_policy） | 全体帝国 | **允许** `psionic_suppression_allow`（常规条件） | 压制灵能光环的装置将保留在原位。 |
+| ↳ [灵能压制](<#灵能压制>)（psionic_suppression_policy） | 全体帝国 | **允许** `psionic_suppression_allow`（常规条件） | 压制灵能光环的装置将保留在原位。 |
 | 游牧边境政策（nomad_border_policy） | 定居 | **合法** `nomad_border_policy_open`（常规条件） | 我们欢迎游牧者在我们的星系中自由穿行，这正符合他们民族的习俗。 |
 | ↳ 游牧边境政策（nomad_border_policy） | 定居 | **非法** `nomad_border_policy_closed`（常规条件） | 游牧民族对我方主权领土的侵犯将导致外交后果。 |
 | 游牧威慑（nomad_deterrence） | 定居 | **不造成伤害** `nomad_deterrence_do_no_harm`（含灭绝判定） | 我们放过了那艘失去行动能力的方舟舰，未对其船员或舰体造成任何损伤。这一仁慈之举并未让我们付出任何代价，反而有可能为我们赢得善意。 |
 | ↳ 游牧威慑（nomad_deterrence） | 定居 | **征召人口** `nomad_deterrence_relocate_pops`（常规条件） | 方舟舰四分之一的人口已从残骸中被带出，并重新安置于我们的首都，在我们的统治下生活与劳作。 |
 | ↳ 游牧威慑（nomad_deterrence） | 定居 | **处决人口** `nomad_deterrence_purge_pops`（含灭绝判定） | 方舟舰上四分之一的人口在残骸中被处决，以此向那些胆敢漂入我方星域的外来者发出警告。 |
 | ↳ 游牧威慑（nomad_deterrence） | 定居 | **拆解回收** `nomad_deterrence_strip_districts`（常规条件） | 一艘瘫痪方舟舰四分之一的区划被拆解并拖回我方船坞，回收为原始合金。 |
-| 意识形态影响（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **理想巡礼** `ideological_leverage_triumph`（非格式塔） | 我们的民众所给予的，我们回馈于他们。 在意识形态强度达到最大值时，每个人口中超过30%奉行我们意识形态的殖民地都将获得理念游行，持续3年。 意识形态强度：-250 |
-| ↳ 意识形态影响（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **理想共振** `ideological_leverage_resonation`（格式塔） | 过剩的信念将传播至网络的每一条渠道。 在意识形态强度达到最大值时，我们所有殖民地都将获得理想共振，持续3年。 意识形态强度：-250 |
-| ↳ 意识形态影响（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **兑现人情** `ideological_leverage_obligations`（常规条件） | 我们在信众中的声望被用于对外施压，而非在家消耗。 在意识形态强度达到最大值时，每个已采纳我们意识形态的帝国都会给予我们1 人情。 意识形态强度：-250 |
-| ↳ 意识形态影响（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **保留影响力** `ideological_leverage_preserve`（常规条件） | 我们的意识形态保持在最大意识形态强度，而星系自会得出自己的结论。 |
+| [意识形态影响](<#意识形态影响>)（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **理想巡礼** `ideological_leverage_triumph`（非格式塔） | 我们的民众所给予的，我们回馈于他们。 在意识形态强度达到最大值时，每个人口中超过30%奉行我们意识形态的殖民地都将获得理念游行，持续3年。 意识形态强度：-250 |
+| ↳ [意识形态影响](<#意识形态影响>)（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **理想共振** `ideological_leverage_resonation`（格式塔） | 过剩的信念将传播至网络的每一条渠道。 在意识形态强度达到最大值时，我们所有殖民地都将获得理想共振，持续3年。 意识形态强度：-250 |
+| ↳ [意识形态影响](<#意识形态影响>)（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **兑现人情** `ideological_leverage_obligations`（常规条件） | 我们在信众中的声望被用于对外施压，而非在家消耗。 在意识形态强度达到最大值时，每个已采纳我们意识形态的帝国都会给予我们1 人情。 意识形态强度：-250 |
+| ↳ [意识形态影响](<#意识形态影响>)（ideological_leverage） | 全体帝国（格式塔需≥750意识形态强度解锁） | **保留影响力** `ideological_leverage_preserve`（常规条件） | 我们的意识形态保持在最大意识形态强度，而星系自会得出自己的结论。 |
 
 ### 二、全 183 项帝国法令完整图鉴（造价、月维护与帝国规模折算）
 
 #### 2.1 法令经费（Edict Fund）与帝国规模折算公式
-- **规模乘算公式**：绝大多数常驻凝聚力法令与稀有资源补贴的启用/月维护均乘以 `edict_size_effect = 1 + 0.01 × max(0, 帝国规模 - 100)`（即[帝国规模](<#10 · 底层演算法与全数值公式手册>)超出 `100` 后，每 `1` 点规模增加 **`+1%`** 凝聚力费用，无上限封顶）。
-- **经费与减费优先级**：帝国法令经费先全额抵扣凝聚力法令的月维护，超出部分才从国库凝聚力扣除。减费叠乘核心：`寡头监管`政体（启用 `-75%`／维护 `-20%`）、`狂热唯心`（`-20%`）、`暗箱操作`国策（`-20%`）、《帝国崇拜》/《行政效率》各 `+100` 法令经费；稀有资源战争补贴不吃法令经费，直接扣对应战略资源。
+- **规模乘算公式**：绝大多数常驻凝聚力法令与稀有资源补贴的启用/月维护均乘以 `edict_size_effect = 1 + 0.01 × max(0, 帝国规模 - 100)`（即[帝国规模](<#帝国规模>)超出 `100` 后，每 `1` 点规模增加 **`+1%`** 凝聚力费用，无上限封顶）。
+- **经费与减费优先级**：帝国法令经费先全额抵扣凝聚力法令的月维护，超出部分才从国库凝聚力扣除。减费叠乘核心：`寡头监管`政体（启用 `-75%`／维护 `-20%`）、`狂热唯心`（`-20%`）、`暗箱操作`国策（`-20%`）、《帝国崇拜》/《[行政效率](<#行政效率>)》各 `+100` 法令经费；稀有资源战争补贴不吃法令经费，直接扣对应战略资源。
 
 #### 2.2 基础凝聚力／资源／内阁与时代法令（65 项）
 
 | 法令名称与脚本 ID | 耗时与费用／帝国规模折算 | 精确修正效果 | 前置科技与 DLC／条件 |
 | --- | --- | --- | --- |
-| 撤离协议（evacuation_protocols） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 殖民地发展速度 +100%；强制迁移花费 -50% | 定居／起源:《末日将临》 |
+| 撤离协议（evacuation_protocols） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 殖民地发展速度 +100%；强制迁移花费 -50% | 定居／起源:《[末日将临](<#末日将临>)》 |
 | 加强边境防御（fortify_the_border） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 恒星基地升级速度 +50%；恒星基地上限 +2 | 定居 |
-| 营养充足（nutritional_plenitude） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +10%；生物人口幸福度 +5%；石质类人口幸福度 +5%；人口食物消耗 +25%；人口矿物消耗 +25%；人口合金维护费 +25% | 科技:《转基因作物》 · 个体帝国 |
-| 营养充足（nutritional_plenitude_hive） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +10%；人口食物消耗 +25%；人口矿物消耗 +25%；人口合金维护费 +25% | 科技:《转基因作物》 · 蜂巢 |
-| 扩大繁育计划（expanded_breeding_program_servitor） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +10%；生物人口幸福度 +5%；石质类人口幸福度 +5%；人口食物消耗 +25%；人口矿物消耗 +25%；人口合金维护费 +25% | 科技:《转基因作物》 |
-| 舰队霸权（fleet_supremacy） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 舰船初始经验 +100；舰船建造速度 +10%；舰队实力产生的外交权重 +10% | 科技:《学说：太空战斗》 |
-| 外交津贴（diplomatic_grants） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 特使数量 +1；外交权重 +10% | 开局可用 |
-| 加强监视（enhanced_surveillance） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 星球稳定度 +5；加密 +1；人口幸福度 -10%；威权主义思潮吸引 +25% | 个体帝国 |
-| 谍报局（bureau_of_espionage） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 特使数量 +1；破译 +2；基础情报等级 +10；最大渗透等级 +10 | 科技:《量子骇客》 · 个体帝国 |
-| 观测本能（observation_instinct） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 特使数量 +1；破译 +2；基础情报等级 +10；最大渗透等级 +10 | 科技:《量子骇客》 · 蜂巢 |
-| 隐秘分析算法（covert_analysis_algorithm） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 特使数量 +1；破译 +2；基础情报等级 +10；最大渗透等级 +10 | 科技:《量子骇客》 · 机械智能 |
-| 跟踪植入体（tracking_implants） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 加密 +1；人口幸福度 -10%；星球犯罪度 -10；威权主义思潮吸引 +25% | 科技:《追踪植入体》 · 个体帝国 |
-| 思想钢印（thought_enforcement） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 加密 +1；人口幸福度 -10%；主流思潮吸引力 +25% | 科技:《思想钢印》 · 个体帝国 |
-| 思想预判（thought_enforcement_gestalt） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 加密 +1；星球稳定度 +5；岗位所需的维护费 -10% | 科技:《思想钢印》 · 《虚境之影》 · 格式塔 |
-| 延长轮换（extended_shifts） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 劳工岗位效率 +10%；奴隶的岗位效率 +10%；劳工幸福度 -15%；奴隶幸福度 -15% | 开局可用 |
-| 突触强化（synaptic_reinforcement） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 维护子个体基础贸易额产出 +1 | 科技:《簇状突触》 · 蜂巢 |
-| 工业维护（industrial_maintenance） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 维护子个体基础贸易额产出 +1 | 机械智能 |
-| 子个体超负载（drone_overdrive） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 低级子个体的岗位效率 +10%；人口舒适度使用 +15% | 格式塔 |
-| 共生体过载（drone_overdrive_wilderness） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 低级子个体的岗位效率 +10%；人口舒适度使用 +15% | 生体荒野 |
-| 电量补贴（capacity_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 技工岗位效率加成 +20%；技工贸易额维护 +0.5 | 科技:《全球能源管理》 |
-| 电量补贴（capacity_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 技工产出 +20%；技工贸易额维护 +0.5 | 科技:《全球能源管理》 · 生体荒野 |
-| 采矿补贴（mining_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 矿工岗位效率加成 +20%；矿工贸易额维护 +0.5 | 科技:《矿物提纯》 · 定居 |
-| 采矿补贴（mining_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 矿工产出 +20%；矿工贸易额维护 +0.5 | 科技:《矿物提纯》 · 生体荒野 |
-| 采矿补贴（mining_subsidies_nomadic） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 宇航采收工的岗位效率 +20%；每100人口消耗的宇航采收工 +0.5 | 科技:《矿物提纯》 · 游牧 |
-| 农业补贴（farming_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 农夫岗位效率加成 +20%；农夫贸易额维护 +0.5 | 科技:《食品加工》 |
-| 农业补贴（farming_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 农夫产出 +20%；农夫贸易额维护 +0.5 | 科技:《食品加工》 · 生体荒野 |
-| 工业补贴（industrial_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 工匠岗位效率加成 +10%；工匠贸易额维护 +1 | 科技:《全球生产策略》 |
-| 冶金补贴（forge_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 冶金工岗位效率加成 +10%；冶金工贸易额维护 +1 | 科技:《全球生产策略》 |
-| 冶金补贴（forge_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 冶金工产出 +10%；冶金工贸易额维护 +1 | 科技:《全球生产策略》 · 生体荒野 |
-| 研究补贴（research_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 研究岗位的岗位效率 +10%；物理学家贸易额维护 +1；生物学家贸易额维护 +1；工程师贸易额维护 +1 | 开局可用 |
-| 研究补贴（research_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 研究员产出 +10%；物理学家贸易额维护 +1；生物学家贸易额维护 +1；工程师贸易额维护 +1 | 生体荒野 |
+| [营养充足](<#营养充足>)（nutritional_plenitude） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +10%；生物人口幸福度 +5%；石质类人口幸福度 +5%；人口食物消耗 +25%；人口矿物消耗 +25%；人口合金维护费 +25% | 科技:《[转基因作物](<#转基因作物>)》 · 个体帝国 |
+| [营养充足](<#营养充足>)（nutritional_plenitude_hive） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +10%；人口食物消耗 +25%；人口矿物消耗 +25%；人口合金维护费 +25% | 科技:《[转基因作物](<#转基因作物>)》 · 蜂巢 |
+| [扩大繁育计划](<#扩大繁育计划>)（expanded_breeding_program_servitor） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +10%；生物人口幸福度 +5%；石质类人口幸福度 +5%；人口食物消耗 +25%；人口矿物消耗 +25%；人口合金维护费 +25% | 科技:《[转基因作物](<#转基因作物>)》 |
+| [舰队霸权](<#舰队霸权>)（fleet_supremacy） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 舰船初始经验 +100；舰船建造速度 +10%；舰队实力产生的外交权重 +10% | 科技:《[学说：太空战斗](<#学说：太空战斗>)》 |
+| [外交津贴](<#外交津贴>)（diplomatic_grants） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 特使数量 +1；外交权重 +10% | 开局可用 |
+| [加强监视](<#加强监视>)（enhanced_surveillance） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 星球稳定度 +5；加密 +1；人口幸福度 -10%；威权主义思潮吸引 +25% | 个体帝国 |
+| [谍报局](<#谍报局>)（bureau_of_espionage） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 特使数量 +1；破译 +2；基础情报等级 +10；最大渗透等级 +10 | 科技:《[量子骇客](<#量子骇客>)》 · 个体帝国 |
+| [观测本能](<#观测本能>)（observation_instinct） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 特使数量 +1；破译 +2；基础情报等级 +10；最大渗透等级 +10 | 科技:《[量子骇客](<#量子骇客>)》 · 蜂巢 |
+| [隐秘分析算法](<#隐秘分析算法>)（covert_analysis_algorithm） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 特使数量 +1；破译 +2；基础情报等级 +10；最大渗透等级 +10 | 科技:《[量子骇客](<#量子骇客>)》 · 机械智能 |
+| [跟踪植入体](<#跟踪植入体>)（tracking_implants） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 加密 +1；人口幸福度 -10%；星球犯罪度 -10；威权主义思潮吸引 +25% | 科技:《[追踪植入体](<#追踪植入体>)》 · 个体帝国 |
+| [思想钢印](<#思想钢印>)（thought_enforcement） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 加密 +1；人口幸福度 -10%；主流思潮吸引力 +25% | 科技:《[思想钢印](<#思想钢印>)》 · 个体帝国 |
+| [思想预判](<#思想预判>)（thought_enforcement_gestalt） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 加密 +1；星球稳定度 +5；岗位所需的维护费 -10% | 科技:《[思想钢印](<#思想钢印>)》 · 《[虚境之影](<#虚境之影>)》 · 格式塔 |
+| [延长轮换](<#延长轮换>)（extended_shifts） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 劳工岗位效率 +10%；奴隶的岗位效率 +10%；劳工幸福度 -15%；奴隶幸福度 -15% | 开局可用 |
+| [突触强化](<#突触强化>)（synaptic_reinforcement） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 维护子个体基础贸易额产出 +1 | 科技:《[簇状突触](<#簇状突触>)》 · 蜂巢 |
+| [工业维护](<#工业维护>)（industrial_maintenance） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 维护子个体基础贸易额产出 +1 | [机械智能](<#机械智能>) |
+| [子个体超负载](<#子个体超负载>)（drone_overdrive） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 低级子个体的岗位效率 +10%；人口舒适度使用 +15% | 格式塔 |
+| [共生体过载](<#共生体过载>)（drone_overdrive_wilderness） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 低级子个体的岗位效率 +10%；人口舒适度使用 +15% | [生体荒野](<#生体荒野>) |
+| [电量补贴](<#电量补贴>)（capacity_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 技工岗位效率加成 +20%；技工贸易额维护 +0.5 | 科技:《[全球能源管理](<#全球能源管理>)》 |
+| [电量补贴](<#电量补贴>)（capacity_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 技工产出 +20%；技工贸易额维护 +0.5 | 科技:《[全球能源管理](<#全球能源管理>)》 · 生体荒野 |
+| [采矿补贴](<#采矿补贴>)（mining_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 矿工岗位效率加成 +20%；矿工贸易额维护 +0.5 | 科技:《[矿物提纯](<#矿物提纯>)》 · 定居 |
+| [采矿补贴](<#采矿补贴>)（mining_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 矿工产出 +20%；矿工贸易额维护 +0.5 | 科技:《[矿物提纯](<#矿物提纯>)》 · 生体荒野 |
+| [采矿补贴](<#采矿补贴>)（mining_subsidies_nomadic） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 宇航采收工的岗位效率 +20%；每100人口消耗的宇航采收工 +0.5 | 科技:《[矿物提纯](<#矿物提纯>)》 · 游牧 |
+| [农业补贴](<#农业补贴>)（farming_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 农夫岗位效率加成 +20%；农夫贸易额维护 +0.5 | 科技:《[食品加工](<#食品加工>)》 |
+| [农业补贴](<#农业补贴>)（farming_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 农夫产出 +20%；农夫贸易额维护 +0.5 | 科技:《[食品加工](<#食品加工>)》 · 生体荒野 |
+| 工业补贴（industrial_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 工匠岗位效率加成 +10%；工匠贸易额维护 +1 | 科技:《[全球生产策略](<#全球生产策略>)》 |
+| 冶金补贴（forge_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 冶金工岗位效率加成 +10%；冶金工贸易额维护 +1 | 科技:《[全球生产策略](<#全球生产策略>)》 |
+| 冶金补贴（forge_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 冶金工产出 +10%；冶金工贸易额维护 +1 | 科技:《[全球生产策略](<#全球生产策略>)》 · 生体荒野 |
+| [研究补贴](<#研究补贴>)（research_subsidies） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 研究岗位的岗位效率 +10%；物理学家贸易额维护 +1；生物学家贸易额维护 +1；工程师贸易额维护 +1 | 开局可用 |
+| [研究补贴](<#研究补贴>)（research_subsidies_wilderness） | 常驻 · 启用:凝聚力 30；维护:凝聚力 30/月（受规模系数加成） | 研究员产出 +10%；物理学家贸易额维护 +1；生物学家贸易额维护 +1；工程师贸易额维护 +1 | [生体荒野](<#生体荒野>) |
 | 敬奉圣人（veneration_of_saints） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 行政官岗位效率 +5%；唯心主义思潮吸引 +25% | 开局可用 |
 | 和平节日（peace_festivals） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 人口幸福度 +5%；和平主义思潮吸引 +25% | 开局可用 |
 | 信息过滤（information_quarantine） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 星球稳定度 +5；主流思潮吸引力 +25%；意识形态抵抗 +10% | 开局可用 |
 | 鼓励政治思想（encourage_free_thought） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 人口思潮转变速度 +100% | 开局可用 |
-| 制作星图（map_the_stars） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 科研船调查速度 +25%；异常现象发现机会 +10%；舰船超空间航道探测范围 +1 | 开局可用 |
+| [制作星图](<#制作星图>)（map_the_stars） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 科研船调查速度 +25%；异常现象发现机会 +10%；舰船超空间航道探测范围 +1 | 开局可用 |
 | 机遇之地（land_of_opportunity） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 自动强制迁移目标概率 +50%；主流思潮吸引力 +20% | 定居 |
 | 自我升华（greater_than_ourselves） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 自动重新安置几率 +200% | 定居 |
-| 中继器联网（relay_network_dummy） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 中继网道可以用来服务我们的殖民地。 | 科技:《超空间中继器》 |
-| 网道主导（relay_network_stability） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 超空间中继器的异星天然气维护费 +0.1 | 科技:《星河官僚制》 · 《四海皆臣》 · 定居／科技:《超空间中继器》 |
+| [中继器联网](<#中继器联网>)（relay_network_dummy） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 中继网道可以用来服务我们的殖民地。 | 科技:《[超空间中继器](<#超空间中继器>)》 |
+| [网道主导](<#网道主导>)（relay_network_stability） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 超空间中继器的异星天然气维护费 +0.1 | 科技:《[星河官僚制](<#星河官僚制>)》 · 《[四海皆臣](<#四海皆臣>)》 · 定居／科技:《[超空间中继器](<#超空间中继器>)》 |
 
 #### 2.2 基础凝聚力／资源／内阁与时代法令（65 项）（续表 2：第 41–65 项／共 65 项）
 
 | 法令名称与脚本 ID | 耗时与费用／帝国规模折算 | 精确修正效果 | 前置科技与 DLC／条件 |
 | --- | --- | --- | --- |
-| 网道迁移（relay_network_movement） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 易爆微粒超空间中继器的维护费 +0.1 | 科技:《超空间滑流》 · 《四海皆臣》 · 定居／科技:《超空间中继器》 |
-| 网道娱乐（relay_network_amenities） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 超空间中继器的稀有水晶维护费 +0.1 | 科技:《人工道德规范》 · 《四海皆臣》 · 个体帝国／定居／科技:《超空间中继器》 |
-| 网道娱乐（relay_network_amenities_gestalt） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 超空间中继器的稀有水晶维护费 +0.1 | 科技:《齐心协力》 · 《四海皆臣》 · 格式塔／定居／科技:《超空间中继器》 |
-| 泽珞添加剂（zro_crystal） | 常驻 · 启用:凝聚力 10+泽珞 0.2；维护:凝聚力 10/月+泽珞 0.2/月（固定费用） | 领袖经验获取 +10%；领袖寿命 +30 | 开局可用 |
-| 泽珞添加剂（zro_crystal_machine） | 常驻 · 启用:凝聚力 10+泽珞 0.2；维护:凝聚力 10/月+泽珞 0.2/月（固定费用） | 领袖经验获取 +10%；领袖寿命 +30 | 机械智能 |
-| 不问后果（damn_the_consequences） | 常驻 · 启用:凝聚力 1；维护:凝聚力 1/月（固定费用） | 人口维护费 +100% | 起源:《强夺天工》 |
+| [网道迁移](<#网道迁移>)（relay_network_movement） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 易爆微粒超空间中继器的维护费 +0.1 | 科技:《[超空间滑流](<#超空间滑流>)》 · 《[四海皆臣](<#四海皆臣>)》 · 定居／科技:《[超空间中继器](<#超空间中继器>)》 |
+| [网道娱乐](<#网道娱乐>)（relay_network_amenities） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 超空间中继器的稀有水晶维护费 +0.1 | 科技:《[人工道德规范](<#人工道德规范>)》 · 《[四海皆臣](<#四海皆臣>)》 · 个体帝国／定居／科技:《[超空间中继器](<#超空间中继器>)》 |
+| [网道娱乐](<#网道娱乐>)（relay_network_amenities_gestalt） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 超空间中继器的稀有水晶维护费 +0.1 | 科技:《[齐心协力](<#齐心协力>)》 · 《[四海皆臣](<#四海皆臣>)》 · 格式塔／定居／科技:《[超空间中继器](<#超空间中继器>)》 |
+| [泽珞添加剂](<#泽珞添加剂>)（zro_crystal） | 常驻 · 启用:凝聚力 10+泽珞 0.2；维护:凝聚力 10/月+泽珞 0.2/月（固定费用） | 领袖经验获取 +10%；领袖寿命 +30 | 开局可用 |
+| [泽珞添加剂](<#泽珞添加剂>)（zro_crystal_machine） | 常驻 · 启用:凝聚力 10+泽珞 0.2；维护:凝聚力 10/月+泽珞 0.2/月（固定费用） | 领袖经验获取 +10%；领袖寿命 +30 | [机械智能](<#机械智能>) |
+| [不问后果](<#不问后果>)（damn_the_consequences） | 常驻 · 启用:凝聚力 1；维护:凝聚力 1/月（固定费用） | 人口维护费 +100% | 起源:《[强夺天工](<#强夺天工>)》 |
 | 暗影矩阵（shadow_matrix） | 常驻 · 启用:暗物质 1；维护:暗物质 1/月（受规模系数加成） | 加密 +1；破译 +1；最大渗透等级 +10 | 开局可用 |
-| 黑曜石之纱（obsidian_veil） | 常驻 · 启用:暗物质 2；维护:暗物质 2/月（受规模系数加成） | 隐形强度 +1；探测强度 +1 | 科技:《基础隐形场》 · 《首次接触》 |
+| [黑曜石之纱](<#黑曜石之纱>)（obsidian_veil） | 常驻 · 启用:暗物质 2；维护:暗物质 2/月（受规模系数加成） | 隐形强度 +1；探测强度 +1 | 科技:《[基础隐形场](<#基础隐形场>)》 · 《[首次接触](<#首次接触>)》 |
 | 暗物质锻造（dark_matter_forging） | 常驻 · 启用:暗物质 3；维护:暗物质 3/月（受规模系数加成） | 每月合金 +5% | 开局可用 |
 | 暗物质拆解（dark_matter_unravelling） | 常驻 · 启用:暗物质 4；维护:暗物质 4/月（受规模系数加成） | 每月能量币 +10% | 开局可用 |
 | 重子洞见（baryonic_insight） | 常驻 · 启用:暗物质 1；维护:暗物质 1/月（受规模系数加成） | 每月物理学研究 +10% | 开局可用 |
-| 自发析晶（spontaneous_crystallization） | 常驻 · 启用:月矿物总收入 1%；维护:月矿物总收入 1%/月（受规模系数加成） | 通过向新收获的岩石施加特定的催化剂组合，我们有一定概率可以产生更有价值的晶体结构。 | 开局可用 |
+| [自发析晶](<#自发析晶>)（spontaneous_crystallization） | 常驻 · 启用:月矿物总收入 1%；维护:月矿物总收入 1%/月（受规模系数加成） | 通过向新收获的岩石施加特定的催化剂组合，我们有一定概率可以产生更有价值的晶体结构。 | 开局可用 |
 | 内圣之法（inner_focus） | 常驻 · 启用:影响力 3；维护:影响力 3/月（固定费用） | 帝国凝聚力产出 +10% | 开局可用 |
-| 星界隐形（astral_cloaking） | 常驻 · 启用:星界丝缕 5；维护:星界丝缕 5/月（受规模系数加成） | 隐形强度 +1 | 开局可用 |
+| [星界隐形](<#星界隐形>)（astral_cloaking） | 常驻 · 启用:星界丝缕 5；维护:星界丝缕 5/月（受规模系数加成） | 隐形强度 +1 | 开局可用 |
 | 星界织合（astral_binding） | 常驻 · 启用:星界丝缕 25；维护:星界丝缕 25/月（受规模系数加成） | 岗位效率 +5% | 开局可用 |
 | 星界盾护（astral_shielding） | 常驻 · 启用:星界丝缕 10；维护:星界丝缕 10/月（受规模系数加成） | 舰船护盾值 +10%；护盾硬化 +25% | 开局可用 |
 | 维度巡展（dimensional_artificing） | 常驻 · 启用:星界丝缕 10；维护:星界丝缕 10/月（受规模系数加成） | 将一件具有重要文化意义的物品通过其他维度进行展示，在特定的条件下是可行的。但这一行为会不会在其他位面被注意到我们不得而知。 | 《远古遗珍》 |
-| 分布式研究（decentralized_research） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 研究岗位的岗位效率 -10%；研究站产出的资源 +100% | 《博物天枢》 · 定居 |
-| 分布式研究（decentralized_research_nomad） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 研究员产出 -5%；收集效率 +100%；收集效率 +100%；收集效率 +100% | 《博物天枢》 · 游牧 |
-| 风暴吸引场（storm_attraction_field） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 风暴吸引影响力 +0.15 | 科技:《风暴操控》 |
-| 风暴驱斥场（storm_repel_field） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 风暴排斥影响力 +0.15 | 科技:《风暴操控》 |
-| 严备协议（auto_hunker_down） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 所有被宇宙风暴影响到的殖民地在危险离去之前都可以启用严阵以待殖民地决议。 | 科技:《行星风暴消除》 |
+| 分布式研究（decentralized_research） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 研究岗位的岗位效率 -10%；研究站产出的资源 +100% | 《[博物天枢](<#博物天枢>)》 · 定居 |
+| 分布式研究（decentralized_research_nomad） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 研究员产出 -5%；收集效率 +100%；收集效率 +100%；收集效率 +100% | 《[博物天枢](<#博物天枢>)》 · 游牧 |
+| [风暴吸引场](<#风暴吸引场>)（storm_attraction_field） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 风暴吸引影响力 +0.15 | 科技:《[风暴操控](<#风暴操控>)》 |
+| [风暴驱斥场](<#风暴驱斥场>)（storm_repel_field） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 风暴排斥影响力 +0.15 | 科技:《[风暴操控](<#风暴操控>)》 |
+| [严备协议](<#严备协议>)（auto_hunker_down） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 所有被宇宙风暴影响到的殖民地在危险离去之前都可以启用严阵以待殖民地决议。 | 科技:《[行星风暴消除](<#行星风暴消除>)》 |
 | 离心虹吸（centrifugal_siphoning） | 常驻 · 启用:凝聚力 15；维护:凝聚力 5/月（受规模系数加成） | 冶金工基础合金产出 -1；冶金工基础活体金属产出 +0.25 | 开局可用 |
 | 模块生长化合物（modular_growth_compounds） | 常驻 · 启用:活体金属 10；维护:活体金属 5/月（受规模系数加成） | 人口生长（或组装）速度 +10% | 开局可用 |
 | 熵能利用（entropy_harnessing） | 常驻 · 启用:凝聚力 5；维护:凝聚力 5/月（受规模系数加成） | 技工基础能量币产出 -2.5；技工基础熵水晶产出 +0.4 | 开局可用 |
@@ -379,36 +379,36 @@ type: text/markdown
 
 | 法令名称与脚本 ID | 耗时与费用／帝国规模折算 | 精确修正效果 | 前置科技与 DLC／条件 |
 | --- | --- | --- | --- |
-| 恐惧运动（fear_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 帝国凝聚力产出 +10%；排外主义思潮吸引 +25% | 科技:《社会统一》 |
-| 教育运动（education_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 领袖经验获取 +10% | 科技:《社会统一》 |
-| 回收运动（recycling_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 人口消费品维护费 -10% | 科技:《社会统一》 |
+| 恐惧运动（fear_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 帝国凝聚力产出 +10%；排外主义思潮吸引 +25% | 科技:《[社会统一](<#社会统一>)》 |
+| 教育运动（education_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 领袖经验获取 +10% | 科技:《[社会统一](<#社会统一>)》 |
+| 回收运动（recycling_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 人口消费品维护费 -10% | 科技:《[社会统一](<#社会统一>)》 |
 | 健康保障运动（healthcare_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 逻辑人口增长 +10% | 开局可用 |
 | 无人机运动（robot_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 人口组装速度 +10% | 开局可用 |
-| 机器学习运动（machine_learning_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 领袖经验获取 +10% | 机械智能／科技:《社会统一》 |
+| 机器学习运动（machine_learning_campaign） | 常驻 · 启用:能量币 15；维护:能量币 15/月（受规模系数加成） | 领袖经验获取 +10% | 机械智能／科技:《[社会统一](<#社会统一>)》 |
 | 子个体生产运动（drone_campaign） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 逻辑人口增长 +10% | 开局可用 |
-| 学习运动（learning_campaign） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 领袖经验获取 +10% | 蜂巢／科技:《社会统一》 |
-| 学习运动（learning_campaign_wilderness） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 领袖经验获取 +10% | 生体荒野／科技:《社会统一》 |
-| 作战子个体运动（war_drone_campaign） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 陆军伤害 +15% | 蜂巢／科技:《社会统一》 |
-| 作战共生体运动（war_drone_campaign_wilderness） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 陆军伤害 +15% | 蜂巢／生体荒野／科技:《社会统一》 |
-| 环境改造气体（terraforming_gas） | 常驻 · 启用:异星天然气 0.5；维护:异星天然气 0.5/月（受规模系数加成） | 环境改造速度 +50% | 科技:《地表塑造》 · 定居 |
-| 异星天然气燃料（fuel_gases） | 常驻 · 启用:异星天然气 1；维护:异星天然气 1/月（受规模系数加成） | 亚光速航速 +15% | 科技:《异星天然气开采》／《异星天然气精炼》 |
-| 异星天然气强化护盾（shield_gases） | 常驻 · 启用:异星天然气 1；维护:异星天然气 1/月（受规模系数加成） | 舰船护盾值 +25%；护盾硬化 +10% | 科技:《异星天然气开采》／《异星天然气精炼》 |
-| 易爆微粒式土地清理（clearing_motes） | 常驻 · 启用:易爆微粒 0.5；维护:易爆微粒 0.5/月（受规模系数加成） | 清理地块障碍花费 -25%；清理地块障碍速度 +25% | 科技:《微粒稳定化》／《易爆材料生产厂》 · 定居 |
-| 易爆微粒式土地清理（clearing_motes_wilderness） | 常驻 · 启用:易爆微粒 0.5；维护:易爆微粒 0.5/月（受规模系数加成） | 清理地块障碍花费 -25%；清理地块障碍速度 +25% | 科技:《微粒稳定化》／《易爆材料生产厂》 · 生体荒野 |
-| 爆破性网格复原（clearing_motes_nomad） | 常驻 · 启用:易爆微粒 0.5；维护:易爆微粒 0.5/月（受规模系数加成） | 清理地块障碍花费 -25%；清理地块障碍速度 +25% | 科技:《微粒稳定化》／《易爆材料生产厂》 · 游牧 |
-| 高爆弹药（motes_kinetic） | 常驻 · 启用:易爆微粒 1；维护:易爆微粒 1/月（受规模系数加成） | 动能武器伤害 +25% | 科技:《微粒稳定化》／《易爆材料生产厂》 |
-| 高爆炸药（motes_explosives） | 常驻 · 启用:易爆微粒 1；维护:易爆微粒 1/月（受规模系数加成） | 爆炸武器伤害 +25% | 科技:《微粒稳定化》／《易爆材料生产厂》 |
-| 高爆反应装甲（motes_armor） | 常驻 · 启用:易爆微粒 1；维护:易爆微粒 1/月（受规模系数加成） | 舰船装甲值 +25%；装甲硬化 +10% | 科技:《微粒稳定化》／《易爆材料生产厂》 |
-| 水晶传感器（crystalline_sensors） | 常驻 · 启用:稀有水晶 0.5；维护:稀有水晶 0.5/月（受规模系数加成） | 传感器探测范围 +1 | 科技:《稀有水晶开采》／《稀有水晶生产》 |
-| 聚焦晶体（crystal_focus） | 常驻 · 启用:稀有水晶 1；维护:稀有水晶 1/月（受规模系数加成） | 能量武器伤害 +25% | 科技:《稀有水晶开采》／《稀有水晶生产》 |
-| 心见为实（sight_beyond_sight） | 常驻 · 启用:泽珞 0.5；维护:泽珞 0.5/月（受规模系数加成） | 传感器探测范围 +1；超空间跃迁充能时间 -15%；超空间跃迁冷却 -15%；跃迁引擎冷却 -15%；弹弓准确度 +15% | 开局可用 |
-| 泽珞催化（zro_catalysis_utopia） | 常驻 · 启用:泽珞 0.5；维护:泽珞 0.5/月（受规模系数加成） | 灵能人口的岗位效率 +10% | 开局可用 |
-| 泽珞催化（zro_catalysis_non_utopia） | 常驻 · 启用:泽珞 0.5；维护:泽珞 0.5/月（受规模系数加成） | 岗位效率 +10% | 开局可用 |
-| 活体金属巨构工程（living_metal_construction） | 常驻 · 启用:活体金属 0.5（洞见减免:活体金属 -0.25）；维护:活体金属 0.5/月（受规模系数加成） | 巨型结构建造速度 +50% | 开局可用 |
+| 学习运动（learning_campaign） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 领袖经验获取 +10% | 蜂巢／科技:《[社会统一](<#社会统一>)》 |
+| 学习运动（learning_campaign_wilderness） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 领袖经验获取 +10% | 生体荒野／科技:《[社会统一](<#社会统一>)》 |
+| 作战子个体运动（war_drone_campaign） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 陆军伤害 +15% | 蜂巢／科技:《[社会统一](<#社会统一>)》 |
+| 作战共生体运动（war_drone_campaign_wilderness） | 常驻 · 启用:常规:食物 15／岩类:矿物 15／地狱:合金 4；维护:常规:食物 15/月／岩类:矿物 15/月／地狱:合金 4/月（受规模系数加成） | 陆军伤害 +15% | 蜂巢／生体荒野／科技:《[社会统一](<#社会统一>)》 |
+| [环境改造气体](<#环境改造气体>)（terraforming_gas） | 常驻 · 启用:异星天然气 0.5；维护:异星天然气 0.5/月（受规模系数加成） | 环境改造速度 +50% | 科技:《[地表塑造](<#地表塑造>)》 · 定居 |
+| [异星天然气燃料](<#异星天然气燃料>)（fuel_gases） | 常驻 · 启用:异星天然气 1；维护:异星天然气 1/月（受规模系数加成） | 亚光速航速 +15% | 科技:《[异星天然气开采](<#异星天然气开采>)》／《[异星天然气精炼](<#异星天然气精炼>)》 |
+| [异星天然气强化护盾](<#异星天然气强化护盾>)（shield_gases） | 常驻 · 启用:异星天然气 1；维护:异星天然气 1/月（受规模系数加成） | 舰船护盾值 +25%；护盾硬化 +10% | 科技:《[异星天然气开采](<#异星天然气开采>)》／《[异星天然气精炼](<#异星天然气精炼>)》 |
+| [易爆微粒式土地清理](<#易爆微粒式土地清理>)（clearing_motes） | 常驻 · 启用:易爆微粒 0.5；维护:易爆微粒 0.5/月（受规模系数加成） | 清理地块障碍花费 -25%；清理地块障碍速度 +25% | 科技:《[微粒稳定化](<#微粒稳定化>)》／《[易爆材料生产厂](<#易爆材料生产厂>)》 · 定居 |
+| [易爆微粒式土地清理](<#易爆微粒式土地清理>)（clearing_motes_wilderness） | 常驻 · 启用:易爆微粒 0.5；维护:易爆微粒 0.5/月（受规模系数加成） | 清理地块障碍花费 -25%；清理地块障碍速度 +25% | 科技:《[微粒稳定化](<#微粒稳定化>)》／《[易爆材料生产厂](<#易爆材料生产厂>)》 · 生体荒野 |
+| [爆破性网格复原](<#爆破性网格复原>)（clearing_motes_nomad） | 常驻 · 启用:易爆微粒 0.5；维护:易爆微粒 0.5/月（受规模系数加成） | 清理地块障碍花费 -25%；清理地块障碍速度 +25% | 科技:《[微粒稳定化](<#微粒稳定化>)》／《[易爆材料生产厂](<#易爆材料生产厂>)》 · 游牧 |
+| [高爆弹药](<#高爆弹药>)（motes_kinetic） | 常驻 · 启用:易爆微粒 1；维护:易爆微粒 1/月（受规模系数加成） | 动能武器伤害 +25% | 科技:《[微粒稳定化](<#微粒稳定化>)》／《[易爆材料生产厂](<#易爆材料生产厂>)》 |
+| 高爆炸药（motes_explosives） | 常驻 · 启用:易爆微粒 1；维护:易爆微粒 1/月（受规模系数加成） | 爆炸武器伤害 +25% | 科技:《[微粒稳定化](<#微粒稳定化>)》／《[易爆材料生产厂](<#易爆材料生产厂>)》 |
+| 高爆反应装甲（motes_armor） | 常驻 · 启用:易爆微粒 1；维护:易爆微粒 1/月（受规模系数加成） | 舰船装甲值 +25%；装甲硬化 +10% | 科技:《[微粒稳定化](<#微粒稳定化>)》／《[易爆材料生产厂](<#易爆材料生产厂>)》 |
+| [水晶传感器](<#水晶传感器>)（crystalline_sensors） | 常驻 · 启用:稀有水晶 0.5；维护:稀有水晶 0.5/月（受规模系数加成） | 传感器探测范围 +1 | 科技:《[稀有水晶开采](<#稀有水晶开采>)》／《[稀有水晶生产](<#稀有水晶生产>)》 |
+| 聚焦晶体（crystal_focus） | 常驻 · 启用:稀有水晶 1；维护:稀有水晶 1/月（受规模系数加成） | 能量武器伤害 +25% | 科技:《[稀有水晶开采](<#稀有水晶开采>)》／《[稀有水晶生产](<#稀有水晶生产>)》 |
+| [心见为实](<#心见为实>)（sight_beyond_sight） | 常驻 · 启用:泽珞 0.5；维护:泽珞 0.5/月（受规模系数加成） | 传感器探测范围 +1；超空间跃迁充能时间 -15%；超空间跃迁冷却 -15%；跃迁引擎冷却 -15%；弹弓准确度 +15% | 开局可用 |
+| [泽珞催化](<#泽珞催化>)（zro_catalysis_utopia） | 常驻 · 启用:泽珞 0.5；维护:泽珞 0.5/月（受规模系数加成） | 灵能人口的岗位效率 +10% | 开局可用 |
+| [泽珞催化](<#泽珞催化>)（zro_catalysis_non_utopia） | 常驻 · 启用:泽珞 0.5；维护:泽珞 0.5/月（受规模系数加成） | 岗位效率 +10% | 开局可用 |
+| [活体金属巨构工程](<#活体金属巨构工程>)（living_metal_construction） | 常驻 · 启用:活体金属 0.5（洞见减免:活体金属 -0.25）；维护:活体金属 0.5/月（受规模系数加成） | 巨型结构建造速度 +50% | 开局可用 |
 | 纳米促动器（nanite_actuators） | 常驻 · 启用:纳米机器人 10；维护:纳米机器人 2/月（受规模系数加成） | 全科技研究速度 +10%；研究员维护费 +10% | 开局可用 |
-| 虚境观测（zro_observators） | 常驻 · 维护:泽珞 0.5/月（受规模系数加成） | 生物学家岗位效率加成 +10% | 起源:《虚境铸就》 |
-| 虚境纽带（shroud_bonded） | 常驻 · 维护:泽珞 0.5/月（受规模系数加成） | 帝国凝聚力产出 +10% | 起源:《虚境铸就》 |
-| 大师的教诲：上上善道（masters_writings_politics） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 基础设施花费 -10%；建筑建造速度 +10% | 开局可用 |
+| 虚境观测（zro_observators） | 常驻 · 维护:泽珞 0.5/月（受规模系数加成） | 生物学家岗位效率加成 +10% | 起源:《[虚境铸就](<#虚境铸就>)》 |
+| 虚境纽带（shroud_bonded） | 常驻 · 维护:泽珞 0.5/月（受规模系数加成） | 帝国凝聚力产出 +10% | 起源:《[虚境铸就](<#虚境铸就>)》 |
+| 大师的教诲：[上上善道](<#上上善道>)（masters_writings_politics） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 基础设施花费 -10%；建筑建造速度 +10% | 开局可用 |
 | 大师的教诲：外交信任（masters_writings_diplomacy） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 信任度增长 +1 | 开局可用 |
 | 大师的教诲：哲学思辨（masters_writings_philosophy） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 研究速度（社会学） +5%；每类别的可招募领袖 +1 | 开局可用 |
 | 大师的教诲：战争国度（masters_writings_war） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 海军容量 +10%；陆军维护费 -15% | 开局可用 |
@@ -416,33 +416,33 @@ type: text/markdown
 | 能源改善倡议（renewable_energy） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 人口消费品维护费 -5%；研究速度（工业） +5%；研究速度（材料学） +5% | 开局可用 |
 | 广泛传感器搜寻（super_sensors） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 传感器探测范围 +1；舰船超空间航道探测范围 +2 | 开局可用 |
 | 拜金教成像技术（nuumismatic_visualization） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 人口消费品维护费 -5%；研究速度（治国术） +5%；每月 贸易 +10% | 开局可用 |
-| 自动清除（automated_disinfection） | 常驻 · 维护:能量币 15/月（受规模系数加成） | 人口舒适度使用 -5%；宜居度 +5% | 《星界位面》 |
+| [自动清除](<#自动清除>)（automated_disinfection） | 常驻 · 维护:能量币 15/月（受规模系数加成） | 人口舒适度使用 -5%；宜居度 +5% | 《[星界位面](<#星界位面>)》 |
 
 #### 2.4 宏大野望法令（需《飞升理论》解锁，11 项）
 
 | 法令名称与脚本 ID | 耗时与费用／帝国规模折算 | 精确修正效果 | 前置科技与 DLC／条件 |
 | --- | --- | --- | --- |
-| 诏令：科学革命（scientific_revolution） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 研究岗位的岗位效率 +10%；备选科技数量 +1 | 科技:《飞升理论》 |
-| 诏令：科学革命（scientific_revolution_wilderness） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 全科技研究速度 +10%；备选科技数量 +1 | 生体荒野／科技:《飞升理论》 |
-| 诏令：孤注一掷（desperate_measures） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 造舰速度（防御战争） +100%；本土作战射速 +40% | 定居／科技:《飞升理论》 |
-| 诏令：堡垒宣言（fortress_proclamation） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 恒星基地升级速度 +100%；防御平台建造速度 +100% | 定居／科技:《飞升理论》 |
-| 诏令：建筑复兴（architectural_renaissance） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 巨型结构建造速度 +50%；巨型结构建造上限 +1；建筑建造速度 +100% | 定居／科技:《飞升理论》 |
-| 诏令：游牧复兴（architectural_renaissance_nomad） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 巨型结构建造速度 +50%；恒星基地上限 +50%；建筑建造速度 +100% | 游牧／科技:《飞升理论》 |
-| 诏令：民心所向（hearts_and_minds） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 主流思潮吸引力 +100%；人口思潮转变速度 +100% | 科技:《飞升理论》 |
-| 诏令：细大无遗（omnifarious_acquisition） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 每月矿物 +25% | 定居／科技:《飞升理论》 |
-| 诏令：细大无遗（omnifarious_acquisition_nomad） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 从收割行动中获得的资源 +15%；驿站收集效率 +15% | 游牧／科技:《飞升理论》 |
-| 诏令：伟大舰队（grand_fleet） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 海军容量 +20%；力量投射产出的最大影响力 +0.25 | 科技:《飞升理论》 |
-| 诏令：权力意志（will_to_power） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 每月影响力 +5；意识形态辐射范围 +10% | 科技:《飞升理论》 |
+| 诏令：科学革命（scientific_revolution） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 研究岗位的岗位效率 +10%；备选科技数量 +1 | 科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：科学革命（scientific_revolution_wilderness） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 全科技研究速度 +10%；备选科技数量 +1 | 生体荒野／科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：孤注一掷（desperate_measures） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 造舰速度（防御战争） +100%；本土作战射速 +40% | 定居／科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：堡垒宣言（fortress_proclamation） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 恒星基地升级速度 +100%；防御平台建造速度 +100% | 定居／科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：建筑复兴（architectural_renaissance） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 巨型结构建造速度 +50%；巨型结构建造上限 +1；建筑建造速度 +100% | 定居／科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：游牧复兴（architectural_renaissance_nomad） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 巨型结构建造速度 +50%；恒星基地上限 +50%；建筑建造速度 +100% | 游牧／科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：民心所向（hearts_and_minds） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 主流思潮吸引力 +100%；人口思潮转变速度 +100% | 科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：细大无遗（omnifarious_acquisition） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 每月矿物 +25% | 定居／科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：细大无遗（omnifarious_acquisition_nomad） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 从收割行动中获得的资源 +15%；驿站收集效率 +15% | 游牧／科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：伟大舰队（grand_fleet） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 海军容量 +20%；力量投射产出的最大影响力 +0.25 | 科技:《[飞升理论](<#飞升理论>)》 |
+| 诏令：权力意志（will_to_power） | 常驻 · 启用:凝聚力 75；维护:凝聚力 75/月（受规模系数加成） | 每月影响力 +5；意识形态辐射范围 +10% | 科技:《[飞升理论](<#飞升理论>)》 |
 
 #### 2.5 死亡教团献祭法令（8 项）
 
 | 法令名称与脚本 ID | 耗时与费用／帝国规模折算 | 精确修正效果 | 前置科技与 DLC／条件 |
 | --- | --- | --- | --- |
-| 祭献（sacrifice_dummy） | 限时 1800 天 · 启用:凝聚力 1（受规模系数加成） | 我们之中最为虔诚的信徒已准备好迎接自己的命运，他们一直渴望着为了更美好的社会献出生命。有了团结一心、其乐融融以及财源广进的祭献，他们无需再等候了。 | 科技:《统一政府》 |
-| 祭献：团结一心（sacrifice_togetherness） | 限时 1800 天 · 启用:凝聚力 1（受规模系数加成） | 帝国凝聚力产出 +10%；逻辑人口增长 +5% | 科技:《统一政府》 |
-| 祭献：其乐融融（sacrifice_harmony） | 限时 1800 天 · 启用:凝聚力 1（受规模系数加成） | 人口幸福度 +10%；逻辑人口增长 +5% | 科技:《统一政府》 |
-| 祭献：财源广进（sacrifice_bounty） | 限时 1800 天 · 启用:凝聚力 2（受规模系数加成） | 每月矿物 +5%；每月能量币 +5%；逻辑人口增长 +5% | 科技:《统一政府》 |
-| 祭献：财源广进（sacrifice_bounty_zombie） | 限时 1800 天 · 启用:凝聚力 2（受规模系数加成） | 每月矿物 +5%；每月能量币 +5%；逻辑人口增长 +5% | 科技:《统一政府》 |
+| 祭献（sacrifice_dummy） | 限时 1800 天 · 启用:凝聚力 1（受规模系数加成） | 我们之中最为虔诚的信徒已准备好迎接自己的命运，他们一直渴望着为了更美好的社会献出生命。有了团结一心、其乐融融以及财源广进的祭献，他们无需再等候了。 | 科技:《[统一政府](<#统一政府>)》 |
+| 祭献：团结一心（sacrifice_togetherness） | 限时 1800 天 · 启用:凝聚力 1（受规模系数加成） | 帝国凝聚力产出 +10%；逻辑人口增长 +5% | 科技:《[统一政府](<#统一政府>)》 |
+| 祭献：其乐融融（sacrifice_harmony） | 限时 1800 天 · 启用:凝聚力 1（受规模系数加成） | 人口幸福度 +10%；逻辑人口增长 +5% | 科技:《[统一政府](<#统一政府>)》 |
+| 祭献：财源广进（sacrifice_bounty） | 限时 1800 天 · 启用:凝聚力 2（受规模系数加成） | 每月矿物 +5%；每月能量币 +5%；逻辑人口增长 +5% | 科技:《[统一政府](<#统一政府>)》 |
+| 祭献：财源广进（sacrifice_bounty_zombie） | 限时 1800 天 · 启用:凝聚力 2（受规模系数加成） | 每月矿物 +5%；每月能量币 +5%；逻辑人口增长 +5% | 科技:《[统一政府](<#统一政府>)》 |
 | 祭献：尽责（sacrifice_dutiful_1） | 限时 3600 天 · 启用:凝聚力 2（受规模系数加成） | 我们当中最虔诚者已准备好迎接自己的终结，热切期盼他们最后的牺牲能坚定我们的教义决心。愿他们的记忆强化我们理想的信念！ | 开局可用 |
 | 祭献：尽责（sacrifice_dutiful_2） | 限时 3600 天 · 启用:凝聚力 2（受规模系数加成） | 我们当中最虔诚者已准备好迎接自己的终结，热切期盼他们最后的牺牲能坚定我们的教义决心。愿他们的记忆强化我们理想的信念！ | 开局可用 |
 | 祭献：尽责（sacrifice_dutiful_3） | 限时 3600 天 · 启用:凝聚力 2（受规模系数加成） | 我们当中最虔诚者已准备好迎接自己的终结，热切期盼他们最后的牺牲能坚定我们的教义决心。愿他们的记忆强化我们理想的信念！ | 开局可用 |
@@ -457,7 +457,7 @@ type: text/markdown
 | 庄严称誉（stately_acclaim） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 寡头政治点明了当前被剥削派系艰苦卓绝的努力，提升了他们的支持度和吸引力。这种短暂的美名也为社会流动打开了一扇大门。 | 开局可用 |
 | 自起诉协议（self_indictment_protocol） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 星球犯罪度 -30；星球稳定度 +4；义体人幸福度 +15% | 开局可用 |
 | 情书病毒（love_letter_virus） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 自动重新安置几率 +100%；强制迁移花费 -15%；义体人幸福度 +15% | 定居 |
-| 情书病毒（love_letter_virus_nomad） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 义体人幸福度 +15% | 游牧 |
+| 情书病毒（love_letter_virus_nomad） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 义体人幸福度 +15% | [游牧](<#游牧>) |
 | 征收经验（levied_experience） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 额外领袖特质选项 +1；领袖负面特质上限 -1 | 开局可用 |
 | 盛景神经广播（neurocasted_spectacles） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 自从将首都的义体斗兽场中残酷的赛事画面直接通过神经广播给义体大脑以来，人们纷纷涌向首都。观众们可以安全地身处于荚舱中，以第一人称的方式欣赏角斗士的体验 | 开局可用 |
 | 客户洞见（customer_insights） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 分部花费 -25%；分部价值 +10% | 开局可用 |
@@ -467,11 +467,11 @@ type: text/markdown
 | 蜂巢思维外伸（hive_mind_outreach） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 亚光速航速 +15%；外交协议影响力维护费 -50% | 蜂巢 |
 | 超刺激物（hive_hyper_stimulants） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 闪避 +10%；低级子个体的岗位效率 +25%；复合子个体的岗位效率 -10% | 蜂巢 |
 | 综合巨构建设（hive_mega_construction） | 常驻 · 启用:合金 15；维护:合金 15/月（受规模系数加成） | 巨型结构建造速度 +50% | 开局可用 |
-| 聚合式记忆（aggregated_memory） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 内阁议程速度 +15%；内阁成员经验获取 +10% | 《机械时代》 |
-| 共鸣和谐（choral_harmony） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 义体人口的岗位效率 +10% | 《机械时代》 |
+| 聚合式记忆（aggregated_memory） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 内阁议程速度 +15%；内阁成员经验获取 +10% | 《[机械时代](<#机械时代>)》 |
+| 共鸣和谐（choral_harmony） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 义体人口的岗位效率 +10% | 《[机械时代](<#机械时代>)》 |
 | 美德之锤（cybernetic_creed_construction_edict） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 建筑建造速度 +25%；冶金工岗位效率加成 +10%；工匠岗位效率加成 +10% | 开局可用 |
 | 钢铁圣军（cybernetic_creed_war_edict） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 海军容量 +10%；舰船武器射速 +10%；进攻部队伤害 +10% | 开局可用 |
-| 学识之颂（cybernetic_creed_research_edict） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 备选科技数量 +1；研究岗位的岗位效率 +10% | 开局可用 |
+| [学识之颂](<#学识之颂>)（cybernetic_creed_research_edict） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 备选科技数量 +1；研究岗位的岗位效率 +10% | 开局可用 |
 | 劳苦大众（cybernetic_creed_construction_labor） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 劳工岗位产出 +20%；岗位所需的维护费 -10% | 开局可用 |
 | 和谐之鉴（cybernetic_creed_general_edict） | 常驻 · 启用:凝聚力 25；维护:凝聚力 25/月（受规模系数加成） | 义体人口的岗位效率 +10%；人口幸福度 +10%；星球稳定度 +2 | 开局可用 |
 | 纳米运作补给链（nanotech_naval_augmentation） | 常驻 · 启用:纳米机器人 2500；维护:纳米机器人 5/月（受规模系数加成） | 海军容量 +25% | 开局可用 |
@@ -485,11 +485,11 @@ type: text/markdown
 | 自我保护直觉（defensive_instincts） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 太空兽群船体值 +15% | 开局可用 |
 | 生物过载（biological_overdrive） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 太空兽群舰船射速 +15% | 开局可用 |
 | 噬天巨兽强化：纳米机器人（behemoth_nanite_augmentation） | 常驻 · 启用:纳米机器人 2500；维护:纳米机器人 5/月（受规模系数加成） | I级噬天巨兽装甲再生率 +0.15；II级噬天巨兽装甲再生率 +0.15；III级噬天巨兽装甲再生率 +0.15；IV级噬天巨兽装甲再生率 +0.15 | 开局可用 |
-| 噬天巨兽强化：活体金属（behemoth_living_metal_augmentation） | 常驻 · 启用:活体金属 500；维护:活体金属 2/月（受规模系数加成） | I级噬天巨兽装甲硬化 +40%；II级噬天巨兽装甲硬化 +40%；III级噬天巨兽装甲硬化 +40%；IV级噬天巨兽装甲硬化 +40% | 开局可用 |
+| 噬天巨兽强化：[活体金属](<#活体金属>)（behemoth_living_metal_augmentation） | 常驻 · 启用:活体金属 500；维护:活体金属 2/月（受规模系数加成） | I级噬天巨兽装甲硬化 +40%；II级噬天巨兽装甲硬化 +40%；III级噬天巨兽装甲硬化 +40%；IV级噬天巨兽装甲硬化 +40% | 开局可用 |
 | 噬天巨兽强化：合金（behemoth_alloys_augmentation） | 常驻 · 启用:合金 5000；维护:合金 25/月（受规模系数加成） | I级噬天巨兽装甲值 +15%；II级噬天巨兽装甲值 +15%；III级噬天巨兽装甲值 +15%；IV级噬天巨兽装甲值 +15% | 开局可用 |
 | 能量抽提（energy_drain） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 逻辑人口增长 +100%；人口组装速度 +100% | 开局可用 |
 | 焕活内阁（sanguine_council） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +100%；人口组装速度 +100%；内阁议程速度 +25% | 开局可用 |
-| 中枢充能（sanguine_council_machine） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +100%；人口组装速度 +100%；内阁议程速度 +25% | 机械智能 |
+| 中枢充能（sanguine_council_machine） | 常驻 · 启用:凝聚力 10；维护:凝聚力 10/月（受规模系数加成） | 逻辑人口增长 +100%；人口组装速度 +100%；内阁议程速度 +25% | [机械智能](<#机械智能>) |
 | 聚精会神（psychic_feast） | 常驻 · 启用:凝聚力 20+泽珞 3；维护:凝聚力 20/月+泽珞 3/月（受规模系数加成） | 逻辑人口增长 +100%；人口组装速度 +100%；有效内阁官员技能 +2 | 开局可用 |
 
 #### 2.6 机械时代／虚境／博物天枢／创生纪元／意志之力专属法令（61 项）（续表 2：第 41–61 项／共 61 项）
@@ -500,7 +500,7 @@ type: text/markdown
 | 星系魔叉探矿（galactic_dowsing_gestalt） | 常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） | 行政官基础凝聚力产出 +0.25；调查时增加资源矿藏规模的概率 +10% | 格式塔 |
 | 物质湮灭（annihilation_of_matter） | 常驻 · 启用:矿物 200+合金 100；维护:矿物 200/月+合金 100/月（受规模系数加成） | 灵能光环强度增加 +25% | 开局可用 |
 | 能量湮灭（annihilation_of_energy） | 常驻 · 启用:能量币 200+异星天然气 30；维护:能量币 200/月+异星天然气 30/月（受规模系数加成） | 灵能光环强度增加 +25% | 开局可用 |
-| 维度探索（dimensional_collapse） | 常驻 · 启用:泽珞 5+星界丝缕 25；维护:泽珞 5/月+星界丝缕 25/月（受规模系数加成） | 灵能光环强度增加 +25% | 《星界位面》 |
+| 维度探索（dimensional_collapse） | 常驻 · 启用:泽珞 5+星界丝缕 25；维护:泽珞 5/月+星界丝缕 25/月（受规模系数加成） | 灵能光环强度增加 +25% | 《[星界位面](<#星界位面>)》 |
 | 新的活力（animatus） | 常驻 · 启用:泽珞 1；维护:泽珞 5/月（受规模系数加成） | 船体再生率 +0.005；装甲再生率 +0.005；闪避 +10%；舰船武器射速 +10% | 开局可用 |
 | 禁制之意（will_of_temperance） | 常驻 · 启用:泽珞 1；维护:泽珞 1/月（受规模系数加成） | 传感器探测范围 +2 | 开局可用 |
 | 闲适之意（will_of_distraction） | 常驻 · 启用:泽珞 1；维护:泽珞 1/月（受规模系数加成） | [个体帝国] 星球稳定度 +2；[个体帝国] 人口幸福度 +5%；[格式塔] 星球稳定度 +5 | 开局可用 |
@@ -508,7 +508,7 @@ type: text/markdown
 | 重生之意（will_of_rebirth） | 常驻 · 启用:泽珞 1；维护:泽珞 5/月（受规模系数加成） | 船体再生率 +0.05；装甲再生率 +0.05；舰船船体值 +5%；舰船装甲值 +5% | 开局可用 |
 | 秩序之意（will_of_order） | 常驻 · 启用:泽珞 1；维护:泽珞 1/月（受规模系数加成） | [个体帝国] 主流思潮吸引力 +50%；[格式塔] 犯罪度（无幸福度修正） -30 | 开局可用 |
 | 永动之意（will_of_motion） | 常驻 · 启用:泽珞 1；维护:泽珞 5/月（受规模系数加成） | 亚光速航速 +25% | 开局可用 |
-| 和平繁荣（peaceful_prosperity） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 海军容量 -10%；岗位效率 +2.5%；海军容量 -10%；岗位效率 +2.5% | 开局可用 |
+| [和平繁荣](<#和平繁荣>)（peaceful_prosperity） | 常驻 · 启用:凝聚力 20；维护:凝聚力 20/月（受规模系数加成） | 海军容量 -10%；岗位效率 +2.5%；海军容量 -10%；岗位效率 +2.5% | 开局可用 |
 | 威权主义广播（broadcasting_authoritarian） | 常驻 · 启用:个体:消费品 5／格式塔:凝聚力 10；维护:个体:消费品 5/月／格式塔:凝聚力 10/月（受规模系数加成） | 殖民地意识形态辐射 +10%；外部意识形态影响 +10%；[格式塔] 犯罪度（无幸福度修正） -5 | 开局可用 |
 | 平等主义广播（broadcasting_egalitarian） | 常驻 · 启用:个体:消费品 5／格式塔:凝聚力 10；维护:个体:消费品 5/月／格式塔:凝聚力 10/月（受规模系数加成） | 殖民地意识形态辐射 +10%；外部意识形态影响 +10%；[格式塔] 犯罪度（无幸福度修正） -5 | 开局可用 |
 | 排外主义广播（broadcasting_xenophobe） | 常驻 · 启用:个体:消费品 5／格式塔:凝聚力 10；维护:个体:消费品 5/月／格式塔:凝聚力 10/月（受规模系数加成） | 殖民地意识形态辐射 +10%；外部意识形态影响 +10%；[格式塔] 犯罪度（无幸福度修正） -5 | 开局可用 |
@@ -522,59 +522,59 @@ type: text/markdown
 
 #### 3.1 4.6 派系改版法则：`1,000` 凝聚力镇压／扶持与凝聚力刷法
 - **4.6 `1,000` 凝聚力镇压／扶持重做**：自 4.x/4.6 起，**扶持（Promote）与镇压（Suppress）派系已取消过往高额月度影响力/凝聚力持续维护费，改为一次性支付 `1,000` 凝聚力**！扶持提供 `+100%` 对应思潮吸引力，镇压提供 `-75%` 吸引力与 `-50%` 派系支持度（派系解散后 `15–25` 年内不会重建）。**避坑警告**：对狂热派系（`is_faction_fanatic = yes`）点击镇压会触发 `forceofwill.7550` 政治反弹事件。
-- **凝聚力派系刷法**：派系基础月产 = `派系成员总政治权重 × 派系满意度 × 0.1`（`众包` / `去中心化研发`转为 `0.125× + 0.0625×` 科研，`媒体集团`转为 `0.3×` 贸易额）。开局走《议会制》（第 3 个月即成立派系）+《平等主义》（`+15%/+30%`）+《乌托邦富足》（提升平民政治权重）+《活态国家》（`+10%`），配合全数满足主流派系诉求至 `80%+` 满意度，可在前 `10` 年实现零工匠/零凝聚力岗的纯派系飞升流。
+- **凝聚力派系刷法**：派系基础月产 = `派系成员总政治权重 × 派系满意度 × 0.1`（`众包` / `去中心化研发`转为 `0.125× + 0.0625×` 科研，`媒体集团`转为 `0.3×` 贸易额）。开局走《议会制》（第 3 个月即成立派系）+《[平等主义](<#平等主义>)》（`+15%/+30%`）+《[乌托邦](<#乌托邦>)富足》（提升平民政治权重）+《活态国家》（`+10%`），配合全数满足主流派系诉求至 `80%+` 满意度，可在前 `10` 年实现零工匠/零凝聚力岗的纯派系飞升流。
 
 #### 3.2 全 42 类派系诉求与产出机制总表
 
 | 派系名称与脚本 ID | 主导思潮与特殊机制 | 核心诉求汇总（官方译名） | 产出类型与操作 |
 | --- | --- | --- | --- |
-| 帝国主义派系（imperialist） | 军国主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 32 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大互联（interlink） | 格式塔意识 | 互联意识（共 1 项） | 基础 0.15×（常规转 0.15 凝聚力／媒体 0.45 贸易／众包 0.25 物理+0.125 工程） · 支持榨取（Extort） |
-| 孤立主义派系（isolationist） | 排外主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 26 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 劳力之结社（cyber_creed_labor） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 钢铁之圣卫（cyber_creed_war） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 巨锤之使团（cyber_creed_construction） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 思想之诗颂（cyber_creed_research） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 统合信条（cyber_creed_general） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 24 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 劳力之结社（cyber_creed_labor_2） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 钢铁之圣卫（cyber_creed_war_2） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 巨锤之使团（cyber_creed_construction_2） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 思想之诗颂（cyber_creed_research_2） | 唯心主义 | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 宣泄派（manifesti） | 平等主义 | 自由之水主义、军用品个人自决权、云里雾里的头脑、视网膜画廊、沉默的伙伴、与掌权者休战、【意识形态】开放边境、【意识形态】移民 等共 15 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 进步主义派系（progressive） | 平等主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 22 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 繁荣主义派系（prosperity） | 和平主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 22 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 火山之灾（fire_cult） | 唯心主义 | 派系被激怒、派系感到满意、近期炽焰灾祸、持续火山化、强制迁移启动、耐力巅峰、火山星球占领、神圣之地 等共 24 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 假面舞会（亲外主义）（the_masquerade_xenophile） | 亲外主义 | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 假面舞会（唯物主义）（the_masquerade_materialist） | 唯物主义 | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 假面舞会（唯心主义）（the_masquerade_spiritualist） | 唯心主义 | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 假面舞会（和平主义）（the_masquerade_pacifist） | 和平主义 | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 假面舞会（军国主义）（the_masquerade_militarist） | 军国主义 | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 假面舞会（平等主义）（the_masquerade_egalitarian） | 平等主义 | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 假面舞会（威权主义）（the_masquerade_authoritarian） | 威权主义 | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 帷幕（排外主义）（the_curtain_xenophobe） | 排外主义 | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 帷幕（唯物主义）（the_curtain_materialist） | 唯物主义 | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 帷幕（唯心主义）（the_curtain_spiritualist） | 唯心主义 | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 帷幕（和平主义）（the_curtain_pacifist） | 和平主义 | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 帷幕（军国主义）（the_curtain_militarist） | 军国主义 | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 帷幕（威权主义）（the_curtain_authoritarian） | 威权主义 | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 帷幕（平等主义）（the_curtain_egalitarian） | 平等主义 | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大舞（亲外主义）（the_grand_dance_xenophile） | 亲外主义 | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大舞（排外主义）（the_grand_dance_xenophobe） | 排外主义 | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大舞（唯物主义）（the_grand_dance_materialist） | 唯物主义 | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大舞（和平主义）（the_grand_dance_pacifist） | 和平主义 | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大舞（军国主义）（the_grand_dance_militarist） | 军国主义 | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大舞（威权主义）（the_grand_dance_authoritarian） | 威权主义 | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 大舞（平等主义）（the_grand_dance_egalitarian） | 平等主义 | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 至高主义派系（supremacist） | 排外主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 33 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 技术主义派系（technologist） | 唯物主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 24 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 极权派系（totalitarian） | 威权主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 22 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [帝国主义派系](<#帝国主义派系>)（imperialist） | [军国主义](<#军国主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 32 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [大互联](<#大互联>)（interlink） | [格式塔意识](<#格式塔意识>) | 互联意识（共 1 项） | 基础 0.15×（常规转 0.15 凝聚力／媒体 0.45 贸易／众包 0.25 物理+0.125 工程） · 支持榨取（Extort） |
+| [孤立主义派系](<#孤立主义派系>)（isolationist） | [排外主义](<#排外主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 26 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 劳力之结社（cyber_creed_labor） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 钢铁之圣卫（cyber_creed_war） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 巨锤之使团（cyber_creed_construction） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 思想之诗颂（cyber_creed_research） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [统合信条](<#统合信条>)（cyber_creed_general） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 24 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 劳力之结社（cyber_creed_labor_2） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 钢铁之圣卫（cyber_creed_war_2） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 巨锤之使团（cyber_creed_construction_2） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 思想之诗颂（cyber_creed_research_2） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、虔信政治、污浊之地、神圣之地、祝圣撤销、圣地被亵渎、铭记亵渎 等共 29 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [宣泄派](<#宣泄派>)（manifesti） | [平等主义](<#平等主义>) | 自由之水主义、军用品个人自决权、云里雾里的头脑、视网膜画廊、沉默的伙伴、与掌权者休战、【意识形态】开放边境、【意识形态】移民 等共 15 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [进步主义派系](<#进步主义派系>)（progressive） | [平等主义](<#平等主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 22 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [繁荣主义派系](<#繁荣主义派系>)（prosperity） | [和平主义](<#和平主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 22 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [火山之灾](<#火山之灾>)（fire_cult） | [唯心主义](<#唯心主义>) | 派系被激怒、派系感到满意、近期炽焰灾祸、持续火山化、强制迁移启动、耐力巅峰、火山星球占领、神圣之地 等共 24 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 假面舞会（亲外主义）（the_masquerade_xenophile） | [亲外主义](<#亲外主义>) | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 假面舞会（唯物主义）（the_masquerade_materialist） | [唯物主义](<#唯物主义>) | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 假面舞会（唯心主义）（the_masquerade_spiritualist） | [唯心主义](<#唯心主义>) | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 假面舞会（和平主义）（the_masquerade_pacifist） | [和平主义](<#和平主义>) | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 假面舞会（军国主义）（the_masquerade_militarist） | [军国主义](<#军国主义>) | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 假面舞会（平等主义）（the_masquerade_egalitarian） | [平等主义](<#平等主义>) | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 假面舞会（威权主义）（the_masquerade_authoritarian） | [威权主义](<#威权主义>) | 第一假面、第二假面、最终假面、人情往来、虚空律法、政治演员、掌控叙事、定价者 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 帷幕（排外主义）（the_curtain_xenophobe） | [排外主义](<#排外主义>) | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 帷幕（唯物主义）（the_curtain_materialist） | [唯物主义](<#唯物主义>) | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 帷幕（唯心主义）（the_curtain_spiritualist） | [唯心主义](<#唯心主义>) | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 帷幕（和平主义）（the_curtain_pacifist） | [和平主义](<#和平主义>) | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 帷幕（军国主义）（the_curtain_militarist） | [军国主义](<#军国主义>) | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 帷幕（威权主义）（the_curtain_authoritarian） | [威权主义](<#威权主义>) | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 帷幕（平等主义）（the_curtain_egalitarian） | [平等主义](<#平等主义>) | 察言观色、审时度势、知己知彼、帷幕之后、隔墙有耳、掩人耳目、开锁之钥、暗度陈仓 等共 21 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 大舞（亲外主义）（the_grand_dance_xenophile） | [亲外主义](<#亲外主义>) | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 大舞（排外主义）（the_grand_dance_xenophobe） | [排外主义](<#排外主义>) | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 大舞（唯物主义）（the_grand_dance_materialist） | [唯物主义](<#唯物主义>) | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 大舞（和平主义）（the_grand_dance_pacifist） | [和平主义](<#和平主义>) | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 大舞（军国主义）（the_grand_dance_militarist） | [军国主义](<#军国主义>) | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 大舞（威权主义）（the_grand_dance_authoritarian） | [威权主义](<#威权主义>) | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| 大舞（平等主义）（the_grand_dance_egalitarian） | [平等主义](<#平等主义>) | 齐头并进、步调一致、齐步群舞、两面三刀、一览无余、无心之过、窃窃私语、暗中操手 等共 19 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [至高主义派系](<#至高主义派系>)（supremacist） | [排外主义](<#排外主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 33 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [技术主义派系](<#技术主义派系>)（technologist） | [唯物主义](<#唯物主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 24 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [极权派系](<#极权派系>)（totalitarian） | [威权主义](<#威权主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 22 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
 
 #### 3.2 全 42 类派系诉求与产出机制总表（续表 2：第 41–42 项／共 42 项）
 
 | 派系名称与脚本 ID | 主导思潮与特殊机制 | 核心诉求汇总（官方译名） | 产出类型与操作 |
 | --- | --- | --- | --- |
-| 传统主义派系（traditionalist） | 唯心主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 34 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
-| 亲外派系（xenoist） | 亲外主义 | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 36 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [传统主义派系](<#传统主义派系>)（traditionalist） | [唯心主义](<#唯心主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 34 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
+| [亲外派系](<#亲外派系>)（xenoist） | [亲外主义](<#亲外主义>) | 与掌权者休战、【意识形态】开放边境、【意识形态】移民、派系政策诉求、【意识形态】联邦、统治者思潮一致、统治者拥有帝国思潮、内阁中有代表 等共 36 项 | 基础 0.10×（常规凝聚力／媒体集团转贸易／众包转两系科研） · 支持扶持/镇压/拥护 |
 
 #### 3.3 资源赤字破产局势阶段惩罚与 4.6.1 解法
 - **触发与进度曲线**：当某资源库存归零且净收入为负时触发对应短缺局势，初始进度 **`15`**，每阶段 **`25`** 点（`25 / 50 / 75 / 100` 四阶：`轻度 / 中度 / 严重 / 灾难性赤字`）。赤字越严重每月推进越快（最高 `+5`/月）；一旦净收入转正每月回退 `-5`，或有库存但负收入回退 `-1`。
@@ -585,20 +585,20 @@ type: text/markdown
 
 | 局势名称与脚本 ID | 分类与机制 | 阶段与月进度方向 | 可选方针（Approaches）与关键效果 |
 | --- | --- | --- | --- |
-| 白雪异变（situation_living_snow） | 事态发展 | 3阶 (25→80→100) · 单向推进 | 《把它们全融了。》(星球稳定度 +5)；《平静地观测它》 |
-| 神秘迷宫（situation_mysterious_labyrinth） | 事态发展 | 5阶 (20→40→60→80→100) · 双向 | 《探索其内部》；《从远处监测》；《隔离它》；《摧毁它》 |
+| [白雪异变](<#白雪异变>)（situation_living_snow） | 事态发展 | 3阶 (25→80→100) · 单向推进 | 《把它们全融了。》(星球稳定度 +5)；《平静地观测它》 |
+| [神秘迷宫](<#神秘迷宫>)（situation_mysterious_labyrinth） | 事态发展 | 5阶 (20→40→60→80→100) · 双向 | 《探索其内部》；《从远处监测》；《隔离它》；《摧毁它》 |
 | 以太巨龙净化庆典机遇（leviathan_celebration_opportunity） | 事态发展 | 3阶 (50→70→100) · 单向推进 | 《鼓励它》；《阻止它》；《重新安排》 |
-| 重力井（situation_gravity_well） | 事态发展 | 4阶 (50→70→80→100) · 单向推进 | 《撤离》；《维持轨道》；《前进》 |
-| 地磁风暴（situation_geomagnetic_storm） | 事态发展 | 3阶 (40→70→100) · 单向推进 | 《保护所有子个体》(基础工蜂产出 +20%、复杂工蜂产出 +20%)；《保护低级子个体》(基础工蜂产出 +20%)；《保护复合子个体》(复杂工蜂产出 +20%)；《不保护》 |
+| [重力井](<#重力井>)（situation_gravity_well） | 事态发展 | 4阶 (50→70→80→100) · 单向推进 | 《撤离》；《维持轨道》；《前进》 |
+| [地磁风暴](<#地磁风暴>)（situation_geomagnetic_storm） | 事态发展 | 3阶 (40→70→100) · 单向推进 | 《保护所有子个体》(基础工蜂产出 +20%、复杂工蜂产出 +20%)；《保护低级子个体》(基础工蜂产出 +20%)；《保护复合子个体》(复杂工蜂产出 +20%)；《不保护》 |
 | 目标上的污染（situation_tainted_voidspawn） | 事态发展 | 1阶 (100) · 单向推进 | 《进行清理》；《进行研究》 |
 | 受侵蚀的目标（situation_stellarite_infested_star） | 紧急事务 | 4阶 (20→50→60→100) · 单向推进 | 《寻找解决措施》；《治愈恒星》 |
-| 万华镜（situation_kaleidoscope） | 星海危机 | 1阶 (100) · 单向推进 | 《不投喂》；《投喂》(每月能量币 -30%)；《过度投喂》(每月能量币 -60%) |
-| 贝塔宇宙的窘境（situation_negative_mass） | 紧急事务 | 4阶 (30→74→95→100) · 单向推进 | 《将目标-贝塔带到我们的宇宙》(每月物理学研究 -10%、每月工程学研究 -10%)；《观测贝塔宇宙的毁灭》(每月物理学研究 +40%)；《趁火打劫目标-贝塔》 |
+| [万华镜](<#万华镜>)（situation_kaleidoscope） | 星海危机 | 1阶 (100) · 单向推进 | 《不投喂》；《投喂》(每月能量币 -30%)；《过度投喂》(每月能量币 -60%) |
+| [贝塔宇宙的窘境](<#贝塔宇宙的窘境>)（situation_negative_mass） | 紧急事务 | 4阶 (30→74→95→100) · 单向推进 | 《将目标-贝塔带到我们的宇宙》(每月物理学研究 -10%、每月工程学研究 -10%)；《观测贝塔宇宙的毁灭》(每月物理学研究 +40%)；《趁火打劫目标-贝塔》 |
 | 来访者的征兆（divination_visitors） | 事态发展 | 1阶 (100) · 单向推进 | 《踏入未知》 |
 | 轨迹的征兆（divination_locus） | 事态发展 | 1阶 (100) · 单向推进 | 《踏入未知》 |
 | 虚境行者洞见（shroudwalker_spy_network） | 事态发展 | 1阶 (100) · 单向推进 | 《踏入未知》 |
 | 目标环境恶化（relentless_industrialists_situation） | 系统/隐性局势 | 3阶 (50→80→100) · 双向 | 《不采取行动》；《启动清理工作》(人口维护费 +100%、建筑维护费 +100%)；《接纳改变》 |
-| 毒圣试炼（situation_toxic_knights） | 帝国关切 | 8阶 (125→250→375→500→625→750→875→1000) · 单向推进 | 《正常赞助》(岗位合金产出 -10%、每月能量币 -20%)；《慷慨赞助》(岗位合金产出 -15%、每月能量币 -30%)；《节俭赞助》(岗位合金产出 -5%、每月能量币 -10%) |
+| [毒圣试炼](<#毒圣试炼>)（situation_toxic_knights） | 帝国关切 | 8阶 (125→250→375→500→625→750→875→1000) · 单向推进 | 《正常赞助》(岗位合金产出 -10%、每月能量币 -20%)；《慷慨赞助》(岗位合金产出 -15%、每月能量币 -30%)；《节俭赞助》(岗位合金产出 -5%、每月能量币 -10%) |
 | 能量短缺（situation_energy_deficit） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《维持当前支出》；《减少科学投资》(研究员产出 -50%、建筑能量币维护费 -20%) |
 | 矿物短缺（situation_mineral_deficit） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《维持当前支出》；《减少投资》 |
 | 食物短缺（situation_food_deficit） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《维持当前支出》；《对农夫的投资》(农夫基础食物产出 +0.5、农夫贸易额维护 +1) |
@@ -608,14 +608,14 @@ type: text/markdown
 | 易爆微粒短缺（situation_volatile_motes_deficit） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《维持当前支出》；《回收材料》(区划和建筑的易爆微粒维护费 -25%、殖民地基础设施退款 +50%)；《投资微粒产出》(化学师易爆微粒产出 +25%、化学师维护费 +25%) |
 | 异星天然气短缺（situation_exotic_gases_deficit） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《维持当前支出》；《回收材料》(区划和建筑的异星天然气维护费 -25%、殖民地基础设施退款 +50%)；《投资天然气产出》(精炼师异星天然气产出 +25%、精炼师维护费 +25%) |
 | 目标行星叛乱（situation_planetary_revolt） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《维持当前措施》；《分配舒适度》；《实施严惩手段》(士兵每100人口稳定度 +1.5、陆军建造速度 +50%) |
-| 人工智能有关的意外（situation_machine_uprising） | 紧急事务 | 3阶 (33→67→100) · 单向推进 | 《维持当前措施》；《立法禁止机器人》；《授予机器人公民权》 |
+| [人工智能有关的意外](<#人工智能有关的意外>)（situation_machine_uprising） | 紧急事务 | 3阶 (33→67→100) · 单向推进 | 《维持当前措施》；《立法禁止机器人》；《授予机器人公民权》 |
 | 吞噬目标（situation_terravore_consume_planet） | 帝国关切 | 1阶 (1000) · 单向推进 | 《吞噬》；《克制》 |
 | 科技进步（pre_ftl_tech_progress_situation） | 系统/隐性局势 | 1阶 (1920) · 单向推进 | 《维持当前措施》 |
 | 佣兵红利（mercenary_dividends） | 系统/隐性局势 | 1阶 (240) · 单向推进 | 《维持当前措施》 |
 | 灵督城邦分红（mindwardens_dividends） | 系统/隐性局势 | 1阶 (240) · 单向推进 | 自动结算（无切换方针） |
 | 失落帝国行为（fallen_empires_situation） | 系统/隐性局势 | 1阶 (100) · 单向推进 | 《维持当前措施》 |
-| 虚境所铸（situation_shroud_forged） | 帝国关切 | 5阶 (600→1200→1800→2400→3000) · 双向 | 《镇压》(虚境所铸压制强度 +1)；《观察》；《支持》(虚境所铸扶持强度 +1) |
-| 最后的赠礼（situation_last_gift） | 帝国关切 | 3阶 (25→80→100) · 单向推进 | 《停止炮弹》 |
+| [虚境所铸](<#虚境所铸>)（situation_shroud_forged） | 帝国关切 | 5阶 (600→1200→1800→2400→3000) · 双向 | 《[镇压](<#镇压>)》(虚境所铸压制强度 +1)；《观察》；《支持》(虚境所铸扶持强度 +1) |
+| [最后的赠礼](<#最后的赠礼>)（situation_last_gift） | 帝国关切 | 3阶 (25→80→100) · 单向推进 | 《停止炮弹》 |
 | 黑暗之怖环境改造局势（situation_fotd_terraforming） | 系统/隐性局势 | 4阶 (10→50→99→100) · 单向推进 | 《停止炮弹》 |
 | 观测洞见（situation_observation_insight） | 事态发展 | 1阶 (100) · 单向推进 | 《支持洞见》；《收集洞见》；《支持任务》 |
 | 动物传染病（situation_pre_ftl_plague） | 事态发展 | 3阶 (35→70→100) · 单向推进 | 《观察学习》；《提供救助》；《推动疾病蔓延》 |
@@ -633,84 +633,84 @@ type: text/markdown
 | 研究危机（situation_paragon_skrand_crisis） | 事态发展 | 3阶 (33→66→100) · 单向推进 | 《慷慨资助》(研究员产出 -40%、每月能量币 -20%)；《平衡资助》(研究员产出 -20%、每月能量币 -10%)；《最低资助》(研究员产出 -10%、每月能量币 -5%) |
 | 研究利爪号（situation_paragon_skrand_study） | 事态发展 | 1阶 (100) · 单向推进 | 《平衡资助》(每月工程学研究 -25%、舰船建造速度 -25%)；《最低资助》(每月工程学研究 -10%、舰船建造速度 -10%) |
 | 重建利爪号（situation_paragon_skrand_rebuild） | 事态发展 | 1阶 (360) · 单向推进 | 《平衡资助》(每月工程学研究 -5%、舰船建造速度 -5%)；《不资助》 |
-| 新物种（situation_paragon_skrand_species） | 事态发展 | 2阶 (50→100) · 单向推进 | 《平衡资助》(每月社会学研究 -30%、物种改造花费 +20%)；《最低资助》(每月社会学研究 -10%、物种改造花费 +10%) |
+| [新物种](<#新物种>)（situation_paragon_skrand_species） | 事态发展 | 2阶 (50→100) · 单向推进 | 《平衡资助》(每月社会学研究 -30%、物种改造花费 +20%)；《最低资助》(每月社会学研究 -10%、物种改造花费 +10%) |
 | 以史为鉴（situation_paragon_skrand_story） | 事态发展 | 4阶 (25→50→75→100) · 单向推进 | 《平衡资助》(每月社会学研究 +20%、生物学家能量币维护 +0.5)；《最低资助》(生物学家能量币维护 +0.1) |
-| 统一承诺（paragon_origin_promise） | 帝国关切 | 1阶 (480) · 单向推进 | 《内部事务》(星球稳定度 +5、每月影响力 -0.25)；《新资源》(开采站产出的资源 +20%、科研船调查速度 -50%)；《建设项目》(建筑建造速度 +35%、舰船建造速度 +35%)；《新科技》(研究员产出 +10%、研究员维护费 +35%) |
-| 异见崛起（paragon_origin_forgotten） | 帝国关切 | 4阶 (45→90→135→180) · 单向推进 | 《使用宣传机器》(岗位产出的资源 -10%)；《寻求妥协方案》(星球稳定度 -5、岗位产出的资源 -5%)；《镇压》(星球稳定度 -10) |
+| [统一承诺](<#统一承诺>)（paragon_origin_promise） | 帝国关切 | 1阶 (480) · 单向推进 | 《内部事务》(星球稳定度 +5、每月影响力 -0.25)；《新资源》(开采站产出的资源 +20%、科研船调查速度 -50%)；《建设项目》(建筑建造速度 +35%、舰船建造速度 +35%)；《新科技》(研究员产出 +10%、研究员维护费 +35%) |
+| 异见崛起（paragon_origin_forgotten） | 帝国关切 | 4阶 (45→90→135→180) · 单向推进 | 《使用宣传机器》(岗位产出的资源 -10%)；《寻求妥协方案》(星球稳定度 -5、岗位产出的资源 -5%)；《[镇压](<#镇压>)》(星球稳定度 -10) |
 | 改革派诉求（paragon_origin_reformists_struggle） | 帝国关切 | 3阶 (60→120→180) · 单向推进 | 《保持控制》；《呼吁谈判》 |
-| 空间裂隙（situation_a_rift_in_space） | 星界裂隙 | 2阶 (50→100) · 单向推进 | 《被动研究》；《致力研究》(每月物理学研究 -25%、每月物理学研究 -50%)；《发射探测器》(每月合金 -25%、每月合金 -50%) |
-| 摧毁水晶球体（situation_destroy_crystal_sphere） | 星界裂隙 | 1阶 (100) · 单向推进 | 《力学手段》；《星界手段》(每月社会学研究 +20%、每月物理学研究 +20%) |
-| 研究水晶球体（situation_study_crystal_sphere） | 星界裂隙 | 1阶 (100) · 单向推进 | 《观察与汇报》；《普通方法》(每月物理学研究 -10%、每月工程学研究 -10%)；《星界方法》(每月社会学研究 +20%、每月物理学研究 +20%) |
-| 封印（situation_the_seal） | 星海危机 | 1阶 (100) · 单向推进 | 《按兵不动》；《编织星界纤维》；《泵出异星天然气》 |
+| [空间裂隙](<#空间裂隙>)（situation_a_rift_in_space） | [星界裂隙](<#星界裂隙>) | 2阶 (50→100) · 单向推进 | 《被动研究》；《致力研究》(每月物理学研究 -25%、每月物理学研究 -50%)；《发射探测器》(每月合金 -25%、每月合金 -50%) |
+| 摧毁水晶球体（situation_destroy_crystal_sphere） | [星界裂隙](<#星界裂隙>) | 1阶 (100) · 单向推进 | 《力学手段》；《星界手段》(每月社会学研究 +20%、每月物理学研究 +20%) |
+| 研究水晶球体（situation_study_crystal_sphere） | [星界裂隙](<#星界裂隙>) | 1阶 (100) · 单向推进 | 《观察与汇报》；《普通方法》(每月物理学研究 -10%、每月工程学研究 -10%)；《星界方法》(每月社会学研究 +20%、每月物理学研究 +20%) |
+| [封印](<#封印>)（situation_the_seal） | 星海危机 | 1阶 (100) · 单向推进 | 《按兵不动》；《编织星界纤维》；《泵出异星天然气》 |
 | 聚集风暴（situation_initiate_storm） | 事态发展 | 2阶 (50→100) · 单向推进 | 《过载恒星》；《使恒星过饱和》；《改变恒星风向》；《电化风暴》；《磁化离子》；《激荡粒子》；《破坏引力》；《搅动星尘》；《取消项目》 |
-| 风暴将临（situation_stormfall） | 帝国关切 | 3阶 (250→500→750) · 单向推进 | 《放松》；《平衡》(全科技研究速度 -10%)；《撕裂》(全科技研究速度 -20%) |
-| 融合主教团（situation_cybernetic_creed_cyberization） | 帝国关切 | 6阶 (200→600→1000→1400→1800→2000) · 单向推进 | 《教会自筹》(研究速度（工程学） -20%、帝国凝聚力产出 -20%)；《额外经费》(研究速度（工程学） -20%、每月能量币 -20%)；《群众力量》(研究速度（工程学） -20%、岗位产出的资源 -10%) |
+| [风暴将临](<#风暴将临>)（situation_stormfall） | 帝国关切 | 3阶 (250→500→750) · 单向推进 | 《放松》；《平衡》(全科技研究速度 -10%)；《撕裂》(全科技研究速度 -20%) |
+| [融合主教团](<#融合主教团>)（situation_cybernetic_creed_cyberization） | 帝国关切 | 6阶 (200→600→1000→1400→1800→2000) · 单向推进 | 《教会自筹》(研究速度（工程学） -20%、帝国凝聚力产出 -20%)；《额外经费》(研究速度（工程学） -20%、每月能量币 -20%)；《群众力量》(研究速度（工程学） -20%、岗位产出的资源 -10%) |
 | 快速人格保存（situation_synthetic_fertility_digitization） | 帝国关切 | 1阶 (6000) · 单向推进 | 《经济优先》(帝国凝聚力产出 +5%、研究速度（工程学） +5%)；《额外经费》(研究速度（工程学） +10%、每月能量币 -20%)；《专注研究》(研究速度（工程学） +20%、每月能量币 -40%)；《虚拟设计》(帝国凝聚力产出 +10%、每月能量币 -20%)；《紧急措施》(帝国凝聚力产出 +20%、每月能量币 -40%) |
 | 合成化（situation_synthetic_fertility_synthesization） | 帝国关切 | 1阶 (10) · 单向推进 | 《谨慎行事》(研究速度（工程学） -50%、每月合金 -50%)；《全速前进》(研究速度（工程学） -100%、每月合金 -100%) |
 | 塞塔娜的伟业（situation_synth_queen_doomclock） | 星海危机 | 4阶 (500→800→900→1000) · 单向推进 | 《自动天灾倒计时》 |
 | 塞塔娜：合成人女王（situation_synth_queen_player_facing） | 星海危机 | 2阶 (6→10) · 单向推进 | 《中庸观察》；《研究促进》(全科技研究速度 +25%、帝国凝聚力产出 -25%)；《促进军事》(舰船建造速度 +25%、帝国凝聚力产出 -25%) |
-| 义体化（situation_cyberization） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《谨慎》(研究速度（工程学） -5%)；《流水线》(研究速度（工程学） -10%)；《加班加点》(研究速度（工程学） -15%) |
-| 义体化（situation_cyberization_hive） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《谨慎》(研究速度（工程学） -5%)；《流水线》(研究速度（工程学） -10%)；《加班加点》(研究速度（工程学） -15%) |
+| [义体化](<#义体化>)（situation_cyberization） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《[谨慎](<#谨慎>)》(研究速度（工程学） -5%)；《流水线》(研究速度（工程学） -10%)；《加班加点》(研究速度（工程学） -15%) |
+| [义体化](<#义体化>)（situation_cyberization_hive） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《[谨慎](<#谨慎>)》(研究速度（工程学） -5%)；《流水线》(研究速度（工程学） -10%)；《加班加点》(研究速度（工程学） -15%) |
 | 商品统合（situation_paperclips） | 帝国关切 | 1阶 (120) · 单向推进 | 《超速》(工匠子个体岗位效率 +25%、工匠基础凝聚力产出 +1)；《完成》(工匠子个体岗位效率 +10%、工匠基础凝聚力产出 +0.5) |
-| 合成化（situation_digitization） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《纠错》(研究速度（工程学） -5%)；《实时》(研究速度（工程学） -10%)；《超频》(研究速度（工程学） -15%) |
-| 嬗变（situation_transformation） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《错误纠正》；《实时》(帝国凝聚力产出 -10%)；《超频》(帝国凝聚力产出 -20%) |
+| [合成化](<#合成化>)（situation_digitization） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《纠错》(研究速度（工程学） -5%)；《实时》(研究速度（工程学） -10%)；《超频》(研究速度（工程学） -15%) |
+| [嬗变](<#嬗变>)（situation_transformation） | 紧急事务 | 4阶 (250→500→750→1000) · 单向推进 | 《错误纠正》；《实时》(帝国凝聚力产出 -10%)；《超频》(帝国凝聚力产出 -20%) |
 | 从目标采收纳米机器人（situation_nanotech_consume_planet） | 事态发展 | 1阶 (1000) · 单向推进 | 《吞噬》；《克制》 |
 | 虚空虫行为（voidworm_country_situation） | 系统/隐性局势 | 1阶 (1) · 单向推进 | 《静观其变》 |
-| 虚空虫疫（situation_voidworm_plague） | 星海危机 | 3阶 (200→400→600) · 单向推进 | 《静观其变》；《保障我方舰队》(岗位合金产出 +15%、对虚空虫疫伤害 +15%)；《清除感染者》(虚空虫造成的轨道轰炸伤害 -0.3、人口幸福度 -10%)；《寻求治愈手段》(帝国凝聚力产出 +25%、每月社会学研究 -50%) |
+| [虚空虫疫](<#虚空虫疫>)（situation_voidworm_plague） | 星海危机 | 3阶 (200→400→600) · 单向推进 | 《静观其变》；《保障我方舰队》(岗位合金产出 +15%、对虚空虫疫伤害 +15%)；《清除感染者》(虚空虫造成的轨道轰炸伤害 -0.3、人口幸福度 -10%)；《寻求治愈手段》(帝国凝聚力产出 +25%、每月社会学研究 -50%) |
 | 黑针破坏分子（situation_sabotage） | 帝国关切 | 2阶 (100→150) · 单向推进 | 《什么也不做》；《肃清破坏分子》(每月能量币 -25%、人口幸福度 -25%)；《减轻损失》(每月矿物 -10%、每月合金 -10%) |
-| 狂暴的虚空虫（situation_frenzied_voidworms） | 帝国关切 | 1阶 (300) · 单向推进 | 《按兵不动》；《隐藏我方存在》；《挑拨巢穴》(每月 能量币 -100、每月社会学研究 +30%)；《饲育巢穴》(每月 矿物 -100) |
-| 基因重塑（genetic_ascension_situation） | 紧急事务 | 3阶 (333→667→1000) · 单向推进 | 《纯净》；《克隆》；《变异》 |
-| 基因重塑（genetic_ascension_situation_hive） | 紧急事务 | 3阶 (333→667→1000) · 单向推进 | 《纯净》；《克隆》；《变异》 |
-| 适应进化（evolutionary_predators_situation） | 帝国关切 | 1阶 (1000×已触发次数) · 单向推进 | 《吞噬》；《整合》；《合成》 |
-| 生长痛（behemoth_finale_situation） | 宏大野望 | 8阶 (80→180→300→440→600→780→980→1200) · 单向推进 | 《战斗》(舰船武器射速 +15%、装甲硬化 +50%)；《消化》(亚光航速减成 +30%、舰船武器射速 -25%)；《迁徙》(亚光速航速 +25%、闪避概率 +5) |
-| 具现身份（situation_unplugged_identity） | 帝国关切 | 3阶 (35→65→100) · 双向 | 《不予干涉》；《维持现状》；《顺应趋势》 |
+| [狂暴的虚空虫](<#狂暴的虚空虫>)（situation_frenzied_voidworms） | 帝国关切 | 1阶 (300) · 单向推进 | 《按兵不动》；《隐藏我方存在》；《挑拨巢穴》(每月 能量币 -100、每月社会学研究 +30%)；《饲育巢穴》(每月 矿物 -100) |
+| [基因重塑](<#基因重塑>)（genetic_ascension_situation） | 紧急事务 | 3阶 (333→667→1000) · 单向推进 | 《[纯净](<#纯净>)》；《[克隆](<#克隆>)》；《[变异](<#变异>)》 |
+| [基因重塑](<#基因重塑>)（genetic_ascension_situation_hive） | 紧急事务 | 3阶 (333→667→1000) · 单向推进 | 《[纯净](<#纯净>)》；《[克隆](<#克隆>)》；《[变异](<#变异>)》 |
+| [适应进化](<#适应进化>)（evolutionary_predators_situation） | 帝国关切 | 1阶 (1000×已触发次数) · 单向推进 | 《吞噬》；《整合》；《[合成](<#合成>)》 |
+| [生长痛](<#生长痛>)（behemoth_finale_situation） | 宏大野望 | 8阶 (80→180→300→440→600→780→980→1200) · 单向推进 | 《战斗》(舰船武器射速 +15%、装甲硬化 +50%)；《消化》(亚光航速减成 +30%、舰船武器射速 -25%)；《迁徙》(亚光速航速 +25%、闪避概率 +5) |
+| [具现身份](<#具现身份>)（situation_unplugged_identity） | 帝国关切 | 3阶 (35→65→100) · 双向 | 《不予干涉》；《维持现状》；《顺应趋势》 |
 | 毒化目标（situation_toxify_world） | 事态发展 | 1阶 (1000) · 单向推进 | 《地质辐射化》；《急停开关》 |
-| 红巨星膨胀（situation_red_giant_expansion） | 帝国关切 | 5阶 (300→600→900→1200→1500) · 单向推进 | 《安抚民众。》；《寻找原因。》(每月物理学研究 -10%)；《镇压骚乱。》；《破坏亚空间隧道。》；《火上浇油。》；《观望等待。》；《虹吸恒星物质。》；《继续虹吸。》；《稳定恒星。》；《停止活动。》；《逆转膨胀。》；《不惜一切代价。》 |
-| 深层挖掘（situation_cosmic_dawn） | 帝国关切 | 5阶 (100→200→300→400→500) · 单向推进 | 《露天开采》；《定向钻探》；《经济激励》 |
-| 动员（situation_galactic_hyperthermia_timer） | 宏大野望 | 2阶 (140→150) · 单向推进 | 《迎接余波》 |
-| 星系火风暴（situation_galactic_hyperthermia） | 宏大野望 | 4阶 (10→200→300→350) · 单向推进 | 《燃起火焰》；《熄灭火焰》 |
-| 灵能飞升（situation_breach_shroud） | 紧急事务 | 3阶 (500→750→1000) · 单向推进 | 《静观其变》；《组织冥想》(帝国凝聚力产出 -25%)；《物质冥想》(帝国凝聚力产出 -50%)；《分发泽珞》(帝国凝聚力产出 +25%)；《星界冥想》(帝国凝聚力产出 -50%)；《解开丝缕》(帝国凝聚力产出 +10%) |
+| [红巨星膨胀](<#红巨星膨胀>)（situation_red_giant_expansion） | 帝国关切 | 5阶 (300→600→900→1200→1500) · 单向推进 | 《安抚民众。》；《寻找原因。》(每月物理学研究 -10%)；《镇压骚乱。》；《破坏亚空间隧道。》；《火上浇油。》；《观望等待。》；《虹吸恒星物质。》；《继续虹吸。》；《稳定恒星。》；《停止活动。》；《逆转膨胀。》；《不惜一切代价。》 |
+| [深层挖掘](<#深层挖掘>)（situation_cosmic_dawn） | 帝国关切 | 5阶 (100→200→300→400→500) · 单向推进 | 《[露天开采](<#露天开采>)》；《定向钻探》；《经济激励》 |
+| [动员](<#动员>)（situation_galactic_hyperthermia_timer） | 宏大野望 | 2阶 (140→150) · 单向推进 | 《迎接余波》 |
+| [星系火风暴](<#星系火风暴>)（situation_galactic_hyperthermia） | 宏大野望 | 4阶 (10→200→300→350) · 单向推进 | 《燃起火焰》；《熄灭火焰》 |
+| [灵能飞升](<#灵能飞升>)（situation_breach_shroud） | 紧急事务 | 3阶 (500→750→1000) · 单向推进 | 《静观其变》；《组织冥想》(帝国凝聚力产出 -25%)；《物质冥想》(帝国凝聚力产出 -50%)；《分发泽珞》(帝国凝聚力产出 +25%)；《星界冥想》(帝国凝聚力产出 -50%)；《解开丝缕》(帝国凝聚力产出 +10%) |
 
 #### 3.4 全 92 项局势分类总表（进展方向、阶段数与可选方针）（续表 3：第 81–92 项／共 92 项）
 
 | 局势名称与脚本 ID | 分类与机制 | 阶段与月进度方向 | 可选方针（Approaches）与关键效果 |
 | --- | --- | --- | --- |
 | 实验测试（situation_experimental_testing） | 帝国关切 | 1阶 (60) · 单向推进 | 《暂停实验》；《物理学》；《社会学》；《工程学》 |
-| 轮回之终末（end_of_the_cycle） | 紧急事务 | 4阶 (150→300→450→600) · 单向推进 | 《放马过来》(灵能光环强度增加 +100%)；《小心为妙》(灵能光环效率 -50%、灵能光环强度增加 +50%)；《尽力拖延》(灵能光环效率 -99%) |
-| 灵能飞升（situation_breach_shroud_endbringers） | 帝国关切 | 3阶 (500→750→1000) · 单向推进 | 《静观其变》；《无明的意愿》(帝国凝聚力产出 +100%)；《抛弃肉身》(帝国凝聚力产出 +200%、每月 泽珞 +10) |
-| 轮回之终末（end_of_the_cycle_endbringers） | 帝国关切 | 4阶 (150→300→450→600) · 单向推进 | 《推动必然》(灵能光环强度增加 +100%)；《虚与委蛇》(灵能光环效率 -50%、灵能光环强度增加 +50%)；《拖延天命》(灵能光环效率 -99%) |
-| 旅客满意度（situation_passenger_satisfaction） | 帝国关切 | 7阶 (1→100→300→700→900→999→1000) · 双向 | 《严格的行程》；《引导式休闲》；《甲板嘉年华》 |
-| 核心阴谋（situation_core_conspiracy） | 事态发展 | 5阶 (20→40→60→80→100) · 双向 | 《赋权舰船功能》；《赋权人文福祉》 |
-| 运行储备（situation_nomad_economy） | 帝国关切 | 4阶 (动态阶段阈值) · 单向推进 | 《节约》(岗位所需的维护费 -50%、专家与复合子个体岗位效率 -50%)；《平衡》；《炽燃》(建筑建造速度 +50%、专家与复合子个体岗位效率 +50%)；《狂欢》(岗位效率 +100%、岗位产出的资源 +100%) |
-| 全面翻修（situation_grand_refurbishment） | 事态发展 | 4阶 (50→100→150→200) · 单向推进 | 《最低配额》；《标准日程》；《全面投资》 |
+| [轮回之终末](<#轮回之终末>)（end_of_the_cycle） | 紧急事务 | 4阶 (150→300→450→600) · 单向推进 | 《放马过来》(灵能光环强度增加 +100%)；《小心为妙》(灵能光环效率 -50%、灵能光环强度增加 +50%)；《尽力拖延》(灵能光环效率 -99%) |
+| [灵能飞升](<#灵能飞升>)（situation_breach_shroud_endbringers） | 帝国关切 | 3阶 (500→750→1000) · 单向推进 | 《静观其变》；《无明的意愿》(帝国凝聚力产出 +100%)；《抛弃肉身》(帝国凝聚力产出 +200%、每月 泽珞 +10) |
+| [轮回之终末](<#轮回之终末>)（end_of_the_cycle_endbringers） | 帝国关切 | 4阶 (150→300→450→600) · 单向推进 | 《推动必然》(灵能光环强度增加 +100%)；《虚与委蛇》(灵能光环效率 -50%、灵能光环强度增加 +50%)；《拖延天命》(灵能光环效率 -99%) |
+| [旅客满意度](<#旅客满意度>)（situation_passenger_satisfaction） | 帝国关切 | 7阶 (1→100→300→700→900→999→1000) · 双向 | 《严格的行程》；《引导式休闲》；《甲板嘉年华》 |
+| [核心阴谋](<#核心阴谋>)（situation_core_conspiracy） | 事态发展 | 5阶 (20→40→60→80→100) · 双向 | 《赋权舰船功能》；《赋权人文福祉》 |
+| [运行储备](<#运行储备>)（situation_nomad_economy） | 帝国关切 | 4阶 (动态阶段阈值) · 单向推进 | 《[节约](<#节约>)》(岗位所需的维护费 -50%、专家与复合子个体岗位效率 -50%)；《平衡》；《炽燃》(建筑建造速度 +50%、专家与复合子个体岗位效率 +50%)；《狂欢》(岗位效率 +100%、岗位产出的资源 +100%) |
+| [全面翻修](<#全面翻修>)（situation_grand_refurbishment） | 事态发展 | 4阶 (50→100→150→200) · 单向推进 | 《最低配额》；《标准日程》；《全面投资》 |
 | 吞食目标（situation_arkship_lithoid_consume_planet） | 帝国关切 | 1阶 (1000) · 单向推进 | 《吞噬》 |
 | 侵蚀目标（situation_arkship_nanotech_consume_planet） | 事态发展 | 1阶 (1000) · 单向推进 | 《吞噬》 |
-| 灵性修炼（situation_spirit_cultivation） | 系统/隐性局势 | 1阶 (动态阶段阈值) · 单向推进 | 《自由修炼》；《心之修炼》(研究员维护费 +10%)；《身之修炼》(劳工岗位产出 -10%)；《神经钉定》(全科技研究速度 -25%) |
-| 意识形态叛乱（situation_ideological_revolt） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《放任自流》；《分配舒适度》；《实施严惩手段》(士兵每100人口稳定度 +1.5、陆军建造速度 +50%)；《采纳意识形态》；《放弃意识形态》 |
+| [灵性修炼](<#灵性修炼>)（situation_spirit_cultivation） | 系统/隐性局势 | 1阶 (动态阶段阈值) · 单向推进 | 《自由修炼》；《心之修炼》(研究员维护费 +10%)；《身之修炼》(劳工岗位产出 -10%)；《神经钉定》(全科技研究速度 -25%) |
+| [意识形态叛乱](<#意识形态叛乱>)（situation_ideological_revolt） | 紧急事务 | 4阶 (25→50→75→100) · 单向推进 | 《放任自流》；《分配舒适度》；《实施严惩手段》(士兵每100人口稳定度 +1.5、陆军建造速度 +50%)；《采纳意识形态》；《放弃意识形态》 |
 
 ### 四、全 16 项《星界行动》与全 27 项《稀有文物行动》全图鉴
 
 #### 4.1 全 16 项《星界行动》完整图鉴与优先级推荐（`astral_planes_actions.txt`）
 
-- **核心优先级排序**：开局 `1` 条裂隙优先**《星界虹吸》**（连开 3 次解锁三阶星界建筑提升丝缕上限与产出）→ `3` 条裂隙**《维度锁》**（锁虫洞/L-星门 `10` 年防偷家）与**《折叠超空间》**（解锁舰队`星界跃迁`无视距离突袭）→ `4` 条裂隙**《次元位移》**（解锁`相位舰队`跳过星系护盾直击船体）与**《并行巡展》**（同时激活第二个遗珍主动效果）→ `5` 条裂隙**《召唤异次元舰队》**（暴兵免舰容异次元特遣队）与**《位面掌控》**（解锁 3 项星界法令）。
+- **核心优先级排序**：开局 `1` 条裂隙优先**《[星界虹吸](<#星界虹吸>)》**（连开 3 次解锁三阶星界建筑提升丝缕上限与产出）→ `3` 条裂隙**《维度锁》**（锁虫洞/[L-星门](<#L-星门>) `10` 年防偷家）与**《折叠超空间》**（解锁舰队`星界跃迁`无视距离突袭）→ `4` 条裂隙**《次元位移》**（解锁`相位舰队`跳过星系护盾直击船体）与**《[并行巡展](<#并行巡展>)》**（同时激活第二个遗珍主动效果）→ `5` 条裂隙**《召唤异次元舰队》**（暴兵免舰容异次元特遣队）与**《位面掌控》**（解锁 3 项星界法令）。
 
 | 星界行动名称与脚本 ID | 裂隙门槛与冷却／次数 | 星界丝缕消耗 | 核心效果与前置条件 |
 | --- | --- | --- | --- |
 | 星界助推（action_astral_boost） | 需 1 裂隙 · 冷却 1800 天 | 500–1000 星界丝缕（每次+50） | 5 年内亚光速航速 +15%、超空间跃迁充能时间 -15% |
-| 获得量子弹弓洞见（action_quantum_catapult_insight） | 需 2 裂隙 · 限 1 次 | 750 星界丝缕 | 获得《量子弹弓》科技 25% 进度（需《四海皆臣》DLC） |
+| 获得量子弹弓洞见（action_quantum_catapult_insight） | 需 2 裂隙 · 限 1 次 | 750 星界丝缕 | 获得《[量子弹弓](<#量子弹弓>)》科技 25% 进度（需《[四海皆臣](<#四海皆臣>)》DLC） |
 | 星界校正（action_quantum_catapult_insight_2） | 需 2 裂隙 · 限 1 次 | 1500 星界丝缕 | 弹弓精度 +25%、量子伏击射速 +15%、量子伏击持续时间 +100% |
-| 获得大迁徙跃迁洞见（action_exodus_jump_insight） | 需 2 裂隙 · 限 1 次 | 750 星界丝缕 | 获得《大迁徙跃迁协调器》科技 25% 进度（需《星海游牧》DLC） |
-| 星界校正（action_exodus_jump_insight_2） | 需 2 裂隙 · 限 1 次 | 1500 星界丝缕 | 大迁徙跃迁精度与方舟伏击强化修正（需《星海游牧》DLC） |
+| 获得大迁徙跃迁洞见（action_exodus_jump_insight） | 需 2 裂隙 · 限 1 次 | 750 星界丝缕 | 获得《大迁徙跃迁协调器》科技 25% 进度（需《[星海游牧](<#星海游牧>)》DLC） |
+| 星界校正（action_exodus_jump_insight_2） | 需 2 裂隙 · 限 1 次 | 1500 星界丝缕 | 大迁徙跃迁精度与方舟伏击强化修正（需《[星海游牧](<#星海游牧>)》DLC） |
 | 召唤异次元舰队（action_summon_dimensional_fleet） | 需 5 裂隙 · 冷却 1800 天 | 1750 星界丝缕 | 从一个未知的时空召唤一支强大的舰队。他们可以在我们的次元停留至多10年。 |
 | 星界裂分（action_astral_splitting） | 需 0 裂隙 · 限 4 次 · 冷却 3600 天 | 300–1200 星界丝缕（每次+300） | 在随机一个你控制的恒星系内创造一道星界裂隙。 必须控制一个不与其他星界裂隙毗邻的恒星系。 |
 | 获得物理学洞见（action_gain_physics_insight） | 需 0 裂隙 · 冷却 1800 天 | 250–1750 星界丝缕（每次+50） | 5 年内每月物理学研究产出 +10% |
-| 获得超空间中继器洞见（action_hyper_relay_insight） | 需 2 裂隙 | 300 星界丝缕 | 获得《超空间中继器》科技 50% 进度（需《四海皆臣》DLC） |
+| 获得超空间中继器洞见（action_hyper_relay_insight） | 需 2 裂隙 | 300 星界丝缕 | 获得《[超空间中继器](<#超空间中继器>)》科技 50% 进度（需《[四海皆臣](<#四海皆臣>)》DLC） |
 | 闪铸超空间中继器（action_flash_forge_hyper_relay） | 需 2 裂隙 · 冷却 900 天 | 500–1000 星界丝缕（每次+50） | 允许我们的工程船在一个星系中瞬间建造一座超空间中继器而不需任何花费。 |
-| 并行巡展（action_lateral_artifacting） | 需 4 裂隙 · 冷却 3600 天 | 动态星界丝缕（随剩余冷却递增） | 可以在当前巡回展览的期限尚未截止时激活第二件遗珍。 |
+| [并行巡展](<#并行巡展>)（action_lateral_artifacting） | 需 4 裂隙 · 冷却 3600 天 | 动态星界丝缕（随剩余冷却递增） | 可以在当前巡回展览的期限尚未截止时激活第二件遗珍。 |
 | 维度锁（action_dimensional_lock） | 需 3 裂隙 · 冷却 3600 天 | 动态星界丝缕（随剩余冷却递增） | 使科研船能在虫洞、L-星门或者虚境隧道放置一枚维度锁。一旦上锁，只有获得你许可的舰队才可进入。维度锁将维持10年。 |
 | 折叠超空间（action_folding_hyperspace） | 需 3 裂隙 · 限 1 次 | 1000 星界丝缕 | 解锁星界跃迁舰队行动，使你的舰队可以瞬间跃迁至你边境内的任一星系。 |
 | 次元位移（action_dimensional_shifting） | 需 4 裂隙 · 限 1 次 | 1000 星界丝缕 | 解锁舰队相移舰队行动，使舰队可以从现实相位中移出，在一个安全的维度停留180天。 舰队返航时将被完全维修。 |
-| 星界虹吸（action_astral_siphon） | 需 1 裂隙 · 限 3 次 · 冷却 3600 天 | 700 星界丝缕 | 时空织构可以被某种方法拆解。建造一些精心校准的提取装置，我们可以稳定地产出一些星界丝缕。 |
+| [星界虹吸](<#星界虹吸>)（action_astral_siphon） | 需 1 裂隙 · 限 3 次 · 冷却 3600 天 | 700 星界丝缕 | 时空织构可以被某种方法拆解。建造一些精心校准的提取装置，我们可以稳定地产出一些星界丝缕。 |
 | 位面掌控（action_planar_mastery） | 需 5 裂隙 · 限 1 次 | 1500 星界丝缕 | 解锁新法令：星界织合、星界盾护以及维度巡展。 |
 
 #### 4.2 全 27 项《稀有文物行动》完整图鉴（`artifact_actions.txt`）
@@ -718,7 +718,7 @@ type: text/markdown
 | 文物行动名称与脚本 ID | 小型文物消耗 | 冷却与触发限制 | 核心效果（官方译名） |
 | --- | --- | --- | --- |
 | 奥术科技逆向工程（artifact_arcane_deciphering） | 500 小型文物 | 需《奥术解码》科技 · 冷却 720 天 | 拆解稀有文物以获取随机科研增益。这有可能提升某个科技的科研进度，获得研究点数或者获得临时的科研速度加成。 冷却时间：720 |
-| 发现L-星门线索（artifact_lgate_clue） | 1000 小型文物 | 发现L-星门后 · 冷却 3,600 天 | 立即生成 1 条 L-星门线索（用于开启 L-星门） |
+| [发现L-星门线索](<#发现L-星门线索>)（artifact_lgate_clue） | 1000 小型文物 | 发现L-星门后 · 冷却 3,600 天 | 立即生成 1 条 L-星门线索（用于开启 L-星门） |
 | 宣告宗教启示（artifact_proclaim_religious_finding） | 100 小型文物 | 唯心主义 · 冷却 3,600 天 | 获得 1 阶凝聚力奖励并施加 3,600 天帝国凝聚力与思潮加成 |
 | 宣示优越（artifact_proclaim_superiority） | 100 小型文物 | 排外主义 · 冷却 3,600 天 | 获得 1 阶影响力奖励并施加 3,600 天宣示优越修正 |
 | 展示多样性（artifact_celebrate_diversity） | 100 小型文物 | 非格式塔且非排外 · 冷却 3,600 天 | 获得 1 阶凝聚力奖励并施加 3,600 天展示多样性修正 |
@@ -729,30 +729,30 @@ type: text/markdown
 | 庇护所展会（殖民地决议）（artifact_sanctuary_exhibits） | 100 小型文物 | 为殖民地添加 3,600 天文物展出决议 | 公开展出稀有文物，用过去的奇观取悦我们的活体陈设。 该行动必须作为一个决议在殖民地上执行。 |
 | 研究军事方面的应用（artifact_find_military_applications） | 150 小型文物 | 需《奥术解码》或对应事件解锁 · 冷却 900 天（两项互斥冷却） | 花费稀有文物以获得军事方面的随机加成。 进行该项目将在一段时间内禁止民用方面的应用研究。 冷却时间：900 |
 | 研究民用方面的应用（artifact_find_peaceful_applications） | 150 小型文物 | 需《奥术解码》或对应事件解锁 · 冷却 900 天（两项互斥冷却） | 花费稀有文物以获得民用方面的随机加成。 进行该项目将在一段时间内禁止军事方面的应用研究。 冷却时间：900 |
-| 卖给私人收藏家（artifact_sell_collector） | 50 小型文物 | 未启用《博物天枢》DLC · 冷却 180 天 | 出售 50 稀有文物换取 +500 能量币（格式塔需已入共同体且银河市场成立） |
+| 卖给私人收藏家（artifact_sell_collector） | 50 小型文物 | 未启用《[博物天枢](<#博物天枢>)》DLC · 冷却 180 天 | 出售 50 稀有文物换取 +500 能量币（格式塔需已入共同体且银河市场成立） |
 | ？？？？？（artifact_arcane_deciphering_locked） | 未解锁占位 | 前置科技未研究时的UI锁定占位项 | 未解锁状态提示（研究《奥术解码》或对应科技后解锁） |
 | ？？？？？（artifact_find_military_applications_locked） | 未解锁占位 | 前置科技未研究时的UI锁定占位项 | 未解锁状态提示（研究《奥术解码》或对应科技后解锁） |
 | ？？？？？（artifact_find_peaceful_applications_locked） | 未解锁占位 | 前置科技未研究时的UI锁定占位项 | 未解锁状态提示（研究《奥术解码》或对应科技后解锁） |
-| 伊拉斯人的秘密（artifact_irassian_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究伊拉斯人的秘密。 |
-| 尤特的秘密（artifact_yuht_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究尤特的秘密。 |
-| 因内特贸易体的秘密（artifact_inetian_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究因内特贸易体的秘密。 |
-| 阿达卡利亚的秘密（artifact_adakkaria_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究阿达卡利亚的秘密。 |
-| 沃陶姆的秘密（artifact_vultaum_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究沃陶姆的秘密。 |
-| 赛博勒克斯的秘密（artifact_cybrex_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究赛博勒克斯的秘密 |
-| 第一联盟的秘密（artifact_league_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究第一联盟的秘密。 |
-| 巴奥的秘密（artifact_baol_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究巴奥的秘密。 |
-| 泽珞族的秘密（artifact_zroni_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究泽珞族的秘密。 |
-| 发现先驱者洞见（artifact_precursor_clue） | 500 小型文物 | 先驱者事件链进行中 · 冷却 1,800 天 | 获得一处先驱者遗址的位置。 冷却时间：1800天 |
-| 文物分析（artifact_analysis） | 300 起（每次 +50，上限 5 次） | 《博物天枢》DLC · 限 5 次（随机获未拥有标本） | 我们收集到的文物并非都像最初看起来那样平淡无奇。经过一些关键分析，我们可以筛选出更有趣的物件。 |
+| [伊拉斯人的秘密](<#伊拉斯人的秘密>)（artifact_irassian_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究伊拉斯人的秘密。 |
+| [尤特的秘密](<#尤特的秘密>)（artifact_yuht_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究尤特的秘密。 |
+| [因内特贸易体的秘密](<#因内特贸易体的秘密>)（artifact_inetian_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究因内特贸易体的秘密。 |
+| [阿达卡利亚的秘密](<#阿达卡利亚的秘密>)（artifact_adakkaria_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究阿达卡利亚的秘密。 |
+| [沃陶姆的秘密](<#沃陶姆的秘密>)（artifact_vultaum_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究沃陶姆的秘密。 |
+| [赛博勒克斯的秘密](<#赛博勒克斯的秘密>)（artifact_cybrex_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究赛博勒克斯的秘密 |
+| [第一联盟的秘密](<#第一联盟的秘密>)（artifact_league_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究第一联盟的秘密。 |
+| [巴奥的秘密](<#巴奥的秘密>)（artifact_baol_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究巴奥的秘密。 |
+| [泽珞族的秘密](<#泽珞族的秘密>)（artifact_zroni_research） | 750 小型文物 | 完成对应先驱者事件链后永久解锁 | 深入探究泽珞族的秘密。 |
+| [发现先驱者洞见](<#发现先驱者洞见>)（artifact_precursor_clue） | 500 小型文物 | 先驱者事件链进行中 · 冷却 1,800 天 | 获得一处先驱者遗址的位置。 冷却时间：1800天 |
+| 文物分析（artifact_analysis） | 300 起（每次 +50，上限 5 次） | 《[博物天枢](<#博物天枢>)》DLC · 限 5 次（随机获未拥有标本） | 我们收集到的文物并非都像最初看起来那样平淡无奇。经过一些关键分析，我们可以筛选出更有趣的物件。 |
 
 #### Wiki 补遗：`Policies`、`Edicts`、`Factions`、`Situations` 与 `Astral_Planes` 交叉核对纠偏
 
 对照 Stellaris Wiki `Policies`（4.6）、`Economic_policies`（4.6）、`Edicts`（4.6）、`Factions`（4.6）、`Situations`（标明 3.14 待更新）及 `Astral_threads`（`Astral_actions`）页面，结合 `v4.6.1` 源码核验补遗如下：
 
-1. **《知识交流》贸易政策（`trade_policy_knowledge_exchange`）转化数值核实**：Wiki `Economic_policies` 将转化率简记为 `50% 贸易 + 30% 能量 + 20% 科研`； 与简体中文官方本地化实装为 `set_trade_conversions = { trade=0.5, physics=0.1, society=0.1, engineering=0.1, energy=0.15 }`，即面板每 `1` 贸易额实时产出 **`0.5` 贸易额 + `0.3` 能量币 + `0.2` 物理学 + `0.2` 社会学 + `0.2` 工程学**（三系合计 `0.6` 研究点）。
-2. **星界行动数（16 项 vs Wiki 14 项）**：Wiki `Astral_actions` 仅收录 `14` 项，遗漏了《星海游牧》DLC 新增的 **`action_exodus_jump_insight`**（`获得大迁徙跃迁洞见`，2 裂隙 / 750 丝缕 / +25% 进度）与 **`action_exodus_jump_insight_2`**（`星界校正`，2 裂隙 / 1500 丝缕），`v4.6.1` 共计 `16` 项。
+1. **《[知识交流](<#知识交流>)》贸易政策（`trade_policy_knowledge_exchange`）转化数值核实**：Wiki `Economic_policies` 将转化率简记为 `50% 贸易 + 30% 能量 + 20% 科研`； 与简体中文官方本地化实装为 `set_trade_conversions = { trade=0.5, physics=0.1, society=0.1, engineering=0.1, energy=0.15 }`，即面板每 `1` 贸易额实时产出 **`0.5` 贸易额 + `0.3` 能量币 + `0.2` 物理学 + `0.2` 社会学 + `0.2` 工程学**（三系合计 `0.6` 研究点）。
+2. **星界行动数（16 项 vs Wiki 14 项）**：Wiki `Astral_actions` 仅收录 `14` 项，遗漏了《[星海游牧](<#星海游牧>)》DLC 新增的 **`action_exodus_jump_insight`**（`获得大迁徙跃迁洞见`，2 裂隙 / 750 丝缕 / +25% 进度）与 **`action_exodus_jump_insight_2`**（`星界校正`，2 裂隙 / 1500 丝缕），`v4.6.1` 共计 `16` 项。
 3. **赤字破产局势在 `4.6.1` 的新规则（Wiki 停留 3.14）**：Wiki `Situations` 未包含 `v4.6.1` 对《能量短缺》的补充规则——机械帝国计算岗效率 `-33% ~ -75%`、《突触凝炼机》`-100%` 效率与 `+200%` 净化速度，以及生物船帝国免疫能量短缺舰战惩罚（转由食物短缺承担）。
-4. **游牧与《意志之力》派系重做**：`4.6` 中传统 8 大派系扩展为 `42` 类（含《赛博信条》双阶、`假面舞会`/`帷幕`/`大舞`意识形态 21 类子派系及格式塔榨取型`大互联`），且 `1,000` 凝聚力一次性扶持/镇压彻底取代旧版持续耗费，镇压狂热派系还将触发政治反弹事件；同时《意志之力》新增格式塔帝国在意识形态强度达到 **`750`** 时即可解锁《意识形态影响》（`ideological_leverage`）政策。
+4. **游牧与《[意志之力](<#意志之力>)》派系重做**：`4.6` 中传统 8 大派系扩展为 `42` 类（含《赛博信条》双阶、`假面舞会`/`帷幕`/`大舞`意识形态 21 类子派系及格式塔榨取型`大互联`），且 `1,000` 凝聚力一次性扶持/镇压彻底取代旧版持续耗费，镇压狂热派系还将触发政治反弹事件；同时《[意志之力](<#意志之力>)》新增格式塔帝国在意识形态强度达到 **`750`** 时即可解锁《[意识形态影响](<#意识形态影响>)》（`ideological_leverage`）政策。
 
 ---
 

@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Red Eye Beam
+entity-ids: RED_EYE_BEAM, RED_EYE_BEAM_SMALL, RED_EYE_BEAM_MEDIUM, RED_EYE_BEAM_LARGE, RED_EYE_BEAM_EXTRA_LARGE, red_eye_beam
+entity-summary: 一种生物的晶状体被增强以发射高强度红色激光束。对基因型进行进一步改造可以触发多个眼球的同步发育。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 红眼光线
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 岗位职业 / 线人资产
+entity-category: 岗位职业
+entity-en: Synapse Drone
+entity-ids: synapse_drone, primitive_hive_synapse_drone_2, asset_synapse_drone
+entity-summary: 作为突触结构的宏观体现，这些子个体专注于强化主脑所传播的指令信息无缝持续而不受干扰。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
+title: 突触子个体
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]

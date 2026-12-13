@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Psionic Bio-Lightning
+entity-ids: PSIONIC_BIO_LIGHTNING, BIO_PSIONIC_LIGHTNING, PSIONIC_BIO_LIGHTNING_SMALL, PSIONIC_BIO_LIGHTNING_MEDIUM, PSIONIC_BIO_LIGHTNING_LARGE, PSIONIC_BIO_LIGHTNING_EXTRA_LARGE
+entity-summary: 由电流与以太能量构成的致命混合体。这些生物电腺体能够产生武器化的燃烧等离子束，并注入灵能属性。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 灵能生物闪电
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

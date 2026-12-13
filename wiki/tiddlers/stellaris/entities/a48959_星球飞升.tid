@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 核心机制术语
+entity-en: Planetary Ascension
+entity-ids: PLANETARY_ASCENSION_COST_REDUCTION_MIN
+entity-summary: 消耗凝聚力提升殖民地专精产出并降低规模贡献，v4.6.1 成本减免存在 0.1（最高 -90%）硬下限。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
+title: 星球飞升
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[10 · 底层演算法与全数值公式手册]]

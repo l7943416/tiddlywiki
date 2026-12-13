@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 行星地貌 / 异常现象
+entity-category: 行星地貌
+entity-en: Electrified Oceans
+entity-ids: d_electrified_oceans, ELECTRIC_WATERS_CAT
+entity-summary: 一股永恒的电流在行星浩瀚的海洋中涌动。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星地貌 Stellaris v4.6.1 agent-inbox
+title: 带电海洋
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]

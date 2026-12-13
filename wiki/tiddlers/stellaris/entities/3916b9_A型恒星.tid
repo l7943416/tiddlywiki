@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Class A Star
+entity-ids: pc_a_star
+entity-summary: 这些相对年轻的白色或青白色的主序星通常是肉眼观测中最引人注目的。它们体积巨大并且自转飞速，但最终会演变成慢速的低温的红巨星。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: A型恒星
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

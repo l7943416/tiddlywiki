@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Class M Star
+entity-ids: pc_m_star
+entity-summary: 宇宙中最为普遍存在的恒星类型，往往被称为红矮星。它们的亮度很低，这意味着它们很难被肉眼观察到。尽管他们拥有非常长的寿命，很少发射出紫外线的红矮星对大多数生命的维持和居住是不利的。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: M型恒星
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

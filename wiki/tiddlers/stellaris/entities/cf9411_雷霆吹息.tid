@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Lightning Breath
+entity-ids: LIGHTNING_BREATH, LIGHTNING_BREATH_SMALL, LIGHTNING_BREATH_MEDIUM, LIGHTNING_BREATH_LARGE, LIGHTNING_BREATH_EXTRA_LARGE, lightning_breath
+entity-summary: 用生物电导管对现有的呼吸系统进行修改能让生物获得“呼出”穿透性电弧的能力。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 雷霆吹息
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

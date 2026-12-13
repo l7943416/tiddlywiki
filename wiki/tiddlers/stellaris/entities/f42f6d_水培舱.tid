@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 星基模块 / 星基建筑
+entity-category: 星基模块
+entity-en: Hydroponics Bay
+entity-ids: waystation_hydroponics_module, hydroponics_bay
+entity-summary: 驿站上的专用种植舱在受控环境中培育粮食作物，确保为过往舰队提供稳定的补给。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/星基模块 Stellaris v4.6.1 agent-inbox
+title: 水培舱
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

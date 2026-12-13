@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 武器与组件
+entity-category: 甲盾与辅件
+entity-ids: ZERO_POINT_REACTOR, CORVETTE_ZERO_POINT_REACTOR, DESTROYER_ZERO_POINT_REACTOR, CRUISER_ZERO_POINT_REACTOR, BATTLESHIP_ZERO_POINT_REACTOR, TITAN_ZERO_POINT_REACTOR
+entity-summary: 提取真空零点能是目前最高效的产能方式，可以近乎无限地供应舰船能源。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 零点反应堆
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]

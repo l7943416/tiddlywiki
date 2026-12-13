@@ -1,6 +1,6 @@
 caption: 14 · 控制台指令与ID
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 14_控制台指令作弊码与全实体ID速查手册_v4.6.1.md
 stellaris-kind: volume
 stellaris-order: 14
@@ -12,7 +12,7 @@ type: text/markdown
 
 > **游戏名称**：《群星》（Stellaris）
 > **精确版本**：Corona Borealis v4.6.1｜全 36 款官方中文 DLC
-> **覆盖模块**：全 82 条 v4.6.1 实装控制台作弊指令（开关/资源/科技/星球巨构/舰队/外交/4.x意志之力与游牧专属/事件/极限修正）、21 项资源代码及 68 遗珍/90 巨构/67 行星/50 飞升/64 起源/95 理念官方中文名与精确脚本 ID 速查表
+> **覆盖模块**：全 82 条 v4.6.1 实装控制台作弊指令（开关/资源/科技/星球巨构/舰队/外交/4.x[意志之力](<#意志之力>)与游牧专属/事件/极限修正）、21 项资源代码及 68 遗珍/90 巨构/67 行星/50 飞升/64 起源/95 理念官方中文名与精确脚本 ID 速查表
 > **同步来源**：`stellaris-4.6-guide/notebooklm_export/14_控制台指令作弊码与全实体ID速查手册_v4.6.1.md`（同步日期：2026-12-13）
 > **所属知识库**：[《群星》Corona Borealis v4.6.1 全量攻略与百科知识库](<#《群星》Corona Borealis v4.6.1 全量攻略与百科知识库>)
 
@@ -21,7 +21,7 @@ type: text/markdown
 ## 一、控制台开启方式与铁人／作用域警示
 
 - **开启按键**：对局内按键盘左上角 `~`（或 `` ` `` / `Shift+Alt+C`）唤出控制台；**铁人模式（Ironman）与多人联机禁用控制台**。
-- **实体 ID 查询**：先输入 `debugtooltip`，将鼠标悬停在国家国旗、星球、领袖、物种或意识形态上即可读取真实数字 ID 与脚本键名。
+- **实体 ID 查询**：先输入 `debugtooltip`，将鼠标悬停在国家国旗、星球、领袖、物种或[意识形态](<#意识形态>)上即可读取真实数字 ID 与脚本键名。
 - **选中对象 vs 无选中对象**：
   - 添加星球特征/区块/人口修正前须**点击选中目标星球**；
   - `instant_build`、`invincible`、`research_all_technologies` 等全局开关**对 AI 同样生效或影响极大**，建议先暂停游戏、输入执行、立刻再输入一次关闭；
@@ -57,8 +57,8 @@ type: text/markdown
 | 添加凝聚力（unity） | 语法:`unity <数量>`；例:`unity 50000` | 直接增加指定数量的凝聚力（点传统、星球飞升与激活遗珍，默认 +500）。 | 常规安全可用 |
 | 添加影响力（influence） | 语法:`influence <数量>`；例:`influence 1000` | 直接增加指定数量的影响力（默认 +5000，受上限截断）。 | 常规安全可用 |
 | 添加任意战略/高级资源（resource） | 语法:`resource <资源ID> <数量>`；例:`resource consumer_goods 20000` | 通用资源指令：支持消费品、易爆微粒、异星天然气、稀有水晶、暗物质、泽珞、活体金属、纳米机器人。 | 常规安全可用 |
-| 添加稀有文物（minor_artifacts） | 语法:`minor_artifacts <数量>`；例:`minor_artifacts 2000` | 直接增加指定数量的稀有文物（考古组件配装必备）。 | 需《上古之遗》 |
-| 添加星界丝缕（astral_threads） | 语法:`astral_threads <数量>`；例:`astral_threads 1000` | 直接增加指定数量的星界丝缕，用于星界行动与双遗珍并行。 | 需《星界位面》 |
+| 添加稀有文物（minor_artifacts） | 语法:`minor_artifacts <数量>`；例:`minor_artifacts 2000` | 直接增加指定数量的稀有文物（考古组件配装必备）。 | 需《[上古之遗](<#上古之遗>)》 |
+| 添加星界丝缕（astral_threads） | 语法:`astral_threads <数量>`；例:`astral_threads 1000` | 直接增加指定数量的星界丝缕，用于星界行动与双遗珍并行。 | 需《[星界位面](<#星界位面>)》 |
 | 向选中星球添加人口（add_pops） | 语法:`add_pops <物种ID> <数量>`；例:`add_pops 1 500` | 在选中的殖民地上按物种 ID 添加人口；只输 add_pops 不加参数可列出所有物种 ID（创始物种通常为 1）。 | 常规安全可用 |
 | 瞬间填满选中星球住房（populate） | 语法:`populate`；例:`populate` | 把当前选中星球的全部空闲住房瞬间用人口填满。 | 常规安全可用 |
 
@@ -80,12 +80,12 @@ type: text/markdown
 
 | 指令名称与命令（cmd） | 语法与实用示例 | 实装效果说明 | 注意事项与扩展要求 |
 | --- | --- | --- | --- |
-| 改造选中天体类别（盖亚/理想城等）（planet_class） | 语法:`planet_class <星球类别ID>`；例:`planet_class pc_gaia` | 将当前选中的星球直接变成盖亚（pc_gaia）、理想城（pc_city）、机械星球（pc_machine）等任意类别。 | 必须先用鼠标左键选中目标星球！若未选中任何星球就执行，全银河所有天体都会被一起改造！ |
+| 改造选中天体类别（盖亚/理想城等）（planet_class） | 语法:`planet_class <星球类别ID>`；例:`planet_class pc_gaia` | 将当前选中的星球直接变成盖亚（pc_gaia）、[理想城](<#理想城>)（pc_city）、[机械星球](<#机械星球>)（pc_machine）等任意类别。 | 必须先用鼠标左键选中目标星球！若未选中任何星球就执行，全银河所有天体都会被一起改造！ |
 | 修改选中星球尺寸（最大区划数）（planet_size） | 语法:`planet_size <格数>`；例:`planet_size 30` | 直接改变当前选中星球的尺寸上限，突破天然大小限制。 | 建议不要超过 50；大于 78 时星球模型会发生反向偏移。 |
 | 修改选中星球飞升等级（planet_ascension_tier） | 语法:`planet_ascension_tier <等级>`；例:`planet_ascension_tier 10` | 瞬间将当前选中殖民地的行星飞升等级调为指定级数（甚至可突破常规 10 级上限）。 | 常规安全可用 |
 | 在当前星系直接生成巨构（create_megastructure） | 语法:`create_megastructure <巨构ID>`；例:`create_megastructure dyson_sphere_5` | 在当前进入的恒星系视图里直接刷出完工版或废墟版巨构（戴森球、黑洞球、星门、巨型船坞等）。 | 轨道环（Orbital Ring）无法通过此指令正确生成；定居与游牧不可跨阵营生成专属巨构。 |
 | 激活全银河所有废弃星门（activate_gateways） | 语法:`activate_gateways`；例:`activate_gateways` | 瞬间修复并打通星系内所有尚未修复的废弃星门。 | 常规安全可用 |
-| 直接获取指定遗珍（或全遗珍）（add_relic） | 语法:`add_relic <遗珍ID ／ all>`；例:`add_relic r_contingency_core` | 获取任意一件遗珍，输入 add_relic all 可一键抱走全游戏全部遗珍。 | 通过指令刷出的「赛博勒克斯兵工厂」首次激活可能存在异常，再次激活恢复正常。 |
+| 直接获取指定遗珍（或全遗珍）（add_relic） | 语法:`add_relic <遗珍ID ／ all>`；例:`add_relic r_contingency_core` | 获取任意一件遗珍，输入 add_relic all 可一键抱走全游戏全部遗珍。 | 通过指令刷出的「[赛博勒克斯兵工厂](<#赛博勒克斯兵工厂>)」首次激活可能存在异常，再次激活恢复正常。 |
 | 瞬间完成当前考古遗址阶段（finish_arc_stage） | 语法:`finish_arc_stage`；例:`finish_arc_stage` | 选中正在发掘的考古遗址星球（需有科研船在掘），立刻推完本阶段进度。 | 常规安全可用 |
 | 强行在选中星球添加失落建筑（effect add_building =） | 语法:`effect add_building = <建筑ID>`；例:`effect add_building = building_fe_dome` | 在当前选中星球的主城区直接塞入指定建筑（如失落帝国天穹 building_fe_dome）。 | 常规安全可用 |
 
@@ -96,7 +96,7 @@ type: text/markdown
 | 按最新设计一键刷满编舰队（create_navy） | 语法:`create_navy <舰容比例>`；例:`create_navy 1` | 依据玩家当前的最新舰船设计，按海军容量比例瞬间刷出一支主力舰队（1 = 100%，0.5 = 50%）。 | 常规安全可用 |
 | 生成指定名称的单艘舰船（add_ship） | 语法:`add_ship <舰船设计名>`；例:`add_ship Avatar` | 刷出包含 1 艘指定设计名舰船的舰队（控制台内按 Tab 可查看各种 NPC/失落/星神兽船名）。 | 直接刷出的主宰（Juggernaut）无法建造、升级或修理舰船。 |
 | 对选中舰队直接造成船体伤害（damage） | 语法:`damage <伤害值>`；例:`damage 999999` | 让当前选中的敌我舰队中每艘船立刻承受指定船体伤害，输入大数即可瞬间清屏。 | 常规安全可用 |
-| 强制接管选中星球/星基/舰队（own） | 语法:`own [可选:星球ID]`；例:`own` | 立即把当前选中的星球、恒星基地或舰队划归玩家所有，无需打仗。 | 常规安全可用 |
+| 强制接管选中星球/星基/[舰队](<#舰队>)（own） | 语法:`own [可选:星球ID]`；例:`own` | 立即把当前选中的星球、恒星基地或舰队划归玩家所有，无需打仗。 | 常规安全可用 |
 | 一键全境吞并目标帝国（annex） | 语法:`annex <帝国ID>`；例:`annex 3` | 直接接管指定帝国 ID 旗下的全部殖民地与恒星基地（先用 debugtooltip 查 ID）。 | 常规安全可用 |
 | 直接蒸发选中舰队（effect destroy_fleet = this） | 语法:`effect destroy_fleet = this`；例:`effect destroy_fleet = this` | 无视无敌与护盾，直接从地图上彻底移除当前选中的舰队。 | 常规安全可用 |
 
@@ -111,22 +111,22 @@ type: text/markdown
 | 给指定领袖添加特质（add_trait_leader） | 语法:`add_trait_leader <领袖ID> <特质ID>`；例:`add_trait_leader 0 leader_trait_spark_of_genius` | 只输入领袖 ID 不加特质名可打印该职业所有可用特质 ID（初始统治者 ID 恒为 0）。 | 常规安全可用 |
 | 直接拉满谍报网渗透度（add_spynetwork_value） | 语法:`add_spynetwork_value <目标帝国ID> <渗透值>`；例:`add_spynetwork_value 1 100` | 为针对目标帝国的情报网直接注入渗透度（需先派遣特使建网）。 | 常规安全可用 |
 | 立即结算当前星海参议院投票（end_senate_session） | 语法:`end_senate_session`；例:`end_senate_session` | 跳过漫长投票倒计时，按当前支持票直接通过/否决正在表决的星海共同体议案。 | 常规安全可用 |
-| 一键拉满当前内阁议程进度（advance_council_agenda） | 语法:`advance_council_agenda [进度]`；例:`advance_council_agenda` | 不填参数直接让当前内阁议程立刻进入可启动状态，或填入精确进度值。 | 需《至臻完人》 |
-| 直接解锁 1 个内阁席位（effect unlock_council_slots = 1） | 语法:`effect unlock_council_slots = 1`；例:`effect unlock_council_slots = 1` | 跳过内阁重塑议程，立刻为帝国多开 1 个内阁席位。 | 需《至臻完人》 |
+| 一键拉满当前内阁议程进度（advance_council_agenda） | 语法:`advance_council_agenda [进度]`；例:`advance_council_agenda` | 不填参数直接让当前内阁议程立刻进入可启动状态，或填入精确进度值。 | 需《[至臻完人](<#至臻完人>)》 |
+| 直接解锁 1 个内阁席位（effect unlock_council_slots = 1） | 语法:`effect unlock_council_slots = 1`；例:`effect unlock_council_slots = 1` | 跳过内阁重塑议程，立刻为帝国多开 1 个内阁席位。 | 需《[至臻完人](<#至臻完人>)》 |
 
 ### 4.x 新扩展专属（共 9 项）
 
 | 指令名称与命令（cmd） | 语法与实用示例 | 实装效果说明 | 注意事项与扩展要求 |
 | --- | --- | --- | --- |
-| 【4.6 意志之力】添加意识形态信条（add_tenet） | 语法:`add_tenet <信条ID>`；例:`add_tenet tenet_stability` | 向当前帝国采纳的意识形态直接新增指定信条（不能添加跨思潮互斥的信条，全 95 项信条 ID 详见下方第四章全表）。 | 需《意志之力》 |
-| 【4.6 意志之力】增减意识形态强度（add_ideological_strength） | 语法:`add_ideological_strength <数值>`；例:`add_ideological_strength 500` | 直接提升当前帝国意识形态的强度（输负数可降低强度，格式塔达 750 解锁影响政策）。 | 需《意志之力》 |
-| 【4.6 意志之力】重随全部 3 项信条（reroll_tenets） | 语法:`reroll_tenets`；例:`reroll_tenets` | 立即重新随机抽取当前帝国意识形态的 3 个信条槽。 | 需《意志之力》 |
-| 【4.6 意志之力】立刻创立新意识形态（create_ideology） | 语法:`create_ideology [思潮ID]`；例:`create_ideology egalitarian` | 按指定思潮创建意识形态及对应派系（不填则默认取本国极端思潮）。 | 需《意志之力》 |
-| 【虚境之影】直接与虚境超主缔结契约（max_patron_relation） | 语法:`max_patron_relation <虚境超主ID>`；例:`max_patron_relation the_eater_of_worlds` | 瞬间拉满与指定虚境超主的关系并签约（如 the_eater_of_worlds、the_instrument_of_desire、the_composer_of_strands、the_whisperers_in_the_void）。 | 需《虚境之影》 |
-| 【虚境之影】重置突入虚境冷却（skip_delve_cooldown） | 语法:`skip_delve_cooldown`；例:`skip_delve_cooldown` | 立刻清空虚境探索冷却时间（基础版灵能无《虚境之影》则改用 event utopia.3000）。 | 需《虚境之影》 |
-| 【博物天枢】直接获取大档案馆标本（add_specimen） | 语法:`add_specimen <标本ID ／ random>`；例:`add_specimen random` | 输入 random 随机给 1 件标本，或按 Tab 补全 261 件指定标本 ID。 | 需《博物天枢》 |
-| 【星界位面】秒完当前星界裂隙阶段（finish_rift_stage） | 语法:`finish_rift_stage`；例:`finish_rift_stage` | 选中正在探索的星界裂隙，瞬间推进完成当前章节。 | 需《星界位面》 |
-| 【星界位面】在当前星系刷出裂隙（spawn_astral_rift） | 语法:`spawn_astral_rift [裂隙ID]`；例:`spawn_astral_rift` | 不填参数在当前恒星系生成随机星界裂隙，按 Tab 可挑指定裂隙。 | 需《星界位面》 |
+| 【4.6 意志之力】添加意识形态信条（add_tenet） | 语法:`add_tenet <信条ID>`；例:`add_tenet tenet_stability` | 向当前帝国采纳的意识形态直接新增指定信条（不能添加跨思潮互斥的信条，全 95 项信条 ID 详见下方第四章全表）。 | 需《[意志之力](<#意志之力>)》 |
+| 【4.6 意志之力】增减意识形态强度（add_ideological_strength） | 语法:`add_ideological_strength <数值>`；例:`add_ideological_strength 500` | 直接提升当前帝国意识形态的强度（输负数可降低强度，格式塔达 750 解锁影响政策）。 | 需《[意志之力](<#意志之力>)》 |
+| 【4.6 意志之力】重随全部 3 项信条（reroll_tenets） | 语法:`reroll_tenets`；例:`reroll_tenets` | 立即重新随机抽取当前帝国意识形态的 3 个信条槽。 | 需《[意志之力](<#意志之力>)》 |
+| 【4.6 意志之力】立刻创立新意识形态（create_ideology） | 语法:`create_ideology [思潮ID]`；例:`create_ideology egalitarian` | 按指定思潮创建意识形态及对应派系（不填则默认取本国极端思潮）。 | 需《[意志之力](<#意志之力>)》 |
+| 【虚境之影】直接与虚境超主缔结契约（max_patron_relation） | 语法:`max_patron_relation <虚境超主ID>`；例:`max_patron_relation the_eater_of_worlds` | 瞬间拉满与指定虚境超主的关系并签约（如 the_eater_of_worlds、the_instrument_of_desire、the_composer_of_strands、the_whisperers_in_the_void）。 | 需《[虚境之影](<#虚境之影>)》 |
+| 【虚境之影】重置突入虚境冷却（skip_delve_cooldown） | 语法:`skip_delve_cooldown`；例:`skip_delve_cooldown` | 立刻清空虚境探索冷却时间（基础版灵能无《[虚境之影](<#虚境之影>)》则改用 event utopia.3000）。 | 需《[虚境之影](<#虚境之影>)》 |
+| 【博物天枢】直接获取大档案馆标本（add_specimen） | 语法:`add_specimen <标本ID ／ random>`；例:`add_specimen random` | 输入 random 随机给 1 件标本，或按 Tab 补全 261 件指定标本 ID。 | 需《[博物天枢](<#博物天枢>)》 |
+| 【星界位面】秒完当前星界裂隙阶段（finish_rift_stage） | 语法:`finish_rift_stage`；例:`finish_rift_stage` | 选中正在探索的星界裂隙，瞬间推进完成当前章节。 | 需《[星界位面](<#星界位面>)》 |
+| 【星界位面】在当前星系刷出裂隙（spawn_astral_rift） | 语法:`spawn_astral_rift [裂隙ID]`；例:`spawn_astral_rift` | 不填参数在当前恒星系生成随机星界裂隙，按 Tab 可挑指定裂隙。 | 需《[星界位面](<#星界位面>)》 |
 
 ### 天灾与大事件（共 13 项）
 
@@ -134,17 +134,17 @@ type: text/markdown
 | --- | --- | --- | --- |
 | 手动触发终局天灾：索林原虫（虫灾）（event crisis.199） | 语法:`event crisis.199`；例:`event crisis.199` | 立刻开启河外虫群索林原虫入侵事件链。 | 常规安全可用 |
 | 手动触发终局天灾：破界者（高维恶魔）（event crisis.1000） | 语法:`event crisis.1000`；例:`event crisis.1000` | 立刻在银河开启异次元传送门召唤破界者（蓝恶魔）。 | 常规安全可用 |
-| 手动触发终局天灾：肃正协议（event crisis.2000） | 语法:`event crisis.2000`；例:`event crisis.2000` | 立刻触发幽灵信号与肃正协议 4 座机械星球苏醒事件链。 | 常规安全可用 |
-| 手动触发终局天灾：合成女王塞塔娜（event crisis.8005） | 语法:`event crisis.8005`；例:`event crisis.8005` | 立刻开启合成女王塞塔娜降临事件链。 | 需《机械时代》 |
-| 手动触发：天堂之战（双失落觉醒对决）（event war_in_heaven.1000） | 语法:`event war_in_heaven.1000`；例:`event war_in_heaven.1000` | 立刻唤醒两家对立失落帝国并引爆全星系天堂之战。 | 需《星神兽》 |
-| 手动触发：大可汗崛起（中期天灾）（event marauder.500） | 语法:`event marauder.500`；例:`event marauder.500` | 触发掠夺者汗国统一爆发。 | 需《启示录》｜务必先用 play <掠夺者ID> 切到掠夺者国家再输入，否则是你自己变成部落！ |
-| 强制设定 L-星团结局为：灰蛊风暴（event graygoo.1） | 语法:`event graygoo.1`；例:`event graygoo.1` | 打开 L-星门时触发灰蛊纳米舰队席卷全银河（需地图已生成 L-星团）。 | 需《遥远繁星》 |
-| 直接触发招募：小灰（纳米传奇领袖/战舰）（event graygoo.400） | 语法:`event graygoo.400`；例:`event graygoo.400` | 选中一艘己方舰船后执行，立刻触发遇见小灰事件。 | 需《遥远繁星》 |
+| 手动触发终局天灾：[肃正协议](<#肃正协议>)（event crisis.2000） | 语法:`event crisis.2000`；例:`event crisis.2000` | 立刻触发幽灵信号与肃正协议 4 座机械星球苏醒事件链。 | 常规安全可用 |
+| 手动触发终局天灾：合成女王塞塔娜（event crisis.8005） | 语法:`event crisis.8005`；例:`event crisis.8005` | 立刻开启合成女王塞塔娜降临事件链。 | 需《[机械时代](<#机械时代>)》 |
+| 手动触发：天堂之战（双失落觉醒对决）（event war_in_heaven.1000） | 语法:`event war_in_heaven.1000`；例:`event war_in_heaven.1000` | 立刻唤醒两家对立失落帝国并引爆全星系天堂之战。 | 需《[星神兽](<#星神兽>)》 |
+| 手动触发：大可汗崛起（中期天灾）（event marauder.500） | 语法:`event marauder.500`；例:`event marauder.500` | 触发掠夺者汗国统一爆发。 | 需《[启示录](<#启示录>)》｜务必先用 play <掠夺者ID> 切到掠夺者国家再输入，否则是你自己变成部落！ |
+| 强制设定 L-星团结局为：[灰蛊风暴](<#灰蛊风暴>)（event graygoo.1） | 语法:`event graygoo.1`；例:`event graygoo.1` | 打开 L-星门时触发灰蛊纳米舰队席卷全银河（需地图已生成 L-星团）。 | 需《[遥远繁星](<#遥远繁星>)》 |
+| 直接触发招募：小灰（纳米传奇领袖/战舰）（event graygoo.400） | 语法:`event graygoo.400`；例:`event graygoo.400` | 选中一艘己方舰船后执行，立刻触发遇见小灰事件。 | 需《[遥远繁星](<#遥远繁星>)》 |
 | 触发经典链：视界信号（时之螶）（event akx.8888） | 语法:`event akx.8888`；例:`event akx.8888` | 选中一艘带科学官、位于黑洞星系内的科研船后执行，立刻开启《亦始亦终》传奇事件链。 | 常规安全可用 |
 | 直接刷出先驱母星：赛博勒克斯环世界（event precursor.2098） | 语法:`event precursor.2098`；例:`event precursor.2098` | 立刻在附近刷出赛博勒克斯母星系（其余先驱：沃陶姆 98 / 尤特 598 / 第一联盟 1098 / 伊拉斯 1598）。 | 常规安全可用 |
 | 提前成立星海共同体（event galcom.16） | 语法:`event galcom.16`；例:`event galcom.16` | 立刻弹出星海共同体成立决议，无需苦等建交进度。 | 常规安全可用 |
 | 直接弹出飞升高级政体选择界面（event cyber.1505 / synth.1505 / bio.170 / shroud.20） | 语法:`event bio.170`；例:`event bio.170` | 义体 cyber.1505 · 合成 synth.1505 · 纯净 bio.170 · 克隆 bio.175 · 突变 bio.180 · 灵能 shroud.20。 | 常规安全可用 |
-| 【地狱物种包】星系热症天灾结局（event infernals.1055） | 语法:`event infernals.1055`；例:`event infernals.1055` | 全银河恒星化作红巨星、宜居球化作火山星球，所有非嗜热帝国即刻毁灭。 | 需《地狱物种包》 |
+| 【地狱物种包】星系热症天灾结局（event infernals.1055） | 语法:`event infernals.1055`；例:`event infernals.1055` | 全银河恒星化作红巨星、宜居球化作火山星球，所有非嗜热帝国即刻毁灭。 | 需《[地狱物种包](<#地狱物种包>)》 |
 
 ### 极限作弊修正（共 5 项）
 
@@ -169,7 +169,7 @@ type: text/markdown
 | 食物（food） | 直接指令 | `food 50000` | 本体通用 |
 | 合金（alloys） | 直接指令 | `alloys 50000` | 本体通用 |
 | 消费品（consumer_goods） | resource 通用指令 | `resource consumer_goods 20000` | 本体通用 |
-| 凝聚力（unity） | 直接指令 | `unity 50000` | 本体通用 |
+| [凝聚力](<#凝聚力>)（unity） | 直接指令 | `unity 50000` | 本体通用 |
 | 影响力（influence） | 直接指令 | `influence 1000` | 本体通用 |
 | 物理学研究点（physics） | 直接指令 | `physics 50000` | 本体通用 |
 | 社会学研究点（society） | 直接指令 | `society 50000` | 本体通用 |
@@ -178,13 +178,13 @@ type: text/markdown
 | 异星天然气（exotic_gases） | resource 通用指令 | `resource exotic_gases 5000` | 本体通用 |
 | 稀有水晶（rare_crystals） | resource 通用指令 | `resource rare_crystals 5000` | 本体通用 |
 | 暗物质（sr_dark_matter） | resource 通用指令 | `resource sr_dark_matter 2000` | 本体通用 |
-| 泽珞（sr_zro） | resource 通用指令 | `resource sr_zro 2000` | 本体通用 |
-| 活体金属（sr_living_metal） | resource 通用指令 | `resource sr_living_metal 2000` | 本体通用 |
+| [泽珞](<#泽珞>)（sr_zro） | resource 通用指令 | `resource sr_zro 2000` | 本体通用 |
+| [活体金属](<#活体金属>)（sr_living_metal） | resource 通用指令 | `resource sr_living_metal 2000` | 本体通用 |
 | 纳米机器人（nanites） | resource 通用指令 | `resource nanites 2000` | 本体通用 |
-| 稀有文物（minor_artifacts） | 直接指令 | `minor_artifacts 2000` | 《上古之遗》 |
-| 星界丝缕（astral_threads） | 直接指令 | `astral_threads 1000` | 《星界位面》 |
-| 威胁值（星海天罚）（menace） | 直接指令 | `menace 5000` | 《星海天罚》 |
-| 高级逻辑（宇宙创生）（advanced_logic） | 直接指令 | `advanced_logic 5000` | 《机械时代》 |
+| 稀有文物（minor_artifacts） | 直接指令 | `minor_artifacts 2000` | 《[上古之遗](<#上古之遗>)》 |
+| 星界丝缕（astral_threads） | 直接指令 | `astral_threads 1000` | 《[星界位面](<#星界位面>)》 |
+| 威胁值（星海天罚）（menace） | 直接指令 | `menace 5000` | 《[星海天罚](<#星海天罚>)》 |
+| 高级逻辑（宇宙创生）（advanced_logic） | 直接指令 | `advanced_logic 5000` | 《[机械时代](<#机械时代>)》 |
 
 ---
 
@@ -194,505 +194,505 @@ type: text/markdown
 
 | 遗珍中文名（ID） | 精确脚本 ID | 评级与效果摘要 |
 | --- | --- | --- |
-| 沃陶姆现实透孔仪（r_reality_perforator） | r_reality_perforator | [T2] 被动：人口舒适度维护 -10%；主动：花费 3000 凝聚力：随机获得 1 项 +40% 短期战斗加成（武器伤／护盾／装甲／船体，持续 2–5 年随机；约 3% 概率四项齐享 1 年）；冷却 3600 天 |
-| 尤特冷冻核心（r_cryo_core） | r_cryo_core | [T2] 被动：能量武器射速 +20%；定居非荒野殖民发展速度 +200%，荒野改为新殖民地随机 +1 区划，游牧改为巨构建造速度 +50%；主动：花费 3000 凝聚力：10 年内舰船维护费 -20% |
-| 贾沃疹样本（r_pox_sample） | r_pox_sample | [T2] 被动：领袖寿命 +20 年、启用「散布瘟疫」轰炸姿态、提升生物学科技抽取权重；主动：花费 3000 凝聚力：10 年内生物学研究速度 +25% |
-| 赛博勒克斯兵工厂（r_war_forge） | r_war_forge | [T0] 被动：允许在首都建造超强「赛博勒克斯战体」陆军部队；主动：花费 3000 凝聚力＋递增矿物（首次 2000，每次 +2000）：产出合金（首次 1000，每次 +1000，上限第 20 档）；冷却 900 天 |
-| 最后的巴奥（r_the_last_baol） | r_the_last_baol | [T0] 被动：人口逻辑增长 +10%（机械或荒野帝国额外获社会学研究产出 +10%）；主动：花费 3000 凝聚力：解锁「新巴奥生命播种」决议（将殖民地变为盖亚星球并生成 400 新巴奥人口） |
-| 灵能档案（r_zro_crystal） | r_zro_crystal | [T0] 被动：突入虚境冷却 -50%、解锁「泽珞添加剂」法令（提升领袖经验与寿命）；主动：花费 3000 凝聚力：联系「贾巴克斯提」灵体三选一（统治者技能 +1／5 年舰船武器伤害 +20%／5 年稳定度 +2、法令维护 -10 |
-| 扰动抑制器（r_weather_manipulator） | r_weather_manipulator | [T1] 被动：物理学研究产出 +15%；主动：花费 3000 凝聚力：在首都附近生成 36 个月宇宙风暴驱斥场（保护核心经济区免受风暴灾害） |
-| 风暴召唤器（r_the_tempest_invocator） | r_the_tempest_invocator | [T2] 被动：凝聚力产出 +10%、舰船维护费 -15%；主动：花费 50000 能量币（取消放置可退还）：选定星系献祭 1 位科学官并召唤一场「枢纽风暴」，10 年风暴驱斥影响 +1 |
-| 誊录仪（r_rubricator） | r_rubricator | [T0] 被动：考古武器伤害 +15%、每月产出 +20 社会学研究；主动：花费 3000 凝聚力：直接产出 2000 稀有文物（考古流核心弹药库） |
-| 有机全典（r_omnicodex） | r_omnicodex | [T1] 被动：生物物种特性点数 +1（机械帝国额外获与非机器人帝国评价 +25）；主动：花费 3000 凝聚力：在一个殖民地生成 300 单位已灭绝外星物种人口 |
-| 微缩星河（r_galaxy） | r_galaxy | [T0] 被动：全科研速度 +5%；主动：花费 3000 凝聚力：随机 1 项在研或可选科技立即获得 50% 进度 |
-| 女猎手之刃（r_ancient_sword） | r_ancient_sword | [T2] 被动：陆军士气 +25%、行星侦测范围 +2、外交权重 +10%；主动：花费 3000 凝聚力：10 年内舰船亚光速航速 +25% |
-| 扎克兰的头颅（r_severed_head） | r_severed_head | [T0] 被动：允许殖民唯心失落「圣地」（失落不怒反喜）／在其星域建哨站；主动：花费 3000 凝聚力：召唤一支随使用次数不断膨胀的失落帝国主力舰队＋唯心吸引力 +75% |
-| 奥得律斯基亚水晶（r_odryskan_crystal） | r_odryskan_crystal | [T2] 被动：稀有水晶产出 +15%；主动：花费 3000 凝聚力：获得相当 60 个月产出的能量币（上限 999999）；非格式塔帝国一位科学官可能获得「癫狂」特质 |
-| 代达罗斯封印（r_daedalus_seal） | r_daedalus_seal | [T1] 被动：维度锁持续时间 +25%、每月产出 +1 星界丝缕；主动：花费 3000 凝聚力（冷却 1800 天）：封锁国境内（游牧为方舟所在星系）所有虫洞、L-星门与虚境隧道（脚本锁定 1440 天） |
-| 天空之泪（r_celestial_tear） | r_celestial_tear | [T2] 被动：围绕 A/B/F/G 型恒星的殖民地或方舟舰宜居度 +5%；主动：花费 3000 凝聚力：立刻补充 1000 星界丝缕 |
-| 永旋陀螺（r_ever_spinning_top） | r_ever_spinning_top | [T1] 被动：能量币产出 +10%；主动：花费 3000 凝聚力（冷却 1800 天）：5 年内推进学科技研究速度 +15% |
-| 血浆核心（r_plasmic_core） | r_plasmic_core | [T0] 被动：非机械帝国人口逻辑增长 +10%，机械帝国改为物种领袖经验 +10%；主动：花费 3000 凝聚力：随机殖民地有机人口获「等离子体」特质，机械或荒野改为随机领袖获 3 项常见正面特质（「演化猎手」改为推进「适应进化 |
-| 无限之根（r_infinity_root） | r_infinity_root | [T0] 被动：全国食物产出 +10%（特殊形态最高 +20%）；主动：花费 100 星界丝缕：直接培育 1 名 3 级零维护且不占领袖上限的科学官（带「求知若渴」「善于适应」特质） |
-| 时间水晶（r_time_crystal） | r_time_crystal | [T1] 被动：全部领袖寿命 +10 年；主动：花费 3000 凝聚力：全体在职领袖立即获得 +800 经验 |
-| 连续体（r_continuum） | r_continuum | [T0] 被动：能量／矿物／食物／合金／消费品五大产出 +5%，全三系科研速度 +5%；主动：花费 3000 凝聚力：一次性发放所有在产基础资源、高级资源、三系科研及三种常规稀有资源各 12 个月产量 |
-| 永恒王座（r_eternal_throne） | r_eternal_throne | [T0+] 被动：全帝国所有在职与新募领袖永久永生！；主动：花费 333 星界丝缕：10 年内全帝国星界丝缕产出 +333% |
-| 索林原虫虫后（r_prethoryn_queen） | r_prethoryn_queen | [T0] 被动：社会学研速 +50%、每次激活叠加 +5% 虫群武器射速；主动：花费 10000 食物：孵化一支免占海军容量的索林原虫舰队（2 母船＋6 大型＋5 小型） |
-| 异次元术士（r_unbidden_warlock） | r_unbidden_warlock | [T0] 被动：舰船亚光速航速 +30%、全武器射程 +30%；主动：花费 3000 凝聚力：10 年内跃迁范围 +100%、跃迁冷却 -50%、量子弹弓精度／射程 +75% |
-| 独立的肃正核心（r_contingency_core） | r_contingency_core | [T0+] 被动：非蜂巢人口组装速度 +100%（蜂巢思维改为工程学研究产出 +150%），且每类巨构可额外多造 1 座；主动：花费 3000 凝聚力：10 年内巨型结构建造速度 +300% |
-| 塞塔娜之心（r_cetanas_heart） | r_cetanas_heart | [T0+] 被动：「殖民地飞升等级」花费 -50%；主动：花费 3000 凝聚力＋500 纳米机器人：创造带「重生」特质的 3K–5K 机械人口（蜂巢得 10 年全科研速度 +20% 与稳定度 +10） |
-| 可汗王座（r_khans_throne） | r_khans_throne | [T0] 被动：定居宣称影响力 -20%，游牧海军容量 +200（「可汗后裔」+400），解锁「辖地」附属国预设；主动：花费 3000 凝聚力：10 年内全舰船武器伤害 +20%、军国思潮吸引力 +25% |
-| 时螶之鳞（r_worm_scales） | r_worm_scales | [T0] 被动：物理学研究速度 +5%；主动：花费 3000 凝聚力：10 年内全科技研究速度 +20%，代价全殖民地稳定度 -5 |
-| 以太巨龙战利品（r_dragon_trophy） | r_dragon_trophy | [T1] 被动：全国凝聚力产出 +10%；主动：花费 3000 凝聚力：10 年内全帝国幸福度 +10%、稳定度 +3 |
-| 勘探器（r_surveyor） | r_surveyor | [T2] 被动：舰船传感器视野 +1；主动：花费 500 能量币（冷却 1800 天）：扫描境内天体刷出新资源储藏（50% 概率 2–3 年后再触发，20% 概率 4–5 年后再触发） |
-| 银河之星（r_galatron） | r_galatron | [T0] 被动：每月基础影响力 +3、外交权重 +100%；主动：花费 3000 凝聚力：随机喷涌海量基础／合金／稀有资源 |
-| 碎片整理程序（r_the_defragmentor） | r_the_defragmentor | [T1] 被动：机器人／建筑／区划／岗位电力维护全部 -10%（机械格式塔额外住房占用 -10%）；主动：花费 3000 凝聚力：10 年内能量币产出 +20%、工程学研究速度 +5% |
-| 毒性实体之咽（r_toxic_god） | r_toxic_god | [T0] 被动：舰载机伤害 +15%（「毒圣骑士」游牧解锁方舟毒性净化）；主动：花费 3000 凝聚力：「毒圣骑士」起源解锁祝圣殖民地并建「骑士团城堡」，其他帝国获 60 个月异星天然气产出（保底 1000） |
-| 统治芯片（r_the_rulerchip） | r_the_rulerchip | [T0] 被动：不可被抢夺；随历任已故行政官／指挥官／科学官统治者累积提供全岗位产出／舰船武器伤害／全科研速度各 +5%（各上限 +25%）；主动：花费 3000 凝聚力：10 年内统筹者领袖经验获取 +50% |
-| 虚空孳孽心肌（r_voidspawn_myocardium） | r_voidspawn_myocardium | [T0] 被动：舰船射速 +10%、伤害减免 +5%；主动：花费 3000 凝聚力：拥有「IV级噬天巨兽」时吞噬销毁本遗珍使该巨兽永久获伤害减免 +85% 与射速 +555%；否则 10 年内全舰减伤 +15% |
-| 真空花朵（r_vacuum_flower） | r_vacuum_flower | [T1] 被动：能量币产出 +10%；主动：花费 3000 凝聚力：依首都恒星光谱产巨额月度加成（B型 +75 合金／A型 +150 消费品／G型 +300 电等） |
-| 清算核心（r_core_of_the_reckoning） | r_core_of_the_reckoning | [T0] 被动：全岗位产出 +25%、开采与研究站 +25%、海军容量 +25%、舰船维护 -25%、影响力 +1、恒星基地容量 +1（「虚境浪潮」期间翻倍）；主动：花费 500 泽珞：解锁一次殖民地决议「放逐」 |
-| 梦客（r_the_lost_patron） | r_the_lost_patron | [T1] 被动：「虚境封印」作用距离 +1、每座封印产 +25 凝聚力与 +10 海军容量；主动：花费 500 泽珞：首次激活在境内生成 3 颗「虚境星球」，后续每次激活解锁一次殖民地决议「筑梦造景」（重塑为「盖亚星球」） |
-| 火纹典籍（r_pyroglyphic_codex） | r_pyroglyphic_codex | [T1] 被动：全国凝聚力产出 +10%（不可被抢夺）；主动：花费 10000 能量币：首激活永久为首都挂「地下建筑」(+5 区划、+20% 住房、+10% 舒适度)，10 年内研究员产出 +10% |
-| 结晶奇点（r_crystallized_singularity） | r_crystallized_singularity | [T0] 被动：物理学研究速度 +10%（不可被抢夺）；主动：花费 3000 凝聚力：10 年内将 10% 物理学月收入同步产为能量币、能量武器伤与射速 +10%、工程研速 +5%，非嗜杀帝国另获 3 次「生命播种」决议 |
+| [沃陶姆现实透孔仪](<#沃陶姆现实透孔仪>)（r_reality_perforator） | r_reality_perforator | [T2] 被动：人口舒适度维护 -10%；主动：花费 3000 凝聚力：随机获得 1 项 +40% 短期战斗加成（武器伤／护盾／装甲／船体，持续 2–5 年随机；约 3% 概率四项齐享 1 年）；冷却 3600 天 |
+| [尤特冷冻核心](<#尤特冷冻核心>)（r_cryo_core） | r_cryo_core | [T2] 被动：能量武器射速 +20%；定居非荒野殖民发展速度 +200%，荒野改为新殖民地随机 +1 区划，游牧改为巨构建造速度 +50%；主动：花费 3000 凝聚力：10 年内舰船维护费 -20% |
+| [贾沃疹样本](<#贾沃疹样本>)（r_pox_sample） | r_pox_sample | [T2] 被动：领袖寿命 +20 年、启用「散布瘟疫」轰炸姿态、提升生物学科技抽取权重；主动：花费 3000 凝聚力：10 年内生物学研究速度 +25% |
+| [赛博勒克斯兵工厂](<#赛博勒克斯兵工厂>)（r_war_forge） | r_war_forge | [T0] 被动：允许在首都建造超强「[赛博勒克斯战体](<#赛博勒克斯战体>)」陆军部队；主动：花费 3000 凝聚力＋递增矿物（首次 2000，每次 +2000）：产出合金（首次 1000，每次 +1000，上限第 20 档）；冷却 900 天 |
+| [最后的巴奥](<#最后的巴奥>)（r_the_last_baol） | r_the_last_baol | [T0] 被动：人口逻辑增长 +10%（机械或荒野帝国额外获社会学研究产出 +10%）；主动：花费 3000 凝聚力：解锁「[新巴奥生命播种](<#新巴奥生命播种>)」决议（将殖民地变为盖亚星球并生成 400 新巴奥人口） |
+| [灵能档案](<#灵能档案>)（r_zro_crystal） | r_zro_crystal | [T0] 被动：突入虚境冷却 -50%、解锁「[泽珞添加剂](<#泽珞添加剂>)」法令（提升领袖经验与寿命）；主动：花费 3000 凝聚力：联系「贾巴克斯提」灵体三选一（统治者技能 +1／5 年舰船武器伤害 +20%／5 年稳定度 +2、法令维护 -10 |
+| [扰动抑制器](<#扰动抑制器>)（r_weather_manipulator） | r_weather_manipulator | [T1] 被动：物理学研究产出 +15%；主动：花费 3000 凝聚力：在首都附近生成 36 个月宇宙风暴驱斥场（保护核心经济区免受风暴灾害） |
+| [风暴召唤器](<#风暴召唤器>)（r_the_tempest_invocator） | r_the_tempest_invocator | [T2] 被动：凝聚力产出 +10%、舰船维护费 -15%；主动：花费 50000 能量币（取消放置可退还）：选定星系献祭 1 位科学官并召唤一场「[枢纽风暴](<#枢纽风暴>)」，10 年风暴驱斥影响 +1 |
+| [誊录仪](<#誊录仪>)（r_rubricator） | r_rubricator | [T0] 被动：考古武器伤害 +15%、每月产出 +20 社会学研究；主动：花费 3000 凝聚力：直接产出 2000 稀有文物（考古流核心弹药库） |
+| [有机全典](<#有机全典>)（r_omnicodex） | r_omnicodex | [T1] 被动：生物物种特性点数 +1（机械帝国额外获与非机器人帝国评价 +25）；主动：花费 3000 凝聚力：在一个殖民地生成 300 单位已灭绝外星物种人口 |
+| [微缩星河](<#微缩星河>)（r_galaxy） | r_galaxy | [T0] 被动：全科研速度 +5%；主动：花费 3000 凝聚力：随机 1 项在研或可选科技立即获得 50% 进度 |
+| [女猎手之刃](<#女猎手之刃>)（r_ancient_sword） | r_ancient_sword | [T2] 被动：陆军士气 +25%、行星侦测范围 +2、外交权重 +10%；主动：花费 3000 凝聚力：10 年内舰船亚光速航速 +25% |
+| [扎克兰的头颅](<#扎克兰的头颅>)（r_severed_head） | r_severed_head | [T0] 被动：允许殖民唯心失落「圣地」（失落不怒反喜）／在其星域建哨站；主动：花费 3000 凝聚力：召唤一支随使用次数不断膨胀的失落帝国主力舰队＋唯心吸引力 +75% |
+| [奥得律斯基亚水晶](<#奥得律斯基亚水晶>)（r_odryskan_crystal） | r_odryskan_crystal | [T2] 被动：稀有水晶产出 +15%；主动：花费 3000 凝聚力：获得相当 60 个月产出的能量币（上限 999999）；非格式塔帝国一位科学官可能获得「[癫狂](<#癫狂>)」特质 |
+| [代达罗斯封印](<#代达罗斯封印>)（r_daedalus_seal） | r_daedalus_seal | [T1] 被动：维度锁持续时间 +25%、每月产出 +1 星界丝缕；主动：花费 3000 凝聚力（冷却 1800 天）：封锁国境内（游牧为方舟所在星系）所有虫洞、L-星门与虚境隧道（脚本锁定 1440 天） |
+| [天空之泪](<#天空之泪>)（r_celestial_tear） | r_celestial_tear | [T2] 被动：围绕 A/B/F/G 型恒星的殖民地或方舟舰宜居度 +5%；主动：花费 3000 凝聚力：立刻补充 1000 星界丝缕 |
+| [永旋陀螺](<#永旋陀螺>)（r_ever_spinning_top） | r_ever_spinning_top | [T1] 被动：能量币产出 +10%；主动：花费 3000 凝聚力（冷却 1800 天）：5 年内推进学科技研究速度 +15% |
+| [血浆核心](<#血浆核心>)（r_plasmic_core） | r_plasmic_core | [T0] 被动：非机械帝国人口逻辑增长 +10%，机械帝国改为物种领袖经验 +10%；主动：花费 3000 凝聚力：随机殖民地有机人口获「[等离子体](<#等离子体>)」特质，机械或荒野改为随机领袖获 3 项常见正面特质（「[演化猎手](<#演化猎手>)」改为推进「适应进化 |
+| [无限之根](<#无限之根>)（r_infinity_root） | r_infinity_root | [T0] 被动：全国食物产出 +10%（特殊形态最高 +20%）；主动：花费 100 星界丝缕：直接培育 1 名 3 级零维护且不占领袖上限的科学官（带「[求知若渴](<#求知若渴>)」「[善于适应](<#善于适应>)」特质） |
+| [时间水晶](<#时间水晶>)（r_time_crystal） | r_time_crystal | [T1] 被动：全部领袖寿命 +10 年；主动：花费 3000 凝聚力：全体在职领袖立即获得 +800 经验 |
+| [连续体](<#连续体>)（r_continuum） | r_continuum | [T0] 被动：能量／矿物／食物／合金／消费品五大产出 +5%，全三系科研速度 +5%；主动：花费 3000 凝聚力：一次性发放所有在产基础资源、高级资源、三系科研及三种常规稀有资源各 12 个月产量 |
+| [永恒王座](<#永恒王座>)（r_eternal_throne） | r_eternal_throne | [T0+] 被动：全帝国所有在职与新募领袖永久永生！；主动：花费 333 星界丝缕：10 年内全帝国星界丝缕产出 +333% |
+| [索林原虫虫后](<#索林原虫虫后>)（r_prethoryn_queen） | r_prethoryn_queen | [T0] 被动：社会学研速 +50%、每次激活叠加 +5% 虫群武器射速；主动：花费 10000 食物：孵化一支免占海军容量的索林原虫舰队（2 母船＋6 大型＋5 小型） |
+| [异次元术士](<#异次元术士>)（r_unbidden_warlock） | r_unbidden_warlock | [T0] 被动：舰船亚光速航速 +30%、全武器射程 +30%；主动：花费 3000 凝聚力：10 年内跃迁范围 +100%、跃迁冷却 -50%、量子弹弓精度／射程 +75% |
+| [独立的肃正核心](<#独立的肃正核心>)（r_contingency_core） | r_contingency_core | [T0+] 被动：非蜂巢人口组装速度 +100%（蜂巢思维改为工程学研究产出 +150%），且每类巨构可额外多造 1 座；主动：花费 3000 凝聚力：10 年内巨型结构建造速度 +300% |
+| [塞塔娜之心](<#塞塔娜之心>)（r_cetanas_heart） | r_cetanas_heart | [T0+] 被动：「殖民地飞升等级」花费 -50%；主动：花费 3000 凝聚力＋500 纳米机器人：创造带「[重生](<#重生>)」特质的 3K–5K 机械人口（蜂巢得 10 年全科研速度 +20% 与稳定度 +10） |
+| [可汗王座](<#可汗王座>)（r_khans_throne） | r_khans_throne | [T0] 被动：定居宣称影响力 -20%，游牧海军容量 +200（「[可汗后裔](<#可汗后裔>)」+400），解锁「辖地」附属国预设；主动：花费 3000 凝聚力：10 年内全舰船武器伤害 +20%、军国思潮吸引力 +25% |
+| [时螶之鳞](<#时螶之鳞>)（r_worm_scales） | r_worm_scales | [T0] 被动：物理学研究速度 +5%；主动：花费 3000 凝聚力：10 年内全科技研究速度 +20%，代价全殖民地稳定度 -5 |
+| [以太巨龙战利品](<#以太巨龙战利品>)（r_dragon_trophy） | r_dragon_trophy | [T1] 被动：全国凝聚力产出 +10%；主动：花费 3000 凝聚力：10 年内全帝国幸福度 +10%、稳定度 +3 |
+| [勘探器](<#勘探器>)（r_surveyor） | r_surveyor | [T2] 被动：舰船传感器视野 +1；主动：花费 500 能量币（冷却 1800 天）：扫描境内天体刷出新资源储藏（50% 概率 2–3 年后再触发，20% 概率 4–5 年后再触发） |
+| [银河之星](<#银河之星>)（r_galatron） | r_galatron | [T0] 被动：每月基础影响力 +3、外交权重 +100%；主动：花费 3000 凝聚力：随机喷涌海量基础／合金／稀有资源 |
+| [碎片整理程序](<#碎片整理程序>)（r_the_defragmentor） | r_the_defragmentor | [T1] 被动：机器人／建筑／区划／岗位电力维护全部 -10%（机械格式塔额外住房占用 -10%）；主动：花费 3000 凝聚力：10 年内能量币产出 +20%、工程学研究速度 +5% |
+| [毒性实体之咽](<#毒性实体之咽>)（r_toxic_god） | r_toxic_god | [T0] 被动：舰载机伤害 +15%（「[毒圣骑士](<#毒圣骑士>)」游牧解锁方舟毒性净化）；主动：花费 3000 凝聚力：「[毒圣骑士](<#毒圣骑士>)」起源解锁祝圣殖民地并建「[骑士团城堡](<#骑士团城堡>)」，其他帝国获 60 个月异星天然气产出（保底 1000） |
+| [统治芯片](<#统治芯片>)（r_the_rulerchip） | r_the_rulerchip | [T0] 被动：不可被抢夺；随历任已故行政官／指挥官／科学官统治者累积提供全岗位产出／舰船武器伤害／全科研速度各 +5%（各上限 +25%）；主动：花费 3000 凝聚力：10 年内统筹者领袖经验获取 +50% |
+| [虚空孳孽心肌](<#虚空孳孽心肌>)（r_voidspawn_myocardium） | r_voidspawn_myocardium | [T0] 被动：舰船射速 +10%、伤害减免 +5%；主动：花费 3000 凝聚力：拥有「[IV级噬天巨兽](<#IV级噬天巨兽>)」时吞噬销毁本遗珍使该巨兽永久获伤害减免 +85% 与射速 +555%；否则 10 年内全舰减伤 +15% |
+| [真空花朵](<#真空花朵>)（r_vacuum_flower） | r_vacuum_flower | [T1] 被动：能量币产出 +10%；主动：花费 3000 凝聚力：依首都恒星光谱产巨额月度加成（B型 +75 合金／A型 +150 消费品／G型 +300 电等） |
+| [清算核心](<#清算核心>)（r_core_of_the_reckoning） | r_core_of_the_reckoning | [T0] 被动：全岗位产出 +25%、开采与研究站 +25%、海军容量 +25%、舰船维护 -25%、影响力 +1、恒星基地容量 +1（「虚境浪潮」期间翻倍）；主动：花费 500 泽珞：解锁一次殖民地决议「[放逐](<#放逐>)」 |
+| [梦客](<#梦客>)（r_the_lost_patron） | r_the_lost_patron | [T1] 被动：「[虚境封印](<#虚境封印>)」作用距离 +1、每座封印产 +25 凝聚力与 +10 海军容量；主动：花费 500 泽珞：首次激活在境内生成 3 颗「[虚境星球](<#虚境星球>)」，后续每次激活解锁一次殖民地决议「[筑梦造景](<#筑梦造景>)」（重塑为「[盖亚星球](<#盖亚星球>)」） |
+| [火纹典籍](<#火纹典籍>)（r_pyroglyphic_codex） | r_pyroglyphic_codex | [T1] 被动：全国凝聚力产出 +10%（不可被抢夺）；主动：花费 10000 能量币：首激活永久为首都挂「地下建筑」(+5 区划、+20% 住房、+10% 舒适度)，10 年内研究员产出 +10% |
+| [结晶奇点](<#结晶奇点>)（r_crystallized_singularity） | r_crystallized_singularity | [T0] 被动：物理学研究速度 +10%（不可被抢夺）；主动：花费 3000 凝聚力：10 年内将 10% 物理学月收入同步产为能量币、能量武器伤与射速 +10%、工程研速 +5%，非嗜杀帝国另获 3 次「[生命播种](<#生命播种>)」决议 |
 
 #### 全 68 件遗珍 ID 速查（配合 `add_relic <ID>`）（续表 2：第 41–68 项／共 68 项）
 
 | 遗珍中文名（ID） | 精确脚本 ID | 评级与效果摘要 |
 | --- | --- | --- |
-| 冠军之铸现场秀！奖杯（r_cfl_trophy） | r_cfl_trophy | [T0+] 被动：海军外交权重 +30%（不可被抢夺）；主动：花费 200 影响力：下一次传统花费降至 1 点凝聚力（一激活白嫖整项传统！） |
-| 被玷污的冠军之铸现场秀！奖杯（r_tarnished_cfl_trophy） | r_tarnished_cfl_trophy | [T1] 被动：海军外交权重 +25%（仅亲手摧毁该城邦者承受外交评价 -50）；主动：花费 200 影响力：下一次传统花费减少 90% |
+| [冠军之铸现场秀！奖杯](<#冠军之铸现场秀！奖杯>)（r_cfl_trophy） | r_cfl_trophy | [T0+] 被动：海军外交权重 +30%（不可被抢夺）；主动：花费 200 影响力：下一次传统花费降至 1 点凝聚力（一激活白嫖整项传统！） |
+| [被玷污的冠军之铸现场秀！奖杯](<#被玷污的冠军之铸现场秀！奖杯>)（r_tarnished_cfl_trophy） | r_tarnished_cfl_trophy | [T1] 被动：海军外交权重 +25%（仅亲手摧毁该城邦者承受外交评价 -50）；主动：花费 200 影响力：下一次传统花费减少 90% |
 | 遗物碎片（1/4）（r_wormhole_key_fragment_1） | r_wormhole_key_fragment_1 | [T3] 被动：物理学研究速度 +5%；主动：阶段过渡碎片（集齐 4 块后合成最终形态「楔」；本身无主动激活效果） |
 | 遗物碎片（2/4）（r_wormhole_key_fragment_2） | r_wormhole_key_fragment_2 | [T3] 被动：物理学研究速度 +10%；主动：阶段过渡碎片（不可单独激活，随进度升级叠加科研） |
 | 遗物碎片（3/4）（r_wormhole_key_fragment_3） | r_wormhole_key_fragment_3 | [T2] 被动：物理学研究速度 +15%；主动：阶段过渡碎片（不可单独激活，再寻最后一块即可完全修复） |
-| 复原遗物（r_wormhole_key_fragment_4） | r_wormhole_key_fragment_4 | [T2] 被动：物理学研究速度 +15%；主动：完成凯德斯后续事件链即升格为完全体遗珍「楔」 |
+| [复原遗物](<#复原遗物>)（r_wormhole_key_fragment_4） | r_wormhole_key_fragment_4 | [T2] 被动：物理学研究速度 +15%；主动：完成凯德斯后续事件链即升格为完全体遗珍「楔」 |
 | 楔（r_wormhole_key） | r_wormhole_key | [T0] 被动：物理学研究速度 +20%、跃迁引擎冷却 -25%；主动：花费 3000 凝聚力：100 天内全舰允许跃迁、跃迁冷却再 -50%、脱战几率 +75%（冷却 3600 天） |
-| 万变魔石（r_everchanging_stone） | r_everchanging_stone | [T0] 被动：「异星奇景」展品产出 +30%、冶金师与工匠矿物/食物维护费 -1；主动：花费 3000 凝聚力：「异星奇景」每展出一个展品，10 年内「美学大观」与「星海往事」产出各 +3% |
-| 振天器（r_celestial_resonator） | r_celestial_resonator | [T0] 被动：博物天枢每展出 1 个展品即额外产 +10 凝聚力；主动：花费 100 能量币×激活展品数（冷却 1800 天）：5 年内每展品提供 +1% 幸福度与 +2% 外交权重 |
-| 晶华喷雾（r_crystallinus_diffuser） | r_crystallinus_diffuser | [T1] 被动：全岗位产出 +5%（合成帝国对有机评价 +25）；主动：花费 3000 凝聚力：10 年内全有机人口岗位效率 +50%（⚠️ 结束时 20% 有机人口死亡；机械帝国纯产 +100 电） |
+| [万变魔石](<#万变魔石>)（r_everchanging_stone） | r_everchanging_stone | [T0] 被动：「异星奇景」展品产出 +30%、冶金师与工匠矿物/食物维护费 -1；主动：花费 3000 凝聚力：「异星奇景」每展出一个展品，10 年内「美学大观」与「星海往事」产出各 +3% |
+| [振天器](<#振天器>)（r_celestial_resonator） | r_celestial_resonator | [T0] 被动：博物天枢每展出 1 个展品即额外产 +10 凝聚力；主动：花费 100 能量币×激活展品数（冷却 1800 天）：5 年内每展品提供 +1% 幸福度与 +2% 外交权重 |
+| [晶华喷雾](<#晶华喷雾>)（r_crystallinus_diffuser） | r_crystallinus_diffuser | [T1] 被动：全岗位产出 +5%（合成帝国对有机评价 +25）；主动：花费 3000 凝聚力：10 年内全有机人口岗位效率 +50%（⚠️ 结束时 20% 有机人口死亡；机械帝国纯产 +100 电） |
 | VIR原型机核心（r_prototype_vir_core） | r_prototype_vir_core | [T1] 被动：行政官／指挥官／科学官全三系领袖上限各 +1；主动：花费 3000 凝聚力：10 年内全体内阁成员有效技能等级 +4 |
-| 执行纲要（r_executus_compendium） | r_executus_compendium | [T1] 被动：内阁成员有效技能 +1、内阁议程推进速度 +25%；主动：需已选定议程，激活立即完成当前内阁议程（文本写 10% 提前启动费／保底 3000，脚本实装为 0 消耗） |
-| 氤氲香兰（r_vaporous_mega_orchid） | r_vaporous_mega_orchid | [T1] 被动：有机帝国信任上限 +50、有机附庸月忠诚度 +1；主动：花费 3000 凝聚力：10 年内与非嗜杀、非机械、非失落常规帝国外交评价暴增 +150 |
-| 审判庭之槌（r_gavel_of_the_tribunal） | r_gavel_of_the_tribunal | [T1] 被动：星海共同体代表外交权重 +5%；主动：花费 3000 凝聚力：若在星联则外交权重 +50%（非星联宣称花费 -25%／游牧驿站花费 -25%） |
-| 纠缠中继器（r_entangled_relay） | r_entangled_relay | [T1] 被动：定居星域跳数 +2、远距基地影响力 -50%，游牧改为基地容量 +2、驿站成本 -25%；主动：花费 3000 凝聚力：10 年内定居轨道站产出 +40%（游牧星系采集 +30%、转运速率 +50%） |
-| 流金属合金（r_flowmetal_alloy） | r_flowmetal_alloy | [T1] 被动：机器人人口维护 -30%、星港船坞建造速度 +15%；主动：花费 3000 凝聚力：直接在首都创建 300 单位全新机器人人口 |
-| 脉石（r_pulsestone） | r_pulsestone | [T1] 被动：力场操控科技研究速度 +25%、抽取率 +50%；主动：花费 3000 凝聚力：10 年内能量武器伤 +25%、护盾硬化 +25%、脱战几率 +25%（代价幸福 -10%） |
-| 缇扬奇族母神经核（r_tiyanki_matriarch_nerve_core） | r_tiyanki_matriarch_nerve_core | [T1] 被动：对星神兽／首领级单位伤害 +25%；主动：花费 3000 凝聚力：10 年内太空兽群舰船船体 +20%、装甲 +20%、生长速率 +25% |
-| 模式制造器（r_the_pattern_maker） | r_the_pattern_maker | [T2] 被动：情报解密 +4、舰船追踪 +5、武器命中 +5%；主动：花费 3000 凝聚力＋750 合金：召唤 1 艘「模式漫游机」侦察舰 |
-| 宣传之球（r_propagandosphere） | r_propagandosphere | [T2] 被动：每 100 士兵岗位产 +2 凝聚力、执政思潮吸引力 +25%；主动：花费 5000 能量币：获得 48 个月凝聚力产出（保底 700，上限 2000000） |
-| 保存室（r_preservation_chamber） | r_preservation_chamber | [T2] 被动：全局资源储藏上限 +25000、生态园容量上限 +25；主动：零资源消耗（冷却 1800 天）：向生态园添加 2 个随机太空兽群物种的卓越成熟个体 |
-| 模块精炼仪（r_the_modularium） | r_the_modularium | [T2] 被动：每月各产 +1 稀有水晶／异星天然气／易爆微粒（乘当前倍率）；主动：花费 2500 能量币（乘当前倍率）：使被动稀有资源产出与下次激活花费同步翻倍 |
-| 神秘轨道胶囊（r_celestial_chart_0） | r_celestial_chart_0 | [T3] 被动：未知加密星图初阶形态（需推进起源调查破译）；主动：跟随寻宝线逐步解密升级为「星国图志」I–IV 阶 |
-| 星国图志（r_celestial_chart_1） | r_celestial_chart_1 | [T3] 被动：科研船调查速度 +10%；主动：随藏宝图坐标挖掘继续升级（1 阶不可单独激活宝库） |
-| 星国图志（r_celestial_chart_2） | r_celestial_chart_2 | [T2] 被动：科研船调查速度 +20%；主动：随藏宝图探索继续升级 |
-| 星国图志（r_celestial_chart_3） | r_celestial_chart_3 | [T2] 被动：科研船调查速度 +30%；主动：离最终宝藏库仅一步之遥 |
-| 星国图志（r_celestial_chart_4） | r_celestial_chart_4 | [T0] 被动：科研船调查速度 +40%；主动：花费 3000 凝聚力（冷却 1800 天）：在一个合格殖民地添加「珍宝馆」（d_treasure_planet）行星特征 |
-| 变异虚空虫巢穴（r_mutated_voidworm_nest） | r_mutated_voidworm_nest | [T0] 被动：太空兽群舰船建造速度 +25%、生态园容量 +25（击杀激怒态虚空虫另得兽群舰伤 +10%）；主动：花费 5000 矿物：在首都星系生成免占容量的变异虚空虫舰队（6 变异虚空成虫＋3 变异虚空幼虫＋9 变异虚空虫蛹 |
+| [执行纲要](<#执行纲要>)（r_executus_compendium） | r_executus_compendium | [T1] 被动：内阁成员有效技能 +1、内阁议程推进速度 +25%；主动：需已选定议程，激活立即完成当前内阁议程（文本写 10% 提前启动费／保底 3000，脚本实装为 0 消耗） |
+| [氤氲香兰](<#氤氲香兰>)（r_vaporous_mega_orchid） | r_vaporous_mega_orchid | [T1] 被动：有机帝国信任上限 +50、有机附庸月忠诚度 +1；主动：花费 3000 凝聚力：10 年内与非嗜杀、非机械、非失落常规帝国外交评价暴增 +150 |
+| [审判庭之槌](<#审判庭之槌>)（r_gavel_of_the_tribunal） | r_gavel_of_the_tribunal | [T1] 被动：星海共同体代表外交权重 +5%；主动：花费 3000 凝聚力：若在星联则外交权重 +50%（非星联宣称花费 -25%／游牧驿站花费 -25%） |
+| [纠缠中继器](<#纠缠中继器>)（r_entangled_relay） | r_entangled_relay | [T1] 被动：定居星域跳数 +2、远距基地影响力 -50%，游牧改为基地容量 +2、驿站成本 -25%；主动：花费 3000 凝聚力：10 年内定居轨道站产出 +40%（游牧星系采集 +30%、转运速率 +50%） |
+| [流金属合金](<#流金属合金>)（r_flowmetal_alloy） | r_flowmetal_alloy | [T1] 被动：机器人人口维护 -30%、星港船坞建造速度 +15%；主动：花费 3000 凝聚力：直接在首都创建 300 单位全新机器人人口 |
+| [脉石](<#脉石>)（r_pulsestone） | r_pulsestone | [T1] 被动：力场操控科技研究速度 +25%、抽取率 +50%；主动：花费 3000 凝聚力：10 年内能量武器伤 +25%、护盾硬化 +25%、脱战几率 +25%（代价幸福 -10%） |
+| [缇扬奇族母神经核](<#缇扬奇族母神经核>)（r_tiyanki_matriarch_nerve_core） | r_tiyanki_matriarch_nerve_core | [T1] 被动：对星神兽／首领级单位伤害 +25%；主动：花费 3000 凝聚力：10 年内太空兽群舰船船体 +20%、装甲 +20%、生长速率 +25% |
+| [模式制造器](<#模式制造器>)（r_the_pattern_maker） | r_the_pattern_maker | [T2] 被动：情报解密 +4、舰船追踪 +5、武器命中 +5%；主动：花费 3000 凝聚力＋750 合金：召唤 1 艘「模式漫游机」侦察舰 |
+| [宣传之球](<#宣传之球>)（r_propagandosphere） | r_propagandosphere | [T2] 被动：每 100 士兵岗位产 +2 凝聚力、执政思潮吸引力 +25%；主动：花费 5000 能量币：获得 48 个月凝聚力产出（保底 700，上限 2000000） |
+| [保存室](<#保存室>)（r_preservation_chamber） | r_preservation_chamber | [T2] 被动：全局资源储藏上限 +25000、生态园容量上限 +25；主动：零资源消耗（冷却 1800 天）：向生态园添加 2 个随机太空兽群物种的卓越成熟个体 |
+| [模块精炼仪](<#模块精炼仪>)（r_the_modularium） | r_the_modularium | [T2] 被动：每月各产 +1 稀有水晶／异星天然气／易爆微粒（乘当前倍率）；主动：花费 2500 能量币（乘当前倍率）：使被动稀有资源产出与下次激活花费同步翻倍 |
+| [神秘轨道胶囊](<#神秘轨道胶囊>)（r_celestial_chart_0） | r_celestial_chart_0 | [T3] 被动：未知加密星图初阶形态（需推进起源调查破译）；主动：跟随寻宝线逐步解密升级为「[星国图志](<#星国图志>)」I–IV 阶 |
+| [星国图志](<#星国图志>)（r_celestial_chart_1） | r_celestial_chart_1 | [T3] 被动：科研船调查速度 +10%；主动：随藏宝图坐标挖掘继续升级（1 阶不可单独激活宝库） |
+| [星国图志](<#星国图志>)（r_celestial_chart_2） | r_celestial_chart_2 | [T2] 被动：科研船调查速度 +20%；主动：随藏宝图探索继续升级 |
+| [星国图志](<#星国图志>)（r_celestial_chart_3） | r_celestial_chart_3 | [T2] 被动：科研船调查速度 +30%；主动：离最终宝藏库仅一步之遥 |
+| [星国图志](<#星国图志>)（r_celestial_chart_4） | r_celestial_chart_4 | [T0] 被动：科研船调查速度 +40%；主动：花费 3000 凝聚力（冷却 1800 天）：在一个合格殖民地添加「[珍宝馆](<#珍宝馆>)」（d_treasure_planet）行星特征 |
+| [变异虚空虫巢穴](<#变异虚空虫巢穴>)（r_mutated_voidworm_nest） | r_mutated_voidworm_nest | [T0] 被动：太空兽群舰船建造速度 +25%、生态园容量 +25（击杀激怒态虚空虫另得兽群舰伤 +10%）；主动：花费 5000 矿物：在首都星系生成免占容量的变异虚空虫舰队（6 变异虚空成虫＋3 变异虚空幼虫＋9 变异虚空虫蛹 |
 
 ### 全 90 项巨构阶段 ID 速查（配合选中恒星 `create_megastructure <ID>`）（共 90 项）
 
 | 巨构名称（ID） | 精确脚本 ID | 所属家族／阶段 |
 | --- | --- | --- |
-| 戴森球（dyson_sphere_5） | dyson_sphere_5 | 推荐直接生成阶段 |
-| 物质解压器（matter_decompressor_4） | matter_decompressor_4 | 推荐直接生成阶段 |
-| 环形世界基址（ring_world_1） | ring_world_1 | 推荐直接生成阶段 |
-| 星门（gateway_final） | gateway_final | 推荐直接生成阶段 |
-| 科学枢纽（think_tank_3） | think_tank_3 | 推荐直接生成阶段 |
-| 巨型船坞（mega_shipyard_3） | mega_shipyard_3 | 推荐直接生成阶段 |
-| 战略指挥中心（strategic_coordination_center_3） | strategic_coordination_center_3 | 推荐直接生成阶段 |
-| 哨兵阵列（spy_orb_4） | spy_orb_4 | 推荐直接生成阶段 |
-| 巨型艺术设施（mega_art_installation_3） | mega_art_installation_3 | 推荐直接生成阶段 |
-| 星际集会（interstellar_assembly_4） | interstellar_assembly_4 | 推荐直接生成阶段 |
-| 量子弹弓（quantum_catapult_3） | quantum_catapult_3 | 推荐直接生成阶段 |
-| 超空间中继器（hyper_relay） | hyper_relay | 推荐直接生成阶段 |
-| 戴森云（dyson_swarm_3） | dyson_swarm_3 | 推荐直接生成阶段 |
-| 博物天枢（grand_archive_0） | grand_archive_0 | 推荐直接生成阶段 |
-| 以太相引擎框架（crisis_sphere_0） | crisis_sphere_0 | 推荐直接生成阶段 |
-| 废弃的戴森球（dyson_sphere_ruined） | dyson_sphere_ruined | 推荐直接生成阶段 |
-| 被毁的物质解压器（matter_decompressor_ruined） | matter_decompressor_ruined | 推荐直接生成阶段 |
-| 废弃的环形世界区段（ring_world_ruined） | ring_world_ruined | 推荐直接生成阶段 |
-| 被毁的巨型船坞（mega_shipyard_ruined） | mega_shipyard_ruined | 推荐直接生成阶段 |
-| 废弃的科学枢纽（think_tank_ruined） | think_tank_ruined | 推荐直接生成阶段 |
-| 民用方舟（arkship_civilian_dummy） | arkship_civilian_dummy | arkship_civilian_dummy |
-| 军事方舟（arkship_military_dummy） | arkship_military_dummy | arkship_military_dummy |
-| 损毁的方舟（arkship_ruined） | arkship_ruined | arkship |
-| 科研方舟（arkship_science_dummy） | arkship_science_dummy | arkship_science_dummy |
-| 破碎的巨兽卵（behemoth_big_egg_ruined） | behemoth_big_egg_ruined | behemoth_big_egg |
-| 噬天巨兽蛹（behemoth_chrysalis） | behemoth_chrysalis | behemoth_chrysalis |
-| 噬天巨兽蛹（behemoth_chrysalis_big） | behemoth_chrysalis_big | behemoth_chrysalis_big |
-| 生长成熟（behemoth_chrysalis_big_hatch） | behemoth_chrysalis_big_hatch | behemoth_chrysalis_big_hatch |
-| 生长成熟（behemoth_chrysalis_hatch） | behemoth_chrysalis_hatch | behemoth_chrysalis_hatch |
-| 噬天巨兽卵（behemoth_egg） | behemoth_egg | behemoth_egg |
-| 孵化巨兽卵（behemoth_egg_hatch） | behemoth_egg_hatch | behemoth_egg_hatch |
-| 破碎的巨兽卵（behemoth_egg_ruined） | behemoth_egg_ruined | behemoth_egg |
-| 孵化兽卵（behemoth_fast_egg_hatch） | behemoth_fast_egg_hatch | behemoth_fast_egg_hatch |
-| 噬天巨兽卵（behemoth_fleet_egg） | behemoth_fleet_egg | behemoth_fleet_egg |
-| 孵化兽卵（behemoth_slow_egg_hatch） | behemoth_slow_egg_hatch | behemoth_slow_egg_hatch |
-| 孵化兽卵（behemoth_strong_egg_hatch） | behemoth_strong_egg_hatch | behemoth_strong_egg_hatch |
+| [戴森球](<#戴森球>)（dyson_sphere_5） | dyson_sphere_5 | 推荐直接生成阶段 |
+| [物质解压器](<#物质解压器>)（matter_decompressor_4） | matter_decompressor_4 | 推荐直接生成阶段 |
+| [环形世界基址](<#环形世界基址>)（ring_world_1） | ring_world_1 | 推荐直接生成阶段 |
+| [星门](<#星门>)（gateway_final） | gateway_final | 推荐直接生成阶段 |
+| [科学枢纽](<#科学枢纽>)（think_tank_3） | think_tank_3 | 推荐直接生成阶段 |
+| [巨型船坞](<#巨型船坞>)（mega_shipyard_3） | mega_shipyard_3 | 推荐直接生成阶段 |
+| [战略指挥中心](<#战略指挥中心>)（strategic_coordination_center_3） | strategic_coordination_center_3 | 推荐直接生成阶段 |
+| [哨兵阵列](<#哨兵阵列>)（spy_orb_4） | spy_orb_4 | 推荐直接生成阶段 |
+| [巨型艺术设施](<#巨型艺术设施>)（mega_art_installation_3） | mega_art_installation_3 | 推荐直接生成阶段 |
+| [星际集会](<#星际集会>)（interstellar_assembly_4） | interstellar_assembly_4 | 推荐直接生成阶段 |
+| [量子弹弓](<#量子弹弓>)（quantum_catapult_3） | quantum_catapult_3 | 推荐直接生成阶段 |
+| [超空间中继器](<#超空间中继器>)（hyper_relay） | hyper_relay | 推荐直接生成阶段 |
+| [戴森云](<#戴森云>)（dyson_swarm_3） | dyson_swarm_3 | 推荐直接生成阶段 |
+| [博物天枢](<#博物天枢>)（grand_archive_0） | grand_archive_0 | 推荐直接生成阶段 |
+| [以太相引擎框架](<#以太相引擎框架>)（crisis_sphere_0） | crisis_sphere_0 | 推荐直接生成阶段 |
+| [废弃的戴森球](<#废弃的戴森球>)（dyson_sphere_ruined） | dyson_sphere_ruined | 推荐直接生成阶段 |
+| [被毁的物质解压器](<#被毁的物质解压器>)（matter_decompressor_ruined） | matter_decompressor_ruined | 推荐直接生成阶段 |
+| [废弃的环形世界区段](<#废弃的环形世界区段>)（ring_world_ruined） | ring_world_ruined | 推荐直接生成阶段 |
+| [被毁的巨型船坞](<#被毁的巨型船坞>)（mega_shipyard_ruined） | mega_shipyard_ruined | 推荐直接生成阶段 |
+| [废弃的科学枢纽](<#废弃的科学枢纽>)（think_tank_ruined） | think_tank_ruined | 推荐直接生成阶段 |
+| [民用方舟](<#民用方舟>)（arkship_civilian_dummy） | arkship_civilian_dummy | arkship_civilian_dummy |
+| [军事方舟](<#军事方舟>)（arkship_military_dummy） | arkship_military_dummy | arkship_military_dummy |
+| [损毁的方舟](<#损毁的方舟>)（arkship_ruined） | arkship_ruined | arkship |
+| [科研方舟](<#科研方舟>)（arkship_science_dummy） | arkship_science_dummy | arkship_science_dummy |
+| [破碎的巨兽卵](<#破碎的巨兽卵>)（behemoth_big_egg_ruined） | behemoth_big_egg_ruined | behemoth_big_egg |
+| [噬天巨兽蛹](<#噬天巨兽蛹>)（behemoth_chrysalis） | behemoth_chrysalis | behemoth_chrysalis |
+| [噬天巨兽蛹](<#噬天巨兽蛹>)（behemoth_chrysalis_big） | behemoth_chrysalis_big | behemoth_chrysalis_big |
+| [生长成熟](<#生长成熟>)（behemoth_chrysalis_big_hatch） | behemoth_chrysalis_big_hatch | behemoth_chrysalis_big_hatch |
+| [生长成熟](<#生长成熟>)（behemoth_chrysalis_hatch） | behemoth_chrysalis_hatch | behemoth_chrysalis_hatch |
+| [噬天巨兽卵](<#噬天巨兽卵>)（behemoth_egg） | behemoth_egg | behemoth_egg |
+| [孵化巨兽卵](<#孵化巨兽卵>)（behemoth_egg_hatch） | behemoth_egg_hatch | behemoth_egg_hatch |
+| [破碎的巨兽卵](<#破碎的巨兽卵>)（behemoth_egg_ruined） | behemoth_egg_ruined | behemoth_egg |
+| [孵化兽卵](<#孵化兽卵>)（behemoth_fast_egg_hatch） | behemoth_fast_egg_hatch | behemoth_fast_egg_hatch |
+| [噬天巨兽卵](<#噬天巨兽卵>)（behemoth_fleet_egg） | behemoth_fleet_egg | behemoth_fleet_egg |
+| [孵化兽卵](<#孵化兽卵>)（behemoth_slow_egg_hatch） | behemoth_slow_egg_hatch | behemoth_slow_egg_hatch |
+| [孵化兽卵](<#孵化兽卵>)（behemoth_strong_egg_hatch） | behemoth_strong_egg_hatch | behemoth_strong_egg_hatch |
 | 方舟（民用）（civilian_arkship_megastructure） | civilian_arkship_megastructure | civilian_arkship_megastructure |
-| 节肢类（collossus_arthropoid_dummy） | collossus_arthropoid_dummy | collossus_arthropoid_dummy |
-| 鸟类（collossus_avian_dummy） | collossus_avian_dummy | collossus_avian_dummy |
-| 真菌类（collossus_fungoid_dummy） | collossus_fungoid_dummy | collossus_fungoid_dummy |
+| [节肢类](<#节肢类>)（collossus_arthropoid_dummy） | collossus_arthropoid_dummy | collossus_arthropoid_dummy |
+| [鸟类](<#鸟类>)（collossus_avian_dummy） | collossus_avian_dummy | collossus_avian_dummy |
+| [真菌类](<#真菌类>)（collossus_fungoid_dummy） | collossus_fungoid_dummy | collossus_fungoid_dummy |
 
 #### 全 90 项巨构阶段 ID 速查（配合选中恒星 `create_megastructure <ID>`）（续表 2：第 41–80 项／共 90 项）
 
 | 巨构名称（ID） | 精确脚本 ID | 所属家族／阶段 |
 | --- | --- | --- |
-| 哺乳类（collossus_mammalian_dummy） | collossus_mammalian_dummy | collossus_mammalian_dummy |
-| 软体类（collossus_molluscoid_dummy） | collossus_molluscoid_dummy | collossus_molluscoid_dummy |
-| 爬行类（collossus_reptile_dummy） | collossus_reptile_dummy | collossus_reptile_dummy |
-| 视界刺针（cosmogenesis_needle） | cosmogenesis_needle | cosmogenesis_needle |
-| 突触凝练机（cosmogenesis_world_0） | cosmogenesis_world_0 | cosmogenesis_world |
-| 被毁的突触凝练机（cosmogenesis_world_ruined） | cosmogenesis_world_ruined | cosmogenesis_world |
-| 部分以太相引擎（crisis_sphere_1） | crisis_sphere_1 | crisis_sphere |
-| 部分以太相引擎（crisis_sphere_2） | crisis_sphere_2 | crisis_sphere |
-| 部分以太相引擎（crisis_sphere_3） | crisis_sphere_3 | crisis_sphere |
-| 以太相引擎（crisis_sphere_4） | crisis_sphere_4 | crisis_sphere |
-| 被毁的以太相引擎框架（crisis_sphere_ruined） | crisis_sphere_ruined | crisis_sphere |
-| 深空擎天堡（deep_space_citadel_0） | deep_space_citadel_0 | deep_space_citadel |
-| 星际大炮（dyson_gun_0） | dyson_gun_0 | dyson_gun |
-| 星际大炮1（dyson_gun_1） | dyson_gun_1 | dyson_gun |
-| 星际大炮2（dyson_gun_2） | dyson_gun_2 | dyson_gun |
-| 星际大炮3（dyson_gun_3） | dyson_gun_3 | dyson_gun |
-| 毁坏的星际大炮（dyson_gun_ruined） | dyson_gun_ruined | dyson_gun |
-| 戴森球基址（dyson_sphere_0） | dyson_sphere_0 | dyson_sphere |
-| 戴森球框架（dyson_sphere_1） | dyson_sphere_1 | dyson_sphere |
+| [哺乳类](<#哺乳类>)（collossus_mammalian_dummy） | collossus_mammalian_dummy | collossus_mammalian_dummy |
+| [软体类](<#软体类>)（collossus_molluscoid_dummy） | collossus_molluscoid_dummy | collossus_molluscoid_dummy |
+| [爬行类](<#爬行类>)（collossus_reptile_dummy） | collossus_reptile_dummy | collossus_reptile_dummy |
+| [视界刺针](<#视界刺针>)（cosmogenesis_needle） | cosmogenesis_needle | cosmogenesis_needle |
+| [突触凝练机](<#突触凝练机>)（cosmogenesis_world_0） | cosmogenesis_world_0 | cosmogenesis_world |
+| [被毁的突触凝练机](<#被毁的突触凝练机>)（cosmogenesis_world_ruined） | cosmogenesis_world_ruined | cosmogenesis_world |
+| [部分以太相引擎](<#部分以太相引擎>)（crisis_sphere_1） | crisis_sphere_1 | crisis_sphere |
+| [部分以太相引擎](<#部分以太相引擎>)（crisis_sphere_2） | crisis_sphere_2 | crisis_sphere |
+| [部分以太相引擎](<#部分以太相引擎>)（crisis_sphere_3） | crisis_sphere_3 | crisis_sphere |
+| [以太相引擎](<#以太相引擎>)（crisis_sphere_4） | crisis_sphere_4 | crisis_sphere |
+| [被毁的以太相引擎框架](<#被毁的以太相引擎框架>)（crisis_sphere_ruined） | crisis_sphere_ruined | crisis_sphere |
+| [深空擎天堡](<#深空擎天堡>)（deep_space_citadel_0） | deep_space_citadel_0 | deep_space_citadel |
+| [星际大炮](<#星际大炮>)（dyson_gun_0） | dyson_gun_0 | dyson_gun |
+| [星际大炮1](<#星际大炮1>)（dyson_gun_1） | dyson_gun_1 | dyson_gun |
+| [星际大炮2](<#星际大炮2>)（dyson_gun_2） | dyson_gun_2 | dyson_gun |
+| [星际大炮3](<#星际大炮3>)（dyson_gun_3） | dyson_gun_3 | dyson_gun |
+| [毁坏的星际大炮](<#毁坏的星际大炮>)（dyson_gun_ruined） | dyson_gun_ruined | dyson_gun |
+| [戴森球基址](<#戴森球基址>)（dyson_sphere_0） | dyson_sphere_0 | dyson_sphere |
+| [戴森球框架](<#戴森球框架>)（dyson_sphere_1） | dyson_sphere_1 | dyson_sphere |
 | 戴森球：初始（dyson_sphere_2） | dyson_sphere_2 | dyson_sphere |
 | 戴森球：中段（dyson_sphere_3） | dyson_sphere_3 | dyson_sphere |
 | 戴森球：将成（dyson_sphere_4） | dyson_sphere_4 | dyson_sphere |
-| 奇迹球（dyson_sphere_disco） | dyson_sphere_disco | dyson_sphere_disco |
+| [奇迹球](<#奇迹球>)（dyson_sphere_disco） | dyson_sphere_disco | dyson_sphere_disco |
 | 戴森云：阵列（dyson_swarm_1） | dyson_swarm_1 | dyson_swarm |
 | 戴森云：星座（dyson_swarm_2） | dyson_swarm_2 | dyson_swarm |
-| 星系熔炉框架（galactic_crucible_0） | galactic_crucible_0 | galactic_crucible |
-| 星系熔炉底盘（galactic_crucible_1） | galactic_crucible_1 | galactic_crucible |
-| 星系熔炉核心（galactic_crucible_2） | galactic_crucible_2 | galactic_crucible |
-| 星系熔炉枢纽（galactic_crucible_3） | galactic_crucible_3 | galactic_crucible |
-| 星系熔炉（galactic_crucible_4） | galactic_crucible_4 | galactic_crucible |
-| 星系熔炉研究院（galactic_crucible_5） | galactic_crucible_5 | galactic_crucible |
-| 星系熔炉（galactic_crucible_dummy） | galactic_crucible_dummy | galactic_crucible_dummy |
-| 废弃星系熔炉（galactic_crucible_ruined） | galactic_crucible_ruined | galactic_crucible |
-| 星海殿堂（galactic_halls_0_authoritarian） | galactic_halls_0_authoritarian | galactic_halls_0_authoritarian |
-| 星海殿堂（galactic_halls_0_egalitarian） | galactic_halls_0_egalitarian | galactic_halls_0_egalitarian |
-| 星海殿堂（galactic_halls_0_empty） | galactic_halls_0_empty | galactic_halls_0_empty |
-| 星海殿堂（galactic_halls_0_materialist） | galactic_halls_0_materialist | galactic_halls_0_materialist |
-| 星海殿堂（galactic_halls_0_militarist） | galactic_halls_0_militarist | galactic_halls_0_militarist |
-| 星海殿堂（galactic_halls_0_pacifist） | galactic_halls_0_pacifist | galactic_halls_0_pacifist |
-| 星海殿堂（galactic_halls_0_spiritualist） | galactic_halls_0_spiritualist | galactic_halls_0_spiritualist |
+| [星系熔炉框架](<#星系熔炉框架>)（galactic_crucible_0） | galactic_crucible_0 | galactic_crucible |
+| [星系熔炉底盘](<#星系熔炉底盘>)（galactic_crucible_1） | galactic_crucible_1 | galactic_crucible |
+| [星系熔炉核心](<#星系熔炉核心>)（galactic_crucible_2） | galactic_crucible_2 | galactic_crucible |
+| [星系熔炉枢纽](<#星系熔炉枢纽>)（galactic_crucible_3） | galactic_crucible_3 | galactic_crucible |
+| [星系熔炉](<#星系熔炉>)（galactic_crucible_4） | galactic_crucible_4 | galactic_crucible |
+| [星系熔炉研究院](<#星系熔炉研究院>)（galactic_crucible_5） | galactic_crucible_5 | galactic_crucible |
+| [星系熔炉](<#星系熔炉>)（galactic_crucible_dummy） | galactic_crucible_dummy | galactic_crucible_dummy |
+| [废弃星系熔炉](<#废弃星系熔炉>)（galactic_crucible_ruined） | galactic_crucible_ruined | galactic_crucible |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_authoritarian） | galactic_halls_0_authoritarian | galactic_halls_0_authoritarian |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_egalitarian） | galactic_halls_0_egalitarian | galactic_halls_0_egalitarian |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_empty） | galactic_halls_0_empty | galactic_halls_0_empty |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_materialist） | galactic_halls_0_materialist | galactic_halls_0_materialist |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_militarist） | galactic_halls_0_militarist | galactic_halls_0_militarist |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_pacifist） | galactic_halls_0_pacifist | galactic_halls_0_pacifist |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_spiritualist） | galactic_halls_0_spiritualist | galactic_halls_0_spiritualist |
 
 #### 全 90 项巨构阶段 ID 速查（配合选中恒星 `create_megastructure <ID>`）（续表 3：第 81–90 项／共 90 项）
 
 | 巨构名称（ID） | 精确脚本 ID | 所属家族／阶段 |
 | --- | --- | --- |
-| 星海殿堂（galactic_halls_0_xenophile） | galactic_halls_0_xenophile | galactic_halls_0_xenophile |
-| 星海殿堂（galactic_halls_0_xenophobe） | galactic_halls_0_xenophobe | galactic_halls_0_xenophobe |
-| 星门基址（gateway_0） | gateway_0 | gateway |
-| 废弃星门（gateway_derelict） | gateway_derelict | gateway_derelict |
-| 失效的星门（gateway_ness_ruined） | gateway_ness_ruined | gateway_ness |
-| 失效的星门（gateway_ruined） | gateway_ruined | gateway |
-| 居住站中心复合体（habitat_central_complex） | habitat_central_complex | habitat_central_complex |
-| 被毁的居住站中心复合体（habitat_central_complex_ruined） | habitat_central_complex_ruined | habitat_central_complex |
-| 大型轨道站（habitat_major_orbital） | habitat_major_orbital | habitat_major_orbital |
-| 小型轨道站（habitat_minor_orbital） | habitat_minor_orbital | habitat_minor_orbital |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_xenophile） | galactic_halls_0_xenophile | galactic_halls_0_xenophile |
+| [星海殿堂](<#星海殿堂>)（galactic_halls_0_xenophobe） | galactic_halls_0_xenophobe | galactic_halls_0_xenophobe |
+| [星门基址](<#星门基址>)（gateway_0） | gateway_0 | gateway |
+| [废弃星门](<#废弃星门>)（gateway_derelict） | gateway_derelict | gateway_derelict |
+| [失效的星门](<#失效的星门>)（gateway_ness_ruined） | gateway_ness_ruined | gateway_ness |
+| [失效的星门](<#失效的星门>)（gateway_ruined） | gateway_ruined | gateway |
+| [居住站中心复合体](<#居住站中心复合体>)（habitat_central_complex） | habitat_central_complex | habitat_central_complex |
+| [被毁的居住站中心复合体](<#被毁的居住站中心复合体>)（habitat_central_complex_ruined） | habitat_central_complex_ruined | habitat_central_complex |
+| [大型轨道站](<#大型轨道站>)（habitat_major_orbital） | habitat_major_orbital | habitat_major_orbital |
+| [小型轨道站](<#小型轨道站>)（habitat_minor_orbital） | habitat_minor_orbital | habitat_minor_orbital |
 
 ### 全 67 种行星／天体类别 ID 速查（配合选中天体 `planet_class <ID>`）（共 67 项）
 
 | 星球名称（ID） | 精确脚本 ID | 天体类别分组 |
 | --- | --- | --- |
-| 盖亚星球（pc_gaia） | pc_gaia | 常用宜居/特殊星球 |
-| 都市星球（pc_city） | pc_city | 常用宜居/特殊星球 |
-| 遗落星球（pc_relic） | pc_relic | 常用宜居/特殊星球 |
-| 机械星球（pc_machine） | pc_machine | 常用宜居/特殊星球 |
-| 蜂巢星球（pc_hive） | pc_hive | 常用宜居/特殊星球 |
-| 环形区段（pc_ringworld_habitable） | pc_ringworld_habitable | 常用宜居/特殊星球 |
-| 火山星球（pc_volcanic） | pc_volcanic | 常用宜居/特殊星球 |
-| 海洋星球（pc_ocean） | pc_ocean | 常用宜居/特殊星球 |
-| 陆地星球（pc_continental） | pc_continental | 常用宜居/特殊星球 |
-| 热带星球（pc_tropical） | pc_tropical | 常用宜居/特殊星球 |
-| 干旱星球（pc_arid） | pc_arid | 常用宜居/特殊星球 |
-| 沙漠星球（pc_desert） | pc_desert | 常用宜居/特殊星球 |
-| 草原星球（pc_savannah） | pc_savannah | 常用宜居/特殊星球 |
-| 高山星球（pc_alpine） | pc_alpine | 常用宜居/特殊星球 |
-| 苔原星球（pc_tundra） | pc_tundra | 常用宜居/特殊星球 |
-| 极地星球（pc_arctic） | pc_arctic | 常用宜居/特殊星球 |
-| 死寂星球（pc_nuked） | pc_nuked | 常用宜居/特殊星球 |
-| 轨道居住站（pc_habitat） | pc_habitat | 常用宜居/特殊星球 |
-| A型恒星（pc_a_star） | pc_a_star | 星系天体类别 |
-| 人工智能星球（pc_ai） | pc_ai | 星系天体类别 |
-| 方舟（pc_ark） | pc_ark | 星系天体类别 |
-| 小行星（pc_asteroid） | pc_asteroid | 星系天体类别 |
-| 星界细缝（pc_astral_scar） | pc_astral_scar | 星系天体类别 |
-| B型恒星（pc_b_star） | pc_b_star | 星系天体类别 |
-| 荒芜星球（pc_barren） | pc_barren | 星系天体类别 |
-| 荒芜星球（pc_barren_cold） | pc_barren_cold | 星系天体类别 |
-| 黑洞（pc_black_hole） | pc_black_hole | 星系天体类别 |
-| 崩坏星球（pc_broken） | pc_broken | 星系天体类别 |
-| 突触凝练机（pc_cosmogenesis_world） | pc_cosmogenesis_world | 星系天体类别 |
-| 晶态小行星（pc_crystal_asteroid） | pc_crystal_asteroid | 星系天体类别 |
-| 小行星（pc_cutholoid） | pc_cutholoid | 星系天体类别 |
-| 环形区段（pc_cybrex） | pc_cybrex | 星系天体类别 |
-| 破碎星球（pc_egg_cracked） | pc_egg_cracked | 星系天体类别 |
-| F型恒星（pc_f_star） | pc_f_star | 星系天体类别 |
-| 冰封星球（pc_frozen） | pc_frozen | 星系天体类别 |
-| G型恒星（pc_g_star） | pc_g_star | 星系天体类别 |
-| 气态巨行星（pc_gas_giant） | pc_gas_giant | 星系天体类别 |
-| 纳米星球（pc_gray_goo） | pc_gray_goo | 星系天体类别 |
-| 被屏蔽的居住站（pc_habitat_shielded） | pc_habitat_shielded | 星系天体类别 |
-| 冰晶小行星（pc_ice_asteroid） | pc_ice_asteroid | 星系天体类别 |
+| [盖亚星球](<#盖亚星球>)（pc_gaia） | pc_gaia | 常用宜居/特殊星球 |
+| [都市星球](<#都市星球>)（pc_city） | pc_city | 常用宜居/特殊星球 |
+| [遗落星球](<#遗落星球>)（pc_relic） | pc_relic | 常用宜居/特殊星球 |
+| [机械星球](<#机械星球>)（pc_machine） | pc_machine | 常用宜居/特殊星球 |
+| [蜂巢星球](<#蜂巢星球>)（pc_hive） | pc_hive | 常用宜居/特殊星球 |
+| [环形区段](<#环形区段>)（pc_ringworld_habitable） | pc_ringworld_habitable | 常用宜居/特殊星球 |
+| [火山星球](<#火山星球>)（pc_volcanic） | pc_volcanic | 常用宜居/特殊星球 |
+| [海洋星球](<#海洋星球>)（pc_ocean） | pc_ocean | 常用宜居/特殊星球 |
+| [陆地星球](<#陆地星球>)（pc_continental） | pc_continental | 常用宜居/特殊星球 |
+| [热带星球](<#热带星球>)（pc_tropical） | pc_tropical | 常用宜居/特殊星球 |
+| [干旱星球](<#干旱星球>)（pc_arid） | pc_arid | 常用宜居/特殊星球 |
+| [沙漠星球](<#沙漠星球>)（pc_desert） | pc_desert | 常用宜居/特殊星球 |
+| [草原星球](<#草原星球>)（pc_savannah） | pc_savannah | 常用宜居/特殊星球 |
+| [高山星球](<#高山星球>)（pc_alpine） | pc_alpine | 常用宜居/特殊星球 |
+| [苔原星球](<#苔原星球>)（pc_tundra） | pc_tundra | 常用宜居/特殊星球 |
+| [极地星球](<#极地星球>)（pc_arctic） | pc_arctic | 常用宜居/特殊星球 |
+| [死寂星球](<#死寂星球>)（pc_nuked） | pc_nuked | 常用宜居/特殊星球 |
+| [轨道居住站](<#轨道居住站>)（pc_habitat） | pc_habitat | 常用宜居/特殊星球 |
+| [A型恒星](<#A型恒星>)（pc_a_star） | pc_a_star | 星系天体类别 |
+| [人工智能星球](<#人工智能星球>)（pc_ai） | pc_ai | 星系天体类别 |
+| [方舟](<#方舟>)（pc_ark） | pc_ark | 星系天体类别 |
+| [小行星](<#小行星>)（pc_asteroid） | pc_asteroid | 星系天体类别 |
+| [星界细缝](<#星界细缝>)（pc_astral_scar） | pc_astral_scar | 星系天体类别 |
+| [B型恒星](<#B型恒星>)（pc_b_star） | pc_b_star | 星系天体类别 |
+| [荒芜星球](<#荒芜星球>)（pc_barren） | pc_barren | 星系天体类别 |
+| [荒芜星球](<#荒芜星球>)（pc_barren_cold） | pc_barren_cold | 星系天体类别 |
+| [黑洞](<#黑洞>)（pc_black_hole） | pc_black_hole | 星系天体类别 |
+| [崩坏星球](<#崩坏星球>)（pc_broken） | pc_broken | 星系天体类别 |
+| [突触凝练机](<#突触凝练机>)（pc_cosmogenesis_world） | pc_cosmogenesis_world | 星系天体类别 |
+| [晶态小行星](<#晶态小行星>)（pc_crystal_asteroid） | pc_crystal_asteroid | 星系天体类别 |
+| [小行星](<#小行星>)（pc_cutholoid） | pc_cutholoid | 星系天体类别 |
+| [环形区段](<#环形区段>)（pc_cybrex） | pc_cybrex | 星系天体类别 |
+| [破碎星球](<#破碎星球>)（pc_egg_cracked） | pc_egg_cracked | 星系天体类别 |
+| [F型恒星](<#F型恒星>)（pc_f_star） | pc_f_star | 星系天体类别 |
+| [冰封星球](<#冰封星球>)（pc_frozen） | pc_frozen | 星系天体类别 |
+| [G型恒星](<#G型恒星>)（pc_g_star） | pc_g_star | 星系天体类别 |
+| [气态巨行星](<#气态巨行星>)（pc_gas_giant） | pc_gas_giant | 星系天体类别 |
+| [纳米星球](<#纳米星球>)（pc_gray_goo） | pc_gray_goo | 星系天体类别 |
+| [被屏蔽的居住站](<#被屏蔽的居住站>)（pc_habitat_shielded） | pc_habitat_shielded | 星系天体类别 |
+| [冰晶小行星](<#冰晶小行星>)（pc_ice_asteroid） | pc_ice_asteroid | 星系天体类别 |
 
 #### 全 67 种行星／天体类别 ID 速查（配合选中天体 `planet_class <ID>`）（续表 2：第 41–67 项／共 67 项）
 
 | 星球名称（ID） | 精确脚本 ID | 天体类别分组 |
 | --- | --- | --- |
-| 孵化星球（pc_infested） | pc_infested | 星系天体类别 |
-| 垃圾之月（pc_junk） | pc_junk | 星系天体类别 |
-| K型恒星（pc_k_star） | pc_k_star | 星系天体类别 |
-| M型红巨星（pc_m_giant_star） | pc_m_giant_star | 星系天体类别 |
-| M型恒星（pc_m_star） | pc_m_star | 星系天体类别 |
-| 崩坏的人工智能星球（pc_machine_broken） | pc_machine_broken | 星系天体类别 |
-| 熔融星球（pc_molten） | pc_molten | 星系天体类别 |
-| 纳米星球（pc_nanotech） | pc_nanotech | 星系天体类别 |
-| 中子星（pc_neutron_star） | pc_neutron_star | 星系天体类别 |
-| 原恒星（pc_protostar） | pc_protostar | 星系天体类别 |
-| 脉冲星（pc_pulsar） | pc_pulsar | 星系天体类别 |
-| 晶态小行星（pc_rare_crystal_asteroid） | pc_rare_crystal_asteroid | 星系天体类别 |
-| 星界细缝（pc_rift_star） | pc_rift_star | 星系天体类别 |
-| 破损的环形区段（pc_ringworld_habitable_damaged） | pc_ringworld_habitable_damaged | 星系天体类别 |
-| 环形区段（pc_ringworld_seam） | pc_ringworld_seam | 星系天体类别 |
-| 破损的环形区段（pc_ringworld_seam_damaged） | pc_ringworld_seam_damaged | 星系天体类别 |
-| 被屏蔽的环形世界区段（pc_ringworld_shielded） | pc_ringworld_shielded | 星系天体类别 |
-| 环形区段（pc_ringworld_tech） | pc_ringworld_tech | 星系天体类别 |
-| 破损的环形区段（pc_ringworld_tech_damaged） | pc_ringworld_tech_damaged | 星系天体类别 |
-| 粉碎星球（pc_shattered） | pc_shattered | 星系天体类别 |
-| 粉碎星球（pc_shattered_2） | pc_shattered_2 | 星系天体类别 |
-| 破碎之环区段（pc_shattered_ring_habitable） | pc_shattered_ring_habitable | 星系天体类别 |
-| 屏障星球（pc_shielded） | pc_shielded | 星系天体类别 |
-| 虚境星球（pc_shrouded） | pc_shrouded | 星系天体类别 |
-| T型褐矮星（pc_t_star） | pc_t_star | 星系天体类别 |
-| 剧毒星球（pc_toxic） | pc_toxic | 星系天体类别 |
-| 翠光使（pc_toxoid_star） | pc_toxoid_star | 星系天体类别 |
+| [孵化星球](<#孵化星球>)（pc_infested） | pc_infested | 星系天体类别 |
+| [垃圾之月](<#垃圾之月>)（pc_junk） | pc_junk | 星系天体类别 |
+| [K型恒星](<#K型恒星>)（pc_k_star） | pc_k_star | 星系天体类别 |
+| [M型红巨星](<#M型红巨星>)（pc_m_giant_star） | pc_m_giant_star | 星系天体类别 |
+| [M型恒星](<#M型恒星>)（pc_m_star） | pc_m_star | 星系天体类别 |
+| [崩坏的人工智能星球](<#崩坏的人工智能星球>)（pc_machine_broken） | pc_machine_broken | 星系天体类别 |
+| [熔融星球](<#熔融星球>)（pc_molten） | pc_molten | 星系天体类别 |
+| [纳米星球](<#纳米星球>)（pc_nanotech） | pc_nanotech | 星系天体类别 |
+| [中子星](<#中子星>)（pc_neutron_star） | pc_neutron_star | 星系天体类别 |
+| [原恒星](<#原恒星>)（pc_protostar） | pc_protostar | 星系天体类别 |
+| [脉冲星](<#脉冲星>)（pc_pulsar） | pc_pulsar | 星系天体类别 |
+| [晶态小行星](<#晶态小行星>)（pc_rare_crystal_asteroid） | pc_rare_crystal_asteroid | 星系天体类别 |
+| [星界细缝](<#星界细缝>)（pc_rift_star） | pc_rift_star | 星系天体类别 |
+| [破损的环形区段](<#破损的环形区段>)（pc_ringworld_habitable_damaged） | pc_ringworld_habitable_damaged | 星系天体类别 |
+| [环形区段](<#环形区段>)（pc_ringworld_seam） | pc_ringworld_seam | 星系天体类别 |
+| [破损的环形区段](<#破损的环形区段>)（pc_ringworld_seam_damaged） | pc_ringworld_seam_damaged | 星系天体类别 |
+| [被屏蔽的环形世界区段](<#被屏蔽的环形世界区段>)（pc_ringworld_shielded） | pc_ringworld_shielded | 星系天体类别 |
+| [环形区段](<#环形区段>)（pc_ringworld_tech） | pc_ringworld_tech | 星系天体类别 |
+| [破损的环形区段](<#破损的环形区段>)（pc_ringworld_tech_damaged） | pc_ringworld_tech_damaged | 星系天体类别 |
+| [粉碎星球](<#粉碎星球>)（pc_shattered） | pc_shattered | 星系天体类别 |
+| [粉碎星球](<#粉碎星球>)（pc_shattered_2） | pc_shattered_2 | 星系天体类别 |
+| [破碎之环区段](<#破碎之环区段>)（pc_shattered_ring_habitable） | pc_shattered_ring_habitable | 星系天体类别 |
+| [屏障星球](<#屏障星球>)（pc_shielded） | pc_shielded | 星系天体类别 |
+| [虚境星球](<#虚境星球>)（pc_shrouded） | pc_shrouded | 星系天体类别 |
+| [T型褐矮星](<#T型褐矮星>)（pc_t_star） | pc_t_star | 星系天体类别 |
+| [剧毒星球](<#剧毒星球>)（pc_toxic） | pc_toxic | 星系天体类别 |
+| [翠光使](<#翠光使>)（pc_toxoid_star） | pc_toxoid_star | 星系天体类别 |
 
 ### 全 50 项飞升天赋 ID 速查（配合 `activate_ascension_perk <ID>`）（共 50 项）
 
 | 飞升天赋名（ID） | 精确脚本 ID | 说明 |
 | --- | --- | --- |
-| 考古工程师（ap_archaeoengineers） | ap_archaeoengineers | 飞升天赋 |
-| 理想城计划（ap_arcology_project） | ap_arcology_project | 飞升天赋 |
-| 星海天罚（ap_become_the_crisis） | ap_become_the_crisis | 飞升天赋 |
-| 巨兽之怒（ap_behemoths） | ap_behemoths | 飞升天赋 |
-| 巨像计划（ap_colossus） | ap_colossus | 飞升天赋 |
-| 祝圣星球（ap_consecrated_worlds） | ap_consecrated_worlds | 飞升天赋 |
-| 宇宙创生（ap_cosmogenesis） | ap_cosmogenesis | 飞升天赋 |
-| 星河卫士（ap_defender_of_the_galaxy） | ap_defender_of_the_galaxy | 飞升天赋 |
-| 星河卫士（ap_defender_of_the_galaxy_nomads） | ap_defender_of_the_galaxy_nomads | 飞升天赋 |
-| 排毒（ap_detox） | ap_detox | 飞升天赋 |
-| 基因重塑（ap_engineered_evolution） | ap_engineered_evolution | 飞升天赋 |
-| 天机工程（ap_enigmatic_engineering） | ap_enigmatic_engineering | 飞升天赋 |
-| 戒心永存（ap_eternal_vigilance） | ap_eternal_vigilance | 飞升天赋 |
-| 戒心永存（ap_eternal_vigilance_nomads） | ap_eternal_vigilance_nomads | 飞升天赋 |
-| 高效行政（ap_executive_vigor） | ap_executive_vigor | 飞升天赋 |
-| 意志之力（ap_force_of_will） | ap_force_of_will | 飞升天赋 |
-| 逐鹿星河（ap_galactic_contender） | ap_galactic_contender | 飞升天赋 |
-| 星河力量投射（ap_galactic_force_projection） | ap_galactic_force_projection | 飞升天赋 |
-| 星系热症（ap_galactic_hyperthermia） | ap_galactic_hyperthermia | 飞升天赋 |
-| 星河奇迹（ap_galactic_wonders） | ap_galactic_wonders | 飞升天赋 |
-| 星河奇迹（ap_galactic_wonders_megacorp） | ap_galactic_wonders_megacorp | 飞升天赋 |
-| 星河奇迹（ap_galactic_wonders_utopia） | ap_galactic_wonders_utopia | 飞升天赋 |
-| 星河奇迹（ap_galactic_wonders_utopia_and_megacorp） | ap_galactic_wonders_utopia_and_megacorp | 飞升天赋 |
-| 掌握太虚（ap_grasp_the_void） | ap_grasp_the_void | 飞升天赋 |
-| 蜂巢星球（ap_hive_worlds） | ap_hive_worlds | 飞升天赋 |
-| 水之心（ap_hydrocentric） | ap_hydrocentric | 飞升天赋 |
-| 中央特权（ap_imperial_prerogative） | ap_imperial_prerogative | 飞升天赋 |
-| 星际主权（ap_interstellar_dominion） | ap_interstellar_dominion | 飞升天赋 |
-| 战争之王（ap_lord_of_war） | ap_lord_of_war | 飞升天赋 |
-| 机械世界（ap_machine_worlds） | ap_machine_worlds | 飞升天赋 |
-| 建筑大师（ap_master_builders） | ap_master_builders | 飞升天赋 |
-| 掌控自然（ap_mastery_of_nature） | ap_mastery_of_nature | 飞升天赋 |
-| 死灵机师（ap_mechromancy） | ap_mechromancy | 飞升天赋 |
-| 心胜于物（ap_mind_over_matter） | ap_mind_over_matter | 飞升天赋 |
-| 强取豪夺（ap_nihilistic_acquisition） | ap_nihilistic_acquisition | 飞升天赋 |
-| 万众一心（ap_one_vision） | ap_one_vision | 飞升天赋 |
-| 有机机械交互（ap_organo_machine_interfacing） | ap_organo_machine_interfacing | 飞升天赋 |
-| 有机机械交互（ap_organo_machine_interfacing_assimilator） | ap_organo_machine_interfacing_assimilator | 飞升天赋 |
-| 共同命运（ap_shared_destiny） | ap_shared_destiny | 飞升天赋 |
-| 合成时代（ap_synthetic_age） | ap_synthetic_age | 飞升天赋 |
+| [考古工程师](<#考古工程师>)（ap_archaeoengineers） | ap_archaeoengineers | [飞升天赋](<#飞升天赋>) |
+| [理想城计划](<#理想城计划>)（ap_arcology_project） | ap_arcology_project | [飞升天赋](<#飞升天赋>) |
+| [星海天罚](<#星海天罚>)（ap_become_the_crisis） | ap_become_the_crisis | [飞升天赋](<#飞升天赋>) |
+| [巨兽之怒](<#巨兽之怒>)（ap_behemoths） | ap_behemoths | [飞升天赋](<#飞升天赋>) |
+| [巨像计划](<#巨像计划>)（ap_colossus） | ap_colossus | [飞升天赋](<#飞升天赋>) |
+| [祝圣星球](<#祝圣星球>)（ap_consecrated_worlds） | ap_consecrated_worlds | [飞升天赋](<#飞升天赋>) |
+| [宇宙创生](<#宇宙创生>)（ap_cosmogenesis） | ap_cosmogenesis | [飞升天赋](<#飞升天赋>) |
+| [星河卫士](<#星河卫士>)（ap_defender_of_the_galaxy） | ap_defender_of_the_galaxy | [飞升天赋](<#飞升天赋>) |
+| [星河卫士](<#星河卫士>)（ap_defender_of_the_galaxy_nomads） | ap_defender_of_the_galaxy_nomads | [飞升天赋](<#飞升天赋>) |
+| [排毒](<#排毒>)（ap_detox） | ap_detox | [飞升天赋](<#飞升天赋>) |
+| [基因重塑](<#基因重塑>)（ap_engineered_evolution） | ap_engineered_evolution | [飞升天赋](<#飞升天赋>) |
+| [天机工程](<#天机工程>)（ap_enigmatic_engineering） | ap_enigmatic_engineering | [飞升天赋](<#飞升天赋>) |
+| [戒心永存](<#戒心永存>)（ap_eternal_vigilance） | ap_eternal_vigilance | [飞升天赋](<#飞升天赋>) |
+| [戒心永存](<#戒心永存>)（ap_eternal_vigilance_nomads） | ap_eternal_vigilance_nomads | [飞升天赋](<#飞升天赋>) |
+| [高效行政](<#高效行政>)（ap_executive_vigor） | ap_executive_vigor | [飞升天赋](<#飞升天赋>) |
+| [意志之力](<#意志之力>)（ap_force_of_will） | ap_force_of_will | [飞升天赋](<#飞升天赋>) |
+| [逐鹿星河](<#逐鹿星河>)（ap_galactic_contender） | ap_galactic_contender | [飞升天赋](<#飞升天赋>) |
+| [星河力量投射](<#星河力量投射>)（ap_galactic_force_projection） | ap_galactic_force_projection | [飞升天赋](<#飞升天赋>) |
+| [星系热症](<#星系热症>)（ap_galactic_hyperthermia） | ap_galactic_hyperthermia | [飞升天赋](<#飞升天赋>) |
+| [星河奇迹](<#星河奇迹>)（ap_galactic_wonders） | ap_galactic_wonders | [飞升天赋](<#飞升天赋>) |
+| [星河奇迹](<#星河奇迹>)（ap_galactic_wonders_megacorp） | ap_galactic_wonders_megacorp | [飞升天赋](<#飞升天赋>) |
+| [星河奇迹](<#星河奇迹>)（ap_galactic_wonders_utopia） | ap_galactic_wonders_utopia | [飞升天赋](<#飞升天赋>) |
+| [星河奇迹](<#星河奇迹>)（ap_galactic_wonders_utopia_and_megacorp） | ap_galactic_wonders_utopia_and_megacorp | [飞升天赋](<#飞升天赋>) |
+| [掌握太虚](<#掌握太虚>)（ap_grasp_the_void） | ap_grasp_the_void | [飞升天赋](<#飞升天赋>) |
+| [蜂巢星球](<#蜂巢星球>)（ap_hive_worlds） | ap_hive_worlds | [飞升天赋](<#飞升天赋>) |
+| [水之心](<#水之心>)（ap_hydrocentric） | ap_hydrocentric | [飞升天赋](<#飞升天赋>) |
+| [中央特权](<#中央特权>)（ap_imperial_prerogative） | ap_imperial_prerogative | [飞升天赋](<#飞升天赋>) |
+| [星际主权](<#星际主权>)（ap_interstellar_dominion） | ap_interstellar_dominion | [飞升天赋](<#飞升天赋>) |
+| [战争之王](<#战争之王>)（ap_lord_of_war） | ap_lord_of_war | [飞升天赋](<#飞升天赋>) |
+| [机械世界](<#机械世界>)（ap_machine_worlds） | ap_machine_worlds | [飞升天赋](<#飞升天赋>) |
+| [建筑大师](<#建筑大师>)（ap_master_builders） | ap_master_builders | [飞升天赋](<#飞升天赋>) |
+| [掌控自然](<#掌控自然>)（ap_mastery_of_nature） | ap_mastery_of_nature | [飞升天赋](<#飞升天赋>) |
+| [死灵机师](<#死灵机师>)（ap_mechromancy） | ap_mechromancy | [飞升天赋](<#飞升天赋>) |
+| [心胜于物](<#心胜于物>)（ap_mind_over_matter） | ap_mind_over_matter | [飞升天赋](<#飞升天赋>) |
+| [强取豪夺](<#强取豪夺>)（ap_nihilistic_acquisition） | ap_nihilistic_acquisition | [飞升天赋](<#飞升天赋>) |
+| [万众一心](<#万众一心>)（ap_one_vision） | ap_one_vision | [飞升天赋](<#飞升天赋>) |
+| [有机机械交互](<#有机机械交互>)（ap_organo_machine_interfacing） | ap_organo_machine_interfacing | [飞升天赋](<#飞升天赋>) |
+| [有机机械交互](<#有机机械交互>)（ap_organo_machine_interfacing_assimilator） | ap_organo_machine_interfacing_assimilator | [飞升天赋](<#飞升天赋>) |
+| [共同命运](<#共同命运>)（ap_shared_destiny） | ap_shared_destiny | [飞升天赋](<#飞升天赋>) |
+| [合成时代](<#合成时代>)（ap_synthetic_age） | ap_synthetic_age | [飞升天赋](<#飞升天赋>) |
 
 #### 全 50 项飞升天赋 ID 速查（配合 `activate_ascension_perk <ID>`）（续表 2：第 41–50 项／共 50 项）
 
 | 飞升天赋名（ID） | 精确脚本 ID | 说明 |
 | --- | --- | --- |
-| 合成进化（ap_synthetic_evolution） | ap_synthetic_evolution | 飞升天赋 |
-| 科技至上（ap_technological_ascendancy） | ap_technological_ascendancy | 飞升天赋 |
-| 血肉苦弱（ap_the_flesh_is_weak） | ap_the_flesh_is_weak | 飞升天赋 |
-| 卓越学术（ap_transcendent_learning） | ap_transcendent_learning | 飞升天赋 |
-| 寰宇贸易（ap_universal_transactions） | ap_universal_transactions | 飞升天赋 |
-| 太空子民（ap_voidborn） | ap_voidborn | 飞升天赋 |
-| 浪迹星涯（ap_wanderlust） | ap_wanderlust | 飞升天赋 |
-| 星系天气控制（ap_weather_control） | ap_weather_control | 飞升天赋 |
-| 星球塑形师（ap_world_shaper） | ap_world_shaper | 飞升天赋 |
-| 跨物种杂交（ap_xeno_compatibility） | ap_xeno_compatibility | 飞升天赋 |
+| [合成进化](<#合成进化>)（ap_synthetic_evolution） | ap_synthetic_evolution | [飞升天赋](<#飞升天赋>) |
+| [科技至上](<#科技至上>)（ap_technological_ascendancy） | ap_technological_ascendancy | [飞升天赋](<#飞升天赋>) |
+| [血肉苦弱](<#血肉苦弱>)（ap_the_flesh_is_weak） | ap_the_flesh_is_weak | [飞升天赋](<#飞升天赋>) |
+| [卓越学术](<#卓越学术>)（ap_transcendent_learning） | ap_transcendent_learning | [飞升天赋](<#飞升天赋>) |
+| [寰宇贸易](<#寰宇贸易>)（ap_universal_transactions） | ap_universal_transactions | [飞升天赋](<#飞升天赋>) |
+| [太空子民](<#太空子民>)（ap_voidborn） | ap_voidborn | [飞升天赋](<#飞升天赋>) |
+| [浪迹星涯](<#浪迹星涯>)（ap_wanderlust） | ap_wanderlust | [飞升天赋](<#飞升天赋>) |
+| [星系天气控制](<#星系天气控制>)（ap_weather_control） | ap_weather_control | [飞升天赋](<#飞升天赋>) |
+| [星球塑形师](<#星球塑形师>)（ap_world_shaper） | ap_world_shaper | [飞升天赋](<#飞升天赋>) |
+| [跨物种杂交](<#跨物种杂交>)（ap_xeno_compatibility） | ap_xeno_compatibility | [飞升天赋](<#飞升天赋>) |
 
 ### 全 64 项起源 ID 速查（开局调试参考）（共 64 项）
 
 | 起源名称（ID） | 精确脚本 ID | 说明 |
 | --- | --- | --- |
-| 电弧焊机（origin_arc_welders） | origin_arc_welders | 可选起源 |
-| 粉碎的枷锁（origin_broken_shackles） | origin_broken_shackles | 可选起源 |
-| 克隆大军（origin_clone_army） | origin_clone_army | 可选起源 |
-| 共同命运（origin_common_ground） | origin_common_ground | 可选起源 |
-| 宇宙黎明（origin_cosmic_dawn） | origin_cosmic_dawn | 可选起源 |
-| 义体信条（origin_cybernetic_creed） | origin_cybernetic_creed | 可选起源 |
-| 繁荣一统（origin_default） | origin_default | 可选起源 |
-| 虚空航行者（origin_default_nomads） | origin_default_nomads | 可选起源 |
-| 末日将临（origin_doomsday） | origin_doomsday | 可选起源 |
-| 终末使者（origin_endbringers） | origin_endbringers | 可选起源 |
-| 演化猎手（origin_evolutionary_predators） | origin_evolutionary_predators | 可选起源 |
-| 黑暗之怖（origin_fear_of_the_dark） | origin_fear_of_the_dark | 可选起源 |
-| 永恒巡游（origin_forever_cruise） | origin_forever_cruise | 可选起源 |
-| 硕果协作（origin_fruitful） | origin_fruitful | 可选起源 |
-| 繁星门阶（origin_galactic_doorstep） | origin_galactic_doorstep | 可选起源 |
-| 黄金世代（origin_golden_generation） | origin_golden_generation | 可选起源 |
-| 包容并蓄（origin_great_mosaic） | origin_great_mosaic | 可选起源 |
-| 一方霸主（origin_hegemon） | origin_hegemon | 可选起源 |
-| 可汗后裔（origin_heirs_of_the_khan） | origin_heirs_of_the_khan | 可选起源 |
-| 与龙共舞（origin_here_be_dragons） | origin_here_be_dragons | 可选起源 |
-| 帝国封邑（origin_imperial_vassal） | origin_imperial_vassal | 可选起源 |
-| 君临天下（origin_legendary_leader） | origin_legendary_leader | 可选起源 |
-| 统治崩坏（origin_legendary_leader_death） | origin_legendary_leader_death | 可选起源 |
-| 君临天下（origin_legendary_leader_dictatorial） | origin_legendary_leader_dictatorial | 可选起源 |
-| 君临天下（origin_legendary_leader_imperial） | origin_legendary_leader_imperial | 可选起源 |
-| 生命之籽（origin_life_seeded） | origin_life_seeded | 可选起源 |
-| 降世灾星（origin_lithoid） | origin_lithoid | 可选起源 |
-| 失落行星（origin_lost_colony） | origin_lost_colony | 可选起源 |
-| 失落造主（origin_lost_makers） | origin_lost_makers | 可选起源 |
-| 资源统合（origin_machine） | origin_machine | 可选起源 |
-| 机械师（origin_mechanists） | origin_mechanists | 可选起源 |
-| 灵督（origin_mindwardens） | origin_mindwardens | 可选起源 |
-| 食尸文化（origin_necrophage） | origin_necrophage | 可选起源 |
-| 水生机械（origin_ocean_machines） | origin_ocean_machines | 可选起源 |
-| 海洋天堂（origin_ocean_paradise） | origin_ocean_paradise | 可选起源 |
-| 强夺天工（origin_overtuned） | origin_overtuned | 可选起源 |
-| 血债血偿（origin_payback） | origin_payback | 可选起源 |
-| 后启示录（origin_post_apocalyptic） | origin_post_apocalyptic | 可选起源 |
-| 辐射漫游机（origin_post_apocalyptic_machines） | origin_post_apocalyptic_machines | 可选起源 |
-| 野性呼唤（origin_primal_calling） | origin_primal_calling | 可选起源 |
+| [电弧焊机](<#电弧焊机>)（origin_arc_welders） | origin_arc_welders | 可选起源 |
+| [粉碎的枷锁](<#粉碎的枷锁>)（origin_broken_shackles） | origin_broken_shackles | 可选起源 |
+| [克隆大军](<#克隆大军>)（origin_clone_army） | origin_clone_army | 可选起源 |
+| [共同命运](<#共同命运>)（origin_common_ground） | origin_common_ground | 可选起源 |
+| [宇宙黎明](<#宇宙黎明>)（origin_cosmic_dawn） | origin_cosmic_dawn | 可选起源 |
+| [义体信条](<#义体信条>)（origin_cybernetic_creed） | origin_cybernetic_creed | 可选起源 |
+| [繁荣一统](<#繁荣一统>)（origin_default） | origin_default | 可选起源 |
+| [虚空航行者](<#虚空航行者>)（origin_default_nomads） | origin_default_nomads | 可选起源 |
+| [末日将临](<#末日将临>)（origin_doomsday） | origin_doomsday | 可选起源 |
+| [终末使者](<#终末使者>)（origin_endbringers） | origin_endbringers | 可选起源 |
+| [演化猎手](<#演化猎手>)（origin_evolutionary_predators） | origin_evolutionary_predators | 可选起源 |
+| [黑暗之怖](<#黑暗之怖>)（origin_fear_of_the_dark） | origin_fear_of_the_dark | 可选起源 |
+| [永恒巡游](<#永恒巡游>)（origin_forever_cruise） | origin_forever_cruise | 可选起源 |
+| [硕果协作](<#硕果协作>)（origin_fruitful） | origin_fruitful | 可选起源 |
+| [繁星门阶](<#繁星门阶>)（origin_galactic_doorstep） | origin_galactic_doorstep | 可选起源 |
+| [黄金世代](<#黄金世代>)（origin_golden_generation） | origin_golden_generation | 可选起源 |
+| [包容并蓄](<#包容并蓄>)（origin_great_mosaic） | origin_great_mosaic | 可选起源 |
+| [一方霸主](<#一方霸主>)（origin_hegemon） | origin_hegemon | 可选起源 |
+| [可汗后裔](<#可汗后裔>)（origin_heirs_of_the_khan） | origin_heirs_of_the_khan | 可选起源 |
+| [与龙共舞](<#与龙共舞>)（origin_here_be_dragons） | origin_here_be_dragons | 可选起源 |
+| [帝国封邑](<#帝国封邑>)（origin_imperial_vassal） | origin_imperial_vassal | 可选起源 |
+| [君临天下](<#君临天下>)（origin_legendary_leader） | origin_legendary_leader | 可选起源 |
+| [统治崩坏](<#统治崩坏>)（origin_legendary_leader_death） | origin_legendary_leader_death | 可选起源 |
+| [君临天下](<#君临天下>)（origin_legendary_leader_dictatorial） | origin_legendary_leader_dictatorial | 可选起源 |
+| [君临天下](<#君临天下>)（origin_legendary_leader_imperial） | origin_legendary_leader_imperial | 可选起源 |
+| [生命之籽](<#生命之籽>)（origin_life_seeded） | origin_life_seeded | 可选起源 |
+| [降世灾星](<#降世灾星>)（origin_lithoid） | origin_lithoid | 可选起源 |
+| [失落行星](<#失落行星>)（origin_lost_colony） | origin_lost_colony | 可选起源 |
+| [失落造主](<#失落造主>)（origin_lost_makers） | origin_lost_makers | 可选起源 |
+| [资源统合](<#资源统合>)（origin_machine） | origin_machine | 可选起源 |
+| [机械师](<#机械师>)（origin_mechanists） | origin_mechanists | 可选起源 |
+| [灵督](<#灵督>)（origin_mindwardens） | origin_mindwardens | 可选起源 |
+| [食尸文化](<#食尸文化>)（origin_necrophage） | origin_necrophage | 可选起源 |
+| [水生机械](<#水生机械>)（origin_ocean_machines） | origin_ocean_machines | 可选起源 |
+| [海洋天堂](<#海洋天堂>)（origin_ocean_paradise） | origin_ocean_paradise | 可选起源 |
+| [强夺天工](<#强夺天工>)（origin_overtuned） | origin_overtuned | 可选起源 |
+| [血债血偿](<#血债血偿>)（origin_payback） | origin_payback | 可选起源 |
+| [后启示录](<#后启示录>)（origin_post_apocalyptic） | origin_post_apocalyptic | 可选起源 |
+| [辐射漫游机](<#辐射漫游机>)（origin_post_apocalyptic_machines） | origin_post_apocalyptic_machines | 可选起源 |
+| [野性呼唤](<#野性呼唤>)（origin_primal_calling） | origin_primal_calling | 可选起源 |
 
 #### 全 64 项起源 ID 速查（开局调试参考）（续表 2：第 41–64 项／共 64 项）
 
 | 起源名称（ID） | 精确脚本 ID | 说明 |
 | --- | --- | --- |
-| 始祖蜂巢（origin_progenitor_hive） | origin_progenitor_hive | 可选起源 |
-| 红巨星（origin_red_giant） | origin_red_giant | 可选起源 |
-| 复国孑遗（origin_remnants） | origin_remnants | 可选起源 |
-| 裂隙当空（origin_riftworld） | origin_riftworld | 可选起源 |
-| 神圣之路（origin_sacred_path） | origin_sacred_path | 可选起源 |
-| 先辈子弟（origin_scion） | origin_scion | 可选起源 |
-| 破碎之环（origin_shattered_ring） | origin_shattered_ring | 可选起源 |
-| 屹于巨人之肩（origin_shoulders_of_giants） | origin_shoulders_of_giants | 可选起源 |
-| 虚境铸就（origin_shroud_forged） | origin_shroud_forged | 可选起源 |
-| 虚境导师（origin_shroudwalker_apprentice） | origin_shroudwalker_apprentice | 可选起源 |
-| 射向星际（origin_star_slingshot） | origin_star_slingshot | 可选起源 |
-| 星耀天堡（origin_starlit_citadel） | origin_starlit_citadel | 可选起源 |
-| 追风者（origin_storm_chasers） | origin_storm_chasers | 可选起源 |
-| 地底人（origin_subterranean） | origin_subterranean | 可选起源 |
-| 地底机械（origin_subterranean_machines） | origin_subterranean_machines | 可选起源 |
-| 协同进化（origin_syncretic_evolution） | origin_syncretic_evolution | 可选起源 |
-| 合成繁衍（origin_synthetic_fertility） | origin_synthetic_fertility | 可选起源 |
-| 毒圣骑士（origin_toxic_knights） | origin_toxic_knights | 可选起源 |
-| 寻宝猎人（origin_treasure_hunters） | origin_treasure_hunters | 可选起源 |
-| 生命之树（origin_tree_of_life） | origin_tree_of_life | 可选起源 |
-| 强制重置（origin_unplugged） | origin_unplugged | 可选起源 |
-| 虚空居者（origin_void_dwellers） | origin_void_dwellers | 可选起源 |
-| 虚空机者（origin_void_machines） | origin_void_machines | 可选起源 |
-| 生体荒野（origin_wilderness） | origin_wilderness | 可选起源 |
+| [始祖蜂巢](<#始祖蜂巢>)（origin_progenitor_hive） | origin_progenitor_hive | 可选起源 |
+| [红巨星](<#红巨星>)（origin_red_giant） | origin_red_giant | 可选起源 |
+| [复国孑遗](<#复国孑遗>)（origin_remnants） | origin_remnants | 可选起源 |
+| [裂隙当空](<#裂隙当空>)（origin_riftworld） | origin_riftworld | 可选起源 |
+| [神圣之路](<#神圣之路>)（origin_sacred_path） | origin_sacred_path | 可选起源 |
+| [先辈子弟](<#先辈子弟>)（origin_scion） | origin_scion | 可选起源 |
+| [破碎之环](<#破碎之环>)（origin_shattered_ring） | origin_shattered_ring | 可选起源 |
+| [屹于巨人之肩](<#屹于巨人之肩>)（origin_shoulders_of_giants） | origin_shoulders_of_giants | 可选起源 |
+| [虚境铸就](<#虚境铸就>)（origin_shroud_forged） | origin_shroud_forged | 可选起源 |
+| [虚境导师](<#虚境导师>)（origin_shroudwalker_apprentice） | origin_shroudwalker_apprentice | 可选起源 |
+| [射向星际](<#射向星际>)（origin_star_slingshot） | origin_star_slingshot | 可选起源 |
+| [星耀天堡](<#星耀天堡>)（origin_starlit_citadel） | origin_starlit_citadel | 可选起源 |
+| [追风者](<#追风者>)（origin_storm_chasers） | origin_storm_chasers | 可选起源 |
+| [地底人](<#地底人>)（origin_subterranean） | origin_subterranean | 可选起源 |
+| [地底机械](<#地底机械>)（origin_subterranean_machines） | origin_subterranean_machines | 可选起源 |
+| [协同进化](<#协同进化>)（origin_syncretic_evolution） | origin_syncretic_evolution | 可选起源 |
+| [合成繁衍](<#合成繁衍>)（origin_synthetic_fertility） | origin_synthetic_fertility | 可选起源 |
+| [毒圣骑士](<#毒圣骑士>)（origin_toxic_knights） | origin_toxic_knights | 可选起源 |
+| [寻宝猎人](<#寻宝猎人>)（origin_treasure_hunters） | origin_treasure_hunters | 可选起源 |
+| [生命之树](<#生命之树>)（origin_tree_of_life） | origin_tree_of_life | 可选起源 |
+| [强制重置](<#强制重置>)（origin_unplugged） | origin_unplugged | 可选起源 |
+| [虚空居者](<#虚空居者>)（origin_void_dwellers） | origin_void_dwellers | 可选起源 |
+| [虚空机者](<#虚空机者>)（origin_void_machines） | origin_void_machines | 可选起源 |
+| [生体荒野](<#生体荒野>)（origin_wilderness） | origin_wilderness | 可选起源 |
 
 ### 全 95 项《意志之力》意识形态信条 ID 速查（共 95 项）
 
 | 信条名称（ID） | 精确脚本 ID | 说明 |
 | --- | --- | --- |
-| 行政执行（tenet_administrative_enforcement） | tenet_administrative_enforcement | 《意志之力》信条 |
-| 主张声明（tenet_assertion） | tenet_assertion | 《意志之力》信条 |
-| 自主自治（tenet_autonomy） | tenet_autonomy | 《意志之力》信条 |
-| 指挥链路（tenet_chain_of_command） | tenet_chain_of_command | 《意志之力》信条 |
-| 文明守序（tenet_civility） | tenet_civility | 《意志之力》信条 |
-| 和谐一致（tenet_concordance） | tenet_concordance | 《意志之力》信条 |
-| 消费主义（tenet_consumerism） | tenet_consumerism | 《意志之力》信条 |
-| 熔炉原则（tenet_crucible_principle） | tenet_crucible_principle | 《意志之力》信条 |
-| 织缕狂信（tenet_cult_of_the_composer） | tenet_cult_of_the_composer | 《意志之力》信条 |
-| 月窠狂信（tenet_cult_of_the_cradle） | tenet_cult_of_the_cradle | 《意志之力》信条 |
-| 喰煞狂信（tenet_cult_of_the_eater） | tenet_cult_of_the_eater | 《意志之力》信条 |
-| 器具狂信（tenet_cult_of_the_instrument） | tenet_cult_of_the_instrument | 《意志之力》信条 |
-| 求知精神（tenet_curiosity） | tenet_curiosity | 《意志之力》信条 |
-| 离散社群（tenet_diaspora） | tenet_diaspora | 《意志之力》信条 |
-| 维度主义（tenet_dimensionalism） | tenet_dimensionalism | 《意志之力》信条 |
-| 裁军主张（tenet_disarmament） | tenet_disarmament | 《意志之力》信条 |
-| 高效立法（tenet_efficient_legislature） | tenet_efficient_legislature | 《意志之力》信条 |
-| 工程思维（tenet_engineering） | tenet_engineering | 《意志之力》信条 |
-| 环保主义（tenet_environmentalism） | tenet_environmentalism | 《意志之力》信条 |
-| 贤能统治（tenet_epistocracy） | tenet_epistocracy | 《意志之力》信条 |
-| 公正领导（tenet_equitable_leadership） | tenet_equitable_leadership | 《意志之力》信条 |
-| 卓越信条（tenet_excellence_doctrine） | tenet_excellence_doctrine | 《意志之力》信条 |
-| 偏袒领导（tenet_favoritist_leadership） | tenet_favoritist_leadership | 《意志之力》信条 |
-| 力量投射（tenet_force_projection） | tenet_force_projection | 《意志之力》信条 |
-| 自由通行（tenet_free_passage） | tenet_free_passage | 《意志之力》信条 |
-| 星系涤净（tenet_galactic_purification） | tenet_galactic_purification | 《意志之力》信条 |
-| 和谐学说（tenet_harmonicism） | tenet_harmonicism | 《意志之力》信条 |
-| 享乐主义（tenet_hedonism） | tenet_hedonism | 《意志之力》信条 |
-| 最高指令（tenet_high_command） | tenet_high_command | 《意志之力》信条 |
-| 更高律法（tenet_higher_law） | tenet_higher_law | 《意志之力》信条 |
-| 同质均一（tenet_homogeneity） | tenet_homogeneity | 《意志之力》信条 |
-| 谦逊克制（tenet_humility） | tenet_humility | 《意志之力》信条 |
-| 偶像崇拜（tenet_idolism） | tenet_idolism | 《意志之力》信条 |
-| 包容并蓄（tenet_integration） | tenet_integration | 《意志之力》信条 |
-| 欢庆典礼（tenet_jubilation） | tenet_jubilation | 《意志之力》信条 |
-| 青年用工（tenet_juvenile_employment） | tenet_juvenile_employment | 《意志之力》信条 |
-| 侧翼优先（tenet_laterality） | tenet_laterality | 《意志之力》信条 |
-| 生命尊崇（tenet_life_reverence） | tenet_life_reverence | 《意志之力》信条 |
-| 主观性（tenet_lost_makers_adakkaria） | tenet_lost_makers_adakkaria | 《意志之力》信条 |
-| 根除信条（tenet_lost_makers_baol） | tenet_lost_makers_baol | 《意志之力》信条 |
+| [行政执行](<#行政执行>)（tenet_administrative_enforcement） | tenet_administrative_enforcement | 《[意志之力](<#意志之力>)》信条 |
+| [主张声明](<#主张声明>)（tenet_assertion） | tenet_assertion | 《[意志之力](<#意志之力>)》信条 |
+| [自主自治](<#自主自治>)（tenet_autonomy） | tenet_autonomy | 《[意志之力](<#意志之力>)》信条 |
+| [指挥链路](<#指挥链路>)（tenet_chain_of_command） | tenet_chain_of_command | 《[意志之力](<#意志之力>)》信条 |
+| [文明守序](<#文明守序>)（tenet_civility） | tenet_civility | 《[意志之力](<#意志之力>)》信条 |
+| [和谐一致](<#和谐一致>)（tenet_concordance） | tenet_concordance | 《[意志之力](<#意志之力>)》信条 |
+| [消费主义](<#消费主义>)（tenet_consumerism） | tenet_consumerism | 《[意志之力](<#意志之力>)》信条 |
+| [熔炉原则](<#熔炉原则>)（tenet_crucible_principle） | tenet_crucible_principle | 《[意志之力](<#意志之力>)》信条 |
+| [织缕狂信](<#织缕狂信>)（tenet_cult_of_the_composer） | tenet_cult_of_the_composer | 《[意志之力](<#意志之力>)》信条 |
+| [月窠狂信](<#月窠狂信>)（tenet_cult_of_the_cradle） | tenet_cult_of_the_cradle | 《[意志之力](<#意志之力>)》信条 |
+| [喰煞狂信](<#喰煞狂信>)（tenet_cult_of_the_eater） | tenet_cult_of_the_eater | 《[意志之力](<#意志之力>)》信条 |
+| [器具狂信](<#器具狂信>)（tenet_cult_of_the_instrument） | tenet_cult_of_the_instrument | 《[意志之力](<#意志之力>)》信条 |
+| [求知精神](<#求知精神>)（tenet_curiosity） | tenet_curiosity | 《[意志之力](<#意志之力>)》信条 |
+| [离散社群](<#离散社群>)（tenet_diaspora） | tenet_diaspora | 《[意志之力](<#意志之力>)》信条 |
+| [维度主义](<#维度主义>)（tenet_dimensionalism） | tenet_dimensionalism | 《[意志之力](<#意志之力>)》信条 |
+| [裁军主张](<#裁军主张>)（tenet_disarmament） | tenet_disarmament | 《[意志之力](<#意志之力>)》信条 |
+| [高效立法](<#高效立法>)（tenet_efficient_legislature） | tenet_efficient_legislature | 《[意志之力](<#意志之力>)》信条 |
+| [工程思维](<#工程思维>)（tenet_engineering） | tenet_engineering | 《[意志之力](<#意志之力>)》信条 |
+| [环保主义](<#环保主义>)（tenet_environmentalism） | tenet_environmentalism | 《[意志之力](<#意志之力>)》信条 |
+| [贤能统治](<#贤能统治>)（tenet_epistocracy） | tenet_epistocracy | 《[意志之力](<#意志之力>)》信条 |
+| [公正领导](<#公正领导>)（tenet_equitable_leadership） | tenet_equitable_leadership | 《[意志之力](<#意志之力>)》信条 |
+| [卓越信条](<#卓越信条>)（tenet_excellence_doctrine） | tenet_excellence_doctrine | 《[意志之力](<#意志之力>)》信条 |
+| [偏袒领导](<#偏袒领导>)（tenet_favoritist_leadership） | tenet_favoritist_leadership | 《[意志之力](<#意志之力>)》信条 |
+| [力量投射](<#力量投射>)（tenet_force_projection） | tenet_force_projection | 《[意志之力](<#意志之力>)》信条 |
+| [自由通行](<#自由通行>)（tenet_free_passage） | tenet_free_passage | 《[意志之力](<#意志之力>)》信条 |
+| [星系涤净](<#星系涤净>)（tenet_galactic_purification） | tenet_galactic_purification | 《[意志之力](<#意志之力>)》信条 |
+| [和谐学说](<#和谐学说>)（tenet_harmonicism） | tenet_harmonicism | 《[意志之力](<#意志之力>)》信条 |
+| [享乐主义](<#享乐主义>)（tenet_hedonism） | tenet_hedonism | 《[意志之力](<#意志之力>)》信条 |
+| [最高指令](<#最高指令>)（tenet_high_command） | tenet_high_command | 《[意志之力](<#意志之力>)》信条 |
+| [更高律法](<#更高律法>)（tenet_higher_law） | tenet_higher_law | 《[意志之力](<#意志之力>)》信条 |
+| [同质均一](<#同质均一>)（tenet_homogeneity） | tenet_homogeneity | 《[意志之力](<#意志之力>)》信条 |
+| [谦逊克制](<#谦逊克制>)（tenet_humility） | tenet_humility | 《[意志之力](<#意志之力>)》信条 |
+| [偶像崇拜](<#偶像崇拜>)（tenet_idolism） | tenet_idolism | 《[意志之力](<#意志之力>)》信条 |
+| [包容并蓄](<#包容并蓄>)（tenet_integration） | tenet_integration | 《[意志之力](<#意志之力>)》信条 |
+| [欢庆典礼](<#欢庆典礼>)（tenet_jubilation） | tenet_jubilation | 《[意志之力](<#意志之力>)》信条 |
+| [青年用工](<#青年用工>)（tenet_juvenile_employment） | tenet_juvenile_employment | 《[意志之力](<#意志之力>)》信条 |
+| [侧翼优先](<#侧翼优先>)（tenet_laterality） | tenet_laterality | 《[意志之力](<#意志之力>)》信条 |
+| [生命尊崇](<#生命尊崇>)（tenet_life_reverence） | tenet_life_reverence | 《[意志之力](<#意志之力>)》信条 |
+| [主观性](<#主观性>)（tenet_lost_makers_adakkaria） | tenet_lost_makers_adakkaria | 《[意志之力](<#意志之力>)》信条 |
+| [根除信条](<#根除信条>)（tenet_lost_makers_baol） | tenet_lost_makers_baol | 《[意志之力](<#意志之力>)》信条 |
 
 #### 全 95 项《意志之力》意识形态信条 ID 速查（续表 2：第 41–80 项／共 95 项）
 
 | 信条名称（ID） | 精确脚本 ID | 说明 |
 | --- | --- | --- |
-| 不侵犯（tenet_lost_makers_cybrex） | tenet_lost_makers_cybrex | 《意志之力》信条 |
-| 冲击学说（tenet_lost_makers_first_league） | tenet_lost_makers_first_league | 《意志之力》信条 |
-| 感官享受（tenet_lost_makers_inetian） | tenet_lost_makers_inetian | 《意志之力》信条 |
-| 有序卫生（tenet_lost_makers_irassian） | tenet_lost_makers_irassian | 《意志之力》信条 |
-| 战斗情报（tenet_lost_makers_vultaum） | tenet_lost_makers_vultaum | 《意志之力》信条 |
-| 栽培（tenet_lost_makers_yuht） | tenet_lost_makers_yuht | 《意志之力》信条 |
-| 维度性（tenet_lost_makers_zroni） | tenet_lost_makers_zroni | 《意志之力》信条 |
-| 民兵征召（tenet_militia_conscription） | tenet_militia_conscription | 《意志之力》信条 |
-| 道德和平主义（tenet_moral_pacifism） | tenet_moral_pacifism | 《意志之力》信条 |
-| 互利共生（tenet_mutualism） | tenet_mutualism | 《意志之力》信条 |
-| 天赋特权（tenet_nepotism） | tenet_nepotism | 《意志之力》信条 |
-| 网络化（tenet_networking） | tenet_networking | 《意志之力》信条 |
-| 观察洞见（tenet_observation） | tenet_observation | 《意志之力》信条 |
-| 开源思想（tenet_open_sourcing） | tenet_open_sourcing | 《意志之力》信条 |
-| 共同参与（tenet_participation） | tenet_participation | 《意志之力》信条 |
-| 和平繁荣（tenet_peaceful_prosperity） | tenet_peaceful_prosperity | 《意志之力》信条 |
-| 维护和平（tenet_peacekeeping） | tenet_peacekeeping | 《意志之力》信条 |
-| 个人问责（tenet_personal_accountability） | tenet_personal_accountability | 《意志之力》信条 |
-| 物质之理（tenet_physicality） | tenet_physicality | 《意志之力》信条 |
-| 领导之柱（tenet_pillars_leadership） | tenet_pillars_leadership | 《意志之力》信条 |
-| 多元主义（tenet_pluralism） | tenet_pluralism | 《意志之力》信条 |
-| 威权主义宣传主义（tenet_propagandism_authoritarian） | tenet_propagandism_authoritarian | 《意志之力》信条 |
-| 平等主义宣传主义（tenet_propagandism_egalitarian） | tenet_propagandism_egalitarian | 《意志之力》信条 |
-| 唯物主义宣传主义（tenet_propagandism_materialist） | tenet_propagandism_materialist | 《意志之力》信条 |
-| 军国主义宣传主义（tenet_propagandism_militarist） | tenet_propagandism_militarist | 《意志之力》信条 |
-| 和平主义宣传主义（tenet_propagandism_pacifist） | tenet_propagandism_pacifist | 《意志之力》信条 |
-| 传教主义（tenet_propagandism_spiritualist） | tenet_propagandism_spiritualist | 《意志之力》信条 |
-| 亲外主义宣传主义（tenet_propagandism_xenophile） | tenet_propagandism_xenophile | 《意志之力》信条 |
-| 排外主义宣传主义（tenet_propagandism_xenophobe） | tenet_propagandism_xenophobe | 《意志之力》信条 |
-| 理性思辨（tenet_rationality） | tenet_rationality | 《意志之力》信条 |
-| 备战状态（tenet_readiness） | tenet_readiness | 《意志之力》信条 |
-| 神圣谏言（tenet_sacred_counsel） | tenet_sacred_counsel | 《意志之力》信条 |
-| 神圣联合（tenet_sacred_union） | tenet_sacred_union | 《意志之力》信条 |
-| 献祭主义（tenet_sacrifism） | tenet_sacrifism | 《意志之力》信条 |
-| 闭关主义（tenet_seclusionism） | tenet_seclusionism | 《意志之力》信条 |
-| 隐秘（tenet_secrecy） | tenet_secrecy | 《意志之力》信条 |
-| 安全保障（tenet_security） | tenet_security | 《意志之力》信条 |
-| 自给自足（tenet_self_sufficiency） | tenet_self_sufficiency | 《意志之力》信条 |
-| 主权至上（tenet_sovereignty） | tenet_sovereignty | 《意志之力》信条 |
-| 权威展示（tenet_spectacle_of_authority） | tenet_spectacle_of_authority | 《意志之力》信条 |
+| [不侵犯](<#不侵犯>)（tenet_lost_makers_cybrex） | tenet_lost_makers_cybrex | 《[意志之力](<#意志之力>)》信条 |
+| [冲击学说](<#冲击学说>)（tenet_lost_makers_first_league） | tenet_lost_makers_first_league | 《[意志之力](<#意志之力>)》信条 |
+| [感官享受](<#感官享受>)（tenet_lost_makers_inetian） | tenet_lost_makers_inetian | 《[意志之力](<#意志之力>)》信条 |
+| [有序卫生](<#有序卫生>)（tenet_lost_makers_irassian） | tenet_lost_makers_irassian | 《[意志之力](<#意志之力>)》信条 |
+| [战斗情报](<#战斗情报>)（tenet_lost_makers_vultaum） | tenet_lost_makers_vultaum | 《[意志之力](<#意志之力>)》信条 |
+| [栽培](<#栽培>)（tenet_lost_makers_yuht） | tenet_lost_makers_yuht | 《[意志之力](<#意志之力>)》信条 |
+| [维度性](<#维度性>)（tenet_lost_makers_zroni） | tenet_lost_makers_zroni | 《[意志之力](<#意志之力>)》信条 |
+| [民兵征召](<#民兵征召>)（tenet_militia_conscription） | tenet_militia_conscription | 《[意志之力](<#意志之力>)》信条 |
+| [道德和平主义](<#道德和平主义>)（tenet_moral_pacifism） | tenet_moral_pacifism | 《[意志之力](<#意志之力>)》信条 |
+| [互利共生](<#互利共生>)（tenet_mutualism） | tenet_mutualism | 《[意志之力](<#意志之力>)》信条 |
+| [天赋特权](<#天赋特权>)（tenet_nepotism） | tenet_nepotism | 《[意志之力](<#意志之力>)》信条 |
+| [网络化](<#网络化>)（tenet_networking） | tenet_networking | 《[意志之力](<#意志之力>)》信条 |
+| [观察洞见](<#观察洞见>)（tenet_observation） | tenet_observation | 《[意志之力](<#意志之力>)》信条 |
+| [开源思想](<#开源思想>)（tenet_open_sourcing） | tenet_open_sourcing | 《[意志之力](<#意志之力>)》信条 |
+| [共同参与](<#共同参与>)（tenet_participation） | tenet_participation | 《[意志之力](<#意志之力>)》信条 |
+| [和平繁荣](<#和平繁荣>)（tenet_peaceful_prosperity） | tenet_peaceful_prosperity | 《[意志之力](<#意志之力>)》信条 |
+| [维护和平](<#维护和平>)（tenet_peacekeeping） | tenet_peacekeeping | 《[意志之力](<#意志之力>)》信条 |
+| [个人问责](<#个人问责>)（tenet_personal_accountability） | tenet_personal_accountability | 《[意志之力](<#意志之力>)》信条 |
+| [物质之理](<#物质之理>)（tenet_physicality） | tenet_physicality | 《[意志之力](<#意志之力>)》信条 |
+| [领导之柱](<#领导之柱>)（tenet_pillars_leadership） | tenet_pillars_leadership | 《[意志之力](<#意志之力>)》信条 |
+| [多元主义](<#多元主义>)（tenet_pluralism） | tenet_pluralism | 《[意志之力](<#意志之力>)》信条 |
+| [威权主义宣传主义](<#威权主义宣传主义>)（tenet_propagandism_authoritarian） | tenet_propagandism_authoritarian | 《[意志之力](<#意志之力>)》信条 |
+| [平等主义宣传主义](<#平等主义宣传主义>)（tenet_propagandism_egalitarian） | tenet_propagandism_egalitarian | 《[意志之力](<#意志之力>)》信条 |
+| [唯物主义宣传主义](<#唯物主义宣传主义>)（tenet_propagandism_materialist） | tenet_propagandism_materialist | 《[意志之力](<#意志之力>)》信条 |
+| [军国主义宣传主义](<#军国主义宣传主义>)（tenet_propagandism_militarist） | tenet_propagandism_militarist | 《[意志之力](<#意志之力>)》信条 |
+| [和平主义宣传主义](<#和平主义宣传主义>)（tenet_propagandism_pacifist） | tenet_propagandism_pacifist | 《[意志之力](<#意志之力>)》信条 |
+| [传教主义](<#传教主义>)（tenet_propagandism_spiritualist） | tenet_propagandism_spiritualist | 《[意志之力](<#意志之力>)》信条 |
+| [亲外主义宣传主义](<#亲外主义宣传主义>)（tenet_propagandism_xenophile） | tenet_propagandism_xenophile | 《[意志之力](<#意志之力>)》信条 |
+| [排外主义宣传主义](<#排外主义宣传主义>)（tenet_propagandism_xenophobe） | tenet_propagandism_xenophobe | 《[意志之力](<#意志之力>)》信条 |
+| [理性思辨](<#理性思辨>)（tenet_rationality） | tenet_rationality | 《[意志之力](<#意志之力>)》信条 |
+| [备战状态](<#备战状态>)（tenet_readiness） | tenet_readiness | 《[意志之力](<#意志之力>)》信条 |
+| [神圣谏言](<#神圣谏言>)（tenet_sacred_counsel） | tenet_sacred_counsel | 《[意志之力](<#意志之力>)》信条 |
+| [神圣联合](<#神圣联合>)（tenet_sacred_union） | tenet_sacred_union | 《[意志之力](<#意志之力>)》信条 |
+| [献祭主义](<#献祭主义>)（tenet_sacrifism） | tenet_sacrifism | 《[意志之力](<#意志之力>)》信条 |
+| [闭关主义](<#闭关主义>)（tenet_seclusionism） | tenet_seclusionism | 《[意志之力](<#意志之力>)》信条 |
+| [隐秘](<#隐秘>)（tenet_secrecy） | tenet_secrecy | 《[意志之力](<#意志之力>)》信条 |
+| [安全保障](<#安全保障>)（tenet_security） | tenet_security | 《[意志之力](<#意志之力>)》信条 |
+| [自给自足](<#自给自足>)（tenet_self_sufficiency） | tenet_self_sufficiency | 《[意志之力](<#意志之力>)》信条 |
+| [主权至上](<#主权至上>)（tenet_sovereignty） | tenet_sovereignty | 《[意志之力](<#意志之力>)》信条 |
+| [权威展示](<#权威展示>)（tenet_spectacle_of_authority） | tenet_spectacle_of_authority | 《[意志之力](<#意志之力>)》信条 |
 
 #### 全 95 项《意志之力》意识形态信条 ID 速查（续表 3：第 81–95 项／共 95 项）
 
 | 信条名称（ID） | 精确脚本 ID | 说明 |
 | --- | --- | --- |
-| 稳定度（tenet_stability） | tenet_stability | 《意志之力》信条 |
-| 威权主义战略主义（tenet_strategism_authoritarian） | tenet_strategism_authoritarian | 《意志之力》信条 |
-| 平等主义战略主义（tenet_strategism_egalitarian） | tenet_strategism_egalitarian | 《意志之力》信条 |
-| 唯物主义战略主义（tenet_strategism_materialist） | tenet_strategism_materialist | 《意志之力》信条 |
-| 军国主义战略主义（tenet_strategism_militarist） | tenet_strategism_militarist | 《意志之力》信条 |
-| 和平主义战略主义（tenet_strategism_pacifist） | tenet_strategism_pacifist | 《意志之力》信条 |
-| 神圣仪式（tenet_strategism_spiritualist） | tenet_strategism_spiritualist | 《意志之力》信条 |
-| 亲外主义战略主义（tenet_strategism_xenophile） | tenet_strategism_xenophile | 《意志之力》信条 |
-| 排外主义战略主义（tenet_strategism_xenophobe） | tenet_strategism_xenophobe | 《意志之力》信条 |
-| 至上意志（tenet_supreme_will） | tenet_supreme_will | 《意志之力》信条 |
-| 严格监控（tenet_surveillance） | tenet_surveillance | 《意志之力》信条 |
-| 技术协同（tenet_techno_synergy） | tenet_techno_synergy | 《意志之力》信条 |
-| 统一主义（tenet_unism） | tenet_unism | 《意志之力》信条 |
-| 凝聚力（tenet_unity） | tenet_unity | 《意志之力》信条 |
-| 战争债券（tenet_war_bonds） | tenet_war_bonds | 《意志之力》信条 |
+| [稳定度](<#稳定度>)（tenet_stability） | tenet_stability | 《[意志之力](<#意志之力>)》信条 |
+| [威权主义战略主义](<#威权主义战略主义>)（tenet_strategism_authoritarian） | tenet_strategism_authoritarian | 《[意志之力](<#意志之力>)》信条 |
+| [平等主义战略主义](<#平等主义战略主义>)（tenet_strategism_egalitarian） | tenet_strategism_egalitarian | 《[意志之力](<#意志之力>)》信条 |
+| [唯物主义战略主义](<#唯物主义战略主义>)（tenet_strategism_materialist） | tenet_strategism_materialist | 《[意志之力](<#意志之力>)》信条 |
+| [军国主义战略主义](<#军国主义战略主义>)（tenet_strategism_militarist） | tenet_strategism_militarist | 《[意志之力](<#意志之力>)》信条 |
+| [和平主义战略主义](<#和平主义战略主义>)（tenet_strategism_pacifist） | tenet_strategism_pacifist | 《[意志之力](<#意志之力>)》信条 |
+| [神圣仪式](<#神圣仪式>)（tenet_strategism_spiritualist） | tenet_strategism_spiritualist | 《[意志之力](<#意志之力>)》信条 |
+| [亲外主义战略主义](<#亲外主义战略主义>)（tenet_strategism_xenophile） | tenet_strategism_xenophile | 《[意志之力](<#意志之力>)》信条 |
+| [排外主义战略主义](<#排外主义战略主义>)（tenet_strategism_xenophobe） | tenet_strategism_xenophobe | 《[意志之力](<#意志之力>)》信条 |
+| [至上意志](<#至上意志>)（tenet_supreme_will） | tenet_supreme_will | 《[意志之力](<#意志之力>)》信条 |
+| [严格监控](<#严格监控>)（tenet_surveillance） | tenet_surveillance | 《[意志之力](<#意志之力>)》信条 |
+| [技术协同](<#技术协同>)（tenet_techno_synergy） | tenet_techno_synergy | 《[意志之力](<#意志之力>)》信条 |
+| [统一主义](<#统一主义>)（tenet_unism） | tenet_unism | 《[意志之力](<#意志之力>)》信条 |
+| [凝聚力](<#凝聚力>)（tenet_unity） | tenet_unity | 《[意志之力](<#意志之力>)》信条 |
+| [战争债券](<#战争债券>)（tenet_war_bonds） | tenet_war_bonds | 《[意志之力](<#意志之力>)》信条 |
 
 ---
 

@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 轨道轰炸姿态
+entity-en: Voidworm Spores
+entity-ids: voidworm_invasion
+entity-summary: 虚空虫孢子将摧毁人群，创建新的虚空虫幼体。 —对陆军造成中度伤害 —对行星造成中度伤害，直到25%破坏度 —对人口造成中度伤害 —不会消灭最后的人口
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/轨道轰炸姿态 Stellaris v4.6.1 agent-inbox
+title: 虚空虫孢子
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]
+* [[12.2 · 全 70 陆军模板与 13 轨道轰炸姿态原始数值表]]

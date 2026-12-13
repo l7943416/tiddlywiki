@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件
+entity-category: 武器与舰载机
+entity-ids: SPACE_WHALE_WEAPON, SPACE_WHALE_WEAPON_BIO, SPACE_WHALE_WEAPON_1, SPACE_WHALE_WEAPON_2, SPACE_WHALE_WEAPON_3, SPACE_WHALE_WEAPON_4
+entity-summary: 能源虹吸器模仿缇扬奇的某种奇特的生化过程制成，可以扰乱敌方舰船的能源传输媒介。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 能量虹吸器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]

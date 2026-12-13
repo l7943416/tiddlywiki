@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 失落帝国 / AI 性格
+entity-category: 失落帝国
+entity-en: Keepers of Knowledge
+entity-ids: fallen_empire_materialist, fallen_empire_1
+entity-summary: 此失落帝国专注于收集知识和科技。他们可能会向较小的帝国发布任务或者收集素材。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/失落帝国 Stellaris v4.6.1 agent-inbox
+title: 知识管理者
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]

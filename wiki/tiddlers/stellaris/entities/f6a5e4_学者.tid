@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 岗位职业 / 线人资产
+entity-category: 岗位职业
+entity-en: Scholar
+entity-ids: primitive_researcher, asset_academic
+entity-summary: 此社会的知识分子都是通过口口相传来传递知识给下一代的。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
+title: 学者
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]
+* [[11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表]]

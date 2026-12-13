@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
+entity-category: 甲盾与辅件
+entity-en: Maneuvering Tentacles
+entity-ids: MANEUVERING_TENTACLES, MANEUVERING_TENTACLES_SMALL, MANEUVERING_TENTACLES_MEDIUM, MANEUVERING_TENTACLES_LARGE, MANEUVERING_TENTACLES_EXTRA_LARGE, maneuvering_tentacles
+entity-summary: 辅助触须可以让生物更好地控制自己的运动，并产生更大的推力。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 机动触手
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 核心机制术语
+entity-en: Archaeological Sites
+entity-ids: archaeological_site
+entity-summary: 《上古之遗》挖掘系统，共 124 处遗址，产出稀有文物、事件奖励与遗珍。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
+title: 考古遗址
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.1 · 传统全维度机制解析与抓取顺序梯度]]

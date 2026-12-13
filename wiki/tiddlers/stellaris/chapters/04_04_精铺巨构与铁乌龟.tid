@@ -1,6 +1,6 @@
 caption: 04.04 · 精铺巨构与铁乌龟
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 04_主流流派构筑_运营与环境评价.md
 stellaris-anchor: 04_tall_def
 stellaris-kind: chapter
@@ -18,27 +18,27 @@ type: text/markdown
 
 ## 精铺、巨型化与铁乌龟防御体系实战构筑指南（Stellaris 4.6.1）
 
-> **基准版本**：`Stellaris Corona Borealis v4.6.1`（全 36 个 DLC，含 《生物创世纪》、《虚境之影》、《地狱物种包》、`游牧`、`意志之力`），同步保留 `4.6.0` 历史对照与 `4.6.2 前瞻预览`（官方开发日志 #442）差异。
+> **基准版本**：`Stellaris Corona Borealis v4.6.1`（全 36 个 DLC，含 《[生物创世纪](<#生物创世纪>)》、《[虚境之影](<#虚境之影>)》、《[地狱物种包](<#地狱物种包>)》、`游牧`、`意志之力`），同步保留 `4.6.0` 历史对照与 `4.6.2 前瞻预览`（官方开发日志 #442）差异。
 
 ---
 
 ### 一、4.6 精铺、巨型化与铁乌龟机制总览与版本基线
 
-1. **[帝国规模](<#10 · 底层演算法与全数值公式手册>)与乘区下限常量**
+1. **[帝国规模](<#帝国规模>)与乘区下限常量**
    - 基础规模 `EMPIRE_SIZE_BASE = 100`、规模总值下限 `EMPIRE_SIZE_FLOOR = 50`；单项贡献为殖民地 `20`、星系 `1`、分部 `5`、区划 `0.5`、人口 `0.005`/人（每百人 `0.5`）。
    - **行星飞升成本减免硬封顶**：`PLANETARY_ASCENSION_COST_REDUCTION_MIN = 0.1`（即行星飞升费用最多减免 **`-90%`**）。
    - **全局修正乘区下限**：`MIN_MODIFIER_MULT = -0.9`（即 `empire_size_penalty_mult` 与 `empire_size_pops_mult` 等单乘区变量在引擎计算中均以 **`-90%`** 截断，不存在负规模溢出；面板加总达 `-93%` 或 `-95%` 的意义在于前中期未集齐全部科技/传统前更快贴近 `-90%` 上限）。
-2. **`tech_galactic_administration`（《星系管理》）对国策槽与内阁席位的分离规则**
+2. **`tech_galactic_administration`（《[星系管理](<#星系管理>)》）对国策槽与内阁席位的分离规则**
    -  赋予全政体（含格式塔）`country_government_civic_points_add = 1`（常规第 3 国策槽 / `包容并蓄` 第 4 国策槽）。
    -  将第 5 内阁席位绑定 `has_technology = tech_galactic_administration` 且要求 **`is_gestalt = no`**（格式塔始终固定为统治者 + 4 个节点，不新增第 5 内阁席位）。
-3. **《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》（`ap_force_of_will`）与格式塔/思潮硬限制**
-   -  规定 `ap_force_of_will` 需第 4+ AP 槽、拥有某意识形态守护者资格且 `is_fanatic = yes`（仅限常规/绝对狂热思潮），因此 **格式塔（`ethic_gestalt_consciousness`）不可点选 `ap_force_of_will`**。
+3. **《[意志之力](<#意志之力>)》（`ap_force_of_will`）与格式塔/思潮硬限制**
+   -  规定 `ap_force_of_will` 需第 4+ AP 槽、拥有某[意识形态](<#意识形态>)[守护者](<#守护者>)资格且 `is_fanatic = yes`（仅限常规/绝对狂热思潮），因此 **格式塔（`ethic_gestalt_consciousness`）不可点选 `ap_force_of_will`**。
    - `v4.6.1` 下该野望仍同时禁用军国、排外与威权（`4.6.2 前瞻预览` 拟开放威权选择）。
-4. **《文明守序》（`tenet_civility`）不可达裁决**
+4. **《[文明守序](<#文明守序>)》（`tenet_civility`）不可达裁决**
    -  将其设为 `priority = low`，全 DLC 下 9 大意识形态池 `默认` 信条均有 `6–8` 项（详见 `README.md` 第 5.1 节），常规 3 槽与 Lv4 4 槽均不可达，本指南全部构筑绝不将其列为常规可刷信条。
 5. **和平蜂巢 `1A`（克隆 `-93%`）vs `1B`（灵能 `-95%`）算式与进阶政体总览**
-   - 格式塔开局无常规思潮，但首次接触拥有意识形态的帝国后立即触发 `forceofwill.1200`，只需完成 `2000` 社会学特殊项目即可在 `forceofwill.1210` 自建 **和平主义指令**，享 `道德和平主义`（`tenet_moral_pacifism`）而不受常规和平主义的禁宣战惩罚。
-   - 4.6 重做的 `万众一心`（`ap_one_vision`，蜂巢切换名《唯一意志》）对格式塔额外赋予 `planetary_ascension_cost_mult = -0.10`（行星飞升费 `-10%`）与 `planet_crime_no_happiness_add = -10`（偏离度 `-10`），配合 `同调` 传统（`-10%` 飞升费/`+25%` 飞升效果）向 `-90%` 行星飞升费用硬上限逼近。
+   - 格式塔开局无常规思潮，但[首次接触](<#首次接触>)拥有意识形态的帝国后立即触发 `forceofwill.1200`，只需完成 `2000` 社会学特殊项目即可在 `forceofwill.1210` 自建 **和平主义指令**，享 `道德和平主义`（`tenet_moral_pacifism`）而不受常规和平主义的禁宣战惩罚。
+   - 4.6 重做的 `万众一心`（`ap_one_vision`，蜂巢切换名《[唯一意志](<#唯一意志>)》）对格式塔额外赋予 `planetary_ascension_cost_mult = -0.10`（行星飞升费 `-10%`）与 `planet_crime_no_happiness_add = -10`（偏离度 `-10`），配合 `同调` 传统（`-10%` 飞升费/`+25%` 飞升效果）向 `-90%` 行星飞升费用硬上限逼近。
 
 | 分支方案 | 帝国规模惩罚加总算式 | 引擎有效截断与核心取舍 | 一手源码依据 |
 | --- | --- | --- | --- |
@@ -51,15 +51,15 @@ type: text/markdown
 
 #### 构筑卡片
 
-- **流派定位**：超低帝国规模精铺科研与凝聚力双核（兼顾 25x 天灾与《[宇宙创生](<#03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径>)》）
+- **流派定位**：超低帝国规模精铺科研与凝聚力双核（兼顾 25x 天灾与《[宇宙创生](<#宇宙创生>)》）
 - **核心评级**：S 级（T0 精铺模板）
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`始祖蜂巢` `origin_progenitor_hive`（禁用 `荒野蜂群` `civic_hive_beastmasters`）
 - **政体与思潮**：`蜂巢思维` `auth_hive_mind`（非游牧，`is_nomadic = no`）→ 克隆进阶政体 `复制游牧群` `auth_bio_hive_cloning` ＋ `格式塔意识` `ethic_gestalt_consciousness`（`3` 点）｜ `forceofwill.1210` 自建指令：`和平主义` `pacifist` → 信条：`道德和平主义` `tenet_moral_pacifism` + `和平繁荣` `tenet_peaceful_prosperity` + `生命尊崇` `tenet_life_reverence`
-- **国策**：开局 2 槽：`一心多用` `civic_hive_divided_attention`、`禁欲主义` `civic_hive_ascetic`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》解锁，格式塔无第 5 内阁席位）：`天然神经网络` `civic_hive_natural_neural_network`
-- **种族与特质**：原型 `BIOLOGICAL`，大类 `PLANT`（植物类），非生物船（`country_uses_bio_ships = no`）；开局特质：`蜂巢思维` `trait_hive_mind`（`0` 点，不占非零槽位）、`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`出芽生殖` `trait_plantoid_budding`（`+2`）、`聪慧` `trait_intelligent`（`+2`）、`天生社会学家` `trait_natural_sociologists`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
+- **国策**：开局 2 槽：`一心多用` `civic_hive_divided_attention`、`禁欲主义` `civic_hive_ascetic`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》解锁，格式塔无第 5 内阁席位）：`天然神经网络` `civic_hive_natural_neural_network`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `PLANT`（[植物类](<#植物类>)），非生物船（`country_uses_bio_ships = no`）；开局特质：`蜂巢思维` `trait_hive_mind`（`0` 点，不占非零槽位）、`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`出芽生殖` `trait_plantoid_budding`（`+2`）、`聪慧` `trait_intelligent`（`+2`）、`天生社会学家` `trait_natural_sociologists`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `探索` `tradition_discovery` → 2. `治国` `tradition_statecraft` → 3. `克隆` `tradition_cloning` → 4. `同调` `tradition_synchronicity` → 5. `支配` `tradition_domination` → 6. `繁荣` `tradition_prosperity` → 7. `至高` `tradition_supremacy`
-- **飞升路线与天赋**：基因飞升（克隆）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `科技至上` `ap_technological_ascendancy` → 2. `万众一心` `ap_one_vision`（蜂巢切换名《唯一意志》）→ 3. `基因重塑` `ap_engineered_evolution` → 4. `中央特权` `ap_imperial_prerogative` → 5. `建筑大师` `ap_master_builders` → 6. `星河奇迹` `ap_galactic_wonders` → 7. `蜂巢星球` `ap_hive_worlds` → 8. `宇宙创生` `ap_cosmogenesis`
+- **飞升路线与天赋**：基因飞升（克隆）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `科技至上` `ap_technological_ascendancy` → 2. `万众一心` `ap_one_vision`（蜂巢切换名《[唯一意志](<#唯一意志>)》）→ 3. `基因重塑` `ap_engineered_evolution` → 4. `中央特权` `ap_imperial_prerogative` → 5. `建筑大师` `ap_master_builders` → 6. `星河奇迹` `ap_galactic_wonders` → 7. `蜂巢星球` `ap_hive_worlds` → 8. `宇宙创生` `ap_cosmogenesis`
 
 #### 前期（1–25 年）
 
@@ -69,20 +69,20 @@ type: text/markdown
 
 #### 中期（25–75 年）
 
-AP 3 点出 `基因重塑` 完成 《基因重塑》局势（`1000` 进度、`base = 5` 已与义飞/合飞对齐），转 `复制游牧群` 并通过 `tech_galactic_administration` 解锁第 3 国策 `天然神经网络`；社会学抽到《蜗居》（`tech_compact_living`）补齐最后 `-5%` 规模惩罚。
+AP 3 点出 `基因重塑` 完成 《[基因重塑](<#基因重塑>)》局势（`1000` 进度、`base = 5` 已与义飞/合飞对齐），转 `复制游牧群` 并通过 `tech_galactic_administration` 解锁第 3 国策 `天然神经网络`；社会学抽到《[蜗居](<#蜗居>)》（`tech_compact_living`）补齐最后 `-5%` 规模惩罚。
 
-物种二段基因改造方面，完成 `躯体合成`（`tr_cloning_somatic_synthesization`）后可零费补入 `仓内生养`（`trait_vat_grown`）：依据 ，`trait_vat_grown` 的 `opposites` 为 `快速繁殖`（`trait_rapid_breeders`）等，**并不与 `出芽生殖`（`trait_plantoid_budding`）互斥**，两者可合法共存叠加；若后期拟升级为 `博学多识`（`trait_erudite`），则须先洗掉与之互斥的 `聪慧`（`trait_intelligent`）。借助 `道德和平主义`（每 `1%` 银河强度最高赋 `+1.5%` 维护子个体效率）与《唯一意志》＋ `同调`，将 4–8 颗核心蜂巢球行星飞升至满级。
+物种二段基因改造方面，完成 `躯体合成`（`tr_cloning_somatic_synthesization`）后可零费补入 `仓内生养`（`trait_vat_grown`）：依据 ，`trait_vat_grown` 的 `opposites` 为 `快速繁殖`（`trait_rapid_breeders`）等，**并不与 `出芽生殖`（`trait_plantoid_budding`）互斥**，两者可合法共存叠加；若后期拟升级为 `博学多识`（`trait_erudite`），则须先洗掉与之互斥的 `聪慧`（`trait_intelligent`）。借助 `道德和平主义`（每 `1%` 银河强度最高赋 `+1.5%` [维护子个体](<#维护子个体>)效率）与《[唯一意志](<#唯一意志>)》＋ `同调`，将 4–8 颗核心蜂巢球行星飞升至满级。
 
 #### 后期（75 年后）
 
-AP 6–7 解锁 `蜂巢星球` 与 `环世界`/`戴森球`，将主要科研与合金全部集中到满飞升蜂巢球或环世界；AP 8 开 `宇宙创生` 换装非生物船机械舰队：主力采用 `神秘战巡舰`（`cosmo_crisis_battlecruiser`，`40` 舰容）配合 `悖论泰坦舰`（`cosmo_crisis_titan`，`80` 舰容）与 `密语护航舰`（`cosmo_crisis_destroyer`，`10` 舰容）。若局内走守序防守线，也可在 AP 8 改选《星河卫士》应对 25x 终局天灾。
+AP 6–7 解锁 `蜂巢星球` 与 `环世界`/`戴森球`，将主要科研与合金全部集中到满飞升蜂巢球或环世界；AP 8 开 `宇宙创生` 换装非生物船机械舰队：主力采用 `神秘战巡舰`（`cosmo_crisis_battlecruiser`，`40` 舰容）配合 `悖论泰坦舰`（`cosmo_crisis_titan`，`80` 舰容）与 `密语护航舰`（`cosmo_crisis_destroyer`，`10` 舰容）。若局内走守序防守线，也可在 AP 8 改选《[星河卫士](<#星河卫士>)》应对 25x [终局天灾](<#终局天灾>)。
 
 #### 适用前提、短板与避坑
 
-- **适用前提**：需 《四海皆臣》、《生物创世纪》、`意志之力`、`First Contact`（`tech_compact_living`）。
+- **适用前提**：需 《[四海皆臣](<#四海皆臣>)》、《[生物创世纪](<#生物创世纪>)》、`意志之力`、`First Contact`（`tech_compact_living`）。
 - **核心短板与避坑**：
   - **格式塔禁 `ap_force_of_will`**：切勿误以为能拿 `意志之力` 第 4 信条槽，格式塔缺少 `is_fanatic = yes`。
-  - **《监护集群》不可后补**：`civic_hive_sovereign_guardianship`第 `668` 行硬标 `modification = no`，绝对无法在解锁第 3 槽后再切入；而 `天然神经网络`与 `禁欲主义`均可后期合法改革补位。
+  - **《[监护集群](<#监护集群>)》不可后补**：`civic_hive_sovereign_guardianship`第 `668` 行硬标 `modification = no`，绝对无法在解锁第 3 槽后再切入；而 `天然神经网络`与 `禁欲主义`均可后期合法改革补位。
   - **`复制游牧群` 净收益真相**：`-33%` 替换 `蜂巢思维`（`-25%`）后因 `inherit_effects = no` 仅净赚 `8%` 规模减免，其真正价值在于高速克隆组装与长寿内阁。
   - **蜂巢禁选 `天性反常`（`trait_deviants`）**，且非游牧不可选 `递归学习者`（`trait_recursive_learners`）。
 
@@ -105,10 +105,10 @@ AP 6–7 解锁 `蜂巢星球` 与 `环世界`/`戴森球`，将主要科研与�
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`始祖蜂巢` `origin_progenitor_hive`
 - **政体与思潮**：`蜂巢思维` `auth_hive_mind`（非游牧，`is_nomadic = no`；拒转灵能高政）＋ `格式塔意识` `ethic_gestalt_consciousness`（`3` 点）｜ `forceofwill.1210` 自建指令：`和平主义` `pacifist` → 信条：`道德和平主义` `tenet_moral_pacifism` + `和平繁荣` `tenet_peaceful_prosperity` + `生命尊崇` `tenet_life_reverence`
-- **国策**：开局 2 槽：`一心多用` `civic_hive_divided_attention`、`禁欲主义` `civic_hive_ascetic`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》解锁，格式塔无第 5 内阁席位）：`天然神经网络` `civic_hive_natural_neural_network`
-- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物，无需锁定植物/真菌），非生物船（`country_uses_bio_ships = no`）；开局特质：`蜂巢思维` `trait_hive_mind`（`0` 点，不占非零槽位）、`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`快速繁殖` `trait_rapid_breeders`（`+2`）、`聪慧` `trait_intelligent`（`+2`）、`天生社会学家` `trait_natural_sociologists`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
+- **国策**：开局 2 槽：`一心多用` `civic_hive_divided_attention`、`禁欲主义` `civic_hive_ascetic`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》解锁，格式塔无第 5 内阁席位）：`天然神经网络` `civic_hive_natural_neural_network`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（[人型生物](<#人型生物>)，无需锁定植物/真菌），非生物船（`country_uses_bio_ships = no`）；开局特质：`蜂巢思维` `trait_hive_mind`（`0` 点，不占非零槽位）、`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`快速繁殖` `trait_rapid_breeders`（`+2`）、`聪慧` `trait_intelligent`（`+2`）、`天生社会学家` `trait_natural_sociologists`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `探索` `tradition_discovery` → 2. `治国` `tradition_statecraft` → 3. `灵能` `tradition_psionics_shroud` → 4. `同调` `tradition_synchronicity` → 5. `支配` `tradition_domination` → 6. `繁荣` `tradition_prosperity` → 7. `至高` `tradition_supremacy`
-- **飞升路线与天赋**：灵能飞升 ＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `科技至上` `ap_technological_ascendancy` → 2. `万众一心` `ap_one_vision`（蜂巢切换名《唯一意志》）→ 3. `心胜于物` `ap_mind_over_matter` → 4. `中央特权` `ap_imperial_prerogative` → 5. `建筑大师` `ap_master_builders` → 6. `星河奇迹` `ap_galactic_wonders` → 7. `蜂巢星球` `ap_hive_worlds` → 8. `宇宙创生` `ap_cosmogenesis`
+- **飞升路线与天赋**：[灵能飞升](<#灵能飞升>) ＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `科技至上` `ap_technological_ascendancy` → 2. `万众一心` `ap_one_vision`（蜂巢切换名《[唯一意志](<#唯一意志>)》）→ 3. `心胜于物` `ap_mind_over_matter` → 4. `中央特权` `ap_imperial_prerogative` → 5. `建筑大师` `ap_master_builders` → 6. `星河奇迹` `ap_galactic_wonders` → 7. `蜂巢星球` `ap_hive_worlds` → 8. `宇宙创生` `ap_cosmogenesis`
 
 #### 前期（1–25 年）
 
@@ -116,17 +116,17 @@ AP 6–7 解锁 `蜂巢星球` 与 `环世界`/`戴森球`，将主要科研与�
 
 #### 中期（25–75 年）
 
-AP 3 点出 `心胜于物` 开启 `灵能` 传统树。完成 `灵能` 传统终末后直接获得 **`-10%` 帝国规模惩罚**，与基础 `蜂巢思维`（`-25%`）、`一心多用`（`-25%`）、`道德和平主义` T3（`-30%`）及《蜗居》（`-5%`）合计达到 **`-95%`**，无需等待所有修饰即可提前顶满 `-90%` 引擎截断上限！
+AP 3 点出 `心胜于物` 开启 `灵能` 传统树。完成 `灵能` 传统终末后直接获得 **`-10%` 帝国规模惩罚**，与基础 `蜂巢思维`（`-25%`）、`一心多用`（`-25%`）、`道德和平主义` T3（`-30%`）及《[蜗居](<#蜗居>)》（`-5%`）合计达到 **`-95%`**，无需等待所有修饰即可提前顶满 `-90%` 引擎截断上限！
 
 **中期最关键操作**：在灵能高政转换事件弹窗中，**必须拒绝转型**为 `超凡思维`（`auth_shroud_hive_transcendent`，仅 `empire_size_mult = -0.1` 而无 `-25%` 规模惩罚）或 `灵能枢纽`（`auth_shroud_hive_corporeal`，无任何规模减免），完整保留基础 `auth_hive_mind` 的 `-25%` 规模惩罚特性。
 
 #### 后期（75 年后）
 
-AP 4–7 依次补齐 `中央特权`、`建筑大师`、`星河奇迹` 与 `蜂巢星球`，利用《唯一意志》＋ `同调` 将核心蜂巢球与环世界拉满 Lv10 行星飞升；AP 8 开启 `宇宙创生` 后，依托 `country_uses_bio_ships = no` 机械舰线建造 `神秘战巡舰`（`cosmo_crisis_battlecruiser`，`40` 舰容，`COSMO_CRISIS_BATTLECRUISER_2H1X4G4M` 船段实配 `4` 个鱼雷 `G` 槽）与 `密语护航舰`（`cosmo_crisis_destroyer`，`10` 舰容，`COSMO_CRISIS_DESTROYER_2G4S4P` 船段实配 `3` 个 `G` 槽），搭配 `悖论泰坦舰`（`cosmo_crisis_titan`，`80` 舰容）并挂载虚境科技 `泽珞发射器`（`tech_zro_launcher` / `PSIONIC_TORPEDO`，`size = torpedo` `G` 槽）、灵能护盾与[灵能光环](<#08.5 · 虚境庇护者、契约与灵能光环全表>)，正面对抗 25x 天灾的舰队战力远超常规基因线（注：`神秘刺蜂` `cosmo_crisis_stinger` 仅限 `country_uses_bio_ships = yes` 生物船帝国且无 `G` 槽）。
+AP 4–7 依次补齐 `中央特权`、`建筑大师`、`星河奇迹` 与 `蜂巢星球`，利用《[唯一意志](<#唯一意志>)》＋ `同调` 将核心蜂巢球与环世界拉满 Lv10 行星飞升；AP 8 开启 `宇宙创生` 后，依托 `country_uses_bio_ships = no` 机械舰线建造 `神秘战巡舰`（`cosmo_crisis_battlecruiser`，`40` 舰容，`COSMO_CRISIS_BATTLECRUISER_2H1X4G4M` 船段实配 `4` 个鱼雷 `G` 槽）与 `密语护航舰`（`cosmo_crisis_destroyer`，`10` 舰容，`COSMO_CRISIS_DESTROYER_2G4S4P` 船段实配 `3` 个 `G` 槽），搭配 `悖论泰坦舰`（`cosmo_crisis_titan`，`80` 舰容）并挂载[虚境](<#虚境>)科技 `泽珞发射器`（`tech_zro_launcher` / `PSIONIC_TORPEDO`，`size = torpedo` `G` 槽）、[灵能护盾](<#灵能护盾>)与[灵能光环](<#灵能光环>)，正面对抗 25x 天灾的舰队战力远超常规基因线（注：`神秘刺蜂` `cosmo_crisis_stinger` 仅限 `country_uses_bio_ships = yes` 生物船帝国且无 `G` 槽）。
 
 #### 适用前提、短板与避坑
 
-- **适用前提**：必须启用 `虚境之影`（灵能蜂巢与新灵能传统树）、《四海皆臣》、`意志之力`、`First Contact`。
+- **适用前提**：必须启用 `虚境之影`（灵能蜂巢与新[灵能传统](<#灵能传统>)树）、《[四海皆臣](<#四海皆臣>)》、`意志之力`、`First Contact`。
 - **核心短板与避坑**：
   - **灵能拒转高政铁律**：`auth_shroud_hive_transcendent` 与 `auth_shroud_hive_corporeal` 均设置 `inherit_effects = no` 且失去基础 `-25%` 规模惩罚减免；一旦误点接受转型，整个 `-95%` 规模压制体系当场瓦解。
   - **人口组装增速弱于 1A**：缺少 `克隆` 传统与 `复制游牧群` 的巨额生物组装加成，中后期填充新环世界区段需靠高幸福度/营养政策或战争掠夺/附庸整合补充劳力。
@@ -146,7 +146,7 @@ AP 4–7 依次补齐 `中央特权`、`建筑大师`、`星河奇迹` 与 `蜂�
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`繁荣一统` `origin_default`（高上限平替 `包容并蓄` 见前期说明）
 - **政体与思潮**：`民主制` `auth_democratic`（非游牧，`is_nomadic = no`）→ 克隆进阶政体 `和谐多元制` `auth_bio_democratic_cloning` ＋ `极端亲外主义` `ethic_fanatic_xenophile`（`2` 点）+ `平等主义` `ethic_egalitarian`（`1` 点）｜ 意识形态：`亲外主义` `xenophile` → 信条：`多元主义` `tenet_pluralism` + `互利共生` `tenet_mutualism` + `和谐一致` `tenet_concordance`
-- **国策**：开局 2 槽：`自由灯塔` `civic_beacon_of_liberty`、`议会制度` `civic_parliamentary_system`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》同时解锁第 3 国策槽与第 5 内阁席位）：`公民教育` `civic_civil_education`
+- **国策**：开局 2 槽：`自由灯塔` `civic_beacon_of_liberty`、`议会制度` `civic_parliamentary_system`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同时解锁第 3 国策槽与第 5 内阁席位）：`公民教育` `civic_civil_education`
 - **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`温顺` `trait_docile`（`+2`）、`聪慧` `trait_intelligent`（`+2`）、`传统` `trait_traditional`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `商业` `tradition_mercantile` → 2. `治国` `tradition_statecraft` → 3. `克隆` `tradition_cloning` → 4. `和谐` `tradition_harmony` → 5. `支配` `tradition_domination` → 6. `繁荣` `tradition_prosperity` → 7. `外交` `tradition_diplomacy`
 - **飞升路线与天赋**：基因飞升（克隆）＋ 银河野望路线：`force_of_will_path`；AP 1–8：1. `科技至上` `ap_technological_ascendancy` → 2. `中央特权` `ap_imperial_prerogative` → 3. `基因重塑` `ap_engineered_evolution` → 4. `意志之力` `ap_force_of_will` → 5. `理想城计划` `ap_arcology_project` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `星球塑形师` `ap_world_shaper`
@@ -157,25 +157,25 @@ AP 4–7 依次补齐 `中央特权`、`建筑大师`、`星河奇迹` 与 `蜂�
 
 #### 中期（25–75 年）
 
-AP 2 先点 `中央特权` 压低殖民地规模（因 `基因重塑` `ap_engineered_evolution` 在  强制要求 `num_ascension_perks > 1`，必须在第 3 及以后槽位点出）。AP 3 开启 `基因重塑` 走 `克隆` 线并转为进阶政体 `和谐多元制`（`auth_bio_democratic_cloning`）；同步在[星海共同体](<#08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴>)全力推进《上上善道》至 T4 **`不偏不倚`**（`resolution_greatergood_balance_in_the_middle`，、`-10%` 人口规模），抽取稀有社会学科技 `灵能理论`（`-5%` 人口规模）。
+AP 2 先点 `中央特权` 压低殖民地规模（因 `基因重塑` `ap_engineered_evolution` 在  强制要求 `num_ascension_perks > 1`，必须在第 3 及以后槽位点出）。AP 3 开启 `基因重塑` 走 `克隆` 线并转为进阶政体 `和谐多元制`（`auth_bio_democratic_cloning`）；同步在[星海共同体](<#星海共同体>)全力推进《[上上善道](<#上上善道>)》至 T4 **`不偏不倚`**（`resolution_greatergood_balance_in_the_middle`，、`-10%` 人口规模），抽取稀有社会学科技 `灵能理论`（`-5%` 人口规模）。
 
 完成 `躯体合成`（`tr_cloning_somatic_synthesization`）后，可将 `仓内生养`（`trait_vat_grown`，`0` 点）补入主族再乘算 `-10%` 物种规模；若打算将 `聪慧` 升级为 `博学多识`（`trait_erudite`），务必在基因改造模板中先洗掉 `聪慧`。
 
 **`empire_size_pops_mult` 减免算式解析（引擎按 `MIN_MODIFIER_MULT = -0.9` 截断为 `10%`）**：
-1. **常驻无冲突底座（`-75%`）**：`多元主义` T3 `-30%`＋ `和谐多元制` `-10%`＋ `自由灯塔` `-10%`＋ `亲子联系`（`tr_harmony_kinship`）`-5%`＋ `支配` 完成 `-5%`＋ `灵能理论`（`tech_psionic_theory`）`-5%`＋ 星海决议《不偏不倚》`-10%`= **`-75%`**。
+1. **常驻无冲突底座（`-75%`）**：`多元主义` T3 `-30%`＋ `和谐多元制` `-10%`＋ `自由灯塔` `-10%`＋ `亲子联系`（`tr_harmony_kinship`）`-5%`＋ `支配` 完成 `-5%`＋ `灵能理论`（`tech_psionic_theory`）`-5%`＋ 星海决议《[不偏不倚](<#不偏不倚>)》`-10%`= **`-75%`**。
 2. **冲刺 `-90%` 上限与压级分支**：
    - **路径 A（野望直冲，顶满 `-90%` 下限）**：`意志之力` 升至 Lv5 解锁 **`威名统御`（`menp_force_of_will_dominion`，修正块位于 `837-840` 行，`-25%` 人口规模与 `-25%` 星系规模）**，加总达 **`-100%`**（截断至 `-90%` 引擎下限，需承受失落帝国宣战）。
-   - **路径 B（Lv4 压级安全流）**：停靠 `意志之力` Lv4 拿第 4 信条槽避免触发失落帝国宣战，依靠常驻 **`-75%`** 底座（或洗出平等/自由灯塔改走 `极端亲外 + 和平` 保持 `-75%`、或转为 `极端和平` 额外 `-20%` 达 `-85%`）叠加下述 `species_empire_size_mult`（`-20%`）与行星飞升即可将人口规模压至实战极低水平。**源码纠偏**： 中的 `optimized_workforce`（`-5%`）、`breed_for_growth`（`-5%`）与 `anomaly_purging`（`-10%`）在 `4.6` 系列中**仅存在于蜂巢思维专属基因局势事件池**且均为 **`days = 1800`（5 年）临时修正**，常规民主帝国无法获取亦非永久加成。
+   - **路径 B（Lv4 压级安全流）**：停靠 `意志之力` Lv4 拿第 4 信条槽避免触发失落帝国宣战，依靠常驻 **`-75%`** 底座（或洗出平等/[自由灯塔](<#自由灯塔>)改走 `极端亲外 + 和平` 保持 `-75%`、或转为 `极端和平` 额外 `-20%` 达 `-85%`）叠加下述 `species_empire_size_mult`（`-20%`）与行星飞升即可将人口规模压至实战极低水平。**源码纠偏**： 中的 `optimized_workforce`（`-5%`）、`breed_for_growth`（`-5%`）与 `anomaly_purging`（`-10%`）在 `4.6` 系列中**仅存在于蜂巢思维专属基因局势事件池**且均为 **`days = 1800`（5 年）临时修正**，常规民主帝国无法获取亦非永久加成。
    - **路径 C（军国监护流）**：中期拥抱军国补 `主权监护`（`civic_sovereign_guardianship`，`-25%` 人口规模，代价殖民地 `+75%` / 星系 `+150%`，加总达 `-100%` 截断至 `-90%`，注意军国禁选 `ap_force_of_will`）。
 3. **跨乘区压零**：`species_empire_size_mult`（`温顺` `-10%`  + `仓内生养` `-10%`  = `-20%` 乘算）再乘以总督等级（`-2%/级`）与行星飞升，单人口最终规模可低至 `0.0004`（实战等效清零）。第 3 国策槽若偏重领袖与专家产出，也可用 `精英政治`（`civic_meritocracy`）平替 `公民教育`。
 
 #### 后期（75 年后）
 
-AP 4 点出 `意志之力` 后，若已备好舰队决战失落帝国，可冲 Lv5 拿 `威名统御` `-25%` 人口规模顶满 `-90%` 上限并联合同阵营赢下意识形态胜利；否则稳定停在 Lv4（`menp_force_of_will_codification`）吃第 4 信条槽，以 `-75%` 底座配合 `温顺 + 仓内生养` 与行星飞升铺开理想城与环世界。
+AP 4 点出 `意志之力` 后，若已备好舰队决战失落帝国，可冲 Lv5 拿 `威名统御` `-25%` 人口规模顶满 `-90%` 上限并联合同阵营赢下意识形态胜利；否则稳定停在 Lv4（`menp_force_of_will_codification`）吃第 4 信条槽，以 `-75%` 底座配合 `温顺 + 仓内生养` 与行星飞升铺开[理想城](<#理想城>)与环世界。
 
 #### 适用前提、短板与避坑
 
-- **适用前提**：《生物创世纪》、`意志之力`、《纵横捭阖》、`Megacorp`、《至臻完人》。
+- **适用前提**：《[生物创世纪](<#生物创世纪>)》、`意志之力`、《[纵横捭阖](<#纵横捭阖>)》、`Megacorp`、《[至臻完人](<#至臻完人>)》。
 - **核心短板与避坑**：
   - **`v4.6.1` `ap_force_of_will` 思潮锁**：严禁在前期或中期改信军国、排外或威权（`v4.6.1` 现行正式服三者均禁用 `意志之力`；`4.6.2 前瞻预览` 仅拟解禁威权）。
   - **AP 槽位硬前置**：`ap_engineered_evolution` 须 `num_ascension_perks > 1`（第 3 槽起），切勿错误排入第 2 槽；`公民教育` 与 `精英政治` 任选其一时，仅将主推写入卡片。
@@ -184,7 +184,7 @@ AP 4 点出 `意志之力` 后，若已备好舰队决战失落帝国，可冲 L
 
 #### 同定位竞品横向对比
 
-对比 **传统主权监护民主精铺（军国 + 和平 + `civic_sovereign_guardianship`）**：传统主权监护在 **1–25 年开局阶段** 即带 `-25%` 人口规模，但代价是殖民地 `+75%` / 星系 `+150%` 规模重罚且 `v4.6.1` **禁选 `意志之力`**，一旦想铺 10 球以上规模反而暴涨；亲外《多元主义》克隆流前 20 年规模略高，但 40 年后靠无殖民地惩罚叠加 `-90%` 人口规模上限，在 **10–25 球中后期泛铺与科研总量上限** 上全面反超。
+对比 **传统[主权监护](<#主权监护>)民主精铺（军国 + 和平 + `civic_sovereign_guardianship`）**：传统主权监护在 **1–25 年开局阶段** 即带 `-25%` 人口规模，但代价是殖民地 `+75%` / 星系 `+150%` 规模重罚且 `v4.6.1` **禁选 `意志之力`**，一旦想铺 10 球以上规模反而暴涨；亲外《[多元主义](<#多元主义>)》克隆流前 20 年规模略高，但 40 年后靠无殖民地惩罚叠加 `-90%` 人口规模上限，在 **10–25 球中后期泛铺与科研总量上限** 上全面反超。
 
 ---
 
@@ -197,34 +197,34 @@ AP 4 点出 `意志之力` 后，若已备好舰队决战失落帝国，可冲 L
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`星耀天堡` `origin_starlit_citadel`（开局禁用生物舰外观与游牧体制）
 - **政体与思潮**：`寡头制` `auth_oligarchic`（非游牧，`is_nomadic = no`）→ 克隆进阶政体 `复制摄政制` `auth_bio_oligarchic_cloning` ＋ `极端唯物主义` `ethic_fanatic_materialist`（`2` 点）+ `军国主义` `ethic_militarist`（`1` 点）｜ 意识形态：`唯物主义` `materialist` → 信条：`开源思想` `tenet_open_sourcing` + `理性思辨` `tenet_rationality` + `技术协同` `tenet_techno_synergy`
-- **国策**：开局 2 槽：`主权监护` `civic_sovereign_guardianship`、`卓越海军` `civic_distinguished_admiralty`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》同时解锁第 3 国策槽与第 5 内阁席位）：`超空间特长` `civic_hyperspace_specialty`
+- **国策**：开局 2 槽：`主权监护` `civic_sovereign_guardianship`、`卓越海军` `civic_distinguished_admiralty`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同时解锁第 3 国策槽与第 5 内阁席位）：`超空间特长` `civic_hyperspace_specialty`
 - **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`聪慧` `trait_intelligent`（`+2`）、`天赋异禀` `trait_talented`（`+1`）、`延年益寿` `trait_enduring`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）。核算：`2 + 2 - 4 = 0` 点，非零费槽位 `4 / 5`（留空 1 槽）
 - **传统顺序**：1. `筑防` `tradition_unyielding` → 2. `探索` `tradition_discovery` → 3. `治国` `tradition_statecraft` → 4. `克隆` `tradition_cloning` → 5. `至高` `tradition_supremacy` → 6. `权术` `tradition_politics` → 7. `繁荣` `tradition_prosperity`
 - **飞升路线与天赋**：基因飞升（克隆）＋ 银河野望路线：`defender_path`；AP 1–8：1. `戒心永存` `ap_eternal_vigilance` → 2. `掌握太虚` `ap_grasp_the_void` → 3. `基因重塑` `ap_engineered_evolution` → 4. `星河卫士` `ap_defender_of_the_galaxy_nomads` → 5. `建筑大师` `ap_master_builders` → 6. `星河奇迹` `ap_galactic_wonders` → 7. `星河力量投射` `ap_galactic_force_projection` → 8. `理想城计划` `ap_arcology_project`
 
 #### 前期（1–25 年）
 
-利用起源自带的首都 `深空擎天堡`（`biogenesis_l_simp_chinese.yml:1681, 1698`）与 `tech_deep_space_citadel`（`+1` 上限）稳固边疆咽喉星系；先完成第 1 传统 `筑防`（`tr_unyielding_finish`）即可在 **第 1 AP 槽** 直接点出 `戒心永存`（`ap_eternal_vigilance`），再于 **第 2 AP 槽** 点出 `掌握太虚`（`ap_grasp_the_void`，该天赋在  强制 `num_ascension_perks > 0`），迅速将单星系[深空擎天堡](<#07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴>)上限拉满至 `1 + 1 + 1 = 3` 座。在要塞星系内殖民星球修建 **`擎天堡上行链路`**（`building_citadel_uplink`，、`biogenesis_l_simp_chinese.yml:1592`）产出天穹守望者并赋予行星 超光速 抑制；同时借 `开源思想` 开 `知识交流`（50% 贸易转科研与能量）驱动工程科技冲刺擎天堡三阶。
+利用起源自带的首都 `深空擎天堡`（`biogenesis_l_simp_chinese.yml:1681, 1698`）与 `tech_deep_space_citadel`（`+1` 上限）稳固边疆咽喉星系；先完成第 1 传统 `筑防`（`tr_unyielding_finish`）即可在 **第 1 AP 槽** 直接点出 `戒心永存`（`ap_eternal_vigilance`），再于 **第 2 AP 槽** 点出 `掌握太虚`（`ap_grasp_the_void`，该天赋在  强制 `num_ascension_perks > 0`），迅速将单星系[深空擎天堡](<#深空擎天堡>)上限拉满至 `1 + 1 + 1 = 3` 座。在要塞星系内殖民星球修建 **`擎天堡上行链路`**（`building_citadel_uplink`，、`biogenesis_l_simp_chinese.yml:1592`）产出天穹守望者并赋予行星 超光速 抑制；同时借 `开源思想` 开 `知识交流`（50% 贸易转科研与能量）驱动工程科技冲刺[擎天堡](<#擎天堡>)三阶。
 
 **4.6 机制纠偏**：`ap_eternal_vigilance` 原先的自动免费建防御平台事件 `country.2050` **已在 4.6 源码中被注释移除**，现行效果为防御平台维护 `-50%`、本土射速 `+20%`、星基与平台伤害 `+25%`、星基船体 `+25%`、平台上限 `+5` 与深空擎天堡上限 `+1`。所有防御平台均须玩家手动制造。
 
 #### 中期（25–75 年）
 
-AP 3 走 `克隆` 保障内阁寿命与经验成长（可补入 `仓内生养` `trait_vat_grown` 填满第 5 特质槽），第 3 国策槽若内政吃紧也可用 `精英政治` 替代 `超空间特长`。AP 4 点出定居版 `星河卫士`（`ap_defender_of_the_galaxy_nomads`， 无 `is_nomadic = yes` 限制），并利用 `权术` 传统推动自己当选 **银河监督者** 与成立 **泛星系防卫军**，积累 `18000` 英武值至 Lv4 立即通过星海共同体决议 `resolution_custodian_paladin_initiative`解锁建造最多 `10` 艘 `paladin_ship`（`圣武士` 战舰），筛选指挥官特质 **`圣盾卫`**（`leader_trait_paladin_defender`，：舰队减伤 `+40%`、闪避 `-20%`，**每位内阁圣盾卫额外提供 `+5%` 全舰队减伤**）。
+AP 3 走 `克隆` 保障内阁寿命与经验成长（可补入 `仓内生养` `trait_vat_grown` 填满第 5 特质槽），第 3 国策槽若内政吃紧也可用 `精英政治` 替代 `超空间特长`。AP 4 点出定居版 `星河卫士`（`ap_defender_of_the_galaxy_nomads`， 无 `is_nomadic = yes` 限制），并利用 `权术` 传统推动自己当选 **银河[监督者](<#监督者>)** 与成立 **[泛星系防卫军](<#泛星系防卫军>)**，积累 `18000` 英武值至 Lv4 立即通过星海共同体决议 `resolution_custodian_paladin_initiative`解锁建造最多 `10` 艘 `paladin_ship`（`圣武士` 战舰），筛选指挥官特质 **`圣盾卫`**（`leader_trait_paladin_defender`，：舰队减伤 `+40%`、闪避 `-20%`，**每位内阁[圣盾卫](<#圣盾卫>)额外提供 `+5%` 全舰队减伤**）。
 
 #### 后期（75 年后）
 
-AP 5–6 推进 `建筑大师` 与 `星河奇迹` 时，须先完整建造或修复过至少一座传统多阶段巨构（如 `科技枢纽`、`战略协调中心`、`巨型艺术装置`、`星际大会`、`巨型船坞`、`哨兵阵列`、`量子弹弓`）或通过决议修复破碎之环以触发 `has_built_or_repaired_megastructure`。
+AP 5–6 推进 `建筑大师` 与 `星河奇迹` 时，须先完整建造或修复过至少一座传统多阶段巨构（如 `科技枢纽`、`战略协调中心`、`巨型艺术装置`、`星际大会`、`巨型船坞`、`哨兵阵列`、`量子弹弓`）或通过决议[修复破碎之环](<#修复破碎之环>)以触发 `has_built_or_repaired_megastructure`。
 
 **`100%` 舰船减伤双路径算式**（配合 `嘲讽` `paladin_taunt`，、：90 天窗口 / 270 天冷却 / 耗 `7500` 能量，赋予 `+45%` 减伤、`+35` 固定减伤与 `10x` 仇恨权重）：
 - **Lv5 完全体路径（主推）**：攒满 `45000` 英武值至 Lv5 解锁《保存实力》学说（`force_preservation_doctrine`，、，`+10%` 舰船减伤）：`40%`（舰队特质）＋ `5%`（1 名内阁圣盾卫）＋ `45%`（嘲讽）＋ `10%`（保存实力）= **`100%` 舰船减伤**，顶在最前排吸收 25× 天灾全部溢出火力，后排 3 座三阶深空擎天堡与战列/航母安全输出。
-- **Lv4 压级路径**：无《保存实力》`10%` 减伤，仅 `40% + 45% = 85%`，须依托第 5 内阁席位培养 **3 名内阁《圣盾卫》**（`3 × 5% = 15%`）方达 **`100%`**。
+- **Lv4 压级路径**：无《保存实力》`10%` 减伤，仅 `40% + 45% = 85%`，须依托第 5 内阁席位培养 **3 名内阁《[圣盾卫](<#圣盾卫>)》**（`3 × 5% = 15%`）方达 **`100%`**。
 
 #### 适用前提、短板与避坑
 
-- **适用前提**：《生物创世纪》、`游牧`、《纵横捭阖》、《四海皆臣》、《至臻完人》；地图需存在星海共同体环境以选举监督者。
+- **适用前提**：《[生物创世纪](<#生物创世纪>)》、`游牧`、《[纵横捭阖](<#纵横捭阖>)》、《[四海皆臣](<#四海皆臣>)》、《[至臻完人](<#至臻完人>)》；地图需存在星海共同体环境以选举监督者。
 - **核心短板与避坑**：
-  - **`ap_galactic_wonders` 前置误区**： 与 `traditions_l_simp_chinese.yml:1107` 要求 `has_country_flag = has_built_or_repaired_megastructure`；全库仅 11 项传统多阶段巨构与破碎之环复原决议会点亮该旗标，**`深空擎天堡`、`轨道电弧炉`与 `戴森蜂群`均不满足前置**。
+  - **`ap_galactic_wonders` 前置误区**： 与 `traditions_l_simp_chinese.yml:1107` 要求 `has_country_flag = has_built_or_repaired_megastructure`；全库仅 11 项传统多阶段巨构与[破碎之环](<#破碎之环>)复原决议会点亮该旗标，**`深空擎天堡`、`轨道电弧炉`与 `戴森蜂群`均不满足前置**。
   - **AP 1/2 顺序硬锁**：`ap_grasp_the_void` 要求 `num_ascension_perks > 0`（至少第 2 槽），故必须先完成 `筑防` 传统于第 1 槽点 `ap_eternal_vigilance`，再于第 2 槽点 `ap_grasp_the_void`。
   - **监督者与 泛星系防卫军 硬前置**：若玩单挑灭绝图或星海共同体未成立，`resolution_custodian_paladin_initiative`无法通过，则无法造出 `paladin_ship`。
   - **圣盾卫特质随机性**：`leader_trait_paladin_defender` 需从 6 选 1 职业特化池刷取，建议留足凝聚力与指挥官上限轮换招募。
@@ -248,30 +248,30 @@ AP 5–6 推进 `建筑大师` 与 `星河奇迹` 时，须先完整建造或修
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`包容并蓄` `origin_great_mosaic`（开局 `3` 国策槽且附带 `+1` 思潮吸引力）
 - **政体与思潮**：`寡头制` `auth_oligarchic`（非游牧，`is_nomadic = no`）→ 义体进阶政体 `超频寡头制` `auth_cyber_oligarchic_individualist`（政府称号 `gov_cyber_oligarchy_individualist`）＋ `极端唯物主义` `ethic_fanatic_materialist`（`2` 点）+ `平等主义` `ethic_egalitarian`（`1` 点）｜ 意识形态：`唯物主义` `materialist` → 信条：`开源思想` `tenet_open_sourcing` + `技术协同` `tenet_techno_synergy` + `消费主义` `tenet_consumerism`
-- **国策**：开局 3 槽：`巨型城市建筑师` `civic_megacity_architects`、`行星塑造师` `civic_environmental_architects`、`罐中之体` `civic_tankbound`；第 4 槽补位（研究 `tech_galactic_administration`《星系管理》同时解锁第 4 国策槽与第 5 内阁席位）：`精英政治` `civic_meritocracy`
-- **种族与特质**：原型 `BIOLOGICAL`，大类 `AQUATIC`（水生类，或选 `NECROID` 死灵类 / `TOX` 毒物类 / `INF` 嗜热者），非生物船（`country_uses_bio_ships = no`）；开局特质：`海洋星球偏好` `trait_pc_ocean_preference`（`0` 点）、`封罐` `trait_tankbound`（`0` 点，国策强制且不计入非零槽位）、`聪慧` `trait_intelligent`（`+2`）、`节俭` `trait_thrifty`（`+2`）、`天生工程学家` `trait_natural_engineers`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
+- **国策**：开局 3 槽：`巨型城市建筑师` `civic_megacity_architects`、`行星塑造师` `civic_environmental_architects`、`罐中之体` `civic_tankbound`；第 4 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同时解锁第 4 国策槽与第 5 内阁席位）：`精英政治` `civic_meritocracy`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `AQUATIC`（水生类，或选 `NECROID` [死灵类](<#死灵类>) / `TOX` 毒物类 / `INF` [嗜热者](<#嗜热者>)），非生物船（`country_uses_bio_ships = no`）；开局特质：`海洋星球偏好` `trait_pc_ocean_preference`（`0` 点）、`封罐` `trait_tankbound`（`0` 点，国策强制且不计入非零槽位）、`聪慧` `trait_intelligent`（`+2`）、`节俭` `trait_thrifty`（`+2`）、`天生工程学家` `trait_natural_engineers`（`+1`）、`水土不服` `trait_nonadaptive`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `繁荣` `tradition_prosperity` → 2. `商业` `tradition_mercantile` → 3. `义体` `tradition_cybernetics` → 4. `和谐` `tradition_harmony` → 5. `治国` `tradition_statecraft` → 6. `支配` `tradition_domination` → 7. `至高` `tradition_supremacy`
 - **飞升路线与天赋**：义体飞升 ＋ 银河野望路线：`force_of_will_path`；AP 1–8：1. `科技至上` `ap_technological_ascendancy` → 2. `理想城计划` `ap_arcology_project` → 3. `血肉苦弱` `ap_the_flesh_is_weak` → 4. `建筑大师` `ap_master_builders` → 5. `星河奇迹` `ap_galactic_wonders` → 6. `中央特权` `ap_imperial_prerogative` → 7. `意志之力` `ap_force_of_will` → 8. `星球塑形师` `ap_world_shaper`
 
 #### 前期（1–25 年）
 
-利用 `包容并蓄` 开局同时启用 `巨型城市建筑师`+ `行星塑造师`+ `罐中之体`三开协同。`罐中之体` 将农/矿/电岗位 `100%` 自动化且维护 `-25%`，全部有机人口直接进驻城市、科研与工匠/商贩岗；`行星塑造师` 清理障碍加速 `+25%`，**转理想城前务必先清完目标星球全部天然障碍**消除保留障碍惩罚；借 `巨型城市建筑师` 永久备选 `tech_housing_2`（反重力工程）＋ `天生工程学家` 在 20–25 年抢出反重力工程。
+利用 `包容并蓄` 开局同时启用 `巨型城市建筑师`+ `行星塑造师`+ `罐中之体`三开协同。`罐中之体` 将农/矿/电岗位 `100%` 自动化且维护 `-25%`，全部有机人口直接进驻城市、科研与工匠/商贩岗；`行星塑造师` [清理障碍](<#清理障碍>)加速 `+25%`，**转理想城前务必先清完目标星球全部天然障碍**消除保留障碍惩罚；借 `巨型城市建筑师` 永久备选 `tech_housing_2`（[反重力工程](<#反重力工程>)）＋ `天生工程学家` 在 20–25 年抢出反重力工程。
 
 #### 中期（25–75 年）
 
 AP 2 点出 `理想城计划`（`巨型城市建筑师` 将前置降为 `1` 个 AP，且无 `Megacorp` 亦可通过 `is_megacity_architects_empire = yes` 点选），对首都及 1–2 颗大球填满全星区划槽位后开启 `城市扩张框架`（`decision_urban_expansion_frame`，`500` 合金 + `100` 影响力，耗时 `480` 天）与半价工期的 `理想城计划`（`decision_arcology_project` 完整定义位于 ，`942-948` 行令耗时 `3600 → 1800` 天），**30–40 年首批理想城落地**！
 
-**`城市扩张框架` 真实机制（`forceofwill_l_simp_chinese.yml:279`）**：开启框架后第 `979` 行**仍要求填满全星区划槽位（`free_district_slots < 1`）**，其免去的是“全部区划必须为城市区划（`num_districts farming/mining/generator < 1`）”的前置限制，允许保留乡村/自动化采集区划直接转理想城。每座城市或理想城区划额外提供 `100` **`车间监理`**（`production_overseer`，、：产 `+2` 工程、`-1` 消费品、`+200` 舒适度、`+2%` 自动化效率），配合 `开源思想` `知识交流` 实现科研与合金同步起飞。
+**`城市扩张框架` 真实机制（`forceofwill_l_simp_chinese.yml:279`）**：开启框架后第 `979` 行**仍要求填满全星区划槽位（`free_district_slots < 1`）**，其免去的是“全部区划必须为[城市区划](<#城市区划>)（`num_districts farming/mining/generator < 1`）”的前置限制，允许保留乡村/自动化采集区划直接转理想城。每座城市或理想城区划额外提供 `100` **`车间监理`**（`production_overseer`，、：产 `+2` 工程、`-1` 消费品、`+200` 舒适度、`+2%` 自动化效率），配合 `开源思想` `知识交流` 实现科研与合金同步起飞。
 
-**《星海殿堂》与 `-90%` 行星飞升补正**：`巨型城市建筑师` 施加 `planetary_ascension_cost_mult = +0.25` 惩罚，可用 `和谐` 传统（`-10%`）+ 巨型艺术装置（`-20%`）+ 圣约/联邦压回并贴近 `-90%` 上限；T2 社会学 `tech_galactic_halls` 解锁奇观巨构《星海殿堂》（`galactic_halls_0_*`，`2500` 合金 + `5000` 凝聚 + `500` 影响，`1800` 天建成），赋予所在星球 `+1500` 舒适度、`+50%` 执政思潮吸引与 `+25%` 行星飞升效果（点出双 `tech_ideology_projection_1/2` 后升至 **`+37.5%`**），且每 **`5` 年（`1800` 天）** 可迁址一次。
+**《[星海殿堂](<#星海殿堂>)》与 `-90%` 行星飞升补正**：`巨型城市建筑师` 施加 `planetary_ascension_cost_mult = +0.25` 惩罚，可用 `和谐` 传统（`-10%`）+ 巨型艺术装置（`-20%`）+ 圣约/联邦压回并贴近 `-90%` 上限；T2 社会学 `tech_galactic_halls` 解锁奇观巨构《[星海殿堂](<#星海殿堂>)》（`galactic_halls_0_*`，`2500` 合金 + `5000` 凝聚 + `500` 影响，`1800` 天建成），赋予所在星球 `+1500` 舒适度、`+50%` 执政思潮吸引与 `+25%` 行星飞升效果（点出双 `tech_ideology_projection_1/2` 后升至 **`+37.5%`**），且每 **`5` 年（`1800` 天）** 可迁址一次。
 
 #### 后期（75 年后）
 
-AP 3 走 `义体` 传统并转型高政 **`超频寡头制`（`auth_cyber_oligarchic_individualist`）**，保留 `罐中之体` 自动化与 `车间监理` 红利。T5 `tech_mega_engineering`（《[巨型结构](<#07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴>)工程》）到手后，先建成或修复一座完整多阶段常规巨构（如 `科技枢纽`、`战略协调中心` 或 `巨型艺术装置`）点亮 `has_built_or_repaired_megastructure`，随即在 AP 4–5 点出 `建筑大师` + `星河奇迹` 无缝接轨 `环世界` 与 `戴森球`/`物质解压器`；AP 7 点出 `意志之力`（稳健停 Lv4 拿第 4 信条槽，若已准备决战失落帝国或走 `宇宙创生` 亦可相应调整）。
+AP 3 走 `义体` 传统并转型高政 **`超频寡头制`（`auth_cyber_oligarchic_individualist`）**，保留 `罐中之体` 自动化与 `车间监理` 红利。T5 `tech_mega_engineering`（《[巨型结构工程](<#巨型结构工程>)》）到手后，先建成或修复一座完整多阶段常规巨构（如 `科技枢纽`、`战略协调中心` 或 `巨型艺术装置`）点亮 `has_built_or_repaired_megastructure`，随即在 AP 4–5 点出 `建筑大师` + `星河奇迹` 无缝接轨 `环世界` 与 `戴森球`/`物质解压器`；AP 7 点出 `意志之力`（稳健停 Lv4 拿第 4 信条槽，若已准备决战失落帝国或走 `宇宙创生` 亦可相应调整）。
 
 #### 适用前提、短板与避坑
 
-- **适用前提**：**必备 `Cosmic Storms`**（`civic_environmental_architects` 硬依赖，不可用 《生物创世纪》 替代）、`意志之力`、`虚境之影`（`罐中之体`）、`The Machine Age`（`超频寡头制`）、《乌托邦》（`星河奇迹`）、`Megacorp`（`物质解压器`等，注：`ap_arcology_project` 在有 `巨型城市建筑师` 时不强制 `Megacorp`）。
+- **适用前提**：**必备 `Cosmic Storms`**（`civic_environmental_architects` 硬依赖，不可用 《[生物创世纪](<#生物创世纪>)》 替代）、`意志之力`、`虚境之影`（`罐中之体`）、`The Machine Age`（`超频寡头制`）、《[乌托邦](<#乌托邦>)》（`星河奇迹`）、`Megacorp`（`物质解压器`等，注：`ap_arcology_project` 在有 `巨型城市建筑师` 时不强制 `Megacorp`）。
 - **核心短板与避坑**：
   - **物种大类四选一死线**：非`水生类`/`死灵类`/`毒物类`/`嗜热者`无法携带 `罐中之体`，且 `封罐`（`trait_tankbound`）禁配 `纤弱`（`trait_weak`）、`空心骨骼`（`trait_hollow_bones`）与 `光适应`（`trait_photoadaptive`）；`行星塑造师` 禁用 `遗落之地`/`后启示录`/`虚空居者`/`破碎之环`/`石质`/`机械` 起源。
   - **严禁误走 `合成` 传统**：`civic_tankbound` 在  绑定 `has_tradition = tr_synthetics_adopt` 才允许移除，走 `义体`（`tradition_cybernetics`）才可完整保留全套自动化与 `车间监理` 红利。

@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 物种特质 / 领袖特质
+entity-category: 物种特质
+entity-en: Scholar
+entity-ids: subclass_scientist_scholar
+entity-summary: 星系充满了未知的谜团，而前沿学者正是来揭开它们神秘面纱的人。这些富有探险精神的研究者专精于发掘遗址、调查异常现象以及其他的秘密。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
+title: 前沿学者
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]

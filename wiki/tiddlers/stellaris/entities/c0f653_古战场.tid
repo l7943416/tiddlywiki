@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 行星地貌 / 异常现象
+entity-category: 行星地貌
+entity-en: Ancient Battlefield
+entity-ids: d_ancient_battlefield, UNIQUE_SYSTEM_BATTLE_CAT
+entity-summary: 此行星上曾经存在过某种文明，但是被外来的异星势力摧毁了。这个遍布残骸的古代战场诉说着他们绝望的挣扎。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星地貌 Stellaris v4.6.1 agent-inbox
+title: 古战场
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]

@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 星球建筑
+entity-en: Master Archive
+entity-ids: building_master_archive
+entity-summary: 这个储存库容纳着自数个星系纪元积累下的知识，然而用于操作它的奥术检索系统已经失传。仅是从中提取出的只言片语也是无价的。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
+title: 主档案库
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]

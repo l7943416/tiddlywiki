@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Bio-Plasma Thrower
+entity-ids: BIO_PLASMA_THROWER, BIO_PLASMA_1, BIO_PLASMA_THROWER_SMALL, BIO_PLASMA_THROWER_MEDIUM, BIO_PLASMA_THROWER_LARGE, BIO_PLASMA_THROWER_EXTRA_LARGE
+entity-summary: 这种基因修饰刺激了能产生等离子体的腺体和桶状突起的生长，可以将等离子体投射到很远的地方。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 生物等离子喷射炮
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

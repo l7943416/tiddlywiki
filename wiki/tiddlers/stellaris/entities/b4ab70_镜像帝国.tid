@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: AI 性格
+entity-en: Mirror Empire
+entity-ids: mirrored_empire_spiritualist, mirrored_empire_xenophobe, mirrored_empire_default
+entity-summary: 我们在一个星界裂隙的另一端遭遇了该帝国。它是我们自己国家的异次元版本，也是我们可能遭遇未来所敲响的警钟。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 [[词条/AI 性格]] Stellaris v4.6.1 agent-inbox
+title: 镜像帝国
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]

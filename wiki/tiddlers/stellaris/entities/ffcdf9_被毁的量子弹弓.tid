@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 巨型结构 / 巨型结构阶段
+entity-category: 巨型结构
+entity-en: Ruined Quantum Catapult
+entity-ids: quantum_catapult_ruined_slingshot, quantum_catapult_ruined, quantum_catapult_permanently_ruined
+entity-summary: 这个大型透镜阵列是用于聚合其围绕的恒星的能量。这样一股强大的能源足以投射舰船穿过星际空间——要是这个阵列校准准确的话；但是很显然这个透镜阵列现在需要修理。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
+title: 被毁的量子弹弓
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

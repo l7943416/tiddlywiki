@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-category: 行星地貌
+entity-en: Zro
+entity-ids: d_zro_deposit_4, d_zro_deposit_5
+entity-summary: 泽珞尘埃放射出一股强大的灵能存在。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星地貌 Stellaris v4.6.1 agent-inbox
+title: 泽珞
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[04.03 · 军事征服、天灾与野望路线实战构筑指南]]
+* [[06.1 · 全 124 处考古遗址名称、分歧与奖励图鉴]]
+* [[10 · 底层演算法与全数值公式手册]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

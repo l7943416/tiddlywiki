@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 飞升天赋 / 星球决议
+entity-category: 飞升天赋
+entity-en: Arcology Project
+entity-ids: ap_arcology_project, decision_arcology_project
+entity-summary: 无边无际的理想城覆盖了行星上的每一个角落，形成一个环球都会，一个普世之城。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
+title: 理想城计划
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

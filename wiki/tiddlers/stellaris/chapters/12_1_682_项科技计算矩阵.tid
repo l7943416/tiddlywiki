@@ -1,6 +1,6 @@
 caption: 12.1 · 682 项科技计算矩阵
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 12_全实体数值计算明细_科技陆战与AI性格参数_v4.6.1.md
 stellaris-anchor: 12_tech_matrix
 stellaris-kind: chapter
@@ -22,773 +22,773 @@ type: text/markdown
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 裂变能源（tech_fission_power） | 粒子物理/T0/初始 | 费0｜权0 | 无 | 解锁:组件：裂变代谢、组件：裂变反应堆 |
-| 主动反制（tech_pd_tracking_1） | 计算技术/T0/初始 | 费0｜权0 | 无 | 解锁:组件：哨卫拍炮、组件：哨兵点防御、组件：哨卫啐炮 |
-| 高能电容器（tech_power_plant_1） | 力场操控/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：发电园区、建筑：传导工程复合体、区划：发电区划、区划：地热发电厂、区划：反应堆区划等7项 |
-| 反应堆增压器（tech_reactor_boosters_1） | 粒子物理/T0/初始 | 费0｜权0 | tech_fission_power | 解锁:组件：反应堆增压器 |
-| 偏射盾（tech_shields_1） | 力场操控/T0/初始 | 费0｜权0 | 无 | 解锁:组件：小型偏射肌体、组件：中型偏射肌体、组件：大型偏射肌体、组件：小型偏射盾、组件：中型偏射盾等7项 |
-| 太空探索（tech_space_exploration） | 计算技术/T0/初始 | 费0｜权0 | 无 | 科研船自动调查；自动科研科技｜解锁:舰船：探险船、舰船：科研船 |
-| 科学方法（tech_basic_science_lab_1） | 计算技术/T0/初始 | 费500｜权0 | 无 | 解锁:建筑：研究实验室、建筑：实验研究所、区划：热工论坛、区划：研究区划、区划：研究区段 |
-| 红激光发射器（tech_lasers_1） | 粒子物理/T0/初始 | 费500｜权0 | 无 | 解锁:组件：小型红光投射器、组件：中型红光投射器、组件：大型红光投射器、组件：小型红激光、组件：中型红激光等7项 |
-| 亚空间引擎（tech_subspace_drive） | 粒子物理/T0/初始/稀有 | 费500｜权0 | 无 | 跃迁航行｜解锁:组件：亚空间引擎 |
-| 超空间移动（tech_hyper_drive_1） | 粒子物理/T0/初始 | 费750｜权0 | 无 | 解锁:组件：生物超空间场 I、组件：超空间引擎 I |
-| 宇宙天气模型（tech_storm_prediction_1） | 计算技术/T1/常规 | 费0｜权90 | tech_industrial_storm_protection | 无额外修正 |
-| 管理型人工智能（tech_administrative_ai） | 计算技术/T1/常规 | 费1000｜权100 | tech_basic_science_lab_1 | 研究人员的维护费 +5% |
-| 力场调制（tech_power_plant_2） | 力场操控/T1/常规 | 费1000｜权100 | tech_power_plant_1 | 技工产出的能量币 +5%｜解锁:建筑：变继电综合体 |
-| 零重力实验室（tech_space_science_1） | 计算技术/T1/常规 | 费1000｜权100 | tech_space_construction | 研究站产出的资源 +10% |
-| 自动探索协议（tech_automated_exploration） | 计算技术/T1/常规 | 费1250｜权95 | 无 | 无额外修正 |
-| 量子骇客（tech_decryption_1） | 计算技术/T1/常规 | 费1250｜权90 | tech_colonial_bureaucracy | 解锁:法令：谍报局、法令：观测本能、法令：隐秘分析算法 |
-| 量子防火墙（tech_encryption_1） | 计算技术/T1/常规 | 费1250｜权90 | tech_colonial_bureaucracy | 无额外修正 |
-| 聚变能源（tech_fusion_power） | 粒子物理/T1/常规 | 费1250｜权95 | tech_fission_power | 解锁:组件：聚变代谢、组件：聚变反应堆 |
-| 蓝激光发射器（tech_lasers_2） | 粒子物理/T1/常规 | 费1250｜权95 | tech_lasers_1 | 解锁:组件：小型蓝光投射器、组件：中型蓝光投射器、组件：大型蓝光投射器、组件：小型蓝激光、组件：中型蓝激光等7项 |
-| 辅助火控（tech_auxiliary_fire_control） | 计算技术/T1/常规 | 费1500｜权90 | tech_combat_computers_1 | 解锁:组件：辅助火控、组件：人工火控直觉 |
-| 外星材料实验室（tech_basic_science_lab_2） | 计算技术/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：研究大楼、建筑：科研补给站、建筑：数据驱动理论研究所、建筑：异星科研包络、建筑：实验复合体 |
-| 特种作战计算机（tech_combat_computers_1） | 计算技术/T1/常规 | 费1500｜权90 | tech_administrative_ai | 解锁:组件：神经植入体（蜂拥）、组件：神经植入体（攻城）、组件：神经植入体（哨戒）、组件：神经植入体（线列）、组件：神经植入体（炮击）等24项 |
-| 自动化殖民船（tech_cryostasis_1） | 计算技术/T1/常规 | 费1500｜权90 | tech_administrative_ai + tech_colonization_1 | 无额外修正 |
-| 量子计算（tech_physics_1） | 力场操控/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：场动力学中心 |
-| 全球能源管理（tech_power_hub_1） | 力场操控/T1/常规 | 费1500｜权90 | tech_power_plant_2 | 解锁:建筑：输电网络、建筑：叶绿体透镜阵列、法令：电量补贴 |
-| 改良反应堆增压器（tech_reactor_boosters_2） | 粒子物理/T1/常规 | 费1500｜权90 | tech_fusion_power + tech_reactor_boosters_1 | 解锁:组件：改良反应堆增压器 |
-| 改良偏射盾（tech_shields_2） | 力场操控/T1/常规 | 费1500｜权90 | tech_shields_1 | 解锁:组件：小型改良偏射肌体、组件：中型改良偏射肌体、组件：大型改良偏射肌体、组件：小型改良偏射盾、组件：中型改良偏射盾等7项 |
-| 微型遏制力场（tech_space_science_2） | 计算技术/T1/常规 | 费1500｜权90 | tech_space_science_1 | 研究站产出的资源 +10% |
-| 先进反应堆增压器（tech_reactor_boosters_3） | 粒子物理/T1/常规 | 费6000｜权50 | tech_antimatter_power + tech_reactor_boosters_2 | 解锁:组件：先进反应堆增压器 |
-| 风暴操控（tech_storm_manipulation） | 力场操控/T2/常规 | 费0｜权75 | tech_industrial_storm_protection | 解锁:建筑：风暴吸引中心、建筑：风暴驱斥中心、法令：风暴吸引场、法令：风暴驱斥场 |
-| 策展人考古实验室（tech_archeology_lab） | 计算技术/T2/稀有 | 费2000｜权85 | 无 | 无额外修正 |
-| 星界采收（tech_astral_harvesting） | 粒子物理/T2/常规 | 费2000｜权85 | 无 | 星界行动 |
-| 战斗计算机生物整合（tech_combat_computers_bio_integration） | 计算技术/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 解锁:组件：神经芯片（蜂拥）、组件：先进神经芯片（蜂拥）、组件：智性神经芯片（蜂拥）、组件：自律神经芯片（蜂拥）、组件：预知接口（蜂拥）等30项 |
-| 市场分析算法（tech_consumer_good_refinement_1） | 计算技术/T2/常规 | 费2000｜权85 | tech_luxuries_1 + tech_administrative_ai | 工匠产出的资源 +5% |
-| 策展人探索实验室（tech_curator_lab） | 计算技术/T2/稀有 | 费2000｜权85 | 无 | 无额外修正 |
-| 超光速抑制（tech_ftl_inhibitor） | 粒子物理/T2/常规 | 费2000｜权85 | tech_hyper_drive_1 | 行星超光速抑制器｜解锁:组件：超光速抑制器 |
-| 微型奇点强化（tech_gravity_snare_capacity_1） | 力场操控/T2/常规 | 费2000｜权85 | tech_gravity_wells | 无额外修正 |
-| 重力陷阱（tech_gravity_wells） | 力场操控/T2/常规 | 费2000｜权85 | 无 | 重力陷阱 |
-| 超光速生物整合（tech_hyper_drive_bio_integration） | 粒子物理/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 解锁:组件：刻印破点记忆、组件：滑流感知视界、组件：异次元内耳、组件：心灵强化生物驱动器 |
-| 紫外激光发射器（tech_lasers_3） | 粒子物理/T2/常规 | 费2000｜权85 | tech_lasers_2 | 解锁:组件：小型紫外光投射器、组件：中型紫外光投射器、组件：大型紫外光投射器、组件：小型紫外激光、组件：中型紫外激光等7项 |
+| [裂变能源](<#裂变能源>)（tech_fission_power） | 粒子物理/T0/初始 | 费0｜权0 | 无 | 解锁:组件：[裂变代谢](<#裂变代谢>)、组件：[裂变反应堆](<#裂变反应堆>) |
+| [主动反制](<#主动反制>)（tech_pd_tracking_1） | 计算技术/T0/初始 | 费0｜权0 | 无 | 解锁:组件：[哨卫拍炮](<#哨卫拍炮>)、组件：[哨兵点防御](<#哨兵点防御>)、组件：[哨卫啐炮](<#哨卫啐炮>) |
+| [高能电容器](<#高能电容器>)（tech_power_plant_1） | 力场操控/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[发电园区](<#发电园区>)、建筑：[传导工程复合体](<#传导工程复合体>)、区划：[发电区划](<#发电区划>)、区划：[地热发电厂](<#地热发电厂>)、区划：反应堆区划等7项 |
+| [反应堆增压器](<#反应堆增压器>)（tech_reactor_boosters_1） | 粒子物理/T0/初始 | 费0｜权0 | tech_fission_power | 解锁:组件：[反应堆增压器](<#反应堆增压器>) |
+| [偏射盾](<#偏射盾>)（tech_shields_1） | 力场操控/T0/初始 | 费0｜权0 | 无 | 解锁:组件：[小型偏射肌体](<#小型偏射肌体>)、组件：[中型偏射肌体](<#中型偏射肌体>)、组件：[大型偏射肌体](<#大型偏射肌体>)、组件：[小型偏射盾](<#小型偏射盾>)、组件：中型偏射盾等7项 |
+| [太空探索](<#太空探索>)（tech_space_exploration） | 计算技术/T0/初始 | 费0｜权0 | 无 | 科研船自动调查；自动科研科技｜解锁:舰船：[探险船](<#探险船>)、舰船：[科研船](<#科研船>) |
+| [科学方法](<#科学方法>)（tech_basic_science_lab_1） | 计算技术/T0/初始 | 费500｜权0 | 无 | 解锁:建筑：[研究实验室](<#研究实验室>)、建筑：[实验研究所](<#实验研究所>)、区划：[热工论坛](<#热工论坛>)、区划：[研究区划](<#研究区划>)、区划：[研究区段](<#研究区段>) |
+| [红激光发射器](<#红激光发射器>)（tech_lasers_1） | 粒子物理/T0/初始 | 费500｜权0 | 无 | 解锁:组件：[小型红光投射器](<#小型红光投射器>)、组件：[中型红光投射器](<#中型红光投射器>)、组件：[大型红光投射器](<#大型红光投射器>)、组件：[小型红激光](<#小型红激光>)、组件：中型红激光等7项 |
+| [亚空间引擎](<#亚空间引擎>)（tech_subspace_drive） | 粒子物理/T0/初始/稀有 | 费500｜权0 | 无 | 跃迁航行｜解锁:组件：[亚空间引擎](<#亚空间引擎>) |
+| [超空间移动](<#超空间移动>)（tech_hyper_drive_1） | 粒子物理/T0/初始 | 费750｜权0 | 无 | 解锁:组件：生物超空间场 I、组件：超空间引擎 I |
+| [宇宙天气模型](<#宇宙天气模型>)（tech_storm_prediction_1） | 计算技术/T1/常规 | 费0｜权90 | tech_industrial_storm_protection | 无额外修正 |
+| [管理型人工智能](<#管理型人工智能>)（tech_administrative_ai） | 计算技术/T1/常规 | 费1000｜权100 | tech_basic_science_lab_1 | 研究人员的维护费 +5% |
+| [力场调制](<#力场调制>)（tech_power_plant_2） | 力场操控/T1/常规 | 费1000｜权100 | tech_power_plant_1 | 技工产出的能量币 +5%｜解锁:建筑：[变继电综合体](<#变继电综合体>) |
+| [零重力实验室](<#零重力实验室>)（tech_space_science_1） | 计算技术/T1/常规 | 费1000｜权100 | tech_space_construction | 研究站产出的资源 +10% |
+| [自动探索协议](<#自动探索协议>)（tech_automated_exploration） | 计算技术/T1/常规 | 费1250｜权95 | 无 | 无额外修正 |
+| [量子骇客](<#量子骇客>)（tech_decryption_1） | 计算技术/T1/常规 | 费1250｜权90 | tech_colonial_bureaucracy | 解锁:法令：[谍报局](<#谍报局>)、法令：[观测本能](<#观测本能>)、法令：[隐秘分析算法](<#隐秘分析算法>) |
+| [量子防火墙](<#量子防火墙>)（tech_encryption_1） | 计算技术/T1/常规 | 费1250｜权90 | tech_colonial_bureaucracy | 无额外修正 |
+| [聚变能源](<#聚变能源>)（tech_fusion_power） | 粒子物理/T1/常规 | 费1250｜权95 | tech_fission_power | 解锁:组件：[聚变代谢](<#聚变代谢>)、组件：[聚变反应堆](<#聚变反应堆>) |
+| [蓝激光发射器](<#蓝激光发射器>)（tech_lasers_2） | 粒子物理/T1/常规 | 费1250｜权95 | tech_lasers_1 | 解锁:组件：[小型蓝光投射器](<#小型蓝光投射器>)、组件：[中型蓝光投射器](<#中型蓝光投射器>)、组件：[大型蓝光投射器](<#大型蓝光投射器>)、组件：[小型蓝激光](<#小型蓝激光>)、组件：中型蓝激光等7项 |
+| [辅助火控](<#辅助火控>)（tech_auxiliary_fire_control） | 计算技术/T1/常规 | 费1500｜权90 | tech_combat_computers_1 | 解锁:组件：[辅助火控](<#辅助火控>)、组件：[人工火控直觉](<#人工火控直觉>) |
+| [外星材料实验室](<#外星材料实验室>)（tech_basic_science_lab_2） | 计算技术/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：[研究大楼](<#研究大楼>)、建筑：[科研补给站](<#科研补给站>)、建筑：[数据驱动理论研究所](<#数据驱动理论研究所>)、建筑：[异星科研包络](<#异星科研包络>)、建筑：[实验复合体](<#实验复合体>) |
+| [特种作战计算机](<#特种作战计算机>)（tech_combat_computers_1） | 计算技术/T1/常规 | 费1500｜权90 | tech_administrative_ai | 解锁:组件：[神经植入体](<#神经植入体>)（蜂拥）、组件：[神经植入体](<#神经植入体>)（攻城）、组件：[神经植入体](<#神经植入体>)（哨戒）、组件：[神经植入体](<#神经植入体>)（线列）、组件：[神经植入体](<#神经植入体>)（炮击）等24项 |
+| [自动化殖民船](<#自动化殖民船>)（tech_cryostasis_1） | 计算技术/T1/常规 | 费1500｜权90 | tech_administrative_ai + tech_colonization_1 | 无额外修正 |
+| [量子计算](<#量子计算>)（tech_physics_1） | 力场操控/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：[场动力学中心](<#场动力学中心>) |
+| [全球能源管理](<#全球能源管理>)（tech_power_hub_1） | 力场操控/T1/常规 | 费1500｜权90 | tech_power_plant_2 | 解锁:建筑：[输电网络](<#输电网络>)、建筑：[叶绿体透镜阵列](<#叶绿体透镜阵列>)、法令：[电量补贴](<#电量补贴>) |
+| [改良反应堆增压器](<#改良反应堆增压器>)（tech_reactor_boosters_2） | 粒子物理/T1/常规 | 费1500｜权90 | tech_fusion_power + tech_reactor_boosters_1 | 解锁:组件：[改良反应堆增压器](<#改良反应堆增压器>) |
+| [改良偏射盾](<#改良偏射盾>)（tech_shields_2） | 力场操控/T1/常规 | 费1500｜权90 | tech_shields_1 | 解锁:组件：[小型改良偏射肌体](<#小型改良偏射肌体>)、组件：[中型改良偏射肌体](<#中型改良偏射肌体>)、组件：[大型改良偏射肌体](<#大型改良偏射肌体>)、组件：[小型改良偏射盾](<#小型改良偏射盾>)、组件：中型改良偏射盾等7项 |
+| [微型遏制力场](<#微型遏制力场>)（tech_space_science_2） | 计算技术/T1/常规 | 费1500｜权90 | tech_space_science_1 | 研究站产出的资源 +10% |
+| [先进反应堆增压器](<#先进反应堆增压器>)（tech_reactor_boosters_3） | 粒子物理/T1/常规 | 费6000｜权50 | tech_antimatter_power + tech_reactor_boosters_2 | 解锁:组件：[先进反应堆增压器](<#先进反应堆增压器>) |
+| [风暴操控](<#风暴操控>)（tech_storm_manipulation） | 力场操控/T2/常规 | 费0｜权75 | tech_industrial_storm_protection | 解锁:建筑：[风暴吸引中心](<#风暴吸引中心>)、建筑：[风暴驱斥中心](<#风暴驱斥中心>)、法令：[风暴吸引场](<#风暴吸引场>)、法令：[风暴驱斥场](<#风暴驱斥场>) |
+| [策展人考古实验室](<#策展人考古实验室>)（tech_archeology_lab） | 计算技术/T2/稀有 | 费2000｜权85 | 无 | 无额外修正 |
+| [星界采收](<#星界采收>)（tech_astral_harvesting） | 粒子物理/T2/常规 | 费2000｜权85 | 无 | 星界行动 |
+| [战斗计算机生物整合](<#战斗计算机生物整合>)（tech_combat_computers_bio_integration） | 计算技术/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 解锁:组件：[神经芯片](<#神经芯片>)（蜂拥）、组件：先进神经芯片（蜂拥）、组件：智性神经芯片（蜂拥）、组件：自律神经芯片（蜂拥）、组件：[预知接口](<#预知接口>)（蜂拥）等30项 |
+| [市场分析算法](<#市场分析算法>)（tech_consumer_good_refinement_1） | 计算技术/T2/常规 | 费2000｜权85 | tech_luxuries_1 + tech_administrative_ai | 工匠产出的资源 +5% |
+| [策展人探索实验室](<#策展人探索实验室>)（tech_curator_lab） | 计算技术/T2/稀有 | 费2000｜权85 | 无 | 无额外修正 |
+| [超光速抑制](<#超光速抑制>)（tech_ftl_inhibitor） | 粒子物理/T2/常规 | 费2000｜权85 | tech_hyper_drive_1 | 行星超光速抑制器｜解锁:组件：[超光速抑制器](<#超光速抑制器>) |
+| [微型奇点强化](<#微型奇点强化>)（tech_gravity_snare_capacity_1） | 力场操控/T2/常规 | 费2000｜权85 | tech_gravity_wells | 无额外修正 |
+| [重力陷阱](<#重力陷阱>)（tech_gravity_wells） | 力场操控/T2/常规 | 费2000｜权85 | 无 | [重力陷阱](<#重力陷阱>) |
+| [超光速生物整合](<#超光速生物整合>)（tech_hyper_drive_bio_integration） | 粒子物理/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 解锁:组件：[刻印破点记忆](<#刻印破点记忆>)、组件：[滑流感知视界](<#滑流感知视界>)、组件：[异次元内耳](<#异次元内耳>)、组件：[心灵强化生物驱动器](<#心灵强化生物驱动器>) |
+| [紫外激光发射器](<#紫外激光发射器>)（tech_lasers_3） | 粒子物理/T2/常规 | 费2000｜权85 | tech_lasers_2 | 解锁:组件：[小型紫外光投射器](<#小型紫外光投射器>)、组件：[中型紫外光投射器](<#中型紫外光投射器>)、组件：[大型紫外光投射器](<#大型紫外光投射器>)、组件：[小型紫外激光](<#小型紫外激光>)、组件：中型紫外激光等7项 |
 
 #### 物理学（Physics）科技数值表（续表 2：第 41–80 项／共 167 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 微粒稳定化（tech_mine_volatile_motes） | 粒子物理/T2/常规 | 费2000｜权85 | tech_space_construction | 解锁:建筑：微粒捕获阱、法令：易爆微粒式土地清理、法令：爆破性网格复原、法令：高爆弹药、法令：高爆炸药等6项 |
-| 先进轨道机动（tech_orbital_maneuvers） | 计算技术/T2/常规 | 费2000｜权0 | 无 | 无额外修正 |
-| 量子能态（tech_power_plant_3） | 力场操控/T2/常规 | 费2000｜权85 | tech_power_plant_2 | 技工产出的能量币 +5%｜解锁:建筑：等离子约束阵列 |
-| 重力传感器（tech_sensors_2） | 计算技术/T2/常规 | 费2000｜权85 | 无 | 解锁:组件：重力传感器、组件：重力调制感知器官、组件：重力感受器 |
-| 传感器生物整合（tech_sensors_bio_integration） | 计算技术/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 解锁:组件：重力调制感知器官、组件：子空间监测感知器官、组件：光子接收感知器官 |
-| 量子探测器（tech_space_science_3） | 计算技术/T2/常规 | 费2000｜权85 | tech_space_science_2 | 研究站产出的资源 +10% |
-| 易爆材料生产厂（tech_volatile_motes） | 粒子物理/T2/常规 | 费2000｜权85 | tech_basic_industry | 解锁:建筑：化学厂、建筑：化学消化器、法令：易爆微粒式土地清理、法令：爆破性网格复原、法令：高爆弹药等7项 |
-| 冷核聚变能源（tech_cold_fusion_power） | 粒子物理/T2/常规 | 费2500｜权75 | tech_fusion_power | 解锁:组件：冷核聚变代谢、组件：冷核聚变反应堆 |
-| 模拟社会工程（tech_decryption_2） | 计算技术/T2/常规 | 费2500｜权70 | tech_decryption_1 | 无额外修正 |
-| 裂解炮（tech_disruptors_1） | 粒子物理/T2/常规 | 费2500｜权75 | tech_lasers_2 | 解锁:组件：分子裂解炮、组件：小型裂解炮、组件：中型裂解炮 |
-| 同时崩塌存储（tech_encryption_2） | 计算技术/T2/常规 | 费2500｜权70 | tech_encryption_1 | 无额外修正 |
-| 超空间航道突破点（tech_hyper_drive_2） | 粒子物理/T2/常规 | 费2500｜权75 | tech_hyper_drive_1 | 解锁:组件：生物超空间场 II、组件：超空间引擎 II、组件：刻印破点记忆 |
-| 采矿无人机激光（tech_mining_drone_weapon_1） | 粒子物理/T2/常规 | 费2500｜权0 | 无 | 解锁:组件：小型采矿光投射器、组件：中型采矿光投射器、组件：小型切割激光、组件：中型切割激光、组件：锐眼激光 |
-| 等离子发射器（tech_plasma_1） | 粒子物理/T2/常规 | 费2500｜权75 | tech_lasers_2 | 解锁:组件：小型生物等离子喷射炮、组件：中型生物等离子喷射炮、组件：大型生物等离子喷射炮、组件：小型等离子发射器、组件：中型等离子发射器等7项 |
-| 自我演化逻辑（tech_self_aware_logic） | 计算技术/T2/常规 | 费2500｜权75 | tech_administrative_ai | 无额外修正 |
-| 先进探测算法（tech_assisted_detection） | 计算技术/T2/稀有 | 费3000｜权70 | tech_detection_array | 协助隐形探测 |
-| 大气轨道力学（tech_atmospheric_orbital_mechanics） | 计算技术/T2/常规 | 费3000｜权0 | 无 | 开采站产出的资源 +5%；研究站产出的资源 +5%；空间站维护费 -50% |
-| 基础隐形场（tech_cloaking_1） | 力场操控/T2/稀有 | 费3000｜权70 | tech_shields_2 | 主动侦察｜解锁:法令：黑曜石之纱、组件：基础隐形场发生器 |
-| 探测阵列（tech_detection_array） | 计算技术/T2/稀有 | 费3000｜权70 | tech_sensors_2 | 无额外修正 |
-| 戴森云（tech_dyson_swarm） | 计算技术/T2/稀有 | 费3000｜权0 | 无 | 戴森云上限 +3｜解锁:巨构：戴森云：阵列、巨构：戴森云：星座、巨构：戴森云 |
-| 试验性超空间导航（tech_experimental_subspace_navigation） | 力场操控/T2/稀有 | 费3000｜权75 | tech_sensors_2 | 试验性亚空间导航 |
-| 超空间中继器（tech_hyper_relays） | 粒子物理/T2/稀有 | 费3000｜权70 | tech_hyper_drive_2 | 超空间中继器建设｜解锁:法令：中继器联网 |
-| 新数字（tech_new_numbers） | 计算技术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
-| 互联支援系统（tech_pd_tracking_2） | 计算技术/T2/常规 | 费3000｜权70 | tech_pd_tracking_1 | 解锁:组件：屏障拍炮、组件：屏障点防御、组件：屏障啐炮 |
-| 统一场理论（tech_physics_2） | 力场操控/T2/常规 | 费3000｜权70 | tech_physics_1 | 解锁:建筑：量子关联学辅楼 |
-| 行星电力网（tech_power_hub_2） | 力场操控/T2/常规 | 费3000｜权70 | tech_power_hub_1 + tech_colonial_centralization | 解锁:建筑：能源中枢、建筑：叶绿包囊 |
-| 护盾硬化（tech_shield_hardeners_1） | 力场操控/T2/常规 | 费3000｜权70 | tech_shield_rechargers_1 + tech_exotic_gases | 解锁:组件：护盾硬化器、组件：能量场增强器 |
-| 护盾电容（tech_shield_rechargers_1） | 力场操控/T2/常规 | 费3000｜权70 | tech_shields_3 | 解锁:组件：护盾电容 |
-| 护盾（tech_shields_3） | 力场操控/T2/常规 | 费3000｜权70 | tech_shields_2 | 解锁:组件：小型护盾肌体、组件：中型护盾肌体、组件：大型护盾肌体、组件：小型护盾、组件：中型护盾等7项 |
-| 雷云导线（tech_space_cloud_weapon_1） | 粒子物理/T2/稀有 | 费3000｜权0 | 无 | 解锁:组件：天云闪电、组件：雷霆吹息 |
-| 自主运行空间站协议（tech_space_science_4） | 计算技术/T2/常规 | 费3000｜权70 | tech_space_science_3 | 研究站产出的资源 +10% |
-| 三元计算技术（tech_trinary_computing） | 计算技术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
-| 异常传感（tech_unusual_senses） | 粒子物理/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
-| 裂隙探球（tech_rift_sphere） | 力场操控/T2/稀有 | 费5000｜权0 | 无 | 星界裂隙探索 |
-| 先进风暴操控（tech_advanced_storm_manipulation） | 力场操控/T3/稀有 | 费0｜权65 | tech_storm_manipulation | 维持宇宙风暴｜解锁:建筑：先进风暴吸引中心、建筑：先进风暴驱斥中心 |
-| 概率流（tech_storm_prediction_2） | 计算技术/T3/稀有 | 费0｜权50 | tech_storm_prediction_1 | 无额外修正 |
-| 自我意识殖民船（tech_cryostasis_2） | 计算技术/T3/常规 | 费3000｜权70 | tech_self_aware_logic + tech_cryostasis_1 | 无额外修正 |
-| 熵递归（tech_akx_worm_1） | 力场操控/T3/稀有 | 费4000｜权60 | 无 | 无额外修正 |
-| 多维研究（tech_basic_science_lab_3） | 计算技术/T3/常规 | 费4000｜权65 | tech_basic_science_lab_2 + tech_colonial_centralization | 解锁:建筑：高级研究大楼、建筑：高级研究围场、建筑：实验中枢 |
-| 拓展战斗算法（tech_combat_computers_2） | 计算技术/T3/常规 | 费4000｜权65 | tech_combat_computers_1 + tech_self_aware_logic | 解锁:组件：先进神经植入体（蜂拥）、组件：先进神经植入体（攻城）、组件：先进神经植入体（哨戒）、组件：先进神经植入体（线列）、组件：先进神经植入体（炮击）等24项 |
+| [微粒稳定化](<#微粒稳定化>)（tech_mine_volatile_motes） | 粒子物理/T2/常规 | 费2000｜权85 | tech_space_construction | 解锁:建筑：[微粒捕获阱](<#微粒捕获阱>)、法令：[易爆微粒式土地清理](<#易爆微粒式土地清理>)、法令：[爆破性网格复原](<#爆破性网格复原>)、法令：[高爆弹药](<#高爆弹药>)、法令：高爆炸药等6项 |
+| [先进轨道机动](<#先进轨道机动>)（tech_orbital_maneuvers） | 计算技术/T2/常规 | 费2000｜权0 | 无 | 无额外修正 |
+| [量子能态](<#量子能态>)（tech_power_plant_3） | 力场操控/T2/常规 | 费2000｜权85 | tech_power_plant_2 | 技工产出的能量币 +5%｜解锁:建筑：[等离子约束阵列](<#等离子约束阵列>) |
+| [重力传感器](<#重力传感器>)（tech_sensors_2） | 计算技术/T2/常规 | 费2000｜权85 | 无 | 解锁:组件：[重力传感器](<#重力传感器>)、组件：[重力调制感知器官](<#重力调制感知器官>)、组件：[重力感受器](<#重力感受器>) |
+| [传感器生物整合](<#传感器生物整合>)（tech_sensors_bio_integration） | 计算技术/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 解锁:组件：[重力调制感知器官](<#重力调制感知器官>)、组件：[子空间监测感知器官](<#子空间监测感知器官>)、组件：[光子接收感知器官](<#光子接收感知器官>) |
+| [量子探测器](<#量子探测器>)（tech_space_science_3） | 计算技术/T2/常规 | 费2000｜权85 | tech_space_science_2 | 研究站产出的资源 +10% |
+| [易爆材料生产厂](<#易爆材料生产厂>)（tech_volatile_motes） | 粒子物理/T2/常规 | 费2000｜权85 | tech_basic_industry | 解锁:建筑：[化学厂](<#化学厂>)、建筑：[化学消化器](<#化学消化器>)、法令：[易爆微粒式土地清理](<#易爆微粒式土地清理>)、法令：[爆破性网格复原](<#爆破性网格复原>)、法令：高爆弹药等7项 |
+| [冷核聚变能源](<#冷核聚变能源>)（tech_cold_fusion_power） | 粒子物理/T2/常规 | 费2500｜权75 | tech_fusion_power | 解锁:组件：[冷核聚变代谢](<#冷核聚变代谢>)、组件：[冷核聚变反应堆](<#冷核聚变反应堆>) |
+| [模拟社会工程](<#模拟社会工程>)（tech_decryption_2） | 计算技术/T2/常规 | 费2500｜权70 | tech_decryption_1 | 无额外修正 |
+| [裂解炮](<#裂解炮>)（tech_disruptors_1） | 粒子物理/T2/常规 | 费2500｜权75 | tech_lasers_2 | 解锁:组件：[分子裂解炮](<#分子裂解炮>)、组件：[小型裂解炮](<#小型裂解炮>)、组件：[中型裂解炮](<#中型裂解炮>) |
+| [同时崩塌存储](<#同时崩塌存储>)（tech_encryption_2） | 计算技术/T2/常规 | 费2500｜权70 | tech_encryption_1 | 无额外修正 |
+| [超空间航道突破点](<#超空间航道突破点>)（tech_hyper_drive_2） | 粒子物理/T2/常规 | 费2500｜权75 | tech_hyper_drive_1 | 解锁:组件：生物超空间场 II、组件：超空间引擎 II、组件：[刻印破点记忆](<#刻印破点记忆>) |
+| [采矿无人机激光](<#采矿无人机激光>)（tech_mining_drone_weapon_1） | 粒子物理/T2/常规 | 费2500｜权0 | 无 | 解锁:组件：[小型采矿光投射器](<#小型采矿光投射器>)、组件：[中型采矿光投射器](<#中型采矿光投射器>)、组件：[小型切割激光](<#小型切割激光>)、组件：[中型切割激光](<#中型切割激光>)、组件：[锐眼激光](<#锐眼激光>) |
+| [等离子发射器](<#等离子发射器>)（tech_plasma_1） | 粒子物理/T2/常规 | 费2500｜权75 | tech_lasers_2 | 解锁:组件：[小型生物等离子喷射炮](<#小型生物等离子喷射炮>)、组件：[中型生物等离子喷射炮](<#中型生物等离子喷射炮>)、组件：[大型生物等离子喷射炮](<#大型生物等离子喷射炮>)、组件：[小型等离子发射器](<#小型等离子发射器>)、组件：中型等离子发射器等7项 |
+| [自我演化逻辑](<#自我演化逻辑>)（tech_self_aware_logic） | 计算技术/T2/常规 | 费2500｜权75 | tech_administrative_ai | 无额外修正 |
+| [先进探测算法](<#先进探测算法>)（tech_assisted_detection） | 计算技术/T2/稀有 | 费3000｜权70 | tech_detection_array | 协助隐形探测 |
+| [大气轨道力学](<#大气轨道力学>)（tech_atmospheric_orbital_mechanics） | 计算技术/T2/常规 | 费3000｜权0 | 无 | 开采站产出的资源 +5%；研究站产出的资源 +5%；空间站维护费 -50% |
+| [基础隐形场](<#基础隐形场>)（tech_cloaking_1） | 力场操控/T2/稀有 | 费3000｜权70 | tech_shields_2 | 主动侦察｜解锁:法令：[黑曜石之纱](<#黑曜石之纱>)、组件：[基础隐形场发生器](<#基础隐形场发生器>) |
+| [探测阵列](<#探测阵列>)（tech_detection_array） | 计算技术/T2/稀有 | 费3000｜权70 | tech_sensors_2 | 无额外修正 |
+| [戴森云](<#戴森云>)（tech_dyson_swarm） | 计算技术/T2/稀有 | 费3000｜权0 | 无 | 戴森云上限 +3｜解锁:巨构：[戴森云](<#戴森云>)：阵列、巨构：[戴森云](<#戴森云>)：星座、巨构：[戴森云](<#戴森云>) |
+| [试验性超空间导航](<#试验性超空间导航>)（tech_experimental_subspace_navigation） | 力场操控/T2/稀有 | 费3000｜权75 | tech_sensors_2 | 试验性亚空间导航 |
+| [超空间中继器](<#超空间中继器>)（tech_hyper_relays） | 粒子物理/T2/稀有 | 费3000｜权70 | tech_hyper_drive_2 | 超空间中继器建设｜解锁:法令：[中继器联网](<#中继器联网>) |
+| [新数字](<#新数字>)（tech_new_numbers） | 计算技术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [互联支援系统](<#互联支援系统>)（tech_pd_tracking_2） | 计算技术/T2/常规 | 费3000｜权70 | tech_pd_tracking_1 | 解锁:组件：[屏障拍炮](<#屏障拍炮>)、组件：[屏障点防御](<#屏障点防御>)、组件：[屏障啐炮](<#屏障啐炮>) |
+| [统一场理论](<#统一场理论>)（tech_physics_2） | 力场操控/T2/常规 | 费3000｜权70 | tech_physics_1 | 解锁:建筑：[量子关联学辅楼](<#量子关联学辅楼>) |
+| [行星电力网](<#行星电力网>)（tech_power_hub_2） | 力场操控/T2/常规 | 费3000｜权70 | tech_power_hub_1 + tech_colonial_centralization | 解锁:建筑：[能源中枢](<#能源中枢>)、建筑：[叶绿包囊](<#叶绿包囊>) |
+| [护盾硬化](<#护盾硬化>)（tech_shield_hardeners_1） | 力场操控/T2/常规 | 费3000｜权70 | tech_shield_rechargers_1 + tech_exotic_gases | 解锁:组件：[护盾硬化器](<#护盾硬化器>)、组件：[能量场增强器](<#能量场增强器>) |
+| [护盾电容](<#护盾电容>)（tech_shield_rechargers_1） | 力场操控/T2/常规 | 费3000｜权70 | tech_shields_3 | 解锁:组件：[护盾电容](<#护盾电容>) |
+| [护盾](<#护盾>)（tech_shields_3） | 力场操控/T2/常规 | 费3000｜权70 | tech_shields_2 | 解锁:组件：[小型护盾肌体](<#小型护盾肌体>)、组件：[中型护盾肌体](<#中型护盾肌体>)、组件：[大型护盾肌体](<#大型护盾肌体>)、组件：[小型护盾](<#小型护盾>)、组件：中型护盾等7项 |
+| [雷云导线](<#雷云导线>)（tech_space_cloud_weapon_1） | 粒子物理/T2/稀有 | 费3000｜权0 | 无 | 解锁:组件：[天云闪电](<#天云闪电>)、组件：[雷霆吹息](<#雷霆吹息>) |
+| [自主运行空间站协议](<#自主运行空间站协议>)（tech_space_science_4） | 计算技术/T2/常规 | 费3000｜权70 | tech_space_science_3 | 研究站产出的资源 +10% |
+| [三元计算技术](<#三元计算技术>)（tech_trinary_computing） | 计算技术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [异常传感](<#异常传感>)（tech_unusual_senses） | 粒子物理/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [裂隙探球](<#裂隙探球>)（tech_rift_sphere） | 力场操控/T2/稀有 | 费5000｜权0 | 无 | 星界裂隙探索 |
+| [先进风暴操控](<#先进风暴操控>)（tech_advanced_storm_manipulation） | 力场操控/T3/稀有 | 费0｜权65 | tech_storm_manipulation | 维持宇宙风暴｜解锁:建筑：[先进风暴吸引中心](<#先进风暴吸引中心>)、建筑：[先进风暴驱斥中心](<#先进风暴驱斥中心>) |
+| [概率流](<#概率流>)（tech_storm_prediction_2） | 计算技术/T3/稀有 | 费0｜权50 | tech_storm_prediction_1 | 无额外修正 |
+| [自我意识殖民船](<#自我意识殖民船>)（tech_cryostasis_2） | 计算技术/T3/常规 | 费3000｜权70 | tech_self_aware_logic + tech_cryostasis_1 | 无额外修正 |
+| [熵递归](<#熵递归>)（tech_akx_worm_1） | 力场操控/T3/稀有 | 费4000｜权60 | 无 | 无额外修正 |
+| [多维研究](<#多维研究>)（tech_basic_science_lab_3） | 计算技术/T3/常规 | 费4000｜权65 | tech_basic_science_lab_2 + tech_colonial_centralization | 解锁:建筑：[高级研究大楼](<#高级研究大楼>)、建筑：[高级研究围场](<#高级研究围场>)、建筑：[实验中枢](<#实验中枢>) |
+| [拓展战斗算法](<#拓展战斗算法>)（tech_combat_computers_2） | 计算技术/T3/常规 | 费4000｜权65 | tech_combat_computers_1 + tech_self_aware_logic | 解锁:组件：先进神经植入体（蜂拥）、组件：先进神经植入体（攻城）、组件：先进神经植入体（哨戒）、组件：先进神经植入体（线列）、组件：先进神经植入体（炮击）等24项 |
 
 #### 物理学（Physics）科技数值表（续表 3：第 81–120 项／共 167 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 策展人收容协议（tech_containment_vessel） | 力场操控/T3/稀有 | 费4000｜权0 | tech_gravity_wells | 无额外修正 |
-| 离子裂解炮（tech_disruptors_2） | 粒子物理/T3/常规 | 费4000｜权65 | tech_disruptors_1 | 解锁:组件：离子分子裂解炮、组件：小型离子裂解炮、组件：中型离子裂解炮 |
-| 跨行星研究倡议（tech_global_research_initiative） | 计算技术/T3/常规 | 费4000｜权65 | tech_basic_science_lab_2 + tech_colonial_centralization | 解锁:建筑：研究中心、建筑：星球超级计算机、建筑：体感强化实验室 |
-| 重力操纵优化（tech_gravity_snare_capacity_2） | 力场操控/T3/稀有 | 费4000｜权65 | tech_gravity_snare_capacity_1 | 无额外修正 |
-| X射线发射器（tech_lasers_4） | 粒子物理/T3/常规 | 费4000｜权65 | tech_lasers_3 | 解锁:组件：小型X光投射器、组件：中型X光投射器、组件：大型X光投射器、组件：小型X射线激光、组件：中型X射线激光等7项 |
-| 量子神经链接（tech_neuro_quantum_links） | 计算技术/T3/常规 | 费4000｜权65 | tech_basic_science_lab_2 + tech_integrated_cybernetics | 专家人口资源产出 +2.5% |
-| 行星护盾（tech_planetary_shield_generator） | 力场操控/T3/稀有 | 费4000｜权65 | tech_shields_3 | 解锁:建筑：行星护盾生成器、建筑：行星护盾天幕 |
-| 等离子加速器（tech_plasma_2） | 粒子物理/T3/常规 | 费4000｜权65 | tech_plasma_1 | 解锁:组件：小型生物等离子加速炮、组件：中型生物等离子加速炮、组件：大型生物等离子加速炮、组件：小型等离子加速炮、组件：中型等离子加速炮等7项 |
-| 量子场操控（tech_power_plant_4） | 力场操控/T3/常规 | 费4000｜权65 | tech_power_plant_3 | 技工产出的能量币 +5%｜解锁:建筑：行星中枢 |
-| 科研方舟（tech_science_arkship） | 计算技术/T3/常规 | 费4000｜权65 | tech_sensors_2 + tech_arkship_construction | 解锁:舰船：科研方舟 I |
-| 亚空间传感器（tech_sensors_3） | 计算技术/T3/常规 | 费4000｜权65 | tech_sensors_2 | 解锁:组件：亚空间传感器、组件：子空间监测感知器官、组件：亚空间感受器 |
-| 多维分析（tech_space_science_5） | 计算技术/T3/常规 | 费4000｜权65 | tech_space_science_4 | 研究站产出的资源 +10% |
-| 虫洞稳定（tech_wormhole_stabilization） | 粒子物理/T3/稀有 | 费4000｜权65 | tech_hyper_drive_2 | 虫洞航行 |
-| 反物质能源（tech_antimatter_power） | 粒子物理/T3/常规 | 费5000｜权60 | tech_cold_fusion_power | 解锁:组件：冷核聚变代谢、组件：反物质代谢、组件：冷核聚变反应堆、组件：反物质反应堆 |
-| 高级隐形场（tech_cloaking_2） | 力场操控/T3/稀有 | 费6000｜权50 | tech_cloaking_1 + tech_shields_3 | 解锁:组件：先进隐形场发生器 |
-| 质子发射器（tech_energy_torpedoes_1） | 粒子物理/T3/常规 | 费6000｜权50 | tech_lasers_4 + tech_torpedoes_1 或 tech_harbingers | 解锁:组件：质子喷射炮、组件：质子发射器 |
-| 超空间滑流（tech_hyper_drive_3） | 粒子物理/T3/常规 | 费6000｜权50 | tech_hyper_drive_2 | 解锁:法令：网道迁移、组件：生物超空间场 III、组件：超空间引擎 III、组件：滑流感知视界 |
-| L-星门启动（tech_lgate_activation） | 粒子物理/T3/稀有/危险 | 费6000｜权0 | 无 | 无额外修正 |
-| 暗物质收集（tech_mine_dark_matter） | 力场操控/T3/常规 | 费6000｜权50 | tech_sensors_4 | 无额外修正 |
-| 量子重力波（tech_physics_3） | 力场操控/T3/常规 | 费6000｜权50 | tech_physics_2 | 解锁:建筑：基础科研枢纽 |
-| 先进护盾（tech_shields_4） | 力场操控/T3/常规 | 费6000｜权50 | tech_shields_3 | 解锁:组件：小型先进护盾肌体、组件：中型先进护盾肌体、组件：大型先进护盾肌体、组件：小型先进护盾、组件：中型先进护盾等7项 |
-| 量子弹弓（tech_quantum_catapult） | 粒子物理/T3/稀有 | 费8000｜权50 | 无 | 解锁:巨构：量子弹弓基址、巨构：量子弹弓单阵列、巨构：量子弹弓双排扭力透镜、巨构：量子弹弓 |
-| 欧米伽理论（tech_akx_worm_3） | 粒子物理/T3/稀有/危险 | 费10000｜权60 | tech_akx_worm_1 + tech_akx_worm_2 | 解锁:建筑：欧米伽同调装置 |
-| 预测消费（tech_consumer_good_refinement_2） | 计算技术/T4/常规 | 费8000｜权45 | tech_luxuries_2 + tech_consumer_good_refinement_1 + tech_self_aware_logic | 工匠产出的资源 +5% |
-| 相位裂解炮（tech_disruptors_3） | 粒子物理/T4/常规 | 费8000｜权45 | tech_disruptors_2 | 解锁:组件：相位分子裂解炮、组件：小型相位裂解炮、组件：中型相位裂解炮 |
-| 收容系统改进（tech_gravity_snare_capacity_3） | 力场操控/T4/稀有 | 费8000｜权45 | tech_gravity_snare_capacity_2 | 无额外修正 |
-| 伽马激光（tech_lasers_5） | 粒子物理/T4/常规 | 费8000｜权45 | tech_lasers_4 | 解锁:组件：小型伽马光投射器、组件：中型伽马光投射器、组件：大型伽马光投射器、组件：小型伽马激光、组件：中型伽马激光等7项 |
-| 预测算法（tech_pd_tracking_3） | 计算技术/T4/常规 | 费8000｜权45 | tech_pd_tracking_2 | 解锁:组件：守护者拍炮、组件：守护者点防御、组件：守护者啐炮 |
-| 等离子加农炮（tech_plasma_3） | 粒子物理/T4/常规 | 费8000｜权45 | tech_plasma_2 | 解锁:组件：小型生物等离子加农炮、组件：中型生物等离子加农炮、组件：大型生物等离子加农炮、组件：小型等离子加农炮、组件：中型等离子加农炮等7项 |
-| 正电子脑植入体（tech_positronic_implants） | 计算技术/T4/常规 | 费8000｜权45 | tech_self_aware_logic | 研究人员的维护费 +5% |
-| 正电子人工智能（tech_sapient_ai） | 计算技术/T4/常规 | 费8000｜权45 | tech_self_aware_logic | 研究人员的维护费 +5% |
-| 快子传感器（tech_sensors_4） | 计算技术/T4/常规 | 费8000｜权45 | tech_sensors_3 | 解锁:组件：快子传感器、组件：光子接收感知器官、组件：快子感受器 |
-| 电弧发射器（tech_arc_emitter_1） | 粒子物理/T4/常规 | 费10000｜权40 | tech_disruptors_3 + tech_battleships 或 tech_stingers | 解锁:组件：雷霆喷涌、组件：电弧发射器 |
-| 大迁徙跃迁协调仪（tech_arkship_exodus_jump） | 粒子物理/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_jump_drive_1 | 无额外修正 |
-| 恒星引擎（tech_arkship_stellar_igniter） | 力场操控/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_mine_dark_matter | 无额外修正 |
-| 亚空间成像阵列（tech_arkship_system_scanner） | 计算技术/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_sensors_2 + tech_automated_exploration | 无额外修正 |
-| 智慧战斗模拟（tech_combat_computers_3） | 计算技术/T4/稀有/危险 | 费10000｜权40 | tech_combat_computers_2 + tech_sapient_ai | 解锁:组件：智慧神经植入体（蜂拥）、组件：智慧神经植入体（攻城）、组件：智慧神经植入体（哨戒）、组件：智慧神经植入体（线列）、组件：智慧神经植入体（炮击）等22项 |
-| 自律舰船智能（tech_combat_computers_autonomous） | 计算技术/T4/稀有 | 费10000｜权40 | tech_combat_computers_2 | 解锁:组件：自动神经植入体（蜂拥）、组件：自动神经植入体（攻城）、组件：自动神经植入体（哨戒）、组件：自动神经植入体（线列）、组件：自动神经植入体（炮击）等22项 |
-| 准维映射（tech_decryption_3） | 计算技术/T4/常规 | 费10000｜权50 | tech_decryption_2 | 无额外修正 |
-| 负时间密钥（tech_encryption_3） | 计算技术/T4/常规 | 费10000｜权50 | tech_encryption_2 | 无额外修正 |
+| [策展人收容协议](<#策展人收容协议>)（tech_containment_vessel） | 力场操控/T3/稀有 | 费4000｜权0 | tech_gravity_wells | 无额外修正 |
+| [离子裂解炮](<#离子裂解炮>)（tech_disruptors_2） | 粒子物理/T3/常规 | 费4000｜权65 | tech_disruptors_1 | 解锁:组件：[离子分子裂解炮](<#离子分子裂解炮>)、组件：[小型离子裂解炮](<#小型离子裂解炮>)、组件：[中型离子裂解炮](<#中型离子裂解炮>) |
+| [跨行星研究倡议](<#跨行星研究倡议>)（tech_global_research_initiative） | 计算技术/T3/常规 | 费4000｜权65 | tech_basic_science_lab_2 + tech_colonial_centralization | 解锁:建筑：[研究中心](<#研究中心>)、建筑：[星球超级计算机](<#星球超级计算机>)、建筑：[体感强化实验室](<#体感强化实验室>) |
+| [重力操纵优化](<#重力操纵优化>)（tech_gravity_snare_capacity_2） | 力场操控/T3/稀有 | 费4000｜权65 | tech_gravity_snare_capacity_1 | 无额外修正 |
+| [X射线发射器](<#X射线发射器>)（tech_lasers_4） | 粒子物理/T3/常规 | 费4000｜权65 | tech_lasers_3 | 解锁:组件：[小型X光投射器](<#小型X光投射器>)、组件：[中型X光投射器](<#中型X光投射器>)、组件：[大型X光投射器](<#大型X光投射器>)、组件：[小型X射线激光](<#小型X射线激光>)、组件：中型X射线激光等7项 |
+| [量子神经链接](<#量子神经链接>)（tech_neuro_quantum_links） | 计算技术/T3/常规 | 费4000｜权65 | tech_basic_science_lab_2 + tech_integrated_cybernetics | 专家人口资源产出 +2.5% |
+| [行星护盾](<#行星护盾>)（tech_planetary_shield_generator） | 力场操控/T3/稀有 | 费4000｜权65 | tech_shields_3 | 解锁:建筑：[行星护盾生成器](<#行星护盾生成器>)、建筑：[行星护盾天幕](<#行星护盾天幕>) |
+| [等离子加速器](<#等离子加速器>)（tech_plasma_2） | 粒子物理/T3/常规 | 费4000｜权65 | tech_plasma_1 | 解锁:组件：[小型生物等离子加速炮](<#小型生物等离子加速炮>)、组件：[中型生物等离子加速炮](<#中型生物等离子加速炮>)、组件：[大型生物等离子加速炮](<#大型生物等离子加速炮>)、组件：[小型等离子加速炮](<#小型等离子加速炮>)、组件：中型等离子加速炮等7项 |
+| [量子场操控](<#量子场操控>)（tech_power_plant_4） | 力场操控/T3/常规 | 费4000｜权65 | tech_power_plant_3 | 技工产出的能量币 +5%｜解锁:建筑：[行星中枢](<#行星中枢>) |
+| [科研方舟](<#科研方舟>)（tech_science_arkship） | 计算技术/T3/常规 | 费4000｜权65 | tech_sensors_2 + tech_arkship_construction | 解锁:舰船：[科研方舟](<#科研方舟>) I |
+| [亚空间传感器](<#亚空间传感器>)（tech_sensors_3） | 计算技术/T3/常规 | 费4000｜权65 | tech_sensors_2 | 解锁:组件：[亚空间传感器](<#亚空间传感器>)、组件：[子空间监测感知器官](<#子空间监测感知器官>)、组件：[亚空间感受器](<#亚空间感受器>) |
+| [多维分析](<#多维分析>)（tech_space_science_5） | 计算技术/T3/常规 | 费4000｜权65 | tech_space_science_4 | 研究站产出的资源 +10% |
+| [虫洞稳定](<#虫洞稳定>)（tech_wormhole_stabilization） | 粒子物理/T3/稀有 | 费4000｜权65 | tech_hyper_drive_2 | 虫洞航行 |
+| [反物质能源](<#反物质能源>)（tech_antimatter_power） | 粒子物理/T3/常规 | 费5000｜权60 | tech_cold_fusion_power | 解锁:组件：[冷核聚变代谢](<#冷核聚变代谢>)、组件：[反物质代谢](<#反物质代谢>)、组件：[冷核聚变反应堆](<#冷核聚变反应堆>)、组件：[反物质反应堆](<#反物质反应堆>) |
+| [高级隐形场](<#高级隐形场>)（tech_cloaking_2） | 力场操控/T3/稀有 | 费6000｜权50 | tech_cloaking_1 + tech_shields_3 | 解锁:组件：[先进隐形场发生器](<#先进隐形场发生器>) |
+| [质子发射器](<#质子发射器>)（tech_energy_torpedoes_1） | 粒子物理/T3/常规 | 费6000｜权50 | tech_lasers_4 + tech_torpedoes_1 或 tech_harbingers | 解锁:组件：[质子喷射炮](<#质子喷射炮>)、组件：[质子发射器](<#质子发射器>) |
+| [超空间滑流](<#超空间滑流>)（tech_hyper_drive_3） | 粒子物理/T3/常规 | 费6000｜权50 | tech_hyper_drive_2 | 解锁:法令：[网道迁移](<#网道迁移>)、组件：生物超空间场 III、组件：超空间引擎 III、组件：[滑流感知视界](<#滑流感知视界>) |
+| [L-星门启动](<#L-星门启动>)（tech_lgate_activation） | 粒子物理/T3/稀有/危险 | 费6000｜权0 | 无 | 无额外修正 |
+| [暗物质收集](<#暗物质收集>)（tech_mine_dark_matter） | 力场操控/T3/常规 | 费6000｜权50 | tech_sensors_4 | 无额外修正 |
+| [量子重力波](<#量子重力波>)（tech_physics_3） | 力场操控/T3/常规 | 费6000｜权50 | tech_physics_2 | 解锁:建筑：[基础科研枢纽](<#基础科研枢纽>) |
+| [先进护盾](<#先进护盾>)（tech_shields_4） | 力场操控/T3/常规 | 费6000｜权50 | tech_shields_3 | 解锁:组件：[小型先进护盾肌体](<#小型先进护盾肌体>)、组件：[中型先进护盾肌体](<#中型先进护盾肌体>)、组件：[大型先进护盾肌体](<#大型先进护盾肌体>)、组件：[小型先进护盾](<#小型先进护盾>)、组件：中型先进护盾等7项 |
+| [量子弹弓](<#量子弹弓>)（tech_quantum_catapult） | 粒子物理/T3/稀有 | 费8000｜权50 | 无 | 解锁:巨构：[量子弹弓基址](<#量子弹弓基址>)、巨构：[量子弹弓单阵列](<#量子弹弓单阵列>)、巨构：[量子弹弓双排扭力透镜](<#量子弹弓双排扭力透镜>)、巨构：[量子弹弓](<#量子弹弓>) |
+| [欧米伽理论](<#欧米伽理论>)（tech_akx_worm_3） | 粒子物理/T3/稀有/危险 | 费10000｜权60 | tech_akx_worm_1 + tech_akx_worm_2 | 解锁:建筑：[欧米伽同调装置](<#欧米伽同调装置>) |
+| [预测消费](<#预测消费>)（tech_consumer_good_refinement_2） | 计算技术/T4/常规 | 费8000｜权45 | tech_luxuries_2 + tech_consumer_good_refinement_1 + tech_self_aware_logic | 工匠产出的资源 +5% |
+| [相位裂解炮](<#相位裂解炮>)（tech_disruptors_3） | 粒子物理/T4/常规 | 费8000｜权45 | tech_disruptors_2 | 解锁:组件：[相位分子裂解炮](<#相位分子裂解炮>)、组件：[小型相位裂解炮](<#小型相位裂解炮>)、组件：[中型相位裂解炮](<#中型相位裂解炮>) |
+| [收容系统改进](<#收容系统改进>)（tech_gravity_snare_capacity_3） | 力场操控/T4/稀有 | 费8000｜权45 | tech_gravity_snare_capacity_2 | 无额外修正 |
+| [伽马激光](<#伽马激光>)（tech_lasers_5） | 粒子物理/T4/常规 | 费8000｜权45 | tech_lasers_4 | 解锁:组件：[小型伽马光投射器](<#小型伽马光投射器>)、组件：[中型伽马光投射器](<#中型伽马光投射器>)、组件：[大型伽马光投射器](<#大型伽马光投射器>)、组件：[小型伽马激光](<#小型伽马激光>)、组件：中型伽马激光等7项 |
+| [预测算法](<#预测算法>)（tech_pd_tracking_3） | 计算技术/T4/常规 | 费8000｜权45 | tech_pd_tracking_2 | 解锁:组件：[守护者拍炮](<#守护者拍炮>)、组件：[守护者点防御](<#守护者点防御>)、组件：[守护者啐炮](<#守护者啐炮>) |
+| [等离子加农炮](<#等离子加农炮>)（tech_plasma_3） | 粒子物理/T4/常规 | 费8000｜权45 | tech_plasma_2 | 解锁:组件：[小型生物等离子加农炮](<#小型生物等离子加农炮>)、组件：[中型生物等离子加农炮](<#中型生物等离子加农炮>)、组件：[大型生物等离子加农炮](<#大型生物等离子加农炮>)、组件：[小型等离子加农炮](<#小型等离子加农炮>)、组件：中型等离子加农炮等7项 |
+| [正电子脑植入体](<#正电子脑植入体>)（tech_positronic_implants） | 计算技术/T4/常规 | 费8000｜权45 | tech_self_aware_logic | 研究人员的维护费 +5% |
+| [正电子人工智能](<#正电子人工智能>)（tech_sapient_ai） | 计算技术/T4/常规 | 费8000｜权45 | tech_self_aware_logic | 研究人员的维护费 +5% |
+| [快子传感器](<#快子传感器>)（tech_sensors_4） | 计算技术/T4/常规 | 费8000｜权45 | tech_sensors_3 | 解锁:组件：[快子传感器](<#快子传感器>)、组件：[光子接收感知器官](<#光子接收感知器官>)、组件：[快子感受器](<#快子感受器>) |
+| [电弧发射器](<#电弧发射器>)（tech_arc_emitter_1） | 粒子物理/T4/常规 | 费10000｜权40 | tech_disruptors_3 + tech_battleships 或 tech_stingers | 解锁:组件：[雷霆喷涌](<#雷霆喷涌>)、组件：[电弧发射器](<#电弧发射器>) |
+| [大迁徙跃迁协调仪](<#大迁徙跃迁协调仪>)（tech_arkship_exodus_jump） | 粒子物理/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_jump_drive_1 | 无额外修正 |
+| [恒星引擎](<#恒星引擎>)（tech_arkship_stellar_igniter） | 力场操控/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_mine_dark_matter | 无额外修正 |
+| [亚空间成像阵列](<#亚空间成像阵列>)（tech_arkship_system_scanner） | 计算技术/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_sensors_2 + tech_automated_exploration | 无额外修正 |
+| [智慧战斗模拟](<#智慧战斗模拟>)（tech_combat_computers_3） | 计算技术/T4/稀有/危险 | 费10000｜权40 | tech_combat_computers_2 + tech_sapient_ai | 解锁:组件：智慧神经植入体（蜂拥）、组件：智慧神经植入体（攻城）、组件：智慧神经植入体（哨戒）、组件：智慧神经植入体（线列）、组件：智慧神经植入体（炮击）等22项 |
+| [自律舰船智能](<#自律舰船智能>)（tech_combat_computers_autonomous） | 计算技术/T4/稀有 | 费10000｜权40 | tech_combat_computers_2 | 解锁:组件：自动神经植入体（蜂拥）、组件：自动神经植入体（攻城）、组件：自动神经植入体（哨戒）、组件：自动神经植入体（线列）、组件：自动神经植入体（炮击）等22项 |
+| [准维映射](<#准维映射>)（tech_decryption_3） | 计算技术/T4/常规 | 费10000｜权50 | tech_decryption_2 | 无额外修正 |
+| [负时间密钥](<#负时间密钥>)（tech_encryption_3） | 计算技术/T4/常规 | 费10000｜权50 | tech_encryption_2 | 无额外修正 |
 
 #### 物理学（Physics）科技数值表（续表 4：第 121–160 项／共 167 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 粒子光矛（tech_energy_lance_1） | 粒子物理/T4/常规 | 费10000｜权40 | tech_lasers_4 + tech_battleships 或 tech_stingers | 解锁:组件：粒子光束、组件：粒子光矛 |
-| 中子发射器（tech_energy_torpedoes_2） | 粒子物理/T4/常规 | 费10000｜权40 | tech_energy_torpedoes_1 | 解锁:组件：中子喷射炮、组件：中子发射器 |
-| 同步防御（tech_synchronized_defences） | 计算技术/T4/稀有 | 费10000｜权40 | tech_self_aware_logic | 无额外修正 |
-| 零点能源（tech_zero_point_power） | 粒子物理/T4/常规 | 费10000｜权40 | tech_antimatter_power | 解锁:组件：零点能代谢、组件：零点反应堆 |
-| 聚能电弧发射器（tech_arc_emitter_2） | 粒子物理/T4/常规 | 费12000｜权35 | tech_arc_emitter_1 | 解锁:组件：雷霆射流、组件：聚能电弧发射器 |
-| 精英隐形场（tech_cloaking_3） | 力场操控/T4/稀有 | 费12000｜权35 | tech_cloaking_2 + tech_shields_4 | 解锁:组件：精英隐形场发生器 |
-| 快子光矛（tech_energy_lance_2） | 粒子物理/T4/常规 | 费12000｜权35 | tech_lasers_5 + tech_energy_lance_1 | 解锁:组件：快子光束、组件：快子光矛 |
-| 星门激活（tech_gateway_activation） | 粒子物理/T4/稀有 | 费12000｜权35 | tech_hyper_drive_3 | 星门航行 |
-| 超级护盾（tech_shields_5） | 力场操控/T4/常规 | 费12000｜权35 | tech_shields_4 | 解锁:组件：小型超级护盾肌体、组件：中型超级护盾肌体、组件：大型超级护盾肌体、组件：小型高能护盾、组件：中型高能护盾等7项 |
-| 星火炮（tech_starfire_cannon） | 粒子物理/T4/稀有 | 费12000｜权35 | 无 | 解锁:舰船：星火炮、决议：构筑星火炮 |
-| 应用无限课题（tech_cosmogenesis_thesis） | 计算技术/T4/危险 | 费75000｜权0 | 无 | 无额外修正 |
-| 指数学习理论（tech_cosmogenesis_crisis_1） | 计算技术/T5/稀有 | 费10000｜权0 | 无 | 无额外修正 |
-| 跃迁引擎（tech_jump_drive_1） | 粒子物理/T5/稀有/危险 | 费16000｜权30 | tech_zero_point_power | 跃迁航行｜解锁:组件：跃迁器官、组件：跃迁引擎、组件：异次元内耳 |
-| 塞塔娜之思（tech_synth_queen_knowledge） | 计算技术/T5/稀有 | 费16000｜权0 | 无 | 无额外修正 |
-| 暗物质探测（tech_dark_matter_detection） | 粒子物理/T5/稀有 | 费24000｜权20 | tech_detection_array + tech_mine_dark_matter | 无额外修正 |
-| 戴森球（tech_dyson_sphere） | 力场操控/T5/稀有 | 费24000｜权0 | tech_mega_engineering | 解锁:巨构：戴森球基址、巨构：戴森球框架、巨构：戴森球：初始、巨构：戴森球：中段、巨构：戴森球：将成等6项 |
-| 高维武器（tech_extradimensional_weapon_1） | 粒子物理/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：小型物质分解器、组件：中型物质分解器、组件：大型物质分解器、组件：生物分解器 |
-| 星门建造（tech_gateway_construction） | 粒子物理/T5/稀有 | 费24000｜权20 | tech_gateway_activation + tech_mega_engineering | 星门建造 |
-| 物质解压器（tech_matter_decompressor） | 力场操控/T5/稀有 | 费24000｜权0 | tech_mega_engineering | 解锁:巨构：物质解压器 基址、巨构：物质解压器：锚定、巨构：物质解压器：透镜、巨构：物质解压器：钻孔、巨构：物质解压器 |
-| 中子灭杀（tech_pk_neutron） | 粒子物理/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：中子灭杀 |
-| 安乐天使（tech_pk_shielder） | 力场操控/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：安乐天使 |
-| 科学枢纽（tech_science_nexus） | 计算技术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：科学枢纽基址、巨构：科学枢纽中心、巨构：科学枢纽研发辅翼、巨构：科学枢纽、巨构：葛洛亦克枢纽 |
-| 哨兵阵列（tech_sentry_array） | 计算技术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：哨兵阵列基址、巨构：哨兵中心、巨构：哨兵尖顶、巨构：哨兵天线、巨构：哨兵阵列 |
-| 先进护盾硬化（tech_shield_hardeners_2） | 力场操控/T5/常规 | 费24000｜权20 | tech_shield_hardeners_1 + tech_mine_zro | 解锁:组件：先进护盾硬化器、组件：改良能量场增强器 |
-| 突触超频器（tech_lathe_overclocker） | 计算技术/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：突触超频器 |
-| 突触共振器（tech_lathe_resonator） | 计算技术/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：突触共振器 |
-| 突触验证器（tech_lathe_validator） | 计算技术/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：突触验证器 |
-| 重力笔刷（tech_cosmogenesis_crisis_2） | 计算技术/T5/稀有 | 费50000｜权0 | 无 | 无额外修正 |
-| 护盾数律分析（tech_repeatable_improved_shield_output） | 力场操控/T5/循环 | 费50000 (+5000/级)｜权15 | tech_shields_4 | 无额外修正 |
+| [粒子光矛](<#粒子光矛>)（tech_energy_lance_1） | 粒子物理/T4/常规 | 费10000｜权40 | tech_lasers_4 + tech_battleships 或 tech_stingers | 解锁:组件：[粒子光束](<#粒子光束>)、组件：[粒子光矛](<#粒子光矛>) |
+| [中子发射器](<#中子发射器>)（tech_energy_torpedoes_2） | 粒子物理/T4/常规 | 费10000｜权40 | tech_energy_torpedoes_1 | 解锁:组件：[中子喷射炮](<#中子喷射炮>)、组件：[中子发射器](<#中子发射器>) |
+| [同步防御](<#同步防御>)（tech_synchronized_defences） | 计算技术/T4/稀有 | 费10000｜权40 | tech_self_aware_logic | 无额外修正 |
+| [零点能源](<#零点能源>)（tech_zero_point_power） | 粒子物理/T4/常规 | 费10000｜权40 | tech_antimatter_power | 解锁:组件：[零点能代谢](<#零点能代谢>)、组件：[零点反应堆](<#零点反应堆>) |
+| [聚能电弧发射器](<#聚能电弧发射器>)（tech_arc_emitter_2） | 粒子物理/T4/常规 | 费12000｜权35 | tech_arc_emitter_1 | 解锁:组件：[雷霆射流](<#雷霆射流>)、组件：[聚能电弧发射器](<#聚能电弧发射器>) |
+| [精英隐形场](<#精英隐形场>)（tech_cloaking_3） | 力场操控/T4/稀有 | 费12000｜权35 | tech_cloaking_2 + tech_shields_4 | 解锁:组件：[精英隐形场发生器](<#精英隐形场发生器>) |
+| [快子光矛](<#快子光矛>)（tech_energy_lance_2） | 粒子物理/T4/常规 | 费12000｜权35 | tech_lasers_5 + tech_energy_lance_1 | 解锁:组件：[快子光束](<#快子光束>)、组件：[快子光矛](<#快子光矛>) |
+| [星门激活](<#星门激活>)（tech_gateway_activation） | 粒子物理/T4/稀有 | 费12000｜权35 | tech_hyper_drive_3 | 星门航行 |
+| [超级护盾](<#超级护盾>)（tech_shields_5） | 力场操控/T4/常规 | 费12000｜权35 | tech_shields_4 | 解锁:组件：[小型超级护盾肌体](<#小型超级护盾肌体>)、组件：[中型超级护盾肌体](<#中型超级护盾肌体>)、组件：[大型超级护盾肌体](<#大型超级护盾肌体>)、组件：[小型高能护盾](<#小型高能护盾>)、组件：中型高能护盾等7项 |
+| [星火炮](<#星火炮>)（tech_starfire_cannon） | 粒子物理/T4/稀有 | 费12000｜权35 | 无 | 解锁:舰船：[星火炮](<#星火炮>)、决议：[构筑星火炮](<#构筑星火炮>) |
+| [应用无限课题](<#应用无限课题>)（tech_cosmogenesis_thesis） | 计算技术/T4/危险 | 费75000｜权0 | 无 | 无额外修正 |
+| [指数学习理论](<#指数学习理论>)（tech_cosmogenesis_crisis_1） | 计算技术/T5/稀有 | 费10000｜权0 | 无 | 无额外修正 |
+| [跃迁引擎](<#跃迁引擎>)（tech_jump_drive_1） | 粒子物理/T5/稀有/危险 | 费16000｜权30 | tech_zero_point_power | 跃迁航行｜解锁:组件：[跃迁器官](<#跃迁器官>)、组件：[跃迁引擎](<#跃迁引擎>)、组件：[异次元内耳](<#异次元内耳>) |
+| [塞塔娜之思](<#塞塔娜之思>)（tech_synth_queen_knowledge） | 计算技术/T5/稀有 | 费16000｜权0 | 无 | 无额外修正 |
+| [暗物质探测](<#暗物质探测>)（tech_dark_matter_detection） | 粒子物理/T5/稀有 | 费24000｜权20 | tech_detection_array + tech_mine_dark_matter | 无额外修正 |
+| [戴森球](<#戴森球>)（tech_dyson_sphere） | 力场操控/T5/稀有 | 费24000｜权0 | tech_mega_engineering | 解锁:巨构：[戴森球基址](<#戴森球基址>)、巨构：[戴森球框架](<#戴森球框架>)、巨构：[戴森球](<#戴森球>)：初始、巨构：[戴森球](<#戴森球>)：中段、巨构：[戴森球](<#戴森球>)：将成等6项 |
+| [高维武器](<#高维武器>)（tech_extradimensional_weapon_1） | 粒子物理/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：[小型物质分解器](<#小型物质分解器>)、组件：[中型物质分解器](<#中型物质分解器>)、组件：[大型物质分解器](<#大型物质分解器>)、组件：[生物分解器](<#生物分解器>) |
+| [星门建造](<#星门建造>)（tech_gateway_construction） | 粒子物理/T5/稀有 | 费24000｜权20 | tech_gateway_activation + tech_mega_engineering | [星门建造](<#星门建造>) |
+| [物质解压器](<#物质解压器>)（tech_matter_decompressor） | 力场操控/T5/稀有 | 费24000｜权0 | tech_mega_engineering | 解锁:巨构：[物质解压器](<#物质解压器>) 基址、巨构：[物质解压器](<#物质解压器>)：锚定、巨构：[物质解压器](<#物质解压器>)：透镜、巨构：[物质解压器](<#物质解压器>)：钻孔、巨构：[物质解压器](<#物质解压器>) |
+| [中子灭杀](<#中子灭杀>)（tech_pk_neutron） | 粒子物理/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：[中子灭杀](<#中子灭杀>) |
+| [安乐天使](<#安乐天使>)（tech_pk_shielder） | 力场操控/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：[安乐天使](<#安乐天使>) |
+| [科学枢纽](<#科学枢纽>)（tech_science_nexus） | 计算技术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：[科学枢纽基址](<#科学枢纽基址>)、巨构：[科学枢纽中心](<#科学枢纽中心>)、巨构：[科学枢纽研发辅翼](<#科学枢纽研发辅翼>)、巨构：[科学枢纽](<#科学枢纽>)、巨构：[葛洛亦克枢纽](<#葛洛亦克枢纽>) |
+| [哨兵阵列](<#哨兵阵列>)（tech_sentry_array） | 计算技术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：[哨兵阵列基址](<#哨兵阵列基址>)、巨构：[哨兵中心](<#哨兵中心>)、巨构：[哨兵尖顶](<#哨兵尖顶>)、巨构：[哨兵天线](<#哨兵天线>)、巨构：[哨兵阵列](<#哨兵阵列>) |
+| [先进护盾硬化](<#先进护盾硬化>)（tech_shield_hardeners_2） | 力场操控/T5/常规 | 费24000｜权20 | tech_shield_hardeners_1 + tech_mine_zro | 解锁:组件：[先进护盾硬化器](<#先进护盾硬化器>)、组件：[改良能量场增强器](<#改良能量场增强器>) |
+| [突触超频器](<#突触超频器>)（tech_lathe_overclocker） | 计算技术/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：[突触超频器](<#突触超频器>) |
+| [突触共振器](<#突触共振器>)（tech_lathe_resonator） | 计算技术/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：[突触共振器](<#突触共振器>) |
+| [突触验证器](<#突触验证器>)（tech_lathe_validator） | 计算技术/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：[突触验证器](<#突触验证器>) |
+| [重力笔刷](<#重力笔刷>)（tech_cosmogenesis_crisis_2） | 计算技术/T5/稀有 | 费50000｜权0 | 无 | 无额外修正 |
+| [护盾数律分析](<#护盾数律分析>)（tech_repeatable_improved_shield_output） | 力场操控/T5/循环 | 费50000 (+5000/级)｜权15 | tech_shields_4 | 无额外修正 |
 | 超导应用（tech_repeatable_improved_tile_energy_output） | 力场操控/T5/循环 | 费50000 (+5000/级)｜权15 | tech_power_plant_3 | 岗位产出的能量币 +5% |
-| 引力分析（tech_repeatable_reduced_building_cost） | 计算技术/T5/循环 | 费50000 (+5000/级)｜权15 | 无 | 建筑花费 -5% |
-| 聚焦阵列（tech_repeatable_weapon_type_energy_damage） | 粒子物理/T5/循环 | 费50000 (+5000/级)｜权15 | tech_lasers_4 | 能量武器伤害 +5% |
+| [引力分析](<#引力分析>)（tech_repeatable_reduced_building_cost） | 计算技术/T5/循环 | 费50000 (+5000/级)｜权15 | 无 | 建筑花费 -5% |
+| [聚焦阵列](<#聚焦阵列>)（tech_repeatable_weapon_type_energy_damage） | 粒子物理/T5/循环 | 费50000 (+5000/级)｜权15 | tech_lasers_4 | 能量武器伤害 +5% |
 | 快速冷却剂（tech_repeatable_weapon_type_energy_fire_rate） | 粒子物理/T5/循环 | 费50000 (+5000/级)｜权15 | tech_lasers_2 | 能量武器射速 +5% |
-| 神秘解码器（tech_enigmatic_decoder） | 计算技术/T5/稀有 | 费60000｜权0 | 无 | 解锁:组件：神秘解码器、组件：神秘解码芯片 |
-| 神秘编码器（tech_enigmatic_encoder） | 计算技术/T5/稀有 | 费60000｜权0 | 无 | 解锁:组件：神秘编码器、组件：神秘编码芯片 |
-| 暗物质隐形场（tech_cloaking_dark_matter） | 力场操控/T5/稀有/危险 | 费70000｜权25 | tech_dark_matter_deflector + tech_cloaking_3 | 解锁:组件：暗物质隐形场发生器 |
-| 暗物质偏导护盾（tech_dark_matter_deflector） | 力场操控/T5/稀有/危险 | 费70000｜权1 | tech_shields_5 | 解锁:组件：小型暗物质护盾肌体、组件：中型暗物质护盾肌体、组件：大型暗物质护盾肌体、组件：小型暗物质偏导护盾、组件：中型暗物质偏导护盾等7项 |
-| 暗物质能源（tech_dark_matter_power_core） | 粒子物理/T5/稀有/危险 | 费70000｜权1 | tech_zero_point_power | 解锁:组件：暗物质代谢、组件：暗物质反应堆 |
-| 量子创新枢纽（tech_fe_lab_1） | 计算技术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 超然创新部（tech_fe_lab_2） | 计算技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_lab_1 | 无额外修正 |
+| [神秘解码器](<#神秘解码器>)（tech_enigmatic_decoder） | 计算技术/T5/稀有 | 费60000｜权0 | 无 | 解锁:组件：[神秘解码器](<#神秘解码器>)、组件：[神秘解码芯片](<#神秘解码芯片>) |
+| [神秘编码器](<#神秘编码器>)（tech_enigmatic_encoder） | 计算技术/T5/稀有 | 费60000｜权0 | 无 | 解锁:组件：[神秘编码器](<#神秘编码器>)、组件：[神秘编码芯片](<#神秘编码芯片>) |
+| [暗物质隐形场](<#暗物质隐形场>)（tech_cloaking_dark_matter） | 力场操控/T5/稀有/危险 | 费70000｜权25 | tech_dark_matter_deflector + tech_cloaking_3 | 解锁:组件：[暗物质隐形场发生器](<#暗物质隐形场发生器>) |
+| [暗物质偏导护盾](<#暗物质偏导护盾>)（tech_dark_matter_deflector） | 力场操控/T5/稀有/危险 | 费70000｜权1 | tech_shields_5 | 解锁:组件：[小型暗物质护盾肌体](<#小型暗物质护盾肌体>)、组件：[中型暗物质护盾肌体](<#中型暗物质护盾肌体>)、组件：[大型暗物质护盾肌体](<#大型暗物质护盾肌体>)、组件：[小型暗物质偏导护盾](<#小型暗物质偏导护盾>)、组件：中型暗物质偏导护盾等7项 |
+| [暗物质能源](<#暗物质能源>)（tech_dark_matter_power_core） | 粒子物理/T5/稀有/危险 | 费70000｜权1 | tech_zero_point_power | 解锁:组件：[暗物质代谢](<#暗物质代谢>)、组件：[暗物质反应堆](<#暗物质反应堆>) |
+| [量子创新枢纽](<#量子创新枢纽>)（tech_fe_lab_1） | 计算技术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [超然创新部](<#超然创新部>)（tech_fe_lab_2） | 计算技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_lab_1 | 无额外修正 |
 
 #### 物理学（Physics）科技数值表（续表 5：第 161–167 项／共 167 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 皱缩空间仓库（tech_fe_silo_1） | 力场操控/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 高维度仓库（tech_fe_silo_2） | 力场操控/T5/稀有/危险 | 费70000｜权20 | tech_fe_silo_1 | 无额外修正 |
-| 三级奇点（tech_fe_singularity_1） | 粒子物理/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 四级奇点（tech_fe_singularity_2） | 粒子物理/T5/稀有/危险 | 费70000｜权20 | tech_fe_singularity_1 | 无额外修正 |
-| 无限理论课题（tech_cosmogenesis_crisis_3） | 计算技术/T5/稀有 | 费100000｜权0 | 无 | 无额外修正 |
-| 现实法则（tech_cosmogenesis_crisis_4） | 计算技术/T5/稀有 | 费200000｜权0 | 无 | 无额外修正 |
-| 新生宇宙（tech_cosmogenesis_crisis_5） | 计算技术/T5/稀有 | 费300000｜权0 | 无 | 无额外修正 |
+| [皱缩空间仓库](<#皱缩空间仓库>)（tech_fe_silo_1） | 力场操控/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [高维度仓库](<#高维度仓库>)（tech_fe_silo_2） | 力场操控/T5/稀有/危险 | 费70000｜权20 | tech_fe_silo_1 | 无额外修正 |
+| [三级奇点](<#三级奇点>)（tech_fe_singularity_1） | 粒子物理/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [四级奇点](<#四级奇点>)（tech_fe_singularity_2） | 粒子物理/T5/稀有/危险 | 费70000｜权20 | tech_fe_singularity_1 | 无额外修正 |
+| [无限理论课题](<#无限理论课题>)（tech_cosmogenesis_crisis_3） | 计算技术/T5/稀有 | 费100000｜权0 | 无 | 无额外修正 |
+| [现实法则](<#现实法则>)（tech_cosmogenesis_crisis_4） | 计算技术/T5/稀有 | 费200000｜权0 | 无 | 无额外修正 |
+| [新生宇宙](<#新生宇宙>)（tech_cosmogenesis_crisis_5） | 计算技术/T5/稀有 | 费300000｜权0 | 无 | 无额外修正 |
 
 ### 社会学（Society）科技数值表（共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 医疗护理（tech_basic_health） | 生物学/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：医疗中心 |
-| 新世界协议（tech_colonization_1） | 新世界理论/T0/初始 | 费0｜权0 | tech_space_exploration | 解锁:舰船：殖民船只、舰船：殖民船、舰船：私人殖民船、舰船：石质生物陨石、舰船：创世方舟 |
-| 硕果花园（tech_critter_feeder） | 生物学/T0/初始 | 费0｜权0 | 无 | 无额外修正 |
-| 突触建筑（tech_hive_node） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：突触节点 |
-| 全息影像娱乐（tech_holo_entertainment） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：全息影像剧场 |
-| 水培农业（tech_hydroponics） | 生物学/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：水培农场 |
-| 农业工业化（tech_industrial_farming） | 生物学/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：作物发育中心、区划：农业区划、区划：硕果森林、区划：方舟甲板 |
-| 星际贸易（tech_interplanetary_commerce） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：商业区 |
-| 行星防御（tech_planetary_defenses） | 军事理论/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：要塞、建筑：坚骨驻地、区划：军械工程 |
-| 存在之核（tech_wilderness_node） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：共栖密林、建筑：化身源地、建筑：化身洞窟 |
-| 统一政府（tech_planetary_government） | 治国术/T0/初始 | 费500｜权0 | 无 | 解锁:建筑：行星首府、建筑：管理阵列、建筑：蜂巢核心、建筑：警署、建筑：国立学院等15项 |
-| 行星萌芽（tech_wilderness_terraform） | 新世界理论/T0/初始 | 费500｜权0 | 无 | 环境改造 |
-| 颚蚁（tech_maulers） | 生物学/T1/初始 | 费500｜权0 | 无 | 解锁:舰船：成长体颚蚁、舰船：成长体颚蚁子嗣、组件：战斗咬颚 |
-| 生物反应堆（tech_bio_reactor） | 生物学/T1/稀有 | 费1000｜权100 | tech_industrial_farming | 解锁:建筑：生物反应堆 |
-| 学说：太空战斗（tech_doctrine_fleet_size_1） | 军事理论/T1/常规 | 费1000｜权100 | 无 | 解锁:法令：舰队霸权 |
-| 生态模拟（tech_eco_simulation） | 生物学/T1/常规 | 费1000｜权100 | tech_industrial_farming | 农夫产出的食物 +5%｜解锁:建筑：土壤回收中心 |
-| 基因图谱（tech_genome_mapping） | 生物学/T1/常规 | 费1000｜权100 | 无 | 无额外修正 |
-| 活体实验对象（tech_living_test_subjects） | 生物学/T1/常规 | 费1000｜权0 | 无 | 无额外修正 |
-| 社会统一（tech_planetary_unification） | 治国术/T1/常规 | 费1000｜权100 | tech_planetary_government | 每月凝聚力 +2.5%；获得少量凝聚力｜额外法令（运动） |
-| 矢量锁定大炮（tech_weaver_bio_anti_evasion_1） | 生物学/T1/初始 | 费1000｜权100 | tech_weavers | 无额外修正 |
-| 装填阻扰器（tech_weaver_bio_anti_fire_rate_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
-| 幽暗孢子（tech_weaver_bio_confuser_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
-| 能量增幅器（tech_weaver_bio_evasion_1） | 生物学/T1/初始 | 费1000｜权100 | tech_weavers | 无额外修正 |
-| 织蛛生物场发生器（tech_weaver_bio_fire_rate_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
-| 孢子发射器（tech_weaver_bio_healing_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
-| 织蛛（tech_weavers） | 生物学/T1/初始 | 费1000｜权100 | tech_maulers | 解锁:舰船：成长体织蛛、舰船：成长体织蛛子嗣 |
-| 灵活机构（tech_adaptive_bureaucracy） | 治国术/T1/常规 | 费1250｜权95 | tech_planetary_unification | 无额外修正 |
-| 异种生物学（tech_alien_life_studies） | 生物学/T1/常规 | 费1250｜权95 | 无 | 解锁:建筑：异星动物园 |
-| 社会文化历史（tech_cultural_heritage） | 治国术/T1/常规 | 费1250｜权95 | tech_planetary_unification | 解锁:建筑：先驱者纪念碑、建筑：长眠庇护所、建筑：模拟站点、建筑：企业文化馆、建筑：感知站点 |
-| 地下殖民（tech_deep_sinkhole） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
-| 选择性脱叶剂（tech_dense_jungle） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
+| [医疗护理](<#医疗护理>)（tech_basic_health） | 生物学/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[医疗中心](<#医疗中心>) |
+| [新世界协议](<#新世界协议>)（tech_colonization_1） | 新世界理论/T0/初始 | 费0｜权0 | tech_space_exploration | 解锁:舰船：[殖民船只](<#殖民船只>)、舰船：[殖民船](<#殖民船>)、舰船：[私人殖民船](<#私人殖民船>)、舰船：[石质生物陨石](<#石质生物陨石>)、舰船：[创世方舟](<#创世方舟>) |
+| [硕果花园](<#硕果花园>)（tech_critter_feeder） | 生物学/T0/初始 | 费0｜权0 | 无 | 无额外修正 |
+| [突触建筑](<#突触建筑>)（tech_hive_node） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[突触节点](<#突触节点>) |
+| [全息影像娱乐](<#全息影像娱乐>)（tech_holo_entertainment） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[全息影像剧场](<#全息影像剧场>) |
+| [水培农业](<#水培农业>)（tech_hydroponics） | 生物学/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[水培农场](<#水培农场>) |
+| [农业工业化](<#农业工业化>)（tech_industrial_farming） | 生物学/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[作物发育中心](<#作物发育中心>)、区划：[农业区划](<#农业区划>)、区划：[硕果森林](<#硕果森林>)、区划：[方舟甲板](<#方舟甲板>) |
+| [星际贸易](<#星际贸易>)（tech_interplanetary_commerce） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[商业区](<#商业区>) |
+| [行星防御](<#行星防御>)（tech_planetary_defenses） | 军事理论/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[要塞](<#要塞>)、建筑：[坚骨驻地](<#坚骨驻地>)、区划：[军械工程](<#军械工程>) |
+| [存在之核](<#存在之核>)（tech_wilderness_node） | 治国术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[共栖密林](<#共栖密林>)、建筑：[化身源地](<#化身源地>)、建筑：[化身洞窟](<#化身洞窟>) |
+| [统一政府](<#统一政府>)（tech_planetary_government） | 治国术/T0/初始 | 费500｜权0 | 无 | 解锁:建筑：[行星首府](<#行星首府>)、建筑：[管理阵列](<#管理阵列>)、建筑：[蜂巢核心](<#蜂巢核心>)、建筑：[警署](<#警署>)、建筑：国立学院等15项 |
+| [行星萌芽](<#行星萌芽>)（tech_wilderness_terraform） | 新世界理论/T0/初始 | 费500｜权0 | 无 | 环境改造 |
+| [颚蚁](<#颚蚁>)（tech_maulers） | 生物学/T1/初始 | 费500｜权0 | 无 | 解锁:舰船：[成长体颚蚁](<#成长体颚蚁>)、舰船：[成长体颚蚁子嗣](<#成长体颚蚁子嗣>)、组件：[战斗咬颚](<#战斗咬颚>) |
+| [生物反应堆](<#生物反应堆>)（tech_bio_reactor） | 生物学/T1/稀有 | 费1000｜权100 | tech_industrial_farming | 解锁:建筑：[生物反应堆](<#生物反应堆>) |
+| 学说：太空战斗（tech_doctrine_fleet_size_1） | 军事理论/T1/常规 | 费1000｜权100 | 无 | 解锁:法令：[舰队霸权](<#舰队霸权>) |
+| [生态模拟](<#生态模拟>)（tech_eco_simulation） | 生物学/T1/常规 | 费1000｜权100 | tech_industrial_farming | 农夫产出的食物 +5%｜解锁:建筑：[土壤回收中心](<#土壤回收中心>) |
+| [基因图谱](<#基因图谱>)（tech_genome_mapping） | 生物学/T1/常规 | 费1000｜权100 | 无 | 无额外修正 |
+| [活体实验对象](<#活体实验对象>)（tech_living_test_subjects） | 生物学/T1/常规 | 费1000｜权0 | 无 | 无额外修正 |
+| [社会统一](<#社会统一>)（tech_planetary_unification） | 治国术/T1/常规 | 费1000｜权100 | tech_planetary_government | 每月凝聚力 +2.5%；获得少量凝聚力｜额外法令（运动） |
+| [矢量锁定大炮](<#矢量锁定大炮>)（tech_weaver_bio_anti_evasion_1） | 生物学/T1/初始 | 费1000｜权100 | tech_weavers | 无额外修正 |
+| [装填阻扰器](<#装填阻扰器>)（tech_weaver_bio_anti_fire_rate_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
+| [幽暗孢子](<#幽暗孢子>)（tech_weaver_bio_confuser_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
+| [能量增幅器](<#能量增幅器>)（tech_weaver_bio_evasion_1） | 生物学/T1/初始 | 费1000｜权100 | tech_weavers | 无额外修正 |
+| [织蛛生物场发生器](<#织蛛生物场发生器>)（tech_weaver_bio_fire_rate_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
+| [孢子发射器](<#孢子发射器>)（tech_weaver_bio_healing_1） | 生物学/T1/常规 | 费1000｜权100 | tech_weavers | 无额外修正 |
+| [织蛛](<#织蛛>)（tech_weavers） | 生物学/T1/初始 | 费1000｜权100 | tech_maulers | 解锁:舰船：[成长体织蛛](<#成长体织蛛>)、舰船：[成长体织蛛子嗣](<#成长体织蛛子嗣>) |
+| [灵活机构](<#灵活机构>)（tech_adaptive_bureaucracy） | 治国术/T1/常规 | 费1250｜权95 | tech_planetary_unification | 无额外修正 |
+| [异种生物学](<#异种生物学>)（tech_alien_life_studies） | 生物学/T1/常规 | 费1250｜权95 | 无 | 解锁:建筑：[异星动物园](<#异星动物园>) |
+| [社会文化历史](<#社会文化历史>)（tech_cultural_heritage） | 治国术/T1/常规 | 费1250｜权95 | tech_planetary_unification | 解锁:建筑：[先驱者纪念碑](<#先驱者纪念碑>)、建筑：[长眠庇护所](<#长眠庇护所>)、建筑：[模拟站点](<#模拟站点>)、建筑：[企业文化馆](<#企业文化馆>)、建筑：[感知站点](<#感知站点>) |
+| [地下殖民](<#地下殖民>)（tech_deep_sinkhole） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
+| [选择性脱叶剂](<#选择性脱叶剂>)（tech_dense_jungle） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
 | 学说：舰队支援（tech_doctrine_navy_size_1） | 军事理论/T1/常规 | 费1250｜权95 | 无 | 无额外修正 |
-| 联邦程序（tech_federation_code） | 治国术/T1/常规 | 费1250｜权85 | tech_colonial_centralization | 外交协议影响力维护费 -25%；解锁外交选项：建立联邦 |
-| 食品加工（tech_food_processing_1） | 生物学/T1/常规 | 费1250｜权95 | tech_eco_simulation | 解锁:建筑：食物加工厂、建筑：巨型梯田、法令：农业补贴 |
-| 基因健康保障（tech_frontier_health） | 生物学/T1/常规 | 费1250｜权95 | tech_basic_health + tech_genome_mapping | 解锁:建筑：基因诊所 |
-| 地面防御计划（tech_ground_defense_planning） | 军事理论/T1/常规 | 费1250｜权95 | tech_planetary_defenses | 每100士兵岗位所贡献的海军容量：+1 |
-| 气候控制网络（tech_massive_glacier） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
-| 标准颚蚁孵化（tech_mauler_build_speed） | 生物学/T1/常规 | 费1250｜权95 | tech_maulers | 颚蚁建造花费：-5% 颚蚁建造速度：+25%；颚蚁建造花费 -5%；成长体颚蚁建造速度 +25%；成熟体颚蚁建造速度 +25%；完全体颚蚁建造速度 +25%；成长体颚蚁子嗣建造速度 +25%；成熟体颚蚁子嗣建造速度 +25%；完全体颚蚁子嗣建造速度 +25% |
-| 改进颚蚁孵化（tech_mauler_growth_1） | 生物学/T1/常规 | 费1250｜权95 | tech_maulers | 解锁:舰船：成熟体颚蚁、舰船：成熟体颚蚁子嗣、组件：成长体生长腺、组件：代谢循环、组件：腐蚀液体 |
-| 异种水力掌控（tech_noxious_swamp） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
+| [联邦程序](<#联邦程序>)（tech_federation_code） | 治国术/T1/常规 | 费1250｜权85 | tech_colonial_centralization | 外交协议影响力维护费 -25%；解锁外交选项：建立联邦 |
+| [食品加工](<#食品加工>)（tech_food_processing_1） | 生物学/T1/常规 | 费1250｜权95 | tech_eco_simulation | 解锁:建筑：[食物加工厂](<#食物加工厂>)、建筑：[巨型梯田](<#巨型梯田>)、法令：[农业补贴](<#农业补贴>) |
+| [基因健康保障](<#基因健康保障>)（tech_frontier_health） | 生物学/T1/常规 | 费1250｜权95 | tech_basic_health + tech_genome_mapping | 解锁:建筑：[基因诊所](<#基因诊所>) |
+| [地面防御计划](<#地面防御计划>)（tech_ground_defense_planning） | 军事理论/T1/常规 | 费1250｜权95 | tech_planetary_defenses | 每100士兵岗位所贡献的海军容量：+1 |
+| [气候控制网络](<#气候控制网络>)（tech_massive_glacier） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
+| [标准颚蚁孵化](<#标准颚蚁孵化>)（tech_mauler_build_speed） | 生物学/T1/常规 | 费1250｜权95 | tech_maulers | 颚蚁建造花费：-5% 颚蚁建造速度：+25%；颚蚁建造花费 -5%；成长体颚蚁建造速度 +25%；成熟体颚蚁建造速度 +25%；完全体颚蚁建造速度 +25%；成长体颚蚁子嗣建造速度 +25%；成熟体颚蚁子嗣建造速度 +25%；完全体颚蚁子嗣建造速度 +25% |
+| [改进颚蚁孵化](<#改进颚蚁孵化>)（tech_mauler_growth_1） | 生物学/T1/常规 | 费1250｜权95 | tech_maulers | 解锁:舰船：[成熟体颚蚁](<#成熟体颚蚁>)、舰船：[成熟体颚蚁子嗣](<#成熟体颚蚁子嗣>)、组件：[成长体生长腺](<#成长体生长腺>)、组件：[代谢循环](<#代谢循环>)、组件：[腐蚀液体](<#腐蚀液体>) |
+| [异种水力掌控](<#异种水力掌控>)（tech_noxious_swamp） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
 
 #### 社会学（Society）科技数值表（续表 2：第 41–80 项／共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 土壤修复（tech_quicksand_basin） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
-| 海洋生态管理（tech_toxic_kelp） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
-| 标准织蛛孵化（tech_weaver_build_speed） | 生物学/T1/常规 | 费1250｜权95 | tech_weavers | 织蛛建造花费：-5% 织蛛建造速度：+25%；织蛛建造花费 -5%；成长体织蛛建造速度 +25%；成熟体织蛛建造速度 +25%；完全体织蛛建造速度 +25%；成长体织蛛子嗣建造速度 +25%；成熟体织蛛子嗣建造速度 +25%；完全体织蛛子嗣建造速度 +25% |
-| 外星语言学（tech_xeno_linguistics） | 治国术/T1/稀有 | 费1250｜权0 | 无 | 给与少量影响力 可以出现著名领袖。 |
-| 极乐广场（tech_hyper_entertainment_forum） | 治国术/T1/常规 | 费1500｜权90 | tech_holo_entertainment | 解锁:建筑：极乐广场 |
-| 先进颚蚁发育（tech_mauler_growth_2） | 生物学/T1/常规 | 费1500｜权90 | tech_mauler_growth_1 | 解锁:舰船：完全体颚蚁、舰船：远古颚蚁、舰船：完全体颚蚁子嗣、组件：加速成长体生长腺、组件：成熟体生长腺等7项 |
-| 神经植入体（tech_neural_implants） | 治国术/T1/常规 | 费1500｜权90 | 无 | 解锁:建筑：奴隶处理设施、陆军：奴隶部队、陆军：憎恶 |
-| 异星生物学（tech_society_1） | 生物学/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：异星生物实验室 |
-| 外星贸易公司（tech_space_trading） | 治国术/T1/常规 | 费1500｜权90 | tech_interplanetary_commerce | 无额外修正 |
-| 频率调谐（tech_space_whale_weapon_1） | 生物学/T1/常规 | 费1500｜权0 | 无 | 解锁:组件：能量虹吸器、组件：能量虹吸 |
-| 超体进化（tech_gargantuan_evolution） | 生物学/T1/稀有 | 费4000｜权0 | 无 | 岗位产出的能量币 +5% |
-| 大气过滤（tech_colonization_2） | 新世界理论/T2/常规 | 费1500｜权90 | tech_colonization_1 | 无额外修正 |
-| 人工繁育（tech_alien_cloning） | 生物学/T2/常规 | 费2000｜权85 | tech_gravity_wells | 太空兽群繁育政策 |
-| 远古学（tech_archaeostudies） | 远古学/T2/稀有 | 费2000｜权70 | 无 | 解锁:建筑：远古学院 |
-| 策展人考古实验室（tech_archeology_lab_ancrel） | 远古学/T2/稀有 | 费2000｜权85 | 无 | 无额外修正 |
-| 先进生物反应堆（tech_bio_reactor_2） | 生物学/T2/稀有 | 费2000｜权85 | tech_bio_reactor | 解锁:建筑：先进生物反应堆 |
-| 殖民官僚制（tech_colonial_bureaucracy） | 治国术/T2/常规 | 费2000｜权85 | tech_adaptive_bureaucracy | 解锁:建筑：行政园区、建筑：网络枢纽 |
-| 冰封星球栖息地（tech_cryovault） | 新世界理论/T2/常规 | 费2000｜权0 | 无 | 解锁:建筑：冷冻舱 |
-| 文化特使船产出的能量币（tech_cultural_envoys） | 治国术/T2/常规 | 费2000｜权0 | 无 | 解锁:舰船：文化特使船产出的能量币产出的能量币 |
-| 高效吏治（tech_effective_bureaucracy） | 治国术/T2/常规 | 费2000｜权85 | tech_adaptive_bureaucracy | 无额外修正 |
-| 强化冻眠镇静剂（tech_enhanced_cryosleep_sedatives） | 生物学/T2/常规 | 费2000｜权0 | 无 | 无额外修正 |
-| 星系归档（tech_galactic_archivism） | 治国术/T2/常规 | 费2000｜权85 | 无 | 解锁:巨构：博物天枢 |
-| 星海殿堂（tech_galactic_halls） | 治国术/T2/常规 | 费2000｜权85 | 无 | 解锁:巨构：星海殿堂 |
-| 转基因作物（tech_gene_crops） | 生物学/T2/常规 | 费2000｜权85 | tech_eco_simulation | 农夫产出的食物 +5%｜解锁:建筑：自动农业复合体、法令：营养充足、法令：扩大繁育计划 |
-| 全球防御网络（tech_global_defense_grid） | 军事理论/T2/常规 | 费2000｜权85 | tech_ground_defense_planning | 解锁:建筑：堡垒、建筑：坚骨堡垒 |
-| 改进孵化器（tech_improved_incubators） | 生物学/T2/常规 | 费2000｜权65 | tech_alien_cloning | 解锁:舰船：蓝水晶碎片、舰船：绿水晶碎片、舰船：黄水晶碎片、舰船：红水晶碎片、舰船：精英蓝水晶碎片等10项 |
-| 灵能压制（tech_psionic_suppression） | 灵能理论/T2/常规 | 费2000｜权85 | 无 | 解锁:建筑：灵能抑制器、巨构：虚境封印 |
-| 酶解撒网器（tech_weaver_bio_anti_evasion_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_anti_evasion_1 | 无额外修正 |
-| 火力干扰器（tech_weaver_bio_anti_fire_rate_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_anti_fire_rate_1 | 无额外修正 |
-| 缠结脉冲（tech_weaver_bio_confuser_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_confuser_1 | 无额外修正 |
-| 缠绕荚舱发射器（tech_weaver_bio_evasion_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_evasion_1 | 无额外修正 |
-| 织蛛增益发射器（tech_weaver_bio_fire_rate_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_fire_rate_1 | 无额外修正 |
-| 改良孢子发射器（tech_weaver_bio_healing_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_healing_1 | 无额外修正 |
-| 自适应作战算法（tech_adaptive_combat_algorithms） | 军事理论/T2/常规 | 费2500｜权75 | 无 | 解锁:陆军：机械战甲部队、陆军：高级战斗智能人军 |
-| 克隆（tech_cloning） | 生物学/T2/常规 | 费2500｜权75 | tech_genome_mapping | 解锁:建筑：克隆仓 |
-| 殖民集中（tech_colonial_centralization） | 新世界理论/T2/常规 | 费2500｜权75 | tech_planetary_unification | 行政官上限 +1；指挥官上限 +1；科学官上限 +1｜解锁:建筑：行星都城、建筑：行星处理器、建筑：蜂巢枢纽、建筑：审判厅、建筑：指引中心等6项 |
-| 可控变异（tech_controlled_mutations） | 生物学/T2/常规 | 费2500｜权2500 | tech_alien_cloning | 太空兽群变异 |
-| 清除危险野生动物（tech_dangerous_wildlife） | 新世界理论/T2/常规 | 费2500｜权75 | tech_colonization_1 | 无额外修正 |
+| [土壤修复](<#土壤修复>)（tech_quicksand_basin） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
+| [海洋生态管理](<#海洋生态管理>)（tech_toxic_kelp） | 新世界理论/T1/常规 | 费1250｜权95 | tech_colonization_1 | 无额外修正 |
+| [标准织蛛孵化](<#标准织蛛孵化>)（tech_weaver_build_speed） | 生物学/T1/常规 | 费1250｜权95 | tech_weavers | 织蛛建造花费：-5% 织蛛建造速度：+25%；织蛛建造花费 -5%；成长体织蛛建造速度 +25%；成熟体织蛛建造速度 +25%；完全体织蛛建造速度 +25%；成长体织蛛子嗣建造速度 +25%；成熟体织蛛子嗣建造速度 +25%；完全体织蛛子嗣建造速度 +25% |
+| [外星语言学](<#外星语言学>)（tech_xeno_linguistics） | 治国术/T1/稀有 | 费1250｜权0 | 无 | 给与少量影响力 可以出现著名领袖。 |
+| [极乐广场](<#极乐广场>)（tech_hyper_entertainment_forum） | 治国术/T1/常规 | 费1500｜权90 | tech_holo_entertainment | 解锁:建筑：[极乐广场](<#极乐广场>) |
+| [先进颚蚁发育](<#先进颚蚁发育>)（tech_mauler_growth_2） | 生物学/T1/常规 | 费1500｜权90 | tech_mauler_growth_1 | 解锁:舰船：[完全体颚蚁](<#完全体颚蚁>)、舰船：[远古颚蚁](<#远古颚蚁>)、舰船：[完全体颚蚁子嗣](<#完全体颚蚁子嗣>)、组件：[加速成长体生长腺](<#加速成长体生长腺>)、组件：成熟体生长腺等7项 |
+| [神经植入体](<#神经植入体>)（tech_neural_implants） | 治国术/T1/常规 | 费1500｜权90 | 无 | 解锁:建筑：[奴隶处理设施](<#奴隶处理设施>)、陆军：[奴隶部队](<#奴隶部队>)、陆军：[憎恶](<#憎恶>) |
+| [异星生物学](<#异星生物学>)（tech_society_1） | 生物学/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：[异星生物实验室](<#异星生物实验室>) |
+| [外星贸易公司](<#外星贸易公司>)（tech_space_trading） | 治国术/T1/常规 | 费1500｜权90 | tech_interplanetary_commerce | 无额外修正 |
+| [频率调谐](<#频率调谐>)（tech_space_whale_weapon_1） | 生物学/T1/常规 | 费1500｜权0 | 无 | 解锁:组件：[能量虹吸器](<#能量虹吸器>)、组件：[能量虹吸](<#能量虹吸>) |
+| [超体进化](<#超体进化>)（tech_gargantuan_evolution） | 生物学/T1/稀有 | 费4000｜权0 | 无 | 岗位产出的能量币 +5% |
+| [大气过滤](<#大气过滤>)（tech_colonization_2） | 新世界理论/T2/常规 | 费1500｜权90 | tech_colonization_1 | 无额外修正 |
+| [人工繁育](<#人工繁育>)（tech_alien_cloning） | 生物学/T2/常规 | 费2000｜权85 | tech_gravity_wells | 太空兽群繁育政策 |
+| [远古学](<#远古学>)（tech_archaeostudies） | 远古学/T2/稀有 | 费2000｜权70 | 无 | 解锁:建筑：[远古学院](<#远古学院>) |
+| [策展人考古实验室](<#策展人考古实验室>)（tech_archeology_lab_ancrel） | 远古学/T2/稀有 | 费2000｜权85 | 无 | 无额外修正 |
+| [先进生物反应堆](<#先进生物反应堆>)（tech_bio_reactor_2） | 生物学/T2/稀有 | 费2000｜权85 | tech_bio_reactor | 解锁:建筑：[先进生物反应堆](<#先进生物反应堆>) |
+| [殖民官僚制](<#殖民官僚制>)（tech_colonial_bureaucracy） | 治国术/T2/常规 | 费2000｜权85 | tech_adaptive_bureaucracy | 解锁:建筑：[行政园区](<#行政园区>)、建筑：[网络枢纽](<#网络枢纽>) |
+| [冰封星球栖息地](<#冰封星球栖息地>)（tech_cryovault） | 新世界理论/T2/常规 | 费2000｜权0 | 无 | 解锁:建筑：[冷冻舱](<#冷冻舱>) |
+| [文化特使船产出的能量币](<#文化特使船产出的能量币>)（tech_cultural_envoys） | 治国术/T2/常规 | 费2000｜权0 | 无 | 解锁:舰船：文化特使船产出的能量币产出的能量币 |
+| [高效吏治](<#高效吏治>)（tech_effective_bureaucracy） | 治国术/T2/常规 | 费2000｜权85 | tech_adaptive_bureaucracy | 无额外修正 |
+| [强化冻眠镇静剂](<#强化冻眠镇静剂>)（tech_enhanced_cryosleep_sedatives） | 生物学/T2/常规 | 费2000｜权0 | 无 | 无额外修正 |
+| [星系归档](<#星系归档>)（tech_galactic_archivism） | 治国术/T2/常规 | 费2000｜权85 | 无 | 解锁:巨构：[博物天枢](<#博物天枢>) |
+| [星海殿堂](<#星海殿堂>)（tech_galactic_halls） | 治国术/T2/常规 | 费2000｜权85 | 无 | 解锁:巨构：[星海殿堂](<#星海殿堂>) |
+| [转基因作物](<#转基因作物>)（tech_gene_crops） | 生物学/T2/常规 | 费2000｜权85 | tech_eco_simulation | 农夫产出的食物 +5%｜解锁:建筑：[自动农业复合体](<#自动农业复合体>)、法令：[营养充足](<#营养充足>)、法令：[扩大繁育计划](<#扩大繁育计划>) |
+| [全球防御网络](<#全球防御网络>)（tech_global_defense_grid） | 军事理论/T2/常规 | 费2000｜权85 | tech_ground_defense_planning | 解锁:建筑：[堡垒](<#堡垒>)、建筑：[坚骨堡垒](<#坚骨堡垒>) |
+| [改进孵化器](<#改进孵化器>)（tech_improved_incubators） | 生物学/T2/常规 | 费2000｜权65 | tech_alien_cloning | 解锁:舰船：[蓝水晶碎片](<#蓝水晶碎片>)、舰船：[绿水晶碎片](<#绿水晶碎片>)、舰船：[黄水晶碎片](<#黄水晶碎片>)、舰船：[红水晶碎片](<#红水晶碎片>)、舰船：精英蓝水晶碎片等10项 |
+| [灵能压制](<#灵能压制>)（tech_psionic_suppression） | 灵能理论/T2/常规 | 费2000｜权85 | 无 | 解锁:建筑：[灵能抑制器](<#灵能抑制器>)、巨构：[虚境封印](<#虚境封印>) |
+| [酶解撒网器](<#酶解撒网器>)（tech_weaver_bio_anti_evasion_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_anti_evasion_1 | 无额外修正 |
+| [火力干扰器](<#火力干扰器>)（tech_weaver_bio_anti_fire_rate_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_anti_fire_rate_1 | 无额外修正 |
+| [缠结脉冲](<#缠结脉冲>)（tech_weaver_bio_confuser_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_confuser_1 | 无额外修正 |
+| [缠绕荚舱发射器](<#缠绕荚舱发射器>)（tech_weaver_bio_evasion_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_evasion_1 | 无额外修正 |
+| [织蛛增益发射器](<#织蛛增益发射器>)（tech_weaver_bio_fire_rate_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_fire_rate_1 | 无额外修正 |
+| [改良孢子发射器](<#改良孢子发射器>)（tech_weaver_bio_healing_2） | 生物学/T2/常规 | 费2000｜权85 | tech_weaver_bio_healing_1 | 无额外修正 |
+| [自适应作战算法](<#自适应作战算法>)（tech_adaptive_combat_algorithms） | 军事理论/T2/常规 | 费2500｜权75 | 无 | 解锁:陆军：[机械战甲部队](<#机械战甲部队>)、陆军：[高级战斗智能人军](<#高级战斗智能人军>) |
+| [克隆](<#克隆>)（tech_cloning） | 生物学/T2/常规 | 费2500｜权75 | tech_genome_mapping | 解锁:建筑：[克隆仓](<#克隆仓>) |
+| [殖民集中](<#殖民集中>)（tech_colonial_centralization） | 新世界理论/T2/常规 | 费2500｜权75 | tech_planetary_unification | 行政官上限 +1；指挥官上限 +1；科学官上限 +1｜解锁:建筑：[行星都城](<#行星都城>)、建筑：[行星处理器](<#行星处理器>)、建筑：[蜂巢枢纽](<#蜂巢枢纽>)、建筑：[审判厅](<#审判厅>)、建筑：指引中心等6项 |
+| [可控变异](<#可控变异>)（tech_controlled_mutations） | 生物学/T2/常规 | 费2500｜权2500 | tech_alien_cloning | 太空兽群变异 |
+| [清除危险野生动物](<#清除危险野生动物>)（tech_dangerous_wildlife） | 新世界理论/T2/常规 | 费2500｜权75 | tech_colonization_1 | 无额外修正 |
 | 学说：支援船队（tech_doctrine_navy_size_2） | 军事理论/T2/常规 | 费2500｜权75 | tech_doctrine_navy_size_1 | 无额外修正 |
-| 表观遗传学触发器（tech_epigenetic_triggers） | 生物学/T2/常规 | 费2500｜权75 | tech_genome_mapping | 提升 |
+| [表观遗传学触发器](<#表观遗传学触发器>)（tech_epigenetic_triggers） | 生物学/T2/常规 | 费2500｜权75 | tech_genome_mapping | 提升 |
 
 #### 社会学（Society）科技数值表（续表 3：第 81–120 项／共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 星际扩张（tech_galactic_ambitions） | 新世界理论/T2/常规 | 费2500｜权75 | 无 | 无额外修正 |
-| 传承遗迹（tech_heritage_site） | 治国术/T2/常规 | 费2500｜权75 | tech_cultural_heritage | 解锁:建筑：传承遗迹、建筑：静谧之柱、建筑：模拟中心、建筑：商业管理枢纽、建筑：感知中心等10项 |
-| 簇状突触（tech_hive_cluster） | 治国术/T2/常规 | 费2500｜权75 | tech_hive_node | 解锁:建筑：突触群、法令：突触强化 |
-| 全息仪式（tech_holographic_rituals） | 治国术/T2/常规 | 费2500｜权75 | tech_planetary_government | 解锁:建筑：全息神殿、建筑：恐怖全息寺庙 |
-| 星际舰队传统（tech_interstellar_fleet_traditions） | 军事理论/T2/常规 | 费2500｜权75 | 无 | 无额外修正 |
-| 地表重塑（tech_mountain_range） | 新世界理论/T2/常规 | 费2500｜权75 | tech_colonization_1 | 无额外修正 |
-| 皮下刺激（tech_subdermal_stimulation） | 生物学/T2/稀有 | 费2500｜权75 | tech_genome_mapping | 化学极乐 |
-| 活性增强剂（tech_vitality_boosters） | 生物学/T2/常规 | 费2500｜权75 | tech_genome_mapping | 无额外修正 |
-| 火山熔炉（tech_volcanic_forge） | 新世界理论/T2/稀有 | 费2500｜权85 | 无 | 解锁:建筑：火山熔炉、建筑：火山铸造厂 |
-| 火山环境改造（tech_volcanic_terraforming） | 新世界理论/T2/稀有 | 费2500｜权70 | tech_terrestrial_sculpting + tech_volcano | 无额外修正 |
-| 地壳深部工程（tech_volcano） | 新世界理论/T2/常规 | 费2500｜权75 | tech_colonization_1 | 无额外修正 |
-| 改进织蛛孵化（tech_weaver_growth_1） | 生物学/T2/常规 | 费2500｜权75 | tech_weavers | 解锁:舰船：成熟体织蛛、舰船：成熟体织蛛子嗣、组件：成长体生长腺、组件：发育信息素、组件：基础共生放大器 |
-| 簇状突触（tech_wilderness_cluster） | 治国术/T2/常规 | 费2500｜权75 | tech_wilderness_node | 解锁:建筑：共栖山谷、建筑：化身密林 |
-| 异种外交（tech_xeno_diplomacy） | 治国术/T2/常规 | 费2500｜权85 | tech_federation_code | 解锁:建筑：大使馆大楼、建筑：企业大使馆、建筑：假情报中心 |
-| 外星地形学（tech_alien_topography） | 新世界理论/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
-| 鞭毛武器化（tech_amoeba_strike_craft_1） | 生物学/T2/常规 | 费3000｜权0 | 无 | 解锁:组件：变形虫鞭毛、组件：鞭毛游群 |
-| 奥术解密（tech_arcane_deciphering） | 远古学/T2/稀有 | 费3000｜权70 | 无 | 稀有文物逆向工程 |
-| 人工道德规范（tech_artificial_moral_codes） | 治国术/T2/常规 | 费3000｜权75 | 无 | 解锁:法令：网道娱乐 |
-| 自主代理（tech_autonomous_agents） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 每月影响力 +1 |
-| 改进生产（tech_capital_productivity_1） | 治国术/T2/常规 | 费3000｜权70 | tech_planetary_unification | 首府建筑： 岗位效率：+5% |
-| 恶劣环境适应（tech_colonization_3） | 新世界理论/T2/常规 | 费3000｜权70 | tech_colonization_2 | 无额外修正 |
-| 蜗居（tech_compact_living） | 治国术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [星际扩张](<#星际扩张>)（tech_galactic_ambitions） | 新世界理论/T2/常规 | 费2500｜权75 | 无 | 无额外修正 |
+| [传承遗迹](<#传承遗迹>)（tech_heritage_site） | 治国术/T2/常规 | 费2500｜权75 | tech_cultural_heritage | 解锁:建筑：[传承遗迹](<#传承遗迹>)、建筑：[静谧之柱](<#静谧之柱>)、建筑：[模拟中心](<#模拟中心>)、建筑：[商业管理枢纽](<#商业管理枢纽>)、建筑：感知中心等10项 |
+| [簇状突触](<#簇状突触>)（tech_hive_cluster） | 治国术/T2/常规 | 费2500｜权75 | tech_hive_node | 解锁:建筑：[突触群](<#突触群>)、法令：[突触强化](<#突触强化>) |
+| [全息仪式](<#全息仪式>)（tech_holographic_rituals） | 治国术/T2/常规 | 费2500｜权75 | tech_planetary_government | 解锁:建筑：[全息神殿](<#全息神殿>)、建筑：[恐怖全息寺庙](<#恐怖全息寺庙>) |
+| [星际舰队传统](<#星际舰队传统>)（tech_interstellar_fleet_traditions） | 军事理论/T2/常规 | 费2500｜权75 | 无 | 无额外修正 |
+| [地表重塑](<#地表重塑>)（tech_mountain_range） | 新世界理论/T2/常规 | 费2500｜权75 | tech_colonization_1 | 无额外修正 |
+| [皮下刺激](<#皮下刺激>)（tech_subdermal_stimulation） | 生物学/T2/稀有 | 费2500｜权75 | tech_genome_mapping | 化学极乐 |
+| [活性增强剂](<#活性增强剂>)（tech_vitality_boosters） | 生物学/T2/常规 | 费2500｜权75 | tech_genome_mapping | 无额外修正 |
+| [火山熔炉](<#火山熔炉>)（tech_volcanic_forge） | 新世界理论/T2/稀有 | 费2500｜权85 | 无 | 解锁:建筑：[火山熔炉](<#火山熔炉>)、建筑：[火山铸造厂](<#火山铸造厂>) |
+| [火山环境改造](<#火山环境改造>)（tech_volcanic_terraforming） | 新世界理论/T2/稀有 | 费2500｜权70 | tech_terrestrial_sculpting + tech_volcano | 无额外修正 |
+| [地壳深部工程](<#地壳深部工程>)（tech_volcano） | 新世界理论/T2/常规 | 费2500｜权75 | tech_colonization_1 | 无额外修正 |
+| [改进织蛛孵化](<#改进织蛛孵化>)（tech_weaver_growth_1） | 生物学/T2/常规 | 费2500｜权75 | tech_weavers | 解锁:舰船：[成熟体织蛛](<#成熟体织蛛>)、舰船：[成熟体织蛛子嗣](<#成熟体织蛛子嗣>)、组件：[成长体生长腺](<#成长体生长腺>)、组件：[发育信息素](<#发育信息素>)、组件：[基础共生放大器](<#基础共生放大器>) |
+| [簇状突触](<#簇状突触>)（tech_wilderness_cluster） | 治国术/T2/常规 | 费2500｜权75 | tech_wilderness_node | 解锁:建筑：[共栖山谷](<#共栖山谷>)、建筑：[化身密林](<#化身密林>) |
+| [异种外交](<#异种外交>)（tech_xeno_diplomacy） | 治国术/T2/常规 | 费2500｜权85 | tech_federation_code | 解锁:建筑：[大使馆大楼](<#大使馆大楼>)、建筑：[企业大使馆](<#企业大使馆>)、建筑：[假情报中心](<#假情报中心>) |
+| [外星地形学](<#外星地形学>)（tech_alien_topography） | 新世界理论/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [鞭毛武器化](<#鞭毛武器化>)（tech_amoeba_strike_craft_1） | 生物学/T2/常规 | 费3000｜权0 | 无 | 解锁:组件：[变形虫鞭毛](<#变形虫鞭毛>)、组件：[鞭毛游群](<#鞭毛游群>) |
+| [奥术解密](<#奥术解密>)（tech_arcane_deciphering） | 远古学/T2/稀有 | 费3000｜权70 | 无 | 稀有文物逆向工程 |
+| [人工道德规范](<#人工道德规范>)（tech_artificial_moral_codes） | 治国术/T2/常规 | 费3000｜权75 | 无 | 解锁:法令：[网道娱乐](<#网道娱乐>) |
+| [自主代理](<#自主代理>)（tech_autonomous_agents） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 每月影响力 +1 |
+| [改进生产](<#改进生产>)（tech_capital_productivity_1） | 治国术/T2/常规 | 费3000｜权70 | tech_planetary_unification | 首府建筑： 岗位效率：+5% |
+| [恶劣环境适应](<#恶劣环境适应>)（tech_colonization_3） | 新世界理论/T2/常规 | 费3000｜权70 | tech_colonization_2 | 无额外修正 |
+| [蜗居](<#蜗居>)（tech_compact_living） | 治国术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
 | 学说：灵巧编队（tech_doctrine_fleet_size_2） | 军事理论/T2/常规 | 费3000｜权70 | tech_doctrine_fleet_size_1 | 无额外修正 |
-| 细胞修复（tech_frontier_hospital） | 生物学/T2/常规 | 费3000｜权70 | tech_frontier_health + tech_colonial_centralization | 解锁:建筑：细胞修复中心 |
-| 基因库（tech_gene_banks） | 生物学/T2/稀有 | 费3000｜权70 | tech_cloning | 解锁:陆军：克隆人部队 |
-| 星际战役（tech_interstellar_campaigns） | 军事理论/T2/常规 | 费3000｜权70 | tech_galactic_ambitions | 无额外修正 |
-| 活体国度（tech_living_state） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 派系资源产出 +5% |
-| 初步节点剔除（tech_node_culling_1） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 无额外修正 |
-| 初步节点格式化（tech_node_reformatting_1） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 无额外修正 |
-| 流放地（tech_penal_colonies） | 治国术/T2/稀有 | 费3000｜权70 | tech_artificial_moral_codes | 解锁:决议：创建流放地 |
-| 瓷金基础设施（tech_planetary_infrastructure_1） | 新世界理论/T2/常规 | 费3000｜权70 | tech_colonial_centralization + tech_ship_armor_2 | 基础设施花费 -10%；居住站最大区划数 +1 |
-| 掠食策略（tech_predatory_tactics） | 军事理论/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
-| 度假星球（tech_resort_colonies） | 治国术/T2/常规 | 费3000｜权70 | tech_artificial_moral_codes | 解锁:决议：创建度假星球 |
-| 令人满意的侮辱技巧（tech_satisfying_insults） | 治国术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
-| 奴隶星球（tech_slave_colonies） | 治国术/T2/常规 | 费3000｜权70 | tech_neural_implants | 解锁:决议：创建奴隶星球 |
-| 神经编织（tech_society_2） | 生物学/T2/常规 | 费3000｜权70 | tech_society_1 | 解锁:建筑：神经遗传学院 |
-| 地表塑造（tech_terrestrial_sculpting） | 新世界理论/T2/常规 | 费3000｜权70 | tech_colonization_1 或 tech_planetary_engineering | 环境改造｜解锁:法令：环境改造气体 |
-| 齐心协力（tech_unity_of_purpose） | 治国术/T2/常规 | 费3000｜权70 | 无 | 解锁:法令：网道娱乐 |
-| 先进织蛛发育（tech_weaver_growth_2） | 生物学/T2/常规 | 费3000｜权70 | tech_weaver_growth_1 | 解锁:舰船：完全体织蛛、舰船：远古织蛛、舰船：完全体织蛛子嗣、组件：加速成长体生长腺、组件：成熟体生长腺等7项 |
-| 异星美学（tech_xeno_aesthetics） | 治国术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [细胞修复](<#细胞修复>)（tech_frontier_hospital） | 生物学/T2/常规 | 费3000｜权70 | tech_frontier_health + tech_colonial_centralization | 解锁:建筑：[细胞修复中心](<#细胞修复中心>) |
+| [基因库](<#基因库>)（tech_gene_banks） | 生物学/T2/稀有 | 费3000｜权70 | tech_cloning | 解锁:陆军：[克隆人部队](<#克隆人部队>) |
+| [星际战役](<#星际战役>)（tech_interstellar_campaigns） | 军事理论/T2/常规 | 费3000｜权70 | tech_galactic_ambitions | 无额外修正 |
+| [活体国度](<#活体国度>)（tech_living_state） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 派系资源产出 +5% |
+| [初步节点剔除](<#初步节点剔除>)（tech_node_culling_1） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 无额外修正 |
+| [初步节点格式化](<#初步节点格式化>)（tech_node_reformatting_1） | 治国术/T2/常规 | 费3000｜权70 | tech_colonial_centralization | 无额外修正 |
+| [流放地](<#流放地>)（tech_penal_colonies） | 治国术/T2/稀有 | 费3000｜权70 | tech_artificial_moral_codes | 解锁:决议：[创建流放地](<#创建流放地>) |
+| [瓷金基础设施](<#瓷金基础设施>)（tech_planetary_infrastructure_1） | 新世界理论/T2/常规 | 费3000｜权70 | tech_colonial_centralization + tech_ship_armor_2 | 基础设施花费 -10%；居住站最大区划数 +1 |
+| [掠食策略](<#掠食策略>)（tech_predatory_tactics） | 军事理论/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [度假星球](<#度假星球>)（tech_resort_colonies） | 治国术/T2/常规 | 费3000｜权70 | tech_artificial_moral_codes | 解锁:决议：[创建度假星球](<#创建度假星球>) |
+| [令人满意的侮辱技巧](<#令人满意的侮辱技巧>)（tech_satisfying_insults） | 治国术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [奴隶星球](<#奴隶星球>)（tech_slave_colonies） | 治国术/T2/常规 | 费3000｜权70 | tech_neural_implants | 解锁:决议：[创建奴隶星球](<#创建奴隶星球>) |
+| [神经编织](<#神经编织>)（tech_society_2） | 生物学/T2/常规 | 费3000｜权70 | tech_society_1 | 解锁:建筑：[神经遗传学院](<#神经遗传学院>) |
+| [地表塑造](<#地表塑造>)（tech_terrestrial_sculpting） | 新世界理论/T2/常规 | 费3000｜权70 | tech_colonization_1 或 tech_planetary_engineering | 环境改造｜解锁:法令：[环境改造气体](<#环境改造气体>) |
+| [齐心协力](<#齐心协力>)（tech_unity_of_purpose） | 治国术/T2/常规 | 费3000｜权70 | 无 | 解锁:法令：[网道娱乐](<#网道娱乐>) |
+| [先进织蛛发育](<#先进织蛛发育>)（tech_weaver_growth_2） | 生物学/T2/常规 | 费3000｜权70 | tech_weaver_growth_1 | 解锁:舰船：[完全体织蛛](<#完全体织蛛>)、舰船：[远古织蛛](<#远古织蛛>)、舰船：[完全体织蛛子嗣](<#完全体织蛛子嗣>)、组件：[加速成长体生长腺](<#加速成长体生长腺>)、组件：成熟体生长腺等7项 |
+| [异星美学](<#异星美学>)（tech_xeno_aesthetics） | 治国术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
 
 #### 社会学（Society）科技数值表（续表 4：第 121–160 项／共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
 | 学说：奇异循环（tech_akx_worm_2） | 治国术/T3/稀有 | 费4000｜权60 | 无 | 无额外修正 |
-| 光环共鸣（tech_aura_resonation） | 灵能理论/T3/稀有 | 费4000｜权0 | tech_psionic_aura | 无额外修正 |
-| 民用方舟（tech_civilian_arkship） | 新世界理论/T3/常规 | 费4000｜权65 | tech_planetary_engineering + tech_arkship_construction | 解锁:舰船：民用方舟 I |
-| 战斗训练（tech_combat_training） | 军事理论/T3/常规 | 费4000｜权65 | tech_centralized_command | 无额外修正 |
+| [光环共鸣](<#光环共鸣>)（tech_aura_resonation） | 灵能理论/T3/稀有 | 费4000｜权0 | tech_psionic_aura | 无额外修正 |
+| [民用方舟](<#民用方舟>)（tech_civilian_arkship） | 新世界理论/T3/常规 | 费4000｜权65 | tech_planetary_engineering + tech_arkship_construction | 解锁:舰船：[民用方舟](<#民用方舟>) I |
+| [战斗训练](<#战斗训练>)（tech_combat_training） | 军事理论/T3/常规 | 费4000｜权65 | tech_centralized_command | 无额外修正 |
 | 学说：星际后勤（tech_doctrine_navy_size_3） | 军事理论/T3/常规 | 费4000｜权65 | tech_doctrine_navy_size_2 | 无额外修正 |
-| 高管休闲项目（tech_executive_retreat） | 治国术/T3/常规 | 费4000｜权65 | 无 | 解锁:建筑：高管度假村 |
-| 高级食品加工（tech_food_processing_2） | 生物学/T3/常规 | 费4000｜权65 | tech_food_processing_1 | 解锁:建筑：食物处理中心、建筑：森林学种植园 |
-| 星河官僚制（tech_galactic_bureaucracy） | 治国术/T3/常规 | 费4000｜权65 | tech_colonial_bureaucracy | 解锁:建筑：复合型行政区、建筑：系统汇流中心、法令：网道主导 |
-| 基因剪裁（tech_gene_tailoring） | 生物学/T3/常规 | 费4000｜权65 | tech_genome_mapping | 物种修饰点：；有机体物种修饰点 +2｜基因修饰；自我修饰 |
-| 地质辐射环境改造（tech_georadiation_terraforming） | 新世界理论/T3/常规 | 费4000｜权0 | 无 | 解锁殖民地决议：毒化星球 |
-| 全球生产策略（tech_global_production_strategy） | 治国术/T3/常规 | 费4000｜权65 | tech_alloys_1 + tech_colonial_centralization | 解锁:建筑：生产部、建筑：资源处理中心、建筑：服务工坊、建筑：船员调配中心、法令：工业补贴等6项 |
-| 孵后（tech_harbingers） | 生物学/T3/常规 | 费4000｜权65 | tech_weavers | 解锁:舰船：成长体孵后、舰船：远古孵后、舰船：成长体孵后子嗣 |
-| 农业乌托邦（tech_housing_agrarian_idyll） | 治国术/T3/常规 | 费4000｜权65 | 无 | 农业区划住房：+200 |
-| 意识形态投射（tech_ideology_projection_1） | 治国术/T3/常规 | 费4000｜权65 | tech_galactic_halls | 星海殿堂意识形态场域 +25%；星海殿堂迁移花费 -25%；星海殿堂殖民地增强 +25% |
-| 星际经济学（tech_interstellar_economics） | 治国术/T3/常规 | 费4000｜权65 | tech_space_trading | 解锁:建筑：超级商业复合区、建筑：全息影像工作室 |
-| 代谢气体（tech_metabolic_gases） | 生物学/T3/常规 | 费4000｜权45 | tech_improved_incubators | 解锁:舰船：蓝水晶精髓、舰船：绿水晶精髓、舰船：黄水晶精髓、舰船：红水晶精髓、舰船：精英蓝水晶精髓等15项 |
-| 纳米活性作物（tech_nano_vitality_crops） | 生物学/T3/常规 | 费4000｜权65 | tech_gene_crops | 农夫产出的食物 +5%｜解锁:建筑：行星耕作网格 |
-| 田园建筑学（tech_paradise_dome） | 治国术/T3/常规 | 费4000｜权65 | tech_housing_1 | 解锁:建筑：乐土园、建筑：乌托邦式公共住房、建筑：有机天堂 |
-| 拜金教数据建模（tech_prescient_data_modeling） | 治国术/T3/稀有 | 费4000｜权0 | 无 | 岗位产出的贸易 +2.5% |
-| 灵能光环（tech_psionic_aura） | 灵能理论/T3/稀有 | 费4000｜权0 | 无 | 灵潜时的成功率：+10%｜灵能光环 |
-| 灵能屏障（tech_psionic_barrier） | 灵能理论/T3/稀有 | 费4000｜权0 | tech_psionic_theory | 解锁:组件：小型灵能共振组织、组件：中型灵能共振组织、组件：大型灵能共振组织、组件：小型灵能屏障、组件：中型灵能屏障等7项 |
-| 灵能理论（tech_psionic_theory） | 灵能理论/T3/稀有 | 费4000｜权65 | 无 | 解锁:建筑：虚境观测站 |
-| 改装标准（tech_refit_standards） | 军事理论/T3/常规 | 费4000｜权65 | tech_interstellar_fleet_traditions | 舰船维护费 -5% |
-| 资源处理算法（tech_resource_processing_algorithms） | 治国术/T3/常规 | 费4000｜权65 | tech_unity_of_purpose | 岗位产出的资源 +2.5% |
-| 死寂星球适应（tech_tomb_world_adaption） | 新世界理论/T3/稀有 | 费4000｜权65 | tech_colonization_3 | 死寂星球宜居性 +20% |
-| 分裂核心（tech_unique_mutation_crystalline_entity） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
-| 胃袋喷泉（tech_unique_mutation_cutholoid） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 解锁:组件：胃袋喷泉 |
-| 吸血鞭毛（tech_unique_mutation_space_amoeba） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 解锁:组件：吸血鞭毛 |
-| 群兽合唱（tech_unique_mutation_tiyanki） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
-| 剧毒囊肿（tech_unique_mutation_voidworm） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
-| 虚空虫免疫（tech_voidworm_immunity） | 生物学/T3/常规 | 费4000｜权0 | 无 | 殖民地不受虚空虫轰炸的影响。 对虚空虫伤害：+15%；对虚空虫伤害 +15%；对虚空虫伤害 +15%；对虚空虫伤害 +15%；对虚空虫伤害 +15% |
-| 寻觅碎片阵列（tech_weaver_bio_anti_evasion_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_anti_evasion_2 | 无额外修正 |
-| 心智导弹（tech_weaver_bio_anti_fire_rate_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_anti_fire_rate_2 | 无额外修正 |
-| 神经浩劫（tech_weaver_bio_confuser_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_confuser_2 | 无额外修正 |
-| 敏捷尖峰阵列（tech_weaver_bio_evasion_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_evasion_2 | 无额外修正 |
-| 织蛛有机科技增幅器（tech_weaver_bio_fire_rate_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_fire_rate_2 | 无额外修正 |
-| 先进孢子发射器（tech_weaver_bio_healing_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_healing_2 | 无额外修正 |
-| 外星拓展中介（tech_xeno_tourism_agency） | 治国术/T3/常规 | 费4000｜权65 | 无 | 解锁:建筑：外星拓展中介 |
-| 自动综合处理算法（tech_autocurating_vault） | 治国术/T3/常规 | 费5000｜权65 | tech_administrative_ai + tech_colonial_centralization | 解锁:建筑：自新博物馆、建筑：收藏宝库、建筑：阿尔法枢纽、建筑：创造性展览舱、建筑：星际航旅大厅 |
-| 集中指挥（tech_centralized_command） | 军事理论/T3/常规 | 费5000｜权60 | 无 | 解锁:建筑：军事学院 |
+| [高管休闲项目](<#高管休闲项目>)（tech_executive_retreat） | 治国术/T3/常规 | 费4000｜权65 | 无 | 解锁:建筑：[高管度假村](<#高管度假村>) |
+| [高级食品加工](<#高级食品加工>)（tech_food_processing_2） | 生物学/T3/常规 | 费4000｜权65 | tech_food_processing_1 | 解锁:建筑：[食物处理中心](<#食物处理中心>)、建筑：[森林学种植园](<#森林学种植园>) |
+| [星河官僚制](<#星河官僚制>)（tech_galactic_bureaucracy） | 治国术/T3/常规 | 费4000｜权65 | tech_colonial_bureaucracy | 解锁:建筑：[复合型行政区](<#复合型行政区>)、建筑：[系统汇流中心](<#系统汇流中心>)、法令：[网道主导](<#网道主导>) |
+| [基因剪裁](<#基因剪裁>)（tech_gene_tailoring） | 生物学/T3/常规 | 费4000｜权65 | tech_genome_mapping | 物种修饰点：；有机体物种修饰点 +2｜基因修饰；自我修饰 |
+| [地质辐射环境改造](<#地质辐射环境改造>)（tech_georadiation_terraforming） | 新世界理论/T3/常规 | 费4000｜权0 | 无 | 解锁殖民地决议：[毒化星球](<#毒化星球>) |
+| [全球生产策略](<#全球生产策略>)（tech_global_production_strategy） | 治国术/T3/常规 | 费4000｜权65 | tech_alloys_1 + tech_colonial_centralization | 解锁:建筑：[生产部](<#生产部>)、建筑：[资源处理中心](<#资源处理中心>)、建筑：[服务工坊](<#服务工坊>)、建筑：[船员调配中心](<#船员调配中心>)、法令：工业补贴等6项 |
+| [孵后](<#孵后>)（tech_harbingers） | 生物学/T3/常规 | 费4000｜权65 | tech_weavers | 解锁:舰船：[成长体孵后](<#成长体孵后>)、舰船：[远古孵后](<#远古孵后>)、舰船：[成长体孵后子嗣](<#成长体孵后子嗣>) |
+| [农业乌托邦](<#农业乌托邦>)（tech_housing_agrarian_idyll） | 治国术/T3/常规 | 费4000｜权65 | 无 | 农业区划住房：+200 |
+| [意识形态投射](<#意识形态投射>)（tech_ideology_projection_1） | 治国术/T3/常规 | 费4000｜权65 | tech_galactic_halls | 星海殿堂意识形态场域 +25%；星海殿堂迁移花费 -25%；星海殿堂殖民地增强 +25% |
+| [星际经济学](<#星际经济学>)（tech_interstellar_economics） | 治国术/T3/常规 | 费4000｜权65 | tech_space_trading | 解锁:建筑：[超级商业复合区](<#超级商业复合区>)、建筑：[全息影像工作室](<#全息影像工作室>) |
+| [代谢气体](<#代谢气体>)（tech_metabolic_gases） | 生物学/T3/常规 | 费4000｜权45 | tech_improved_incubators | 解锁:舰船：[蓝水晶精髓](<#蓝水晶精髓>)、舰船：[绿水晶精髓](<#绿水晶精髓>)、舰船：[黄水晶精髓](<#黄水晶精髓>)、舰船：[红水晶精髓](<#红水晶精髓>)、舰船：精英蓝水晶精髓等15项 |
+| [纳米活性作物](<#纳米活性作物>)（tech_nano_vitality_crops） | 生物学/T3/常规 | 费4000｜权65 | tech_gene_crops | 农夫产出的食物 +5%｜解锁:建筑：[行星耕作网格](<#行星耕作网格>) |
+| [田园建筑学](<#田园建筑学>)（tech_paradise_dome） | 治国术/T3/常规 | 费4000｜权65 | tech_housing_1 | 解锁:建筑：[乐土园](<#乐土园>)、建筑：[乌托邦式公共住房](<#乌托邦式公共住房>)、建筑：[有机天堂](<#有机天堂>) |
+| [拜金教数据建模](<#拜金教数据建模>)（tech_prescient_data_modeling） | 治国术/T3/稀有 | 费4000｜权0 | 无 | 岗位产出的贸易 +2.5% |
+| [灵能光环](<#灵能光环>)（tech_psionic_aura） | 灵能理论/T3/稀有 | 费4000｜权0 | 无 | 灵潜时的成功率：+10%｜灵能光环 |
+| [灵能屏障](<#灵能屏障>)（tech_psionic_barrier） | 灵能理论/T3/稀有 | 费4000｜权0 | tech_psionic_theory | 解锁:组件：[小型灵能共振组织](<#小型灵能共振组织>)、组件：[中型灵能共振组织](<#中型灵能共振组织>)、组件：[大型灵能共振组织](<#大型灵能共振组织>)、组件：[小型灵能屏障](<#小型灵能屏障>)、组件：中型灵能屏障等7项 |
+| [灵能理论](<#灵能理论>)（tech_psionic_theory） | 灵能理论/T3/稀有 | 费4000｜权65 | 无 | 解锁:建筑：[虚境观测站](<#虚境观测站>) |
+| [改装标准](<#改装标准>)（tech_refit_standards） | 军事理论/T3/常规 | 费4000｜权65 | tech_interstellar_fleet_traditions | 舰船维护费 -5% |
+| [资源处理算法](<#资源处理算法>)（tech_resource_processing_algorithms） | 治国术/T3/常规 | 费4000｜权65 | tech_unity_of_purpose | 岗位产出的资源 +2.5% |
+| [死寂星球适应](<#死寂星球适应>)（tech_tomb_world_adaption） | 新世界理论/T3/稀有 | 费4000｜权65 | tech_colonization_3 | 死寂星球宜居性 +20% |
+| [分裂核心](<#分裂核心>)（tech_unique_mutation_crystalline_entity） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
+| [胃袋喷泉](<#胃袋喷泉>)（tech_unique_mutation_cutholoid） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 解锁:组件：[胃袋喷泉](<#胃袋喷泉>) |
+| [吸血鞭毛](<#吸血鞭毛>)（tech_unique_mutation_space_amoeba） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 解锁:组件：[吸血鞭毛](<#吸血鞭毛>) |
+| [群兽合唱](<#群兽合唱>)（tech_unique_mutation_tiyanki） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
+| [剧毒囊肿](<#剧毒囊肿>)（tech_unique_mutation_voidworm） | 生物学/T3/常规 | 费4000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
+| [虚空虫免疫](<#虚空虫免疫>)（tech_voidworm_immunity） | 生物学/T3/常规 | 费4000｜权0 | 无 | 殖民地不受虚空虫轰炸的影响。 对虚空虫伤害：+15%；对虚空虫伤害 +15%；对虚空虫伤害 +15%；对虚空虫伤害 +15%；对虚空虫伤害 +15% |
+| [寻觅碎片阵列](<#寻觅碎片阵列>)（tech_weaver_bio_anti_evasion_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_anti_evasion_2 | 无额外修正 |
+| [心智导弹](<#心智导弹>)（tech_weaver_bio_anti_fire_rate_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_anti_fire_rate_2 | 无额外修正 |
+| [神经浩劫](<#神经浩劫>)（tech_weaver_bio_confuser_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_confuser_2 | 无额外修正 |
+| [敏捷尖峰阵列](<#敏捷尖峰阵列>)（tech_weaver_bio_evasion_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_evasion_2 | 无额外修正 |
+| [织蛛有机科技增幅器](<#织蛛有机科技增幅器>)（tech_weaver_bio_fire_rate_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_fire_rate_2 | 无额外修正 |
+| [先进孢子发射器](<#先进孢子发射器>)（tech_weaver_bio_healing_3） | 生物学/T3/常规 | 费4000｜权65 | tech_weaver_bio_healing_2 | 无额外修正 |
+| [外星拓展中介](<#外星拓展中介>)（tech_xeno_tourism_agency） | 治国术/T3/常规 | 费4000｜权65 | 无 | 解锁:建筑：[外星拓展中介](<#外星拓展中介>) |
+| [自动综合处理算法](<#自动综合处理算法>)（tech_autocurating_vault） | 治国术/T3/常规 | 费5000｜权65 | tech_administrative_ai + tech_colonial_centralization | 解锁:建筑：[自新博物馆](<#自新博物馆>)、建筑：[收藏宝库](<#收藏宝库>)、建筑：[阿尔法枢纽](<#阿尔法枢纽>)、建筑：[创造性展览舱](<#创造性展览舱>)、建筑：[星际航旅大厅](<#星际航旅大厅>) |
+| [集中指挥](<#集中指挥>)（tech_centralized_command） | 军事理论/T3/常规 | 费5000｜权60 | 无 | 解锁:建筑：[军事学院](<#军事学院>) |
 
 #### 社会学（Society）科技数值表（续表 5：第 161–200 项／共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 授圣力场（tech_consecration_fields） | 治国术/T3/常规 | 费5000｜权60 | tech_holographic_rituals + tech_colonial_centralization | 解锁:建筑：神圣中枢、建筑：大祭祀之殿 |
+| [授圣力场](<#授圣力场>)（tech_consecration_fields） | 治国术/T3/常规 | 费5000｜权60 | tech_holographic_rituals + tech_colonial_centralization | 解锁:建筑：[神圣中枢](<#神圣中枢>)、建筑：[大祭祀之殿](<#大祭祀之殿>) |
 | 学说：星际战争（tech_doctrine_fleet_size_3） | 军事理论/T3/常规 | 费5000｜权60 | tech_doctrine_fleet_size_2 | 无额外修正 |
-| 生态适应（tech_ecological_adaptation） | 新世界理论/T3/常规 | 费5000｜权60 | tech_terrestrial_sculpting | 生态适应 |
-| 标准孵后孵化（tech_harbinger_build_speed） | 生物学/T3/常规 | 费5000｜权60 | tech_harbingers | 孵后建造花费：-5% 孵后建造速度：+25%；孵后建造花费 -5%；成长体孵后建造速度 +25%；成熟体孵后建造速度 +25%；完全体孵后建造速度 +25%；成长体孵后子嗣建造速度 +25%；成熟体孵后子嗣建造速度 +25%；完全体孵后子嗣建造速度 +25% |
-| 改进孵后孵化（tech_harbinger_growth_1） | 生物学/T3/常规 | 费5000｜权60 | tech_harbingers | 解锁:舰船：成熟体孵后、舰船：成熟体孵后子嗣、组件：成长体生长腺、组件：孵化基质、组件：几丁质生长调控 |
-| 思想集簇（tech_hive_confluence） | 治国术/T3/常规 | 费5000｜权60 | tech_hive_cluster + tech_colonial_centralization | 解锁:建筑：思想集簇 |
-| 本地超通讯（tech_hypercomms_forum） | 治国术/T3/常规 | 费5000｜权60 | tech_heritage_site + tech_colonial_centralization | 解锁:建筑：超光速通讯论坛、建筑：星海纪念堂、建筑：模拟复合体、建筑：协同论坛、建筑：感知复合体等10项 |
-| 蒸馏泽珞（tech_mine_zro） | 灵能理论/T3/稀有 | 费5000｜权60 | tech_sensors_3 | 解锁:建筑：虚境观测中心 |
-| 再生舰体组织（tech_regenerative_hull_tissue） | 生物学/T3/稀有 | 费5000｜权0 | 无 | 解锁:组件：再生舰体组织 |
-| 择优血脉（tech_selected_lineages） | 生物学/T3/稀有 | 费5000｜权60 | tech_vitality_boosters | 无额外修正 |
-| 思想集簇（tech_wilderness_confluence） | 治国术/T3/常规 | 费5000｜权60 | tech_wilderness_cluster + tech_colonial_centralization | 解锁:建筑：共栖群系、建筑：化身皮层 |
-| 异星关系学（tech_xeno_relations） | 治国术/T3/常规 | 费5000｜权65 | tech_xeno_diplomacy + tech_galactic_administration | 解锁:建筑：宏伟大使馆大楼 |
-| 远古穴蚀坍缩器（tech_archaeo_lasers） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：小型远古穴蚀坍缩器、组件：中型远古穴蚀坍缩器、组件：大型远古穴蚀坍缩器、组件：远古坍缩光线 |
-| 远古饱和剂发射炮（tech_archaeo_mass_accelerator） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：远古碎盾炮、组件：远古饱和剂发射炮 |
-| 远古巨炮组（tech_archaeo_mass_drivers） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：小型远古骨片巨炮组、组件：中型远古骨片巨炮组、组件：大型远古骨片巨炮组、组件：小型远古巨炮组、组件：中型远古巨炮组等7项 |
-| 远古纳米导弹云发射器（tech_archaeo_missiles） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：远古纳米导弹云发射器、组件：远古纳米爪云发射器 |
-| 远古护盾超频器（tech_archaeo_overcharger） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 无额外修正 |
-| 远古防御投网机（tech_archaeo_point_defence） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：远古投网器、组件：远古防御投网机 |
-| 远古壁垒（tech_archaeo_rampart） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 无额外修正 |
-| 远古精炼厂（tech_archaeo_refinery） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:建筑：远古精炼厂 |
-| 远古钻孔机无人机（tech_archaeo_strike_crafts） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：远古钻孔机无人机、组件：远古钻孔兽 |
-| 远古脉冲装甲（tech_archaeoarmor） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：小型脉冲甲壳、组件：中型脉冲甲壳、组件：大型脉冲甲壳、组件：小型远古脉冲装甲、组件：中型远古脉冲装甲等7项 |
-| 远古延留力场（tech_archaeoshield） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：小型延留力场组织、组件：中型延留力场组织、组件：大型延留力场组织、组件：小型远古延留力场、组件：中型远古延留力场等7项 |
-| 规模效应（tech_capital_productivity_2） | 治国术/T3/常规 | 费6000｜权70 | tech_colonial_centralization + tech_capital_productivity_1 | 改良首府建筑： 岗位效率：+10% |
-| 集体生产方法（tech_collective_production_methods） | 治国术/T3/常规 | 费6000｜权65 | tech_unity_of_purpose | 岗位产出的资源 +2.5% |
-| 集体自我（tech_collective_self） | 治国术/T3/常规 | 费6000｜权50 | tech_colonial_centralization | 行政官上限 +1；指挥官上限 +1；科学官上限 +1 |
-| 外星土壤肥化（tech_colonization_4） | 新世界理论/T3/常规 | 费6000｜权50 | tech_colonization_3 | 无额外修正 |
-| 指挥矩阵（tech_command_matrix） | 军事理论/T3/常规 | 费6000｜权50 | tech_refit_standards | 解锁:组件：指挥中心 |
-| 深空擎天堡（tech_deep_space_citadel） | 军事理论/T3/稀有 | 费6000｜权50 | tech_starbase_3 | 恒星系深空擎天堡容量 +1｜解锁:巨构：深空擎天堡、舰船：深空擎天堡 I、舰船：深空擎天堡 II、舰船：深空擎天堡 III |
-| 具现物力论（tech_embodied_dynamism） | 治国术/T3/常规 | 费6000｜权50 | tech_autonomous_agents | 行政官上限 +1；指挥官上限 +1；科学官上限 +1 |
-| 星系管理（tech_galactic_administration） | 治国术/T3/常规 | 费6000｜权50 | tech_colonial_centralization | 解锁:建筑：复合型恒星系首府、建筑：主控枢纽、建筑：行星根枢 |
-| 基因定向表达（tech_gene_expressions） | 生物学/T3/稀有 | 费6000｜权50 | tech_gene_tailoring | 无额外修正 |
-| 腺体适应（tech_glandular_acclimation） | 生物学/T3/常规 | 费6000｜权50 | tech_gene_tailoring | 宜居性修饰｜解锁:建筑：尸解仙堂 |
-| 改进孵后发育（tech_harbinger_growth_2） | 生物学/T3/常规 | 费6000｜权50 | tech_harbinger_growth_1 | 解锁:舰船：完全体孵后、舰船：完全体孵后子嗣、组件：加速成长体生长腺、组件：成熟体生长腺、组件：快速孵化基质等6项 |
-| 基本节点剔除（tech_node_culling_2） | 治国术/T3/常规 | 费6000｜权50 | tech_node_culling_1 | 恢复节点额外能力 +2 |
-| 基本节点格式化（tech_node_reformatting_2） | 治国术/T3/常规 | 费6000｜权50 | tech_node_reformatting_1 | 恢复节点额外能力 +2 |
-| 生物构造合成（tech_society_3） | 生物学/T3/常规 | 费6000｜权50 | tech_society_2 | 解锁:建筑：生命系统综合楼 |
-| 综合思维模式（tech_synthetic_thought_patterns） | 治国术/T3/常规 | 费6000｜权50 | tech_artificial_moral_codes | 岗位产出的资源 +2.5% |
-| 心灵感应（tech_telepathy） | 灵能理论/T3/稀有 | 费6000｜权50 | tech_psionic_theory | 解锁:陆军：灵能部队 |
-| 万能巨噬细胞（tech_universal_marcophage） | 生物学/T3/稀有 | 费6000｜权0 | 无 | 生物人口增长速度 +10% |
+| [生态适应](<#生态适应>)（tech_ecological_adaptation） | 新世界理论/T3/常规 | 费5000｜权60 | tech_terrestrial_sculpting | [生态适应](<#生态适应>) |
+| [标准孵后孵化](<#标准孵后孵化>)（tech_harbinger_build_speed） | 生物学/T3/常规 | 费5000｜权60 | tech_harbingers | 孵后建造花费：-5% 孵后建造速度：+25%；孵后建造花费 -5%；成长体孵后建造速度 +25%；成熟体孵后建造速度 +25%；完全体孵后建造速度 +25%；成长体孵后子嗣建造速度 +25%；成熟体孵后子嗣建造速度 +25%；完全体孵后子嗣建造速度 +25% |
+| [改进孵后孵化](<#改进孵后孵化>)（tech_harbinger_growth_1） | 生物学/T3/常规 | 费5000｜权60 | tech_harbingers | 解锁:舰船：[成熟体孵后](<#成熟体孵后>)、舰船：[成熟体孵后子嗣](<#成熟体孵后子嗣>)、组件：[成长体生长腺](<#成长体生长腺>)、组件：[孵化基质](<#孵化基质>)、组件：[几丁质生长调控](<#几丁质生长调控>) |
+| [思想集簇](<#思想集簇>)（tech_hive_confluence） | 治国术/T3/常规 | 费5000｜权60 | tech_hive_cluster + tech_colonial_centralization | 解锁:建筑：[思想集簇](<#思想集簇>) |
+| [本地超通讯](<#本地超通讯>)（tech_hypercomms_forum） | 治国术/T3/常规 | 费5000｜权60 | tech_heritage_site + tech_colonial_centralization | 解锁:建筑：[超光速通讯论坛](<#超光速通讯论坛>)、建筑：[星海纪念堂](<#星海纪念堂>)、建筑：[模拟复合体](<#模拟复合体>)、建筑：[协同论坛](<#协同论坛>)、建筑：感知复合体等10项 |
+| [蒸馏泽珞](<#蒸馏泽珞>)（tech_mine_zro） | 灵能理论/T3/稀有 | 费5000｜权60 | tech_sensors_3 | 解锁:建筑：[虚境观测中心](<#虚境观测中心>) |
+| [再生舰体组织](<#再生舰体组织>)（tech_regenerative_hull_tissue） | 生物学/T3/稀有 | 费5000｜权0 | 无 | 解锁:组件：[再生舰体组织](<#再生舰体组织>) |
+| [择优血脉](<#择优血脉>)（tech_selected_lineages） | 生物学/T3/稀有 | 费5000｜权60 | tech_vitality_boosters | 无额外修正 |
+| [思想集簇](<#思想集簇>)（tech_wilderness_confluence） | 治国术/T3/常规 | 费5000｜权60 | tech_wilderness_cluster + tech_colonial_centralization | 解锁:建筑：[共栖群系](<#共栖群系>)、建筑：[化身皮层](<#化身皮层>) |
+| [异星关系学](<#异星关系学>)（tech_xeno_relations） | 治国术/T3/常规 | 费5000｜权65 | tech_xeno_diplomacy + tech_galactic_administration | 解锁:建筑：[宏伟大使馆大楼](<#宏伟大使馆大楼>) |
+| [远古穴蚀坍缩器](<#远古穴蚀坍缩器>)（tech_archaeo_lasers） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[小型远古穴蚀坍缩器](<#小型远古穴蚀坍缩器>)、组件：[中型远古穴蚀坍缩器](<#中型远古穴蚀坍缩器>)、组件：[大型远古穴蚀坍缩器](<#大型远古穴蚀坍缩器>)、组件：[远古坍缩光线](<#远古坍缩光线>) |
+| [远古饱和剂发射炮](<#远古饱和剂发射炮>)（tech_archaeo_mass_accelerator） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[远古碎盾炮](<#远古碎盾炮>)、组件：[远古饱和剂发射炮](<#远古饱和剂发射炮>) |
+| [远古巨炮组](<#远古巨炮组>)（tech_archaeo_mass_drivers） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[小型远古骨片巨炮组](<#小型远古骨片巨炮组>)、组件：[中型远古骨片巨炮组](<#中型远古骨片巨炮组>)、组件：[大型远古骨片巨炮组](<#大型远古骨片巨炮组>)、组件：[小型远古巨炮组](<#小型远古巨炮组>)、组件：中型远古巨炮组等7项 |
+| [远古纳米导弹云发射器](<#远古纳米导弹云发射器>)（tech_archaeo_missiles） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[远古纳米导弹云发射器](<#远古纳米导弹云发射器>)、组件：[远古纳米爪云发射器](<#远古纳米爪云发射器>) |
+| [远古护盾超频器](<#远古护盾超频器>)（tech_archaeo_overcharger） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 无额外修正 |
+| [远古防御投网机](<#远古防御投网机>)（tech_archaeo_point_defence） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[远古投网器](<#远古投网器>)、组件：[远古防御投网机](<#远古防御投网机>) |
+| [远古壁垒](<#远古壁垒>)（tech_archaeo_rampart） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 无额外修正 |
+| [远古精炼厂](<#远古精炼厂>)（tech_archaeo_refinery） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:建筑：[远古精炼厂](<#远古精炼厂>) |
+| [远古钻孔机无人机](<#远古钻孔机无人机>)（tech_archaeo_strike_crafts） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[远古钻孔机无人机](<#远古钻孔机无人机>)、组件：[远古钻孔兽](<#远古钻孔兽>) |
+| [远古脉冲装甲](<#远古脉冲装甲>)（tech_archaeoarmor） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[小型脉冲甲壳](<#小型脉冲甲壳>)、组件：[中型脉冲甲壳](<#中型脉冲甲壳>)、组件：[大型脉冲甲壳](<#大型脉冲甲壳>)、组件：[小型远古脉冲装甲](<#小型远古脉冲装甲>)、组件：中型远古脉冲装甲等7项 |
+| [远古延留力场](<#远古延留力场>)（tech_archaeoshield） | 远古学/T3/稀有 | 费6000｜权35 | tech_archaeostudies | 解锁:组件：[小型延留力场组织](<#小型延留力场组织>)、组件：[中型延留力场组织](<#中型延留力场组织>)、组件：[大型延留力场组织](<#大型延留力场组织>)、组件：[小型远古延留力场](<#小型远古延留力场>)、组件：中型远古延留力场等7项 |
+| [规模效应](<#规模效应>)（tech_capital_productivity_2） | 治国术/T3/常规 | 费6000｜权70 | tech_colonial_centralization + tech_capital_productivity_1 | 改良首府建筑： 岗位效率：+10% |
+| [集体生产方法](<#集体生产方法>)（tech_collective_production_methods） | 治国术/T3/常规 | 费6000｜权65 | tech_unity_of_purpose | 岗位产出的资源 +2.5% |
+| [集体自我](<#集体自我>)（tech_collective_self） | 治国术/T3/常规 | 费6000｜权50 | tech_colonial_centralization | 行政官上限 +1；指挥官上限 +1；科学官上限 +1 |
+| [外星土壤肥化](<#外星土壤肥化>)（tech_colonization_4） | 新世界理论/T3/常规 | 费6000｜权50 | tech_colonization_3 | 无额外修正 |
+| [指挥矩阵](<#指挥矩阵>)（tech_command_matrix） | 军事理论/T3/常规 | 费6000｜权50 | tech_refit_standards | 解锁:组件：[指挥中心](<#指挥中心>) |
+| [深空擎天堡](<#深空擎天堡>)（tech_deep_space_citadel） | 军事理论/T3/稀有 | 费6000｜权50 | tech_starbase_3 | 恒星系深空擎天堡容量 +1｜解锁:巨构：[深空擎天堡](<#深空擎天堡>)、舰船：[深空擎天堡](<#深空擎天堡>) I、舰船：[深空擎天堡](<#深空擎天堡>) II、舰船：[深空擎天堡](<#深空擎天堡>) III |
+| [具现物力论](<#具现物力论>)（tech_embodied_dynamism） | 治国术/T3/常规 | 费6000｜权50 | tech_autonomous_agents | 行政官上限 +1；指挥官上限 +1；科学官上限 +1 |
+| [星系管理](<#星系管理>)（tech_galactic_administration） | 治国术/T3/常规 | 费6000｜权50 | tech_colonial_centralization | 解锁:建筑：[复合型恒星系首府](<#复合型恒星系首府>)、建筑：[主控枢纽](<#主控枢纽>)、建筑：[行星根枢](<#行星根枢>) |
+| [基因定向表达](<#基因定向表达>)（tech_gene_expressions） | 生物学/T3/稀有 | 费6000｜权50 | tech_gene_tailoring | 无额外修正 |
+| [腺体适应](<#腺体适应>)（tech_glandular_acclimation） | 生物学/T3/常规 | 费6000｜权50 | tech_gene_tailoring | 宜居性修饰｜解锁:建筑：[尸解仙堂](<#尸解仙堂>) |
+| [改进孵后发育](<#改进孵后发育>)（tech_harbinger_growth_2） | 生物学/T3/常规 | 费6000｜权50 | tech_harbinger_growth_1 | 解锁:舰船：[完全体孵后](<#完全体孵后>)、舰船：[完全体孵后子嗣](<#完全体孵后子嗣>)、组件：[加速成长体生长腺](<#加速成长体生长腺>)、组件：[成熟体生长腺](<#成熟体生长腺>)、组件：快速孵化基质等6项 |
+| [基本节点剔除](<#基本节点剔除>)（tech_node_culling_2） | 治国术/T3/常规 | 费6000｜权50 | tech_node_culling_1 | 恢复节点额外能力 +2 |
+| [基本节点格式化](<#基本节点格式化>)（tech_node_reformatting_2） | 治国术/T3/常规 | 费6000｜权50 | tech_node_reformatting_1 | 恢复节点额外能力 +2 |
+| [生物构造合成](<#生物构造合成>)（tech_society_3） | 生物学/T3/常规 | 费6000｜权50 | tech_society_2 | 解锁:建筑：[生命系统综合楼](<#生命系统综合楼>) |
+| [综合思维模式](<#综合思维模式>)（tech_synthetic_thought_patterns） | 治国术/T3/常规 | 费6000｜权50 | tech_artificial_moral_codes | 岗位产出的资源 +2.5% |
+| [心灵感应](<#心灵感应>)（tech_telepathy） | 灵能理论/T3/稀有 | 费6000｜权50 | tech_psionic_theory | 解锁:陆军：[灵能部队](<#灵能部队>) |
+| [万能巨噬细胞](<#万能巨噬细胞>)（tech_universal_marcophage） | 生物学/T3/稀有 | 费6000｜权0 | 无 | 生物人口增长速度 +10% |
 
 #### 社会学（Society）科技数值表（续表 6：第 201–240 项／共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 物现引擎（tech_materiality_engine） | 灵能理论/T3/稀有 | 费16000｜权0 | 无 | 解锁:建筑：物现引擎 |
-| 灵能光环增强（tech_aura_intensification） | 灵能理论/T4/稀有 | 费8000｜权0 | tech_psionic_aura | 灵潜时的成功率：+20%｜灵能光环散播；灵能光环增长 |
-| 气候复苏（tech_climate_restoration） | 新世界理论/T4/常规 | 费8000｜权45 | tech_terrestrial_sculpting | 无额外修正 |
+| [物现引擎](<#物现引擎>)（tech_materiality_engine） | 灵能理论/T3/稀有 | 费16000｜权0 | 无 | 解锁:建筑：[物现引擎](<#物现引擎>) |
+| [灵能光环增强](<#灵能光环增强>)（tech_aura_intensification） | 灵能理论/T4/稀有 | 费8000｜权0 | tech_psionic_aura | 灵潜时的成功率：+20%｜灵能光环散播；灵能光环增长 |
+| [气候复苏](<#气候复苏>)（tech_climate_restoration） | 新世界理论/T4/常规 | 费8000｜权45 | tech_terrestrial_sculpting | 无额外修正 |
 | 学说：机动舰队模板（tech_doctrine_fleet_size_4） | 军事理论/T4/常规 | 费8000｜权45 | tech_doctrine_fleet_size_3 | 无额外修正 |
-| 星河战役（tech_galactic_campaigns） | 军事理论/T4/常规 | 费8000｜权45 | tech_interstellar_campaigns | 无额外修正 |
-| 泛星系贸易市场（tech_galactic_markets） | 治国术/T4/稀有 | 费8000｜权45 | tech_colonial_centralization + tech_interstellar_economics | 解锁:建筑：星际交易所 |
-| 基因种子纯化（tech_gene_seed_purification） | 生物学/T4/稀有 | 费8000｜权45 | tech_gene_tailoring | 解锁:陆军：基因战士部队 |
-| 意识形态增幅（tech_ideology_projection_2） | 治国术/T4/常规 | 费8000｜权45 | tech_ideology_projection_1 | 星海殿堂意识形态场域 +25%；星海殿堂迁移花费 -25%；星海殿堂殖民地增强 +25% |
-| 形态发生学精通（tech_morphogenetic_field_mastery） | 生物学/T4/稀有 | 费8000｜权45 | tech_epigenetic_triggers | 解锁:陆军：异形部队 |
-| 刺蜂（tech_stingers） | 生物学/T4/常规 | 费8000｜权45 | tech_harbingers | 解锁:舰船：成长体刺蜂、舰船：成长体刺蜂子嗣 |
-| 自我再生酶（tech_unique_mutation_restorative_enzymes） | 生物学/T4/常规 | 费8000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
-| 星养生理（tech_unique_mutation_starborne_biology） | 生物学/T4/常规 | 费8000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
-| 捕捉加速器（tech_weaver_bio_anti_evasion_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_anti_evasion_3 | 无额外修正 |
-| 降解射线（tech_weaver_bio_anti_fire_rate_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_anti_fire_rate_3 | 无额外修正 |
-| 废墟倒钩（tech_weaver_bio_confuser_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_confuser_3 | 无额外修正 |
-| 电喷雾器（tech_weaver_bio_evasion_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_evasion_3 | 无额外修正 |
-| 织蛛光环投射器（tech_weaver_bio_fire_rate_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_fire_rate_3 | 无额外修正 |
-| 适应性孢子发射器（tech_weaver_bio_healing_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_healing_3 | 无额外修正 |
-| 远古索敌扰频器（tech_archaeo_detection_scrambler） | 远古学/T4/稀有 | 费10000｜权20 | tech_archaeostudies | 解锁:组件：远古索敌扰频器 |
-| 远古湮灭眩光（tech_archaeo_titan_beam） | 远古学/T4/稀有 | 费10000｜权35 | tech_archaeostudies | 解锁:组件：远古湮灭眩光 |
-| 飞升理论（tech_ascension_theory） | 治国术/T4/稀有 | 费10000｜权40 | 无 | 凝聚力野望 |
-| 生物力学（tech_biomechanics） | 生物学/T4/稀有 | 费10000｜权40 | tech_adaptive_combat_algorithms | 解锁:陆军：巨型战体、陆军：超级战争智能人 |
-| 先进可控变异（tech_controlled_mutations_2） | 生物学/T4/常规 | 费10000｜权10000 | tech_controlled_mutations | 解锁:组件：弹性组织 |
-| 发育室（tech_growth_chamber_1） | 生物学/T4/常规 | 费10000｜权40 | tech_stingers + tech_mauler_growth_1 或 tech_stinger_growth_1 或 tech_weaver_growth_1 或 tech_harbinger_growth_1 | 无额外修正 |
-| 昭昭天命（tech_manifest_destiny） | 新世界理论/T4/常规 | 费10000｜权40 | tech_galactic_ambitions | 无额外修正 |
-| 神经组织工程（tech_neuroregeneration） | 生物学/T4/稀有 | 费10000｜权0 | 无 | 无额外修正 |
-| 预知接口（tech_precognition_interface） | 灵能理论/T4/稀有 | 费10000｜权40 | tech_telepathy | 解锁:组件：预知战斗直觉（蜂拥）、组件：预知战斗直觉（攻城）、组件：预知战斗直觉（哨戒）、组件：预知战斗直觉（线列）、组件：预知战斗直觉（炮击）等17项 |
-| 标准刺蜂孵化（tech_stinger_build_speed） | 生物学/T4/常规 | 费10000｜权40 | tech_stingers | 刺蜂建造花费：-5% 刺蜂建造速度：+25%；刺蜂建造花费 -5%；成长体刺蜂建造速度 +25%；成熟体刺蜂建造速度 +25%；完全体刺蜂建造速度 +25%；成长体刺蜂子嗣建造速度 +25%；成熟体刺蜂子嗣建造速度 +25%；完全体刺蜂子嗣建造速度 +25% |
-| 改进刺蜂孵化（tech_stinger_growth_1） | 生物学/T4/常规 | 费10000｜权40 | tech_stingers | 解锁:舰船：成熟体刺蜂、舰船：成熟体刺蜂子嗣、组件：成长体生长腺、组件：测距簇集、组件：散热气门 |
-| 思想钢印（tech_thought_enforcement） | 灵能理论/T4/稀有 | 费10000｜权40 | tech_telepathy | 解锁:法令：思想钢印、法令：思想预判 |
-| 追踪植入体（tech_tracking_implants） | 治国术/T4/稀有 | 费10000｜权40 | tech_subdermal_stimulation + tech_galactic_bureaucracy | 解锁:法令：跟踪植入体 |
-| 超意识信仰（tech_transcendent_faith） | 治国术/T4/常规 | 费10000｜权40 | tech_consecration_fields + tech_galactic_administration | 解锁:建筑：信念堡垒、建筑：星际航旅大厅 |
-| 能力增强（tech_capacity_boosters） | 生物学/T4/稀有 | 费12000｜权35 | tech_selected_lineages | 无额外修正 |
-| 最大化产能（tech_capital_productivity_3） | 治国术/T4/常规 | 费12000｜权70 | tech_galactic_administration + tech_capital_productivity_2 | 主首府建筑： 岗位效率：+15% |
-| 生态整合研究（tech_colonization_5） | 新世界理论/T4/常规 | 费12000｜权35 | tech_colonization_4 | 无额外修正 |
+| [星河战役](<#星河战役>)（tech_galactic_campaigns） | 军事理论/T4/常规 | 费8000｜权45 | tech_interstellar_campaigns | 无额外修正 |
+| [泛星系贸易市场](<#泛星系贸易市场>)（tech_galactic_markets） | 治国术/T4/稀有 | 费8000｜权45 | tech_colonial_centralization + tech_interstellar_economics | 解锁:建筑：[星际交易所](<#星际交易所>) |
+| [基因种子纯化](<#基因种子纯化>)（tech_gene_seed_purification） | 生物学/T4/稀有 | 费8000｜权45 | tech_gene_tailoring | 解锁:陆军：[基因战士部队](<#基因战士部队>) |
+| [意识形态增幅](<#意识形态增幅>)（tech_ideology_projection_2） | 治国术/T4/常规 | 费8000｜权45 | tech_ideology_projection_1 | 星海殿堂意识形态场域 +25%；星海殿堂迁移花费 -25%；星海殿堂殖民地增强 +25% |
+| [形态发生学精通](<#形态发生学精通>)（tech_morphogenetic_field_mastery） | 生物学/T4/稀有 | 费8000｜权45 | tech_epigenetic_triggers | 解锁:陆军：[异形部队](<#异形部队>) |
+| [刺蜂](<#刺蜂>)（tech_stingers） | 生物学/T4/常规 | 费8000｜权45 | tech_harbingers | 解锁:舰船：[成长体刺蜂](<#成长体刺蜂>)、舰船：[成长体刺蜂子嗣](<#成长体刺蜂子嗣>) |
+| [自我再生酶](<#自我再生酶>)（tech_unique_mutation_restorative_enzymes） | 生物学/T4/常规 | 费8000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
+| [星养生理](<#星养生理>)（tech_unique_mutation_starborne_biology） | 生物学/T4/常规 | 费8000｜权0 | tech_controlled_mutations_2 | 无额外修正 |
+| [捕捉加速器](<#捕捉加速器>)（tech_weaver_bio_anti_evasion_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_anti_evasion_3 | 无额外修正 |
+| [降解射线](<#降解射线>)（tech_weaver_bio_anti_fire_rate_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_anti_fire_rate_3 | 无额外修正 |
+| [废墟倒钩](<#废墟倒钩>)（tech_weaver_bio_confuser_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_confuser_3 | 无额外修正 |
+| [电喷雾器](<#电喷雾器>)（tech_weaver_bio_evasion_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_evasion_3 | 无额外修正 |
+| [织蛛光环投射器](<#织蛛光环投射器>)（tech_weaver_bio_fire_rate_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_fire_rate_3 | 无额外修正 |
+| [适应性孢子发射器](<#适应性孢子发射器>)（tech_weaver_bio_healing_4） | 生物学/T4/常规 | 费8000｜权45 | tech_weaver_bio_healing_3 | 无额外修正 |
+| [远古索敌扰频器](<#远古索敌扰频器>)（tech_archaeo_detection_scrambler） | 远古学/T4/稀有 | 费10000｜权20 | tech_archaeostudies | 解锁:组件：[远古索敌扰频器](<#远古索敌扰频器>) |
+| [远古湮灭眩光](<#远古湮灭眩光>)（tech_archaeo_titan_beam） | 远古学/T4/稀有 | 费10000｜权35 | tech_archaeostudies | 解锁:组件：[远古湮灭眩光](<#远古湮灭眩光>) |
+| [飞升理论](<#飞升理论>)（tech_ascension_theory） | 治国术/T4/稀有 | 费10000｜权40 | 无 | 凝聚力野望 |
+| [生物力学](<#生物力学>)（tech_biomechanics） | 生物学/T4/稀有 | 费10000｜权40 | tech_adaptive_combat_algorithms | 解锁:陆军：[巨型战体](<#巨型战体>)、陆军：[超级战争智能人](<#超级战争智能人>) |
+| [先进可控变异](<#先进可控变异>)（tech_controlled_mutations_2） | 生物学/T4/常规 | 费10000｜权10000 | tech_controlled_mutations | 解锁:组件：[弹性组织](<#弹性组织>) |
+| [发育室](<#发育室>)（tech_growth_chamber_1） | 生物学/T4/常规 | 费10000｜权40 | tech_stingers + tech_mauler_growth_1 或 tech_stinger_growth_1 或 tech_weaver_growth_1 或 tech_harbinger_growth_1 | 无额外修正 |
+| [昭昭天命](<#昭昭天命>)（tech_manifest_destiny） | 新世界理论/T4/常规 | 费10000｜权40 | tech_galactic_ambitions | 无额外修正 |
+| [神经组织工程](<#神经组织工程>)（tech_neuroregeneration） | 生物学/T4/稀有 | 费10000｜权0 | 无 | 无额外修正 |
+| [预知接口](<#预知接口>)（tech_precognition_interface） | 灵能理论/T4/稀有 | 费10000｜权40 | tech_telepathy | 解锁:组件：预知战斗直觉（蜂拥）、组件：预知战斗直觉（攻城）、组件：预知战斗直觉（哨戒）、组件：预知战斗直觉（线列）、组件：预知战斗直觉（炮击）等17项 |
+| [标准刺蜂孵化](<#标准刺蜂孵化>)（tech_stinger_build_speed） | 生物学/T4/常规 | 费10000｜权40 | tech_stingers | 刺蜂建造花费：-5% 刺蜂建造速度：+25%；刺蜂建造花费 -5%；成长体刺蜂建造速度 +25%；成熟体刺蜂建造速度 +25%；完全体刺蜂建造速度 +25%；成长体刺蜂子嗣建造速度 +25%；成熟体刺蜂子嗣建造速度 +25%；完全体刺蜂子嗣建造速度 +25% |
+| [改进刺蜂孵化](<#改进刺蜂孵化>)（tech_stinger_growth_1） | 生物学/T4/常规 | 费10000｜权40 | tech_stingers | 解锁:舰船：[成熟体刺蜂](<#成熟体刺蜂>)、舰船：[成熟体刺蜂子嗣](<#成熟体刺蜂子嗣>)、组件：[成长体生长腺](<#成长体生长腺>)、组件：[测距簇集](<#测距簇集>)、组件：[散热气门](<#散热气门>) |
+| [思想钢印](<#思想钢印>)（tech_thought_enforcement） | 灵能理论/T4/稀有 | 费10000｜权40 | tech_telepathy | 解锁:法令：[思想钢印](<#思想钢印>)、法令：[思想预判](<#思想预判>) |
+| [追踪植入体](<#追踪植入体>)（tech_tracking_implants） | 治国术/T4/稀有 | 费10000｜权40 | tech_subdermal_stimulation + tech_galactic_bureaucracy | 解锁:法令：[跟踪植入体](<#跟踪植入体>) |
+| [超意识信仰](<#超意识信仰>)（tech_transcendent_faith） | 治国术/T4/常规 | 费10000｜权40 | tech_consecration_fields + tech_galactic_administration | 解锁:建筑：[信念堡垒](<#信念堡垒>)、建筑：[星际航旅大厅](<#星际航旅大厅>) |
+| [能力增强](<#能力增强>)（tech_capacity_boosters） | 生物学/T4/稀有 | 费12000｜权35 | tech_selected_lineages | 无额外修正 |
+| [最大化产能](<#最大化产能>)（tech_capital_productivity_3） | 治国术/T4/常规 | 费12000｜权70 | tech_galactic_administration + tech_capital_productivity_2 | 主首府建筑： 岗位效率：+15% |
+| [生态整合研究](<#生态整合研究>)（tech_colonization_5） | 新世界理论/T4/常规 | 费12000｜权35 | tech_colonization_4 | 无额外修正 |
 | 学说：舰队联络（tech_doctrine_navy_size_4） | 军事理论/T4/常规 | 费12000｜权35 | tech_doctrine_navy_size_3 | 无额外修正 |
-| 先进发育室（tech_growth_chamber_2） | 生物学/T4/常规 | 费12000｜权35 | tech_growth_chamber_1 + tech_mauler_growth_2 或 tech_stinger_growth_2 或 tech_weaver_growth_2 或 tech_harbinger_growth_2 | 无额外修正 |
-| 先进节点剔除（tech_node_culling_3） | 治国术/T4/稀有 | 费12000｜权35 | tech_node_culling_2 | 恢复节点额外能力 +2 |
-| 先进节点格式化（tech_node_reformatting_3） | 治国术/T4/稀有 | 费12000｜权35 | tech_node_reformatting_2 | 恢复节点额外能力 +2 |
-| 营养复制（tech_nutrient_replication） | 生物学/T4/稀有 | 费12000｜权35 | tech_nano_vitality_crops | 农夫产出的食物 +5% |
+| [先进发育室](<#先进发育室>)（tech_growth_chamber_2） | 生物学/T4/常规 | 费12000｜权35 | tech_growth_chamber_1 + tech_mauler_growth_2 或 tech_stinger_growth_2 或 tech_weaver_growth_2 或 tech_harbinger_growth_2 | 无额外修正 |
+| [先进节点剔除](<#先进节点剔除>)（tech_node_culling_3） | 治国术/T4/稀有 | 费12000｜权35 | tech_node_culling_2 | 恢复节点额外能力 +2 |
+| [先进节点格式化](<#先进节点格式化>)（tech_node_reformatting_3） | 治国术/T4/稀有 | 费12000｜权35 | tech_node_reformatting_2 | 恢复节点额外能力 +2 |
+| [营养复制](<#营养复制>)（tech_nutrient_replication） | 生物学/T4/稀有 | 费12000｜权35 | tech_nano_vitality_crops | 农夫产出的食物 +5% |
 
 #### 社会学（Society）科技数值表（续表 7：第 241–280 项／共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 耐钢基础设施（tech_planetary_infrastructure_2） | 新世界理论/T4/常规 | 费12000｜权35 | tech_galactic_administration + tech_ship_armor_4 + tech_planetary_infrastructure_1 | 基础设施花费 -10%；居住站最大区划数 +1 |
-| 巴奥有机工厂（tech_secrets_baol） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 解锁:建筑：巴奥有机工厂 |
-| 赛博勒克斯采矿核心（tech_secrets_cybrex） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
-| 伊拉斯人海军船坞（tech_secrets_irassian） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
-| 第一联盟归档办公室（tech_secrets_league） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 解锁:建筑：第一联盟归档办公室 |
-| 沃陶姆现实计算机（tech_secrets_vultaum） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 解锁:建筑：沃陶姆现实计算机 |
-| 尤特天文干涉仪（tech_secrets_yuht） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
-| 泽珞风暴投射器（tech_secrets_zroni） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
-| 先进刺蜂发育（tech_stinger_growth_2） | 生物学/T4/常规 | 费12000｜权35 | tech_stinger_growth_1 | 解锁:舰船：完全体刺蜂、舰船：远古刺蜂、舰船：完全体刺蜂子嗣、组件：加速成长体生长腺、组件：成熟体生长腺等7项 |
-| 猎物追踪器（tech_weaver_bio_anti_evasion_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_anti_evasion_4 | 无额外修正 |
-| 恶魔压制器（tech_weaver_bio_anti_fire_rate_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_anti_fire_rate_4 | 无额外修正 |
-| 陷阱飞镖（tech_weaver_bio_confuser_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_confuser_4 | 无额外修正 |
-| 闪避飞镖（tech_weaver_bio_evasion_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_evasion_4 | 无额外修正 |
-| 织蛛迅捷射击器（tech_weaver_bio_fire_rate_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_fire_rate_4 | 无额外修正 |
-| 智慧适应性孢子发射器（tech_weaver_bio_healing_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_healing_4 | 无额外修正 |
-| 灵能跃迁引擎（tech_psi_jump_drive_1） | 灵能理论/T5/稀有/危险 | 费20000｜权0 | tech_precognition_interface | 跃迁航行｜解锁:组件：灵能跃迁器官、组件：灵能跃迁引擎、组件：心灵强化生物驱动器 |
-| 灵能轰炸机（tech_psionic_bombers） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：灵能轰炸机、组件：灵能工兵 |
-| 灵能裂解炮（tech_psionic_disruptor） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：小型灵能裂解炮、组件：中型灵能裂解炮、组件：小型灵能生物裂解炮、组件：中型灵能生物裂解炮、组件：灵能生物裂解炮 |
-| 灵能雷霆（tech_psionic_lightning） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：灵能雷霆、组件：灵能生物闪电 |
-| 泽珞发射器（tech_zro_launcher） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：泽珞发射器、组件：泽珞荚 |
-| 降智光束（tech_archaeo_pk_devolving_beam） | 远古学/T5/稀有 | 费24000｜权20 | 无 | 解锁:组件：降智光束 |
-| 灵能相位场发生器（tech_cloaking_psi） | 灵能理论/T5/稀有 | 费24000｜权25 | tech_psi_jump_drive_1 | 解锁:组件：灵能相位场发生器 |
+| [耐钢基础设施](<#耐钢基础设施>)（tech_planetary_infrastructure_2） | 新世界理论/T4/常规 | 费12000｜权35 | tech_galactic_administration + tech_ship_armor_4 + tech_planetary_infrastructure_1 | 基础设施花费 -10%；居住站最大区划数 +1 |
+| [巴奥有机工厂](<#巴奥有机工厂>)（tech_secrets_baol） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 解锁:建筑：[巴奥有机工厂](<#巴奥有机工厂>) |
+| [赛博勒克斯采矿核心](<#赛博勒克斯采矿核心>)（tech_secrets_cybrex） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
+| [伊拉斯人海军船坞](<#伊拉斯人海军船坞>)（tech_secrets_irassian） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
+| [第一联盟归档办公室](<#第一联盟归档办公室>)（tech_secrets_league） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 解锁:建筑：[第一联盟归档办公室](<#第一联盟归档办公室>) |
+| [沃陶姆现实计算机](<#沃陶姆现实计算机>)（tech_secrets_vultaum） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 解锁:建筑：[沃陶姆现实计算机](<#沃陶姆现实计算机>) |
+| [尤特天文干涉仪](<#尤特天文干涉仪>)（tech_secrets_yuht） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
+| [泽珞风暴投射器](<#泽珞风暴投射器>)（tech_secrets_zroni） | 远古学/T4/稀有 | 费12000｜权0 | 无 | 无额外修正 |
+| [先进刺蜂发育](<#先进刺蜂发育>)（tech_stinger_growth_2） | 生物学/T4/常规 | 费12000｜权35 | tech_stinger_growth_1 | 解锁:舰船：[完全体刺蜂](<#完全体刺蜂>)、舰船：[远古刺蜂](<#远古刺蜂>)、舰船：[完全体刺蜂子嗣](<#完全体刺蜂子嗣>)、组件：[加速成长体生长腺](<#加速成长体生长腺>)、组件：成熟体生长腺等7项 |
+| [猎物追踪器](<#猎物追踪器>)（tech_weaver_bio_anti_evasion_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_anti_evasion_4 | 无额外修正 |
+| [恶魔压制器](<#恶魔压制器>)（tech_weaver_bio_anti_fire_rate_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_anti_fire_rate_4 | 无额外修正 |
+| [陷阱飞镖](<#陷阱飞镖>)（tech_weaver_bio_confuser_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_confuser_4 | 无额外修正 |
+| [闪避飞镖](<#闪避飞镖>)（tech_weaver_bio_evasion_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_evasion_4 | 无额外修正 |
+| [织蛛迅捷射击器](<#织蛛迅捷射击器>)（tech_weaver_bio_fire_rate_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_fire_rate_4 | 无额外修正 |
+| [智慧适应性孢子发射器](<#智慧适应性孢子发射器>)（tech_weaver_bio_healing_5） | 生物学/T5/常规 | 费16000｜权30 | tech_weaver_bio_healing_4 | 无额外修正 |
+| [灵能跃迁引擎](<#灵能跃迁引擎>)（tech_psi_jump_drive_1） | 灵能理论/T5/稀有/危险 | 费20000｜权0 | tech_precognition_interface | 跃迁航行｜解锁:组件：[灵能跃迁器官](<#灵能跃迁器官>)、组件：[灵能跃迁引擎](<#灵能跃迁引擎>)、组件：[心灵强化生物驱动器](<#心灵强化生物驱动器>) |
+| [灵能轰炸机](<#灵能轰炸机>)（tech_psionic_bombers） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：[灵能轰炸机](<#灵能轰炸机>)、组件：[灵能工兵](<#灵能工兵>) |
+| [灵能裂解炮](<#灵能裂解炮>)（tech_psionic_disruptor） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：[小型灵能裂解炮](<#小型灵能裂解炮>)、组件：[中型灵能裂解炮](<#中型灵能裂解炮>)、组件：[小型灵能生物裂解炮](<#小型灵能生物裂解炮>)、组件：[中型灵能生物裂解炮](<#中型灵能生物裂解炮>)、组件：[灵能生物裂解炮](<#灵能生物裂解炮>) |
+| [灵能雷霆](<#灵能雷霆>)（tech_psionic_lightning） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：[灵能雷霆](<#灵能雷霆>)、组件：[灵能生物闪电](<#灵能生物闪电>) |
+| [泽珞发射器](<#泽珞发射器>)（tech_zro_launcher） | 灵能理论/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：[泽珞发射器](<#泽珞发射器>)、组件：[泽珞荚](<#泽珞荚>) |
+| [降智光束](<#降智光束>)（tech_archaeo_pk_devolving_beam） | 远古学/T5/稀有 | 费24000｜权20 | 无 | 解锁:组件：[降智光束](<#降智光束>) |
+| [灵能相位场发生器](<#灵能相位场发生器>)（tech_cloaking_psi） | 灵能理论/T5/稀有 | 费24000｜权25 | tech_psi_jump_drive_1 | 解锁:组件：[灵能相位场发生器](<#灵能相位场发生器>) |
 | 学说：舰队阵型（tech_doctrine_fleet_size_5） | 军事理论/T5/常规 | 费24000｜权20 | tech_doctrine_fleet_size_4 | 无额外修正 |
-| 存亡运动（tech_existential_campaigns） | 军事理论/T5/稀有/危险 | 费24000｜权20 | tech_galactic_campaigns | 解锁宣战理由：存在抹除 |
-| 星际集会（tech_interstellar_assembly） | 治国术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：星际集会基址、巨构：星际集会：基座、巨构：星际集会：领事环、巨构：星际集会：会议广场模块、巨构：星际集会 |
-| 巨型艺术设施（tech_mega_art） | 治国术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：巨型艺术设施基址、巨构：艺术设施：初始、巨构：艺术设施：成品、巨构：巨型艺术设施、巨构：巨型艺术设施：完工 |
-| 巨型船坞（tech_mega_shipyard） | 军事理论/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：巨型船坞基址、巨构：巨型船坞框架、巨构：巨型船坞核心、巨构：巨型船坞 |
-| 神圣激素（tech_pk_godray） | 灵能理论/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：天神裁决 |
-| 灵能护盾（tech_psionic_shield） | 灵能理论/T5/稀有 | 费24000｜权0 | tech_psionic_theory | 解锁:组件：小型泽珞护盾肌体、组件：中型泽珞护盾肌体、组件：大型泽珞护盾肌体、组件：小型灵能护盾、组件：中型灵能护盾等7项 |
-| 虫灾导弹（tech_scourge_missile_1） | 生物学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：大型虫灾导弹、组件：虫灾导弹 |
-| 战略指挥中心（tech_strategic_coordination） | 军事理论/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：战略指挥中心 基址、巨构：战略指挥中心：外结构、巨构：战略指挥中心：通讯、巨构：战略指挥中心 |
-| 虫群产卵池（tech_swarm_strike_craft_1） | 生物学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：虫群舰载机、组件：浩劫虫群 |
-| 突触沉思器（tech_lathe_cogitator） | 军事理论/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：突触沉思器 |
-| 突触维持器（tech_lathe_life_support） | 生物学/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：突触维持器 |
-| 突触保存器（tech_lathe_preserver） | 生物学/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：突触保存器 |
-| 司令幕僚（tech_repeatable_command_limit） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_doctrine_fleet_size_5 | 无额外修正 |
-| 主动适应（tech_repeatable_improved_army_damage） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_combat_training | 无额外修正 |
-| 神经抑制器（tech_repeatable_improved_army_health） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_combat_training | 无额外修正 |
-| 行政效率（tech_repeatable_improved_core_system_cap） | 新世界理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_galactic_bureaucracy | 每月凝聚力 +5% |
-| 细胞活力（tech_repeatable_improved_leader_life_span） | 生物学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_vitality_boosters | 无额外修正 |
+| [存亡运动](<#存亡运动>)（tech_existential_campaigns） | 军事理论/T5/稀有/危险 | 费24000｜权20 | tech_galactic_campaigns | 解锁宣战理由：存在抹除 |
+| [星际集会](<#星际集会>)（tech_interstellar_assembly） | 治国术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：[星际集会基址](<#星际集会基址>)、巨构：[星际集会](<#星际集会>)：基座、巨构：[星际集会](<#星际集会>)：领事环、巨构：[星际集会](<#星际集会>)：会议广场模块、巨构：[星际集会](<#星际集会>) |
+| [巨型艺术设施](<#巨型艺术设施>)（tech_mega_art） | 治国术/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：[巨型艺术设施基址](<#巨型艺术设施基址>)、巨构：艺术设施：初始、巨构：艺术设施：成品、巨构：[巨型艺术设施](<#巨型艺术设施>)、巨构：[巨型艺术设施](<#巨型艺术设施>)：完工 |
+| [巨型船坞](<#巨型船坞>)（tech_mega_shipyard） | 军事理论/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：[巨型船坞基址](<#巨型船坞基址>)、巨构：[巨型船坞框架](<#巨型船坞框架>)、巨构：[巨型船坞核心](<#巨型船坞核心>)、巨构：[巨型船坞](<#巨型船坞>) |
+| [神圣激素](<#神圣激素>)（tech_pk_godray） | 灵能理论/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：[天神裁决](<#天神裁决>) |
+| [灵能护盾](<#灵能护盾>)（tech_psionic_shield） | 灵能理论/T5/稀有 | 费24000｜权0 | tech_psionic_theory | 解锁:组件：[小型泽珞护盾肌体](<#小型泽珞护盾肌体>)、组件：[中型泽珞护盾肌体](<#中型泽珞护盾肌体>)、组件：[大型泽珞护盾肌体](<#大型泽珞护盾肌体>)、组件：[小型灵能护盾](<#小型灵能护盾>)、组件：中型灵能护盾等7项 |
+| [虫灾导弹](<#虫灾导弹>)（tech_scourge_missile_1） | 生物学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：[大型虫灾导弹](<#大型虫灾导弹>)、组件：[虫灾导弹](<#虫灾导弹>) |
+| [战略指挥中心](<#战略指挥中心>)（tech_strategic_coordination） | 军事理论/T5/稀有 | 费24000｜权20 | tech_mega_engineering | 解锁:巨构：[战略指挥中心](<#战略指挥中心>) 基址、巨构：[战略指挥中心](<#战略指挥中心>)：外结构、巨构：[战略指挥中心](<#战略指挥中心>)：通讯、巨构：[战略指挥中心](<#战略指挥中心>) |
+| [虫群产卵池](<#虫群产卵池>)（tech_swarm_strike_craft_1） | 生物学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：[虫群舰载机](<#虫群舰载机>)、组件：[浩劫虫群](<#浩劫虫群>) |
+| [突触沉思器](<#突触沉思器>)（tech_lathe_cogitator） | 军事理论/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：[突触沉思器](<#突触沉思器>) |
+| [突触维持器](<#突触维持器>)（tech_lathe_life_support） | 生物学/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：[突触维持器](<#突触维持器>) |
+| [突触保存器](<#突触保存器>)（tech_lathe_preserver） | 生物学/T5/稀有 | 费30000｜权0 | 无 | 解锁:建筑：[突触保存器](<#突触保存器>) |
+| [司令幕僚](<#司令幕僚>)（tech_repeatable_command_limit） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_doctrine_fleet_size_5 | 无额外修正 |
+| [主动适应](<#主动适应>)（tech_repeatable_improved_army_damage） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_combat_training | 无额外修正 |
+| [神经抑制器](<#神经抑制器>)（tech_repeatable_improved_army_health） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_combat_training | 无额外修正 |
+| [行政效率](<#行政效率>)（tech_repeatable_improved_core_system_cap） | 新世界理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_galactic_bureaucracy | 每月凝聚力 +5% |
+| [细胞活力](<#细胞活力>)（tech_repeatable_improved_leader_life_span） | 生物学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_vitality_boosters | 无额外修正 |
 
 #### 社会学（Society）科技数值表（续表 8：第 281–316 项／共 316 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
 | 星际扩张（tech_repeatable_improved_starbase_capacity） | 新世界理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_galactic_ambitions | 无额外修正 |
-| 转基因作物（tech_repeatable_improved_tile_food_output） | 生物学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_gene_crops | 岗位产生的食物 +5% |
-| 舰队管理规程（tech_repeatable_naval_cap） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_doctrine_navy_size_4 | 无额外修正 |
+| [转基因作物](<#转基因作物>)（tech_repeatable_improved_tile_food_output） | 生物学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_gene_crops | 岗位产生的食物 +5% |
+| [舰队管理规程](<#舰队管理规程>)（tech_repeatable_naval_cap） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_doctrine_navy_size_4 | 无额外修正 |
 | 突触拦截器（tech_repeatable_weapon_type_strike_craft_fire_damage） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_strike_craft_3 | 舰载机伤害 +10% |
 | 迭代式飞行员培训（tech_repeatable_weapon_type_strike_craft_fire_rate） | 军事理论/T5/循环 | 费50000 (+5000/级)｜权15 | tech_strike_craft_3 | 舰载机射速 +10% |
-| 织缕刻印（tech_covenant_composer） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：织缕刻印、组件：织缕庇佑 |
-| 月窠刻印（tech_covenant_cradle） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：月窠刻印、组件：月窠赐福 |
-| 喰煞刻印（tech_covenant_eater） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：喰煞刻印、组件：喰煞庇佑 |
-| 器具刻印（tech_covenant_instrument） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：器具刻印、组件：器具庇佑 |
-| 低语刻印（tech_covenant_whisperers） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：低语刻印、组件：低语庇佑 |
-| 迷宫孵后（tech_cosmogenesis_harbinger） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
-| 密文颚蚁（tech_cosmogenesis_mauler） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
-| 神秘刺蜂（tech_cosmogenesis_stinger） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
-| 困境织蛛（tech_cosmogenesis_weaver） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
-| 分型行政流程（tech_fe_administration_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 量子行政流程（tech_fe_administration_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_administration_1 | 无额外修正 |
-| 分子焕活所（tech_fe_clinic_1） | 生物学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 生物再生所（tech_fe_clinic_2） | 生物学/T5/稀有/危险 | 费70000｜权20 | tech_fe_clinic_1 | 无额外修正 |
-| 天空穹顶（tech_fe_dome_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 九天穹顶（tech_fe_dome_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_dome_1 | 无额外修正 |
-| 虚拟极乐广场（tech_fe_entertainment_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 无尽极乐枢纽（tech_fe_entertainment_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_entertainment_1 | 无额外修正 |
-| 重盾垣壁（tech_fe_fortress_1） | 军事理论/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 神盾基地（tech_fe_fortress_2） | 军事理论/T5/稀有/危险 | 费70000｜权20 | tech_fe_fortress_1 | 无额外修正 |
-| 星系贸易中心（tech_fe_market_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 星际贸易枢纽（tech_fe_market_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_market_1 | 无额外修正 |
-| 营养复合体（tech_fe_nourishment_1） | 生物学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 营养中心（tech_fe_nourishment_2） | 生物学/T5/稀有/危险 | 费70000｜权20 | tech_fe_nourishment_1 | 无额外修正 |
-| 司法复合体（tech_fe_security_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 司法殿堂（tech_fe_security_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_security_1 | 无额外修正 |
-| 高精矛枪（tech_weaver_bio_anti_evasion_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_anti_evasion_5 | 无额外修正 |
-| 追迹中止器（tech_weaver_bio_anti_fire_rate_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_anti_fire_rate_5 | 无额外修正 |
-| 浩劫风暴（tech_weaver_bio_confuser_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_confuser_5 | 无额外修正 |
-| 自适应卷须（tech_weaver_bio_evasion_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_evasion_5 | 无额外修正 |
-| 织蛛造波器（tech_weaver_bio_fire_rate_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_fire_rate_5 | 无额外修正 |
-| 再生孢子（tech_weaver_bio_healing_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_healing_5 | 无额外修正 |
+| [织缕刻印](<#织缕刻印>)（tech_covenant_composer） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：[织缕刻印](<#织缕刻印>)、组件：[织缕庇佑](<#织缕庇佑>) |
+| [月窠刻印](<#月窠刻印>)（tech_covenant_cradle） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：[月窠刻印](<#月窠刻印>)、组件：[月窠赐福](<#月窠赐福>) |
+| [喰煞刻印](<#喰煞刻印>)（tech_covenant_eater） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：[喰煞刻印](<#喰煞刻印>)、组件：[喰煞庇佑](<#喰煞庇佑>) |
+| [器具刻印](<#器具刻印>)（tech_covenant_instrument） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：[器具刻印](<#器具刻印>)、组件：[器具庇佑](<#器具庇佑>) |
+| [低语刻印](<#低语刻印>)（tech_covenant_whisperers） | 灵能理论/T5/稀有 | 费60000｜权0 | tech_psionic_theory | 解锁:组件：[低语刻印](<#低语刻印>)、组件：[低语庇佑](<#低语庇佑>) |
+| [迷宫孵后](<#迷宫孵后>)（tech_cosmogenesis_harbinger） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
+| [密文颚蚁](<#密文颚蚁>)（tech_cosmogenesis_mauler） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
+| [神秘刺蜂](<#神秘刺蜂>)（tech_cosmogenesis_stinger） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
+| [困境织蛛](<#困境织蛛>)（tech_cosmogenesis_weaver） | 生物学/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
+| [分型行政流程](<#分型行政流程>)（tech_fe_administration_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [量子行政流程](<#量子行政流程>)（tech_fe_administration_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_administration_1 | 无额外修正 |
+| [分子焕活所](<#分子焕活所>)（tech_fe_clinic_1） | 生物学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [生物再生所](<#生物再生所>)（tech_fe_clinic_2） | 生物学/T5/稀有/危险 | 费70000｜权20 | tech_fe_clinic_1 | 无额外修正 |
+| [天空穹顶](<#天空穹顶>)（tech_fe_dome_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [九天穹顶](<#九天穹顶>)（tech_fe_dome_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_dome_1 | 无额外修正 |
+| [虚拟极乐广场](<#虚拟极乐广场>)（tech_fe_entertainment_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [无尽极乐枢纽](<#无尽极乐枢纽>)（tech_fe_entertainment_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_entertainment_1 | 无额外修正 |
+| [重盾垣壁](<#重盾垣壁>)（tech_fe_fortress_1） | 军事理论/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [神盾基地](<#神盾基地>)（tech_fe_fortress_2） | 军事理论/T5/稀有/危险 | 费70000｜权20 | tech_fe_fortress_1 | 无额外修正 |
+| [星系贸易中心](<#星系贸易中心>)（tech_fe_market_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [星际贸易枢纽](<#星际贸易枢纽>)（tech_fe_market_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_market_1 | 无额外修正 |
+| [营养复合体](<#营养复合体>)（tech_fe_nourishment_1） | 生物学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [营养中心](<#营养中心>)（tech_fe_nourishment_2） | 生物学/T5/稀有/危险 | 费70000｜权20 | tech_fe_nourishment_1 | 无额外修正 |
+| [司法复合体](<#司法复合体>)（tech_fe_security_1） | 治国术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [司法殿堂](<#司法殿堂>)（tech_fe_security_2） | 治国术/T5/稀有/危险 | 费70000｜权20 | tech_fe_security_1 | 无额外修正 |
+| [高精矛枪](<#高精矛枪>)（tech_weaver_bio_anti_evasion_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_anti_evasion_5 | 无额外修正 |
+| [追迹中止器](<#追迹中止器>)（tech_weaver_bio_anti_fire_rate_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_anti_fire_rate_5 | 无额外修正 |
+| [浩劫风暴](<#浩劫风暴>)（tech_weaver_bio_confuser_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_confuser_5 | 无额外修正 |
+| [自适应卷须](<#自适应卷须>)（tech_weaver_bio_evasion_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_evasion_5 | 无额外修正 |
+| [织蛛造波器](<#织蛛造波器>)（tech_weaver_bio_fire_rate_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_fire_rate_5 | 无额外修正 |
+| [再生孢子](<#再生孢子>)（tech_weaver_bio_healing_6） | 生物学/T5/稀有 | 费70000｜权20 | tech_weaver_bio_healing_5 | 无额外修正 |
 
 ### 工程学（Engineering）科技数值表（共 199 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 工业基地（tech_basic_industry） | 工业技术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：资源仓库、建筑：合金铸造厂、建筑：民用工业体、建筑：协同物流中心、建筑：熔炼热窑等8项 |
-| 高射炮（tech_flak_batteries_1） | 推进力学/T0/初始 | 费0｜权0 | 无 | 解锁:组件：针刺炮组、组件：高射炮 |
-| 机械化开采（tech_mechanized_mining） | 工业技术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：地表采石站、建筑：工业采矿站、区划：采矿区划、区划：岩浆导管、区划：航天采矿湾等6项 |
-| 核导弹（tech_missiles_1） | 推进力学/T0/初始 | 费0｜权0 | 无 | 解锁:组件：核导弹、组件：瘴气发射器 |
-| 战略资源开采（tech_nomads_mechanized_mining） | 工业技术/T0/初始 | 费0｜权0 | 无 | 无额外修正 |
-| 轨道能源转化技术（tech_solar_panel_network） | 宇航技术/T0/初始 | 费0｜权0 | tech_starbase_2 | 无额外修正 |
-| 外太空建设（tech_space_construction） | 工业技术/T0/初始 | 费0｜权0 | 无 | 无额外修正 |
-| 深空防御（tech_space_defense_station_1） | 宇航技术/T0/初始 | 费0｜权0 | tech_starbase_1 | 解锁:舰船：防御平台 |
-| 恒星基地建设（tech_starbase_1） | 宇航技术/T0/初始 | 费0｜权0 | tech_space_construction | 解锁:舰船：哨站 |
-| 星港（tech_starbase_2） | 宇航技术/T0/初始 | 费0｜权0 | tech_starbase_1 | 解锁:舰船：星港 |
-| 化学推进器（tech_thrusters_1） | 推进力学/T0/初始 | 费0｜权0 | 无 | 解锁:组件：化学推进器、组件：化学太空运动器官 |
-| 驿站（tech_waystation_1） | 宇航技术/T0/初始 | 费0｜权0 | tech_space_construction | 解锁:巨构：驿站、舰船：驿站 |
-| 护卫舰（tech_corvettes） | 宇航技术/T0/初始 | 费500｜权0 | 无 | 解锁:舰船：护卫舰、舰船：子嗣护卫舰 |
-| 质量投射器（tech_mass_drivers_1） | 推进力学/T0/初始 | 费500｜权0 | 无 | 解锁:组件：小型骨片加速器、组件：中型骨片加速器、组件：大型骨片加速器、组件：小型物质加速炮、组件：中型物质加速炮等7项 |
-| 星际远征军（tech_assault_armies） | 宇航技术/T0/初始 | 费1000｜权0 | tech_planetary_defenses | 解锁:陆军：进攻部队、陆军：前智慧兽群、陆军：猎杀者部队、陆军：不死军、陆军：战斗智能人军等6项 |
-| 纳米复合材料（tech_ship_armor_1） | 材料科学/T0/初始 | 费1000｜权0 | 无 | 解锁:组件：小型纳米构造甲壳、组件：中型纳米构造甲壳、组件：大型纳米构造甲壳、组件：小型纳米复合铁皮质、组件：中型纳米复合铁皮质等13项 |
-| 行星风暴抵御（tech_industrial_storm_protection） | 工业技术/T1/常规 | 费0｜权100 | 无 | 解锁:建筑：风暴救援中心 |
-| 风暴抑制发生器（tech_ship_hull_storm_breaker_1） | 材料科学/T1/常规 | 费0｜权100 | tech_storm_prediction_1 | 宇宙风暴对舰船防护的负面影响：-45% |
-| 载荷垫料（tech_ship_storm_weapons_1） | 宇航技术/T1/常规 | 费0｜权100 | tech_storm_prediction_1 | 宇宙风暴对舰船武器的负面影响：-45% |
-| 地热水力压裂（tech_mining_1） | 工业技术/T1/常规 | 费1000｜权100 | tech_basic_industry | 矿工产出的矿物 +5%｜解锁:建筑：地核钻穿阵列 |
-| 动力外骨骼（tech_powered_exoskeletons） | 工业技术/T1/常规 | 费1000｜权100 | tech_basic_industry | 劳工与低级子个体的岗位效率 +5% |
-| 零重力精炼厂（tech_space_mining_1） | 工业技术/T1/常规 | 费1000｜权100 | tech_space_construction | 开采站产出的资源 +10% |
-| 加力燃烧室（tech_afterburners_1） | 推进力学/T1/常规 | 费1250｜权95 | tech_thrusters_1 | 解锁:组件：加力燃烧室、组件：机动触手 |
-| 标准化护卫舰模板（tech_corvette_build_speed） | 宇航技术/T1/常规 | 费1250｜权95 | tech_corvettes | 护卫舰建造花费 -5%；护卫舰建造速度 +25%；子嗣护卫舰建造速度 +25%；雷击舰建造速度 +25% |
-| 线圈炮（tech_mass_drivers_2） | 推进力学/T1/常规 | 费1250｜权95 | tech_mass_drivers_1 | 解锁:组件：小型生物线圈骨片炮、组件：中型生物线圈骨片炮、组件：大型生物线圈骨片炮、组件：小型线圈炮、组件：中型线圈炮等7项 |
-| 聚变核导弹（tech_missiles_2） | 推进力学/T1/常规 | 费1250｜权95 | tech_missiles_1 + tech_fusion_power | 解锁:组件：聚变核导弹、组件：易爆瘴气发射器 |
-| 瓷金复合材料（tech_ship_armor_2） | 材料科学/T1/常规 | 费1250｜权95 | tech_ship_armor_1 | 解锁:组件：小型瓷金几丁质甲壳、组件：中型瓷金几丁质甲壳、组件：大型瓷金几丁质甲壳、组件：小型瓷金甲壳铁皮质、组件：中型瓷金甲壳铁皮质等13项 |
-| 太空鱼雷（tech_torpedoes_1） | 推进力学/T1/常规 | 费1250｜权95 | tech_corvettes | 解锁:舰船：雷击舰、组件：作战电脑（攻城）、组件：先进作战电脑（攻城）、组件：智慧作战电脑（攻城）、组件：自律舰船智能（攻城）等13项 |
-| 固态全息铸模（tech_alloys_1） | 材料科学/T1/常规 | 费1500｜权90 | tech_basic_industry | 解锁:建筑：巨型合金熔炉、建筑：合金回收厂、建筑：固态光熔炉 |
-| 改进护卫舰船体（tech_corvette_hull_1） | 宇航技术/T1/常规 | 费1500｜权90 | tech_corvettes | 护卫舰船体值：+10% 雷击舰船体值：+10%；护卫舰船体值 +10%；子嗣护卫舰船体值 +10%；雷击舰船体值 +10% |
-| 纳米力学（tech_engineering_1） | 材料科学/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：材料学工坊 |
-| 纳米电路装配（tech_luxuries_1） | 材料科学/T1/常规 | 费1500｜权90 | tech_basic_industry | 解锁:建筑：民用工业中心、建筑：再利用中心 |
-| 矿物提纯（tech_mineral_purification_1） | 工业技术/T1/常规 | 费1500｜权90 | tech_mining_1 | 解锁:建筑：矿物处理站、建筑：石质研磨器、法令：采矿补贴 |
-| 人造劳动力（tech_robotic_workers） | 工业技术/T1/常规 | 费1500｜权90 | tech_powered_exoskeletons | 机器人劳工｜解锁:建筑：机器人组装厂 |
-| 远距离矿物扫描仪（tech_space_mining_2） | 工业技术/T1/常规 | 费1500｜权90 | tech_space_mining_1 | 开采站产出的资源 +10% |
-| 航母作战（tech_strike_craft_1） | 宇航技术/T1/常规 | 费1500｜权90 | 无 | 解锁:组件：初级战斗机中队、组件：基础舰载机、组件：增强鞭毛 |
-| 机械模板系统（tech_robomodding） | 工业技术/T1/常规 | 费2000｜权85 | tech_robotic_workers | 机器改造 |
-| 机械模板系统（tech_robomodding_m） | 工业技术/T1/常规 | 费2000｜权85 | tech_powered_exoskeletons | 机器改造 |
-| 跳帮缆索（tech_boarding_cables） | 推进力学/T1/常规 | 费4000｜权0 | 无 | 解锁:组件：跳帮缆索 |
-| 轨道垃圾散布（tech_orbital_trash_dispersal） | 推进力学/T1/稀有 | 费4000｜权0 | 无 | 解锁:组件：轨道垃圾发射器、组件：轨道碎流散布器 |
+| [工业基地](<#工业基地>)（tech_basic_industry） | 工业技术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[资源仓库](<#资源仓库>)、建筑：[合金铸造厂](<#合金铸造厂>)、建筑：[民用工业体](<#民用工业体>)、建筑：[协同物流中心](<#协同物流中心>)、建筑：熔炼热窑等8项 |
+| [高射炮](<#高射炮>)（tech_flak_batteries_1） | 推进力学/T0/初始 | 费0｜权0 | 无 | 解锁:组件：[针刺炮组](<#针刺炮组>)、组件：[高射炮](<#高射炮>) |
+| [机械化开采](<#机械化开采>)（tech_mechanized_mining） | 工业技术/T0/初始 | 费0｜权0 | 无 | 解锁:建筑：[地表采石站](<#地表采石站>)、建筑：[工业采矿站](<#工业采矿站>)、区划：[采矿区划](<#采矿区划>)、区划：[岩浆导管](<#岩浆导管>)、区划：航天采矿湾等6项 |
+| [核导弹](<#核导弹>)（tech_missiles_1） | 推进力学/T0/初始 | 费0｜权0 | 无 | 解锁:组件：[核导弹](<#核导弹>)、组件：[瘴气发射器](<#瘴气发射器>) |
+| [战略资源开采](<#战略资源开采>)（tech_nomads_mechanized_mining） | 工业技术/T0/初始 | 费0｜权0 | 无 | 无额外修正 |
+| [轨道能源转化技术](<#轨道能源转化技术>)（tech_solar_panel_network） | 宇航技术/T0/初始 | 费0｜权0 | tech_starbase_2 | 无额外修正 |
+| [外太空建设](<#外太空建设>)（tech_space_construction） | 工业技术/T0/初始 | 费0｜权0 | 无 | 无额外修正 |
+| [深空防御](<#深空防御>)（tech_space_defense_station_1） | 宇航技术/T0/初始 | 费0｜权0 | tech_starbase_1 | 解锁:舰船：[防御平台](<#防御平台>) |
+| [恒星基地建设](<#恒星基地建设>)（tech_starbase_1） | 宇航技术/T0/初始 | 费0｜权0 | tech_space_construction | 解锁:舰船：[哨站](<#哨站>) |
+| [星港](<#星港>)（tech_starbase_2） | 宇航技术/T0/初始 | 费0｜权0 | tech_starbase_1 | 解锁:舰船：[星港](<#星港>) |
+| [化学推进器](<#化学推进器>)（tech_thrusters_1） | 推进力学/T0/初始 | 费0｜权0 | 无 | 解锁:组件：[化学推进器](<#化学推进器>)、组件：[化学太空运动器官](<#化学太空运动器官>) |
+| [驿站](<#驿站>)（tech_waystation_1） | 宇航技术/T0/初始 | 费0｜权0 | tech_space_construction | 解锁:巨构：[驿站](<#驿站>)、舰船：[驿站](<#驿站>) |
+| [护卫舰](<#护卫舰>)（tech_corvettes） | 宇航技术/T0/初始 | 费500｜权0 | 无 | 解锁:舰船：[护卫舰](<#护卫舰>)、舰船：[子嗣护卫舰](<#子嗣护卫舰>) |
+| [质量投射器](<#质量投射器>)（tech_mass_drivers_1） | 推进力学/T0/初始 | 费500｜权0 | 无 | 解锁:组件：[小型骨片加速器](<#小型骨片加速器>)、组件：[中型骨片加速器](<#中型骨片加速器>)、组件：[大型骨片加速器](<#大型骨片加速器>)、组件：[小型物质加速炮](<#小型物质加速炮>)、组件：中型物质加速炮等7项 |
+| [星际远征军](<#星际远征军>)（tech_assault_armies） | 宇航技术/T0/初始 | 费1000｜权0 | tech_planetary_defenses | 解锁:陆军：[进攻部队](<#进攻部队>)、陆军：[前智慧兽群](<#前智慧兽群>)、陆军：[猎杀者部队](<#猎杀者部队>)、陆军：[不死军](<#不死军>)、陆军：战斗智能人军等6项 |
+| [纳米复合材料](<#纳米复合材料>)（tech_ship_armor_1） | 材料科学/T0/初始 | 费1000｜权0 | 无 | 解锁:组件：[小型纳米构造甲壳](<#小型纳米构造甲壳>)、组件：[中型纳米构造甲壳](<#中型纳米构造甲壳>)、组件：[大型纳米构造甲壳](<#大型纳米构造甲壳>)、组件：[小型纳米复合铁皮质](<#小型纳米复合铁皮质>)、组件：中型纳米复合铁皮质等13项 |
+| [行星风暴抵御](<#行星风暴抵御>)（tech_industrial_storm_protection） | 工业技术/T1/常规 | 费0｜权100 | 无 | 解锁:建筑：[风暴救援中心](<#风暴救援中心>) |
+| [风暴抑制发生器](<#风暴抑制发生器>)（tech_ship_hull_storm_breaker_1） | 材料科学/T1/常规 | 费0｜权100 | tech_storm_prediction_1 | 宇宙风暴对舰船防护的负面影响：-45% |
+| [载荷垫料](<#载荷垫料>)（tech_ship_storm_weapons_1） | 宇航技术/T1/常规 | 费0｜权100 | tech_storm_prediction_1 | 宇宙风暴对舰船武器的负面影响：-45% |
+| [地热水力压裂](<#地热水力压裂>)（tech_mining_1） | 工业技术/T1/常规 | 费1000｜权100 | tech_basic_industry | 矿工产出的矿物 +5%｜解锁:建筑：[地核钻穿阵列](<#地核钻穿阵列>) |
+| [动力外骨骼](<#动力外骨骼>)（tech_powered_exoskeletons） | 工业技术/T1/常规 | 费1000｜权100 | tech_basic_industry | 劳工与低级子个体的岗位效率 +5% |
+| [零重力精炼厂](<#零重力精炼厂>)（tech_space_mining_1） | 工业技术/T1/常规 | 费1000｜权100 | tech_space_construction | 开采站产出的资源 +10% |
+| [加力燃烧室](<#加力燃烧室>)（tech_afterburners_1） | 推进力学/T1/常规 | 费1250｜权95 | tech_thrusters_1 | 解锁:组件：[加力燃烧室](<#加力燃烧室>)、组件：[机动触手](<#机动触手>) |
+| [标准化护卫舰模板](<#标准化护卫舰模板>)（tech_corvette_build_speed） | 宇航技术/T1/常规 | 费1250｜权95 | tech_corvettes | 护卫舰建造花费 -5%；护卫舰建造速度 +25%；子嗣护卫舰建造速度 +25%；雷击舰建造速度 +25% |
+| [线圈炮](<#线圈炮>)（tech_mass_drivers_2） | 推进力学/T1/常规 | 费1250｜权95 | tech_mass_drivers_1 | 解锁:组件：[小型生物线圈骨片炮](<#小型生物线圈骨片炮>)、组件：[中型生物线圈骨片炮](<#中型生物线圈骨片炮>)、组件：[大型生物线圈骨片炮](<#大型生物线圈骨片炮>)、组件：[小型线圈炮](<#小型线圈炮>)、组件：中型线圈炮等7项 |
+| [聚变核导弹](<#聚变核导弹>)（tech_missiles_2） | 推进力学/T1/常规 | 费1250｜权95 | tech_missiles_1 + tech_fusion_power | 解锁:组件：[聚变核导弹](<#聚变核导弹>)、组件：[易爆瘴气发射器](<#易爆瘴气发射器>) |
+| [瓷金复合材料](<#瓷金复合材料>)（tech_ship_armor_2） | 材料科学/T1/常规 | 费1250｜权95 | tech_ship_armor_1 | 解锁:组件：[小型瓷金几丁质甲壳](<#小型瓷金几丁质甲壳>)、组件：[中型瓷金几丁质甲壳](<#中型瓷金几丁质甲壳>)、组件：[大型瓷金几丁质甲壳](<#大型瓷金几丁质甲壳>)、组件：[小型瓷金甲壳铁皮质](<#小型瓷金甲壳铁皮质>)、组件：中型瓷金甲壳铁皮质等13项 |
+| [太空鱼雷](<#太空鱼雷>)（tech_torpedoes_1） | 推进力学/T1/常规 | 费1250｜权95 | tech_corvettes | 解锁:舰船：[雷击舰](<#雷击舰>)、组件：[作战电脑](<#作战电脑>)（攻城）、组件：先进作战电脑（攻城）、组件：智慧作战电脑（攻城）、组件：[自律舰船智能](<#自律舰船智能>)（攻城）等13项 |
+| [固态全息铸模](<#固态全息铸模>)（tech_alloys_1） | 材料科学/T1/常规 | 费1500｜权90 | tech_basic_industry | 解锁:建筑：[巨型合金熔炉](<#巨型合金熔炉>)、建筑：[合金回收厂](<#合金回收厂>)、建筑：[固态光熔炉](<#固态光熔炉>) |
+| [改进护卫舰船体](<#改进护卫舰船体>)（tech_corvette_hull_1） | 宇航技术/T1/常规 | 费1500｜权90 | tech_corvettes | 护卫舰船体值：+10% 雷击舰船体值：+10%；护卫舰船体值 +10%；子嗣护卫舰船体值 +10%；雷击舰船体值 +10% |
+| [纳米力学](<#纳米力学>)（tech_engineering_1） | 材料科学/T1/常规 | 费1500｜权90 | tech_basic_science_lab_1 | 解锁:建筑：[材料学工坊](<#材料学工坊>) |
+| [纳米电路装配](<#纳米电路装配>)（tech_luxuries_1） | 材料科学/T1/常规 | 费1500｜权90 | tech_basic_industry | 解锁:建筑：[民用工业中心](<#民用工业中心>)、建筑：[再利用中心](<#再利用中心>) |
+| [矿物提纯](<#矿物提纯>)（tech_mineral_purification_1） | 工业技术/T1/常规 | 费1500｜权90 | tech_mining_1 | 解锁:建筑：[矿物处理站](<#矿物处理站>)、建筑：[石质研磨器](<#石质研磨器>)、法令：[采矿补贴](<#采矿补贴>) |
+| [人造劳动力](<#人造劳动力>)（tech_robotic_workers） | 工业技术/T1/常规 | 费1500｜权90 | tech_powered_exoskeletons | 机器人劳工｜解锁:建筑：[机器人组装厂](<#机器人组装厂>) |
+| [远距离矿物扫描仪](<#远距离矿物扫描仪>)（tech_space_mining_2） | 工业技术/T1/常规 | 费1500｜权90 | tech_space_mining_1 | 开采站产出的资源 +10% |
+| [航母作战](<#航母作战>)（tech_strike_craft_1） | 宇航技术/T1/常规 | 费1500｜权90 | 无 | 解锁:组件：[初级战斗机中队](<#初级战斗机中队>)、组件：[基础舰载机](<#基础舰载机>)、组件：[增强鞭毛](<#增强鞭毛>) |
+| [机械模板系统](<#机械模板系统>)（tech_robomodding） | 工业技术/T1/常规 | 费2000｜权85 | tech_robotic_workers | 机器改造 |
+| [机械模板系统](<#机械模板系统>)（tech_robomodding_m） | 工业技术/T1/常规 | 费2000｜权85 | tech_powered_exoskeletons | 机器改造 |
+| [跳帮缆索](<#跳帮缆索>)（tech_boarding_cables） | 推进力学/T1/常规 | 费4000｜权0 | 无 | 解锁:组件：[跳帮缆索](<#跳帮缆索>) |
+| [轨道垃圾散布](<#轨道垃圾散布>)（tech_orbital_trash_dispersal） | 推进力学/T1/稀有 | 费4000｜权0 | 无 | 解锁:组件：[轨道垃圾发射器](<#轨道垃圾发射器>)、组件：[轨道碎流散布器](<#轨道碎流散布器>) |
 
 #### 工程学（Engineering）科技数值表（续表 2：第 41–80 项／共 199 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 行星风暴消除（tech_advanced_industrial_storm_protection） | 工业技术/T2/常规 | 费0｜权85 | tech_industrial_storm_protection | 解锁:建筑：风暴抑制器、法令：严备协议 |
-| 破飚涂层（tech_ship_hull_storm_breaker_2） | 材料科学/T2/常规 | 费0｜权75 | tech_ship_hull_storm_breaker_1 | 宇宙风暴对舰船防护的负面影响-90% |
-| 风暴限制结构（tech_ship_storm_weapons_2） | 宇航技术/T2/常规 | 费0｜权70 | tech_ship_storm_weapons_1 | 宇宙风暴对舰船武器的负面影响：-90% |
-| 贝赛里安精炼（tech_mine_betharian） | 材料科学/T2/常规 | 费1250｜权95 | tech_space_construction | 解锁:建筑：贝塞里安发电站 |
-| 陶瓷合金（tech_advanced_metallurgy_1） | 材料科学/T2/常规 | 费2000｜权85 | tech_alloys_1 + tech_ship_armor_2 | 冶金师产出的资源 +5% |
-| 合金化石化（tech_alloy_fossilization） | 材料科学/T2/常规 | 费2000｜权0 | 无 | 解锁:建筑：生物熔炉 |
-| 驱逐舰（tech_destroyers） | 宇航技术/T2/常规 | 费2000｜权85 | tech_corvettes | 解锁:舰船：驱逐舰、舰船：子嗣驱逐舰 |
-| 异星天然气精炼（tech_exotic_gases） | 材料科学/T2/常规 | 费2000｜权85 | tech_basic_industry | 解锁:建筑：异星天然气精炼厂、建筑：异星天然气滤网、法令：异星天然气燃料、法令：异星天然气强化护盾 |
-| 轨道炮（tech_mass_drivers_3） | 推进力学/T2/常规 | 费2000｜权85 | tech_mass_drivers_2 | 解锁:组件：小型骨片轨道炮、组件：中型骨片轨道炮、组件：大型骨片轨道炮、组件：小型磁轨炮、组件：中型磁轨炮等7项 |
-| 异星天然气开采（tech_mine_exotic_gases） | 材料科学/T2/常规 | 费2000｜权85 | tech_space_construction | 解锁:建筑：气体采集井、法令：异星天然气燃料、法令：异星天然气强化护盾 |
-| 稀有水晶开采（tech_mine_rare_crystals） | 材料科学/T2/常规 | 费2000｜权85 | tech_space_construction | 解锁:建筑：水晶矿井、法令：水晶传感器、法令：晶体聚焦 |
-| 地心开采（tech_mining_2） | 工业技术/T2/常规 | 费2000｜权85 | tech_mining_1 | 矿工产出的矿物 +5%｜解锁:建筑：地震挖掘场 |
-| 反物质导弹（tech_missiles_3） | 推进力学/T2/常规 | 费2000｜权85 | tech_missiles_2 | 解锁:组件：反物质导弹、组件：反物质发射器 |
-| 行星工程学（tech_planetary_engineering） | 工业技术/T2/常规 | 费2000｜权85 | tech_space_exploration + tech_space_mining_2 | 无额外修正 |
-| 熔岩碎屑共振（tech_pyroclastic_resonation） | 工业技术/T2/常规 | 费2000｜权0 | 无 | 无额外修正 |
-| 稀有水晶生产（tech_rare_crystals） | 材料科学/T2/常规 | 费2000｜权85 | tech_basic_industry | 解锁:建筑：水晶合成厂、建筑：卡兰卡水晶合成厂、建筑：水晶矿床、法令：水晶传感器、法令：晶体聚焦 |
-| L-星门线索（tech_repeatable_lcluster_clue） | 宇航技术/T2/稀有/危险/循环 | 费2000 (+5000/级)｜权70 | 无 | 无额外修正 |
-| 矿石切割束（tech_space_mining_3） | 工业技术/T2/常规 | 费2000｜权85 | tech_space_mining_2 | 开采站产出的资源 +10% |
-| 离子推进器（tech_thrusters_2） | 推进力学/T2/常规 | 费2000｜权85 | tech_thrusters_1 | 解锁:组件：离子推进器、组件：离子太空运动器官 |
-| 推进器生物整合（tech_thrusters_bio_integration） | 推进力学/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 无额外修正 |
-| 机关炮（tech_autocannons_1） | 推进力学/T2/常规 | 费2500｜权75 | tech_mass_drivers_2 | 解锁:组件：小型刚毛炮、组件：中型刚毛炮、组件：大型刚毛炮、组件：小型机关炮、组件：中型机关炮等7项 |
-| 改善结构完整性（tech_defense_platform_hull_1） | 宇航技术/T2/稀有 | 费2500｜权75 | tech_starbase_3 | 防御平台船体值 +10% |
-| 标准化驱逐舰模板（tech_destroyer_build_speed） | 宇航技术/T2/常规 | 费2500｜权75 | tech_destroyers | 驱逐舰建造花费：-5% 驱逐舰建造速度：+25%；驱逐舰建造花费 -5%；驱逐舰建造速度 +25%；子嗣驱逐舰建造速度 +25% |
-| 气候控制系统（tech_housing_1） | 工业技术/T2/常规 | 费2500｜权75 | 无 | 城市区划住房：+500 |
-| 微型复制机（tech_micro_replicators） | 工业技术/T2/常规 | 费2500｜权75 | 无 | 解锁:建筑：升级版无人机库 |
-| 塑钢材料（tech_ship_armor_3） | 材料科学/T2/常规 | 费2500｜权75 | tech_ship_armor_2 | 解锁:组件：小型塑钢甲壳、组件：中型塑钢甲壳、组件：大型塑钢甲壳、组件：小型塑钢铁皮质、组件：中型塑钢铁皮质等13项 |
-| 星垒（tech_starbase_3） | 宇航技术/T2/常规 | 费2500｜权75 | tech_starbase_2 | 解锁:舰船：星垒 |
-| 蜂群导弹（tech_swarmer_missiles_1） | 推进力学/T2/常规 | 费2500｜权75 | tech_harbingers 或 tech_stingers 或 tech_missiles_2 | 解锁:组件：生物蜂群导弹、组件：蜂群导弹、组件：孢子发射器 |
-| 改良型驿道后勤（tech_waystation_2） | 宇航技术/T2/常规 | 费2500｜权75 | tech_waystation_1 | 后勤船上限 +2；后勤船库存上限 +25%｜解锁:舰船：驿港 |
-| 装甲硬化（tech_armor_hardeners_1） | 材料科学/T2/常规 | 费3000｜权70 | tech_advanced_metallurgy_1 + tech_rare_crystals | 解锁:组件：反应装甲、组件：反应鳞片 |
-| 装配模式（tech_assembly_pattern） | 工业技术/T2/常规 | 费3000｜权70 | 无 | 解锁:建筑：自动化建筑：技工、建筑：自动化建筑：矿工、建筑：自动化建筑：农夫、建筑：自动化建筑 |
-| 先进护卫舰船体（tech_corvette_hull_2） | 宇航技术/T2/稀有 | 费3000｜权70 | tech_corvette_hull_1 | 护卫舰船体值：+10% 雷击舰船体值：+10%；护卫舰船体值 +10%；子嗣护卫舰船体值 +10%；雷击舰船体值 +10% |
-| 水晶复合镀层（tech_crystal_armor_1） | 材料科学/T2/常规 | 费3000｜权0 | 无 | 解锁:组件：小型水晶复合镀层、组件：中型水晶复合镀层、组件：大型水晶复合镀层、组件：水晶复合脏器 |
-| 改进驱逐舰船体（tech_destroyer_hull_1） | 宇航技术/T2/常规 | 费3000｜权70 | tech_destroyers | 驱逐舰船体值：+10%；驱逐舰船体值 +10%；子嗣驱逐舰船体值 +10% |
-| 人造专家（tech_droid_workers） | 工业技术/T2/常规 | 费3000｜权70 | tech_robotic_workers + tech_colonial_centralization | 智能人劳力｜解锁:陆军：机器人进攻部队 |
-| 自连接电路（tech_engineering_2） | 材料科学/T2/常规 | 费3000｜权70 | tech_engineering_1 | 解锁:建筑：应用机械学院 |
-| 整合式义体（tech_integrated_cybernetics） | 工业技术/T2/常规 | 费3000｜权70 | tech_powered_exoskeletons + tech_colonial_centralization | 无额外修正 |
-| 失落建筑模式（tech_lost_building_methods） | 工业技术/T2/常规 | 费3000｜权0 | 无 | 区划花费 -30% |
-| 先进矿物提纯（tech_mineral_purification_2） | 工业技术/T2/常规 | 费3000｜权70 | tech_mineral_purification_1 + tech_colonial_centralization | 解锁:建筑：矿物处理中心、建筑：石质采盆 |
-| 模块化工程（tech_modular_engineering） | 宇航技术/T2/稀有 | 费3000｜权70 | tech_starbase_3 或 tech_waystation_2 | 空间站建筑花费 -25%；空间站模块花费 -25% |
+| [行星风暴消除](<#行星风暴消除>)（tech_advanced_industrial_storm_protection） | 工业技术/T2/常规 | 费0｜权85 | tech_industrial_storm_protection | 解锁:建筑：[风暴抑制器](<#风暴抑制器>)、法令：[严备协议](<#严备协议>) |
+| [破飚涂层](<#破飚涂层>)（tech_ship_hull_storm_breaker_2） | 材料科学/T2/常规 | 费0｜权75 | tech_ship_hull_storm_breaker_1 | 宇宙风暴对舰船防护的负面影响-90% |
+| [风暴限制结构](<#风暴限制结构>)（tech_ship_storm_weapons_2） | 宇航技术/T2/常规 | 费0｜权70 | tech_ship_storm_weapons_1 | 宇宙风暴对舰船武器的负面影响：-90% |
+| [贝赛里安精炼](<#贝赛里安精炼>)（tech_mine_betharian） | 材料科学/T2/常规 | 费1250｜权95 | tech_space_construction | 解锁:建筑：[贝塞里安发电站](<#贝塞里安发电站>) |
+| [陶瓷合金](<#陶瓷合金>)（tech_advanced_metallurgy_1） | 材料科学/T2/常规 | 费2000｜权85 | tech_alloys_1 + tech_ship_armor_2 | 冶金师产出的资源 +5% |
+| [合金化石化](<#合金化石化>)（tech_alloy_fossilization） | 材料科学/T2/常规 | 费2000｜权0 | 无 | 解锁:建筑：[生物熔炉](<#生物熔炉>) |
+| [驱逐舰](<#驱逐舰>)（tech_destroyers） | 宇航技术/T2/常规 | 费2000｜权85 | tech_corvettes | 解锁:舰船：[驱逐舰](<#驱逐舰>)、舰船：[子嗣驱逐舰](<#子嗣驱逐舰>) |
+| [异星天然气精炼](<#异星天然气精炼>)（tech_exotic_gases） | 材料科学/T2/常规 | 费2000｜权85 | tech_basic_industry | 解锁:建筑：[异星天然气精炼厂](<#异星天然气精炼厂>)、建筑：[异星天然气滤网](<#异星天然气滤网>)、法令：[异星天然气燃料](<#异星天然气燃料>)、法令：[异星天然气强化护盾](<#异星天然气强化护盾>) |
+| [轨道炮](<#轨道炮>)（tech_mass_drivers_3） | 推进力学/T2/常规 | 费2000｜权85 | tech_mass_drivers_2 | 解锁:组件：[小型骨片轨道炮](<#小型骨片轨道炮>)、组件：[中型骨片轨道炮](<#中型骨片轨道炮>)、组件：[大型骨片轨道炮](<#大型骨片轨道炮>)、组件：[小型磁轨炮](<#小型磁轨炮>)、组件：中型磁轨炮等7项 |
+| [异星天然气开采](<#异星天然气开采>)（tech_mine_exotic_gases） | 材料科学/T2/常规 | 费2000｜权85 | tech_space_construction | 解锁:建筑：[气体采集井](<#气体采集井>)、法令：[异星天然气燃料](<#异星天然气燃料>)、法令：[异星天然气强化护盾](<#异星天然气强化护盾>) |
+| [稀有水晶开采](<#稀有水晶开采>)（tech_mine_rare_crystals） | 材料科学/T2/常规 | 费2000｜权85 | tech_space_construction | 解锁:建筑：[水晶矿井](<#水晶矿井>)、法令：[水晶传感器](<#水晶传感器>)、法令：晶体聚焦 |
+| [地心开采](<#地心开采>)（tech_mining_2） | 工业技术/T2/常规 | 费2000｜权85 | tech_mining_1 | 矿工产出的矿物 +5%｜解锁:建筑：[地震挖掘场](<#地震挖掘场>) |
+| [反物质导弹](<#反物质导弹>)（tech_missiles_3） | 推进力学/T2/常规 | 费2000｜权85 | tech_missiles_2 | 解锁:组件：[反物质导弹](<#反物质导弹>)、组件：[反物质发射器](<#反物质发射器>) |
+| [行星工程学](<#行星工程学>)（tech_planetary_engineering） | 工业技术/T2/常规 | 费2000｜权85 | tech_space_exploration + tech_space_mining_2 | 无额外修正 |
+| [熔岩碎屑共振](<#熔岩碎屑共振>)（tech_pyroclastic_resonation） | 工业技术/T2/常规 | 费2000｜权0 | 无 | 无额外修正 |
+| [稀有水晶生产](<#稀有水晶生产>)（tech_rare_crystals） | 材料科学/T2/常规 | 费2000｜权85 | tech_basic_industry | 解锁:建筑：[水晶合成厂](<#水晶合成厂>)、建筑：[卡兰卡水晶合成厂](<#卡兰卡水晶合成厂>)、建筑：[水晶矿床](<#水晶矿床>)、法令：[水晶传感器](<#水晶传感器>)、法令：晶体聚焦 |
+| [L-星门线索](<#L-星门线索>)（tech_repeatable_lcluster_clue） | 宇航技术/T2/稀有/危险/循环 | 费2000 (+5000/级)｜权70 | 无 | 无额外修正 |
+| [矿石切割束](<#矿石切割束>)（tech_space_mining_3） | 工业技术/T2/常规 | 费2000｜权85 | tech_space_mining_2 | 开采站产出的资源 +10% |
+| [离子推进器](<#离子推进器>)（tech_thrusters_2） | 推进力学/T2/常规 | 费2000｜权85 | tech_thrusters_1 | 解锁:组件：[离子推进器](<#离子推进器>)、组件：[离子太空运动器官](<#离子太空运动器官>) |
+| [推进器生物整合](<#推进器生物整合>)（tech_thrusters_bio_integration） | 推进力学/T2/常规 | 费2000｜权0 | tech_controlled_mutations | 无额外修正 |
+| [机关炮](<#机关炮>)（tech_autocannons_1） | 推进力学/T2/常规 | 费2500｜权75 | tech_mass_drivers_2 | 解锁:组件：[小型刚毛炮](<#小型刚毛炮>)、组件：[中型刚毛炮](<#中型刚毛炮>)、组件：[大型刚毛炮](<#大型刚毛炮>)、组件：[小型机关炮](<#小型机关炮>)、组件：中型机关炮等7项 |
+| [改善结构完整性](<#改善结构完整性>)（tech_defense_platform_hull_1） | 宇航技术/T2/稀有 | 费2500｜权75 | tech_starbase_3 | 防御平台船体值 +10% |
+| [标准化驱逐舰模板](<#标准化驱逐舰模板>)（tech_destroyer_build_speed） | 宇航技术/T2/常规 | 费2500｜权75 | tech_destroyers | 驱逐舰建造花费：-5% 驱逐舰建造速度：+25%；驱逐舰建造花费 -5%；驱逐舰建造速度 +25%；子嗣驱逐舰建造速度 +25% |
+| [气候控制系统](<#气候控制系统>)（tech_housing_1） | 工业技术/T2/常规 | 费2500｜权75 | 无 | 城市区划住房：+500 |
+| [微型复制机](<#微型复制机>)（tech_micro_replicators） | 工业技术/T2/常规 | 费2500｜权75 | 无 | 解锁:建筑：[升级版无人机库](<#升级版无人机库>) |
+| [塑钢材料](<#塑钢材料>)（tech_ship_armor_3） | 材料科学/T2/常规 | 费2500｜权75 | tech_ship_armor_2 | 解锁:组件：[小型塑钢甲壳](<#小型塑钢甲壳>)、组件：[中型塑钢甲壳](<#中型塑钢甲壳>)、组件：[大型塑钢甲壳](<#大型塑钢甲壳>)、组件：[小型塑钢铁皮质](<#小型塑钢铁皮质>)、组件：中型塑钢铁皮质等13项 |
+| [星垒](<#星垒>)（tech_starbase_3） | 宇航技术/T2/常规 | 费2500｜权75 | tech_starbase_2 | 解锁:舰船：[星垒](<#星垒>) |
+| [蜂群导弹](<#蜂群导弹>)（tech_swarmer_missiles_1） | 推进力学/T2/常规 | 费2500｜权75 | tech_harbingers 或 tech_stingers 或 tech_missiles_2 | 解锁:组件：[生物蜂群导弹](<#生物蜂群导弹>)、组件：[蜂群导弹](<#蜂群导弹>)、组件：[孢子发射器](<#孢子发射器>) |
+| [改良型驿道后勤](<#改良型驿道后勤>)（tech_waystation_2） | 宇航技术/T2/常规 | 费2500｜权75 | tech_waystation_1 | 后勤船上限 +2；后勤船库存上限 +25%｜解锁:舰船：[驿港](<#驿港>) |
+| [装甲硬化](<#装甲硬化>)（tech_armor_hardeners_1） | 材料科学/T2/常规 | 费3000｜权70 | tech_advanced_metallurgy_1 + tech_rare_crystals | 解锁:组件：[反应装甲](<#反应装甲>)、组件：[反应鳞片](<#反应鳞片>) |
+| [装配模式](<#装配模式>)（tech_assembly_pattern） | 工业技术/T2/常规 | 费3000｜权70 | 无 | 解锁:建筑：[自动化建筑](<#自动化建筑>)：技工、建筑：[自动化建筑](<#自动化建筑>)：矿工、建筑：[自动化建筑](<#自动化建筑>)：农夫、建筑：[自动化建筑](<#自动化建筑>) |
+| [先进护卫舰船体](<#先进护卫舰船体>)（tech_corvette_hull_2） | 宇航技术/T2/稀有 | 费3000｜权70 | tech_corvette_hull_1 | 护卫舰船体值：+10% 雷击舰船体值：+10%；护卫舰船体值 +10%；子嗣护卫舰船体值 +10%；雷击舰船体值 +10% |
+| [水晶复合镀层](<#水晶复合镀层>)（tech_crystal_armor_1） | 材料科学/T2/常规 | 费3000｜权0 | 无 | 解锁:组件：[小型水晶复合镀层](<#小型水晶复合镀层>)、组件：[中型水晶复合镀层](<#中型水晶复合镀层>)、组件：[大型水晶复合镀层](<#大型水晶复合镀层>)、组件：[水晶复合脏器](<#水晶复合脏器>) |
+| [改进驱逐舰船体](<#改进驱逐舰船体>)（tech_destroyer_hull_1） | 宇航技术/T2/常规 | 费3000｜权70 | tech_destroyers | 驱逐舰船体值：+10%；驱逐舰船体值 +10%；子嗣驱逐舰船体值 +10% |
+| [人造专家](<#人造专家>)（tech_droid_workers） | 工业技术/T2/常规 | 费3000｜权70 | tech_robotic_workers + tech_colonial_centralization | 智能人劳力｜解锁:陆军：[机器人进攻部队](<#机器人进攻部队>) |
+| [自连接电路](<#自连接电路>)（tech_engineering_2） | 材料科学/T2/常规 | 费3000｜权70 | tech_engineering_1 | 解锁:建筑：[应用机械学院](<#应用机械学院>) |
+| [整合式义体](<#整合式义体>)（tech_integrated_cybernetics） | 工业技术/T2/常规 | 费3000｜权70 | tech_powered_exoskeletons + tech_colonial_centralization | 无额外修正 |
+| [失落建筑模式](<#失落建筑模式>)（tech_lost_building_methods） | 工业技术/T2/常规 | 费3000｜权0 | 无 | 区划花费 -30% |
+| [先进矿物提纯](<#先进矿物提纯>)（tech_mineral_purification_2） | 工业技术/T2/常规 | 费3000｜权70 | tech_mineral_purification_1 + tech_colonial_centralization | 解锁:建筑：[矿物处理中心](<#矿物处理中心>)、建筑：[石质采盆](<#石质采盆>) |
+| [模块化工程](<#模块化工程>)（tech_modular_engineering） | 宇航技术/T2/稀有 | 费3000｜权70 | tech_starbase_3 或 tech_waystation_2 | 空间站建筑花费 -25%；空间站模块花费 -25% |
 
 #### 工程学（Engineering）科技数值表（续表 3：第 81–120 项／共 199 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 纳米变形（tech_nanite_transmutation） | 材料科学/T2/稀有 | 费3000｜权70 | 无 | 解锁:建筑：纳米变形器 |
-| 电弧熔炉（tech_orbital_arc_furnace） | 材料科学/T2/稀有 | 费3000｜权0 | 无 | 电弧熔炉上限 +3｜解锁:巨构：电弧熔炉：赤道环带、巨构：电弧熔炉：钻井泵机、巨构：电弧熔炉：超深钻提取、巨构：电弧熔炉 |
-| 有序撤退（tech_ordered_retreat） | 宇航技术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
-| 自动采矿无人机（tech_space_mining_4） | 工业技术/T2/常规 | 费3000｜权70 | tech_space_mining_3 | 开采站产出的资源 +10% |
-| 改良型舰载机（tech_strike_craft_2） | 宇航技术/T2/常规 | 费3000｜权70 | tech_strike_craft_1 | 解锁:组件：改良型战斗机中队、组件：改良型舰载机、组件：义体鞭毛 |
-| 终极合金（tech_supreme_alloy） | 材料科学/T2/常规 | 费3000｜权0 | 无 | 冶金师每100人口产出的合金 +0.25 |
-| 交通神殿（tech_temple_of_transportation） | 宇航技术/T2/常规 | 费3000｜权0 | 无 | 每月由超空间中继器产生的凝聚力 +1 |
-| 交叉模组标准化（tech_robomodding_points_1） | 工业技术/T2/常规 | 费4000｜权65 | tech_robomodding + tech_droid_workers | 机械体改造点数 +3；机械改造点数 +3 |
-| 小行星甲壳（tech_asteroidal_carapace） | 材料科学/T3/常规 | 费0｜权0 | 无 | 解锁:组件：小行星甲壳 |
-| 高射加农炮（tech_flak_batteries_2） | 推进力学/T3/常规 | 费3000｜权70 | tech_flak_batteries_1 | 解锁:组件：针刺加农炮、组件：高射加农炮 |
-| 纳米分离器（tech_alloys_2） | 材料科学/T3/常规 | 费4000｜权65 | tech_alloys_1 + tech_colonial_centralization | 解锁:建筑：纳米合金工厂、建筑：冶金研究实验室、建筑：纳米熔炉 |
-| 方舟建造（tech_arkship_construction） | 宇航技术/T3/常规 | 费4000｜权65 | tech_destroyers 或 tech_weavers | 无额外修正 |
-| 撕裂者机关炮（tech_autocannons_2） | 推进力学/T3/常规 | 费4000｜权65 | tech_autocannons_1 | 解锁:组件：小型撕裂者刚毛炮、组件：中型撕裂者刚毛炮、组件：大型撕裂者刚毛炮、组件：小型撕裂者机关炮、组件：中型撕裂者机关炮等7项 |
-| 二进制内驱程序（tech_binary_motivators） | 工业技术/T3/常规 | 费4000｜权65 | tech_colonial_centralization + tech_robomodding_m | 机械体改造点数 +3；机械改造点数 +3 |
-| 巡洋舰（tech_cruisers） | 宇航技术/T3/常规 | 费4000｜权65 | tech_destroyers | 解锁:舰船：巡洋舰、舰船：子嗣巡洋舰 |
-| 先进驱逐舰船体（tech_destroyer_hull_2） | 宇航技术/T3/稀有 | 费4000｜权65 | tech_destroyer_hull_1 | 驱逐舰船体值：+10%；驱逐舰船体值 +10%；子嗣驱逐舰船体值 +10% |
-| 反重力工程（tech_housing_2） | 工业技术/T3/常规 | 费4000｜权65 | tech_housing_1 | 城市区划住房：+200｜解锁:建筑：拓展养殖场 |
-| 复制机终端（tech_luxuries_2） | 材料科学/T3/常规 | 费4000｜权65 | tech_luxuries_1 + tech_colonial_centralization | 解锁:建筑：民用复制厂群、建筑：分布式设计中心、建筑：极乐构造装置 |
-| 先进轨道炮（tech_mass_drivers_4） | 推进力学/T3/常规 | 费4000｜权65 | tech_mass_drivers_3 | 解锁:组件：小型先进骨片轨道炮、组件：中型先进骨片轨道炮、组件：大型先进骨片轨道炮、组件：小型先进型磁轨炮、组件：中型先进型磁轨炮等7项 |
-| 军事方舟（tech_military_arkship） | 宇航技术/T3/常规 | 费4000｜权65 | tech_destroyers 或 tech_mauler_growth_2 + tech_arkship_construction | 解锁:舰船：军事方舟 I |
-| 矿物分离（tech_mining_3） | 工业技术/T3/常规 | 费4000｜权65 | tech_mining_2 | 矿工产出的矿物 +5%｜解锁:建筑：深壳提取网格 |
-| 量子导弹（tech_missiles_4） | 推进力学/T3/常规 | 费4000｜权65 | tech_missiles_3 | 解锁:组件：量子导弹、组件：量子发射器、组件：掠夺者发射器 |
-| 纳米矿物探测器（tech_space_mining_5） | 工业技术/T3/常规 | 费4000｜权65 | tech_space_mining_4 | 开采站产出的资源 +10% |
-| 等离子推进器（tech_thrusters_3） | 推进力学/T3/常规 | 费4000｜权65 | tech_thrusters_2 | 解锁:组件：等离子推进器、组件：等离子太空运动器官 |
-| 先进加力燃烧室（tech_afterburners_2） | 推进力学/T3/常规 | 费5000｜权60 | tech_afterburners_1 + tech_thrusters_3 | 解锁:组件：先进加力燃烧室、组件：增强机动触手 |
-| 方舟工程（tech_arkship_tier_2） | 宇航技术/T3/常规 | 费5000｜权60 | tech_cruisers 或 tech_harbingers + tech_arkship_construction | 解锁:舰船：民用方舟 II、舰船：科研方舟 II、舰船：军事方舟 II |
-| 标准化巡洋舰模板（tech_cruiser_build_speed） | 宇航技术/T3/常规 | 费5000｜权60 | tech_cruisers | 巡洋舰建造花费：-5% 巡洋舰建造速度：+25%；巡洋舰建造花费 -5%；巡洋舰建造速度 +25%；子嗣巡洋舰建造速度 +25% |
-| 轨道居住站（tech_habitat_1） | 宇航技术/T3/常规 | 费5000｜权60 | tech_starbase_3 | 解锁:建筑：居住站行政中心、舰船：居住站中心复合体 |
-| 复合咬颚（tech_mandibles_2） | 材料科学/T3/常规 | 费5000｜权60 | tech_maulers | 解锁:组件：复合咬颚 |
-| 星环基地（tech_orbital_ring_tier_1） | 宇航技术/T3/常规 | 费5000｜权60 | tech_starbase_3 + tech_galactic_administration + tech_planetary_infrastructure_1 | 解锁:舰船：星环基地 |
-| 耐钢材料（tech_ship_armor_4） | 材料科学/T3/常规 | 费5000｜权60 | tech_ship_armor_3 | 解锁:组件：小型耐钢甲壳、组件：中型耐钢甲壳、组件：大型耐钢甲壳、组件：小型耐钢铁皮质、组件：中型耐钢铁皮质等13项 |
-| 星堡（tech_starbase_4） | 宇航技术/T3/常规 | 费5000｜权60 | tech_starbase_3 | 解锁:舰船：二级星环基地、舰船：星堡 |
-| 装甲鱼雷（tech_torpedoes_2） | 推进力学/T3/常规 | 费5000｜权60 | tech_torpedoes_1 | 解锁:组件：装甲鱼雷、组件：覆甲生物鱼雷 |
-| 先进驿道后勤（tech_waystation_3） | 宇航技术/T3/常规 | 费5000｜权60 | tech_waystation_2 | 后勤船上限 +2；后勤船库存上限 +25%｜解锁:舰船：驿垒 |
-| 改进巡洋舰船体（tech_cruiser_hull_1） | 宇航技术/T3/常规 | 费6000｜权50 | tech_cruisers | 巡洋舰船体值：+10%；巡洋舰船体值 +10%；子嗣巡洋舰船体值 +10% |
-| 星际大炮（tech_dyson_gun） | 材料科学/T3/稀有 | 费6000｜权0 | tech_wormhole_stabilization + tech_lasers_3 | 解锁:巨构：星际大炮、巨构：星际大炮1、巨构：星际大炮2、巨构：星际大炮3 |
-| 超固体材料（tech_engineering_3） | 材料科学/T3/常规 | 费6000｜权50 | tech_engineering_2 | 解锁:建筑：高等工程综合楼 |
-| 动能火炮（tech_kinetic_artillery_1） | 推进力学/T3/常规 | 费6000｜权50 | tech_mass_drivers_4 | 解锁:组件：几丁质火炮、组件：动能火炮 |
-| 自动组装部件（tech_self_assembling_components） | 工业技术/T3/常规 | 费6000｜权50 | tech_micro_replicators | 无额外修正 |
-| 工兵部队（tech_space_defense_station_improvement） | 宇航技术/T3/稀有 | 费6000｜权50 | tech_starbase_4 + tech_modular_engineering | 无额外修正 |
+| [纳米变形](<#纳米变形>)（tech_nanite_transmutation） | 材料科学/T2/稀有 | 费3000｜权70 | 无 | 解锁:建筑：[纳米变形器](<#纳米变形器>) |
+| [电弧熔炉](<#电弧熔炉>)（tech_orbital_arc_furnace） | 材料科学/T2/稀有 | 费3000｜权0 | 无 | 电弧熔炉上限 +3｜解锁:巨构：[电弧熔炉](<#电弧熔炉>)：赤道环带、巨构：[电弧熔炉](<#电弧熔炉>)：钻井泵机、巨构：[电弧熔炉](<#电弧熔炉>)：超深钻提取、巨构：[电弧熔炉](<#电弧熔炉>) |
+| [有序撤退](<#有序撤退>)（tech_ordered_retreat） | 宇航技术/T2/常规 | 费3000｜权0 | 无 | 无额外修正 |
+| [自动采矿无人机](<#自动采矿无人机>)（tech_space_mining_4） | 工业技术/T2/常规 | 费3000｜权70 | tech_space_mining_3 | 开采站产出的资源 +10% |
+| [改良型舰载机](<#改良型舰载机>)（tech_strike_craft_2） | 宇航技术/T2/常规 | 费3000｜权70 | tech_strike_craft_1 | 解锁:组件：[改良型战斗机中队](<#改良型战斗机中队>)、组件：[改良型舰载机](<#改良型舰载机>)、组件：[义体鞭毛](<#义体鞭毛>) |
+| [终极合金](<#终极合金>)（tech_supreme_alloy） | 材料科学/T2/常规 | 费3000｜权0 | 无 | 冶金师每100人口产出的合金 +0.25 |
+| [交通神殿](<#交通神殿>)（tech_temple_of_transportation） | 宇航技术/T2/常规 | 费3000｜权0 | 无 | 每月由超空间中继器产生的凝聚力 +1 |
+| [交叉模组标准化](<#交叉模组标准化>)（tech_robomodding_points_1） | 工业技术/T2/常规 | 费4000｜权65 | tech_robomodding + tech_droid_workers | 机械体改造点数 +3；机械改造点数 +3 |
+| [小行星甲壳](<#小行星甲壳>)（tech_asteroidal_carapace） | 材料科学/T3/常规 | 费0｜权0 | 无 | 解锁:组件：[小行星甲壳](<#小行星甲壳>) |
+| [高射加农炮](<#高射加农炮>)（tech_flak_batteries_2） | 推进力学/T3/常规 | 费3000｜权70 | tech_flak_batteries_1 | 解锁:组件：[针刺加农炮](<#针刺加农炮>)、组件：[高射加农炮](<#高射加农炮>) |
+| [纳米分离器](<#纳米分离器>)（tech_alloys_2） | 材料科学/T3/常规 | 费4000｜权65 | tech_alloys_1 + tech_colonial_centralization | 解锁:建筑：[纳米合金工厂](<#纳米合金工厂>)、建筑：[冶金研究实验室](<#冶金研究实验室>)、建筑：[纳米熔炉](<#纳米熔炉>) |
+| [方舟建造](<#方舟建造>)（tech_arkship_construction） | 宇航技术/T3/常规 | 费4000｜权65 | tech_destroyers 或 tech_weavers | 无额外修正 |
+| [撕裂者机关炮](<#撕裂者机关炮>)（tech_autocannons_2） | 推进力学/T3/常规 | 费4000｜权65 | tech_autocannons_1 | 解锁:组件：[小型撕裂者刚毛炮](<#小型撕裂者刚毛炮>)、组件：[中型撕裂者刚毛炮](<#中型撕裂者刚毛炮>)、组件：[大型撕裂者刚毛炮](<#大型撕裂者刚毛炮>)、组件：[小型撕裂者机关炮](<#小型撕裂者机关炮>)、组件：中型撕裂者机关炮等7项 |
+| [二进制内驱程序](<#二进制内驱程序>)（tech_binary_motivators） | 工业技术/T3/常规 | 费4000｜权65 | tech_colonial_centralization + tech_robomodding_m | 机械体改造点数 +3；机械改造点数 +3 |
+| [巡洋舰](<#巡洋舰>)（tech_cruisers） | 宇航技术/T3/常规 | 费4000｜权65 | tech_destroyers | 解锁:舰船：[巡洋舰](<#巡洋舰>)、舰船：[子嗣巡洋舰](<#子嗣巡洋舰>) |
+| [先进驱逐舰船体](<#先进驱逐舰船体>)（tech_destroyer_hull_2） | 宇航技术/T3/稀有 | 费4000｜权65 | tech_destroyer_hull_1 | 驱逐舰船体值：+10%；驱逐舰船体值 +10%；子嗣驱逐舰船体值 +10% |
+| [反重力工程](<#反重力工程>)（tech_housing_2） | 工业技术/T3/常规 | 费4000｜权65 | tech_housing_1 | 城市区划住房：+200｜解锁:建筑：[拓展养殖场](<#拓展养殖场>) |
+| [复制机终端](<#复制机终端>)（tech_luxuries_2） | 材料科学/T3/常规 | 费4000｜权65 | tech_luxuries_1 + tech_colonial_centralization | 解锁:建筑：[民用复制厂群](<#民用复制厂群>)、建筑：[分布式设计中心](<#分布式设计中心>)、建筑：[极乐构造装置](<#极乐构造装置>) |
+| [先进轨道炮](<#先进轨道炮>)（tech_mass_drivers_4） | 推进力学/T3/常规 | 费4000｜权65 | tech_mass_drivers_3 | 解锁:组件：[小型先进骨片轨道炮](<#小型先进骨片轨道炮>)、组件：[中型先进骨片轨道炮](<#中型先进骨片轨道炮>)、组件：[大型先进骨片轨道炮](<#大型先进骨片轨道炮>)、组件：[小型先进型磁轨炮](<#小型先进型磁轨炮>)、组件：中型先进型磁轨炮等7项 |
+| [军事方舟](<#军事方舟>)（tech_military_arkship） | 宇航技术/T3/常规 | 费4000｜权65 | tech_destroyers 或 tech_mauler_growth_2 + tech_arkship_construction | 解锁:舰船：[军事方舟](<#军事方舟>) I |
+| [矿物分离](<#矿物分离>)（tech_mining_3） | 工业技术/T3/常规 | 费4000｜权65 | tech_mining_2 | 矿工产出的矿物 +5%｜解锁:建筑：[深壳提取网格](<#深壳提取网格>) |
+| [量子导弹](<#量子导弹>)（tech_missiles_4） | 推进力学/T3/常规 | 费4000｜权65 | tech_missiles_3 | 解锁:组件：[量子导弹](<#量子导弹>)、组件：[量子发射器](<#量子发射器>)、组件：[掠夺者发射器](<#掠夺者发射器>) |
+| [纳米矿物探测器](<#纳米矿物探测器>)（tech_space_mining_5） | 工业技术/T3/常规 | 费4000｜权65 | tech_space_mining_4 | 开采站产出的资源 +10% |
+| [等离子推进器](<#等离子推进器>)（tech_thrusters_3） | 推进力学/T3/常规 | 费4000｜权65 | tech_thrusters_2 | 解锁:组件：[等离子推进器](<#等离子推进器>)、组件：[等离子太空运动器官](<#等离子太空运动器官>) |
+| [先进加力燃烧室](<#先进加力燃烧室>)（tech_afterburners_2） | 推进力学/T3/常规 | 费5000｜权60 | tech_afterburners_1 + tech_thrusters_3 | 解锁:组件：[先进加力燃烧室](<#先进加力燃烧室>)、组件：[增强机动触手](<#增强机动触手>) |
+| [方舟工程](<#方舟工程>)（tech_arkship_tier_2） | 宇航技术/T3/常规 | 费5000｜权60 | tech_cruisers 或 tech_harbingers + tech_arkship_construction | 解锁:舰船：[民用方舟](<#民用方舟>) II、舰船：[科研方舟](<#科研方舟>) II、舰船：[军事方舟](<#军事方舟>) II |
+| [标准化巡洋舰模板](<#标准化巡洋舰模板>)（tech_cruiser_build_speed） | 宇航技术/T3/常规 | 费5000｜权60 | tech_cruisers | 巡洋舰建造花费：-5% 巡洋舰建造速度：+25%；巡洋舰建造花费 -5%；巡洋舰建造速度 +25%；子嗣巡洋舰建造速度 +25% |
+| [轨道居住站](<#轨道居住站>)（tech_habitat_1） | 宇航技术/T3/常规 | 费5000｜权60 | tech_starbase_3 | 解锁:建筑：[居住站行政中心](<#居住站行政中心>)、舰船：[居住站中心复合体](<#居住站中心复合体>) |
+| [复合咬颚](<#复合咬颚>)（tech_mandibles_2） | 材料科学/T3/常规 | 费5000｜权60 | tech_maulers | 解锁:组件：[复合咬颚](<#复合咬颚>) |
+| [星环基地](<#星环基地>)（tech_orbital_ring_tier_1） | 宇航技术/T3/常规 | 费5000｜权60 | tech_starbase_3 + tech_galactic_administration + tech_planetary_infrastructure_1 | 解锁:舰船：[星环基地](<#星环基地>) |
+| [耐钢材料](<#耐钢材料>)（tech_ship_armor_4） | 材料科学/T3/常规 | 费5000｜权60 | tech_ship_armor_3 | 解锁:组件：[小型耐钢甲壳](<#小型耐钢甲壳>)、组件：[中型耐钢甲壳](<#中型耐钢甲壳>)、组件：[大型耐钢甲壳](<#大型耐钢甲壳>)、组件：[小型耐钢铁皮质](<#小型耐钢铁皮质>)、组件：中型耐钢铁皮质等13项 |
+| [星堡](<#星堡>)（tech_starbase_4） | 宇航技术/T3/常规 | 费5000｜权60 | tech_starbase_3 | 解锁:舰船：[二级星环基地](<#二级星环基地>)、舰船：[星堡](<#星堡>) |
+| [装甲鱼雷](<#装甲鱼雷>)（tech_torpedoes_2） | 推进力学/T3/常规 | 费5000｜权60 | tech_torpedoes_1 | 解锁:组件：[装甲鱼雷](<#装甲鱼雷>)、组件：[覆甲生物鱼雷](<#覆甲生物鱼雷>) |
+| [先进驿道后勤](<#先进驿道后勤>)（tech_waystation_3） | 宇航技术/T3/常规 | 费5000｜权60 | tech_waystation_2 | 后勤船上限 +2；后勤船库存上限 +25%｜解锁:舰船：[驿垒](<#驿垒>) |
+| [改进巡洋舰船体](<#改进巡洋舰船体>)（tech_cruiser_hull_1） | 宇航技术/T3/常规 | 费6000｜权50 | tech_cruisers | 巡洋舰船体值：+10%；巡洋舰船体值 +10%；子嗣巡洋舰船体值 +10% |
+| [星际大炮](<#星际大炮>)（tech_dyson_gun） | 材料科学/T3/稀有 | 费6000｜权0 | tech_wormhole_stabilization + tech_lasers_3 | 解锁:巨构：[星际大炮](<#星际大炮>)、巨构：[星际大炮1](<#星际大炮1>)、巨构：[星际大炮2](<#星际大炮2>)、巨构：[星际大炮3](<#星际大炮3>) |
+| [超固体材料](<#超固体材料>)（tech_engineering_3） | 材料科学/T3/常规 | 费6000｜权50 | tech_engineering_2 | 解锁:建筑：[高等工程综合楼](<#高等工程综合楼>) |
+| [动能火炮](<#动能火炮>)（tech_kinetic_artillery_1） | 推进力学/T3/常规 | 费6000｜权50 | tech_mass_drivers_4 | 解锁:组件：[几丁质火炮](<#几丁质火炮>)、组件：[动能火炮](<#动能火炮>) |
+| [自动组装部件](<#自动组装部件>)（tech_self_assembling_components） | 工业技术/T3/常规 | 费6000｜权50 | tech_micro_replicators | 无额外修正 |
+| [工兵部队](<#工兵部队>)（tech_space_defense_station_improvement） | 宇航技术/T3/稀有 | 费6000｜权50 | tech_starbase_4 + tech_modular_engineering | 无额外修正 |
 
 #### 工程学（Engineering）科技数值表（续表 4：第 121–160 项／共 199 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 先进型舰载机（tech_strike_craft_3） | 宇航技术/T3/常规 | 费6000｜权50 | tech_strike_craft_2 | 解锁:组件：先进型战斗机中队、组件：先进型舰载机、组件：超级鞭毛 |
-| 耐钢合金（tech_advanced_metallurgy_2） | 材料科学/T4/常规 | 费8000｜权45 | tech_advanced_metallurgy_1 + tech_alloys_2 + tech_ship_armor_4 | 冶金师产出的资源 +5% |
-| 火风暴机关炮（tech_autocannons_3） | 推进力学/T4/常规 | 费8000｜权45 | tech_autocannons_2 | 解锁:组件：小型火风暴刚毛炮、组件：中型火风暴刚毛炮、组件：大型火风暴刚毛炮、组件：小型烈焰风暴机关炮、组件：中型烈焰风暴机关炮等7项 |
-| 战列舰（tech_battleships） | 宇航技术/T4/常规 | 费8000｜权45 | tech_cruisers | 解锁:舰船：战列舰、舰船：子嗣战列舰 |
-| 先进巡洋舰船体（tech_cruiser_hull_2） | 宇航技术/T4/稀有 | 费8000｜权45 | tech_cruiser_hull_1 | 巡洋舰船体值：+10%；巡洋舰船体值 +10%；子嗣巡洋舰船体值 +10% |
-| 水晶锻造镀层（tech_crystal_armor_2） | 材料科学/T4/稀有 | 费8000｜权0 | 无 | 解锁:组件：小型水晶锻造镀层、组件：中型水晶锻造镀层、组件：大型水晶锻造镀层、组件：水晶锻造脏器 |
-| 重型高射炮（tech_flak_batteries_3） | 推进力学/T4/常规 | 费8000｜权45 | tech_flak_batteries_2 | 解锁:组件：针刺火炮、组件：重型高射炮 |
-| 复制人格（tech_identity_copy） | 工业技术/T4/常规 | 费8000｜权0 | 无 | 无额外修正 |
-| 高斯炮（tech_mass_drivers_5） | 推进力学/T4/常规 | 费8000｜权45 | tech_mass_drivers_4 | 解锁:组件：小型晶片高斯炮、组件：中型晶片高斯炮、组件：大型晶片高斯炮、组件：小型高斯炮、组件：中型高斯炮等7项 |
-| 巨型装配系统（tech_mega_assembly） | 工业技术/T4/稀有 | 费8000｜权45 | tech_binary_motivators + tech_galactic_administration | 解锁:建筑：机械组装复合体 |
-| 纳米装配机（tech_nanite_assemblers） | 工业技术/T4/稀有 | 费8000｜权45 | tech_binary_motivators + tech_galactic_administration | 机械体改造点数 +1；机械改造点数 +1 |
-| 可替换电路（tech_robomodding_points_2） | 工业技术/T4/稀有 | 费8000｜权45 | tech_robomodding_points_1 + tech_synthetic_workers | 机械体改造点数 +1；机械改造点数 +1 |
-| 机器人装配系统（tech_robot_assembly_complex） | 工业技术/T4/稀有 | 费8000｜权45 | tech_robomodding + tech_galactic_administration | 解锁:建筑：机器人装配复合体 |
-| 脉冲推进器（tech_thrusters_4） | 推进力学/T4/常规 | 费8000｜权45 | tech_thrusters_3 | 解锁:组件：脉冲推进器、组件：脉冲太空运动器官 |
-| 行星再处理器（tech_arkship_planetary_refinery） | 工业技术/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_planetary_engineering | 无额外修正 |
-| 精通方舟（tech_arkship_tier_3） | 宇航技术/T4/常规 | 费10000｜权40 | tech_stingers 或 tech_battleships + tech_arkship_tier_2 | 解锁:舰船：民用方舟 III、舰船：科研方舟 III、舰船：军事方舟 III |
-| 标准化战列舰模板（tech_battleship_build_speed） | 宇航技术/T4/常规 | 费10000｜权40 | tech_battleships | 战列舰建造花费：-5% 战列舰建造速度：+25%；战列舰建造花费 -5%；战列舰建造速度 +25%；子嗣战列舰建造速度 +25% |
-| 建造模板（tech_construction_templates） | 工业技术/T4/稀有 | 费10000｜权40 | tech_assembly_pattern | 资源仓库容量：+5000｜解锁:建筑：优化建筑：技工、建筑：优化建筑：矿工、建筑：优化建筑：农夫、建筑：优化建筑 |
-| 居住站扩建（tech_habitat_2） | 宇航技术/T4/稀有 | 费10000｜权35 | tech_habitat_1 + tech_starbase_4 | 居住站最大区划数 +1｜解锁:建筑：居住站控制中心 |
-| 人格融合（tech_identity_fusion） | 工业技术/T4/常规 | 费10000｜权0 | 无 | 无额外修正 |
-| 人格初始化（tech_identity_initialization） | 工业技术/T4/常规 | 费10000｜权0 | 无 | 无额外修正 |
-| 先进动能火炮（tech_kinetic_artillery_2） | 推进力学/T4/常规 | 费10000｜权40 | tech_mass_drivers_5 + tech_kinetic_artillery_1 | 解锁:组件：几丁质巨炮、组件：重塑投射加速器、组件：先进动能火炮 |
-| 晶体咬颚（tech_mandibles_3） | 材料科学/T4/常规 | 费10000｜权40 | tech_mandibles_2 | 解锁:组件：晶体咬颚 |
-| 兆级加农炮（tech_mass_accelerator_1） | 推进力学/T4/常规 | 费10000｜权40 | tech_mass_drivers_4 + tech_battleships 或 tech_stingers | 解锁:组件：兆级加农炮、组件：兆级轰炮 |
-| 掠夺者导弹（tech_missiles_5） | 推进力学/T4/常规 | 费10000｜权40 | tech_missiles_4 | 解锁:组件：掠夺者导弹 |
-| 零素材料（tech_ship_armor_5） | 材料科学/T4/常规 | 费10000｜权40 | tech_ship_armor_4 | 解锁:组件：小型零素甲壳、组件：中型零素甲壳、组件：大型零素甲壳、组件：小型零素铁皮质、组件：中型零素铁皮质等13项 |
-| 擎天堡（tech_starbase_5） | 宇航技术/T4/常规 | 费10000｜权40 | tech_starbase_4 | 解锁:舰船：三级星环基地、舰船：擎天堡 |
-| 旋风导弹（tech_swarmer_missiles_2） | 推进力学/T4/常规 | 费10000｜权40 | tech_swarmer_missiles_1 | 解锁:组件：生物旋风导弹、组件：旋风导弹、组件：刺孢子发射器 |
-| 人造管理层（tech_synthetic_workers） | 工业技术/T4/稀有/危险 | 费10000｜权40 | tech_droid_workers + tech_galactic_administration + tech_sapient_ai | 机械和机械人口的岗位效率 +10%｜合成人劳力 |
-| 毁灭者鱼雷（tech_torpedoes_3） | 推进力学/T4/常规 | 费10000｜权40 | tech_torpedoes_2 | 解锁:组件：毁灭者鱼雷、组件：毁灭者生物鱼雷 |
-| 改进战列舰船体（tech_battleship_hull_1） | 宇航技术/T4/常规 | 费12000｜权35 | tech_battleships | 战列舰船体值：+10%；战列舰船体值 +10%；子嗣战列舰船体值 +10% |
-| 千兆级加农炮（tech_mass_accelerator_2） | 推进力学/T4/常规 | 费12000｜权35 | tech_mass_drivers_5 + tech_mass_accelerator_1 | 解锁:组件：千兆级加农炮、组件：千兆级轰炮 |
-| 斯卡拉维德舰载机（tech_strike_craft_skrand） | 宇航技术/T4/稀有 | 费12000｜权0 | 无 | 解锁:组件：斯卡拉维德舰载机、组件：战帅鞭毛 |
-| 人造人格矩阵（tech_synthetic_leaders） | 工业技术/T4/常规 | 费12000｜权35 | tech_synthetic_workers | 合成人领袖 |
-| 高级太空居住站（tech_habitat_3） | 宇航技术/T4/稀有 | 费20000｜权35 | tech_habitat_2 + tech_starbase_5 | 居住站最大区划数 +1｜解锁:建筑：居住站系统中控 |
-| 先进战列舰船体（tech_battleship_hull_2） | 宇航技术/T5/稀有 | 费16000｜权30 | tech_battleship_hull_1 | 战列舰船体值：+10%；战列舰船体值 +10%；子嗣战列舰船体值 +10% |
-| 可缩放储备池计算（tech_cosmogenesis_world） | 材料科学/T5/稀有 | 费16000｜权0 | 无 | 解锁:巨构：突触凝练机 |
-| 星神兽科技创生（tech_leviathan_techgenesis） | 工业技术/T5/稀有 | 费16000｜权0 | 无 | 无额外修正 |
-| 活体金属（tech_mine_living_metal） | 材料科学/T5/常规 | 费16000｜权30 | tech_space_construction | 无额外修正 |
-| 泰坦（tech_titans） | 宇航技术/T5/常规 | 费16000｜权30 | tech_battleships 或 tech_stinger_growth_2 | 解锁:舰船：泰坦、舰船：离子加农炮台、组件：炼狱射线、组件：离子加农炮 |
+| [先进型舰载机](<#先进型舰载机>)（tech_strike_craft_3） | 宇航技术/T3/常规 | 费6000｜权50 | tech_strike_craft_2 | 解锁:组件：[先进型战斗机中队](<#先进型战斗机中队>)、组件：[先进型舰载机](<#先进型舰载机>)、组件：[超级鞭毛](<#超级鞭毛>) |
+| [耐钢合金](<#耐钢合金>)（tech_advanced_metallurgy_2） | 材料科学/T4/常规 | 费8000｜权45 | tech_advanced_metallurgy_1 + tech_alloys_2 + tech_ship_armor_4 | 冶金师产出的资源 +5% |
+| [火风暴机关炮](<#火风暴机关炮>)（tech_autocannons_3） | 推进力学/T4/常规 | 费8000｜权45 | tech_autocannons_2 | 解锁:组件：[小型火风暴刚毛炮](<#小型火风暴刚毛炮>)、组件：[中型火风暴刚毛炮](<#中型火风暴刚毛炮>)、组件：[大型火风暴刚毛炮](<#大型火风暴刚毛炮>)、组件：[小型烈焰风暴机关炮](<#小型烈焰风暴机关炮>)、组件：中型烈焰风暴机关炮等7项 |
+| [战列舰](<#战列舰>)（tech_battleships） | 宇航技术/T4/常规 | 费8000｜权45 | tech_cruisers | 解锁:舰船：[战列舰](<#战列舰>)、舰船：[子嗣战列舰](<#子嗣战列舰>) |
+| [先进巡洋舰船体](<#先进巡洋舰船体>)（tech_cruiser_hull_2） | 宇航技术/T4/稀有 | 费8000｜权45 | tech_cruiser_hull_1 | 巡洋舰船体值：+10%；巡洋舰船体值 +10%；子嗣巡洋舰船体值 +10% |
+| [水晶锻造镀层](<#水晶锻造镀层>)（tech_crystal_armor_2） | 材料科学/T4/稀有 | 费8000｜权0 | 无 | 解锁:组件：[小型水晶锻造镀层](<#小型水晶锻造镀层>)、组件：[中型水晶锻造镀层](<#中型水晶锻造镀层>)、组件：[大型水晶锻造镀层](<#大型水晶锻造镀层>)、组件：[水晶锻造脏器](<#水晶锻造脏器>) |
+| [重型高射炮](<#重型高射炮>)（tech_flak_batteries_3） | 推进力学/T4/常规 | 费8000｜权45 | tech_flak_batteries_2 | 解锁:组件：[针刺火炮](<#针刺火炮>)、组件：[重型高射炮](<#重型高射炮>) |
+| [复制人格](<#复制人格>)（tech_identity_copy） | 工业技术/T4/常规 | 费8000｜权0 | 无 | 无额外修正 |
+| [高斯炮](<#高斯炮>)（tech_mass_drivers_5） | 推进力学/T4/常规 | 费8000｜权45 | tech_mass_drivers_4 | 解锁:组件：[小型晶片高斯炮](<#小型晶片高斯炮>)、组件：[中型晶片高斯炮](<#中型晶片高斯炮>)、组件：[大型晶片高斯炮](<#大型晶片高斯炮>)、组件：[小型高斯炮](<#小型高斯炮>)、组件：中型高斯炮等7项 |
+| [巨型装配系统](<#巨型装配系统>)（tech_mega_assembly） | 工业技术/T4/稀有 | 费8000｜权45 | tech_binary_motivators + tech_galactic_administration | 解锁:建筑：[机械组装复合体](<#机械组装复合体>) |
+| [纳米装配机](<#纳米装配机>)（tech_nanite_assemblers） | 工业技术/T4/稀有 | 费8000｜权45 | tech_binary_motivators + tech_galactic_administration | 机械体改造点数 +1；机械改造点数 +1 |
+| [可替换电路](<#可替换电路>)（tech_robomodding_points_2） | 工业技术/T4/稀有 | 费8000｜权45 | tech_robomodding_points_1 + tech_synthetic_workers | 机械体改造点数 +1；机械改造点数 +1 |
+| [机器人装配系统](<#机器人装配系统>)（tech_robot_assembly_complex） | 工业技术/T4/稀有 | 费8000｜权45 | tech_robomodding + tech_galactic_administration | 解锁:建筑：[机器人装配复合体](<#机器人装配复合体>) |
+| [脉冲推进器](<#脉冲推进器>)（tech_thrusters_4） | 推进力学/T4/常规 | 费8000｜权45 | tech_thrusters_3 | 解锁:组件：[脉冲推进器](<#脉冲推进器>)、组件：[脉冲太空运动器官](<#脉冲太空运动器官>) |
+| [行星再处理器](<#行星再处理器>)（tech_arkship_planetary_refinery） | 工业技术/T4/稀有 | 费10000｜权40 | tech_arkship_tier_3 + tech_planetary_engineering | 无额外修正 |
+| [精通方舟](<#精通方舟>)（tech_arkship_tier_3） | 宇航技术/T4/常规 | 费10000｜权40 | tech_stingers 或 tech_battleships + tech_arkship_tier_2 | 解锁:舰船：[民用方舟](<#民用方舟>) III、舰船：[科研方舟](<#科研方舟>) III、舰船：[军事方舟](<#军事方舟>) III |
+| [标准化战列舰模板](<#标准化战列舰模板>)（tech_battleship_build_speed） | 宇航技术/T4/常规 | 费10000｜权40 | tech_battleships | 战列舰建造花费：-5% 战列舰建造速度：+25%；战列舰建造花费 -5%；战列舰建造速度 +25%；子嗣战列舰建造速度 +25% |
+| [建造模板](<#建造模板>)（tech_construction_templates） | 工业技术/T4/稀有 | 费10000｜权40 | tech_assembly_pattern | 资源仓库容量：+5000｜解锁:建筑：[优化建筑](<#优化建筑>)：技工、建筑：[优化建筑](<#优化建筑>)：矿工、建筑：[优化建筑](<#优化建筑>)：农夫、建筑：[优化建筑](<#优化建筑>) |
+| [居住站扩建](<#居住站扩建>)（tech_habitat_2） | 宇航技术/T4/稀有 | 费10000｜权35 | tech_habitat_1 + tech_starbase_4 | 居住站最大区划数 +1｜解锁:建筑：[居住站控制中心](<#居住站控制中心>) |
+| [人格融合](<#人格融合>)（tech_identity_fusion） | 工业技术/T4/常规 | 费10000｜权0 | 无 | 无额外修正 |
+| [人格初始化](<#人格初始化>)（tech_identity_initialization） | 工业技术/T4/常规 | 费10000｜权0 | 无 | 无额外修正 |
+| [先进动能火炮](<#先进动能火炮>)（tech_kinetic_artillery_2） | 推进力学/T4/常规 | 费10000｜权40 | tech_mass_drivers_5 + tech_kinetic_artillery_1 | 解锁:组件：[几丁质巨炮](<#几丁质巨炮>)、组件：[重塑投射加速器](<#重塑投射加速器>)、组件：[先进动能火炮](<#先进动能火炮>) |
+| [晶体咬颚](<#晶体咬颚>)（tech_mandibles_3） | 材料科学/T4/常规 | 费10000｜权40 | tech_mandibles_2 | 解锁:组件：[晶体咬颚](<#晶体咬颚>) |
+| [兆级加农炮](<#兆级加农炮>)（tech_mass_accelerator_1） | 推进力学/T4/常规 | 费10000｜权40 | tech_mass_drivers_4 + tech_battleships 或 tech_stingers | 解锁:组件：[兆级加农炮](<#兆级加农炮>)、组件：[兆级轰炮](<#兆级轰炮>) |
+| [掠夺者导弹](<#掠夺者导弹>)（tech_missiles_5） | 推进力学/T4/常规 | 费10000｜权40 | tech_missiles_4 | 解锁:组件：[掠夺者导弹](<#掠夺者导弹>) |
+| [零素材料](<#零素材料>)（tech_ship_armor_5） | 材料科学/T4/常规 | 费10000｜权40 | tech_ship_armor_4 | 解锁:组件：[小型零素甲壳](<#小型零素甲壳>)、组件：[中型零素甲壳](<#中型零素甲壳>)、组件：[大型零素甲壳](<#大型零素甲壳>)、组件：[小型零素铁皮质](<#小型零素铁皮质>)、组件：中型零素铁皮质等13项 |
+| [擎天堡](<#擎天堡>)（tech_starbase_5） | 宇航技术/T4/常规 | 费10000｜权40 | tech_starbase_4 | 解锁:舰船：[三级星环基地](<#三级星环基地>)、舰船：[擎天堡](<#擎天堡>) |
+| [旋风导弹](<#旋风导弹>)（tech_swarmer_missiles_2） | 推进力学/T4/常规 | 费10000｜权40 | tech_swarmer_missiles_1 | 解锁:组件：[生物旋风导弹](<#生物旋风导弹>)、组件：[旋风导弹](<#旋风导弹>)、组件：[刺孢子发射器](<#刺孢子发射器>) |
+| [人造管理层](<#人造管理层>)（tech_synthetic_workers） | 工业技术/T4/稀有/危险 | 费10000｜权40 | tech_droid_workers + tech_galactic_administration + tech_sapient_ai | 机械和机械人口的岗位效率 +10%｜合成人劳力 |
+| [毁灭者鱼雷](<#毁灭者鱼雷>)（tech_torpedoes_3） | 推进力学/T4/常规 | 费10000｜权40 | tech_torpedoes_2 | 解锁:组件：[毁灭者鱼雷](<#毁灭者鱼雷>)、组件：[毁灭者生物鱼雷](<#毁灭者生物鱼雷>) |
+| [改进战列舰船体](<#改进战列舰船体>)（tech_battleship_hull_1） | 宇航技术/T4/常规 | 费12000｜权35 | tech_battleships | 战列舰船体值：+10%；战列舰船体值 +10%；子嗣战列舰船体值 +10% |
+| [千兆级加农炮](<#千兆级加农炮>)（tech_mass_accelerator_2） | 推进力学/T4/常规 | 费12000｜权35 | tech_mass_drivers_5 + tech_mass_accelerator_1 | 解锁:组件：[千兆级加农炮](<#千兆级加农炮>)、组件：[千兆级轰炮](<#千兆级轰炮>) |
+| [斯卡拉维德舰载机](<#斯卡拉维德舰载机>)（tech_strike_craft_skrand） | 宇航技术/T4/稀有 | 费12000｜权0 | 无 | 解锁:组件：[斯卡拉维德舰载机](<#斯卡拉维德舰载机>)、组件：[战帅鞭毛](<#战帅鞭毛>) |
+| [人造人格矩阵](<#人造人格矩阵>)（tech_synthetic_leaders） | 工业技术/T4/常规 | 费12000｜权35 | tech_synthetic_workers | 合成人领袖 |
+| [高级太空居住站](<#高级太空居住站>)（tech_habitat_3） | 宇航技术/T4/稀有 | 费20000｜权35 | tech_habitat_2 + tech_starbase_5 | 居住站最大区划数 +1｜解锁:建筑：[居住站系统中控](<#居住站系统中控>) |
+| [先进战列舰船体](<#先进战列舰船体>)（tech_battleship_hull_2） | 宇航技术/T5/稀有 | 费16000｜权30 | tech_battleship_hull_1 | 战列舰船体值：+10%；战列舰船体值 +10%；子嗣战列舰船体值 +10% |
+| [可缩放储备池计算](<#可缩放储备池计算>)（tech_cosmogenesis_world） | 材料科学/T5/稀有 | 费16000｜权0 | 无 | 解锁:巨构：[突触凝练机](<#突触凝练机>) |
+| [星神兽科技创生](<#星神兽科技创生>)（tech_leviathan_techgenesis） | 工业技术/T5/稀有 | 费16000｜权0 | 无 | 无额外修正 |
+| [活体金属](<#活体金属>)（tech_mine_living_metal） | 材料科学/T5/常规 | 费16000｜权30 | tech_space_construction | 无额外修正 |
+| [泰坦](<#泰坦>)（tech_titans） | 宇航技术/T5/常规 | 费16000｜权30 | tech_battleships 或 tech_stinger_growth_2 | 解锁:舰船：[泰坦](<#泰坦>)、舰船：[离子加农炮台](<#离子加农炮台>)、组件：[炼狱射线](<#炼狱射线>)、组件：[离子加农炮](<#离子加农炮>) |
 
 #### 工程学（Engineering）科技数值表（续表 5：第 161–199 项／共 199 项）
 
 | 科技名称（ID） | 学派／阶位／标签 | 基础花费（循环步进）·基础权重 | 直接前置科技（ID） | 核心数值修正与解锁项 |
 | --- | --- | --- | --- | --- |
-| 纳米修复系统（tech_nanite_repair_system） | 宇航技术/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：纳米修复系统 |
-| 改进泰坦船体（tech_titan_hull_1） | 宇航技术/T5/稀有 | 费20000｜权25 | tech_titans | 泰坦船体值 +10% |
-| 自适应装甲硬化（tech_armor_hardeners_2） | 材料科学/T5/常规 | 费24000｜权20 | tech_armor_hardeners_1 + tech_mine_living_metal | 解锁:组件：活性反应装甲、组件：活性反应鳞片 |
-| 星爆器（tech_btc_1） | 宇航技术/T5/稀有 | 费24000｜权20 | 无 | 解锁:组件：星爆器 |
-| 巨像（tech_colossus） | 宇航技术/T5/稀有 | 费24000｜权0 | tech_titans | 解锁:舰船：巨像 |
-| 主宰（tech_juggernaut） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_starbase_5 或 tech_arkship_construction + tech_battleships 或 tech_harbinger_growth_2 | 解锁:舰船：主宰 |
-| 巨型结构工程（tech_mega_engineering） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_starbase_5 或 tech_arkship_tier_3 + tech_zero_point_power + tech_battleships 或 tech_stingers | 电弧熔炉上限 +2；戴森云上限 +2｜巨型结构复原 |
-| 纳米机关炮（tech_nanite_autocannon） | 推进力学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：小型纳米刚毛炮、组件：中型纳米刚毛炮、组件：大型纳米刚毛炮、组件：纳米机关炮、组件：纳米赋能棘刺炮 |
-| 纳米高射炮（tech_nanite_flak_batteries） | 推进力学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：纳米赋能针刺火炮、组件：纳米高射炮 |
-| 塞塔娜纳米机器人（tech_nanite_repair_system_synth_queen） | 材料科学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：塞塔娜纳米修复系统 |
-| 地爆天星（tech_pk_cracker） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：地爆天星 |
-| 大气纳米机器人散布（tech_pk_nanobots） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：纳米灾疫 |
-| 行星炼炉（tech_pk_smelter） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：行星熔炉 |
-| 环形区段（tech_ring_world） | 宇航技术/T5/稀有 | 费24000｜权0 | tech_mega_engineering | 解锁:巨构：环形世界基址、巨构：环形世界框架、巨构：已完成的环形世界区段 |
-| 先进泰坦船体（tech_titan_hull_2） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_titan_hull_1 | 泰坦船体值 +10% |
-| 物质压缩（tech_repeatable_improved_armor_output） | 材料科学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_ship_armor_3 | 无额外修正 |
+| [纳米修复系统](<#纳米修复系统>)（tech_nanite_repair_system） | 宇航技术/T5/稀有 | 费20000｜权0 | 无 | 解锁:组件：[纳米修复系统](<#纳米修复系统>) |
+| [改进泰坦船体](<#改进泰坦船体>)（tech_titan_hull_1） | 宇航技术/T5/稀有 | 费20000｜权25 | tech_titans | 泰坦船体值 +10% |
+| [自适应装甲硬化](<#自适应装甲硬化>)（tech_armor_hardeners_2） | 材料科学/T5/常规 | 费24000｜权20 | tech_armor_hardeners_1 + tech_mine_living_metal | 解锁:组件：[活性反应装甲](<#活性反应装甲>)、组件：[活性反应鳞片](<#活性反应鳞片>) |
+| [星爆器](<#星爆器>)（tech_btc_1） | 宇航技术/T5/稀有 | 费24000｜权20 | 无 | 解锁:组件：[星爆器](<#星爆器>) |
+| [巨像](<#巨像>)（tech_colossus） | 宇航技术/T5/稀有 | 费24000｜权0 | tech_titans | 解锁:舰船：[巨像](<#巨像>) |
+| [主宰](<#主宰>)（tech_juggernaut） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_starbase_5 或 tech_arkship_construction + tech_battleships 或 tech_harbinger_growth_2 | 解锁:舰船：[主宰](<#主宰>) |
+| [巨型结构工程](<#巨型结构工程>)（tech_mega_engineering） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_starbase_5 或 tech_arkship_tier_3 + tech_zero_point_power + tech_battleships 或 tech_stingers | 电弧熔炉上限 +2；戴森云上限 +2｜巨型结构复原 |
+| [纳米机关炮](<#纳米机关炮>)（tech_nanite_autocannon） | 推进力学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：[小型纳米刚毛炮](<#小型纳米刚毛炮>)、组件：[中型纳米刚毛炮](<#中型纳米刚毛炮>)、组件：[大型纳米刚毛炮](<#大型纳米刚毛炮>)、组件：[纳米机关炮](<#纳米机关炮>)、组件：[纳米赋能棘刺炮](<#纳米赋能棘刺炮>) |
+| [纳米高射炮](<#纳米高射炮>)（tech_nanite_flak_batteries） | 推进力学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：[纳米赋能针刺火炮](<#纳米赋能针刺火炮>)、组件：[纳米高射炮](<#纳米高射炮>) |
+| [塞塔娜纳米机器人](<#塞塔娜纳米机器人>)（tech_nanite_repair_system_synth_queen） | 材料科学/T5/稀有 | 费24000｜权0 | 无 | 解锁:组件：[塞塔娜纳米修复系统](<#塞塔娜纳米修复系统>) |
+| [地爆天星](<#地爆天星>)（tech_pk_cracker） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：[地爆天星](<#地爆天星>) |
+| [大气纳米机器人散布](<#大气纳米机器人散布>)（tech_pk_nanobots） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：[纳米灾疫](<#纳米灾疫>) |
+| [行星炼炉](<#行星炼炉>)（tech_pk_smelter） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_colossus | 解锁:组件：[行星熔炉](<#行星熔炉>) |
+| [环形区段](<#环形区段>)（tech_ring_world） | 宇航技术/T5/稀有 | 费24000｜权0 | tech_mega_engineering | 解锁:巨构：[环形世界基址](<#环形世界基址>)、巨构：[环形世界框架](<#环形世界框架>)、巨构：[已完成的环形世界区段](<#已完成的环形世界区段>) |
+| [先进泰坦船体](<#先进泰坦船体>)（tech_titan_hull_2） | 宇航技术/T5/稀有 | 费24000｜权20 | tech_titan_hull_1 | 泰坦船体值 +10% |
+| [物质压缩](<#物质压缩>)（tech_repeatable_improved_armor_output） | 材料科学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_ship_armor_3 | 无额外修正 |
 | 同步开火模式（tech_repeatable_improved_military_station_damage） | 宇航技术/T5/循环 | 费50000 (+5000/级)｜权15 | tech_defense_platform_hull_1 | 防御平台伤害 +10% |
 | 强化核心层（tech_repeatable_improved_military_station_health） | 宇航技术/T5/循环 | 费50000 (+5000/级)｜权15 | tech_defense_platform_hull_1 | 防御平台船体值 +10% |
 | 提取模式（tech_repeatable_improved_tile_mineral_output） | 工业技术/T5/循环 | 费50000 (+5000/级)｜权15 | tech_mineral_purification_2 | 岗位产出的矿物 +5% |
-| 组装算法（tech_repeatable_reduced_building_time） | 工业技术/T5/循环 | 费50000 (+5000/级)｜权15 | tech_construction_templates | 无额外修正 |
+| [组装算法](<#组装算法>)（tech_repeatable_reduced_building_time） | 工业技术/T5/循环 | 费50000 (+5000/级)｜权15 | tech_construction_templates | 无额外修正 |
 | 热力学当量控制（tech_repeatable_weapon_type_explosive_damage） | 推进力学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_missiles_3 或 tech_swarmer_missiles_2 | 爆炸武器伤害 +5% |
 | 小型预点火装置（tech_repeatable_weapon_type_explosive_fire_rate） | 推进力学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_missiles_3 或 tech_swarmer_missiles_2 | 爆炸武器射速 +5% |
 | 高密度弹药（tech_repeatable_weapon_type_kinetic_damage） | 推进力学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_mass_drivers_3 | 动能武器伤害 +5% |
 | 装载效率（tech_repeatable_weapon_type_kinetic_fire_rate） | 推进力学/T5/循环 | 费50000 (+5000/级)｜权15 | tech_mass_drivers_3 | 动能武器射速 +5% |
-| 人造龙鳞装甲（tech_dragon_armor） | 材料科学/T5/稀有 | 费60000｜权0 | 无 | 解锁:组件：小型龙鳞甲壳、组件：中型龙鳞甲壳、组件：大型龙鳞甲壳、组件：小型龙鳞装甲、组件：中型龙鳞装甲等7项 |
-| 悖论泰坦舰（tech_cosmogenesis_FE_titan） | 宇航技术/T5/稀有/危险 | 费70000｜权0 | 无 | 解锁:舰船：悖论泰坦舰 |
-| 神秘战巡舰（tech_cosmogenesis_battlecruiser） | 宇航技术/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
-| 密语护航舰（tech_cosmogenesis_escort） | 宇航技术/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
-| 暗物质推进（tech_dark_matter_propulsion） | 推进力学/T5/稀有/危险 | 费70000｜权1 | tech_thrusters_4 | 解锁:组件：暗物质推进器、组件：暗物质太空运动器官 |
-| 富足商埠（tech_fe_affluence_1） | 工业技术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 财富中心（tech_fe_affluence_2） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_affluence_1 | 无额外修正 |
-| 机器人生产节点（tech_fe_assembly_1） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_robomodding 或 tech_robomodding_m | 无额外修正 |
-| 机器人量子生产中心（tech_fe_assembly_2） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_assembly_1 | 无额外修正 |
-| 次元复制机（tech_fe_fabricator_1） | 材料科学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 次元制造机（tech_fe_fabricator_2） | 材料科学/T5/稀有/危险 | 费70000｜权20 | tech_fe_fabricator_1 | 无额外修正 |
-| 超级铸造厂（tech_fe_forge_1） | 工业技术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 纳米熔炉（tech_fe_forge_2） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_forge_1 | 无额外修正 |
-| 量子钻穿工厂（tech_fe_mine_1） | 材料科学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
-| 量子钻穿中心（tech_fe_mine_2） | 材料科学/T5/稀有/危险 | 费70000｜权20 | tech_fe_mine_1 | 无额外修正 |
+| [人造龙鳞装甲](<#人造龙鳞装甲>)（tech_dragon_armor） | 材料科学/T5/稀有 | 费60000｜权0 | 无 | 解锁:组件：[小型龙鳞甲壳](<#小型龙鳞甲壳>)、组件：[中型龙鳞甲壳](<#中型龙鳞甲壳>)、组件：[大型龙鳞甲壳](<#大型龙鳞甲壳>)、组件：[小型龙鳞装甲](<#小型龙鳞装甲>)、组件：中型龙鳞装甲等7项 |
+| [悖论泰坦舰](<#悖论泰坦舰>)（tech_cosmogenesis_FE_titan） | 宇航技术/T5/稀有/危险 | 费70000｜权0 | 无 | 解锁:舰船：[悖论泰坦舰](<#悖论泰坦舰>) |
+| [神秘战巡舰](<#神秘战巡舰>)（tech_cosmogenesis_battlecruiser） | 宇航技术/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
+| [密语护航舰](<#密语护航舰>)（tech_cosmogenesis_escort） | 宇航技术/T5/稀有/危险 | 费70000｜权0 | 无 | 无额外修正 |
+| [暗物质推进](<#暗物质推进>)（tech_dark_matter_propulsion） | 推进力学/T5/稀有/危险 | 费70000｜权1 | tech_thrusters_4 | 解锁:组件：[暗物质推进器](<#暗物质推进器>)、组件：[暗物质太空运动器官](<#暗物质太空运动器官>) |
+| [富足商埠](<#富足商埠>)（tech_fe_affluence_1） | 工业技术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [财富中心](<#财富中心>)（tech_fe_affluence_2） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_affluence_1 | 无额外修正 |
+| [机器人生产节点](<#机器人生产节点>)（tech_fe_assembly_1） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_robomodding 或 tech_robomodding_m | 无额外修正 |
+| [机器人量子生产中心](<#机器人量子生产中心>)（tech_fe_assembly_2） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_assembly_1 | 无额外修正 |
+| [次元复制机](<#次元复制机>)（tech_fe_fabricator_1） | 材料科学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [次元制造机](<#次元制造机>)（tech_fe_fabricator_2） | 材料科学/T5/稀有/危险 | 费70000｜权20 | tech_fe_fabricator_1 | 无额外修正 |
+| [超级铸造厂](<#超级铸造厂>)（tech_fe_forge_1） | 工业技术/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [纳米熔炉](<#纳米熔炉>)（tech_fe_forge_2） | 工业技术/T5/稀有/危险 | 费70000｜权20 | tech_fe_forge_1 | 无额外修正 |
+| [量子钻穿工厂](<#量子钻穿工厂>)（tech_fe_mine_1） | 材料科学/T5/稀有/危险 | 费70000｜权20 | 无 | 无额外修正 |
+| [量子钻穿中心](<#量子钻穿中心>)（tech_fe_mine_2） | 材料科学/T5/稀有/危险 | 费70000｜权20 | tech_fe_mine_1 | 无额外修正 |
 
 ---
 

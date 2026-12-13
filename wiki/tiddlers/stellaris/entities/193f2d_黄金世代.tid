@@ -1,0 +1,22 @@
+created: 20261213020258000
+entity-all-categories: 起源 / 物种特质 / 领袖特质
+entity-category: 起源
+entity-en: Golden Generation
+entity-ids: origin_golden_generation, leader_trait_golden_generation
+entity-summary: 在享有盛誉的黄金学院接受训练，这位领袖拥有卓越的才能和决策能力。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
+title: 黄金世代
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[01.1 · 起源全解析与 S–D 强度梯度]]
+* [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+* [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

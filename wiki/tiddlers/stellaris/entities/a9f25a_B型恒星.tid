@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Class B Star
+entity-ids: pc_b_star
+entity-summary: 体积庞大的B型主序星大多星等极低而且泛蓝。虽然这种恒星比较罕见，但B型恒星的亮度使他们在夜空中脱颖而出。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: B型恒星
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

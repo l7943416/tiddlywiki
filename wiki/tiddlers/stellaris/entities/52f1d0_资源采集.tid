@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 游牧任务
+entity-en: Resource Harvesting Operations
+entity-ids: NOMAD_CHECKLIST_HARVEST_RESOURCES
+entity-summary: 要求： —从气态巨行星或者剧毒星球采集 异星天然气。 —从冰封星球采集 稀有水晶。 —从熔融星球采集 易爆微粒。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/游牧任务 Stellaris v4.6.1 agent-inbox
+title: 资源采集
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

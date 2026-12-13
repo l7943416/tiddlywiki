@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 国民理念 / 星球建筑
+entity-category: 国民理念
+entity-en: Hyper Lubrication Basin
+entity-ids: civic_machine_toxic_baths, building_toxic_bath_machine
+entity-summary: 超润滑洗槽，是针对复杂单元维护中常见的摩擦、过热及静电等问题所提出的极具逻辑性的解决方案。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
+title: 超润滑洗槽
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]

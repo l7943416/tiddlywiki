@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Quantum Launcher
+entity-ids: QUANTUM_LAUNCHER, QUANTUM_LAUNCHER_SMALL, QUANTUM_LAUNCHER_MEDIUM, QUANTUM_LAUNCHER_LARGE, QUANTUM_LAUNCHER_EXTRA_LARGE, quantum_launcher
+entity-summary: 孕育过程的改进使得量子产卵弹的制造成为可能。这些活体导弹可以从零点真空汲取能量，释放出难以置信的破坏力。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 量子发射器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

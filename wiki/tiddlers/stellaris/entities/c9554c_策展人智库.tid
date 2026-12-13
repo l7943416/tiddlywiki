@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 星基模块 / 星基建筑
+entity-category: 星基模块
+entity-en: Curator Think Tank
+entity-ids: waystation_curator_think_tank, curator_think_tank
+entity-summary: 通过建立一个完全致力于学习策展人并与其合作的研究机构，我们能够为我们的科学进步作出重大贡献。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/星基模块 Stellaris v4.6.1 agent-inbox
+title: 策展人智库
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

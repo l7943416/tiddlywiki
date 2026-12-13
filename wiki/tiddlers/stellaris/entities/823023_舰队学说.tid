@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 政策
+entity-en: Fleet Doctrine
+entity-ids: fleet_doctrine
+entity-summary: 确定你的舰队被设计用于承担哪些战术角色。这将影响自动舰船设计和舰船设计器中的自动完成功能。 更改此类别中的政策将强制更新所有自动设计的舰船和恒星基地。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/政策 Stellaris v4.6.1 agent-inbox
+title: 舰队学说
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]

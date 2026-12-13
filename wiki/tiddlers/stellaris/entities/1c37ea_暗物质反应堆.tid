@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 武器与组件
+entity-category: 甲盾与辅件
+entity-ids: DARK_MATTER_REACTOR, CORVETTE_DARK_MATTER_REACTOR, DESTROYER_DARK_MATTER_REACTOR, CRUISER_DARK_MATTER_REACTOR, BATTLESHIP_DARK_MATTER_REACTOR, TITAN_DARK_MATTER_REACTOR
+entity-summary: 以某种违背物理法则的方法，直接从暗物质中汲取巨量能源，为舰船供能。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 暗物质反应堆
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]

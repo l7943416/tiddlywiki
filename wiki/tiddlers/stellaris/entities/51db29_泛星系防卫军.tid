@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: AI 性格 / 星海共同体议案
+entity-category: AI 性格
+entity-en: Galactic Defense Force
+entity-ids: resolution_custodian_gdf, galactic_defense_force
+entity-summary: 为了更好地保卫共同体成员，应当建立一支由星海监管人统一指挥的常驻多国联合部队。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 [[词条/AI 性格]] Stellaris v4.6.1 agent-inbox
+title: 泛星系防卫军
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]

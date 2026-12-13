@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Neutron Star
+entity-ids: pc_neutron_star
+entity-summary: 一些大质量恒星在迅速坍缩并爆炸成为超新星时，会产生这些令人难以置信的恒星残骸，虽然它们的直径通常只有十公里，但它们的质量比一般的G型恒星大了很多倍。中子星所发出的引力波和辐射使得船员们在经过时必须谨慎导航，从而导致了船只在经过该区域时的亚光速航行速度显著降低。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: 中子星
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

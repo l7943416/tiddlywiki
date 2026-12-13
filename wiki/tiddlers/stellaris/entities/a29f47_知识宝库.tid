@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 国民理念 / 星球建筑
+entity-category: 国民理念
+entity-en: Vaults of Knowledge
+entity-ids: civic_memory_vault, building_paragon_memory_vaults
+entity-summary: 我们社会一直保存着过去的英雄和杰出人物的故事。他们的知识和经验被数字化并收集在知识宝库中。一旦这栋建筑被摧毁，里面的数据便会荡然无存。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
+title: 知识宝库
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]

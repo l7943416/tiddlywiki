@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 政策 / 物种原型
+entity-category: 政策
+entity-en: Pre-Sapient
+entity-ids: PRESAPIENT, pre_sapients
+entity-summary: 我们可以决定是否允许未开智物种在我们的殖民地上生存。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/政策 Stellaris v4.6.1 agent-inbox
+title: 未开智物种
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+* [[10 · 底层演算法与全数值公式手册]]

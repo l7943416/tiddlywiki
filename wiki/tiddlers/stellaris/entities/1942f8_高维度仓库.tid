@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 科技 / 星球建筑
+entity-category: 科技
+entity-en: Extra-Dimensional Depot
+entity-ids: tech_fe_silo_2, building_fe_silo_2
+entity-summary: 物理学 · 力场操控 · Tier 5
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
+title: 高维度仓库
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.2 · 物理学科技全图鉴（全 167 项）与优先级评析]]
+* [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]

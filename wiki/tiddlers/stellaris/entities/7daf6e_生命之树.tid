@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 起源 / 行星地貌
+entity-category: 起源
+entity-en: Tree of Life
+entity-ids: origin_tree_of_life, d_tree_of_life_home, d_tree_of_life_colony
+entity-summary: 这棵巨树在无数世代里庇佑支持着蜂巢。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
+title: 生命之树
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[01.1 · 起源全解析与 S–D 强度梯度]]
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

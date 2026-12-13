@@ -1,6 +1,6 @@
 caption: 08.5 · 虚境庇护者与灵能光环
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 08_百科_领袖内阁共同体联邦与政令.md
 stellaris-anchor: 08_shroud
 stellaris-kind: chapter
@@ -22,32 +22,32 @@ type: text/markdown
 
 | 庇护者（ID） | 类别 | 契约名称 | 召命／试炼数 | 核心契约效果与说明 |
 | --- | --- | --- | --- | --- |
-| 世界之喰煞（the_eater_of_worlds） | major_patron | 喰煞契约 | 召命6 / 试炼10 | pop_happiness=-0.25；pop_happiness=-0.2；pop_happiness=-0.15；pop_happiness=-0.05；country_unity_produces_mult=-0.1；planet_stability_add=-5｜我们与世 |
-| 魂灵之月窠（the_cradle_of_souls） | major_patron | 月窠契约 | 召命5 / 试炼10 | 我们与魂灵之月窠的契约照亮着全星系，潜移默化地使他人对我们温柔以待。 |
-| 渴求之器具（the_instrument_of_desire） | major_patron | 器具契约 | 召命5 / 试炼11 | 我们与渴求之器具的契约让我们的精神充盈着纵欲，引诱着我们深入心灵的极乐之境。 |
-| 生命之织缕（the_composer_of_strands） | major_patron | 织缕契约 | 召命7 / 试炼13 | 我们与生命之织缕的契约生长在体内，却让我们的根扎遍全星系带去变化。 |
-| 虚空之低语（whisperers_in_the_void） | great_patron | 低语契约 | 召命6 / 试炼12 | 我们与虚空之低语的契约以其在虚境的核心领域日积月累的秘密智慧滴灌着我们。 |
-| 轮回之终末（end_of_the_cycle） | great_patron | 终末契约 | 召命0 / 试炼0 | 我们和轮回之终末签订了契约。 清算终将到来。 |
-| 抟土之塑师（the_animator_of_clay） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
-| 位面之外客（the_outsider） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
-| 无尽之潮汐（the_endless_tide） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
-| 苍茫之层峦（the_pale_mountain） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
-| 黄金之幻梦（the_golden_dream） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
-| 空洞之点尖（the_hollow_point） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
-| 空置之御座（the_vacant_throne） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
-| 幽黑之长河（the_black_river） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [世界之喰煞](<#世界之喰煞>)（the_eater_of_worlds） | major_patron | 喰煞契约 | 召命6 / 试炼10 | pop_happiness=-0.25；pop_happiness=-0.2；pop_happiness=-0.15；pop_happiness=-0.05；country_unity_produces_mult=-0.1；planet_stability_add=-5｜我们与世 |
+| [魂灵之月窠](<#魂灵之月窠>)（the_cradle_of_souls） | major_patron | 月窠契约 | 召命5 / 试炼10 | 我们与魂灵之月窠的契约照亮着全星系，潜移默化地使他人对我们温柔以待。 |
+| [渴求之器具](<#渴求之器具>)（the_instrument_of_desire） | major_patron | 器具契约 | 召命5 / 试炼11 | 我们与渴求之器具的契约让我们的精神充盈着纵欲，引诱着我们深入心灵的极乐之境。 |
+| [生命之织缕](<#生命之织缕>)（the_composer_of_strands） | major_patron | 织缕契约 | 召命7 / 试炼13 | 我们与生命之织缕的契约生长在体内，却让我们的根扎遍全星系带去变化。 |
+| [虚空之低语](<#虚空之低语>)（whisperers_in_the_void） | great_patron | 低语契约 | 召命6 / 试炼12 | 我们与虚空之低语的契约以其在虚境的核心领域日积月累的秘密智慧滴灌着我们。 |
+| [轮回之终末](<#轮回之终末>)（end_of_the_cycle） | great_patron | 终末契约 | 召命0 / 试炼0 | 我们和轮回之终末签订了契约。 清算终将到来。 |
+| [抟土之塑师](<#抟土之塑师>)（the_animator_of_clay） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [位面之外客](<#位面之外客>)（the_outsider） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [无尽之潮汐](<#无尽之潮汐>)（the_endless_tide） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [苍茫之层峦](<#苍茫之层峦>)（the_pale_mountain） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [黄金之幻梦](<#黄金之幻梦>)（the_golden_dream） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [空洞之点尖](<#空洞之点尖>)（the_hollow_point） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [空置之御座](<#空置之御座>)（the_vacant_throne） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
+| [幽黑之长河](<#幽黑之长河>)（the_black_river） | minor_patron | - | 召命0 / 试炼0 | 虚境事件链解锁 |
 
 ### 全 7 项灵能光环星域修正表（共 7 项）
 
 | 灵能光环（ID） | 所属庇护者 | 强度档位数 | 各强度级核心修正摘要 |
 | --- | --- | --- | --- |
-| 饥饿光环（eater_aura） | the_eater_of_worlds | 3 级 | L1 owner_fleet:ship_fire_rate_mult=0.03；L1 owner_fleet:ship_disengage_chance_mult=0.15；L1 owner_planet:job_soldier_stability_add=0.05；L1 neu |
-| 魂灵光环（souls_aura） | the_cradle_of_souls | 3 级 | L1 owner_planet:planet_stability_add=1；L1 owner_planet:planet_jobs_unity_produces_mult=0.05；L1 neutral_planet:planet_jobs_unity_produces_mul |
-| 织缕光环（composer_aura） | the_composer_of_strands | 3 级 | L1 owner_fleet:ship_speed_mult=0.05；L1 owner_planet:logistic_growth_mult=0.03；L1 owner_planet:planet_pop_assembly_mult=0.03；L1 owner_planet: |
-| 渴求光环（desire_aura） | the_instrument_of_desire | 3 级 | L1 owner_fleet:ship_hull_mult=0.1；L1 owner_fleet:ship_armor_mult=0.1；L1 owner_planet:custom_tooltip=desire_aura_planet_self_modifier_level_1 |
-| 低语光环（whisperers_aura） | whisperers_in_the_void | 3 级 | L1 owner_fleet:ship_tracking_mult=0.05；L1 owner_fleet:ship_cloaking_strength_add=1；L1 owner_planet:planet_researchers_upkeep_mult=-0.1；L1 ow |
-| 梦客光环（exiled_aura） | - | 1 级 | L1 rival_fleet:ship_fire_rate_mult=-1.25；L1 rival_fleet:ship_shield_mult=-2；L1 rival_fleet:ship_evasion_mult=-1；L1 rival_planet:planet_jobs_ |
-| 终末光环（end_aura） | end_of_the_cycle | 3 级 | L1 owner_fleet:ships_upkeep_mult=-0.1；L1 owner_fleet:ship_ftl_jumpdrive_range_mult=0.5；L1 owner_planet:station_researchers_produces_mult=0.3 |
+| [饥饿光环](<#饥饿光环>)（eater_aura） | the_eater_of_worlds | 3 级 | L1 owner_fleet:ship_fire_rate_mult=0.03；L1 owner_fleet:ship_disengage_chance_mult=0.15；L1 owner_planet:job_soldier_stability_add=0.05；L1 neu |
+| [魂灵光环](<#魂灵光环>)（souls_aura） | the_cradle_of_souls | 3 级 | L1 owner_planet:planet_stability_add=1；L1 owner_planet:planet_jobs_unity_produces_mult=0.05；L1 neutral_planet:planet_jobs_unity_produces_mul |
+| [织缕光环](<#织缕光环>)（composer_aura） | the_composer_of_strands | 3 级 | L1 owner_fleet:ship_speed_mult=0.05；L1 owner_planet:logistic_growth_mult=0.03；L1 owner_planet:planet_pop_assembly_mult=0.03；L1 owner_planet: |
+| [渴求光环](<#渴求光环>)（desire_aura） | the_instrument_of_desire | 3 级 | L1 owner_fleet:ship_hull_mult=0.1；L1 owner_fleet:ship_armor_mult=0.1；L1 owner_planet:custom_tooltip=desire_aura_planet_self_modifier_level_1 |
+| [低语光环](<#低语光环>)（whisperers_aura） | whisperers_in_the_void | 3 级 | L1 owner_fleet:ship_tracking_mult=0.05；L1 owner_fleet:ship_cloaking_strength_add=1；L1 owner_planet:planet_researchers_upkeep_mult=-0.1；L1 ow |
+| [梦客光环](<#梦客光环>)（exiled_aura） | - | 1 级 | L1 rival_fleet:ship_fire_rate_mult=-1.25；L1 rival_fleet:ship_shield_mult=-2；L1 rival_fleet:ship_evasion_mult=-1；L1 rival_planet:planet_jobs_ |
+| [终末光环](<#终末光环>)（end_aura） | end_of_the_cycle | 3 级 | L1 owner_fleet:ships_upkeep_mult=-0.1；L1 owner_fleet:ship_ftl_jumpdrive_range_mult=0.5；L1 owner_planet:station_researchers_produces_mult=0.3 |
 
 ---
 

@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 传统树 / 战争目标
+entity-category: 传统树
+entity-en: Domination
+entity-ids: tradition_domination, wg_ae_domination
+entity-summary: 发动战争，以建立统治星系的霸权。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
+title: 支配
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+* [[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]

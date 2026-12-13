@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 星基建筑
+entity-category: 甲盾与辅件
+entity-en: ECM Emitters
+entity-ids: SHIP_AURA_PD_PENETRATION, arkship_aura_pd_penetration
+entity-summary: 方舟舰发出的电子反制广播扰乱了敌方的点防御瞄准，使我方武器得以突破拦截。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 电子对抗发射器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

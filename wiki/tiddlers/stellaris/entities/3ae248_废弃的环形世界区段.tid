@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 巨型结构阶段
+entity-en: Ruined Ring Section
+entity-ids: ring_world_ruined
+entity-summary: 这个环形世界区段曾容纳过一个功能齐全的居住地，但现在已经废弃。在理论它修复还可以被修复，但这需要更先进的科技和大量的资源。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/巨型结构阶段 Stellaris v4.6.1 agent-inbox
+title: 废弃的环形世界区段
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

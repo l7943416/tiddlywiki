@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 失落帝国 / AI 性格
+entity-category: 失落帝国
+entity-en: Holy Guardians
+entity-ids: fallen_empire_spiritualist, fallen_empire_2
+entity-summary: 该失落帝国致力于守卫他们的圣地。如果在他们认为是圣地的星系殖民，就很可能招致他们的怒火。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/失落帝国 Stellaris v4.6.1 agent-inbox
+title: 圣地守护者
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]

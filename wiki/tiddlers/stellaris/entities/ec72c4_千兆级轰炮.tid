@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Giga Bombard
+entity-ids: GIGA_BOMBARD, GIGA_BOMBARD_SMALL, GIGA_BOMBARD_MEDIUM, GIGA_BOMBARD_LARGE, GIGA_BOMBARD_EXTRA_LARGE, giga_bombard
+entity-summary: 有机膛线的改进使这种轰炸武器能够以更高的速度发射更大的弹丸，从而实现极其强大的炮击。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 千兆级轰炮
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

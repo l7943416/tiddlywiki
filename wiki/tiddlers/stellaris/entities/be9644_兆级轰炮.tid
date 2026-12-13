@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Mega Bombard
+entity-ids: MEGA_BOMBARD, MEGA_BOMBARD_SMALL, MEGA_BOMBARD_MEDIUM, MEGA_BOMBARD_LARGE, MEGA_BOMBARD_EXTRA_LARGE, mega_bombard
+entity-summary: 这种轰炸性质的变异笨重且具有侵入性，严重阻碍了生物的行动，需要精准的瞄准才能发挥作用。然而，这些缺点被武器的强大破坏力所弥补。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 兆级轰炮
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

@@ -1,0 +1,16 @@
+created: 20261213020258000
+entity-category: 武器与组件
+entity-ids: BIO_ARCHAEO_SHIELD
+entity-summary: 将护盾投射组织培植在远古文物结节上，该科技可以创造延留力场，在着弹瞬间将时间流速减缓。这一延缓增强了护盾消耗来袭攻击能量的能力，显著提升了防御韧性。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与组件 Stellaris v4.6.1 agent-inbox
+title: 延留力场组织
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]

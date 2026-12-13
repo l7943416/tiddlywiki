@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 失落帝国 / AI 性格
+entity-category: 失落帝国
+entity-en: Militant Isolationists
+entity-ids: fallen_empire_xenophobe, fallen_empire_3
+entity-summary: 该失落帝国致力于守卫自己的国土不受攻击者冒犯。如果在与他们的国土接壤的星系殖民，则可能招致他们的怒火。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/失落帝国 Stellaris v4.6.1 agent-inbox
+title: 军事孤立者
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]
+* [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]

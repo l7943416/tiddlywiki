@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 政体 / 物种特质 / 领袖特质 / AI 性格 / 政府类型
+entity-category: 政体
+entity-en: Machine Intelligence
+entity-ids: auth_machine_intelligence, gov_ancient_machine_intelligence, leader_trait_ruler_machine_intelligence, machine_intelligence
+entity-summary: 这位领袖是监督并指挥机械帝国的核心智能。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/政体 Stellaris v4.6.1 agent-inbox
+title: 机械智能
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]

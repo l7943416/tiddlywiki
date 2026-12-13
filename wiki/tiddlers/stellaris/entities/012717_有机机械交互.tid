@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 飞升天赋 / 内阁议程
+entity-category: 飞升天赋
+entity-en: Organo-Machine Interfacing
+entity-ids: ap_organo_machine_interfacing, ap_organo_machine_interfacing_assimilator, agenda_organo_machine_interfacing, agenda_organo_machine_interfacing_assimilator
+entity-summary: 肉体带来的孱弱和限制同星际时代已经显得格格不入了。为了完全激发我们的潜能，我们必须选择义体植入体。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
+title: 有机机械交互
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

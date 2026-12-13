@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 天灾野望路径 / 飞升天赋
+entity-category: 天灾野望路径
+entity-en: Galactic Hyperthermia
+entity-ids: ap_galactic_hyperthermia, hyperthermia_path
+entity-summary: 4.x 地狱/热能系玩家天灾路径，围绕极端高温星系与热能催化展开。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/天灾野望路径 Stellaris v4.6.1 agent-inbox
+title: 星系热症
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

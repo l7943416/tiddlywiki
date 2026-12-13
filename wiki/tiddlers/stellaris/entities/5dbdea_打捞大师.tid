@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 物种特质 / 领袖特质 / 内阁席位
+entity-category: 物种特质
+entity-en: Master Salvager
+entity-ids: leader_trait_master_salvager, councilor_master_salvager
+entity-summary: 一位来自目标的老练打捞者，以低廉的价格共享着他们的技术。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
+title: 打捞大师
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]

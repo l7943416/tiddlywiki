@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Ripper Thorn Cannon
+entity-ids: RIPPER_THORN_CANNON, RIPPER_THORN_CANNON_SMALL, RIPPER_THORN_CANNON_MEDIUM, RIPPER_THORN_CANNON_LARGE, RIPPER_THORN_CANNON_EXTRA_LARGE, ripper_thorn_cannon
+entity-summary: 加长喷管并改进骨片构成使这些棘刺炮能够发射由更致命的易爆弹药形成的弹幕。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 撕裂者棘刺炮
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

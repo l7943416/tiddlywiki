@@ -1,6 +1,6 @@
 caption: 04.05 · 游牧巨企与格式塔
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 04_主流流派构筑_运营与环境评价.md
 stellaris-anchor: 04_nomad_corp
 stellaris-kind: chapter
@@ -18,7 +18,7 @@ type: text/markdown
 
 ## 游牧体制、巨型企业与格式塔专精实战构筑指南（Stellaris 4.6.1）
 
-> **基准版本**：`Stellaris Corona Borealis v4.6.1`（全 36 个 DLC，含 `游牧`、`意志之力`、《生物创世纪》、《虚境之影》、《地狱物种包》），同步保留 `4.6.0` 历史对照与 `4.6.2 前瞻预览`（官方开发日志 #442）差异。
+> **基准版本**：`Stellaris Corona Borealis v4.6.1`（全 36 个 DLC，含 `游牧`、`意志之力`、《[生物创世纪](<#生物创世纪>)》、《[虚境之影](<#虚境之影>)》、《[地狱物种包](<#地狱物种包>)》），同步保留 `4.6.0` 历史对照与 `4.6.2 前瞻预览`（官方开发日志 #442）差异。
 
 ---
 
@@ -26,24 +26,24 @@ type: text/markdown
 
 #### 1.1 游牧体制机制概述、方舟经济与转定居/启航规则
 
-`v4.6.1`（`游牧` DLC）并未新增第 9 项独立政体（仍为 8 项常规/巨企/格式塔政体），而是通过起源标签 **`is_nomadic = yes`** 与任意兼容政体混搭，激活方舟区划、运行储备、驿站/驿道网络及游牧专属国策/传统/飞升替换。
+`v4.6.1`（`游牧` DLC）并未新增第 9 项独立政体（仍为 8 项常规/巨企/格式塔政体），而是通过起源标签 **`is_nomadic = yes`** 与任意兼容政体混搭，激活方舟区划、[运行储备](<#运行储备>)、驿站/驿道网络及游牧专属国策/传统/飞升替换。
 
 1. **全起源游牧边界**：
    - **4 项强制游牧起源（`is_nomadic = yes`）**：`虚空航行者`（`origin_default_nomads`，`94-130`）、`神圣之路`（`origin_sacred_path`，`190-221`，强制唯心）、`可汗后裔`（`origin_heirs_of_the_khan`，`223-268`，强制寡头/独裁/帝制+军国，触发 `heir_of_the_khan_khan` 旗标后禁选 `ap_defender_of_the_galaxy_nomads`）、`永恒巡游`（`origin_forever_cruise`，`270-323`，禁用排外与灭绝国策，自带 `头等舱旅客` `cruise_passenger` 副物种）。
    - **3 项显式 `swap_type` 游牧起源（及基础 `origin_default`）**：`毒圣骑士`（`origin_toxic_knights` 游牧切换形态 `origin_toxic_knights_nomadic`，`1534-1542`，主力详拆见 `builds/03_conquest_and_crisis.md`）、`追风者`（`origin_storm_chasers` 游牧切换形态 `origin_storm_chasers_nomadic`，`872-879`）、`电弧焊机`（`origin_arc_welders` 游牧切换形态 `origin_arc_welders_nomadic`，`1064-1072`）与 `繁荣一统`（`origin_default` 游牧切换形态 `origin_default_nomadic`，`20-39`）。
    - **其余可选游牧起源**： 中未标 `is_nomadic = no` 的起源均可在开局勾选游牧模式（包括 `包容并蓄` `origin_great_mosaic`、`寻宝猎人` `origin_treasure_hunters`、`义体信条` `origin_cybernetic_creed`、`合成繁衍` `origin_synthetic_fertility`、`始祖蜂巢` `origin_progenitor_hive`、`食尸文化` `origin_necrophage` 等）。
 2. **转定居与中途启航规则**：
-   - **转定居条件（`nomad_can_settle_trigger`）**：`神圣之路` 与 `可汗后裔` **永久禁止转定居**；`永恒巡游` 必须经旅客满意度局势触发着陆事件（`forever_cruise_planetfall`）才可定居；`毒圣骑士` 须完成 `visited_toxic_god_system` 或 `toxic_knights_destroyed_keep`；其余游牧帝国只需完成 `适应`（`tr_adaptability_finish`）或格式塔 `普适`（`tr_versatility_finish`），花费 `250` 影响力与 `360` 天即可触发 `nomads.4705` 选择全员拆船定居、或保留游牧并释放 1 个定居附庸（非灭绝且非常规格式塔，仅常规/巨企或 `origin_progenitor_hive` 可用），或自己定居并释放 1 个游牧附庸。
+   - **转定居条件（`nomad_can_settle_trigger`）**：`神圣之路` 与 `可汗后裔` **永久禁止转定居**；`永恒巡游` 必须经[旅客满意度](<#旅客满意度>)局势触发着陆事件（`forever_cruise_planetfall`）才可定居；`毒圣骑士` 须完成 `visited_toxic_god_system` 或 `toxic_knights_destroyed_keep`；其余游牧帝国只需完成 `适应`（`tr_adaptability_finish`）或格式塔 `普适`（`tr_versatility_finish`），花费 `250` 影响力与 `360` 天即可触发 `nomads.4705` 选择全员拆船定居、或保留游牧并释放 1 个定居附庸（非灭绝且非常规格式塔，仅常规/巨企或 `origin_progenitor_hive` 可用），或自己定居并释放 1 个游牧附庸。
    - **定居转游牧（`decision_nomad_embarkation`）**：独立、非殖民中且完成 `适应` 或 `普适`（未被 `can_embark_no_tradition_check_trigger`  禁用，如 `生体荒野`、灭绝、`宇宙创生`、定居 `毒圣骑士` 等），花费 `500` 影响力 + `10000` 合金（生物舰为 `5000` 合金 + 等价食物）、耗时 `3600` 天（10 年）启航。
 3. **方舟经济（运行储备）与预算红线**：
    - 游牧没有常规能量与矿物库存，所有电与矿按 `1:1` 汇入 `situation_nomad_economy` 进度条，方舟区划与建筑改用合金建造。
-   - **4.6 纠偏（`节约` 方针陷阱）**：`节约`（`situation_nomad_economy_stringent_budget`）在给予 `-50%` 维护费的同时强加 **`specialist_and_complex_drone_cat_bonus_workforce_mult = -0.5`（专家与复杂子个体[劳动力](<#10 · 底层演算法与全数值公式手册>)效率 `-50%`）**，开局后务必立即切换至 `平衡`（`situation_nomad_economy_smooth_spending`）或 `炽燃`（`situation_nomad_economy_full_spending`，`nomads_2_l_simp_chinese.yml:462`，`+50%` 建造速度与 `+50%` 专家/复杂子个体劳动力效率）。
-   - **三类方舟与驿站/驿道**：`民用方舟`（`civilian_arkship`，采收 `+5%/10%/15%` 并抬高储备上限）、`科研方舟`（`science_arkship`，调查与雷达/超空间探测加成）、`军事方舟`（`military_arkship`，射速射程加成及武器/船坞区划）。`驿站`（`waystation_megastructure`）耗时 `180` 天、耗 `100` 影响 + `250` 合金建成并串联 **驿道**；方舟唯一模块 `arkship_galactic_hall`（`1000` 合金 + `2500` 凝聚 + `500` 影响）替代定居巨构《星海殿堂》并全帝国生效。
+   - **4.6 纠偏（`节约` 方针陷阱）**：`节约`（`situation_nomad_economy_stringent_budget`）在给予 `-50%` 维护费的同时强加 **`specialist_and_complex_drone_cat_bonus_workforce_mult = -0.5`（专家与复杂子个体劳动力效率 `-50%`）**，开局后务必立即切换至 `平衡`（`situation_nomad_economy_smooth_spending`）或 `炽燃`（`situation_nomad_economy_full_spending`，`nomads_2_l_simp_chinese.yml:462`，`+50%` 建造速度与 `+50%` 专家/复杂子个体劳动力效率）。
+   - **三类方舟与驿站/驿道**：`民用方舟`（`civilian_arkship`，采收 `+5%/10%/15%` 并抬高储备上限）、`科研方舟`（`science_arkship`，调查与雷达/超空间探测加成）、`军事方舟`（`military_arkship`，射速射程加成及武器/船坞区划）。`驿站`（`waystation_megastructure`）耗时 `180` 天、耗 `100` 影响 + `250` 合金建成并串联 **驿道**；方舟唯一模块 `arkship_galactic_hall`（`1000` 合金 + `2500` 凝聚 + `500` 影响）替代定居巨构《[星海殿堂](<#星海殿堂>)》并全帝国生效。
 4. **游牧特质互斥、传统替代、AP 禁区与恶性漏洞 预警**：
    - **特质互斥**：`方舟偏好`（`trait_pc_ark_preference`）硬性互斥 **`安土重迁`（`trait_sedentary`）、`快速复原`（`trait_resilient`）、`遗传记忆`（`trait_genetic_memory`）**；游牧负面宜居推荐选 `恐地症`（`trait_terraphobic`，`-1`）。
    - **传统权限**：`后勤`（`tradition_logistics`）**仅限格式塔（`is_gestalt = yes`）**，非格式塔游牧仍用 `商业`（`tradition_mercantile`）；`扩张`/`繁荣`/`适应` 在游牧下均替换为加人造区划/采收/方舟船体效果。
    - **AP 禁区**：游牧硬性禁用 `ap_arcology_project`、`ap_master_builders` 与 `ap_galactic_wonders`（均含 `is_nomadic = False`）；独占或游牧版 AP 为 `浪迹星涯`（`ap_wanderlust`）、`戒心永存` 游牧版（`ap_eternal_vigilance_nomads`）、`太空子民` 游牧版（`ap_voidborn`，`+2` 方舟最大区划）与 `星河卫士`（`ap_defender_of_the_galaxy_nomads`）。
-   - **`origin_forever_cruise` + 虚拟飞升无限刷人口漏洞**： 的 `num_free_virtual_jobs` 漏扣 `cruise_passenger`，导致点出 `tr_virtuality_finish` 后每个空缺头等舱旅客岗都会触发 `cybernetics.2025/5030`每月无限生成并销毁虚拟人口造成卡顿与崩溃——**`永恒巡游` 严禁走 `虚拟`（`tradition_virtuality`）**（详情及演员/文灾科研变体亦见 `builds/01_tech_rush.md`）。
+   - **`origin_forever_cruise` + 虚拟飞升无限刷人口漏洞**： 的 `num_free_virtual_jobs` 漏扣 `cruise_passenger`，导致点出 `tr_virtuality_finish` 后每个空缺[头等舱旅客](<#头等舱旅客>)岗都会触发 `cybernetics.2025/5030`每月无限生成并销毁虚拟人口造成卡顿与崩溃——**`永恒巡游` 严禁走 `虚拟`（`tradition_virtuality`）**（详情及演员/文灾科研变体亦见 `builds/01_tech_rush.md`）。
 
 ---
 
@@ -55,15 +55,15 @@ type: text/markdown
 - **核心评级**：A 级
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`神圣之路` `origin_sacred_path`（强制唯心、永久禁止转定居）
-- **政体与思潮**：`寡头制` `auth_oligarchic`（游牧体制，`is_nomadic = yes`）→ 克隆进阶政体 `复制摄政制` `auth_bio_oligarchic_cloning` ＋ `极端唯心主义` `ethic_fanatic_spiritualist`（`2` 点）+ `亲外主义` `ethic_xenophile`（`1` 点）｜ 意识形态：`唯心主义` `spiritualist` → 信条：`维度主义` `tenet_dimensionalism` + `更高律法` `tenet_higher_law` + `欢庆典礼` `tenet_jubilation`
-- **国策**：开局 2 槽：`自我之道` `civic_path_of_the_self`、`维度崇拜` `civic_dimensional_worship`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》同步解锁第 5 内阁席位）：`崇高圣职` `civic_exalted_priesthood`
-- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`方舟偏好` `trait_pc_ark_preference`（`0` 点）、`传统` `trait_traditional`（`+1`）、`递归学习者` `trait_recursive_learners`（`+1`）、`快速繁殖` `trait_rapid_breeders`（`+2`）、`恐地症` `trait_terraphobic`（`-1`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 2 - 4 = 0` 点，非零费槽位 `5 / 5`
+- **政体与思潮**：`寡头制` `auth_oligarchic`（游牧体制，`is_nomadic = yes`）→ 克隆进阶政体 `复制摄政制` `auth_bio_oligarchic_cloning` ＋ `极端唯心主义` `ethic_fanatic_spiritualist`（`2` 点）+ `亲外主义` `ethic_xenophile`（`1` 点）｜ [意识形态](<#意识形态>)：`唯心主义` `spiritualist` → 信条：`维度主义` `tenet_dimensionalism` + `更高律法` `tenet_higher_law` + `欢庆典礼` `tenet_jubilation`
+- **国策**：开局 2 槽：`自我之道` `civic_path_of_the_self`、`维度崇拜` `civic_dimensional_worship`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同步解锁第 5 内阁席位）：`崇高圣职` `civic_exalted_priesthood`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（[人型生物](<#人型生物>)），非生物船（`country_uses_bio_ships = no`）；开局特质：`方舟偏好` `trait_pc_ark_preference`（`0` 点）、`传统` `trait_traditional`（`+1`）、`递归学习者` `trait_recursive_learners`（`+1`）、`快速繁殖` `trait_rapid_breeders`（`+2`）、`恐地症` `trait_terraphobic`（`-1`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 2 - 4 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `治国` `tradition_statecraft` → 2. `繁荣` `tradition_prosperity` → 3. `克隆` `tradition_cloning` → 4. `和谐` `tradition_harmony` → 5. `探索` `tradition_discovery` → 6. `至高` `tradition_supremacy` → 7. `外交` `tradition_diplomacy`
 - **飞升路线与天赋**：基因飞升（克隆）＋ 银河野望路线：`defender_path`；AP 1–8：1. `浪迹星涯` `ap_wanderlust` → 2. `卓越学术` `ap_transcendent_learning` → 3. `基因重塑` `ap_engineered_evolution` → 4. `星河卫士` `ap_defender_of_the_galaxy_nomads` → 5. `太空子民` `ap_voidborn` → 6. `戒心永存` `ap_eternal_vigilance_nomads` → 7. `考古工程师` `ap_archaeoengineers` → 8. `高效行政` `ap_executive_vigor`
 
 ##### 前期（1–25 年）
 
-选用 `科研方舟` 或 `民用方舟` 起手并立刻将储备预算从 `节约` 调至 `平衡`；推进圣地事件链（`nomads.2005`/`2015`，优选 `虔敬圣徒` 与 `精神平等`）与 `灵性修炼` 局势。实战中开局也可先带 `深度睡眠`（`civic_deep_sleep`，`v4.6.1` 下  要求任意已拥有殖民地均无 `d_deep_sleep_cryo_pods` 方可改革卸除，新建方舟加装冷冻舱 `decision_install_cryo_pods` 耗 `1500` 合金，专属内阁 `councilor_deep_sleep` 已解锁 `科学官` 入座）度过前 10 年，待清理冷冻舱后再改革洗换 `维度崇拜`（`civic_dimensional_worship`），随后自建 `唯心主义` 唯心意识形态抢抽 `维度主义`（`tenet_dimensionalism`），沿虫洞与[星界裂隙](<#06.2 · 全 32 处星界裂隙攻略、必选分歧与避坑指南>)铺设带 `waystation_dimensional_shrine` 的驿站。
+选用 `科研方舟` 或 `民用方舟` 起手并立刻将储备预算从 `节约` 调至 `平衡`；推进圣地事件链（`nomads.2005`/`2015`，优选 `虔敬圣徒` 与 `精神平等`）与 `灵性修炼` 局势。实战中开局也可先带 `深度睡眠`（`civic_deep_sleep`，`v4.6.1` 下  要求任意已拥有殖民地均无 `d_deep_sleep_cryo_pods` 方可改革卸除，新建方舟加装[冷冻舱](<#冷冻舱>) `decision_install_cryo_pods` 耗 `1500` 合金，专属内阁 `councilor_deep_sleep` 已解锁 `科学官` 入座）度过前 10 年，待清理冷冻舱后再改革洗换 `维度崇拜`（`civic_dimensional_worship`），随后自建 `唯心主义` 唯心意识形态抢抽 `维度主义`（`tenet_dimensionalism`），沿虫洞与[星界裂隙](<#星界裂隙>)铺设带 `waystation_dimensional_shrine` 的驿站。
 
 ##### 中期（25–75 年）
 
@@ -71,12 +71,12 @@ AP 3 进 `基因重塑 → 克隆` 爆人口填满方舟朝圣区划；方舟加
 
 ##### 后期（75 年后）
 
-AP 4 点出 `星河卫士`（圣盾卫 100% 减伤扛线）；若追求第 4 信条槽，也可在 AP 4 改用 `意志之力`（`ap_force_of_will`，停 Lv4 `menp_force_of_will_codification` 稳健压级）。借 `太空子民` + `繁荣` + `浪迹星涯` 叠高单艘方舟区划上限，实现低实体体量高密度产出。
+AP 4 点出 `星河卫士`（[圣盾卫](<#圣盾卫>) 100% 减伤扛线）；若追求第 4 信条槽，也可在 AP 4 改用 `意志之力`（`ap_force_of_will`，停 Lv4 `menp_force_of_will_codification` 稳健压级）。借 `太空子民` + `繁荣` + `浪迹星涯` 叠高单艘方舟区划上限，实现低实体体量高密度产出。
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 `游牧`、`意志之力`、《生物创世纪》、《星界位面》。
-- **核心短板与避坑**：① `origin_sacred_path` 永久不可转定居且禁建理想城/环世界；② **永远不可脱离极端唯心**，否则 `forceofwill.201`瞬间清零全部冥想修正；③ `tenet_dimensionalism` 必须在拥有 `维度崇拜` 后才入池。
+- **适用前提**：需 `游牧`、`意志之力`、《[生物创世纪](<#生物创世纪>)》、《[星界位面](<#星界位面>)》。
+- **核心短板与避坑**：① `origin_sacred_path` 永久不可转定居且禁建[理想城](<#理想城>)/环世界；② **永远不可脱离极端唯心**，否则 `forceofwill.201`瞬间清零全部冥想修正；③ `tenet_dimensionalism` 必须在拥有 `维度崇拜` 后才入池。
 
 ##### 同定位竞品横向对比
 
@@ -93,7 +93,7 @@ AP 4 点出 `星河卫士`（圣盾卫 100% 减伤扛线）；若追求第 4 信
 - **适用版本**：`Corona Borealis v4.6.1`（`4.6.1` 正式版已修复商业协定互叠漏洞，本构筑本体仍稳健）
 - **起源**：`虚空航行者` `origin_default_nomads`（完成 `适应` 传统后随时可拆船定居）
 - **政体与思潮**：`企业政府` `auth_corporate`（游牧体制，`is_nomadic = yes`）＋ `极端唯物主义` `ethic_fanatic_materialist`（`2` 点）+ `亲外主义` `ethic_xenophile`（`1` 点）｜ 意识形态：`唯物主义` `materialist` → 信条：`开源思想` `tenet_open_sourcing` + `消费主义` `tenet_consumerism` + `技术协同` `tenet_techno_synergy`
-- **国策**：开局 2 槽：`动态后勤` `civic_caravan_masters_corporate`、`自由商人` `civic_free_traders`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》同步解锁第 5 内阁席位）：`巧手公司` `civic_corporate_crafters`
+- **国策**：开局 2 槽：`动态后勤` `civic_caravan_masters_corporate`、`自由商人` `civic_free_traders`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同步解锁第 5 内阁席位）：`巧手公司` `civic_corporate_crafters`
 - **种族与特质**：原型 `MACHINE`，大类 `MACHINE`（个体主义机械，非格式塔，非生物船 `country_uses_bio_ships = no`）；开局特质：`机械` `trait_machine_unit`（`0` 点，`MACHINE` 大类强制且不占非零槽位）、`方舟偏好` `trait_pc_ark_preference`（`0` 点）、`贸易算法` `trait_robot_trading_algorithms`（`+2`）、`结构感知` `trait_structural_awareness`（`+1`）、`量产` `trait_robot_mass_produced`（`+1`）、`高带宽` `trait_robot_high_bandwidth`（`-2`）、`恐地症` `trait_terraphobic`（`-1`）。核算：`1 + 3 - 4 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `商业` `tradition_mercantile` → 2. `适应` `tradition_adaptability` → 3. `模组` `tradition_modularity` → 4. `繁荣` `tradition_prosperity` → 5. `治国` `tradition_statecraft` → 6. `探索` `tradition_discovery` → 7. `至高` `tradition_supremacy`
 - **飞升路线与天赋**：机械飞升（模组）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `浪迹星涯` `ap_wanderlust` → 2. `寰宇贸易` `ap_universal_transactions` → 3. `合成时代` `ap_synthetic_age` → 4. `宇宙创生` `ap_cosmogenesis` → 5. `太空子民` `ap_voidborn` → 6. `戒心永存` `ap_eternal_vigilance_nomads` → 7. `卓越学术` `ap_transcendent_learning` → 8. `共同命运` `ap_shared_destiny`
@@ -108,12 +108,12 @@ AP 3 进 `合成时代 → 模组` 拉爆机械组装并点出 `技术协同` + 
 
 ##### 后期（75 年后）
 
-既可凭 `宇宙创生`（或局内改走 `ap_defender_of_the_galaxy_nomads`《星河卫士》）游牧通关，也可借助已完结的 `适应` 传统在后期占领废墟环世界后通过 `nomads.4705` 转定居接管巨构。
+既可凭 `宇宙创生`（或局内改走 `ap_defender_of_the_galaxy_nomads`《[星河卫士](<#星河卫士>)》）游牧通关，也可借助已完结的 `适应` 传统在后期占领废墟环世界后通过 `nomads.4705` 转定居接管巨构。
 
 ##### 适用前提、短板与避坑
 
 - **适用前提**：需 `游牧`、`Megacorp`、`The Machine Age`、`意志之力` 及强社交环境（AI 数量充足且非全灭绝/格式塔图）。
-- **核心短板与避坑**：若计划中后期转定居，务必在着陆后用机械改造移除 `恐地症`（`trait_terraphobic`），避免地表 `-15%` 全岗效惩罚；**`v4.6.1` 模组机械避坑**：切勿为省点数在模组流选用 `奢华`（`trait_robot_luxurious`），`4.6` 中其实际效果为 `-20%` 机械师/组装工岗位效率，仅虚拟飞升无组装惩罚，模组流应优先以 `高带宽`（`trait_robot_high_bandwidth`）凑点。
+- **核心短板与避坑**：若计划中后期转定居，务必在着陆后用机械改造移除 `恐地症`（`trait_terraphobic`），避免地表 `-15%` 全岗效惩罚；**`v4.6.1` 模组机械避坑**：切勿为省点数在模组流选用 `奢华`（`trait_robot_luxurious`），`4.6` 中其实际效果为 `-20%` [机械师](<#机械师>)/组装工岗位效率，仅虚拟飞升无组装惩罚，模组流应优先以 `高带宽`（`trait_robot_high_bandwidth`）凑点。
 
 ##### 同定位竞品横向对比
 
@@ -125,12 +125,12 @@ AP 3 进 `合成时代 → 模组` 拉爆机械组装并点出 `技术协同` + 
 
 ##### 构筑卡片
 
-- **流派定位**：规避 `num_free_virtual_jobs` 恶性漏洞 的高人口乘区巡游方舟（兼顾 25x 天灾与《[宇宙创生](<#03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径>)》）
+- **流派定位**：规避 `num_free_virtual_jobs` 恶性漏洞 的高人口乘区巡游方舟（兼顾 25x 天灾与《[宇宙创生](<#宇宙创生>)》）
 - **核心评级**：S 级（T0 游牧巡游流）
 - **适用版本**：`Corona Borealis v4.6.1`（**严禁走 `虚拟` `tradition_virtuality`**）
 - **起源**：`永恒巡游` `origin_forever_cruise`（禁用排外与灭绝，未完成旅客着陆线前禁定居）
 - **政体与思潮**：`企业政府` `auth_corporate`（游牧体制，`is_nomadic = yes`）＋ `极端唯物主义` `ethic_fanatic_materialist`（`2` 点）+ `威权主义` `ethic_authoritarian`（`1` 点）｜ 意识形态：`唯物主义` `materialist` → 信条：`开源思想` `tenet_open_sourcing` + `消费主义` `tenet_consumerism` + `技术协同` `tenet_techno_synergy`
-- **国策**：开局 2 槽：`冻结资产` `civic_corporate_deep_sleep`、`自由商人` `civic_free_traders`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》同步解锁第 5 内阁席位）：`巧手公司` `civic_corporate_crafters`
+- **国策**：开局 2 槽：`冻结资产` `civic_corporate_deep_sleep`、`自由商人` `civic_free_traders`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同步解锁第 5 内阁席位）：`巧手公司` `civic_corporate_crafters`
 - **种族与特质**：原型 `MACHINE`，大类 `MACHINE`（个体主义机械船员），非生物船（`country_uses_bio_ships = no`）；开局特质：`机械` `trait_machine_unit`（`0` 点，`MACHINE` 大类强制且不占非零槽位）、`方舟偏好` `trait_pc_ark_preference`（`0` 点）、`贸易算法` `trait_robot_trading_algorithms`（`+2`）、`结构感知` `trait_structural_awareness`（`+1`）、`量产` `trait_robot_mass_produced`（`+1`）、`高带宽` `trait_robot_high_bandwidth`（`-2`）、`恐地症` `trait_terraphobic`（`-1`）。核算：`1 + 3 - 4 = 0` 点，非零费槽位 `5 / 5`
 - **头等舱旅客配置（原型`生物`，大类`软体类`或`死灵类`）**：`方舟偏好` `trait_pc_ark_preference`（`0` 点）、`有壳` `trait_shelled`（`+3`）、`传统` `trait_traditional`（`+1`）、`恐地症` `trait_terraphobic`（`-1`）、`孤僻` `trait_solitary`（`-1`），核算 `2 + 2 - 4 = 0` 点、`4 / 5` 非零槽位
 - **传统顺序**：1. `商业` `tradition_mercantile` → 2. `治国` `tradition_statecraft` → 3. `模组` `tradition_modularity` → 4. `繁荣` `tradition_prosperity` → 5. `适应` `tradition_adaptability` → 6. `至高` `tradition_supremacy` → 7. `支配` `tradition_domination`
@@ -138,13 +138,13 @@ AP 3 进 `合成时代 → 模组` 拉爆机械组装并点出 `技术协同` + 
 
 ##### 前期（1–25 年）
 
-开局靠 `冻结资产`（`civic_corporate_deep_sleep`，`v4.6.1` 下  规定任意已拥有殖民地仍含 `d_deep_sleep_cryo_pods` 期间不可卸除，清光全部冷冻舱障碍后方可洗出；支持中后期按需加回，且专属内阁现支持 `科学官` 入座）加速早期人口运转与消费品压舱，稳住旅客满意度且故意不触发着陆局势，抢 `开源思想` 开 `知识交流`。清完冷冻舱后可根据贸易缺口洗掉 `冻结资产` 换入 `企业享乐主义`（`civic_corporate_hedonism`），或保留至第 3 槽研究《星系管理》后补入 `巧手公司`。
+开局靠 `冻结资产`（`civic_corporate_deep_sleep`，`v4.6.1` 下  规定任意已拥有殖民地仍含 `d_deep_sleep_cryo_pods` 期间不可卸除，清光全部冷冻舱障碍后方可洗出；支持中后期按需加回，且专属内阁现支持 `科学官` 入座）加速早期人口运转与消费品压舱，稳住旅客满意度且故意不触发着陆局势，抢 `开源思想` 开 `知识交流`。清完冷冻舱后可根据贸易缺口洗掉 `冻结资产` 换入 `企业享乐主义`（`civic_corporate_hedonism`），或保留至第 3 槽研究《[星系管理](<#星系管理>)》后补入 `巧手公司`。
 
 ##### 中期（25–75 年）
 
 AP 3 **坚定点出 `合成时代` 进 `模组`**（绝不选 `虚拟` 死循环），为机械船员加装 `暗物质引擎`（`trait_robot_ceaseless_symmetric_annihilation_engine`）；利用 `头等舱旅客` 每百人给全舰 `+1%` 专家岗效与 `模组` 组装双重叠加。
 
-**进阶合流技巧（`吸血企业` 切入时序）**：切忌开局带 `吸血企业`（`civic_entropy_drinkers_corporate`），否则直接锁死 `ap_synthetic_age`（要求 `is_entropy_drinkers_empire = no`）。实战中须**先点亮 `合成时代` 进 `模组` 并研究出 `tech_psionic_theory`（灵能理论）**，随后再于后期通过政体改革把冗余国策洗换为 `吸血企业`，同时吃满模组机器与《执行约束总监》人口贸易倍增。
+**进阶合流技巧（`吸血企业` 切入时序）**：切忌开局带 `吸血企业`（`civic_entropy_drinkers_corporate`），否则直接锁死 `ap_synthetic_age`（要求 `is_entropy_drinkers_empire = no`）。实战中须**先点亮 `合成时代` 进 `模组` 并研究出 `tech_psionic_theory`（[灵能理论](<#灵能理论>)）**，随后再于后期通过政体改革把冗余国策洗换为 `吸血企业`，同时吃满模组机器与《[执行约束总监](<#执行约束总监>)》人口贸易倍增。
 
 ##### 后期（75 年后）
 
@@ -152,7 +152,7 @@ AP 3 **坚定点出 `合成时代` 进 `模组`**（绝不选 `虚拟` 死循环
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 `游牧`、`Megacorp`、`The Machine Age`、《生物创世纪》、`意志之力`。
+- **适用前提**：需 `游牧`、`Megacorp`、`The Machine Age`、《[生物创世纪](<#生物创世纪>)》、`意志之力`。
 - **核心短板与避坑**：**唯一硬红线是绝不选 `tradition_virtuality`**（遗漏扣除 `cruise_passenger`，触发无限生灭人口卡死）；**绝对不可在点亮 `ap_synthetic_age` 之前携带 `civic_entropy_drinkers_corporate`**；模组机飞亦应避开 `4.6` 削减 `-20%` 机械师组装岗效的 `奢华`（`trait_robot_luxurious`）。
 
 ##### 同定位竞品横向对比
@@ -170,20 +170,20 @@ AP 3 **坚定点出 `合成时代` 进 `模组`**（绝不选 `虚拟` 死循环
 #### 2.1 巨型企业 4.6.1 核心机制概述与社区术语纠偏
 
 1. **`auth_corporate` 思潮新规与绝对思潮禁用**：
-   - `4.6` 允许巨企开局携带 `极端威权主义`（`ethic_fanatic_authoritarian`）与 `极端平等主义`（`ethic_fanatic_egalitarian`），**但第 `1686-1690` 行仍硬性禁用 `ethic_absolute_egalitarian`（纯粹平等主义）与 `ethic_absolute_authoritarian`（纯粹威权主义）**（拥抱这两项绝对思潮将立刻破坏企业政体）。`ethic_absolute_spiritualist` 与 `ethic_absolute_materialist` 等其余绝对思潮对巨企合法。
-   - 商业协定注意：`4.6.0` 旧版存在双方贸易政策互叠引发商业协定收入滚雪球漏洞，`v4.6.1` 现行正式版已针对  修复；以下全部构筑评估均以不依赖该漏洞的常规收益为准。
+   - `4.6` 允许巨企开局携带 `极端威权主义`（`ethic_fanatic_authoritarian`）与 `极端平等主义`（`ethic_fanatic_egalitarian`），**但第 `1686-1690` 行仍硬性禁用 `ethic_absolute_egalitarian`（[纯粹平等主义](<#纯粹平等主义>)）与 `ethic_absolute_authoritarian`（[纯粹威权主义](<#纯粹威权主义>)）**（拥抱这两项绝对思潮将立刻破坏企业政体）。`ethic_absolute_spiritualist` 与 `ethic_absolute_materialist` 等其余绝对思潮对巨企合法。
+   - 商业协定注意：`4.6.0` 旧版存在双方[贸易政策](<#贸易政策>)互叠引发商业协定收入滚雪球漏洞，`v4.6.1` 现行正式版已针对  修复；以下全部构筑评估均以不依赖该漏洞的常规收益为准。
 2. **`复制协会制`（`auth_bio_corporate_cloning`）真实源码身份**：
-   - **`复制协会制` 不是国策，而是 《生物创世纪》 克隆飞升的巨企进阶政体**（官方英文 复制协会制，官方简中 `复制协会制`，、`biogenesis_l_simp_chinese.yml:1408-1410, 1516-1517`）。
-   - 其设置了 `inherit_effects = no`，**彻底移除基础 `auth_corporate` 的 `+50%` 殖民地[帝国规模](<#10 · 底层演算法与全数值公式手册>)惩罚**，并使所有 `克隆仓`（`building_clone_vats`）额外产出 **`+10%` 岗位贸易**与 **`+500` 行星舒适度**。切勿与 `特许经营`（`civic_franchising`）混淆。
+   - **`复制协会制` 不是国策，而是 《[生物创世纪](<#生物创世纪>)》 克隆飞升的巨企进阶政体**（官方英文 [复制协会制](<#复制协会制>)，官方简中 `复制协会制`，、`biogenesis_l_simp_chinese.yml:1408-1410, 1516-1517`）。
+   - 其设置了 `inherit_effects = no`，**彻底移除基础 `auth_corporate` 的 `+50%` 殖民地[帝国规模](<#帝国规模>)惩罚**，并使所有 `克隆仓`（`building_clone_vats`）额外产出 **`+10%` 岗位贸易**与 **`+500` 行星舒适度**。切勿与 `特许经营`（`civic_franchising`）混淆。
 3. **社区俗称“ESG”源码澄清**：
    - 游戏内 **不存在** 所谓“ESG 独立国策”或企业环保专属脚本 ID。社区俗称“复制协会制 ESG 巨企”指 **生态/气象（`气象开发` `civic_astrometeorology_megacorp` / `地质工程公司` `civic_environmental_architects_megacorp`）＋ 社会/契约（`契约资产` `civic_indentured_assets`）＋ 治理（`超宇企业` `civic_corporate_ascensionists`）** 的协同搭配。
 4. **`劳工合作社`（`civic_worker_coop`）`v4.6.1` 锁与 `4.6.2 前瞻预览`**：
-   -  在 `v4.6.1` 现行正式版仍强制要求 **`ethic_fanatic_egalitarian` 或 `ethic_absolute_egalitarian` 且非排外**，结合 `auth_corporate` 禁用 `ethic_absolute_egalitarian`，`v4.6.1` 巨企玩《劳工合作社》**只能锁死在 `极端平等主义`**。
+   -  在 `v4.6.1` 现行正式版仍强制要求 **`ethic_fanatic_egalitarian` 或 `ethic_absolute_egalitarian` 且非排外**，结合 `auth_corporate` 禁用 `ethic_absolute_egalitarian`，`v4.6.1` 巨企玩《[劳工合作社](<#劳工合作社>)》**只能锁死在 `极端平等主义`**。
    - 独占贸易政策 **`同舟共济`（`trade_policy_mutual_aid`）** 将 1 贸易保留 `0.25` 贸易并转化为 `0.20` 能量 + `0.20` 矿物 + `0.20` 食物 + `0.075` 凝聚力。而 `知识交流`（`trade_policy_knowledge_exchange`）虽然**未设 `is_worker_coop_empire = no` 排除触发器**，但因 `劳工合作社` 必须保持狂热平等而无法自建唯物意识形态（需靠外交采纳他国唯物意识形态才可能解锁）。
-   - `4.6.2 前瞻预览`（官方开发日志 #442）拟新增 《拓展辩证法》（4.6.2 前瞻未实装） 理念允许《劳工合作社》与《同甘共苦》突破政体锁。
+   - `4.6.2 前瞻预览`（官方开发日志 #442）拟新增 《[拓展辩证法](<#拓展辩证法>)》（4.6.2 前瞻未实装） 理念允许《[劳工合作社](<#劳工合作社>)》与《[同甘共苦](<#同甘共苦>)》突破政体锁。
 5. **`神圣解决方案`（`civic_path_of_the_self_corporate`）与 `吸血企业`（`civic_entropy_drinkers_corporate`）**：
-   - `神圣解决方案`要求极端/绝对唯心（`-25%` 星海殿堂费、`-1` 科研备选），`modification.add` 仅允许从常规 `自我之道` 跨政体保留，但**开局创国完全可选**；配合 `包容并蓄` 可从开局即三开并最终集齐 `百姓福音`（`+300%` 贸易）、`维度企业`（`+0.75` 物理）、`超宇企业`（`+15%` 行星飞升效果）三大冥想联动上限，一旦脱离极端/绝对唯心即触发 `forceofwill.201` 全盘清零。
-   - `吸血企业`内阁每级加 `+3%` 领袖经验与 `+0.02%` 全国岗位贸易/每百人；且 `2347-2363` 行存在 `OR` 块缺陷，常规与巨企帝国若未点非灵能传统飞升 AP，可在无 `tech_psionic_theory` 时直接中期切入（切入后不可手动卸除且禁所有等级平等）。
+   - `神圣解决方案`要求极端/绝对唯心（`-25%` [星海殿堂](<#星海殿堂>)费、`-1` 科研备选），`modification.add` 仅允许从常规 `自我之道` 跨政体保留，但**开局创国完全可选**；配合 `包容并蓄` 可从开局即三开并最终集齐 `百姓福音`（`+300%` 贸易）、`维度企业`（`+0.75` 物理）、`超宇企业`（`+15%` 行星飞升效果）三大冥想联动上限，一旦脱离极端/绝对唯心即触发 `forceofwill.201` 全盘清零。
+   - `吸血企业`内阁每级加 `+3%` 领袖经验与 `+0.02%` 全国岗位贸易/每百人；且 `2347-2363` 行存在 `OR` 块缺陷，常规与巨企帝国若未点非[灵能传统](<#灵能传统>)飞升 AP，可在无 `tech_psionic_theory` 时直接中期切入（切入后不可手动卸除且禁所有等级平等）。
 
 ---
 
@@ -191,12 +191,12 @@ AP 3 **坚定点出 `合成时代` 进 `模组`**（绝不选 `虚拟` 死循环
 
 ##### 构筑卡片
 
-- **流派定位**：零殖民地规模惩罚、克隆仓高舒适度与贸易精铺标杆（兼顾 25x 天灾与《宇宙创生》）
+- **流派定位**：零殖民地规模惩罚、[克隆仓](<#克隆仓>)高舒适度与贸易精铺标杆（兼顾 25x 天灾与《[宇宙创生](<#宇宙创生>)》）
 - **核心评级**：S 级（T0 精铺巨企）
 - **适用版本**：`Corona Borealis v4.6.1`
-- **起源**：`食尸文化` `origin_necrophage`（禁用亲外、极端平等、死亡教企）
+- **起源**：`食尸文化` `origin_necrophage`（禁用亲外、极端平等、[死亡教企](<#死亡教企>)）
 - **政体与思潮**：`企业政府` `auth_corporate`（非游牧，`is_nomadic = no`）→ 克隆进阶政体 `复制协会制` `auth_bio_corporate_cloning` ＋ `极端唯心主义` `ethic_fanatic_spiritualist`（`2` 点）+ `威权主义` `ethic_authoritarian`（`1` 点）｜ 意识形态：`唯心主义` `spiritualist` → 信条：`统一主义` `tenet_unism` + `更高律法` `tenet_higher_law` + `神圣谏言` `tenet_sacred_counsel`
-- **国策**：开局 2 槽：`契约资产` `civic_indentured_assets`、`气象开发` `civic_astrometeorology_megacorp`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》同步解锁第 5 内阁席位）：`超宇企业` `civic_corporate_ascensionists`
+- **国策**：开局 2 槽：`契约资产` `civic_indentured_assets`、`气象开发` `civic_astrometeorology_megacorp`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同步解锁第 5 内阁席位）：`超宇企业` `civic_corporate_ascensionists`
 - **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`尸化体` `trait_necrophage`（`0` 点，不占非零槽位）、`聪慧` `trait_intelligent`（`+2`）、`节俭` `trait_thrifty`（`+2`）、`传统` `trait_traditional`（`+1`）、`桀骜不驯` `trait_unruly`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **奴隶副族配置（原型`生物`，大类`植物类`或`真菌类`）**：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`出芽生殖` `trait_plantoid_budding`（`+2`）、`节俭` `trait_thrifty`（`+2`）、`传统` `trait_traditional`（`+1`）、`桀骜不驯` `trait_unruly`（`-2`）、`孤僻` `trait_solitary`（`-1`），核算 `2 + 3 - 5 = 0` 点、`5 / 5` 非零槽位
 - **传统顺序**：1. `支配` `tradition_domination` → 2. `商业` `tradition_mercantile` → 3. `克隆` `tradition_cloning` → 4. `治国` `tradition_statecraft` → 5. `和谐` `tradition_harmony` → 6. `探索` `tradition_discovery` → 7. `至高` `tradition_supremacy`
@@ -204,7 +204,7 @@ AP 3 **坚定点出 `合成时代` 进 `模组`**（绝不选 `虚拟` 死循环
 
 ##### 前期（1–25 年）
 
-食尸文化双保底土著星快速转正劳动力，借助 `气象开发`（`civic_astrometeorology_megacorp`）收割星际风暴物理科研（若偏爱纯粹生态产值流，开局也可用 `地质工程公司` `civic_environmental_architects_megacorp` 替代）；`契约资产` + `支配` 稳定奴隶贸易产率并加速铺设分部。
+[食尸文化](<#食尸文化>)双保底土著星快速转正劳动力，借助 `气象开发`（`civic_astrometeorology_megacorp`）收割星际风暴物理科研（若偏爱纯粹生态产值流，开局也可用 `地质工程公司` `civic_environmental_architects_megacorp` 替代）；`契约资产` + `支配` 稳定奴隶贸易产率并加速铺设分部。
 
 ##### 中期（25–75 年）
 
@@ -212,11 +212,11 @@ AP 3 进 `基因重塑 → 克隆` 转 **`复制协会制`（`auth_bio_corporate
 
 ##### 后期（75 年后）
 
-研究 `tech_galactic_administration` 后第 3 槽补入 `超宇企业`（`civic_corporate_ascensionists`，飞升效果 `+25%` / 费 `-10%`），配合理想城把少量高奴隶密度核心球拉至 `-90%` 行星飞升费用封顶，AP 4 开启 `宇宙创生`（若走守序对抗路线亦可改选《星河卫士》）。
+研究 `tech_galactic_administration` 后第 3 槽补入 `超宇企业`（`civic_corporate_ascensionists`，飞升效果 `+25%` / 费 `-10%`），配合理想城把少量高奴隶密度核心球拉至 `-90%` 行星飞升费用封顶，AP 4 开启 `宇宙创生`（若走守序对抗路线亦可改选《[星河卫士](<#星河卫士>)》）。
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 `Megacorp`、《死灵族》、《生物创世纪》、`Cosmic Storms`。
+- **适用前提**：需 `Megacorp`、《[死灵族](<#死灵族>)》、《[生物创世纪](<#生物创世纪>)》、`Cosmic Storms`。
 - **核心短板与避坑**：切勿拥抱 `纯粹威权主义`（`ethic_absolute_authoritarian`，会立刻破坏 `auth_corporate` 政体）；记住 `克隆` 局势已对齐 `1000` 进度/`base = 5`，无需担心基因飞升拖节奏。
 
 ##### 同定位竞品横向对比
@@ -234,7 +234,7 @@ AP 3 进 `基因重塑 → 克隆` 转 **`复制协会制`（`auth_bio_corporate
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`包容并蓄` `origin_great_mosaic`（开局 3 国策槽）
 - **政体与思潮**：`企业政府` `auth_corporate`（非游牧，`is_nomadic = no`）→ 克隆进阶政体 `复制协会制` `auth_bio_corporate_cloning` ＋ `极端平等主义` `ethic_fanatic_egalitarian`（`2` 点）+ `亲外主义` `ethic_xenophile`（`1` 点）｜ 意识形态：`平等主义` `egalitarian` → 信条：`自由通行` `tenet_free_passage` + `共同参与` `tenet_participation` + `侧翼优先` `tenet_laterality`
-- **国策**：开局 3 槽：`劳工合作社` `civic_worker_coop`、`自由商人` `civic_free_traders`、`公共关系专家` `civic_public_relations_specialists`；第 4 槽补位（研究 `tech_galactic_administration`《星系管理》同步解锁第 5 内阁席位）：`巧手公司` `civic_corporate_crafters`
+- **国策**：开局 3 槽：`劳工合作社` `civic_worker_coop`、`自由商人` `civic_free_traders`、`公共关系专家` `civic_public_relations_specialists`；第 4 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同步解锁第 5 内阁席位）：`巧手公司` `civic_corporate_crafters`
 - **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`聪慧` `trait_intelligent`（`+2`）、`节俭` `trait_thrifty`（`+2`）、`传统` `trait_traditional`（`+1`）、`桀骜不驯` `trait_unruly`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `商业` `tradition_mercantile` → 2. `治国` `tradition_statecraft` → 3. `克隆` `tradition_cloning` → 4. `外交` `tradition_diplomacy` → 5. `和谐` `tradition_harmony` → 6. `繁荣` `tradition_prosperity` → 7. `至高` `tradition_supremacy`
 - **飞升路线与天赋**：基因飞升（克隆）＋ 银河野望路线：`force_of_will_path`；AP 1–8：1. `万众一心` `ap_one_vision` → 2. `寰宇贸易` `ap_universal_transactions` → 3. `基因重塑` `ap_engineered_evolution` → 4. `意志之力` `ap_force_of_will` → 5. `理想城计划` `ap_arcology_project` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `共同命运` `ap_shared_destiny`
@@ -245,7 +245,7 @@ AP 3 进 `基因重塑 → 克隆` 转 **`复制协会制`（`auth_bio_corporate
 
 ##### 中期（25–75 年）
 
-`克隆` 传统转为 `复制协会制` 消除 `+50%` 殖民地规模惩罚；配合 `灵活股东计划` 进一步强化 `员工所有制` 的 `+5%` 幸福与 `+5%` 劳动力，将盈余矿物投入锻造与科研理想城。
+`克隆` 传统转为 `复制协会制` 消除 `+50%` 殖民地规模惩罚；配合 `灵活股东计划` 进一步强化 `员工所有制` 的 `+5%` 幸福与 `+5%` 劳动力，将盈余矿物投入锻造与[科研理想城](<#科研理想城>)。
 
 ##### 后期（75 年后）
 
@@ -253,10 +253,10 @@ AP 4 点出 `意志之力` 后**停在 Lv4（`menp_force_of_will_codification`�
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 `Megacorp`、`意志之力`、《生物创世纪》、《纵横捭阖》。
+- **适用前提**：需 `Megacorp`、`意志之力`、《[生物创世纪](<#生物创世纪>)》、《[纵横捭阖](<#纵横捭阖>)》。
 - **4.6.1 绝对思潮红线（关键红线）**：`auth_corporate` 禁用 `ethic_absolute_egalitarian`，点完 `ap_force_of_will` 后**严禁**走特殊项目转纯粹平等主义，否则企业政体立刻崩溃。
-- **`4.6.2 前瞻预览` 前瞻**：官方开发日志 #442 预告 《拓展辩证法》（4.6.2 前瞻未实装） 将解除《劳工合作社》政体锁。
-- **消费品消耗大**：`员工所有制` 全员消耗高额消费品，4 槽尽早补 `巧手公司` 或拉高民用工业比例。
+- **`4.6.2 前瞻预览` 前瞻**：官方开发日志 #442 预告 《[拓展辩证法](<#拓展辩证法>)》（4.6.2 前瞻未实装） 将解除《[劳工合作社](<#劳工合作社>)》政体锁。
+- **消费品消耗大**：`员工所有制` 全员消耗高额消费品，4 槽尽早补 `巧手公司` 或拉高[民用工业](<#民用工业>)比例。
 
 ##### 同定位竞品横向对比
 
@@ -268,19 +268,19 @@ AP 4 点出 `意志之力` 后**停在 Lv4（`menp_force_of_will_codification`�
 
 ##### 构筑卡片
 
-- **流派定位**：4 国策全联动《灵性修炼》，叠满 `+300%` 祭司贸易与 `+0.75` 祭司物理的宗教巨企
+- **流派定位**：4 国策全联动《[灵性修炼](<#灵性修炼>)》，叠满 `+300%` 祭司贸易与 `+0.75` 祭司物理的宗教巨企
 - **核心评级**：S- 级（T0 宗教贸易流）
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`包容并蓄` `origin_great_mosaic`（开局 3 国策槽直出核心联动）
 - **政体与思潮**：`企业政府` `auth_corporate`（非游牧，`is_nomadic = no`）→ 克隆进阶政体 `复制协会制` `auth_bio_corporate_cloning` ＋ `极端唯心主义` `ethic_fanatic_spiritualist`（`2` 点）+ `威权主义` `ethic_authoritarian`（`1` 点）｜ 意识形态：`唯心主义` `spiritualist` → 信条：`维度主义` `tenet_dimensionalism` + `神圣谏言` `tenet_sacred_counsel` + `欢庆典礼` `tenet_jubilation`
-- **国策**：开局 3 槽：`神圣解决方案` `civic_path_of_the_self_corporate`、`百姓福音` `civic_gospel_of_the_masses`、`维度企业` `civic_corporate_dimensional_worship`；第 4 槽补位（研究 `tech_galactic_administration`《星系管理》同步解锁第 5 内阁席位）：`超宇企业` `civic_corporate_ascensionists`
+- **国策**：开局 3 槽：`神圣解决方案` `civic_path_of_the_self_corporate`、`百姓福音` `civic_gospel_of_the_masses`、`维度企业` `civic_corporate_dimensional_worship`；第 4 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》同步解锁第 5 内阁席位）：`超宇企业` `civic_corporate_ascensionists`
 - **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`聪慧` `trait_intelligent`（`+2`）、`节俭` `trait_thrifty`（`+2`）、`传统` `trait_traditional`（`+1`）、`桀骜不驯` `trait_unruly`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `治国` `tradition_statecraft` → 2. `商业` `tradition_mercantile` → 3. `克隆` `tradition_cloning` → 4. `和谐` `tradition_harmony` → 5. `探索` `tradition_discovery` → 6. `繁荣` `tradition_prosperity` → 7. `至高` `tradition_supremacy`
 - **飞升路线与天赋**：基因飞升（克隆）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `万众一心` `ap_one_vision` → 2. `祝圣星球` `ap_consecrated_worlds` → 3. `基因重塑` `ap_engineered_evolution` → 4. `宇宙创生` `ap_cosmogenesis` → 5. `理想城计划` `ap_arcology_project` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `寰宇贸易` `ap_universal_transactions`
 
 ##### 前期（1–25 年）
 
-利用 `包容并蓄` 3 国策起手立刻激活 `灵性修炼`（`v4.6.1` 赋予 `civic_path_of_the_self_corporate` `+60` 丝缕编织者契合度）并对核心殖民地挂行星《冥想》决议（初期可短开 `神经钉定` 方案 `+4/月` 进度抢早抽满 `百姓福音` 3 层 `+300%` 祭司贸易与 `维度企业` 3 层 `+0.75` 祭司物理；`4.6.2 前瞻预览` 拟调整神经方针 `-25%` 科研惩罚），AP 2 点 `祝圣星球`（`ap_consecrated_worlds`，3 圣地固定 `+40%` 凝聚力 / `+20%` 舒适度）锁稳高凝聚力。
+利用 `包容并蓄` 3 国策起手立刻激活 `灵性修炼`（`v4.6.1` 赋予 `civic_path_of_the_self_corporate` `+60` 丝缕编织者契合度）并对核心殖民地挂行星《[冥想](<#冥想>)》决议（初期可短开 `神经钉定` 方案 `+4/月` 进度抢早抽满 `百姓福音` 3 层 `+300%` 祭司贸易与 `维度企业` 3 层 `+0.75` 祭司物理；`4.6.2 前瞻预览` 拟调整神经方针 `-25%` 科研惩罚），AP 2 点 `祝圣星球`（`ap_consecrated_worlds`，3 圣地固定 `+40%` 凝聚力 / `+20%` 舒适度）锁稳高凝聚力。
 
 ##### 中期（25–75 年）
 
@@ -292,14 +292,14 @@ AP 4 点出 `意志之力` 后**停在 Lv4（`menp_force_of_will_codification`�
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 `意志之力`、`Megacorp`、《生物创世纪》、《星界位面》（若走灵能分支需 《虚境之影》）。
+- **适用前提**：需 `意志之力`、`Megacorp`、《[生物创世纪](<#生物创世纪>)》、《[星界位面](<#星界位面>)》（若走灵能分支需 《[虚境之影](<#虚境之影>)》）。
 - **核心短板与避坑**：
   - **绝对清零红线**：一旦脱离极端或绝对唯心，触发 `forceofwill.201` 瞬间清空全部 11 项冥想永久修正；同时 `神圣解决方案` 恒定 `-1` 科研备选。
-  - **威权与 `意志之力` 禁令**：`v4.6.1` 现行正式服 **仍严禁威权思潮配 `ap_force_of_will`**，若欲兼选《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》须先将副思潮换为亲外或平等。
+  - **威权与 `意志之力` 禁令**：`v4.6.1` 现行正式服 **仍严禁威权思潮配 `ap_force_of_will`**，若欲兼选《[意志之力](<#意志之力>)》须先将副思潮换为亲外或平等。
 
 ##### 同定位竞品横向对比
 
-对比 `义体信条超级牧师流`（`origin_cybernetic_creed`，详见 `builds/02_unity_ascension_rush.md`）：MC-3 凭借 `包容并蓄` 多开 2 个联动国策，中后期单体祭司 `+300%` 贸易与行星飞升上限远超义体信条；而义体信条胜在 8–12 年极速飞升且无 `-1` 科研备选惩罚。
+对比 `义体信条超级牧师流`（`origin_cybernetic_creed`，详见 `builds/02_unity_ascension_rush.md`）：MC-3 凭借 `包容并蓄` 多开 2 个联动国策，中后期单体祭司 `+300%` 贸易与行星飞升上限远超[义体信条](<#义体信条>)；而义体信条胜在 8–12 年极速飞升且无 `-1` 科研备选惩罚。
 
 ---
 
@@ -307,9 +307,9 @@ AP 4 点出 `意志之力` 后**停在 Lv4（`menp_force_of_will_codification`�
 
 #### 3.1 格式塔 4.6 跨系统硬规则概述
 
-1. **自主意识形态与禁区**：格式塔首次接触带意识形态帝国后通过 `forceofwill.1200`（`2000` 社会学）自建本能/指令；`噬杀蜂群` 禁选和平/亲外，`失控机仆` 禁选排外，`失落造主` 恢复失落指令前禁止自建。**格式塔因无 `is_fanatic = yes`，严禁点选 `ap_force_of_will`**。
+1. **自主意识形态与禁区**：格式塔[首次接触](<#首次接触>)带意识形态帝国后通过 `forceofwill.1200`（`2000` 社会学）自建本能/指令；`噬杀蜂群` 禁选和平/亲外，`失控机仆` 禁选排外，`失落造主` 恢复失落指令前禁止自建。**格式塔因无 `is_fanatic = yes`，严禁点选 `ap_force_of_will`**。
 2. **国策槽 vs 内阁席位**：`tech_galactic_administration` 为格式塔解锁第 3（或包容第 4）国策槽，但第 5 内阁席位硬写 **`is_gestalt = no`**，格式塔固定为统治者 + 4 个节点。
-3. **`ap_one_vision` 格式塔重做**： 确认蜂巢切换名为《唯一意志》（`ap_one_vision_hive`）、机械切换名为《万律归一》（`ap_one_vision_machine`），提供 `+10%` 凝聚力、**`-10%` 行星飞升成本**与 **`-10` 偏离度**（需 `意志之力`）。
+3. **`ap_one_vision` 格式塔重做**： 确认蜂巢切换名为《[唯一意志](<#唯一意志>)》（`ap_one_vision_hive`）、机械切换名为《[万律归一](<#万律归一>)》（`ap_one_vision_machine`），提供 `+10%` 凝聚力、**`-10%` 行星飞升成本**与 **`-10` 偏离度**（需 `意志之力`）。
 4. **机械/蜂巢特质禁区**：机械智能禁选 `trait_machine_unit` 体系外的常规生物/个体机械特质如 `trait_robot_loyalty_circuits`、`trait_robot_domestic_protocols` 等；蜂巢禁选 `天性反常`（`trait_deviants`）。
 
 ---
@@ -318,37 +318,37 @@ AP 4 点出 `意志之力` 后**停在 Lv4（`menp_force_of_will_codification`�
 
 ##### 构筑卡片
 
-- **流派定位**：精铺科研 / 凝聚力 / 合金全能天花板（兼顾 25x 天灾与《宇宙创生》）
+- **流派定位**：精铺科研 / 凝聚力 / 合金全能天花板（兼顾 25x 天灾与《[宇宙创生](<#宇宙创生>)》）
 - **核心评级**：S 级（T0 精铺天花板）
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`包容并蓄` `origin_great_mosaic`（格式塔享无条件 `+1` 国策槽且无思潮派系负作用）
 - **政体与思潮**：`机械智能` `auth_machine_intelligence`（非游牧，`is_nomadic = no`）＋ `格式塔意识` `ethic_gestalt_consciousness`（`3` 点）｜ `forceofwill.1210` 自建指令：`唯物主义` `materialist` → 信条：`开源思想` `tenet_open_sourcing` + `技术协同` `tenet_techno_synergy` + `理性思辨` `tenet_rationality`
-- **国策**：开局 3 槽：`失控机仆` `civic_machine_servitor`、`监护矩阵` `civic_machine_sovereign_guardianship`、`升格假设` `civic_machine_ascensionists`；第 4 槽补位（研究 `tech_galactic_administration`《星系管理》解锁，格式塔无第 5 内阁席位）：`空中下载升级` `civic_machine_ota_updates`
+- **国策**：开局 3 槽：`失控机仆` `civic_machine_servitor`、`监护矩阵` `civic_machine_sovereign_guardianship`、`升格假设` `civic_machine_ascensionists`；第 4 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》解锁，格式塔无第 5 内阁席位）：`空中下载升级` `civic_machine_ota_updates`
 - **种族与特质**：原型 `MACHINE`，大类 `MACHINE`（机械），非生物船（`country_uses_bio_ships = no`）；开局特质：`机械` `trait_machine_unit`（`0` 点，不占非零槽位）、`逻辑引擎` `trait_robot_logic_engines`（`+2`）、`量产` `trait_robot_mass_produced`（`+1`）、`匮乏子例程` `trait_robot_scarcity_algorithms`（`-1`）、`笨重` `trait_robot_bulky`（`-1`）。核算：`1 + 2 - 3 = 0` 点，非零费槽位 `4 / 5`
-- **活体陈设配置（原型`生物`，大类`人型生物`）**：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`快速繁殖` `trait_rapid_breeders`（`+2`）、`合群` `trait_communal`（`+1`）、`节约` `trait_conservational`（`+1`）、`纤弱` `trait_weak`（`-1`）、`好斗` `trait_quarrelsome`（`-1`），核算 `2 + 2 - 4 = 0` 点、`5 / 5` 非零槽位
+- **[活体陈设](<#活体陈设>)配置（原型`生物`，大类`人型生物`）**：`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`快速繁殖` `trait_rapid_breeders`（`+2`）、`合群` `trait_communal`（`+1`）、`节约` `trait_conservational`（`+1`）、`纤弱` `trait_weak`（`-1`）、`好斗` `trait_quarrelsome`（`-1`），核算 `2 + 2 - 4 = 0` 点、`5 / 5` 非零槽位
 - **传统顺序**：1. `同调` `tradition_synchronicity` → 2. `治国` `tradition_statecraft` → 3. `繁荣` `tradition_prosperity` → 4. `虚拟` `tradition_virtuality` → 5. `探索` `tradition_discovery` → 6. `至高` `tradition_supremacy` → 7. `后勤` `tradition_logistics`
-- **飞升路线与天赋**：机械飞升（虚拟）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `万众一心` `ap_one_vision`（机械切换名《万律归一》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `合成时代` `ap_synthetic_age` → 4. `理想城计划` `ap_arcology_project` → 5. `宇宙创生` `ap_cosmogenesis` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `卓越学术` `ap_transcendent_learning`
+- **飞升路线与天赋**：机械飞升（虚拟）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `万众一心` `ap_one_vision`（机械切换名《[万律归一](<#万律归一>)》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `合成时代` `ap_synthetic_age` → 4. `理想城计划` `ap_arcology_project` → 5. `宇宙创生` `ap_cosmogenesis` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `卓越学术` `ap_transcendent_learning`
 
 ##### 前期（1–25 年）
 
-严格控在 4–6 颗大格数宜居球（`tr_virtuality_1` 实装为 `+75%` 劳动力效率、每多 1 殖民地 `-10%`）；前 20 年也可用 `快速复制者`（`civic_machine_replication`）替代 `升格假设` 过渡，待准备拉行星飞升前再改革换回 `升格假设`。首遇 AI 建 `唯物主义` 唯物指令拿 `开源思想` 让维护子个体产贸易与三系科研。
+严格控在 4–6 颗大格数宜居球（`tr_virtuality_1` 实装为 `+75%` 劳动力效率、每多 1 殖民地 `-10%`）；前 20 年也可用 `快速复制者`（`civic_machine_replication`）替代 `升格假设` 过渡，待准备拉行星飞升前再改革换回 `升格假设`。首遇 AI 建 `唯物主义` 唯物指令拿 `开源思想` 让[维护子个体](<#维护子个体>)产贸易与三系科研。
 
 ##### 中期（25–75 年）
 
-AP 3 进 `虚拟` 瞬间填满全岗（`num_free_virtual_jobs` 已正确扣除 `bio_trophy`，零刷死人口漏洞），并将主物种的 `量产` 改造为 `宣传机器`（`trait_robot_propaganda_machines`，`+1`）。AP 4 将核心球全转 `理想城`（`+20%` 产出 + `100%` 陈设品宜居 + `zone_unity_bio_trophy_arcology` 每百陈设品加 `+1%` 复合子个体效率），借《万律归一》＋ `升格假设` ＋ `同调` 拉满 Lv10 行星飞升；第 4 国策槽也可视需求改用 `超负荷工厂`（`civic_machine_factory_overclock`）。若计划走多球扩张，可改走 `模组`（`tradition_modularity`）并舍弃 `监护矩阵`。
+AP 3 进 `虚拟` 瞬间填满全岗（`num_free_virtual_jobs` 已正确扣除 `bio_trophy`，零刷死人口漏洞），并将主物种的 `量产` 改造为 `宣传机器`（`trait_robot_propaganda_machines`，`+1`）。AP 4 将核心球全转 `理想城`（`+20%` 产出 + `100%` 陈设品宜居 + `zone_unity_bio_trophy_arcology` 每百陈设品加 `+1%` 复合子个体效率），借《[万律归一](<#万律归一>)》＋ `升格假设` ＋ `同调` 拉满 Lv10 行星飞升；第 4 国策槽也可视需求改用 `超负荷工厂`（`civic_machine_factory_overclock`）。若计划走多球扩张，可改走 `模组`（`tradition_modularity`）并舍弃 `监护矩阵`。
 
 ##### 后期（75 年后）
 
-AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_crisis_battlecruiser`）与 `悖论泰坦舰`（`cosmo_crisis_titan`），注意**绝不可把活体陈设迁入突触凝练机**——`bio_trophy` 岗位在 `pc_cosmogenesis_world` 上被禁用，且脚本允许将迁入的有机人口直接当成 `neural_chip` 净化烧毁，血亏理想城复合子个体效率！若走守序对抗路线，AP 5 亦可改选 `星河卫士` 配合环世界。
+AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_crisis_battlecruiser`）与 `悖论泰坦舰`（`cosmo_crisis_titan`），注意**绝不可把活体陈设迁入[突触凝练机](<#突触凝练机>)**——`bio_trophy` 岗位在 `pc_cosmogenesis_world` 上被禁用，且脚本允许将迁入的有机人口直接当成 `neural_chip` 净化烧毁，血亏理想城复合子个体效率！若走守序对抗路线，AP 5 亦可改选 `星河卫士` 配合环世界。
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 `意志之力`、`The Machine Age`、`Megacorp`、《智械黎明》。
+- **适用前提**：需 `意志之力`、`The Machine Age`、`Megacorp`、《[智械黎明](<#智械黎明>)》。
 - **核心短板与避坑**：**切勿点 `机械世界` 改造机仆首都**（`pc_machine` 对有机物种 `0%` 宜居度，其中 `pop_environment_tolerance = 0.0` 位于第 **`793`** 行）；虚拟线严格禁超 6 球，否则产出逆衰减。
 
 ##### 同定位竞品横向对比
 
-对比 **构筑 G2（《资源统合》机械世界速冲）**：G1 在 **4–6 球精铺的 30–65 年中期爆发力** 与理想城 `bio_trophy` 乘区上大幅领跑；G2 则在 **15+ 球宽铺滚雪球、零消费品与纯矿电合金经济** 上占优。
+对比 **构筑 G2（《[资源统合](<#资源统合>)》[机械世界](<#机械世界>)速冲）**：G1 在 **4–6 球精铺的 30–65 年中期爆发力** 与理想城 `bio_trophy` 乘区上大幅领跑；G2 则在 **15+ 球宽铺滚雪球、零消费品与纯矿电合金经济** 上占优。
 
 ---
 
@@ -356,15 +356,15 @@ AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_c
 
 ##### 构筑卡片
 
-- **流派定位**：纯机械工业与科研速成宽铺标杆（兼顾 25x 天灾与《星系热症》）
+- **流派定位**：纯机械工业与科研速成宽铺标杆（兼顾 25x 天灾与《[星系热症](<#星系热症>)》）
 - **核心评级**：A+ 级
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`资源统合` `origin_machine`（`v4.6.1` 真实脚本 ID，开局 `pc_machine` 且无保底邻近宜居球）
 - **政体与思潮**：`机械智能` `auth_machine_intelligence`（非游牧，`is_nomadic = no`）＋ `格式塔意识` `ethic_gestalt_consciousness`（`3` 点）｜ `forceofwill.1210` 自建指令：`唯物主义` `materialist` → 信条：`开源思想` `tenet_open_sourcing` + `技术协同` `tenet_techno_synergy` + `理性思辨` `tenet_rationality`
-- **国策**：开局 2 槽：`快速复制者` `civic_machine_replication`、`施工机器人` `civic_machine_builder`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》解锁，格式塔无第 5 内阁席位）：`升格假设` `civic_machine_ascensionists`
+- **国策**：开局 2 槽：`快速复制者` `civic_machine_replication`、`施工机器人` `civic_machine_builder`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》解锁，格式塔无第 5 内阁席位）：`升格假设` `civic_machine_ascensionists`
 - **种族与特质**：原型 `MACHINE`，大类 `MACHINE`（机械），非生物船（`country_uses_bio_ships = no`）；开局特质：`机械` `trait_machine_unit`（`0` 点，不占非零槽位）、`逻辑引擎` `trait_robot_logic_engines`（`+2`）、`量产` `trait_robot_mass_produced`（`+1`）、`匮乏子例程` `trait_robot_scarcity_algorithms`（`-1`）、`笨重` `trait_robot_bulky`（`-1`）。核算：`1 + 2 - 3 = 0` 点，非零费槽位 `4 / 5`
 - **传统顺序**：1. `繁荣` `tradition_prosperity` → 2. `探索` `tradition_discovery` → 3. `治国` `tradition_statecraft` → 4. `模组` `tradition_modularity` → 5. `同调` `tradition_synchronicity` → 6. `至高` `tradition_supremacy` → 7. `普适` `tradition_versatility`
-- **飞升路线与天赋**：机械飞升（模组）＋ 玩家天灾路线：`hyperthermia_path`；AP 1–8：1. `万众一心` `ap_one_vision`（机械切换名《万律归一》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `机械世界` `ap_machine_worlds` → 4. `合成时代` `ap_synthetic_age` → 5. `星系热症` `ap_galactic_hyperthermia` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `星际主权` `ap_interstellar_dominion`
+- **飞升路线与天赋**：机械飞升（模组）＋ 玩家天灾路线：`hyperthermia_path`；AP 1–8：1. `万众一心` `ap_one_vision`（机械切换名《[万律归一](<#万律归一>)》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `机械世界` `ap_machine_worlds` → 4. `合成时代` `ap_synthetic_age` → 5. `星系热症` `ap_galactic_hyperthermia` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `星际主权` `ap_interstellar_dominion`
 
 ##### 前期（1–25 年）
 
@@ -380,12 +380,12 @@ AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_c
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 《智械黎明》、`The Machine Age`、`意志之力`、《地狱物种包》（`星系热症`）。
+- **适用前提**：需 《[智械黎明](<#智械黎明>)》、`The Machine Age`、`意志之力`、《[地狱物种包](<#地狱物种包>)》（`星系热症`）。
 - **核心短板与避坑**：无保底宜居球可能导致极少数贫瘠图前 10 年缺大球；AP 3 先点 `机械世界` 会把 `合成时代` 延至 AP 4，可根据邻邦压力自行对调 AP 3/4 顺序；注意机械禁选 `适应` 传统，故第 7 传统选 `普适`（`tradition_versatility`）。
 
 ##### 同定位竞品横向对比
 
-对比 `虚境铸就`（`origin_shroud_forged`，详见 `builds/01_tech_rush.md` / `builds/03_conquest_and_crisis.md`）：`虚境铸就` 靠左线事件上限更高，但需精细压泽珞赤字；《资源统合》零事件风险、零食物零消费品，是容错率最高的纯机械铺球构筑。
+对比 `虚境铸就`（`origin_shroud_forged`，详见 `builds/01_tech_rush.md` / `builds/03_conquest_and_crisis.md`）：`虚境铸就` 靠左线事件上限更高，但需精细压泽珞赤字；《[资源统合](<#资源统合>)》零事件风险、零食物零消费品，是容错率最高的纯机械铺球构筑。
 
 ---
 
@@ -393,15 +393,15 @@ AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_c
 
 ##### 构筑卡片
 
-- **流派定位**：高阶永生内阁 + 科研反哺一产乘算 + 附庸扩张流（兼顾 25x 天灾与《宇宙创生》）
+- **流派定位**：高阶永生内阁 + 科研反哺一产乘算 + 附庸扩张流（兼顾 25x 天灾与《[宇宙创生](<#宇宙创生>)》）
 - **核心评级**：A+ 级
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`始祖蜂巢` `origin_progenitor_hive`（禁用 `荒野蜂群` `civic_hive_beastmasters`）
 - **政体与思潮**：`蜂巢思维` `auth_hive_mind`（非游牧，`is_nomadic = no`）＋ `格式塔意识` `ethic_gestalt_consciousness`（`3` 点）｜ `forceofwill.1210` 自建指令：`唯物主义` `materialist` → 信条：`技术协同` `tenet_techno_synergy` + `理性思辨` `tenet_rationality` + `开源思想` `tenet_open_sourcing`
-- **国策**：开局 2 槽：`一心多用` `civic_hive_divided_attention`、`天然神经网络` `civic_hive_natural_neural_network`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》解锁，格式塔无第 5 内阁席位）：`集中知识` `civic_hive_pooled_knowledge`
+- **国策**：开局 2 槽：`一心多用` `civic_hive_divided_attention`、`天然神经网络` `civic_hive_natural_neural_network`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》解锁，格式塔无第 5 内阁席位）：`集中知识` `civic_hive_pooled_knowledge`
 - **种族与特质**：原型 `BIOLOGICAL`，大类 `HUM`（人型生物），非生物船（`country_uses_bio_ships = no`）；开局特质：`蜂巢思维` `trait_hive_mind`（`0` 点，不占非零槽位）、`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`聪慧` `trait_intelligent`（`+2`）、`天生工程学家` `trait_natural_engineers`（`+1`）、`快速繁殖` `trait_rapid_breeders`（`+2`）、`桀骜不驯` `trait_unruly`（`-2`）、`孤僻` `trait_solitary`（`-1`）。核算：`2 + 3 - 5 = 0` 点，非零费槽位 `5 / 5`
 - **传统顺序**：1. `治国` `tradition_statecraft` → 2. `探索` `tradition_discovery` → 3. `克隆` `tradition_cloning` → 4. `繁荣` `tradition_prosperity` → 5. `至高` `tradition_supremacy` → 6. `适应` `tradition_adaptability` → 7. `外交` `tradition_diplomacy`
-- **飞升路线与天赋**：基因飞升（克隆）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `万众一心` `ap_one_vision`（蜂巢切换名《唯一意志》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `基因重塑` `ap_engineered_evolution` → 4. `宇宙创生` `ap_cosmogenesis` → 5. `蜂巢星球` `ap_hive_worlds` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `共同命运` `ap_shared_destiny`
+- **飞升路线与天赋**：基因飞升（克隆）＋ 天灾/野望路线：`cosmogenesis_path`；AP 1–8：1. `万众一心` `ap_one_vision`（蜂巢切换名《[唯一意志](<#唯一意志>)》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `基因重塑` `ap_engineered_evolution` → 4. `宇宙创生` `ap_cosmogenesis` → 5. `蜂巢星球` `ap_hive_worlds` → 6. `建筑大师` `ap_master_builders` → 7. `星河奇迹` `ap_galactic_wonders` → 8. `共同命运` `ap_shared_destiny`
 
 ##### 前期（1–25 年）
 
@@ -409,7 +409,7 @@ AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_c
 
 ##### 中期（25–75 年）
 
-自建唯物本能激活 `技术协同`，定居蜂巢每 `100` 名脑力子个体（`brain_drone_*`，含在 `count_calculator_div_100` 中）为矿工子个体加 `+0.5%/1.0%/1.5%` 效率；可释放附庸并在附庸首都建 `子嗣巢穴` 地产收税。若偏爱灵能《泽珞发射器》舰队，第 3 传统与 AP 3 也可切换 `灵能`（`tradition_psionics_shroud`）+ `心胜于物`（`ap_mind_over_matter`）。
+自建唯物本能激活 `技术协同`，定居蜂巢每 `100` 名脑力子个体（`brain_drone_*`，含在 `count_calculator_div_100` 中）为矿工子个体加 `+0.5%/1.0%/1.5%` 效率；可释放附庸并在附庸首都建 `子嗣巢穴` 地产收税。若偏爱灵能《[泽珞发射器](<#泽珞发射器>)》舰队，第 3 传统与 AP 3 也可切换 `灵能`（`tradition_psionics_shroud`）+ `心胜于物`（`ap_mind_over_matter`）。
 
 ##### 后期（75 年后）
 
@@ -417,7 +417,7 @@ AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_c
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 《四海皆臣》、《生物创世纪》、`意志之力`。
+- **适用前提**：需 《[四海皆臣](<#四海皆臣>)》、《[生物创世纪](<#生物创世纪>)》、`意志之力`。
 - **核心短板与避坑**：战斗中最忌子嗣舰被集火击沉导致全队 `-50%` 航速/闪避/射速/命中瞬间崩盘；`neural_chip` 与 `技术协同` 不联动，勿拆空传统研究星。
 
 ##### 同定位竞品横向对比
@@ -435,10 +435,10 @@ AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_c
 - **适用版本**：`Corona Borealis v4.6.1`
 - **起源**：`生体荒野` `origin_wilderness`（711–741 行强制生物舰外观、禁用 13 项蜂巢国策、禁火山母星与游牧体制）
 - **政体与思潮**：`蜂巢思维` `auth_hive_mind`（显示为 `共生智能` `auth_mutualistic_intelligence`，非游牧 `is_nomadic = no`）＋ `格式塔意识` `ethic_gestalt_consciousness`（`3` 点）｜ `forceofwill.1210` 自建指令：`唯物主义` `materialist` → 信条：`开源思想` `tenet_open_sourcing` + `技术协同` `tenet_techno_synergy` + `理性思辨` `tenet_rationality`
-- **国策**：开局 2 槽：`噬杀蜂群` `civic_hive_devouring_swarm`、`共用基因` `civic_hive_shared_genetics`；第 3 槽补位（研究 `tech_galactic_administration`《星系管理》解锁，格式塔无第 5 内阁席位）：`一心多用` `civic_hive_divided_attention`
-- **种族与特质**：原型 `BIOLOGICAL`，大类 `PLANT`（植物类），生物船（`country_uses_bio_ships = yes`）；开局特质：`荒野` `trait_wilderness`（`0` 点，不占非零槽位）、`蜂巢思维` `trait_hive_mind`（`0` 点）、`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`聪慧` `trait_intelligent`（`+2`）、`天生社会学家` `trait_natural_sociologists`（`+1`）、`合群` `trait_communal`（`+1`）、`桀骜不驯` `trait_unruly`（`-2`）。核算：`2 + 2 - 4 = 0` 点，非零费槽位 `4 / 5`
+- **国策**：开局 2 槽：`噬杀蜂群` `civic_hive_devouring_swarm`、`共用基因` `civic_hive_shared_genetics`；第 3 槽补位（研究 `tech_galactic_administration`《[星系管理](<#星系管理>)》解锁，格式塔无第 5 内阁席位）：`一心多用` `civic_hive_divided_attention`
+- **种族与特质**：原型 `BIOLOGICAL`，大类 `PLANT`（[植物类](<#植物类>)），生物船（`country_uses_bio_ships = yes`）；开局特质：`荒野` `trait_wilderness`（`0` 点，不占非零槽位）、`蜂巢思维` `trait_hive_mind`（`0` 点）、`陆地星球偏好` `trait_pc_continental_preference`（`0` 点）、`聪慧` `trait_intelligent`（`+2`）、`天生社会学家` `trait_natural_sociologists`（`+1`）、`合群` `trait_communal`（`+1`）、`桀骜不驯` `trait_unruly`（`-2`）。核算：`2 + 2 - 4 = 0` 点，非零费槽位 `4 / 5`
 - **传统顺序**：1. `扩张` `tradition_expansion` → 2. `繁荣` `tradition_prosperity` → 3. `探索` `tradition_discovery` → 4. `纯净` `tradition_purity` → 5. `至高` `tradition_supremacy` → 6. `适应` `tradition_adaptability` → 7. `同调` `tradition_synchronicity`
-- **飞升路线与天赋**：基因飞升（纯净）＋ 玩家天灾路线：`behemoth_path`；AP 1–8：1. `万众一心` `ap_one_vision`（蜂巢切换名《唯一意志》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `基因重塑` `ap_engineered_evolution`（荒野局内切换显示形态为荒野版《基因重塑》）→ 4. `巨兽之怒` `ap_behemoths` → 5. `高效行政` `ap_executive_vigor` → 6. `排毒` `ap_detox` → 7. `星际主权` `ap_interstellar_dominion` → 8. `卓越学术` `ap_transcendent_learning`
+- **飞升路线与天赋**：基因飞升（纯净）＋ 玩家天灾路线：`behemoth_path`；AP 1–8：1. `万众一心` `ap_one_vision`（蜂巢切换名《[唯一意志](<#唯一意志>)》）→ 2. `科技至上` `ap_technological_ascendancy` → 3. `基因重塑` `ap_engineered_evolution`（荒野局内切换显示形态为荒野版《[基因重塑](<#基因重塑>)》）→ 4. `巨兽之怒` `ap_behemoths` → 5. `高效行政` `ap_executive_vigor` → 6. `排毒` `ap_detox` → 7. `星际主权` `ap_interstellar_dominion` → 8. `卓越学术` `ap_transcendent_learning`
 
 ##### 前期（1–25 年）
 
@@ -452,11 +452,11 @@ AP 3 走 `纯净`（`tradition_purity`，荒野唯一可选飞升传统树，内
 
 ##### 后期（75 年后）
 
-研究 `tech_galactic_administration` 后第 3 国策槽补入 **`一心多用`（`civic_hive_divided_attention`）** 压减 `-25%` 帝国规模惩罚，搭配 4 阶巨兽与满编生物舰队横扫银河并决战终局天灾。
+研究 `tech_galactic_administration` 后第 3 国策槽补入 **`一心多用`（`civic_hive_divided_attention`）** 压减 `-25%` 帝国规模惩罚，搭配 4 阶巨兽与满编生物舰队横扫银河并决战[终局天灾](<#终局天灾>)。
 
 ##### 适用前提、短板与避坑
 
-- **适用前提**：需 《生物创世纪》、`意志之力`。
+- **适用前提**：需 《[生物创世纪](<#生物创世纪>)》、`意志之力`。
 - **核心短板与避坑**：
   - **`civic_hive_aerospace_adaptation` 第 3 槽不可后补**： 第 **`1080`** 行硬标 `modification = no`，因此第 3 槽**绝不能计划后补 `空天适应`**，必须改用可合法改革补位的 `一心多用`（或 `升格凝想` / `军团之威` 等无 `modification = no` 的兼容国策）。
   - **`trait_wilderness` 机制与官方互斥词条澄清**：`trait_wilderness`的 `modifier` 块（`1765-1774` 行）**仅对 8 类人工/特殊星球施加 `-200%` 宜居度**（`pc_city`/`pc_machine`/`pc_relic`/`pc_hive`/`pc_ringworld_habitable`/`pc_shattered_ring_habitable`/`pc_nanotech`/`pc_habitat`），禁用常规自然增长与殖民船实由 `origin_wilderness` 的 **`uses_biomass` 旗标机制**驱动；其 `opposites`（`1749-1757` 行）对应官方简中为 **`孵化者`（`trait_incubator`）/ `四海为家`（`trait_nomadic`）/ `安土重迁`（`trait_sedentary`）/ `仓内生养`（`trait_vat_grown`）/ `早产`（`trait_nascent_stage`）/ `职业基因组`（`trait_auto_mod_biological`）/ `适应变异`（`trait_adaptive_mutations`）**。
@@ -477,7 +477,7 @@ AP 3 走 `纯净`（`tradition_purity`，荒野唯一可选飞升传统树，内
 1. **准入限制**：仅限 `auth_machine_intelligence`（禁机仆/同化/铁灭/游牧），开局带 `冗余模块`（`trait_redundant_module`）需挖完母星考古移除，终局前禁止自建指令，完成后强制获得 `记忆优化`（`civic_memory_optimization`）。
 2. **`v4.6.1` 实装修复与遗留脚本缺陷核验**：
    - **漏洞 A（已于 `v4.6.1` 修复）**： 的 9 项 `tenet_lost_makers_*` 现已全部补齐 `has_country_flag = lost_maker_directive_reinstated`（由  写入），不再于恢复失落指令前污染抽卡池。
-   - **漏洞 B（`v4.6.1` 仍未修复 — 泽珞与阿达卡利亚科技进度永不触发）**：（`forceofwill.3500`，`:1267-1268`）仍误写为复数 `lost_makers_precursor_zroni` / `adakkaria`（实际旗标为单数 `lost_maker_precursor_*`），导致这两条先驱线应得的 `25% tech_psionic_theory` 进度依然失效。
+   - **漏洞 B（`v4.6.1` 仍未修复 — 泽珞与[阿达卡利亚](<#阿达卡利亚>)科技进度永不触发）**：（`forceofwill.3500`，`:1267-1268`）仍误写为复数 `lost_makers_precursor_zroni` / `adakkaria`（实际旗标为单数 `lost_maker_precursor_*`），导致这两条先驱线应得的 `25% tech_psionic_theory` 进度依然失效。
    - **漏洞 C（`v4.6.1` 仍未修复 — 因内特贸易体先驱卡死终局项目）**：（`forceofwill.3350`）`desc` 块已检查 `completed_inetian_traders_precursor`，但 `option` 触发块仍遗漏该旗标；若玩家**先找到因内特贸易体母星再完成第 3 记忆项目**，依然会漏开终局项目 `LOST_MAKERS_RECOVER_LOST_DIRECTIVE`（实战中务必在发现母星前先做完 3 个记忆项目）。
 
 ---

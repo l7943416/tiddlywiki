@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 飞升天赋 / 起源
+entity-category: 飞升天赋
+entity-en: Common Ground
+entity-ids: origin_common_ground, origin_common_ground_npc, ap_shared_destiny
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
+title: 共同命运
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[01.1 · 起源全解析与 S–D 强度梯度]]
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

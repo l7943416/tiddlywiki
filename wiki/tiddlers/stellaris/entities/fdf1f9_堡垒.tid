@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 舰船与星基 / 星球建筑 / 恒星基地等级
+entity-category: 舰船与星基
+entity-en: Fortress
+entity-ids: military_station_large, starbase_marauder, military_station_large_fallen_empire, building_fortress, building_ideological_citadel, starbase_level_marauder
+entity-summary: 此巨型要塞群内置有更大型的兵营以容纳更多的驻守士兵并同时为他们提供训练场所。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/舰船与星基 Stellaris v4.6.1 agent-inbox
+title: 堡垒
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.7 · 全舰船、失落舰、方舟、巨兽与星基完整图鉴（320 船体）]]
+* [[11.2 · 全舰船尺寸原始数值表（共 320 项）]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

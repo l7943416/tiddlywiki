@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Marauder Launcher
+entity-ids: MARAUDER_LAUNCHER, MARAUDER_LAUNCHER_SMALL, MARAUDER_LAUNCHER_MEDIUM, MARAUDER_LAUNCHER_LARGE, MARAUDER_LAUNCHER_EXTRA_LARGE, marauder_launcher
+entity-summary: 基因改造赋予了该投射生物近乎完整的意识，提升了飞行性能和弱点瞄准能力。这种增强带来的道德影响相当复杂。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 掠夺者发射器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

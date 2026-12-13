@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 异常现象 / 考古遗址
+entity-category: 异常现象
+entity-en: Crashed Ship
+entity-ids: crashed_ship_asteroid_category, zevox_digsite
+entity-summary: 某架飞船坠毁在了这颗小行星的表面。飞行器的残骸仍能在撞击坑里找到。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/异常现象 Stellaris v4.6.1 agent-inbox
+title: 坠毁的飞船
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[06.1 · 全 124 处考古遗址名称、分歧与奖励图鉴]]

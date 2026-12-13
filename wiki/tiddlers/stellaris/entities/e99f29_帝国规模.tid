@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 核心机制术语
+entity-en: Empire Size
+entity-ids: EMPIRE_SIZE
+entity-summary: 决定科技、传统与法令成本惩罚的核心机制：v4.6.1 免费阈值 100、绝对下限 50，星球飞升可显著压缩。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
+title: 帝国规模
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[10 · 底层演算法与全数值公式手册]]

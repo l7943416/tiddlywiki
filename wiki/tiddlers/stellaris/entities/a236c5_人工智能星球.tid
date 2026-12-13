@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: AI World
+entity-ids: pc_ai
+entity-summary: 一颗地表覆盖着人造建筑的岩态星球。稀薄的大气主要由工业污染物组成。巨量的能源从整个星球的地表排放出来，但是没有任何有机生命体的反应。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: 人工智能星球
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

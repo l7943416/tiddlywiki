@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 飞升天赋 / 内阁议程 / 局势
+entity-category: 飞升天赋
+entity-en: Biomorphosis
+entity-ids: ap_engineered_evolution, agenda_engineered_evolution, genetic_ascension_situation, genetic_ascension_situation_hive
+entity-summary: 将我们的进化之道完全放任于自然是一种低效且缓慢的做法。为何不在生物进化上一步到位，羽化而登仙呢？
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
+title: 基因重塑
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+* [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

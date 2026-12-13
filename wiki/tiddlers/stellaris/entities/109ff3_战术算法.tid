@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 国民理念 / 物种特质 / 领袖特质
+entity-category: 国民理念
+entity-en: Tactical Algorithms
+entity-ids: civic_machine_tactical_algorithms, leader_trait_tactical_algorithms
+entity-summary: 这位领袖通过直接整合舰船系统来提高战斗效率和修复速率，但能耗成本较高。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
+title: 战术算法
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]

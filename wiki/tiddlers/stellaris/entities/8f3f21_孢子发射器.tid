@@ -1,0 +1,22 @@
+created: 20261213020258000
+entity-all-categories: 科技 / 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 科技
+entity-en: Spore Launcher
+entity-ids: tech_weaver_bio_healing_1, REGULAR_SPORE_LAUNCHER, BIO_HEALING_GUN_1, HEALING_GUN_1, SPORE_LAUNCHER_SMALL, SPORE_LAUNCHER_MEDIUM
+entity-summary: 社会学 · 生物学 · Tier 1
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
+title: 孢子发射器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.3 · 社会学科技全图鉴（全 316 项）与优先级评析]]
+* [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

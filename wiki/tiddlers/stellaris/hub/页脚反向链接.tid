@@ -1,5 +1,5 @@
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 stellaris-kind: template
 stellaris-version: 4.6.1
 tags: 群星模板
@@ -12,9 +12,17 @@ type: text/vnd.tiddlywiki
 
 !!! 反向链接与知识脉络
 
-* ''反向链接（<$count filter="[all[current]backlinks[]!is[system]]"/> 篇条目指向本页）''：<$list filter="[all[current]backlinks[]!is[system]sort[title]]" emptyMessage="暂无"><span class="stellaris-pill"><$link/></span> </$list>
-<$list filter="[all[current]tagging[]!is[system]limit[1]]" variable="hasChildren">
-* ''下级子条目（<$count filter="[all[current]tagging[]!is[system]]"/> 篇）''：<$list filter="[all[current]tagging[]!is[system]]"><span class="stellaris-pill"><$link/></span> </$list>
+<ul>
+<li><strong>分卷与章节反向链接（<$count filter="[all[current]backlinks[]!is[system]!tag[群星词条]]"/> 篇）</strong>：<$list filter="[all[current]backlinks[]!is[system]!tag[群星词条]sort[title]]" emptyMessage="暂无"><span class="stellaris-pill"><$link/></span> </$list></li>
+<$list filter="[all[current]tagging[]!is[system]!tag[群星词条]limit[1]]" variable="hasChildren"><li><strong>下级子条目（<$count filter="[all[current]tagging[]!is[system]!tag[群星词条]]"/> 篇）</strong>：<$list filter="[all[current]tagging[]!is[system]!tag[群星词条]]"><span class="stellaris-pill"><$link/></span> </$list></li></$list>
+</ul>
+<$list filter="[all[current]links[]tag[群星词条]limit[1]] [all[current]backlinks[]tag[群星词条]limit[1]] +[limit[1]]" variable="hasEntities">
+<details class="stellaris-entity-drawer">
+<summary>展开本页双向关联的特有名词词条（正文出链 <$count filter="[all[current]links[]tag[群星词条]]"/> 项｜词条回链 <$count filter="[all[current]backlinks[]tag[群星词条]]"/> 项）</summary>
+<div class="stellaris-entity-drawer-body">
+<$list filter="[all[current]links[]tag[群星词条]] [all[current]backlinks[]tag[群星词条]] +[unique[]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</details>
 </$list>
 
 </div>

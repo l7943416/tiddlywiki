@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 行星地貌
+entity-en: Shroudgate
+entity-ids: d_shroudgate
+entity-summary: 尝试刺穿虚境导致了当地野生动物的袭击。我们暂时封存了这片区域，但只要投入适当资源可以永久封上这个传送门。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星地貌 Stellaris v4.6.1 agent-inbox
+title: 虚境之门
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.7 · 全 70 项行星自然修正效果全表]]

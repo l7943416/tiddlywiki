@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 飞升天赋 / 岗位职业
+entity-category: 飞升天赋
+entity-en: Archaeo-Engineers
+entity-ids: ap_archaeoengineers, archaeoengineers
+entity-summary: 有时候，这些东西安在舰船上可好过放在博物馆里。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
+title: 考古工程师
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

@@ -1,0 +1,22 @@
+created: 20261213020258000
+entity-all-categories: 科技 / 武器与舰载机 / 武器与组件 / 星基模块
+entity-category: 科技
+entity-en: Flak Battery
+entity-ids: tech_flak_batteries_1, FLAK_BATTERY_1, arkship_flak_battery
+entity-summary: 工程学 · 推进力学 · Tier 0
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
+title: 高射炮
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.4 · 工程学科技全图鉴（全 199 项）与优先级评析]]
+* [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

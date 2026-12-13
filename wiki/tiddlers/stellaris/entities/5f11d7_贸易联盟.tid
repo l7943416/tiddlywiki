@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 联邦类型 / 贸易政策 / 政府类型
+entity-category: 联邦类型
+entity-en: Trade League
+entity-ids: gov_trade_league, trade_policy_trade_league, trade_federation
+entity-summary: 该联邦会明确地注重于建设自由市场和促进经济增长。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/联邦类型 Stellaris v4.6.1 agent-inbox
+title: 贸易联盟
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+* [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]
+* [[10 · 底层演算法与全数值公式手册]]

@@ -1,6 +1,6 @@
 caption: 03.1 · 传统全维度解析
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 03_传统与飞升天赋.md
 stellaris-anchor: 03_traditions
 stellaris-kind: chapter
@@ -18,7 +18,7 @@ type: text/markdown
 
 ## Stellaris 4.6 传统全维度机制解析与抓取顺序梯度
 
-> **基准版本**：`Corona Borealis v4.6.1`（`2026-12-01` 发布），覆盖全部 36 个已发布 DLC（含 《生物创世纪》、《虚境之影》、《地狱物种包》、`游牧`、`意志之力`）。文中所有标注为 **`[4.6.2 前瞻预览]`**（官方开发日志 #442）的内容均为后续开发前瞻，**不代表现行 `v4.6.1` 正式服规则**。  
+> **基准版本**：`Corona Borealis v4.6.1`（`2026-12-01` 发布），覆盖全部 36 个已发布 DLC（含 《[生物创世纪](<#生物创世纪>)》、《[虚境之影](<#虚境之影>)》、《[地狱物种包](<#地狱物种包>)》、`游牧`、`意志之力`）。文中所有标注为 **`[4.6.2 前瞻预览]`**（官方开发日志 #442）的内容均为后续开发前瞻，**不代表现行 `v4.6.1` 正式服规则**。  
 
 ---
 
@@ -31,11 +31,11 @@ type: text/markdown
 | 类别 | 数量 | 节点结构与包含范围 | 源码目录 |
 | --- | --- | --- | --- |
 | 常规传统树 | `20` | 每树 `7` 节点（采纳 + 完成 + `5` 分支），合计 `140` 节点；含格式塔专属 `tradition_logistics`、`tradition_synchronicity` 与机械专属 `tradition_versatility` | v4.6.1 实装生效 |
-| 飞升传统树 | `12` | 每树 `7` 节点，合计 `84` 节点；含 《生物创世纪》 三线、`The Machine Age` 三线、《虚境之影》 灵能重做、同化义体及无 DLC 回退树 `tradition_genetics` / `tradition_psionics` | v4.6.1 实装生效 |
-| 占位模板分类（tradition_dummy） | `1` | `potential = { always = no }`，挂载 `10` 个模板节点用于 《生物创世纪》 可变传统的工具提示生成 | v4.6.1 实装生效 |
+| 飞升传统树 | `12` | 每树 `7` 节点，合计 `84` 节点；含 《[生物创世纪](<#生物创世纪>)》 三线、`The Machine Age` 三线、《[虚境之影](<#虚境之影>)》 灵能重做、同化义体及无 DLC 回退树 `tradition_genetics` / `tradition_psionics` | v4.6.1 实装生效 |
+| 占位模板分类（tradition_dummy） | `1` | `potential = { always = no }`，挂载 `10` 个模板节点用于 《[生物创世纪](<#生物创世纪>)》 可变传统的工具提示生成 | v4.6.1 实装生效 |
 | **全量总计** | **`33`** | **`32 × 7 + 10 = 234` 项 `traditions` 定义**（`32` 门可玩树） | **v4.6.1 实装数据** |
 
-- **可玩树互斥与回退逻辑**：12 门飞升树在同一局游戏中按政体与已开启 DLC 过滤——拥有 《生物创世纪》 时开放 `tradition_cloning` / `tradition_mutation` / `tradition_purity`（关闭时回退至 `tradition_genetics`）；拥有 《虚境之影》 时开放 `tradition_psionics_shroud`（关闭时回退至 `tradition_psionics`）；`tradition_cybernetics_assimilator` 仅限《同化斗士》（`civic_machine_assimilator`）。此外 `is_entropy_drinkers_empire = yes`（《饮熵者》/《吸血企业》）共硬性封锁**全部 10 门非灵能飞升传统树**：其中 8 门直接在  内设 `is_entropy_drinkers_empire = no`，而 `tradition_modularity` 与 `tradition_cybernetics_assimilator` 虽未在分类文件复写该行，但其唯一入口天赋 `ap_synthetic_age`与 `ap_organo_machine_interfacing_assimilator`同样硬性要求 `is_entropy_drinkers_empire = no`。
+- **可玩树互斥与回退逻辑**：12 门飞升树在同一局游戏中按政体与已开启 DLC 过滤——拥有 《[生物创世纪](<#生物创世纪>)》 时开放 `tradition_cloning` / `tradition_mutation` / `tradition_purity`（关闭时回退至 `tradition_genetics`）；拥有 《[虚境之影](<#虚境之影>)》 时开放 `tradition_psionics_shroud`（关闭时回退至 `tradition_psionics`）；`tradition_cybernetics_assimilator` 仅限《[同化斗士](<#同化斗士>)》（`civic_machine_assimilator`）。此外 `is_entropy_drinkers_empire = yes`（《[饮熵者](<#饮熵者>)》/《[吸血企业](<#吸血企业>)》）共硬性封锁**全部 10 门非[灵能飞升](<#灵能飞升>)传统树**：其中 8 门直接在  内设 `is_entropy_drinkers_empire = no`，而 `tradition_modularity` 与 `tradition_cybernetics_assimilator` 虽未在分类文件复写该行，但其唯一入口天赋 `ap_synthetic_age`与 `ap_organo_machine_interfacing_assimilator`同样硬性要求 `is_entropy_drinkers_empire = no`。
 
 #### 1.2 传统花费公式、7 槽上限与“4/5 缓点术”评估
 
@@ -50,39 +50,39 @@ type: text/markdown
 | `EMPIRE_SIZE_BASE` / `FLOOR` / `PENALTY` | `100` / `50` / `0.002` | `≤ 100` 规模无传统成本惩罚；超出后每点 `+0.2%` 传统花费（受 `empire_size_penalty_mult` 与传统规模成本修正 tradition_cost_empire_size_mult 影响，如） | v4.6.1 实装生效 |
 | `EMPIRE_SIZE_FROM_*` | 星系 `1` / 区划 `0.5` / 殖民 `20` / 分部 `5` / 人口 `0.005` | `4.6.1` 现行帝国规模构成（即每 `100` 人口仅占 `0.5` 规模，殖民地 `20` 才是前期主胀源） | v4.6.1 实装生效 |
 
-- **“多树同开零惩罚”实战意义**：由于 `TRADITION_COST_MULT_TRADITION_GROUP = 0.00`，开局完全可以先采纳 `tradition_statecraft`（《治国》）点出 `tr_statecraft_constitutional_focus`（`+25%` 议程速度）与 `tr_statecraft_amongst_peers`（议程启动全内阁爆发经验）后，立刻切开 `tradition_prosperity`（《繁荣》）拿建造速度或 `tradition_mercantile`（《商业》）拿贸易政策，无需因“没点满一棵树”而承受额外凝聚力税。
-- **“4/5 缓点术”评估**：将第 1–3 树各停在 4 节点（不点第 5 节点），待前期铺开后连点 3 次完成以省下部分中期规模税，理论仅节省约 `5.5%–14%` 凝聚力，但会**把第 1 飞升天赋（AP）整整推迟 10 次点选**。4.6 版本 `ap_technological_ascendancy` / `ap_wanderlust` / `ap_consecrated_worlds` 收益极高，**严禁为省税推迟第 1 AP 槽**，仅建议在第 2–3 树期间视局势节奏温和取舍。
-- **第 3/4 槽飞升预留红线**：由于 《基因重塑》、《嬗变》与 《突入虚境》局势普遍耗时 `10–22` 年，**若在飞升传统树解锁前填满全部 `7` 个传统槽，将永久失去飞升传统树**！务必在第 3 或第 4 槽起至少保留 `1` 个空传统槽。
+- **“多树同开零惩罚”实战意义**：由于 `TRADITION_COST_MULT_TRADITION_GROUP = 0.00`，开局完全可以先采纳 `tradition_statecraft`（《[治国](<#治国>)》）点出 `tr_statecraft_constitutional_focus`（`+25%` 议程速度）与 `tr_statecraft_amongst_peers`（议程启动全内阁爆发经验）后，立刻切开 `tradition_prosperity`（《[繁荣](<#繁荣>)》）拿建造速度或 `tradition_mercantile`（《[商业](<#商业>)》）拿[贸易政策](<#贸易政策>)，无需因“没点满一棵树”而承受额外凝聚力税。
+- **“4/5 缓点术”评估**：将第 1–3 树各停在 4 节点（不点第 5 节点），待前期铺开后连点 3 次完成以省下部分中期规模税，理论仅节省约 `5.5%–14%` 凝聚力，但会**把第 1 [飞升天赋](<#飞升天赋>)（AP）整整推迟 10 次点选**。4.6 版本 `ap_technological_ascendancy` / `ap_wanderlust` / `ap_consecrated_worlds` 收益极高，**严禁为省税推迟第 1 AP 槽**，仅建议在第 2–3 树期间视局势节奏温和取舍。
+- **第 3/4 槽飞升预留红线**：由于 《[基因重塑](<#基因重塑>)》、《[嬗变](<#嬗变>)》与 《突入[虚境](<#虚境>)》局势普遍耗时 `10–22` 年，**若在飞升传统树解锁前填满全部 `7` 个传统槽，将永久失去飞升传统树**！务必在第 3 或第 4 槽起至少保留 `1` 个空传统槽。
 
 #### 1.3 `4.6.1` 核心变更、全替换梳理与原版脚本异常
 
-1. **`意志之力`（意识形态）联动与《敌意》重做**：
-   - **`tradition_enmity`（《敌意》）全面适配意识形态宿敌**：统计函数 `enmity_rival_count` 累加常规宿敌（`num_rivals`）与（启用 `意志之力` 时）意识形态宿敌（`is_ideology_rival`）。
-   - **`tr_enmity_match`（《势均力敌》）4.6.0–4.6.1 重做与监护者修复**：**已彻底移除旧版“科研所建造加速”**；现行效果为经济劣势 `+10%` 劳工与简单子个体岗位效率（`worker_and_simple_drone_cat_bonus_workforce_mult = 0.10`）、科研劣势 `-15%` 研究员维护费、舰队劣势 `+10%` 造船速度与 `-5%` 造船造价；`4.6.1` 修复了针对意识形态宿敌触发时错误校验星海监护者的缺陷。
-   - **其余常规树 `意志之力` 新增修正**：`tr_harmony_the_greater_good`（`+7.5%` 意识形态派系吸引）、`tr_harmony_utopian_dream` 与 `tr_synchronicity_collective_reasoning`（`+5%` 意识形态投射）、`tr_mercantile_marketplace_of_better_ideas`（巨企 `+5%` 意识形态投射）、`tr_diplomacy_diplomatic_networking`（`-5%` 意识形态抗性）、`tr_diplomacy_finish`（解锁《播种和平》`action_sow_peace`）、`tr_prosperity_interstellar_franchising`（星系[帝国规模](<#10 · 底层演算法与全数值公式手册>) `-15%`）。
+1. **`意志之力`（[意识形态](<#意识形态>)）联动与《[敌意](<#敌意>)》重做**：
+   - **`tradition_enmity`（《[敌意](<#敌意>)》）全面适配意识形态宿敌**：统计函数 `enmity_rival_count` 累加常规宿敌（`num_rivals`）与（启用 `意志之力` 时）意识形态宿敌（`is_ideology_rival`）。
+   - **`tr_enmity_match`（《[势均力敌](<#势均力敌>)》）4.6.0–4.6.1 重做与监护者修复**：**已彻底移除旧版“科研所建造加速”**；现行效果为经济劣势 `+10%` 劳工与简单子个体岗位效率（`worker_and_simple_drone_cat_bonus_workforce_mult = 0.10`）、科研劣势 `-15%` 研究员维护费、舰队劣势 `+10%` 造船速度与 `-5%` 造船造价；`4.6.1` 修复了针对意识形态宿敌触发时错误校验星海监护者的缺陷。
+   - **其余常规树 `意志之力` 新增修正**：`tr_harmony_the_greater_good`（`+7.5%` 意识形态派系吸引）、`tr_harmony_utopian_dream` 与 `tr_synchronicity_collective_reasoning`（`+5%` [意识形态投射](<#意识形态投射>)）、`tr_mercantile_marketplace_of_better_ideas`（巨企 `+5%` 意识形态投射）、`tr_diplomacy_diplomatic_networking`（`-5%` 意识形态抗性）、`tr_diplomacy_finish`（解锁《播种和平》`action_sow_peace`）、`tr_prosperity_interstellar_franchising`（星系[帝国规模](<#帝国规模>) `-15%`）。
 2. **`is_nomadic = yes` 游牧体制全替换（11 门树 + 1 硬禁）**：
-   - **硬禁用**：`tradition_unyielding`（《筑防》）硬性设置 `is_nomadic = no`。
-   - **11 门游牧替换树**：`tradition_adaptability`（完成即解锁方舟《定居》行动，非《可汗的继业者》/神圣之路完成会转定居！）、`tradition_archivism`、`tradition_mercantile`、`tradition_diplomacy`、`tradition_discovery`、`tradition_domestication`、`tradition_enmity`、`tradition_expansion`（游牧唯一替代防御前置以解锁 `ap_eternal_vigilance_nomads`）、`tradition_prosperity`、`tradition_cybernetics`、`tradition_nanotech`。
-3. **死灵起源（`origin_necrophage`）无继承替换与《炼狱》（《地狱物种包》）核查结论**：
+   - **硬禁用**：`tradition_unyielding`（《[筑防](<#筑防>)》）硬性设置 `is_nomadic = no`。
+   - **11 门游牧替换树**：`tradition_adaptability`（完成即解锁方舟《定居》行动，非《[可汗的继业者](<#可汗的继业者>)》/[神圣之路](<#神圣之路>)完成会转定居！）、`tradition_archivism`、`tradition_mercantile`、`tradition_diplomacy`、`tradition_discovery`、`tradition_domestication`、`tradition_enmity`、`tradition_expansion`（游牧唯一替代防御前置以解锁 `ap_eternal_vigilance_nomads`）、`tradition_prosperity`、`tradition_cybernetics`、`tradition_nanotech`。
+3. **死灵起源（`origin_necrophage`）无继承替换与《[炼狱](<#炼狱>)》（《[地狱物种包](<#地狱物种包>)》）核查结论**：
    - `tr_harmony_unity_of_self`与 `tr_synchronicity_unity_of_mind`均**未设 `inherit_effects = yes`**，故会直接替换掉原节点 `+10` 领袖寿命与 `-1` 负面特质，改为尸化外星人口获得 `1.5` 个月凝聚力（下限 `5`、上限 `100`）。
-   - **《地狱物种包》核查**：全量检索 、 与 ，**`v4.6.1` 中不存在任何 《地狱物种包》 专属 tradition_swap**。
+   - **《[地狱物种包](<#地狱物种包>)》核查**：全量检索 、 与 ，**`v4.6.1` 中不存在任何 《[地狱物种包](<#地狱物种包>)》 专属 tradition_swap**。
 4. **`4.6.1` 已核实原版脚本遗留异常与简中历史文本勘误**：
    - **异常 1 — `tr_discovery_faith_in_science`（《娱乐实验室》）环世界/格式塔科研区划缺岗缺陷**： 在环世界物理区划的 `+20%` 岗位加成块内仍写有 `is_nomadic = yes`，导致定居帝国（含格式塔）的环世界物理特化区划在 `4.6.1` 仍吃不到 `+20%` 研究员岗位加成；且  彻底漏写了格式塔环世界社会学区划的 `tr_discovery_faith_in_science` 加成块（仅  正常生效）。
    - **异常 2 — `tr_aptitude_champions_of_the_empire`（《帝国先锋》）事件屏蔽**： 按领袖等级动态加海容/减规模/加经验的事件已在版本迭代中被整段注释屏蔽，`4.6.1` 实际仅提供 `leader_skill_add = 1`，但旧简中文本仍残留“每级 +2 海容 / -2 规模 / +0.5% 经验”。
    - **异常 3 — `tr_logistics_4`（《星系交易效率》）复制条件失效**： 的 `triggered_modifier` 残留 `is_megacorp = yes`，而 `tradition_logistics` 仅限格式塔，导致该 `+5%` 意识形态投射加成恒不触发。
    - **异常 4 — `tr_prosperity_interstellar_franchising` 范围溢出**： 提示仅限巨企，但  仅查 `has_tradition` 而未限巨企，故任何采纳意识形态并点出该节点的常规帝国均实际获得 `-15%` 星系规模。
    - **异常 5 — `tr_synchronicity_kinship_wilderness` 缺触发器**（漏写 `trigger = { is_wilderness_empire = yes }` 与 `weight`）与 **`tr_cloning_biochemical_composure_clones_clone_army` 旗标笔误**（误查 `genetic_ascension_stage_3_cloning` 而非 `stage_2`）；另 `tr_purity_imperfection_remediation_wilderness` 脚本无 `.txt` 扩展名，实际 `+5` 扩球上限（至 `30`）由  检查 `tr_purity_stage_3_swap` 实现。
-   - **简中历史残留文本勘误**（以脚本 `modifier` 为准）：`tr_psionics_finish_desc`（`traditions_l_simp_chinese.yml:723`）仍残留“法令经费 +50”文案，但  实装仅有法令维护 `-10%`、进入虚境冷却 `-20%` 与飞升天赋槽 `+1`，**并无 `country_edict_fund_add`**；`tr_adaptability_adaptive_ecology` 文本旧写“+1 建筑槽位”（实为 `planet_non_artificial_max_districts_add = 1`，即非人工球最大区划 `+1`）；`tr_harmony_utopian_dream` 旧写“稳定度提升 5%”（实为 `planet_stability_add = 3`）；`tr_expansion_courier_network` 旧写“降低 25%”（实为 `-15%` 星系与殖民地规模）；`tr_discovery_science_division` / `tr_discovery_polytechnic_education` 与 `tr_supremacy_war_games` 分别只加容量 `+1`、初始等级 `+1`、经验 `+20%`、指挥上限 `+10%`（旧文本残留 `+2`/`+25%`/`+20`）；`tr_versatility_spatial_optimization` 文本写“住房 -10%”，实际 `modifier` 为舒适度消耗 `-10%`（`pop_amenities_usage_no_happiness_mult = -0.1`）。
-5. **`4.6.1` 正式实装与 `[4.6.2 前瞻预览]` 提示**：`4.6.1` 已修复商业协定贸易滚雪球（直接收敛 `tradition_mercantile`《商业》与商联后期贸科上限）与游牧驿站延伸范围膨胀；常规传统节点脚本本身在 `4.6.2 前瞻预览`（Dev Diary #442）尚无大规模数值改写记录。
+   - **简中历史残留文本勘误**（以脚本 `modifier` 为准）：`tr_psionics_finish_desc`（`traditions_l_simp_chinese.yml:723`）仍残留“法令经费 +50”文案，但  实装仅有法令维护 `-10%`、进入虚境冷却 `-20%` 与[飞升天赋](<#飞升天赋>)槽 `+1`，**并无 `country_edict_fund_add`**；`tr_adaptability_adaptive_ecology` 文本旧写“+1 建筑槽位”（实为 `planet_non_artificial_max_districts_add = 1`，即非人工球最大区划 `+1`）；`tr_harmony_utopian_dream` 旧写“[稳定度](<#稳定度>)提升 5%”（实为 `planet_stability_add = 3`）；`tr_expansion_courier_network` 旧写“降低 25%”（实为 `-15%` 星系与殖民地规模）；`tr_discovery_science_division` / `tr_discovery_polytechnic_education` 与 `tr_supremacy_war_games` 分别只加容量 `+1`、初始等级 `+1`、经验 `+20%`、指挥上限 `+10%`（旧文本残留 `+2`/`+25%`/`+20`）；`tr_versatility_spatial_optimization` 文本写“住房 -10%”，实际 `modifier` 为舒适度消耗 `-10%`（`pop_amenities_usage_no_happiness_mult = -0.1`）。
+5. **`4.6.1` 正式实装与 `[4.6.2 前瞻预览]` 提示**：`4.6.1` 已修复商业协定贸易滚雪球（直接收敛 `tradition_mercantile`《[商业](<#商业>)》与商联后期贸科上限）与游牧驿站延伸范围膨胀；常规传统节点脚本本身在 `4.6.2 前瞻预览`（Dev Diary #442）尚无大规模数值改写记录。
 
 #### Wiki 补遗：`4.6` / `4.6.1` 补丁传统实装核定与术语对齐
 
 依据 Stellaris Wiki（`Traditions`（https://stellaris.paradoxwikis.com/Traditions）、`Patch 4.6`（https://stellaris.paradoxwikis.com/Patch_4.6）、`Patch 4.6.X`（https://stellaris.paradoxwikis.com/Patch_4.6.X））与本地 `v4.6.1` 实装脚本交叉核验：
 
-- **《势均力敌》（`tr_enmity_match`）[劳动力](<#10 · 底层演算法与全数值公式手册>)修正键名与 `4.6.1` 监护者修复**：英文补丁日志所称由“`+10%` 劳工与简单子个体产出（Output）”改为“`+10%` 额外劳动力（Workforce）”，在脚本  中对应 `worker_and_simple_drone_cat_bonus_workforce_mult = 0.10`（官方简中统一译作“劳工与简单子个体的岗位效率 `+10%`”，同步放大产出与岗位维护），且已移除科研实验室建造加速；**`4.6.1` 正式修复**：对意识形态宿敌触发《势均力敌》时不再错误校验星海监护者身份。
-- **《密谋》完成奖励（`tr_subterfuge_finish`）全替换分支 `50%` 渗透返还修复（`Patch 4.6` +）**：修复了启用隐形（`tr_subterfuge_cloaking_finish`）或《虚境之影》代理人战争条件替换分支时未返还成功[谍报行动](<#09.4 · 谍报行动、线人资产与隐形反潜全图鉴>) `50%` 渗透等级的缺陷。
-- **`意志之力` 传统意识形态修正全表核对与 `4.6.1` 投射结算前置**：补丁日志中的“Galactic exchange”实指《后勤》第 4 节点《星系交易效率》（`tr_logistics_4`），因绑定巨企而格式塔不可达故在 `4.6.1` 仍未生效；其余节点——《上上善道》（`tr_harmony_the_greater_good` `+7.5%` 派系吸引）、《乌托邦之梦》（`tr_harmony_utopian_dream` `+5%` 投射）、《集体思维》（`tr_synchronicity_collective_reasoning` `+5%` 投射）、《智库市场》（`tr_mercantile_marketplace_of_better_ideas` 巨企 `+5%` 投射）、《外交情报网》（`tr_diplomacy_diplomatic_networking` `-5%` 抗性）、《星际特许经营》（`tr_prosperity_interstellar_franchising` 投射范围内星系规模 `-15%`）及《敌意》全树（采纳 `+1` 意识形态宿敌、《迎难而上》`tr_enmity_rise_to_the_occasion`、《完美反制》`tr_enmity_consumate_contrarian`、《出其不意》`tr_enmity_outpace`、《永无天日》`tr_enmity_eclipse` 全面计入对立意识形态）均与脚本一致。**`4.6.1` 正式调整**：意识形态投射百分比修正改为在投射距离计算前结算，收敛了游牧驿站此前的异常远距投射。
-- **《罐中之体》/《企业脑罐》（`civic_tankbound` / `civic_tankbound_corporate`）采纳《合成》即可移除（`Patch 4.6` +）**：无需点满整棵《合成》传统树，仅需采纳《合成传统》（`tr_synthetics_adopt`）即可在政府改革中卸除该国策；同时 `4.6` 修复了《罐中之体》自动化劳动力维护减免在殖民地上未生效的问题。
+- **《[势均力敌](<#势均力敌>)》（`tr_enmity_match`）劳动力修正键名与 `4.6.1` 监护者修复**：英文补丁日志所称由“`+10%` 劳工与简单子个体产出（Output）”改为“`+10%` 额外劳动力（Workforce）”，在脚本  中对应 `worker_and_simple_drone_cat_bonus_workforce_mult = 0.10`（官方简中统一译作“劳工与简单子个体的岗位效率 `+10%`”，同步放大产出与岗位维护），且已移除科研实验室建造加速；**`4.6.1` 正式修复**：对意识形态宿敌触发《[势均力敌](<#势均力敌>)》时不再错误校验星海监护者身份。
+- **《[密谋](<#密谋>)》完成奖励（`tr_subterfuge_finish`）全替换分支 `50%` 渗透返还修复（`Patch 4.6` +）**：修复了启用隐形（`tr_subterfuge_cloaking_finish`）或《[虚境之影](<#虚境之影>)》[代理人战争](<#代理人战争>)条件替换分支时未返还成功[谍报行动](<#谍报行动>) `50%` 渗透等级的缺陷。
+- **`意志之力` 传统意识形态修正全表核对与 `4.6.1` 投射结算前置**：补丁日志中的“Galactic exchange”实指《[后勤](<#后勤>)》第 4 节点《星系交易效率》（`tr_logistics_4`），因绑定巨企而格式塔不可达故在 `4.6.1` 仍未生效；其余节点——《[上上善道](<#上上善道>)》（`tr_harmony_the_greater_good` `+7.5%` 派系吸引）、《[乌托邦](<#乌托邦>)之梦》（`tr_harmony_utopian_dream` `+5%` 投射）、《集体思维》（`tr_synchronicity_collective_reasoning` `+5%` 投射）、《智库市场》（`tr_mercantile_marketplace_of_better_ideas` 巨企 `+5%` 投射）、《外交情报网》（`tr_diplomacy_diplomatic_networking` `-5%` 抗性）、《星际[特许经营](<#特许经营>)》（`tr_prosperity_interstellar_franchising` 投射范围内星系规模 `-15%`）及《[敌意](<#敌意>)》全树（采纳 `+1` 意识形态宿敌、《迎难而上》`tr_enmity_rise_to_the_occasion`、《完美反制》`tr_enmity_consumate_contrarian`、《[出其不意](<#出其不意>)》`tr_enmity_outpace`、《永无天日》`tr_enmity_eclipse` 全面计入对立意识形态）均与脚本一致。**`4.6.1` 正式调整**：意识形态投射百分比修正改为在投射距离计算前结算，收敛了游牧驿站此前的异常远距投射。
+- **《[罐中之体](<#罐中之体>)》/《[企业脑罐](<#企业脑罐>)》（`civic_tankbound` / `civic_tankbound_corporate`）采纳《[合成](<#合成>)》即可移除（`Patch 4.6` +）**：无需点满整棵《[合成](<#合成>)》传统树，仅需采纳《[合成传统](<#合成传统>)》（`tr_synthetics_adopt`）即可在政府改革中卸除该国策；同时 `4.6` 修复了《[罐中之体](<#罐中之体>)》自动化劳动力维护减免在殖民地上未生效的问题。
 
 ---
 
@@ -108,71 +108,71 @@ type: text/markdown
 
 | 传统树（ID / 官方简中） | 科技流 | 凝聚力 / 飞升速冲 | 精铺 / 铁乌龟 |
 | --- | --- | --- | --- |
-| `tradition_statecraft`（《治国》） | **S**（1–2 槽） | **S**（1–2 槽） | **S**（1–2 槽） |
-| `tradition_supremacy`（《至高》） | **A**（3–5 槽） | **B**（4–6 槽） | **A**（3–5 槽） |
-| `tradition_prosperity`（《繁荣》） | **S**（2–3 槽） | **A**（2–4 槽） | **S**（1–3 槽） |
-| `tradition_mercantile`（《商业》） | **S（唯物/巨企）/ B** | **S**（贸易转凝聚） | **A**（贸科/合作社） |
-| `tradition_discovery`（《探索》） | **S**（1 槽/非环世界） | **B** | **B** |
-| `tradition_unyielding`（《筑防》） | **C** | **B**（防御流） | **S**（铁乌龟必选） |
-| `tradition_harmony`（《和谐》） | **B**（5–7 槽） | **A**（神圣契约） | **S**（-90% 飞升） |
-| `tradition_domination`（《支配》） | **C** | **B** | **B**（5–7 槽） |
-| `tradition_expansion`（《扩张》） | **B**（仅 1 槽） | **B**（仅 1 槽） | **S（虚居）/ C（常规）** |
-| `tradition_aptitude`（《天赋》） | **B**（5–7 槽补强） | **B**（5–7 槽补强） | **B**（总督大球；军事征服拉低总评至 C） |
-| `tradition_adaptability`（《适应》） | **C** | **C** | **B**（+1 区划/+规划） |
-| `tradition_archivism`（《博物》） | **B**（高标本局） | **C** | **B** |
-| `tradition_subterfuge`（《密谋》） | **C** | **D** | **C** |
-| `tradition_enmity`（《敌意》） | **D** | **D** | **D** |
-| `tradition_diplomacy`（《外交》） | **C**（科研联邦） | **D** | **C**（联邦外援） |
-| `tradition_politics`（《权术》） | **D** | **C**（提案 18 月凝聚） | **C**（理事会局） |
-| `tradition_domestication`（《驯化》） | **D** | **D** | **D** |
+| `tradition_statecraft`（《[治国](<#治国>)》） | **S**（1–2 槽） | **S**（1–2 槽） | **S**（1–2 槽） |
+| `tradition_supremacy`（《[至高](<#至高>)》） | **A**（3–5 槽） | **B**（4–6 槽） | **A**（3–5 槽） |
+| `tradition_prosperity`（《[繁荣](<#繁荣>)》） | **S**（2–3 槽） | **A**（2–4 槽） | **S**（1–3 槽） |
+| `tradition_mercantile`（《[商业](<#商业>)》） | **S（唯物/巨企）/ B** | **S**（贸易转凝聚） | **A**（贸科/合作社） |
+| `tradition_discovery`（《[探索](<#探索>)》） | **S**（1 槽/非环世界） | **B** | **B** |
+| `tradition_unyielding`（《[筑防](<#筑防>)》） | **C** | **B**（防御流） | **S**（铁乌龟必选） |
+| `tradition_harmony`（《[和谐](<#和谐>)》） | **B**（5–7 槽） | **A**（神圣契约） | **S**（-90% 飞升） |
+| `tradition_domination`（《[支配](<#支配>)》） | **C** | **B** | **B**（5–7 槽） |
+| `tradition_expansion`（《[扩张](<#扩张>)》） | **B**（仅 1 槽） | **B**（仅 1 槽） | **S（虚居）/ C（常规）** |
+| `tradition_aptitude`（《[天赋](<#天赋>)》） | **B**（5–7 槽补强） | **B**（5–7 槽补强） | **B**（总督大球；军事征服拉低总评至 C） |
+| `tradition_adaptability`（《[适应](<#适应>)》） | **C** | **C** | **B**（+1 区划/+规划） |
+| `tradition_archivism`（《[博物](<#博物>)》） | **B**（高标本局） | **C** | **B** |
+| `tradition_subterfuge`（《[密谋](<#密谋>)》） | **C** | **D** | **C** |
+| `tradition_enmity`（《[敌意](<#敌意>)》） | **D** | **D** | **D** |
+| `tradition_diplomacy`（《[外交](<#外交>)》） | **C**（科研联邦） | **D** | **C**（联邦外援） |
+| `tradition_politics`（《[权术](<#权术>)》） | **D** | **C**（提案 18 月凝聚） | **C**（理事会局） |
+| `tradition_domestication`（《[驯化](<#驯化>)》） | **D** | **D** | **D** |
 
 ##### 表 A2：军事征服 / 天灾视角（17 门共用/普政树）
 
 | 传统树（ID / 官方简中） | 综合评级 | 征服 / 天灾 | 核心战法定位 |
 | --- | --- | --- | --- |
-| `tradition_supremacy`（《至高》） | **S** | **S**（1–3 槽） | 射速 `+10%`、海容 `+20/+20%`、战争学说必选 |
-| `tradition_statecraft`（《治国》） | **S** | **A**（2–4 槽） | 议程速 `+25%`、爆发经验、`-5%` 帝国规模 |
-| `tradition_prosperity`（《繁荣》） | **A** | **A**（2–4 槽） | `+5%` 全产出、建造提速降费保障军工经济 |
-| `tradition_domination`（《支配》） | **B** | **A**（奴隶制） | 劳工与奴隶岗效 `+10%`、完成 `-5%` 人口规模 |
-| `tradition_subterfuge`（《密谋》） | **C** | **B**（中后期） | 闪避 `+5`、追踪 `+10`、隐形 `+1` 与代理人战争 |
+| `tradition_supremacy`（《[至高](<#至高>)》） | **S** | **S**（1–3 槽） | 射速 `+10%`、海容 `+20/+20%`、战争学说必选 |
+| `tradition_statecraft`（《[治国](<#治国>)》） | **S** | **A**（2–4 槽） | 议程速 `+25%`、爆发经验、`-5%` 帝国规模 |
+| `tradition_prosperity`（《[繁荣](<#繁荣>)》） | **A** | **A**（2–4 槽） | `+5%` 全产出、建造提速降费保障军工经济 |
+| `tradition_domination`（《[支配](<#支配>)》） | **B** | **A**（奴隶制） | 劳工与奴隶岗效 `+10%`、完成 `-5%` 人口规模 |
+| `tradition_subterfuge`（《[密谋](<#密谋>)》） | **C** | **B**（中后期） | 闪避 `+5`、追踪 `+10`、隐形 `+1` 与代理人战争 |
 | `tradition_discovery` / `tradition_unyielding` / `tradition_expansion` | **A–B** | **B** | 探索科研加速、筑防降厌战、扩张仅限 1 槽抢星系 |
-| `tradition_enmity`（《敌意》） | **D** | **C**（宿敌局） | 劣势造船 `+10%/-5%`、对宿敌/对立意识形态 `+15%` 伤 |
-| `tradition_domestication`（《驯化》） | **D** | **D → A（《万兽之王》）** | 太空兽群 `+15%` 伤与航速，仅《万兽之王》（`civic_beastmasters`）开局高优 |
-| `tradition_mercantile` / `tradition_harmony` / `tradition_aptitude` / `tradition_adaptability` / `tradition_archivism` | **A–C** | **C** | 偏向经济/稳定/藏品，灭绝可借《博物》展品产凝聚 |
+| `tradition_enmity`（《[敌意](<#敌意>)》） | **D** | **C**（宿敌局） | 劣势造船 `+10%/-5%`、对宿敌/对立意识形态 `+15%` 伤 |
+| `tradition_domestication`（《[驯化](<#驯化>)》） | **D** | **D → A（《[万兽之王](<#万兽之王>)》）** | 太空兽群 `+15%` 伤与航速，仅《[万兽之王](<#万兽之王>)》（`civic_beastmasters`）开局高优 |
+| `tradition_mercantile` / `tradition_harmony` / `tradition_aptitude` / `tradition_adaptability` / `tradition_archivism` | **A–C** | **C** | 偏向经济/稳定/藏品，灭绝可借《[博物](<#博物>)》展品产凝聚 |
 | `tradition_diplomacy` / `tradition_politics` | **D** | **D** | 纯外交议案向，对硬征服与天灾路线无直接战力增益 |
 
 ##### 表 B：游牧（`is_nomadic`）与格式塔专题梯度对比
 
 | 传统树（ID / 官方简中） | 游牧（`is_nomadic`） | 格式塔（蜂巢 / 机械） | 核心替换与差异说明 |
 | --- | --- | --- | --- |
-| `tradition_statecraft`（《治国》） | **S** | **S** | 四节点享《三人行必有我师》（`tr_statecraft_amongst_peers`）与 `+1` 技能；全政体通用核心 |
-| `tradition_supremacy`（《至高》） | **S** | **S** | 游牧方舟舰队战力与格斗必须；格式塔无弱点 |
-| `tradition_prosperity`（《繁荣》） | **A** | **S**（机械/蜂巢） | 游牧转方舟采集 `+10% + 15%` 与 `+1` 人工区划 |
-| `tradition_expansion`（《扩张》） | **S（第 1 槽必点）** | **B**（1 槽） | 游牧 1 槽抢 `-25%` 殖民规模与 `+50%` 星基上限，且完成免科技解锁游牧《戒心永存》 |
-| `tradition_discovery`（《探索》） | **B** | **A**（环世界有缺陷） | 游牧加星基收集星系科研 `+20%`；`4.6.1` 格式塔环世界社会学区划仍漏加 `tr_discovery_faith_in_science` |
-| `tradition_mercantile`（《商业》） | **A** | **×（转后勤）** | 游牧采纳加 `+15%` 游牧契约价值 |
-| `tradition_logistics`（《后勤》） | **× / D（仅机械游牧）** | **D**（极窄） | 缺贸易政策与贸易联盟且 `tr_logistics_4` 失效，仅作 7 槽末位填充 |
-| `tradition_synchronicity`（《同调》） | **B**（格式塔游牧） | **A**（精铺 **S**） | 独享 4 个节点议程、`+25%` 飞升效果与 `-10%` 飞升费 |
-| `tradition_domination`（《支配》） | **B** | **A（蜂巢）/ C（机械）** | 蜂巢首府加协调员与舒适 `-15%` 强；机械仅减 `-15%` 区划规模 |
-| `tradition_adaptability`（《适应》） | **D（完成强转定居）** | **B（蜂巢）/ ×（机械）** | **红线**：游牧点满完成将解锁定居行动并丧失游牧体制（可汗/神圣之路除外） |
-| `tradition_versatility`（《普适》） | **D（仅机械）** | **C（仅机械）** | 替代《适应》，无区划 `+1` 与规划加成，仅 `+10%` 组装与 `-10%` 舒适 |
-| `tradition_unyielding`（《筑防》） | **×（硬禁用）** | **A（铁乌龟 S）** | 游牧彻底不可见；定居格式塔铁乌龟必选 |
-| `tradition_archivism`（《博物》） | **A** | **C** | 游牧允许在**任意帝国内星系**挖掘考古遗址（触发好感惩罚除非签科研协定） |
+| `tradition_statecraft`（《[治国](<#治国>)》） | **S** | **S** | 四节点享《三人行必有我师》（`tr_statecraft_amongst_peers`）与 `+1` 技能；全政体通用核心 |
+| `tradition_supremacy`（《[至高](<#至高>)》） | **S** | **S** | 游牧方舟舰队战力与格斗必须；格式塔无弱点 |
+| `tradition_prosperity`（《[繁荣](<#繁荣>)》） | **A** | **S**（机械/蜂巢） | 游牧转方舟采集 `+10% + 15%` 与 `+1` 人工区划 |
+| `tradition_expansion`（《[扩张](<#扩张>)》） | **S（第 1 槽必点）** | **B**（1 槽） | 游牧 1 槽抢 `-25%` 殖民规模与 `+50%` 星基上限，且完成免科技解锁游牧《[戒心永存](<#戒心永存>)》 |
+| `tradition_discovery`（《[探索](<#探索>)》） | **B** | **A**（环世界有缺陷） | 游牧加星基收集星系科研 `+20%`；`4.6.1` 格式塔环世界社会学区划仍漏加 `tr_discovery_faith_in_science` |
+| `tradition_mercantile`（《[商业](<#商业>)》） | **A** | **×（转后勤）** | 游牧采纳加 `+15%` 游牧契约价值 |
+| `tradition_logistics`（《[后勤](<#后勤>)》） | **× / D（仅机械游牧）** | **D**（极窄） | 缺贸易政策与贸易联盟且 `tr_logistics_4` 失效，仅作 7 槽末位填充 |
+| `tradition_synchronicity`（《[同调](<#同调>)》） | **B**（格式塔游牧） | **A**（精铺 **S**） | 独享 4 个节点议程、`+25%` 飞升效果与 `-10%` 飞升费 |
+| `tradition_domination`（《[支配](<#支配>)》） | **B** | **A（蜂巢）/ C（机械）** | 蜂巢首府加协调员与舒适 `-15%` 强；机械仅减 `-15%` 区划规模 |
+| `tradition_adaptability`（《[适应](<#适应>)》） | **D（完成强转定居）** | **B（蜂巢）/ ×（机械）** | **红线**：游牧点满完成将解锁定居行动并丧失游牧体制（可汗/神圣之路除外） |
+| `tradition_versatility`（《[普适](<#普适>)》） | **D（仅机械）** | **C（仅机械）** | 替代《[适应](<#适应>)》，无区划 `+1` 与规划加成，仅 `+10%` 组装与 `-10%` 舒适 |
+| `tradition_unyielding`（《[筑防](<#筑防>)》） | **×（硬禁用）** | **A（铁乌龟 S）** | 游牧彻底不可见；定居格式塔铁乌龟必选 |
+| `tradition_archivism`（《[博物](<#博物>)》） | **A** | **C** | 游牧允许在**任意帝国内星系**挖掘考古遗址（触发好感惩罚除非签科研协定） |
 
 #### 2.3 六大流派 1–7 槽抓取顺序推荐
 
 1. **科技流**：
-   - 常规/唯物贸科：`tradition_mercantile`（《商业》，唯物《开源思想》+《知识交流》1 槽开政策）或 `tradition_discovery`（《探索》，常规 1 槽） → `tradition_statecraft`（《治国》，内阁经验爆发） → **预留第 3/4 槽给飞升传统树** → `tradition_prosperity`（《繁荣》） → `tradition_supremacy`（《至高》） → `tradition_harmony`（《和谐》）/ `tradition_aptitude`（《天赋》）/ `tradition_subterfuge`（《密谋》）。
+   - 常规/唯物贸科：`tradition_mercantile`（《[商业](<#商业>)》，唯物《[开源思想](<#开源思想>)》+《[知识交流](<#知识交流>)》1 槽开政策）或 `tradition_discovery`（《[探索](<#探索>)》，常规 1 槽） → `tradition_statecraft`（《[治国](<#治国>)》，内阁经验爆发） → **预留第 3/4 槽给飞升传统树** → `tradition_prosperity`（《[繁荣](<#繁荣>)》） → `tradition_supremacy`（《[至高](<#至高>)》） → `tradition_harmony`（《[和谐](<#和谐>)》）/ `tradition_aptitude`（《[天赋](<#天赋>)》）/ `tradition_subterfuge`（《[密谋](<#密谋>)》）。
 2. **凝聚力/飞升速冲**：
-   - 祭司/神圣契约/信条：`tradition_statecraft`（《治国》）抢 `tr_statecraft_constitutional_focus`（《宪政聚焦》）+ 切 `tradition_mercantile`（《商业》转凝聚贸易政策）或直接 `tradition_discovery`（《探索》）/ `tradition_prosperity`（《繁荣》） → **第 2–3 槽尽早插入飞升传统树** → `tradition_harmony`（《和谐》，神圣契约+飞升效果） → `tradition_supremacy`（《至高》） → `tradition_politics`（《权术》）/ `tradition_domination`（《支配》）/ `tradition_aptitude`（《天赋》）。
+   - 祭司/[神圣契约](<#神圣契约>)/信条：`tradition_statecraft`（《[治国](<#治国>)》）抢 `tr_statecraft_constitutional_focus`（《宪政聚焦》）+ 切 `tradition_mercantile`（《[商业](<#商业>)》转凝聚贸易政策）或直接 `tradition_discovery`（《[探索](<#探索>)》）/ `tradition_prosperity`（《[繁荣](<#繁荣>)》） → **第 2–3 槽尽早插入飞升传统树** → `tradition_harmony`（《[和谐](<#和谐>)》，神圣契约+飞升效果） → `tradition_supremacy`（《[至高](<#至高>)》） → `tradition_politics`（《[权术](<#权术>)》）/ `tradition_domination`（《[支配](<#支配>)》）/ `tradition_aptitude`（《[天赋](<#天赋>)》）。
 3. **军事征服 / 天灾**：
-   - `tradition_supremacy`（《至高》，1–2 槽拿战争学说与射速） → `tradition_prosperity`（《繁荣》）/ `tradition_statecraft`（《治国》） → **第 3–4 槽飞升传统树** → `tradition_domination`（《支配》，奴隶制产出）/ `tradition_subterfuge`（《密谋》，`+10` 追踪 `+5` 闪避） → `tradition_unyielding`（《筑防》）/ `tradition_enmity`（《敌意》，仅限压制宿敌）。
+   - `tradition_supremacy`（《[至高](<#至高>)》，1–2 槽拿[战争学说](<#战争学说>)与射速） → `tradition_prosperity`（《[繁荣](<#繁荣>)》）/ `tradition_statecraft`（《[治国](<#治国>)》） → **第 3–4 槽飞升传统树** → `tradition_domination`（《[支配](<#支配>)》，[奴隶制](<#奴隶制>)产出）/ `tradition_subterfuge`（《[密谋](<#密谋>)》，`+10` 追踪 `+5` 闪避） → `tradition_unyielding`（《[筑防](<#筑防>)》）/ `tradition_enmity`（《[敌意](<#敌意>)》，仅限压制宿敌）。
 4. **精铺 / 铁乌龟**：
-   - `tradition_statecraft`（《治国》）/ `tradition_prosperity`（《繁荣》） → `tradition_unyielding`（《筑防》，铁乌龟防线与[深空擎天堡](<#07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴>)底座，或虚居 1 槽 `tradition_expansion`《扩张》） → **第 3–4 槽飞升传统树（如 `tradition_virtuality`《虚拟》/ `tradition_purity`《纯净》/ `tradition_psionics_shroud`《灵能》）** → `tradition_harmony`（《和谐》）/ `tradition_synchronicity`（《同调》，`-10%` 飞升费 + `-5%` 人口规模） → `tradition_supremacy`（《至高》） → `tradition_aptitude`（《天赋》）/ `tradition_adaptability`（《适应》）。
+   - `tradition_statecraft`（《[治国](<#治国>)》）/ `tradition_prosperity`（《[繁荣](<#繁荣>)》） → `tradition_unyielding`（《[筑防](<#筑防>)》，铁乌龟防线与[深空擎天堡](<#深空擎天堡>)底座，或虚居 1 槽 `tradition_expansion`《[扩张](<#扩张>)》） → **第 3–4 槽飞升传统树（如 `tradition_virtuality`《[虚拟](<#虚拟>)》/ `tradition_purity`《[纯净](<#纯净>)》/ `tradition_psionics_shroud`《[灵能](<#灵能>)》）** → `tradition_harmony`（《[和谐](<#和谐>)》）/ `tradition_synchronicity`（《[同调](<#同调>)》，`-10%` 飞升费 + `-5%` 人口规模） → `tradition_supremacy`（《[至高](<#至高>)》） → `tradition_aptitude`（《[天赋](<#天赋>)》）/ `tradition_adaptability`（《[适应](<#适应>)》）。
 5. **游牧体制（`is_nomadic`）**：
-   - **`tradition_expansion`（《扩张》，第 1 槽必抓**：`-25%` 殖民规模、`+50%` 星基上限，且完成免科技直接点游牧《戒心永存》） → `tradition_statecraft`（《治国》） → **第 3–4 槽飞升传统树** → `tradition_supremacy`（《至高》） → `tradition_prosperity`（《繁荣》）/ `tradition_mercantile`（《商业》） → `tradition_archivism`（《博物》，跨国考古） → `tradition_subterfuge`（《密谋》，**切勿点满 `tradition_adaptability`《适应》以免转定居**）。
+   - **`tradition_expansion`（《[扩张](<#扩张>)》，第 1 槽必抓**：`-25%` 殖民规模、`+50%` 星基上限，且完成免科技直接点游牧《[戒心永存](<#戒心永存>)》） → `tradition_statecraft`（《[治国](<#治国>)》） → **第 3–4 槽飞升传统树** → `tradition_supremacy`（《[至高](<#至高>)》） → `tradition_prosperity`（《[繁荣](<#繁荣>)》）/ `tradition_mercantile`（《[商业](<#商业>)》） → `tradition_archivism`（《[博物](<#博物>)》，跨国考古） → `tradition_subterfuge`（《[密谋](<#密谋>)》，**切勿点满 `tradition_adaptability`《[适应](<#适应>)》以免转定居**）。
 6. **格式塔（蜂巢 / 机械）**：
-   - `tradition_statecraft`（《治国》，先点 `tr_statecraft_constitutional_focus_hive`/`_machine`《战略专精》+ `tr_statecraft_amongst_peers_hive`/`_machine`《洞见传播》给 4 节点狂吃经验） ↔ `tradition_prosperity`（《繁荣》，多树零惩罚直切） → **第 3–4 槽飞升传统树（`tradition_cloning`《克隆》/ `tradition_mutation`《变异》/ `tradition_modularity`《模组》/ `tradition_virtuality`《虚拟》/ `tradition_nanotech`《纳米》/ `tradition_psionics_shroud`《灵能》）** → `tradition_supremacy`（《至高》） → `tradition_synchronicity`（《同调》，`-5%` 人口规模+飞升减费） → `tradition_domination`（《支配》，蜂巢）/ `tradition_discovery`（《探索》）/ `tradition_unyielding`（《筑防》，铁乌龟），`tradition_logistics`（《后勤》）仅垫底。
+   - `tradition_statecraft`（《[治国](<#治国>)》，先点 `tr_statecraft_constitutional_focus_hive`/`_machine`《战略专精》+ `tr_statecraft_amongst_peers_hive`/`_machine`《洞见传播》给 4 节点狂吃经验） ↔ `tradition_prosperity`（《[繁荣](<#繁荣>)》，多树零惩罚直切） → **第 3–4 槽飞升传统树（`tradition_cloning`《[克隆](<#克隆>)》/ `tradition_mutation`《[变异](<#变异>)》/ `tradition_modularity`《[模组](<#模组>)》/ `tradition_virtuality`《[虚拟](<#虚拟>)》/ `tradition_nanotech`《[纳米](<#纳米>)》/ `tradition_psionics_shroud`《[灵能](<#灵能>)》）** → `tradition_supremacy`（《[至高](<#至高>)》） → `tradition_synchronicity`（《[同调](<#同调>)》，`-5%` 人口规模+飞升减费） → `tradition_domination`（《[支配](<#支配>)》，蜂巢）/ `tradition_discovery`（《[探索](<#探索>)》）/ `tradition_unyielding`（《[筑防](<#筑防>)》，铁乌龟），`tradition_logistics`（《[后勤](<#后勤>)》）仅垫底。
 
 ---
 
@@ -183,23 +183,23 @@ type: text/markdown
 #### 1. 《至高》（`tradition_supremacy`）— 综合评级：S
 
 - **显示条件**：无 ｜ **模板**：`tree_21_11` ｜ **源码**：、
-- **采纳 `tr_supremacy_adopt`（《至高传统》，`:1-7`）**：解锁议程 `agenda_military_buildup`（《军事准备》）；海军容量 `+20`，陆军伤害 `+20%`。
+- **采纳 `tr_supremacy_adopt`（《至高传统》，`:1-7`）**：解锁议程 `agenda_military_buildup`（《[军事准备](<#军事准备>)》）；海军容量 `+20`，陆军伤害 `+20%`。
 - **完成 `tr_supremacy_finish`（《至高传统已完成》，`:9-14`）**：解锁**战争学说政策**（《快速部署》`rapid_deployment_doctrine` / 《一击脱离》`hit_and_run_doctrine` / 《死战不退》`no_retreat_doctrine` / 《纵深防御》`defense_in_depth_doctrine`），飞升天赋槽 `+1`。
 - **5 大分支节点**：
   1. `tr_supremacy_master_shipwrights`（《造船大师》，`:53-87`）：造船速度 `+25%`（机械替换为《模块化船体模板》`tr_supremacy_master_shipwrights_machine`、蜂巢为《有机结构》`tr_supremacy_master_shipwrights_hive`，效果相同）。
   2. `tr_supremacy_fleet_logistical_corps`（《舰队后勤部》，`:16-51`）：舰船维护费 `-10%`，海军容量 `+20%`（机械换名《自动化中途补给》`tr_supremacy_fleet_logistical_corps_machine`、蜂巢换名《营养方舟》`tr_supremacy_fleet_logistical_corps_hive`）。
-  3. `tr_supremacy_overwhelming_force`（《绝对武力》，`:131-140`）：舰船武器射速 `+10%`，[轨道轰炸](<#09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴>)伤害 `+20%`。
+  3. `tr_supremacy_overwhelming_force`（《绝对武力》，`:131-140`）：舰船武器射速 `+10%`，轨道轰炸伤害 `+20%`。
   4. `tr_supremacy_war_games`（《战争推演》，`:89-129`，前置节点 1+2）：舰队指挥上限 `+10%`（注意：非旧简中误写的 `+20`），指挥官上限 `+1`，指挥官初始技能 `+1`（机械换名《战斗变量抑制》`tr_supremacy_war_games_machine`、蜂巢换名《立体感知》`tr_supremacy_war_games_hive`）。
   5. `tr_supremacy_great_game`（《大博弈》，`:142-180`，前置节点 3）：对恒星基地伤害 `+20%`（吞噬蜂巢换名《猎手之眼》`tr_supremacy_great_game_hive`、铁心灭绝换名《外交目标优先》`tr_supremacy_great_game_machine`）。
 
 #### 2. 《治国》（`tradition_statecraft`）— 综合评级：S
 
-- **显示条件**：需 《至臻完人》（`has_paragon_dlc = yes`） ｜ **模板**：`tree_111_11` ｜ **源码**：、
-- **采纳 `tr_statecraft_adopt`（《治国传统》，`:1-6`）**：解锁议程 `agenda_departmental_efficiency`（《部门效率》）；法令经费 `+50`。
-- **完成 `tr_statecraft_finish`（《治国传统完成》，`:8-13`）**：帝国规模 `-5%`（`empire_size_mult = -0.05`，乘算级减规模！），飞升天赋槽 `+1`。
+- **显示条件**：需 《[至臻完人](<#至臻完人>)》（`has_paragon_dlc = yes`） ｜ **模板**：`tree_111_11` ｜ **源码**：、
+- **采纳 `tr_statecraft_adopt`（《[治国传统](<#治国传统>)》，`:1-6`）**：解锁议程 `agenda_departmental_efficiency`（《[部门效率](<#部门效率>)》）；法令经费 `+50`。
+- **完成 `tr_statecraft_finish`（《[治国传统](<#治国传统>)完成》，`:8-13`）**：帝国规模 `-5%`（`empire_size_mult = -0.05`，乘算级减规模！），飞升天赋槽 `+1`。
 - **5 大分支节点**：
-  1. `tr_statecraft_constitutional_focus`（《宪政聚焦》，`:15-29`）：[内阁议程](<#08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴>)推进速度 `+25%`（蜂巢/机械换名《战略专精》`tr_statecraft_constitutional_focus_hive` / `_machine`）。
-  2. `tr_statecraft_inspiring_agendas`（《激励性议程》，`:31-45`，前置节点 1）：解锁议程《正当索求》与《预防陷落》（蜂巢/机械换名《灵活议程》`tr_statecraft_inspiring_agendas_hive` / `_machine`）。
+  1. `tr_statecraft_constitutional_focus`（《宪政聚焦》，`:15-29`）：[内阁议程](<#内阁议程>)推进速度 `+25%`（蜂巢/机械换名《战略专精》`tr_statecraft_constitutional_focus_hive` / `_machine`）。
+  2. `tr_statecraft_inspiring_agendas`（《激励性议程》，`:31-45`，前置节点 1）：解锁议程《[正当索求](<#正当索求>)》与《[预防陷落](<#预防陷落>)》（蜂巢/机械换名《灵活议程》`tr_statecraft_inspiring_agendas_hive` / `_machine`）。
   3. `tr_statecraft_immutable_directives`（《唯一指令》，`:47-53`，前置节点 2）：议程完成效果持续时间 `+25%`。
   4. `tr_statecraft_amongst_peers`（《三人行必有我师》，`:55-68`）：每当议程启动时，所有内阁官员（含格式塔 4 节点）获得按其当前等级缩放的爆发经验（蜂巢/机械换名《洞见传播》`tr_statecraft_amongst_peers_hive` / `_machine`）。
   5. `tr_statecraft_shared_benefits`（《共同受益》，`:70-85`，前置节点 4）：内阁官员（节点）有效技能 `+1`（蜂巢换名《共同推演》`tr_statecraft_shared_benefits_hive`、机械换名《共同计算》`tr_statecraft_shared_benefits_machine`）。
@@ -207,93 +207,93 @@ type: text/markdown
 #### 3. 《繁荣》（`tradition_prosperity`）— 综合评级：A（科技/格式塔/精铺 S）
 
 - **显示条件**：无 ｜ **模板**：`tree_12_11` ｜ **源码**：、
-- **采纳 `tr_prosperity_adopt`（《繁荣传统》，`:1-42`）**：解锁议程 `agenda_favored_society`（《优待社会》）；采矿/研究站产出 `+20%`。游牧分支 `tr_prosperity_adopt_nomad` / `tr_prosperity_adopt_nomad_eager_explorer` 改为方舟采集资源产出 `+10%`、星基与工程船（及先锋探索船）库存容量 `+25%`。
+- **采纳 `tr_prosperity_adopt`（《繁荣传统》，`:1-42`）**：解锁议程 `agenda_favored_society`（《[优待社会](<#优待社会>)》）；采矿/研究站产出 `+20%`。游牧分支 `tr_prosperity_adopt_nomad` / `tr_prosperity_adopt_nomad_eager_explorer` 改为方舟采集资源产出 `+10%`、星基与工程船（及先锋探索船）库存容量 `+25%`。
 - **完成 `tr_prosperity_finish`（《繁荣传统完成》，`:44-64`）**：太空站产出 `+25%`（游牧分支 `tr_prosperity_finish_nomad` 为方舟采集产出 `+15%`），飞升天赋槽 `+1`。
 - **5 大分支节点**：
   1. `tr_prosperity_administrative_operations`（《行政视察》，`:136-214`）：建筑与区划维护费 `-10%`（含蜂巢《几丁质建筑》`tr_prosperity_administrative_operations_hive` / `_hive_nomads`、机械《超导能源传输》`tr_prosperity_administrative_operations_machine`、游牧《方舟运作》`tr_prosperity_administrative_operations_nomads` / `_machine_nomads`）。
-  2. `tr_prosperity_sct`（《标准建造模板》，`:66-134`）：建筑与区划造价 `-10%`、建造速度 `+25%`（含格式塔《预制建筑》`tr_prosperity_sct_machine`、荒野《标准化生态系统》`tr_prosperity_sct_wilderness`、游牧 `tr_prosperity_sct_nomads` / `_machine_nomads`）。
+  2. `tr_prosperity_sct`（《标准[建造模板](<#建造模板>)》，`:66-134`）：建筑与区划造价 `-10%`、建造速度 `+25%`（含格式塔《预制建筑》`tr_prosperity_sct_machine`、荒野《标准化生态系统》`tr_prosperity_sct_wilderness`、游牧 `tr_prosperity_sct_nomads` / `_machine_nomads`）。
   3. `tr_prosperity_pursuit_of_profit`（《利益至上》，`:350-416`，前置节点 1）：全部星球岗位产出 `+5%`（平等《创意共同体》`tr_prosperity_creative_collectives`、蜂巢《神经信号增强器》`tr_prosperity_hive_neural_signal_boosters`、荒野《全域液态运输》`tr_prosperity_pursuit_of_profit_wilderness`、机械《极致性能》`tr_prosperity_peak_performance`）。
   4. `tr_prosperity_interstellar_franchising`（《星际特许经营》，`:302-348`，前置节点 1）：星球岗位维护费 `-5%`（机械《高效算法》`tr_prosperity_efficiency_algorithms`、蜂巢《效率本能》`tr_prosperity_efficiency_instincts`）；启用 `意志之力` 后赋予意识形态覆盖星系规模 `-15%`（实装未限巨企，全常规帝国可吃）。
-  5. `tr_prosperity_public_works`（《公共工程局》，`:216-300`，前置节点 2）：城市区划提供 `+100` 额外住房（环世界/理想城亦加住房；蜂巢《蜂巢扩充》`tr_prosperity_extended_hives`、机械《优化中枢》`tr_prosperity_optimized_nexus`、荒野《地下洞窟》`tr_prosperity_public_works_wilderness`）；虚居《模块化超结构》（`tr_prosperity_void_works`）给居住站最大区划 `+1`；游牧版（`tr_prosperity_public_works_nomads`）给人工殖民地最大区划 `+1` 与居住甲板住房 `+250`。
+  5. `tr_prosperity_public_works`（《公共工程局》，`:216-300`，前置节点 2）：[城市区划](<#城市区划>)提供 `+100` 额外住房（环世界/[理想城](<#理想城>)亦加住房；蜂巢《蜂巢扩充》`tr_prosperity_extended_hives`、机械《优化中枢》`tr_prosperity_optimized_nexus`、荒野《地下洞窟》`tr_prosperity_public_works_wilderness`）；虚居《模块化超结构》（`tr_prosperity_void_works`）给居住站最大区划 `+1`；游牧版（`tr_prosperity_public_works_nomads`）给人工殖民地最大区划 `+1` 与[居住甲板](<#居住甲板>)住房 `+250`。
 
 #### 4. 《商业》（`tradition_mercantile`）— 综合评级：A（唯物贸科/巨企/凝聚力速冲 S）
 
 - **显示条件**：仅常规帝国（`is_regular_empire = yes`） ｜ **模板**：`tree_11_12` ｜ **源码**：、
-- **采纳 `tr_mercantile_adopt`（《商贸传统》，`:1-22`）**：解锁议程 `agenda_open_markets`（《开放市场》）；商人维护费 `-20%`。游牧分支 `tr_mercantile_nomads_adopt` 为商人维护费 `-10%`、游牧契约价值 `+15%`。
-- **完成 `tr_mercantile_finish`（《商贸传统完成》，`:24-46`）**：帝国贸易产出 `+10%`，飞升天赋槽 `+1`；有 《纵横捭阖》 DLC 时（`tr_mercantile_federations_finish`）额外解锁贸易联盟联邦类型。
+- **采纳 `tr_mercantile_adopt`（《商贸传统》，`:1-22`）**：解锁议程 `agenda_open_markets`（《[开放市场](<#开放市场>)》）；商人维护费 `-20%`。游牧分支 `tr_mercantile_nomads_adopt` 为商人维护费 `-10%`、游牧契约价值 `+15%`。
+- **完成 `tr_mercantile_finish`（《商贸传统完成》，`:24-46`）**：帝国贸易产出 `+10%`，飞升天赋槽 `+1`；有 《[纵横捭阖](<#纵横捭阖>)》 DLC 时（`tr_mercantile_federations_finish`）额外解锁[贸易联盟](<#贸易联盟>)联邦类型。
 - **5 大分支节点**：
   1. `tr_mercantile_trickle_up_economics`（《积少成多》，`:48-56`）：人口贸易产出 `+15%`，且每 `100` 平民产 `+1` 贸易与 `+100` 舒适度（增 `+0.1` 消费品维护）。
-  2. `tr_mercantile_commercial_enterprise`（《商业集团》，`:58-69`，前置节点 1）：每 `100` 商人额外产 `+200` 舒适度，且贸易区划/建筑提供的商人岗位 **`+50%`**。
-  3. `tr_mercantile_adaptive_economic_policies`（《适应性商业政策》，`:71-110`）：解锁《消费者利益》与《智囊市场》贸易政策；《劳工合作社》替换为《灵活股东计划》（`tr_mercantile_worker_coop_improved_ownership`：员工所有制幸福度 `+5%`、有机岗位效率 `+5%`）；贸易联盟成员另见 `tr_mercantile_trade_fleets`（《联邦贸易舰队》：联邦舰容贡献 `+50%`）。
+  2. `tr_mercantile_commercial_enterprise`（《商业集团》，`:58-69`，前置节点 1）：每 `100` 商人额外产 `+200` 舒适度，且[贸易区划](<#贸易区划>)/建筑提供的商人岗位 **`+50%`**。
+  3. `tr_mercantile_adaptive_economic_policies`（《适应性商业政策》，`:71-110`）：解锁《[消费者利益](<#消费者利益>)》与《[智囊市场](<#智囊市场>)》贸易政策；《[劳工合作社](<#劳工合作社>)》替换为《灵活股东计划》（`tr_mercantile_worker_coop_improved_ownership`：员工所有制幸福度 `+5%`、有机岗位效率 `+5%`）；贸易联盟成员另见 `tr_mercantile_trade_fleets`（《联邦贸易舰队》：联邦舰容贡献 `+50%`）。
   4. `tr_mercantile_marketplace_of_better_ideas`（《智库市场》，`:112-132`，前置节点 3）：星球岗位贸易产出 `+10%`；巨企启用 `意志之力` 后意识形态投射 `+5%`。
-  5. `tr_mercantile_insider_trading`（《内幕交易》，`:134-146`，前置节点 3）：市场交易手续费 `-10%`。
-- **4.6 版本价值**：`4.5+` 商业协定与分部贸易全额进入帝国贸易政策转换，配合 4.6 唯物《开源思想》解锁的《知识交流》（`trade_policy_knowledge_exchange`：`50%` 贸易 + `0.1` 三系科研 + `0.15` 能量），使《商业》跃居唯物与巨企顶级科研引擎（`4.6.1` 已修复商业协定无限滚雪球漏洞，但基础高转化仍强）。
+  5. `tr_mercantile_insider_trading`（《[内幕交易](<#内幕交易>)》，`:134-146`，前置节点 3）：市场交易手续费 `-10%`。
+- **4.6 版本价值**：`4.5+` 商业协定与分部贸易全额进入帝国贸易政策转换，配合 4.6 唯物《[开源思想](<#开源思想>)》解锁的《[知识交流](<#知识交流>)》（`trade_policy_knowledge_exchange`：`50%` 贸易 + `0.1` 三系科研 + `0.15` 能量），使《[商业](<#商业>)》跃居唯物与巨企顶级科研引擎（`4.6.1` 已修复商业协定无限滚雪球漏洞，但基础高转化仍强）。
 
 #### 5. 《探索》（`tradition_discovery`）— 综合评级：A（非环世界科技流 S）
 
 - **显示条件**：无 ｜ **模板**：`tree_11_111` ｜ **源码**：、
-- **采纳 `tr_discovery_adopt`（《探索传统》，`:2-8`）**：解锁议程 `agenda_chart_the_unknown`（《探明未知》）与《制作星图》法令；异常研究速度 `+20%`。
-- **完成 `tr_discovery_finish`（《探索传统完成》，`:10-32`）**：全科研速度 `+10%`，飞升天赋槽 `+1`；有 《纵横捭阖》 DLC 时（`tr_discovery_federations_finish`）解锁研究合作组织联邦。
+- **采纳 `tr_discovery_adopt`（《探索传统》，`:2-8`）**：解锁议程 `agenda_chart_the_unknown`（《[探明未知](<#探明未知>)》）与《[制作星图](<#制作星图>)》法令；异常研究速度 `+20%`。
+- **完成 `tr_discovery_finish`（《探索传统完成》，`:10-32`）**：全科研速度 `+10%`，飞升天赋槽 `+1`；有 《[纵横捭阖](<#纵横捭阖>)》 DLC 时（`tr_discovery_federations_finish`）解锁[研究合作组织](<#研究合作组织>)联邦。
 - **5 大分支节点**：
-  1. `tr_discovery_to_boldly_go`（《勇往直前》，`:34-69`）：科研船调查速度 `+35%`、脱离几率 `+50%`（机械换名《探索者无人机》`tr_discovery_to_boldly_go_machine`、蜂巢换名《卷须探测》`tr_discovery_to_boldly_go_hive`）。
-  2. `tr_discovery_databank_uplinks`（《数据库上行链路》，`:71-104`，前置节点 1）：解锁《研究补贴》法令，研究站与星基科研产出 `+20%`；游牧版 `tr_discovery_databank_uplinks_nomads` 改为星基收集星系三系科研 `+20%`。
-  3. `tr_discovery_science_division`（《科学部门》，`:106-142`）：备选科技 `+1`、科学家上限 `+1`、科学家初始等级 `+1`（机械《研究路径优化》`tr_discovery_science_division_machine`、蜂巢《思维网络》`tr_discovery_science_division_hive`）。
-  4. `tr_discovery_polytechnic_education`（《理工教育》，`:144-185`，前置节点 3）：科学家经验获取 `+20%`、科学家维护费 `-15%`（机械《迭代型人工智能》`tr_discovery_polytechnic_education_machine`、蜂巢《超适应进化》`tr_discovery_polytechnic_education_hive`）。
+  1. `tr_discovery_to_boldly_go`（《勇往直前》，`:34-69`）：科研船调查速度 `+35%`、脱离几率 `+50%`（机械换名《[探索者](<#探索者>)无人机》`tr_discovery_to_boldly_go_machine`、蜂巢换名《卷须探测》`tr_discovery_to_boldly_go_hive`）。
+  2. `tr_discovery_databank_uplinks`（《数据库上行链路》，`:71-104`，前置节点 1）：解锁《[研究补贴](<#研究补贴>)》法令，研究站与星基科研产出 `+20%`；游牧版 `tr_discovery_databank_uplinks_nomads` 改为星基收集星系三系科研 `+20%`。
+  3. `tr_discovery_science_division`（《[科学部门](<#科学部门>)》，`:106-142`）：备选科技 `+1`、科学家上限 `+1`、科学家初始等级 `+1`（机械《研究路径优化》`tr_discovery_science_division_machine`、蜂巢《思维网络》`tr_discovery_science_division_hive`）。
+  4. `tr_discovery_polytechnic_education`（《理工教育》，`:144-185`，前置节点 3）：科学家经验获取 `+20%`、科学家维护费 `-15%`（机械《迭代型[人工智能](<#人工智能>)》`tr_discovery_polytechnic_education_machine`、蜂巢《超[适应进化](<#适应进化>)》`tr_discovery_polytechnic_education_hive`）。
   5. `tr_discovery_faith_in_science`（《娱乐实验室》，`:187-234`，前置节点 4）：常规每 100 研究员产 `+200` 舒适度，区划特化产生的研究员岗位 `+20%`（机械《维护优化》`tr_discovery_faith_in_science_machine`、蜂巢《突触营养池》`tr_discovery_faith_in_science_hive`、荒野《菌丝体网络》`tr_discovery_faith_in_science_wilderness`）。**`4.6.1` 遗留缺陷提示**：定居帝国环世界物理区划与格式塔环世界社会学区划在 `4.6.1` 脚本仍漏吃该 `+20%` 加成（见 1.3）。
 
 #### 6. 《筑防》（`tradition_unyielding`）— 综合评级：A/B（铁乌龟 S / 游牧禁用）
 
-- **显示条件**：**`is_nomadic = false`（游牧硬禁用）**，且需 《启示录》 或 《四海皆臣》 ｜ **模板**：`tree_111_11` ｜ **源码**：、
-- **采纳 `tr_unyielding_adopt`（《筑防传统》，`:1-7`）**：解锁议程 `agenda_impenetrable_border`（《固若金汤》）；恒星基地上限 `+2`，升级速度 `+50%`。
-- **完成 `tr_unyielding_finish`（《筑防传统完成》，`:9-33`）**：防御平台上限 `+50%`、恒星基地维护费 `-20%`、免星堡科技前置解锁飞升天赋 `ap_eternal_vigilance`（《戒心永存》）、飞升天赋槽 `+1`；有 《纵横捭阖》 DLC 时（`tr_unyielding_federations_finish`）解锁军事同盟联邦。
+- **显示条件**：**`is_nomadic = false`（游牧硬禁用）**，且需 《[启示录](<#启示录>)》 或 《[四海皆臣](<#四海皆臣>)》 ｜ **模板**：`tree_111_11` ｜ **源码**：、
+- **采纳 `tr_unyielding_adopt`（《[筑防传统](<#筑防传统>)》，`:1-7`）**：解锁议程 `agenda_impenetrable_border`（《[固若金汤](<#固若金汤>)》）；恒星基地上限 `+2`，升级速度 `+50%`。
+- **完成 `tr_unyielding_finish`（《[筑防传统](<#筑防传统>)完成》，`:9-33`）**：防御平台上限 `+50%`、恒星基地维护费 `-20%`、免星堡科技前置解锁飞升天赋 `ap_eternal_vigilance`（《[戒心永存](<#戒心永存>)》）、飞升天赋槽 `+1`；有 《[纵横捭阖](<#纵横捭阖>)》 DLC 时（`tr_unyielding_federations_finish`）解锁[军事同盟](<#军事同盟>)联邦。
 - **5 大分支节点**：
-  1. `tr_unyielding_resistance_is_frugal`（《防御廉价》，`:35-70`）：防御部队生命值 `+25%`，且每支防御部队产 `+0.5` 凝聚力（蜂巢/机械对应换为 `tr_unyielding_resistance_is_frugal_hive` / `_machine`）。
+  1. `tr_unyielding_resistance_is_frugal`（《防御廉价》，`:35-70`）：[防御部队](<#防御部队>)生命值 `+25%`，且每支防御部队产 `+0.5` 凝聚力（蜂巢/机械对应换为 `tr_unyielding_resistance_is_frugal_hive` / `_machine`）。
   2. `tr_unyielding_never_surrender`（《绝不投降》，`:72-99`，前置节点 1）：轨道轰炸伤害 `-25%`、厌战度增速 `-25%`、敌对宣称花费 `+25%`（格式塔为 `tr_unyielding_never_surrender_gestalt`）。
   3. `tr_unyielding_bulwark_of_harmony`（《和睦保障》，`:101-148`，前置节点 2）：防御战争造船速度 `+33%`、本土射速 `+15%`（蜂巢/机械对应 `tr_unyielding_bulwark_of_harmony_hive` / `_machine`）。
   4. `tr_unyielding_defensive_zeal`（《防御热枕》，`:150-162`）：恒星基地与防御平台伤害 `+33%`、船体 `+33%`。
-  5. `tr_unyielding_fortress_doctrine`（《堡垒学说》，`:164-272`，前置节点 4）：恒星基地上限 `+2`、升级造价 `-50%`；启用 `Nemesis` 时追加破坏星基敌对行动难度 `+4`（含 `tr_unyielding_fortress_doctrine_nemesis`、蜂巢《警戒思维过程》`_hive`/`_hive_nemesis`、机械《守护者子例程》`_machine`/`_machine_nemesis` 5 个替换）。
+  5. `tr_unyielding_fortress_doctrine`（《堡垒学说》，`:164-272`，前置节点 4）：恒星基地上限 `+2`、升级造价 `-50%`；启用 `Nemesis` 时追加破坏星基敌对行动难度 `+4`（含 `tr_unyielding_fortress_doctrine_nemesis`、蜂巢《警戒思维过程》`_hive`/`_hive_nemesis`、机械《[守护者](<#守护者>)子例程》`_machine`/`_machine_nemesis` 5 个替换）。
 
 #### 7. 《和谐》（`tradition_harmony`）— 综合评级：B（精铺/神圣契约 S）
 
 - **显示条件**：非格式塔（`is_gestalt = false`） ｜ **模板**：`tree_21_11` ｜ **源码**：、
-- **采纳 `tr_harmony_adopt`（《和谐传统》，`:1-6`）**：解锁议程 `agenda_inner_stability`（《内在稳定》）；人口维护费 `-10%`。
-- **完成 `tr_harmony_finish`（《和谐传统完成》，`:8-30`）**：殖民地飞升效果 `+25%`，飞升天赋槽 `+1`；有 《纵横捭阖》 DLC 时（`tr_harmony_federations_finish`）解锁**神圣契约**（`spiritualist_federation`）联邦。
+- **采纳 `tr_harmony_adopt`（《[和谐传统](<#和谐传统>)》，`:1-6`）**：解锁议程 `agenda_inner_stability`（《[内在稳定](<#内在稳定>)》）；人口维护费 `-10%`。
+- **完成 `tr_harmony_finish`（《[和谐传统](<#和谐传统>)完成》，`:8-30`）**：殖民地飞升效果 `+25%`，飞升天赋槽 `+1`；有 《[纵横捭阖](<#纵横捭阖>)》 DLC 时（`tr_harmony_federations_finish`）解锁**神圣契约**（`spiritualist_federation`）联邦。
 - **5 大分支节点**：
   1. `tr_harmony_mind_and_body`（《身与心》，`:121-149`）：领袖寿命 `+10` 年、国家领袖最大负面特质 `-1`。**死灵起源红线**：`origin_necrophage` 触发 `tr_harmony_unity_of_self`（《万众归一》），因未设 `inherit_effects = yes`，直接失去上述 `+10` 寿命与 `-1` 负面特质，改为尸化人口时获 `1.5` 个月凝聚力（`5–100`）。
-  2. `tr_harmony_kinship`（《亲子联系》，`:50-82`）：人口帝国规模 `-5%`、难民吸引 `+20%`；《同甘共苦》/《劳工合作社》触发 `tr_harmony_kinship_shared_burdens` 追加领袖维护费 `-20%`。
-  3. `tr_harmony_the_greater_good`（《上上善道》，`:32-48`）：执政思潮吸引 `+25%`、犯罪度 `-10`；启用 `意志之力` 后追加意识形态派系吸引 `+7.5%`。
+  2. `tr_harmony_kinship`（《亲子联系》，`:50-82`）：人口帝国规模 `-5%`、难民吸引 `+20%`；《[同甘共苦](<#同甘共苦>)》/《[劳工合作社](<#劳工合作社>)》触发 `tr_harmony_kinship_shared_burdens` 追加领袖维护费 `-20%`。
+  3. `tr_harmony_the_greater_good`（《[上上善道](<#上上善道>)》，`:32-48`）：执政思潮吸引 `+25%`、犯罪度 `-10`；启用 `意志之力` 后追加意识形态派系吸引 `+7.5%`。
   4. `tr_harmony_harmonious_directives`（《和谐法令》，`:106-119`，前置节点 1+2）：法令经费 `+50`。
   5. `tr_harmony_utopian_dream`（《乌托邦之梦》，`:84-104`，前置节点 3）：星球稳定度 `+3`（非旧文本 `+5%`）、**行星飞升成本 `-10%`**；启用 `意志之力` 后意识形态投射 `+5%`。
 
 #### 8. 《同调》（`tradition_synchronicity`）— 综合评级：B（格式塔 A / 精铺 S）
 
 - **显示条件**：仅格式塔（`is_gestalt = true`） ｜ **模板**：`tree_21_11` ｜ **源码**：、
-- **采纳 `tr_synchronicity_adopt`（《同调传统》，`:1-15`）**：解锁 4 大节点经验议程（增长/意识/监管/军团修订）；非荒野人口维护费 `-10%`（荒野为区划维护费 `-10%`）。
-- **完成 `tr_synchronicity_finish`（《同调传统已完成》，`:17-39`）**：殖民地飞升效果 `+25%`，飞升天赋槽 `+1`；机械智能（`tr_synchronicity_machine_finish`）额外解锁《工业维护》法令。
+- **采纳 `tr_synchronicity_adopt`（《同调传统》，`:1-15`）**：解锁 4 大节点经验议程（增长/意识/监管/[军团修订](<#军团修订>)）；非荒野人口维护费 `-10%`（荒野为区划维护费 `-10%`）。
+- **完成 `tr_synchronicity_finish`（《同调传统已完成》，`:17-39`）**：殖民地飞升效果 `+25%`，飞升天赋槽 `+1`；机械智能（`tr_synchronicity_machine_finish`）额外解锁《[工业维护](<#工业维护>)》法令。
 - **5 大分支节点**：
   1. `tr_synchronicity_cloned_organs`（《克隆器官》，`:138-174`）：领袖寿命 `+10` 年、负面特质上限 `-1`（机械为《自我保护协议》`tr_synchronicity_self_preservation`；死灵蜂巢为《天下一心》`tr_synchronicity_unity_of_mind`，同样不继承寿命与负面特质减免，改为尸化给凝聚力）。
   2. `tr_synchronicity_kinship_gestalt`（《同步代理》，`:64-80`）：领袖维护费 `-20%`、人口规模 `-5%`、难民吸引 `+20%`（另含无触发条件的未完成荒野变体 `tr_synchronicity_kinship_wilderness`《同步昼夜节律》）。
-  3. `tr_synchronicity_integrated_preservation`（《合并保护》，`:41-62`）：失业人口自动迁徙概率 `+30%`、评估者降 `3` 点反常度（非荒野蜂巢换名《自发同调》`tr_synchronicity_instinctive_synchronization`，后勤工蜂产 `+250` 舒适度）。
+  3. `tr_synchronicity_integrated_preservation`（《合并保护》，`:41-62`）：失业人口自动迁徙概率 `+30%`、[评估者](<#评估者>)降 `3` 点反常度（非荒野蜂巢换名《自发同调》`tr_synchronicity_instinctive_synchronization`，[后勤工蜂](<#后勤工蜂>)产 `+250` 舒适度）。
   4. `tr_synchronicity_harmonious_directives`（《灵活思维》，`:104-136`，前置节点 1+2）：法令经费 `+50`、已修复节点额外技能 `+1`（机械换名《可变式管理算法》`tr_synchronicity_harmonious_directives_machine`）。
   5. `tr_synchronicity_collective_reasoning`（《集体思维》，`:82-102`，前置节点 3）：稳定度 `+3`、**行星飞升成本 `-10%`**；启用 `意志之力` 后意识形态投射 `+5%`。
 
 #### 9. 《支配》（`tradition_domination`）— 综合评级：B（奴隶征服/蜂巢 A / 机械 C）
 
 - **显示条件**：无 ｜ **模板**：`tree_21_11` ｜ **源码**：、
-- **采纳 `tr_domination_adopt`（《支配传统》，`:1-23`）**：解锁议程 `agenda_civil_exclusion`（《公民排除》）与 `agenda_confidence_in_variance`（《信任反常》）；常规劳工产出 `+5%`、奴隶岗位效率 `+5%`、奴隶政治权力 `-25%`；格式塔替换为舒适度消耗 `-15%`。
-- **完成 `tr_domination_finish`（《支配传统完成》，`:25-77`）**：非荒野人口规模 `-5%`（荒野改为区划规模 `-5%`），飞升天赋槽 `+1`；有 《纵横捭阖》 DLC 时（`tr_domination_federations_finish` / `_wilderness_finish`）解锁**霸权**（`hegemony_federation`）联邦。
+- **采纳 `tr_domination_adopt`（《支配传统》，`:1-23`）**：解锁议程 `agenda_civil_exclusion`（《[公民排除](<#公民排除>)》）与 `agenda_confidence_in_variance`（《[信任反常](<#信任反常>)》）；常规劳工产出 `+5%`、奴隶岗位效率 `+5%`、奴隶政治权力 `-25%`；格式塔替换为舒适度消耗 `-15%`。
+- **完成 `tr_domination_finish`（《支配传统完成》，`:25-77`）**：非荒野人口规模 `-5%`（荒野改为区划规模 `-5%`），飞升天赋槽 `+1`；有 《[纵横捭阖](<#纵横捭阖>)》 DLC 时（`tr_domination_federations_finish` / `_wilderness_finish`）解锁**霸权**（`hegemony_federation`）联邦。
 - **5 大分支节点**：
-  1. `tr_domination_colonial_viceroys`（《殖民总督》，`:79-115`）：月影响力 `+0.5`、行政官上限 `+1`、初始技能 `+1`（机械《自律人工智能》`tr_domination_colonial_viceroys_machine`、蜂巢《心智相会》`tr_domination_colonial_viceroys_hive`）。
+  1. `tr_domination_colonial_viceroys`（《[殖民总督](<#殖民总督>)》，`:79-115`）：月影响力 `+0.5`、行政官上限 `+1`、初始技能 `+1`（机械《自律人工智能》`tr_domination_colonial_viceroys_machine`、蜂巢《心智相会》`tr_domination_colonial_viceroys_hive`）。
   2. `tr_domination_imperious_architecture`（《宏伟建筑》，`:117-175`）：随首府等级提供住房与行政/协调岗位（：`tr_domination_imperious_architecture_worker_coop` 每级 `+100` 住房与 `+150` 官僚；非荒野蜂巢《突触延展》`tr_domination_synaptic_extensions` 每级 `+150` 住房与 `+150` 协调员；荒野《种间信息素相容》`tr_domination_imperious_architecture_wilderness` 防御部队 `+1`；**机械智能《模块化仓库》`tr_domination_modular_depot` 改为区划规模 `-15%`**）。
-  3. `tr_domination_judgment_corps`（《审判庭》，`:217-282`）：解锁《加强监视》法案，执法者 `+1` 凝聚（灵能军团再加 `+0.5` 心灵使凝聚；平等/非威权排外换名《公信警官》`tr_domination_trust_officers`；机械《反常协议》`tr_domination_deviancy_protocols` 与蜂巢《分歧抑制》`tr_domination_divergence_supression` 均为偏离度 `-10`）。
+  3. `tr_domination_judgment_corps`（《审判庭》，`:217-282`）：解锁《[加强监视](<#加强监视>)》法案，[执法者](<#执法者>) `+1` 凝聚（[灵能军团](<#灵能军团>)再加 `+0.5` 心灵使凝聚；平等/非威权排外换名《公信警官》`tr_domination_trust_officers`；机械《反常协议》`tr_domination_deviancy_protocols` 与蜂巢《分歧抑制》`tr_domination_divergence_supression` 均为偏离度 `-10`）。
   4. `tr_domination_grand_council`（《枢密院》，`:177-215`，前置节点 1+2）：内阁经验获取 `+20%`、法令经费 `+50`（机械《多线程核心功能》`tr_domination_multi_thread`、蜂巢《突触网络》`tr_domination_synaptic_network`）。
-  5. `tr_domination_workplace_motivators`（《工地监管员》，`:284-327`，前置节点 3）：常规劳工产出 `+5%`、奴隶岗位效率 `+5%`、解锁《延长轮换》法令；非荒野格式塔《子个体网络》（`tr_domination_drone_network`）产 `+5%` 简单子个体产出并解锁《子个体超负载》；荒野《宏观代谢加速》（`tr_domination_wilderness_network`）解锁《共生体过载》。
+  5. `tr_domination_workplace_motivators`（《工地监管员》，`:284-327`，前置节点 3）：常规劳工产出 `+5%`、奴隶岗位效率 `+5%`、解锁《[延长轮换](<#延长轮换>)》法令；非荒野格式塔《子个体网络》（`tr_domination_drone_network`）产 `+5%` 简单子个体产出并解锁《[子个体超负载](<#子个体超负载>)》；荒野《宏观代谢加速》（`tr_domination_wilderness_network`）解锁《[共生体过载](<#共生体过载>)》。
 
 #### 10. 《扩张》（`tradition_expansion`）— 综合评级：B（游牧/虚居第 1 槽 S）
 
 - **显示条件**：无 ｜ **模板**：`tree_12_11` ｜ **源码**：、
-- **采纳 `tr_expansion_adopt`（《扩张传统》，`:1-29`）**：解锁议程 `agenda_superior_colonies`（《高级基础设施》）；常规殖民发育 `+25%`、居住站合金维护 `-20%`（荒野为改地 `+25%` 与星基维护 `-20%`；**游牧为巨构建造 `+25%` 与驿站及模块维护 `-20%`**）。
-- **完成 `tr_expansion_finish`（《扩张传统完成》，`:31-70`）**：非人工球最大区划 `+1`（虚居 `tr_expansion_finish_void` 为居住站区划 `+1`；游牧 `tr_expansion_finish_nomad` 为人工殖民地最大区划 `+1` 且**直接解锁游牧版《戒心永存》**），飞升天赋槽 `+1`。
+- **采纳 `tr_expansion_adopt`（《扩张传统》，`:1-29`）**：解锁议程 `agenda_superior_colonies`（《[高级基础设施](<#高级基础设施>)》）；常规殖民发育 `+25%`、居住站合金维护 `-20%`（荒野为改地 `+25%` 与星基维护 `-20%`；**游牧为巨构建造 `+25%` 与驿站及模块维护 `-20%`**）。
+- **完成 `tr_expansion_finish`（《扩张传统完成》，`:31-70`）**：非人工球最大区划 `+1`（虚居 `tr_expansion_finish_void` 为[居住站区划](<#居住站区划>) `+1`；游牧 `tr_expansion_finish_nomad` 为人工殖民地最大区划 `+1` 且**直接解锁游牧版《[戒心永存](<#戒心永存>)》**），飞升天赋槽 `+1`。
 - **5 大分支节点**：
   1. `tr_expansion_reach_for_the_stars`（《触摸星辰》，`:351-396`）：非游牧星基影响力造价 `-10%`；游牧驿站与星基造价 `-10%`（机械《信号中继站》`tr_expansion_reach_for_the_stars_machine`、蜂巢《变形突触》`tr_expansion_reach_for_the_stars_hive`）。
   2. `tr_expansion_colonization_fever`（《殖民狂潮》，`:72-141`）：新殖民地加 `1` 城区与 `100` 人口、发育速度 `+25%`（机械 `tr_expansion_colonization_fever_machine`、蜂巢 `tr_expansion_colonization_fever_hive`、荒野《万千世界之心》`tr_expansion_colonization_fever_wilderness` 随机加 1 区划；**游牧《方舟舰队》`tr_expansion_colonization_fever_nomad` 给予殖民地帝国规模 `-25%`、方舟巨构 `-5%`、方舟升级 `-10%`**）。
@@ -303,8 +303,8 @@ type: text/markdown
 
 #### 11. 《天赋》（`tradition_aptitude`）— 综合评级：C（科技/凝聚力/精铺 5–7 槽与总督大球可达 B，军事征服拉低总评）
 
-- **显示条件**：需 《至臻完人》（`has_paragon_dlc = yes`） ｜ **模板**：`tree_12_11` ｜ **源码**：、
-- **采纳 `tr_aptitude_adopt`（《天赋传统》，`:1-6`）**：解锁议程 `agenda_leadership_conditioning`（《领袖适应》）；领袖起始特质选择 `+1`。
+- **显示条件**：需 《[至臻完人](<#至臻完人>)》（`has_paragon_dlc = yes`） ｜ **模板**：`tree_12_11` ｜ **源码**：、
+- **采纳 `tr_aptitude_adopt`（《天赋传统》，`:1-6`）**：解锁议程 `agenda_leadership_conditioning`（《[领袖适应](<#领袖适应>)》）；领袖起始特质选择 `+1`。
 - **完成 `tr_aptitude_finish`（《天赋传统完成》，`:8-34`）**：领袖起始特质 `+1`，飞升天赋槽 `+1`；此外 `on_enabled`会立即为**所有已雇佣的常规阶层领袖**（`is_leader_tier = leader_tier_default`）及**招募池中全部领袖**追加 `1` 个随机普通特质（`add_trait = { trait = random_common }`）——因此实战中“先招齐核心领袖或等招募池刷满再点满”收益更高。
 - **5 大分支节点**：
   1. `tr_aptitude_the_empire_needs_you`（《帝国需要你！》，`:36-51`）：领袖雇佣费 `-25%`、招募池容量 `+1`（蜂巢/机械换名《脱颖而出》`tr_aptitude_the_empire_needs_you_hive` / `_machine`）。
@@ -316,8 +316,8 @@ type: text/markdown
 #### 12. 《适应》（`tradition_adaptability`）— 综合评级：C（游牧禁忌 D）
 
 - **显示条件**：非机械帝国（`is_machine_empire = false`） ｜ **模板**：`tree_11_12` ｜ **源码**：、
-- **采纳 `tr_adaptability_adopt`（《适应传统》，`:2-17`）**：解锁议程 `agenda_conquer_nature`（《征服自然》）；非荒野人口住房 `-10%`（荒野为建造速度 `+10%`）。
-- **完成 `tr_adaptability_finish`（《适应传统完成》，`:19-24`）**：提升全殖民地规划加成（与 ：常规专科行星 `+5%` 岗效/产出、常规工业 `+2.5%`，荒野专科采掘/电/农/精炼 `+10%`），飞升天赋槽 `+1`。**游牧红线**：游牧帝国点满后解锁方舟《定居》（`arkship_settle`），执行后强制转回定居帝国（《可汗的继业者》/神圣之路特殊规则除外）。
+- **采纳 `tr_adaptability_adopt`（《适应传统》，`:2-17`）**：解锁议程 `agenda_conquer_nature`（《[征服自然](<#征服自然>)》）；非荒野人口住房 `-10%`（荒野为建造速度 `+10%`）。
+- **完成 `tr_adaptability_finish`（《适应传统完成》，`:19-24`）**：提升全殖民地规划加成（与 ：常规专科行星 `+5%` 岗效/产出、常规工业 `+2.5%`，荒野专科采掘/电/农/精炼 `+10%`），飞升天赋槽 `+1`。**游牧红线**：游牧帝国点满后解锁方舟《定居》（`arkship_settle`），执行后强制转回定居帝国（《[可汗的继业者](<#可汗的继业者>)》/神圣之路特殊规则除外）。
 - **5 大分支节点**：
   1. `tr_adaptability_recycling`（《强化回收》，`:26-40`）：建筑与区划的稀有水晶/异星瓦斯/易爆微粒造价与维护 `-15%`。
   2. `tr_adaptability_survival_fittest`（《适者生存》，`:42-74`，前置节点 1）：轨道轰炸伤害 `-25%`、防御部队伤害 `+25%`；游牧分支 `tr_adaptability_survival_fittest_nomad` 改为全方舟船体值 `+25%`。
@@ -328,91 +328,91 @@ type: text/markdown
 #### 13. 《普适》（`tradition_versatility`）— 综合评级：C（仅机械可用）
 
 - **显示条件**：仅机械智能（`is_machine_empire = true`） ｜ **模板**：`tree_11_12` ｜ **源码**：、
-- **采纳 `tr_versatility_adopt`（《普适传统》，`:1-6`）**：解锁议程 `agenda_self_maintenance`（《自我维护》）；组装员维护 `-10%`。
+- **采纳 `tr_versatility_adopt`（《普适传统》，`:1-6`）**：解锁议程 `agenda_self_maintenance`（《[自我维护](<#自我维护>)》）；组装员维护 `-10%`。
 - **完成 `tr_versatility_finish`（《普适传统已完成》，`:8-32`）**：组装速度 `+10%`（组装员能源维护 `+1`）、飞升天赋槽 `+1`（独立机械版 `tr_versatility_finish_individual_machine` 改为舒适度消耗 `-15%`、犯罪 `-15`）。
 - **5 大分支节点**：
   1. `tr_versatility_universal_compatibility`（《普适兼容》，`:34-43`）：机械信任上限 `+50`、特使 `+1`。
   2. `tr_versatility_adaptive_programming`（《自适应编程》，`:45-57`，前置节点 1）：市场中介费 `-10%`。
   3. `tr_versatility_spatial_optimization`（《空间优化》，`:59-68`）：舒适度消耗 `-10%`（实装为 `pop_amenities_usage_no_happiness_mult = -0.1`，旧文本误译“住房 -10%”）。
   4. `tr_versatility_material_analysis`（《材料分析》，`:70-82`，前置节点 3）：星球岗位维护 `-5%`。
-  5. `tr_versatility_operational_proxies`（《代理服务器》，`:84-95`，前置节点 3）：维护子个体额外产 `+1` 凝聚力。
+  5. `tr_versatility_operational_proxies`（《代理服务器》，`:84-95`，前置节点 3）：[维护子个体](<#维护子个体>)额外产 `+1` 凝聚力。
 
 #### 14. 《博物》（`tradition_archivism`）— 综合评级：C（游牧/高标本局 A）
 
-- **显示条件**：需 《[博物天枢](<#09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴>)》（`has_grand_archive_dlc = yes`） ｜ **模板**：`tree_11_12` ｜ **源码**：、
-- **采纳 `tr_archivism_adopt`（《博物传统》，`:1-11`）**：解锁议程 `agenda_astute_observation`（《敏锐观察》）；展览解锁费 `-50%`、异常生成概率 `+5%`。
+- **显示条件**：需 《[博物天枢](<#博物天枢>)》（`has_grand_archive_dlc = yes`） ｜ **模板**：`tree_11_12` ｜ **源码**：、
+- **采纳 `tr_archivism_adopt`（《博物传统》，`:1-11`）**：解锁议程 `agenda_astute_observation`（《[敏锐观察](<#敏锐观察>)》）；展览解锁费 `-50%`、异常生成概率 `+5%`。
 - **完成 `tr_archivism_finish`（《博物传统完成》，`:13-27`）**：藏品产出 `+15%`、每完成 1 类全收集减遗珍启用费、飞升天赋槽 `+1`。
 - **5 大分支节点**：
   1. `tr_archivism_xeno_paleontology`（《异星古生物学》，`:29-39`）：考古发掘速度 `+30%`、每次线索 `+1`、科学家经验 `+30%`。
-  2. `tr_archivism_frontier_archaeology`（《前线考古》，`:81-125`，前置节点 1）：科研船航速 `+35%`、维护 `-50%`，允许发掘无主星系考古点并获随机异星奇景标本；**游牧匿名替换允许在任意国境内星系发掘[考古遗址](<#06.1 · 全 124 处考古遗址名称、分歧与奖励图鉴>)**（无科研协定扣好感）。
-  3. `tr_archivism_expert_negociation`（《谈判专家》，`:41-79`）：出售标本收益 `+200%`，每件展览提供外交权重（灭绝政体换为《星海收割者》`tr_archivism_expert_negociation_homicidal`，每件展览产每月凝聚力）。
-  4. `tr_archivism_flawless_display`（《无瑕展览》，`:127-145`，前置节点 3）：每展示 1 件稀有以上标本提升同类别产出，获随机美学大观标本。
-  5. `tr_archivism_exhibition_specialization`（《展览专场》，`:147-166`，前置节点 3）：标本储存冷却 `-25%`、解锁《展览重点》政策、获随机星海往事标本。
+  2. `tr_archivism_frontier_archaeology`（《[前线考古](<#前线考古>)》，`:81-125`，前置节点 1）：科研船航速 `+35%`、维护 `-50%`，允许发掘无主星系考古点并获随机异星奇景标本；**游牧匿名替换允许在任意国境内星系发掘[考古遗址](<#考古遗址>)**（无科研协定扣好感）。
+  3. `tr_archivism_expert_negociation`（《[谈判专家](<#谈判专家>)》，`:41-79`）：出售标本收益 `+200%`，每件展览提供外交权重（灭绝政体换为《[星海收割者](<#星海收割者>)》`tr_archivism_expert_negociation_homicidal`，每件展览产每月凝聚力）。
+  4. `tr_archivism_flawless_display`（《[无瑕展览](<#无瑕展览>)》，`:127-145`，前置节点 3）：每展示 1 件稀有以上标本提升同类别产出，获随机美学大观标本。
+  5. `tr_archivism_exhibition_specialization`（《[展览专场](<#展览专场>)》，`:147-166`，前置节点 3）：标本储存冷却 `-25%`、解锁《[展览重点](<#展览重点>)》政策、获随机星海往事标本。
 
 #### 15. 《密谋》（`tradition_subterfuge`）— 综合评级：C（后期补闪避/追踪/隐形 B）
 
 - **显示条件**：需 `Nemesis`（`has_nemesis = yes`） ｜ **模板**：`tree_12_12` ｜ **源码**：、
-- **采纳 `tr_subterfuge_adopt`（《密谋传统》，`:1-8`）**：解锁议程 `agenda_uncover_secrets`（《发现秘密》）；谍报花费 `-25%`、破译 `+1`、密谋科技权重 `5×`。
-- **完成 `tr_subterfuge_finish`（《密谋传统完成》，`:10-72`）**：成功行动返还 `50%` 渗透等级，飞升天赋槽 `+1`；有 《First Contact Story Pack》时（`tr_subterfuge_cloaking_finish`）隐形强度 `+1`；有 《虚境之影》 时额外解锁**代理人战争**外交行动。
+- **采纳 `tr_subterfuge_adopt`（《密谋传统》，`:1-8`）**：解锁议程 `agenda_uncover_secrets`（《[发现秘密](<#发现秘密>)》）；谍报花费 `-25%`、破译 `+1`、密谋科技权重 `5×`。
+- **完成 `tr_subterfuge_finish`（《密谋传统完成》，`:10-72`）**：成功行动返还 `50%` 渗透等级，飞升天赋槽 `+1`；有 《First Contact Story Pack》时（`tr_subterfuge_cloaking_finish`）隐形强度 `+1`；有 《[虚境之影](<#虚境之影>)》 时额外解锁**代理人战争**外交行动。
 - **5 大分支节点**：
   1. `tr_subterfuge_information_security`（《信息安全》，`:74-83`）：加密 `+1`、**全舰队闪避 `+5`**。
   2. `tr_subterfuge_operational_security`（《行动安全》，`:126-149`）：破译 `+1`、谍报行动技能 `+2`、**全舰队追踪 `+10`**（格式塔换名《密谋子个体》`tr_subterfuge_operational_security_gestalt`）。
-  3. `tr_subterfuge_nda`（《保密协议》，`:85-124`，前置节点 1）：敌对谍报难度 `+1`、花费 `+20%`（蜂巢《关闭开放性末梢》`tr_subterfuge_nda_hive`、机械《改进型加密算法》`tr_subterfuge_nda_machine`）。
+  3. `tr_subterfuge_nda`（《[保密协议](<#保密协议>)》，`:85-124`，前置节点 1）：敌对谍报难度 `+1`、花费 `+20%`（蜂巢《关闭开放性末梢》`tr_subterfuge_nda_hive`、机械《改进型加密算法》`tr_subterfuge_nda_machine`）。
   4. `tr_subterfuge_double_agents`（《双面间谍》，`:151-168`，前置节点 1+2）：特使 `+1`、情报网等级上限 `+10`（窃密加情报）。
   5. `tr_subterfuge_shadow_recruits`（《影子特工》，`:170-182`，前置节点 2）：情报网每日增长 `+50%`。
 
 #### 16. 《敌意》（`tradition_enmity`）— 综合评级：D（极限宿敌压制 C）
 
-- **显示条件**：禁灭绝政体、禁同化斗士、禁闭境锁国 ｜ **模板**：`tree_11_111` ｜ **源码**：、
-- **采纳 `tr_enmity_adopt`（《敌意传统》，`:1-55`）**：解锁议程 `agenda_second_strike`（《二次打击》）；宿敌上限 `+1`；启用 `意志之力` 追加**意识形态宿敌上限 `+1`**；游牧版（`tr_enmity_adopt_nomads.txt`）每名宿敌或对立意识形态赋予 `+3%` 增长与 `+3%` 组装。
-- **完成 `tr_enmity_finish`（《敌意已完成》，`:57-63`）**：特使 `+1`、解锁《敌意》外交姿态、飞升天赋槽 `+1`。
+- **显示条件**：禁灭绝政体、禁[同化斗士](<#同化斗士>)、禁闭境锁国 ｜ **模板**：`tree_11_111` ｜ **源码**：、
+- **采纳 `tr_enmity_adopt`（《敌意传统》，`:1-55`）**：解锁议程 `agenda_second_strike`（《[二次打击](<#二次打击>)》）；宿敌上限 `+1`；启用 `意志之力` 追加**意识形态宿敌上限 `+1`**；游牧版（`tr_enmity_adopt_nomads.txt`）每名宿敌或对立意识形态赋予 `+3%` 增长与 `+3%` 组装。
+- **完成 `tr_enmity_finish`（《敌意已完成》，`:57-63`）**：特使 `+1`、解锁《[敌意](<#敌意>)》[外交姿态](<#外交姿态>)、飞升天赋槽 `+1`。
 - **5 大分支节点**：
   1. `tr_enmity_rise_to_the_occasion`（《迎难而上》，`:65-86`）：每名宿敌/对立意识形态赋予三类领袖上限 `+0.5` 并**向下取整**（`2` 宿敌 = `+1`，`4` 宿敌 = `+2`）。
-  2. `tr_enmity_consumate_contrarian`（《完美反制》，`:88-111`，前置节点 1）：反对议案外交权重 `+50%`；启用 `意志之力` 追加外来意识形态抗性 `+5%`、宿敌意识形态抗性 `+5%`。
-  3. `tr_enmity_match`（**《势均力敌》`4.6.1` 已修复意识形态宿敌监护者校验**，`:112-133`）：舰队劣势于宿敌或意识形态宿敌时**造船速度 `+10%`、造船造价 `-5%`**；科技劣势时**研究员维护费 `-15%`**（已移除旧版科研所建造加速）；经济劣势时**劳工与低级子个体岗位效率 `+10%`**。
-  4. `tr_enmity_outpace`（《出其不意》，`:135-147`，前置节点 3）：对宿敌伤害 `+15%`；启用 `意志之力` 追加对意识形态宿敌伤害 `+15%`。
+  2. `tr_enmity_consumate_contrarian`（《完美反制》，`:88-111`，前置节点 1）：反对议案外交权重 `+50%`；启用 `意志之力` 追加[外来意识](<#外来意识>)形态抗性 `+5%`、宿敌意识形态抗性 `+5%`。
+  3. `tr_enmity_match`（**《[势均力敌](<#势均力敌>)》`4.6.1` 已修复意识形态宿敌监护者校验**，`:112-133`）：舰队劣势于宿敌或意识形态宿敌时**造船速度 `+10%`、造船造价 `-5%`**；科技劣势时**研究员维护费 `-15%`**（已移除旧版科研所建造加速）；经济劣势时**劳工与低级子个体岗位效率 `+10%`**。
+  4. `tr_enmity_outpace`（《[出其不意](<#出其不意>)》，`:135-147`，前置节点 3）：对宿敌伤害 `+15%`；启用 `意志之力` 追加对意识形态宿敌伤害 `+15%`。
   5. `tr_enmity_eclipse`（《永无天日》，`:149-163`，前置节点 4）：在羞辱战争（`wg_humiliation`）获胜后 `10` 年内（`3600` 天），每名宿敌或对立意识形态给予 `+2%` 三系科研产出与 `+2%` 凝聚力产出。
 
 #### 17. 《外交》（`tradition_diplomacy`）— 综合评级：D（科研联邦过渡 C）
 
 - **显示条件**：禁闭境锁国、吞噬蜂巢、`origin_endbringers` ｜ **模板**：`tree_11_12` ｜ **源码**：、
-- **采纳 `tr_diplomacy_adopt`（《外交传统》，`:1-8`）**：解锁议程 `agenda_build_relations`（《建立关系》）与《外交津贴》法令；外交影响力维护 `-50%`、花费 `-25%`。
+- **采纳 `tr_diplomacy_adopt`（《外交传统》，`:1-8`）**：解锁议程 `agenda_build_relations`（《[建立关系](<#建立关系>)》）与《[外交津贴](<#外交津贴>)》法令；外交影响力维护 `-50%`、花费 `-25%`。
 - **完成 `tr_diplomacy_finish`（《外交传统完成》，`:10-24`）**：每月联邦经验 `+2`、外交权重 `+10%`、行政官上限 `+1`、飞升天赋槽 `+1`；**启用 `意志之力` 时额外解锁《播种和平》（`action_sow_peace`）外交行动**。
 - **5 大分支节点**：
-  1. `tr_diplomacy_the_federation`（《联邦》，`:26-51`）：联邦凝聚度 `+1`、特使 `+1`、解锁建立星海联邦（但高强构筑可由商业/探索/筑防替代）。
+  1. `tr_diplomacy_the_federation`（《[联邦](<#联邦>)》，`:26-51`）：联邦凝聚度 `+1`、特使 `+1`、解锁建立星海联邦（但高强构筑可由商业/探索/筑防替代）。
   2. `tr_diplomacy_entente_coordination`（《挚诚协作》，`:53-83`，前置节点 1）：联邦海军容量贡献 `+100%`、边境摩擦 `-25%`；游牧匿名替换改为联邦海军贡献 `+100%` 与游牧契约价值 `+25%`。
   3. `tr_diplomacy_diplomatic_networking`（《外交情报网》，`:85-115`）：大使馆 `+3` 凝聚、免大使馆签高级协定；启用 `意志之力` 时意识形态抗性 `-5%`（格式塔为 `tr_diplomacy_diplomatic_networking_gestalt`）。
-  4. `tr_diplomacy_direct_diplomacy`（《直接外交》，`:117-130`，前置节点 3）：信任上限 `+50`、信任增长 `+33%`。
-  5. `tr_diplomacy_eminent_diplomats`（《杰出外交官》，`:132-160`，前置节点 3）：外交接受度 `+5`，特使改善关系每月 `1%` 获外交支持（格式塔《改良特使子个体》`tr_diplomacy_eminent_diplomats_gestalt`）。
+  4. `tr_diplomacy_direct_diplomacy`（《[直接外交](<#直接外交>)》，`:117-130`，前置节点 3）：信任上限 `+50`、信任增长 `+33%`。
+  5. `tr_diplomacy_eminent_diplomats`（《杰出外交官》，`:132-160`，前置节点 3）：外交接受度 `+5`，特使改善关系每月 `1%` 获[外交支持](<#外交支持>)（格式塔《改良特使子个体》`tr_diplomacy_eminent_diplomats_gestalt`）。
 
 #### 18. 《权术》（`tradition_politics`）— 综合评级：D（凝聚力/理事会局 C）
 
-- **显示条件**：需 《纵横捭阖》（`host_has_dlc = Federations`），禁灭绝政体 ｜ **模板**：`tree_11_11_21` ｜ **源码**：、
-- **采纳 `tr_politics_adopt`（《权术传统》，`:1-11`，前置需已成立[星海共同体](<#08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴>)）**：解锁议程 `agenda_pioneer_politics`（《先锋政治》）；特使 `+1`，驻星海共同体行政官每级产 `+0.1` 影响力。
+- **显示条件**：需 《[纵横捭阖](<#纵横捭阖>)》（`host_has_dlc = Federations`），禁灭绝政体 ｜ **模板**：`tree_11_11_21` ｜ **源码**：、
+- **采纳 `tr_politics_adopt`（《权术传统》，`:1-11`，前置需已成立[星海共同体](<#星海共同体>)）**：解锁议程 `agenda_pioneer_politics`（《[先锋政治](<#先锋政治>)》）；特使 `+1`，驻星海共同体行政官每级产 `+0.1` 影响力。
 - **完成 `tr_politics_finish`（《权术传统已完成》，`:13-20`）**：外交权重 `+10%`、解锁 4 项星海特殊议案（含宪政豁免）、飞升天赋槽 `+1`。
 - **5 大分支节点**：
   1. `tr_politics_quid_pro_quo`（《等价交换》，`:22-29`）：支持议案通过时获提出者 `1` 个外交支持。
-  2. `tr_politics_gravitas`（《无上庄严》，`:31-43`）：提案/反对影响力花费 `-25%`，驻共同体行政官每级 `+2.5%` 外交权重。
+  2. `tr_politics_gravitas`（《[无上庄严](<#无上庄严>)》，`:31-43`）：提案/反对影响力花费 `-25%`，驻共同体行政官每级 `+2.5%` 外交权重。
   3. `tr_politics_national_agenda`（《国民议程》，`:45-56`，前置节点 1）：自己提出的议案通过时获 **`18` 个月凝聚力**奖励。
   4. `tr_politics_persistent_petitioners`（《执着请愿》，`:58-69`，前置节点 2）：他国议案通过后获得 `+25%` 外交权重直至己方议案通过。
   5. `tr_politics_extraordinary_powers`（《特别权力》，`:71-85`，前置节点 3+4）：否决权与紧急措施冷却 `-25%`。
 
 #### 19. 《驯化》（`tradition_domestication`）— 综合评级：D（《万兽之王》局第 1 槽 S）
 
-- **显示条件**：需 《博物天枢》 ｜ **模板**：`tree_12_12` ｜ **源码**：、
-- **采纳 `tr_domestication_adopt`（《驯化传统》，`:1-10`，前置需科技 `tech_alien_cloning`）**：解锁议程 `agenda_galactic_trawling`（《星系网捕》）；农夫产出 `+20%`、太空兽群造价 `-10%`。
+- **显示条件**：需 《[博物天枢](<#博物天枢>)》 ｜ **模板**：`tree_12_12` ｜ **源码**：、
+- **采纳 `tr_domestication_adopt`（《驯化传统》，`:1-10`，前置需科技 `tech_alien_cloning`）**：解锁议程 `agenda_galactic_trawling`（《[星系网捕](<#星系网捕>)》）；农夫产出 `+20%`、[太空兽群](<#太空兽群>)造价 `-10%`。
 - **完成 `tr_domestication_finish`（《驯化传统完成》，`:12-29`）**：太空兽群经验获取 `+50%`、按所控太空兽群类型提供附加修正、飞升天赋槽 `+1`。
 - **5 大分支节点**：
-  1. `tr_domestication_containment_protocols`（《收容协议》，`:31-45`）：生态馆容量 `+25%`、捕获概率 `+20%`。
-  2. `tr_domestication_bio_repurposing`（《生物再利用》，`:47-92`）：清理障碍速度 `+33%`、清有机障碍得食物、阵亡兽群回收 `10%` 残骸（重生者版免游牧减 `-10%` 复活兽群费；**游牧《虚空牧者》`tr_domestication_bio_repurposing_nomads` 令 5 类太空兽群各产 `+1` 对应基础资源**）。
-  3. `tr_domestication_astrozoology`（《星际动物学》，`:94-108`，前置节点 1）：兽群每月繁殖概率 `+1`、屠宰奖励 `+25%`（捕获/繁育时双倍）。
-  4. `tr_domestication_metabolic_regulation`（《代谢调控》，`:110-162`，前置节点 1+2）：逻辑增长 `+5%`（机械为组装 `+5%`、荒野为建造耗时 `-5%`）、兽群建造速度 `+15%`、解锁《代谢调控》政策。
+  1. `tr_domestication_containment_protocols`（《[收容协议](<#收容协议>)》，`:31-45`）：生态馆容量 `+25%`、捕获概率 `+20%`。
+  2. `tr_domestication_bio_repurposing`（《生物再利用》，`:47-92`）：[清理障碍](<#清理障碍>)速度 `+33%`、清有机障碍得食物、阵亡兽群回收 `10%` 残骸（重生者版免游牧减 `-10%` 复活兽群费；**游牧《虚空牧者》`tr_domestication_bio_repurposing_nomads` 令 5 类太空兽群各产 `+1` 对应基础资源**）。
+  3. `tr_domestication_astrozoology`（《[星际动物学](<#星际动物学>)》，`:94-108`，前置节点 1）：兽群每月繁殖概率 `+1`、屠宰奖励 `+25%`（捕获/繁育时双倍）。
+  4. `tr_domestication_metabolic_regulation`（《[代谢调控](<#代谢调控>)》，`:110-162`，前置节点 1+2）：逻辑增长 `+5%`（机械为组装 `+5%`、荒野为建造耗时 `-5%`）、兽群建造速度 `+15%`、解锁《[代谢调控](<#代谢调控>)》政策。
   5. `tr_domestication_killer_instinct`（《杀手直觉》，`:164-195`，前置节点 2）：太空兽群伤害 `+15%`、航速 `+15%`（灭绝变体 `tr_domestication_killer_instinct_homicidal`）。
 
 #### 20. 《后勤》（`tradition_logistics`）— 综合评级：D（仅格式塔可用）
 
 - **显示条件**：仅格式塔（`is_gestalt = true`） ｜ **模板**：`tree_11_12` ｜ **源码**：、
-- **采纳 `tr_logistics_adopt`（《后勤传统》，`:1-6`）**：解锁议程 `agenda_open_markets`（《开放市场》）；后勤子个体岗位效率 `+5%`。
+- **采纳 `tr_logistics_adopt`（《后勤传统》，`:1-6`）**：解锁议程 `agenda_open_markets`（《[开放市场](<#开放市场>)》）；后勤子个体岗位效率 `+5%`。
 - **完成 `tr_logistics_finish`（《后勤传统完成》，`:8-13`）**：帝国贸易产出 `+10%`，飞升天赋槽 `+1`（无贸易联盟，无高收益贸易转化政策）。
 - **5 大分支节点**：
   1. `tr_logistics_1`（《嵌入式协作》，`:15-26`）：每 `100` 后勤子个体产 `+2` 贸易（`planet_traders_trade_produces_add = 2`）。
@@ -427,11 +427,11 @@ type: text/markdown
 
 | 传统树 / 节点（官方简中） | Wiki 与脚本核实补充数值 | 机制或勘误说明 | 信源定位 |
 | --- | --- | --- | --- |
-| 探索》完成（tr_discovery_finish） / 《筑防》完成 `tr_unyielding_finish` | `3` 阶《学邦》研究缓存点 **`+1000`** 科研点；`3` 阶《戍邦》境内星系敌舰每日船体再生 **`-0.5`** | 仅在拥有《四海皆臣》且帝国处于对应 `3` 阶专科附庸关系时额外生效 | `Traditions`、 |
+| 探索》完成（tr_discovery_finish） / 《[筑防](<#筑防>)》完成 `tr_unyielding_finish` | `3` 阶《[学邦](<#学邦>)》研究缓存点 **`+1000`** 科研点；`3` 阶《[戍邦](<#戍邦>)》境内星系敌舰每日船体再生 **`-0.5`** | 仅在拥有《[四海皆臣](<#四海皆臣>)》且帝国处于对应 `3` 阶专科附庸关系时额外生效 | `Traditions`、 |
 | 宏伟建筑（tr_domination_imperious_architecture） | 常规帝国 `1 / 2 / 3 / 4 / 5` 级首府分别加 **`+50 / +100 / +200 / +400 / +800`** 住房与政治家岗位 | 按首府阶数指数翻倍（劳工合作社与蜂巢按每级线性递增） | `Traditions`、 |
 | 公共工程局（tr_prosperity_public_works） | 常规城区 `+100`、理想城居住区划 **`+300`**、环世界城区 **`+500`**、荒野区划 **`+50`**、游牧居住甲板 `+250` 住房 | 环世界与理想城区划的单区划住房增幅最高 | `Traditions`、 |
-| 三人行必有我师（tr_statecraft_amongst_peers） / 《国民议程》`tr_politics_national_agenda` | 启动议程时每名内阁官员获 **`150 × 当前技能等级`** 经验；提案通过 `18` 个月凝聚力奖励上下限为 **`250`–`1,000,000`** | 《普适》完成（`tr_versatility_finish`）另令维护子个体产 **`+2` 舒适度**，并在有《游牧》DLC 时同《适应》一样解锁启航与定居 | `Traditions`、 |
-| 天赋（tr_aptitude_finish） 与《优化神经学》`tr_purity_optimized_neurology` | **`4.6.1` 修复**：追加 `has_leader_flag = leader_golden_generation` 判定，《黄金世代》培育领袖现可正常获赠 `1` 个随机普通特质 | 另注意简中本地化对 `tr_aptitude_adopt` 描述误写“领袖起始特质 `+1`”，实装采纳为特质备选 `+1`、完成方为起始特质 `+1` | 、`traditions_l_simp_chinese.yml` |
+| 三人行必有我师（tr_statecraft_amongst_peers） / 《国民议程》`tr_politics_national_agenda` | 启动议程时每名内阁官员获 **`150 × 当前技能等级`** 经验；提案通过 `18` 个月凝聚力奖励上下限为 **`250`–`1,000,000`** | 《[普适](<#普适>)》完成（`tr_versatility_finish`）另令维护子个体产 **`+2` 舒适度**，并在有《[游牧](<#游牧>)》DLC 时同《[适应](<#适应>)》一样解锁启航与定居 | `Traditions`、 |
+| [天赋](<#天赋>)（tr_aptitude_finish） 与《[优化神经学](<#优化神经学>)》`tr_purity_optimized_neurology` | **`4.6.1` 修复**：追加 `has_leader_flag = leader_golden_generation` 判定，《[黄金世代](<#黄金世代>)》培育领袖现可正常获赠 `1` 个随机普通特质 | 另注意简中本地化对 `tr_aptitude_adopt` 描述误写“领袖起始特质 `+1`”，实装采纳为特质备选 `+1`、完成方为起始特质 `+1` | 、`traditions_l_simp_chinese.yml` |
 
 ---
 
@@ -441,79 +441,79 @@ type: text/markdown
 
 #### 4.1 BioGenesis 三线 + 回退树 + 占位分类（38 节点）
 
-1. **`tradition_purity`（《纯净》，《生物创世纪》）**
-   - 采纳 `tr_purity_adopt`（《纯净传统》，需 `purity_tradition_unlocked`）：解锁议程 `agenda_purity_perfection`（《至臻协议》），领袖寿命 `+20%`。
+1. **`tradition_purity`（《[纯净](<#纯净>)》，《[生物创世纪](<#生物创世纪>)》）**
+   - 采纳 `tr_purity_adopt`（《纯净传统》，需 `purity_tradition_unlocked`）：解锁议程 `agenda_purity_perfection`（《[至臻协议](<#至臻协议>)》），领袖寿命 `+20%`。
    - 完成 `tr_purity_finish`（《纯净传统完成》）：AP 槽 `+1`、解锁纯净进阶政体（荒野无进阶政体，改为每座建筑/区划加 `+3%` 建造与决议速度且全区划无上限）。
-   - 分支：1) `tr_purity_genotype_regeneration`（《遗传再生》：蜂巢同化、可删有益与加负面特质；荒野 `tr_purity_genotype_regeneration_wilderness` 同化为未开智）；2) `tr_purity_exemplary_genetics`（《基因范例》，前置 1：`+6` 点数、`+2` 槽位、改造费 `-50%`、高级特质减费）；3) `tr_purity_stage_1_swap`（《可变传统 I》）；4) `tr_purity_stage_2_swap`（《可变传统 II》，前置 3）；5) `tr_purity_stage_3_swap`（《可变传统 III》，前置 3）。
-2. **`tradition_cloning`（《克隆》，《生物创世纪》）**
-   - 采纳 `tr_cloning_adopt`（《克隆传统》，需 `cloning_tradition_unlocked`）：解锁议程 `agenda_cloning_replication`（《复制倡议》），克隆仓多产 `+1.5` 月有机增长（克隆大军 `tr_cloning_adopt_clone_army` 增维持人口）。
-   - 完成 `tr_cloning_finish`（《克隆传统完成》）：AP 槽 `+1`、每级首府 `+1` 克隆仓上限、解锁克隆进阶政体（克隆大军版 `tr_cloning_finish_clone_army`）。
-   - 分支：1) `tr_cloning_evolutionary_extrapolation`（《演化外推法》：生物学研速 `+15%`、克隆仓维护 `-50%`、蜂巢同化）；2) `tr_cloning_somatic_synthesization`（《躯体合成》：`+4` 点数、`+2` 槽位、改造费 `-50%`、至臻克隆部队；克隆大军 `tr_cloning_somatic_synthesization_clone_army`）；3) `tr_cloning_stage_1_swap`（《可变传统 I》，前置 1）；4) `tr_cloning_stage_3_swap`（《可变传统 III》，前置 1+2）；5) `tr_cloning_stage_2_swap`（《可变传统 II》，前置 2）。
-3. **`tradition_mutation`（《变异》，《生物创世纪》）**
-   - 采纳 `tr_mutation_adopt`（《变异传统》，需 `mutation_tradition_unlocked`）：解锁议程 `agenda_mutation_divergence`（《分化指令》），主物种获 `trait_adaptive_mutations`（演化猎手 `tr_mutation_adopt_evo_pred` 解锁《演化指令》议程与社会学收益）。
-   - 完成 `tr_mutation_finish`（《变异传统完成》）：AP 槽 `+1`、解锁变异进阶政体。
-   - 分支：1) `tr_mutation_stage_1_swap`（《可变传统 I》）；2) `tr_mutation_planned_polymorphism`（《计划多态》：`+200` 自动改造、`适应`特质增至 `+10%`；演化猎手 `tr_mutation_planned_polymorphism_evo_pred` `可塑`增至 `+15%`）；3) `tr_mutation_stage_2_swap`（《可变传统 II》，前置 1）；4) `tr_mutation_stage_3_swap`（《可变传统 III》，前置 1）；5) `tr_mutation_unnatural_selection`（《非自然选择》，前置 2：`+4` 点数、`+4` 槽位、改造费 `-50%`、无视表型限制；演化猎手 `tr_mutation_unnatural_selection_evo_pred` 局势必出随机表型特质）。
+   - 分支：1) `tr_purity_genotype_regeneration`（《遗传再生》：蜂巢同化、可删有益与加负面特质；荒野 `tr_purity_genotype_regeneration_wilderness` 同化为[未开智](<#未开智>)）；2) `tr_purity_exemplary_genetics`（《[基因范例](<#基因范例>)》，前置 1：`+6` 点数、`+2` 槽位、改造费 `-50%`、高级特质减费）；3) `tr_purity_stage_1_swap`（《可变传统 I》）；4) `tr_purity_stage_2_swap`（《可变传统 II》，前置 3）；5) `tr_purity_stage_3_swap`（《可变传统 III》，前置 3）。
+2. **`tradition_cloning`（《[克隆](<#克隆>)》，《[生物创世纪](<#生物创世纪>)》）**
+   - 采纳 `tr_cloning_adopt`（《[克隆传统](<#克隆传统>)》，需 `cloning_tradition_unlocked`）：解锁议程 `agenda_cloning_replication`（《[复制倡议](<#复制倡议>)》），[克隆仓](<#克隆仓>)多产 `+1.5` 月有机增长（[克隆大军](<#克隆大军>) `tr_cloning_adopt_clone_army` 增维持人口）。
+   - 完成 `tr_cloning_finish`（《[克隆传统](<#克隆传统>)完成》）：AP 槽 `+1`、每级首府 `+1` 克隆仓上限、解锁克隆进阶政体（克隆大军版 `tr_cloning_finish_clone_army`）。
+   - 分支：1) `tr_cloning_evolutionary_extrapolation`（《演化外推法》：生物学研速 `+15%`、克隆仓维护 `-50%`、蜂巢同化）；2) `tr_cloning_somatic_synthesization`（《[躯体合成](<#躯体合成>)》：`+4` 点数、`+2` 槽位、改造费 `-50%`、至臻克隆部队；克隆大军 `tr_cloning_somatic_synthesization_clone_army`）；3) `tr_cloning_stage_1_swap`（《可变传统 I》，前置 1）；4) `tr_cloning_stage_3_swap`（《可变传统 III》，前置 1+2）；5) `tr_cloning_stage_2_swap`（《可变传统 II》，前置 2）。
+3. **`tradition_mutation`（《[变异](<#变异>)》，《[生物创世纪](<#生物创世纪>)》）**
+   - 采纳 `tr_mutation_adopt`（《[变异传统](<#变异传统>)》，需 `mutation_tradition_unlocked`）：解锁议程 `agenda_mutation_divergence`（《[分化指令](<#分化指令>)》），主物种获 `trait_adaptive_mutations`（[演化猎手](<#演化猎手>) `tr_mutation_adopt_evo_pred` 解锁《[演化指令](<#演化指令>)》议程与社会学收益）。
+   - 完成 `tr_mutation_finish`（《[变异传统](<#变异传统>)完成》）：AP 槽 `+1`、解锁变异进阶政体。
+   - 分支：1) `tr_mutation_stage_1_swap`（《可变传统 I》）；2) `tr_mutation_planned_polymorphism`（《[计划多态](<#计划多态>)》：`+200` 自动改造、`适应`特质增至 `+10%`；演化猎手 `tr_mutation_planned_polymorphism_evo_pred` `可塑`增至 `+15%`）；3) `tr_mutation_stage_2_swap`（《可变传统 II》，前置 1）；4) `tr_mutation_stage_3_swap`（《可变传统 III》，前置 1）；5) `tr_mutation_unnatural_selection`（《[非自然选择](<#非自然选择>)》，前置 2：`+4` 点数、`+4` 槽位、改造费 `-50%`、无视表型限制；演化猎手 `tr_mutation_unnatural_selection_evo_pred` 局势必出随机表型特质）。
 4. **`tradition_dummy`（占位分类，10 节点）**
-   - **机制定位**： 中第 33 项分类（`potential = { always = no }`、`ai_weight = { factor = 0 }`），专门挂载 《生物创世纪》 三线局势阶段 1–3 可变传统节点的原生模板与工具提示原型（具体在三线内通过 `tr_genetic_stage_1/2/3_*_swap` 等跨树调用）：
-     - `tr_cloning_genomic_growth`（《染色体增长》：，`-10%` 人口维护与舒适度、基因组研究所增月增长；克隆大军 `tr_cloning_genomic_growth_clone_army`）
-     - `tr_purity_optimized_neurology`（《优化神经学》：，`+1` 初始特质、`-25%` 初始年龄、`-1` 负面特质上限、全现有/池中领袖加 1 随机普通特质）
-     - `tr_mutation_environmental_integration`（《环境整合》：，转 `trait_auto_hab_preference`、宜居上限 `+50%`；变异政体升级 `tr_mutation_empowered_environmental_integration` 达 `+125%`；演化猎手 `_evo_pred` 系列）
+   - **机制定位**： 中第 33 项分类（`potential = { always = no }`、`ai_weight = { factor = 0 }`），专门挂载 《[生物创世纪](<#生物创世纪>)》 三线局势阶段 1–3 可变传统节点的原生模板与工具提示原型（具体在三线内通过 `tr_genetic_stage_1/2/3_*_swap` 等跨树调用）：
+     - `tr_cloning_genomic_growth`（《染色体增长》：，`-10%` 人口维护与舒适度、[基因组研究所](<#基因组研究所>)增月增长；克隆大军 `tr_cloning_genomic_growth_clone_army`）
+     - `tr_purity_optimized_neurology`（《[优化神经学](<#优化神经学>)》：，`+1` 初始特质、`-25%` 初始年龄、`-1` 负面特质上限、全现有/池中领袖加 1 随机普通特质）
+     - `tr_mutation_environmental_integration`（《[环境整合](<#环境整合>)》：，转 `trait_auto_hab_preference`、宜居上限 `+50%`；变异政体升级 `tr_mutation_empowered_environmental_integration` 达 `+125%`；演化猎手 `_evo_pred` 系列）
      - `tr_purity_heightened_attributes`（《加强能力》：，每级医疗建筑 `+5%` + 基因组研究所 `+15%` 有机岗效；荒野 `-25%` 区划与殖民规模）
-     - `tr_cloning_artificial_population`（《人造人口》：，`+50%` 执政吸引、每百基因研究员 `-10` 犯罪、`trait_vat_grown` `-10%` 人口规模；克隆大军 `tr_cloning_artificial_population_clone_army`）
+     - `tr_cloning_artificial_population`（《[人造人口](<#人造人口>)》：，`+50%` 执政吸引、每百基因研究员 `-10` 犯罪、`trait_vat_grown` `-10%` 人口规模；克隆大军 `tr_cloning_artificial_population_clone_army`）
      - `tr_mutation_somatic_subversiveness`（《躯体破坏》：，`+1` 领袖技能、`+10%` 领袖经验、`+10%` 领袖寿命；演化猎手 `_evo_pred`）
      - `tr_purity_imperfection_remediation`（《修复瑕疵》：，`+25` 亚种整合、`+33%` 净化速、`-10%` 人口规模；亲外 `tr_purity_imperfection_remediation_xenophile` `+50` 整合；荒野 `tr_purity_imperfection_remediation_wilderness` 扩球上限 `+5` 至 `30`）
-     - `tr_cloning_biochemical_composure`（《生化镇定》：，领袖获备用克隆体特质；克隆大军 `tr_cloning_biochemical_composure_clone_army`）
-     - `tr_cloning_biochemical_composure_clones`（《再生克隆》：，克隆政体专属，定期刷新备用克隆体且格式塔 `+2` 内阁技能；`tr_cloning_biochemical_composure_clones_clone_army` 含第 3 阶段旗标笔误）
-     - `tr_mutation_nucleotide_isolation`（《核苷酸分离》：，解锁生物适应/社会费洛蒙/有限再生及利维坦特质；演化猎手 `tr_mutation_nucleotide_isolation_evo_pred` `+25%` 局势速度）
-5. **`tradition_genetics`（《基因》无 《生物创世纪》 回退树）**
-   - 采纳 `tr_genetics_adopt`（《基因传统》，需 `ap_engineered_evolution` + `tech_gene_tailoring`）：解锁 `agenda_genetic_pursuit`（《基因追寻》），克隆仓 `+1.5` 月有机增长。
+     - `tr_cloning_biochemical_composure`（《生化镇定》：，领袖获[备用克隆体](<#备用克隆体>)特质；克隆大军 `tr_cloning_biochemical_composure_clone_army`）
+     - `tr_cloning_biochemical_composure_clones`（《[再生克隆](<#再生克隆>)》：，克隆政体专属，定期刷新备用克隆体且格式塔 `+2` 内阁技能；`tr_cloning_biochemical_composure_clones_clone_army` 含第 3 阶段旗标笔误）
+     - `tr_mutation_nucleotide_isolation`（《核苷酸分离》：，解锁生物适应/社会费洛蒙/[有限再生](<#有限再生>)及利维坦特质；演化猎手 `tr_mutation_nucleotide_isolation_evo_pred` `+25%` 局势速度）
+5. **`tradition_genetics`（《[基因](<#基因>)》无 《[生物创世纪](<#生物创世纪>)》 回退树）**
+   - 采纳 `tr_genetics_adopt`（《基因传统》，需 `ap_engineered_evolution` + `tech_gene_tailoring`）：解锁 `agenda_genetic_pursuit`（《[基因追寻](<#基因追寻>)》），克隆仓 `+1.5` 月有机增长。
    - 完成 `tr_genetics_finish`（《基因传统完成》）：克隆仓维护 `-33%`、AP 槽 `+1`；`tr_genetics_finish_extra_traits` 解锁植物/石质表型与利维坦特质。
    - 分支：1) `tr_genetics_resequencing`（《基因重组》）；2) `tr_genetics_creation`（《设计起源》，前置 1）；3) `tr_genetics_enhanced_expression`（《等位基因表达》，前置 2：`+6` 点数、`+2` 槽位、`-50%` 改造费）；4) `tr_genetics_retrovirus`（《逆转录病毒操控》：`+10%` 宜居）；5) `tr_genetics_efficient_cloning`（《干细胞刺激》，前置 4：克隆仓再 `+1.5` 增长）。
 
 #### 4.2 义体、合成与机械时代三线（42 节点）
 
-1. **`tradition_cybernetics`（《义体》）**
-   - 采纳 `tr_cybernetics_adopt`（《义体传统》）：解锁 `agenda_cybernetic_advantage`（《义体进步》）；含无 DLC `tr_cybernetics_adopt_utopia` 与蜂巢 `tr_cybernetics_adopt_hive` / `_hive_utopia` 替换。
-   - 完成 `tr_cybernetics_finish`（《义体传统已完成》）：义体人口岗效 `+10%`、`+1` 有机特质槽、AP 槽 `+1`（局势期间加速 `+25%`，蜂巢 `tr_cybernetics_finish_hive` / `_situation` 同化得节点经验及星球 `+15%` 产出/`-7.5%` 维护，另有 `tr_cybernetics_finish_situation`）。
-   - 分支（含 `*_situation` 局势期 `+5%` 加速变体）：1) `tr_cybernetics_transubstantiation_synthesis`（《合成转化》：同化权；灭绝替换为《脏器收割》`tr_cybernetics_organ_harvesting` / 游牧版 `tr_cybernetics_organ_harvesting_nomads` 方舟轰炸 `+10%` 增速 / `_situation`）；2) `tr_cybernetics_metabolic_reprocessing`（《代谢再处理》，前置 1：义体维护 `-10%`、强化师/机器人专家额外组装；蜂巢版减 `-10%` 义体规模）；3) `tr_cybernetics_integrated_anatomy`（《整合解剖学》，前置 1：`+1` 机械特质点/槽）；4) `tr_cybernetics_augmentation_overload`（《强化改造过载》，前置 2：强化中心 `+200` 强化师；无 DLC 换 `tr_cybernetics_augmentation_centers`；蜂巢换《突触子例程》`tr_cybernetics_synaptic_sub_processing` 产卵池加岗位且 `-15%` 区划规模）；5) `tr_cybernetics_modular_cybernetics`（《模块化义体》，前置 3：`-50%` 改造费、机械点/槽同步加给有机物种；蜂巢版直接加 `+3` 有机点数）。
-2. **`tradition_cybernetics_assimilator`（《义体》同化者专用）**
+1. **`tradition_cybernetics`（《[义体](<#义体>)》）**
+   - 采纳 `tr_cybernetics_adopt`（《义体传统》）：解锁 `agenda_cybernetic_advantage`（《[义体进步](<#义体进步>)》）；含无 DLC `tr_cybernetics_adopt_utopia` 与蜂巢 `tr_cybernetics_adopt_hive` / `_hive_utopia` 替换。
+   - 完成 `tr_cybernetics_finish`（《义体传统已完成》）：[义体人](<#义体人>)口岗效 `+10%`、`+1` 有机特质槽、AP 槽 `+1`（局势期间加速 `+25%`，蜂巢 `tr_cybernetics_finish_hive` / `_situation` 同化得节点经验及星球 `+15%` 产出/`-7.5%` 维护，另有 `tr_cybernetics_finish_situation`）。
+   - 分支（含 `*_situation` 局势期 `+5%` 加速变体）：1) `tr_cybernetics_transubstantiation_synthesis`（《[合成转化](<#合成转化>)》：同化权；灭绝替换为《脏器收割》`tr_cybernetics_organ_harvesting` / 游牧版 `tr_cybernetics_organ_harvesting_nomads` 方舟轰炸 `+10%` 增速 / `_situation`）；2) `tr_cybernetics_metabolic_reprocessing`（《代谢再处理》，前置 1：义体维护 `-10%`、[强化师](<#强化师>)/[机器人专家](<#机器人专家>)额外组装；蜂巢版减 `-10%` 义体规模）；3) `tr_cybernetics_integrated_anatomy`（《[整合解剖学](<#整合解剖学>)》，前置 1：`+1` 机械特质点/槽）；4) `tr_cybernetics_augmentation_overload`（《[强化改造过载](<#强化改造过载>)》，前置 2：强化中心 `+200` 强化师；无 DLC 换 `tr_cybernetics_augmentation_centers`；蜂巢换《突触子例程》`tr_cybernetics_synaptic_sub_processing` [产卵池](<#产卵池>)加岗位且 `-15%` 区划规模）；5) `tr_cybernetics_modular_cybernetics`（《模块化义体》，前置 3：`-50%` 改造费、机械点/槽同步加给有机物种；蜂巢版直接加 `+3` 有机点数）。
+2. **`tradition_cybernetics_assimilator`（《[义体](<#义体>)》同化者专用）**
    - 采纳 `tr_cybernetics_assimilator_adopt`（需 `ap_organo_machine_interfacing_assimilator` + `tech_integrated_cybernetics`）：解锁 `agenda_cybernetic_advantage_assimilator`，同化有机人口产工程科研与额外资源。
    - 完成 `tr_cybernetics_assimilator_finish`：义体岗效 `+10%`、机械特质槽 `+2`、AP 槽 `+1`。
-   - 分支：1) `tr_cybernetics_assimilator_inevitable_assimilation`（《惯常整合》：`+100` 月自动改造、可同化蜂巢）；2) `tr_cybernetics_assimilator_metabolic_reprocessing`（《代谢再处理》，前置 1：义体维护 `-10%`、义体规模 `-10%`）；3) `tr_cybernetics_assimilator_integrated_anatomy`（《整合解剖学》，前置 1：解锁义体特质）；4) `tr_cybernetics_assimilator_augmentation_centers`（《强化改造中心》，前置 2：解锁强化改造中心）；5) `tr_cybernetics_assimilator_modular_cybernetics`（《模块化义体》，前置 3：`-50%` 改造费、机械点/槽作用于义体）。
-3. **`tradition_synthetics`（《合成》）**
-   - 采纳 `tr_synthetics_adopt`（《合成传统》）：解锁 `agenda_synthetic_yield`（《合成红利》）；含无 DLC 匿名变体与 `tr_synthetics_adopt_machine`（`+25%` 宜居）。
-   - 完成 `tr_synthetics_finish`（《合成传统已完成》）：`+2` 特质点/`+2` 槽位、`-50%` 改造费、AP 槽 `+1`（机械版 `tr_synthetics_finish_machine` 赐全部领袖合成人特质；另有 `tr_synthetics_finish_situation`）。
-   - 分支：1) `tr_synthetics_maintenance_protocols`（《维护协议》：机器人舒适度消耗 `-10%`）；2) `tr_synthetics_optimization_algorithms`（《优化算法》，前置 1：机械人口岗位效率 `+10%`）；3) `tr_synthetics_transubstatiation_synthesis`（《合成转化》：同化权；狂热净化/无 DLC 机械换为《固相促动器》`tr_synthetics_solid_state_actuators` `+20%` 寿命或虚态减领袖费 `_virtual`）；4) `tr_synthetics_power_systems`（《高效能源系统》，前置 3：机器人与组装员维护 `-25%`）；5) `tr_synthetics_prefabricated_components`（《预制部件》，前置 3：首府加 `+100` 机器人专家/复制者、每百专家 `+200` 舒适度；无 DLC 机械版 `_machine`）。
-4. **`tradition_modularity`（《模组》，`The Machine Age`）**
-   - 采纳 `tr_modularity_adopt`（《模组传统》，需 `modularity_traditions_unlocked`）：解锁 `agenda_modularity_reshape_form`（《形态重塑》），每 100 冶金师/铸造子个体产 `+0.1` 活体金属。
-   - 完成 `tr_modularity_finish`（《模组传统完成》）：星球岗位维护 `-15%`、AP 槽 `+1`、全部机械领袖获合成人特质（统治者 `+1` 组装、指挥官 `+10%` 射速与[装甲硬化](<#10 · 底层演算法与全数值公式手册>)）。
-   - 分支：1) `tr_modularity_1`（《高速更换》，前置采纳：劳工产出 `+10%`、`+400` 月自动改造）；2) `tr_modularity_2`（《液态金属关节》，前置 1：组装员多耗 `+0.15` 活体金属换 `+1.0` 组装；格式塔 `tr_modularity_2_gestalt` 为复制者 `+0.5` 组装）；3) `tr_modularity_3`（《安乐模块》，前置 1：稳定 `+5`、陆军伤害 `+50%`、每百士兵/作战子个体 `+0.25` 稳定，含 `tr_modularity_3_gestalt`）；4) `tr_modularity_4`（《高等级增强》，前置 2：每 100 官僚/协调员/评测员提升劳工产出 `+2%`；机仆匿名替换为活体陈设 `+1` 凝聚）；5) `tr_modularity_5`（《高级工具》，前置 3：`+4` 机械点数、`+4` 槽位、`-50%` 改造费、解锁高级机械特质如《暗物质引擎》）。
-5. **`tradition_virtuality`（《虚拟》，`The Machine Age`）**
-   - 采纳 `tr_virtuality_adopt`（《虚拟传统》，需 `virtuality_traditions_unlocked`）：解锁 `agenda_virtuality_optimized_network`（《优化网络》），加密/破译 `+2`、铸造与工匠产出 `-15%`，主体获 `trait_robot_digital_1`（禁强迁）。
-   - 完成 `tr_virtuality_finish`（《虚拟传统完成》）：AP 槽 `+1`、瞬间填满全部空岗（无法组装与成为难民）、全领袖获虚拟领袖特质、解锁《服务器关闭》（`decision_server_shut_down`）。** 严禁提示**：`origin_forever_cruise`（《永恒巡游》）点满《虚拟》会因漏扣 `cruise_passenger` 引发每月无限刷死人口的恶性缺陷（见 `06_ascensions_and_crisis.md`）。
-   - 分支：1) `tr_virtuality_1`（《簇集能力》：升级为 `trait_robot_digital_2`，岗位效率 **`+75% − 10% × 拥有殖民地数`**，每球人口维护 `+0.1` 能量，非旧版 `+175% − 25%`）；2) `tr_virtuality_2`（《数据驱动逻辑循环》：研究员/官僚维护 `-10%`、领袖维护 `-15%`、人口规模 `-10%`、殖民地规模 `+100%`）；3) `tr_virtuality_3`（《能力同调》，前置 1+2：解锁《虚拟经济专注》政策三选一）；4) `tr_virtuality_4`（《生产力模拟》，前置 3：文员/后勤、官僚、研究员区划岗位 `+50%`）；5) `tr_virtuality_5`（《高级服务器维护》，前置 3：行星飞升达 `1`/`5`/`10` 级时建筑额外提供 `+1` 最大区划）。
-6. **`tradition_nanotech`（《纳米》，`The Machine Age`）**
-   - 采纳 `tr_nanotech_adopt`（《纳米传统》，需 `nanotech_traditions_unlocked`）：解锁 `agenda_nanotech_unstoppable_swarm`（《不可阻挡的纳米虫群》）、纳米研究设施与星基建筑纳米机器人收割机。
-   - 完成 `tr_nanotech_finish`（《纳米传统完成》）：殖民地帝国规模 `-50%`、AP 槽 `+1`、解锁纳米拦截舰，每 5 年纳米收割机翻倍轨道矿藏或产纳米资源。
-   - 分支：1) `tr_nanotech_1`（《聚集体系》：升级纳米研究复合体，矿工/农夫 `-1` 基础产出换 `+0.2` 纳米）；2) `tr_nanotech_2`（《分子重构》：纳米熔炉与《纳米变形》科技选项 `+33%`）；3) `tr_nanotech_3`（《无管制消费》，前置 1：解锁《吸纳星球》决议；游牧版 `tr_nanotech_3_nomad` 允许方舟直接吞噬星球为纳米星球）；4) `tr_nanotech_4`（《至高洪流》，前置 2：解锁零合金 `1` 舰容**纳米虫群**与纳米机关炮/高射炮/修复系统）；5) `tr_nanotech_5`（《纳米强化》，前置 3+4：解锁 3 项纳米经济/海军法令）。
+   - 分支：1) `tr_cybernetics_assimilator_inevitable_assimilation`（《惯常整合》：`+100` 月自动改造、可同化蜂巢）；2) `tr_cybernetics_assimilator_metabolic_reprocessing`（《代谢再处理》，前置 1：义体维护 `-10%`、义体规模 `-10%`）；3) `tr_cybernetics_assimilator_integrated_anatomy`（《[整合解剖学](<#整合解剖学>)》，前置 1：解锁义体特质）；4) `tr_cybernetics_assimilator_augmentation_centers`（《[强化改造中心](<#强化改造中心>)》，前置 2：解锁[强化改造中心](<#强化改造中心>)）；5) `tr_cybernetics_assimilator_modular_cybernetics`（《模块化义体》，前置 3：`-50%` 改造费、机械点/槽作用于义体）。
+3. **`tradition_synthetics`（《[合成](<#合成>)》）**
+   - 采纳 `tr_synthetics_adopt`（《[合成传统](<#合成传统>)》）：解锁 `agenda_synthetic_yield`（《[合成红利](<#合成红利>)》）；含无 DLC 匿名变体与 `tr_synthetics_adopt_machine`（`+25%` 宜居）。
+   - 完成 `tr_synthetics_finish`（《[合成传统](<#合成传统>)已完成》）：`+2` 特质点/`+2` 槽位、`-50%` 改造费、AP 槽 `+1`（机械版 `tr_synthetics_finish_machine` 赐全部领袖合成人特质；另有 `tr_synthetics_finish_situation`）。
+   - 分支：1) `tr_synthetics_maintenance_protocols`（《[维护协议](<#维护协议>)》：机器人舒适度消耗 `-10%`）；2) `tr_synthetics_optimization_algorithms`（《优化算法》，前置 1：机械人口岗位效率 `+10%`）；3) `tr_synthetics_transubstatiation_synthesis`（《[合成转化](<#合成转化>)》：同化权；狂热净化/无 DLC 机械换为《固相促动器》`tr_synthetics_solid_state_actuators` `+20%` 寿命或虚态减领袖费 `_virtual`）；4) `tr_synthetics_power_systems`（《高效能源系统》，前置 3：机器人与组装员维护 `-25%`）；5) `tr_synthetics_prefabricated_components`（《预制部件》，前置 3：首府加 `+100` 机器人专家/[复制者](<#复制者>)、每百专家 `+200` 舒适度；无 DLC 机械版 `_machine`）。
+4. **`tradition_modularity`（《[模组](<#模组>)》，`The Machine Age`）**
+   - 采纳 `tr_modularity_adopt`（《模组传统》，需 `modularity_traditions_unlocked`）：解锁 `agenda_modularity_reshape_form`（《[形态重塑](<#形态重塑>)》），每 100 [冶金师](<#冶金师>)/[铸造子个体](<#铸造子个体>)产 `+0.1` [活体金属](<#活体金属>)。
+   - 完成 `tr_modularity_finish`（《模组传统完成》）：星球岗位维护 `-15%`、AP 槽 `+1`、全部机械领袖获合成人特质（统治者 `+1` 组装、指挥官 `+10%` 射速与[装甲硬化](<#装甲硬化>)）。
+   - 分支：1) `tr_modularity_1`（《高速更换》，前置采纳：劳工产出 `+10%`、`+400` 月自动改造）；2) `tr_modularity_2`（《液态金属关节》，前置 1：组装员多耗 `+0.15` 活体金属换 `+1.0` 组装；格式塔 `tr_modularity_2_gestalt` 为复制者 `+0.5` 组装）；3) `tr_modularity_3`（《安乐模块》，前置 1：稳定 `+5`、陆军伤害 `+50%`、每百士兵/[作战子个体](<#作战子个体>) `+0.25` 稳定，含 `tr_modularity_3_gestalt`）；4) `tr_modularity_4`（《高等级增强》，前置 2：每 100 官僚/协调员/评测员提升劳工产出 `+2%`；机仆匿名替换为[活体陈设](<#活体陈设>) `+1` 凝聚）；5) `tr_modularity_5`（《高级工具》，前置 3：`+4` 机械点数、`+4` 槽位、`-50%` 改造费、解锁高级机械特质如《[暗物质引擎](<#暗物质引擎>)》）。
+5. **`tradition_virtuality`（《[虚拟](<#虚拟>)》，`The Machine Age`）**
+   - 采纳 `tr_virtuality_adopt`（《[虚拟传统](<#虚拟传统>)》，需 `virtuality_traditions_unlocked`）：解锁 `agenda_virtuality_optimized_network`（《[优化网络](<#优化网络>)》），加密/破译 `+2`、铸造与工匠产出 `-15%`，主体获 `trait_robot_digital_1`（禁强迁）。
+   - 完成 `tr_virtuality_finish`（《[虚拟传统](<#虚拟传统>)完成》）：AP 槽 `+1`、瞬间填满全部空岗（无法组装与成为难民）、全领袖获[虚拟领袖](<#虚拟领袖>)特质、解锁《[服务器关闭](<#服务器关闭>)》（`decision_server_shut_down`）。** 严禁提示**：`origin_forever_cruise`（《[永恒巡游](<#永恒巡游>)》）点满《[虚拟](<#虚拟>)》会因漏扣 `cruise_passenger` 引发每月无限刷死人口的恶性缺陷（见 `06_ascensions_and_crisis.md`）。
+   - 分支：1) `tr_virtuality_1`（《簇集能力》：升级为 `trait_robot_digital_2`，岗位效率 **`+75% − 10% × 拥有殖民地数`**，每球人口维护 `+0.1` 能量，非旧版 `+175% − 25%`）；2) `tr_virtuality_2`（《数据驱动逻辑循环》：研究员/官僚维护 `-10%`、领袖维护 `-15%`、人口规模 `-10%`、殖民地规模 `+100%`）；3) `tr_virtuality_3`（《[能力同调](<#能力同调>)》，前置 1+2：解锁《虚拟经济专注》政策三选一）；4) `tr_virtuality_4`（《生产力模拟》，前置 3：文员/后勤、官僚、研究员区划岗位 `+50%`）；5) `tr_virtuality_5`（《高级服务器维护》，前置 3：行星飞升达 `1`/`5`/`10` 级时建筑额外提供 `+1` 最大区划）。
+6. **`tradition_nanotech`（《[纳米](<#纳米>)》，`The Machine Age`）**
+   - 采纳 `tr_nanotech_adopt`（《纳米传统》，需 `nanotech_traditions_unlocked`）：解锁 `agenda_nanotech_unstoppable_swarm`（《[不可阻挡的纳米虫群](<#不可阻挡的纳米虫群>)》）、[纳米研究设施](<#纳米研究设施>)与星基建筑[纳米机器人收割机](<#纳米机器人收割机>)。
+   - 完成 `tr_nanotech_finish`（《纳米传统完成》）：殖民地帝国规模 `-50%`、AP 槽 `+1`、解锁[纳米拦截舰](<#纳米拦截舰>)，每 5 年纳米收割机翻倍轨道矿藏或产纳米资源。
+   - 分支：1) `tr_nanotech_1`（《聚集体系》：升级[纳米研究复合体](<#纳米研究复合体>)，矿工/农夫 `-1` 基础产出换 `+0.2` 纳米）；2) `tr_nanotech_2`（《分子重构》：[纳米熔炉](<#纳米熔炉>)与《[纳米变形](<#纳米变形>)》科技选项 `+33%`）；3) `tr_nanotech_3`（《无管制消费》，前置 1：解锁《[吸纳星球](<#吸纳星球>)》决议；游牧版 `tr_nanotech_3_nomad` 允许方舟直接[吞噬星球](<#吞噬星球>)为[纳米星球](<#纳米星球>)）；4) `tr_nanotech_4`（《至高洪流》，前置 2：解锁零合金 `1` 舰容**[纳米虫群](<#纳米虫群>)**与[纳米机关炮](<#纳米机关炮>)/[高射炮](<#高射炮>)/修复系统）；5) `tr_nanotech_5`（《纳米强化》，前置 3+4：解锁 3 项纳米经济/海军法令）。
 
 #### 4.3 灵能重做与无 DLC 回退树（14 节点）
 
-1. **`tradition_psionics_shroud`（《灵能》，《虚境之影》）**
-   - 采纳 `tr_psionics_shroud_adopt`（《灵能传统》，需 `tech_psionic_theory` + `ap_mind_over_matter` 或特定起源/解锁旗标）：解锁 `agenda_psionic_supremacy_shroud`（《灵能至上》），启动 `situation_breach_shroud`（`origin_endbringers`《终末使者》起源启动专属变体；`origin_shroudwalker_apprentice`《虚境导师》`tr_psionics_adopt_shroudwalker` 加《心灵感应》选项）。
-   - 完成 `tr_psionics_shroud_finish`（《灵能传统》）：帝国规模惩罚 `-10%`（`empire_size_penalty_mult = -0.1`）、解锁《心见为实》法令、AP 槽 `+1`。
-   - 分支：1) `tr_psionics_shroud_psi_corps`（《灵能军团》：解锁灵能军团建筑并开放局势第 2 阶段；《终末使者》替换为《心声崇拜》`tr_psionics_endbringers_cult` 解锁寂静大厅）；2) `tr_psionics_shroud_great_awakening`（《大觉醒》，前置 1 + 局势第 2 阶段以上：解锁第 3 阶段并将潜势升格为完整灵能与同化权）；3) `tr_psionics_shroud_telekinesis`（《念力》，前置 2：灵能人口宜居 `+10%`、幸福 `+10%`；格式塔 `tr_psionics_shroud_telekinesis_gestalt` 为舒适度 `-20%`）；4) `tr_psionics_shroud_clairvoyance`（《预知未来》，前置 2：基础情报 `+10`、破译/加密 `+2`、灵能指挥官探测范围 `+1`）；5) `tr_psionics_shroud_psychometry`（《心灵测量》，前置 3+4：灵能专家岗效 `+5%`、每 100 心灵使 `-5` 犯罪/偏离度；有 《博物天枢》 `tr_psionics_shroud_psychometry_grand_archive` 再加星海往事标本产出 `+25%`）。
-2. **`tradition_psionics`（《灵能》无 《虚境之影》 回退树）**
-   - 采纳 `tr_psionics_adopt`（《灵能传统》）：解锁 `agenda_psionic_supremacy`（《灵能至上》），全初始人口获灵能潜势（`tr_psionics_adopt_shroudwalker` 加《心灵感应》）；完成 `tr_psionics_finish`（《灵能传统完成》）：法令维护 `-10%`（`edicts_upkeep_mult = -0.1`）、进入虚境冷却 `-20%`（`shroud_delve_cooldown = -0.2`）、AP 槽 `+1`（`ascension_perks_add = 1`）与契约项目。**本地化脱节提示**：`tr_psionics_finish_desc`（`traditions_l_simp_chinese.yml:723`）仍残留旧版“法令经费 +50”文本，但脚本中并无 `country_edict_fund_add`。
-   - 分支：1) `tr_psionics_psi_corps`（《灵能军团》）；2) `tr_psionics_mind_readers`（《读心术》：基础情报 `+10`）；3) `tr_psionics_psionic_assimilation`（《大觉醒》，前置 1+2）；4) `tr_psionics_breach_shroud`（《突入虚境》，前置 3：每百心灵使加灵能岗效 `+5%`）；5) `tr_psionics_shrouded_encryption`（《虚境通讯》，前置 3：加密/破译 `+2`）。
+1. **`tradition_psionics_shroud`（《[灵能](<#灵能>)》，《[虚境之影](<#虚境之影>)》）**
+   - 采纳 `tr_psionics_shroud_adopt`（《[灵能传统](<#灵能传统>)》，需 `tech_psionic_theory` + `ap_mind_over_matter` 或特定起源/解锁旗标）：解锁 `agenda_psionic_supremacy_shroud`（《[灵能至上](<#灵能至上>)》），启动 `situation_breach_shroud`（`origin_endbringers`《[终末使者](<#终末使者>)》起源启动专属变体；`origin_shroudwalker_apprentice`《[虚境导师](<#虚境导师>)》`tr_psionics_adopt_shroudwalker` 加《[心灵感应](<#心灵感应>)》选项）。
+   - 完成 `tr_psionics_shroud_finish`（《[灵能传统](<#灵能传统>)》）：帝国规模惩罚 `-10%`（`empire_size_penalty_mult = -0.1`）、解锁《[心见为实](<#心见为实>)》法令、AP 槽 `+1`。
+   - 分支：1) `tr_psionics_shroud_psi_corps`（《[灵能军团](<#灵能军团>)》：解锁灵能军团建筑并开放局势第 2 阶段；《[终末使者](<#终末使者>)》替换为《心声崇拜》`tr_psionics_endbringers_cult` 解锁寂静大厅）；2) `tr_psionics_shroud_great_awakening`（《大觉醒》，前置 1 + 局势第 2 阶段以上：解锁第 3 阶段并将潜势升格为完整灵能与同化权）；3) `tr_psionics_shroud_telekinesis`（《念力》，前置 2：灵能人口宜居 `+10%`、幸福 `+10%`；格式塔 `tr_psionics_shroud_telekinesis_gestalt` 为舒适度 `-20%`）；4) `tr_psionics_shroud_clairvoyance`（《预知未来》，前置 2：基础情报 `+10`、破译/加密 `+2`、灵能指挥官探测范围 `+1`）；5) `tr_psionics_shroud_psychometry`（《心灵测量》，前置 3+4：灵能专家岗效 `+5%`、每 100 心灵使 `-5` 犯罪/偏离度；有 《[博物天枢](<#博物天枢>)》 `tr_psionics_shroud_psychometry_grand_archive` 再加星海往事标本产出 `+25%`）。
+2. **`tradition_psionics`（《[灵能](<#灵能>)》无 《[虚境之影](<#虚境之影>)》 回退树）**
+   - 采纳 `tr_psionics_adopt`（《[灵能传统](<#灵能传统>)》）：解锁 `agenda_psionic_supremacy`（《[灵能至上](<#灵能至上>)》），全初始人口获[灵能潜势](<#灵能潜势>)（`tr_psionics_adopt_shroudwalker` 加《[心灵感应](<#心灵感应>)》）；完成 `tr_psionics_finish`（《[灵能传统完成](<#灵能传统完成>)》）：法令维护 `-10%`（`edicts_upkeep_mult = -0.1`）、进入虚境冷却 `-20%`（`shroud_delve_cooldown = -0.2`）、AP 槽 `+1`（`ascension_perks_add = 1`）与契约项目。**本地化脱节提示**：`tr_psionics_finish_desc`（`traditions_l_simp_chinese.yml:723`）仍残留旧版“法令经费 +50”文本，但脚本中并无 `country_edict_fund_add`。
+   - 分支：1) `tr_psionics_psi_corps`（《[灵能军团](<#灵能军团>)》）；2) `tr_psionics_mind_readers`（《读心术》：基础情报 `+10`）；3) `tr_psionics_psionic_assimilation`（《大觉醒》，前置 1+2）；4) `tr_psionics_breach_shroud`（《突入虚境》，前置 3：每百心灵使加灵能岗效 `+5%`）；5) `tr_psionics_shrouded_encryption`（《虚境通讯》，前置 3：加密/破译 `+2`）。
 
 #### Wiki 补遗：《强制重置》强化中心联动、同化收益与 Wiki 义体蜂巢勘误
 
 依据 Stellaris Wiki（`Traditions`（https://stellaris.paradoxwikis.com/Traditions）、`Patch 4.6`（https://stellaris.paradoxwikis.com/Patch_4.6））与本地 、 实装核对：
 
-- **《强制重置》（`origin_unplugged`）+《强化改造过载》（`tr_cybernetics_augmentation_overload`）4.6 新增行星加成**：`4.6` 起，选用《强制重置》起源的帝国在点出义体传统节点《强化改造过载》（`tr_cybernetics_augmentation_overload`）后，其殖民地上的《强化改造中心》（`building_augmentation_center`）将为该星球所有义体人口额外提供 **`+10%` 岗位效率**。
-- **《同化斗士》采纳（`tr_cybernetics_assimilator_adopt`）与《代谢再处理》（`tr_cybernetics_metabolic_reprocessing`）精确数值**：《同化斗士》采纳义体树后，每同化 `5` 人口额外产出 **`+3.75` 凝聚力、`+3.75` 社会学研究与 `+8.75` 工程学研究**（与国策自身同化奖励叠加）；《代谢再处理》精确提供强化师 `+0.5` 机械人口组装与机器人专家/复制者 `+0.5` 月度有机人口组装。
-- **Wiki 勘误（蜂巢《突触子例程》`tr_cybernetics_synaptic_sub_processing`）**：Wiki `Traditions` 页面将该节点误记为“`-25%` 区划帝国规模”，本地脚本实装为 **`-15%` 区划帝国规模**（另赋予产卵池 `+200` 强化子个体岗位）。
+- **《[强制重置](<#强制重置>)》（`origin_unplugged`）+《[强化改造过载](<#强化改造过载>)》（`tr_cybernetics_augmentation_overload`）4.6 新增行星加成**：`4.6` 起，选用《[强制重置](<#强制重置>)》起源的帝国在点出义体传统节点《[强化改造过载](<#强化改造过载>)》（`tr_cybernetics_augmentation_overload`）后，其殖民地上的《[强化改造中心](<#强化改造中心>)》（`building_augmentation_center`）将为该星球所有义体人口额外提供 **`+10%` 岗位效率**。
+- **《[同化斗士](<#同化斗士>)》采纳（`tr_cybernetics_assimilator_adopt`）与《代谢再处理》（`tr_cybernetics_metabolic_reprocessing`）精确数值**：《[同化斗士](<#同化斗士>)》采纳义体树后，每同化 `5` 人口额外产出 **`+3.75` 凝聚力、`+3.75` 社会学研究与 `+8.75` 工程学研究**（与国策自身同化奖励叠加）；《代谢再处理》精确提供强化师 `+0.5` 机械人口组装与机器人专家/复制者 `+0.5` 月度有机人口组装。
+- **Wiki 勘误（蜂巢《突触子例程》`tr_cybernetics_synaptic_sub_processing`）**：Wiki `Traditions` 页面将该节点误记为“`-25%` 区划帝国规模”，本地脚本实装为 **`-15%` 区划帝国规模**（另赋予产卵池 `+200` [强化子个体](<#强化子个体>)岗位）。
 
 ---
 
@@ -531,22 +531,22 @@ type: text/markdown
 
 | 效果方向 | 来源分类 | 精准脚本来源与数值（`4.6.1`） |
 | --- | --- | --- |
-| 降低飞升费用（封顶 `-90%`） | 传统 / AP / 联邦 | `tr_harmony_utopian_dream` & `tr_synchronicity_collective_reasoning`（`-10%`）；4.6 格式塔 `ap_one_vision_hive`/`_machine`（`-10%`）；`spiritualist_federation`（《神圣契约》，`-20%`） |
-| 降低飞升费用（国策 / 奇观 / 灵能） | 国策 / 巨构 / 遗珍 | `civic_ascensionists` 四版本（**`-10%`**，另加 `-25%` 传统规模惩罚）；巨型艺术设施阶段 1–4（`-5%/-10%/-15%/-20%`）；`desire_aura`《渴求光环》1–3 阶（`-10%/-20%/-30%`）；`r_cetanas_heart`（《塞塔娜之心》，`-50%`）。注：`civic_ancient_memories_of_growth`（《远古增长记忆》）为觉醒堕落帝国格式塔非玩家专用 `-75%`，玩家不可选；`civic_megacity_architects` 施加 `+25%` |
-| 放大飞升效果（规模与规划加成） | 传统 / 国策 / 联邦 / 奇观 | `tr_harmony_finish` & `tr_synchronicity_finish`（`+25%`）；`civic_ascensionists` 四版本（`+25%`）；`spiritualist_federation`（`+20%`）；《星海殿堂》（`+25%`）；游牧方舟模块（`+25%`）；`meditation_ascensionist`（`+5%×3 = +15%`） |
+| 降低飞升费用（封顶 `-90%`） | 传统 / AP / 联邦 | `tr_harmony_utopian_dream` & `tr_synchronicity_collective_reasoning`（`-10%`）；4.6 格式塔 `ap_one_vision_hive`/`_machine`（`-10%`）；`spiritualist_federation`（《[神圣契约](<#神圣契约>)》，`-20%`） |
+| 降低飞升费用（国策 / 奇观 / 灵能） | 国策 / 巨构 / 遗珍 | `civic_ascensionists` 四版本（**`-10%`**，另加 `-25%` 传统规模惩罚）；巨型艺术设施阶段 1–4（`-5%/-10%/-15%/-20%`）；`desire_aura`《[渴求光环](<#渴求光环>)》1–3 阶（`-10%/-20%/-30%`）；`r_cetanas_heart`（《[塞塔娜之心](<#塞塔娜之心>)》，`-50%`）。注：`civic_ancient_memories_of_growth`（《[远古增长记忆](<#远古增长记忆>)》）为觉醒堕落帝国格式塔非玩家专用 `-75%`，玩家不可选；`civic_megacity_architects` 施加 `+25%` |
+| 放大飞升效果（规模与规划加成） | 传统 / 国策 / 联邦 / 奇观 | `tr_harmony_finish` & `tr_synchronicity_finish`（`+25%`）；`civic_ascensionists` 四版本（`+25%`）；`spiritualist_federation`（`+20%`）；《[星海殿堂](<#星海殿堂>)》（`+25%`）；游牧方舟模块（`+25%`）；`meditation_ascensionist`（`+5%×3 = +15%`） |
 
 #### 5.2 `-90%` 帝国规模减免硬封顶与实战达标组合
 
  设定全局乘区下限 `MIN_MODIFIER_MULT = -0.9`，使帝国各子项规模减免（`empire_size_pops_mult`、`empire_size_colonies_mult`、`empire_size_districts_mult`、`empire_size_systems_mult`）与殖民地行星飞升减免在各自乘区桶内最高只能减免 **`-90%`**（4.6 起全面杜绝负规模溢出）。主流达标组件如下：
 
 - **常规 `-90%` 人口规模减免合法路线拆分（严禁混搭思潮/国策硬互斥组件）**：
-  - **路线 A（军国 + 亲外《主权监护》民主流）**：`tenet_pluralism`（《多元主义》3 阶 `-30%`，限亲外意识形态）+ `civic_sovereign_guardianship`（《主权监护》，`-25%` 人口与 `-50%` 区划，含 `+75%` 殖民/`+150%` 星系代价，硬锁军国思潮且 `is_nomadic = no`）+ `tradition_harmony`（《和谐》，`-5%`）+ `tradition_domination`（《支配》，`-5%`）+ 克隆/义体民主进阶政体（`auth_bio_democratic_cloning`《和谐多元制》/ `auth_cyber_democratic_individualist`《并行民主制》/ `auth_cyber_democratic_collectivist`《互联民主制》`-10%`）构成 `-75%` 底座；再叠加星海共同体《不偏不倚》（`resolution_greatergood_balance_in_the_middle_good`，`-10%`）与 `tech_psionic_theory`（《灵能理论》，`-5%`）即可触及 `-90%` 桶内上限；若兼带《平等主义》与民主制改用 `civic_beacon_of_liberty`（《自由灯塔》，`-10%`）替代《不偏不倚》，仍须保留 `tech_psionic_theory`（`-5%`）方可补满 `-90%`（`-75% - 10% - 5% = -90%`，三者全叠 `-95%` 封顶 `-90%`）。**亲外意识形态获取前提**：自建 `亲外主义` 意识形态硬需 `ethic_fanatic_xenophile`，故 `ethic_militarist + ethic_xenophile + ethic_egalitarian` 等非狂热亲外开局（同时携带《主权监护》与《自由灯塔》）须通过外交互动采纳他国已创立的 `亲外主义` 意识形态（`ADOPT_IDEOLOGY_SPECIAL_PROJECT`），或开局 `10` 年后扶持亲外派系满足条件转为狂热后再行自建（`forceofwill.2104` / `2105`）。
-  - **路线 B1（非《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》和平 + 亲外流）**：`ethic_fanatic_pacifist`（《极端和平主义》，`-20%`）+ 亲外 `tenet_pluralism`（`-30%`）+ `tradition_harmony`（`-5%`）+ `tradition_domination`（`-5%`）构成 `-60%` 底座（或 `ethic_pacifist`《和平主义》`-10%`， + `ethic_egalitarian` 配 `civic_beacon_of_liberty` `-10%` + `tenet_pluralism` `-30%` + 上述双传统 `-10%` 同样 `-60%`；因不含军国思潮绝不可叠加《主权监护》，且非狂热亲外开局同样须通过前述外交采纳或后期转型获得 `亲外主义` 意识形态）。在此 `-60%` 底座上，按飞升路线分为原生满额 `-90%` 与 `-85%` 封顶两支（注：三项民主进阶政体 `auth_bio_democratic_cloning` / `auth_cyber_democratic_individualist` / `auth_cyber_democratic_collectivist` 彼此互斥，且义体 `ap_the_flesh_is_weak` 与基因 `ap_engineered_evolution` 硬互斥，；另 《生物创世纪》 局势限时修正 `breed_for_growth` 与 `anomaly_purging` 实装属于蜂巢专属事件 `bio.325` / `bio.335`，仅挂载于 `on_genetic_ascension_hive_events_list` 与 `on_genetic_ascension_hive_approach_purity_events_list`，、，常规非蜂巢帝国无法触发）：
-    1. **原生 `-90%`（《基因重塑》跨树混搭分支，对齐 `06_ascensions_and_crisis.md`）**：在 《基因重塑》局势第 1 或第 2 阶段选克隆（`bio.5.b` / `bio.10.b`， → 调用  永久设置 `cloning_unlock_level_1`），第 3 阶段切选《纯净》（`bio.15.a` /  设置 `genetic_ascension_stage_3_purity`），局势完成 `bio.20.b`解锁 `tradition_cloning`《克隆》（不封锁该混搭）。由此 `tr_cloning_stage_3_swap`（→  →）激活 `tr_purity_imperfection_remediation_xenophile`（`-10%`），且点满 `tradition_cloning` 后 `tr_cloning_finish` 触发 `bio.175.a`授予 `auth_bio_democratic_cloning`《和谐多元制》（`-10%`），**同局合法叠加 `-20%`**。配上述 `-60%` 底座 +《不偏不倚》（`-10%`）+ 可选 `tech_psionic_theory`（`-5%`），即可在**不借助** `ap_force_of_will`、`civic_sovereign_guardianship`、`tenet_civility` 或 `origin_legendary_leader` 的前提下原生触及 **`-90%`**（理论 `-95%` 封顶 `-90%`，省略 `tech_psionic_theory` 亦稳达 `-90%`）。
-    2. **`-85%` 封顶分支与两条补齐途径**：若走义体民主（`auth_cyber_democratic_individualist`《并行民主制》/ `auth_cyber_democratic_collectivist`《互联民主制》，`-10%`，因硬互斥无法兼得《修复瑕疵》）或纯《纯净》终态（`auth_bio_democratic_purity`《表型自治制》无 `empire_size_pops_mult` 减免，仅得 `tr_purity_imperfection_remediation` / `tr_purity_imperfection_remediation_xenophile` `-10%`），在仅持单人口规模信条 `tenet_pluralism` 且不走《意志之力》/《主权监护》时，再加《不偏不倚》（`-10%`）与 `tech_psionic_theory`（`-5%`），其帝国级 `empire_size_pops_mult` 封顶 **`-85%`**（叠加种族特质 `species_empire_size_mult` `-10%` 后乘算等效 `-86.5%`）。上述 `-85%` 分支若须在不借助 `ap_force_of_will` 与 `civic_sovereign_guardianship` 的前提下合法触及 `-90%`，需依赖两条源码验证途径之一：（1）`origin_legendary_leader`（《君临天下》）内战叛军胜利事件 `paragon.5213.d` 赋予的永久修正 `paragon_origin_rebel_pacifist`（《和谐社会》，`-10%`，、；注意 `paragon.5210.d` 会强制转向 `ethic_fanatic_egalitarian`，故须确保结算 `paragon.5213` 前仍满足 `is_pacifist = yes`），后配 `亲外主义` 意识形态与 `tenet_pluralism` 即可实装满额 `-90%`；或（2）理论级通用信条 `tenet_civility`（《文明守序》，、，无 `ethics = {}` 思潮锁且兼容全部上述分支，`2` 阶 `-5%` / `3` 阶 `-10%`；但因设 `priority = low`，全 36 DLC 下亲外池含 `6` 项 `默认` 信条，即使使用 `TENET_REROLL_AMOUNT` 洗牌亦无法将 `默认` 池压低至 `< 3`，故常规 3 槽抽中率为 `0%`，详见 `02_authorities_ethics_ideologies.md`（见 [01.2 · 政体思潮与意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)） 第 4.3 节）。
-  - **路线 B2（《意志之力》5 阶绝对思潮单核 `-90%` 流）**：`crisis_force_of_will_level_2`硬锁 `is_absolute = yes`，且拥抱绝对思潮 `forceofwill.2010` / `2015`会彻底清除全部副思潮，故**严禁**将 `menp_force_of_will_dominion` 混算在上述 `-20%` 和平或 `-10%`《自由灯塔》底座上，必须走单核拼图：`menp_force_of_will_dominion`（《威名统御》，`-25%`）+ 唯一保留的 `-30%` 核心（`ethic_absolute_pacifist`《纯粹和平主义》`-30%`，绑定 `和平主义` 意识形态并抹除副思潮，因此无法原生携带 `tenet_pluralism` ，亦与《自由灯塔》及《主权监护》互斥；**或** 持 `亲外主义` 意识形态转 `ethic_absolute_xenophile` 保留 `tenet_pluralism` `-30%`，因 `ethic_absolute_xenophile` 本身无人口规模减免  且会抹除和平思潮与《自由灯塔》）+ `tradition_harmony` `-5%` + `tradition_domination` `-5%` + 民主进阶政体或《修复瑕疵》（任一 `-10%`，或 《基因重塑》 克隆 + 纯净混搭 `-20%`）+《不偏不倚》`-10%` + `tech_psionic_theory` `-5%` = **`-90%`**（混搭 `-20%` 时理论溢出并截断于 `-90%`）。
-- **格式塔（和平蜂巢 / 机械）`-93% ~ -95%` 跨桶总规模流**：之所以总规模可突破单项 `-90%` 上限，是因为人口规模（`empire_size_pops_mult`，封顶 `-90%`）、规模惩罚系数（`empire_size_penalty_mult`）与总帝国规模乘区（`empire_size_mult`）属于**彼此相乘的独立乘区桶**。核心拼图包括：`tradition_synchronicity`（《同调》，`-5%` 人口）+ `tradition_domination`（《支配》，机械 `-15%` 区划 / 蜂巢 `-5%` 人口）+ `tenet_moral_pacifism`（《道德和平主义》`-30%` 规模惩罚）+ `tradition_statecraft`（《治国》完成 `-5%` 总规模 `empire_size_mult`），再分别搭配**互斥的二选一飞升路线**：《克隆》蜂巢完成 `tradition_cloning` 后解锁的进阶政体 `auth_bio_hive_cloning`（《复制游牧群》，`empire_size_penalty_mult = -0.33`，该 `-33%` 规模惩罚挂载于进阶政体而非传统节点本身）或《灵能》路线（`tradition_psionics_shroud` 完成 `-10%` 规模惩罚，独立开局路线）。
-- **机械零规模核心锁死警告**：`civic_machine_ota_updates`（《空中下载升级》，`-10%` 人口规模）与 `civic_machine_sovereign_guardianship`（《监护矩阵》，`+75%` 殖民 / `+150%` 星系 / `-25%` 人口 / `-50%` 区划）**均设为 `is_nomadic = no`**，且 `4.3+` 人口基数降至 `0.005`/人而殖民地升至 `20`，纯宽铺帝国切勿盲目抓取《主权监护》类国策。
+  - **路线 A（军国 + 亲外《[主权监护](<#主权监护>)》民主流）**：`tenet_pluralism`（《[多元主义](<#多元主义>)》3 阶 `-30%`，限亲外意识形态）+ `civic_sovereign_guardianship`（《[主权监护](<#主权监护>)》，`-25%` 人口与 `-50%` 区划，含 `+75%` 殖民/`+150%` 星系代价，硬锁军国思潮且 `is_nomadic = no`）+ `tradition_harmony`（《[和谐](<#和谐>)》，`-5%`）+ `tradition_domination`（《[支配](<#支配>)》，`-5%`）+ 克隆/义体民主进阶政体（`auth_bio_democratic_cloning`《[和谐多元制](<#和谐多元制>)》/ `auth_cyber_democratic_individualist`《[并行民主制](<#并行民主制>)》/ `auth_cyber_democratic_collectivist`《[互联民主制](<#互联民主制>)》`-10%`）构成 `-75%` 底座；再叠加星海共同体《[不偏不倚](<#不偏不倚>)》（`resolution_greatergood_balance_in_the_middle_good`，`-10%`）与 `tech_psionic_theory`（《[灵能理论](<#灵能理论>)》，`-5%`）即可触及 `-90%` 桶内上限；若兼带《[平等主义](<#平等主义>)》与[民主制](<#民主制>)改用 `civic_beacon_of_liberty`（《[自由灯塔](<#自由灯塔>)》，`-10%`）替代《[不偏不倚](<#不偏不倚>)》，仍须保留 `tech_psionic_theory`（`-5%`）方可补满 `-90%`（`-75% - 10% - 5% = -90%`，三者全叠 `-95%` 封顶 `-90%`）。**亲外意识形态获取前提**：自建 `亲外主义` 意识形态硬需 `ethic_fanatic_xenophile`，故 `ethic_militarist + ethic_xenophile + ethic_egalitarian` 等非狂热亲外开局（同时携带《[主权监护](<#主权监护>)》与《[自由灯塔](<#自由灯塔>)》）须通过外交互动采纳他国已创立的 `亲外主义` 意识形态（`ADOPT_IDEOLOGY_SPECIAL_PROJECT`），或开局 `10` 年后扶持[亲外派系](<#亲外派系>)满足条件转为狂热后再行自建（`forceofwill.2104` / `2105`）。
+  - **路线 B1（非《[意志之力](<#意志之力>)》和平 + 亲外流）**：`ethic_fanatic_pacifist`（《[极端和平主义](<#极端和平主义>)》，`-20%`）+ 亲外 `tenet_pluralism`（`-30%`）+ `tradition_harmony`（`-5%`）+ `tradition_domination`（`-5%`）构成 `-60%` 底座（或 `ethic_pacifist`《[和平主义](<#和平主义>)》`-10%`， + `ethic_egalitarian` 配 `civic_beacon_of_liberty` `-10%` + `tenet_pluralism` `-30%` + 上述双传统 `-10%` 同样 `-60%`；因不含军国思潮绝不可叠加《[主权监护](<#主权监护>)》，且非狂热亲外开局同样须通过前述外交采纳或后期转型获得 `亲外主义` 意识形态）。在此 `-60%` 底座上，按飞升路线分为原生满额 `-90%` 与 `-85%` 封顶两支（注：三项民主进阶政体 `auth_bio_democratic_cloning` / `auth_cyber_democratic_individualist` / `auth_cyber_democratic_collectivist` 彼此互斥，且义体 `ap_the_flesh_is_weak` 与基因 `ap_engineered_evolution` 硬互斥，；另 《[生物创世纪](<#生物创世纪>)》 局势限时修正 `breed_for_growth` 与 `anomaly_purging` 实装属于蜂巢专属事件 `bio.325` / `bio.335`，仅挂载于 `on_genetic_ascension_hive_events_list` 与 `on_genetic_ascension_hive_approach_purity_events_list`，、，常规非蜂巢帝国无法触发）：
+    1. **原生 `-90%`（《[基因重塑](<#基因重塑>)》跨树混搭分支，对齐 `06_ascensions_and_crisis.md`）**：在 《[基因重塑](<#基因重塑>)》局势第 1 或第 2 阶段选克隆（`bio.5.b` / `bio.10.b`， → 调用  永久设置 `cloning_unlock_level_1`），第 3 阶段切选《[纯净](<#纯净>)》（`bio.15.a` /  设置 `genetic_ascension_stage_3_purity`），局势完成 `bio.20.b`解锁 `tradition_cloning`《[克隆](<#克隆>)》（不封锁该混搭）。由此 `tr_cloning_stage_3_swap`（→  →）激活 `tr_purity_imperfection_remediation_xenophile`（`-10%`），且点满 `tradition_cloning` 后 `tr_cloning_finish` 触发 `bio.175.a`授予 `auth_bio_democratic_cloning`《[和谐多元制](<#和谐多元制>)》（`-10%`），**同局合法叠加 `-20%`**。配上述 `-60%` 底座 +《[不偏不倚](<#不偏不倚>)》（`-10%`）+ 可选 `tech_psionic_theory`（`-5%`），即可在**不借助** `ap_force_of_will`、`civic_sovereign_guardianship`、`tenet_civility` 或 `origin_legendary_leader` 的前提下原生触及 **`-90%`**（理论 `-95%` 封顶 `-90%`，省略 `tech_psionic_theory` 亦稳达 `-90%`）。
+    2. **`-85%` 封顶分支与两条补齐途径**：若走义体民主（`auth_cyber_democratic_individualist`《[并行民主制](<#并行民主制>)》/ `auth_cyber_democratic_collectivist`《[互联民主制](<#互联民主制>)》，`-10%`，因硬互斥无法兼得《修复瑕疵》）或纯《[纯净](<#纯净>)》终态（`auth_bio_democratic_purity`《[表型自治制](<#表型自治制>)》无 `empire_size_pops_mult` 减免，仅得 `tr_purity_imperfection_remediation` / `tr_purity_imperfection_remediation_xenophile` `-10%`），在仅持单人口规模信条 `tenet_pluralism` 且不走《[意志之力](<#意志之力>)》/《[主权监护](<#主权监护>)》时，再加《[不偏不倚](<#不偏不倚>)》（`-10%`）与 `tech_psionic_theory`（`-5%`），其帝国级 `empire_size_pops_mult` 封顶 **`-85%`**（叠加种族特质 `species_empire_size_mult` `-10%` 后乘算等效 `-86.5%`）。上述 `-85%` 分支若须在不借助 `ap_force_of_will` 与 `civic_sovereign_guardianship` 的前提下合法触及 `-90%`，需依赖两条源码验证途径之一：（1）`origin_legendary_leader`（《[君临天下](<#君临天下>)》）内战叛军胜利事件 `paragon.5213.d` 赋予的永久修正 `paragon_origin_rebel_pacifist`（《和谐社会》，`-10%`，、；注意 `paragon.5210.d` 会强制转向 `ethic_fanatic_egalitarian`，故须确保结算 `paragon.5213` 前仍满足 `is_pacifist = yes`），后配 `亲外主义` 意识形态与 `tenet_pluralism` 即可实装满额 `-90%`；或（2）理论级通用信条 `tenet_civility`（《[文明守序](<#文明守序>)》，、，无 `ethics = {}` 思潮锁且兼容全部上述分支，`2` 阶 `-5%` / `3` 阶 `-10%`；但因设 `priority = low`，全 36 DLC 下亲外池含 `6` 项 `默认` 信条，即使使用 `TENET_REROLL_AMOUNT` 洗牌亦无法将 `默认` 池压低至 `< 3`，故常规 3 槽抽中率为 `0%`，详见 `02_authorities_ethics_ideologies.md`（见 [01.2 · 政体思潮与意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)） 第 4.3 节）。
+  - **路线 B2（《[意志之力](<#意志之力>)》5 阶绝对思潮单核 `-90%` 流）**：`crisis_force_of_will_level_2`硬锁 `is_absolute = yes`，且拥抱绝对思潮 `forceofwill.2010` / `2015`会彻底清除全部副思潮，故**严禁**将 `menp_force_of_will_dominion` 混算在上述 `-20%` 和平或 `-10%`《[自由灯塔](<#自由灯塔>)》底座上，必须走单核拼图：`menp_force_of_will_dominion`（《威名统御》，`-25%`）+ 唯一保留的 `-30%` 核心（`ethic_absolute_pacifist`《[纯粹和平主义](<#纯粹和平主义>)》`-30%`，绑定 `和平主义` 意识形态并抹除副思潮，因此无法原生携带 `tenet_pluralism` ，亦与《[自由灯塔](<#自由灯塔>)》及《[主权监护](<#主权监护>)》互斥；**或** 持 `亲外主义` 意识形态转 `ethic_absolute_xenophile` 保留 `tenet_pluralism` `-30%`，因 `ethic_absolute_xenophile` 本身无人口规模减免  且会抹除和平思潮与《[自由灯塔](<#自由灯塔>)》）+ `tradition_harmony` `-5%` + `tradition_domination` `-5%` + 民主进阶政体或《修复瑕疵》（任一 `-10%`，或 《[基因重塑](<#基因重塑>)》 克隆 + 纯净混搭 `-20%`）+《[不偏不倚](<#不偏不倚>)》`-10%` + `tech_psionic_theory` `-5%` = **`-90%`**（混搭 `-20%` 时理论溢出并截断于 `-90%`）。
+- **格式塔（和平蜂巢 / 机械）`-93% ~ -95%` 跨桶总规模流**：之所以总规模可突破单项 `-90%` 上限，是因为人口规模（`empire_size_pops_mult`，封顶 `-90%`）、规模惩罚系数（`empire_size_penalty_mult`）与总帝国规模乘区（`empire_size_mult`）属于**彼此相乘的独立乘区桶**。核心拼图包括：`tradition_synchronicity`（《[同调](<#同调>)》，`-5%` 人口）+ `tradition_domination`（《[支配](<#支配>)》，机械 `-15%` 区划 / 蜂巢 `-5%` 人口）+ `tenet_moral_pacifism`（《[道德和平主义](<#道德和平主义>)》`-30%` 规模惩罚）+ `tradition_statecraft`（《[治国](<#治国>)》完成 `-5%` 总规模 `empire_size_mult`），再分别搭配**互斥的二选一飞升路线**：《[克隆](<#克隆>)》蜂巢完成 `tradition_cloning` 后解锁的进阶政体 `auth_bio_hive_cloning`（《[复制游牧群](<#复制游牧群>)》，`empire_size_penalty_mult = -0.33`，该 `-33%` 规模惩罚挂载于进阶政体而非传统节点本身）或《[灵能](<#灵能>)》路线（`tradition_psionics_shroud` 完成 `-10%` 规模惩罚，独立开局路线）。
+- **机械零规模核心锁死警告**：`civic_machine_ota_updates`（《[空中下载升级](<#空中下载升级>)》，`-10%` 人口规模）与 `civic_machine_sovereign_guardianship`（《[监护矩阵](<#监护矩阵>)》，`+75%` 殖民 / `+150%` 星系 / `-25%` 人口 / `-50%` 区划）**均设为 `is_nomadic = no`**，且 `4.3+` 人口基数降至 `0.005`/人而殖民地升至 `20`，纯宽铺帝国切勿盲目抓取《[主权监护](<#主权监护>)》类国策。
 
 ---
 

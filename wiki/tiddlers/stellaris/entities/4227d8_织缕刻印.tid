@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 科技 / 甲盾与辅件 / 武器与组件
+entity-category: 科技
+entity-ids: tech_covenant_composer, COMPOSER_MARK
+entity-summary: 社会学 · 灵能理论 · Tier 5
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
+title: 织缕刻印
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.3 · 社会学科技全图鉴（全 316 项）与优先级评析]]
+* [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+* [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]

@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 巨型结构 / 巨型结构阶段
+entity-category: 巨型结构
+entity-en: Galactic Crucible
+entity-ids: galactic_crucible_dummy, galactic_crucible_4
+entity-summary: 星系熔炉全线武装、全力运转，准备将炽烈净火撒遍星域。熵通量系统已达理论峰值效率。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
+title: 星系熔炉
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

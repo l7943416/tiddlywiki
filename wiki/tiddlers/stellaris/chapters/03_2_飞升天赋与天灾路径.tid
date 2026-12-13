@@ -1,6 +1,6 @@
 caption: 03.2 · 飞升天赋与天灾路径
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 03_传统与飞升天赋.md
 stellaris-anchor: 03_ascension
 stellaris-kind: chapter
@@ -18,7 +18,7 @@ type: text/markdown
 
 ## Stellaris 4.6 飞升路线、50 项飞升天赋与六大天灾/野望路径全解析
 
-> **基准版本**：`Corona Borealis v4.6.1`（`2026-12-01` 发布），覆盖全部 36 个已发布 DLC（含 《生物创世纪》、《虚境之影》、《地狱物种包》、`游牧`、`意志之力`）。文中标注为 **`4.6.0 旧规`** 的内容仅用于历史对照，标注为 **`[4.6.2 前瞻预览]`**（官方开发日志 #442）的内容均为后续开发前瞻，**均不代表现行 `v4.6.1` 正式服规则**。  
+> **基准版本**：`Corona Borealis v4.6.1`（`2026-12-01` 发布），覆盖全部 36 个已发布 DLC（含 《[生物创世纪](<#生物创世纪>)》、《[虚境之影](<#虚境之影>)》、《[地狱物种包](<#地狱物种包>)》、`游牧`、`意志之力`）。文中标注为 **`4.6.0 旧规`** 的内容仅用于历史对照，标注为 **`[4.6.2 前瞻预览]`**（官方开发日志 #442）的内容均为后续开发前瞻，**均不代表现行 `v4.6.1` 正式服规则**。  
 
 ---
 
@@ -26,37 +26,37 @@ type: text/markdown
 
 #### 1.1 8 槽位机制、解锁门坎与不可逆规则
 
-- **总槽位（`ASCENSION_PERKS_SLOTS = 8`）**：完成 `7` 门传统树各解锁 `1` 个飞升天赋（AP）槽，社会学稀有科技 `tech_ascension_theory`（《飞升理论》）再提供第 `8` 槽。
+- **总槽位（`ASCENSION_PERKS_SLOTS = 8`）**：完成 `7` 门传统树各解锁 `1` 个[飞升天赋](<#飞升天赋>)（AP）槽，社会学稀有科技 `tech_ascension_theory`（《[飞升理论](<#飞升理论>)》）再提供第 `8` 槽。
 - **常规槽位门槛**：
   - **第 0 阶（第 1 槽起，无前置 AP 数量要求）**：如 `ap_technological_ascendancy`、`ap_one_vision`、`ap_wanderlust`、`ap_consecrated_worlds`；另 `ap_voidborn` 仅卡科技 `tech_habitat_1` 或 `tech_arkship_tier_2`，无 AP 数量锁。
-  - **第 1 阶（第 2 槽起，`num_ascension_perks > 0`）**：需已点至少 `1` 个 AP（如 `ap_grasp_the_void`、`ap_enigmatic_engineering`、`ap_world_shaper`、`ap_weather_control`，以及具备《巨型城市建筑师》绕过条件的 `ap_arcology_project`）。
+  - **第 1 阶（第 2 槽起，`num_ascension_perks > 0`）**：需已点至少 `1` 个 AP（如 `ap_grasp_the_void`、`ap_enigmatic_engineering`、`ap_world_shaper`、`ap_weather_control`，以及具备《[巨型城市建筑师](<#巨型城市建筑师>)》绕过条件的 `ap_arcology_project`）。
   - **第 2 阶（第 3 槽起，`num_ascension_perks > 1`）**：需已点至少 `2` 个 AP——包含**全部 7 项飞升路线入口 AP**（`ap_engineered_evolution` 仅 `origin_clone_army` 与觉醒堕落豁免；`ap_the_flesh_is_weak` 仅 `origin_unplugged` 与觉醒堕落豁免；常规有机/`origin_shroud_forged`/`is_chosen_empire` 选 `ap_mind_over_matter` 为 `> 1` AP），以及 `ap_galactic_force_projection`、`ap_arcology_project` 常规版、`ap_machine_worlds`、`ap_hive_worlds`、`ap_master_builders`。
   - **第 3 阶（第 4 槽起，`num_ascension_perks > 2`）**：需已点至少 `3` 个 AP（全部 `6` 条 5 阶天灾与银河野望路径、普通合成/机械帝国点 `ap_mind_over_matter` / `ap_interdimensional_processing`、`ap_colossus`、`ap_galactic_contender`）。
 - **核心重做与 `4.6.1 / 4.6.2` 差异预警**：
-  1. **《基因重塑》局势减半**：`genetic_ascension_situation` 总进度为 `1000`（`base = 5`/月，基础约 `16.7` 年），与义体/合成/机械时代全面对齐（非旧版 `2000`）。
+  1. **《[基因重塑](<#基因重塑>)》局势减半**：`genetic_ascension_situation` 总进度为 `1000`（`base = 5`/月，基础约 `16.7` 年），与义体/合成/[机械时代](<#机械时代>)全面对齐（非旧版 `2000`）。
   2. **`虚拟` 系数实装**：`tr_virtuality_1` 岗位效率为 **`+75% − 10% × 拥有殖民地数`**（`1` 球 `+65%`、`7` 球 `+5%`，非旧版 `+175% − 25%`）。
-  3. **`ap_one_vision`（《万众一心》）格式塔重做**：蜂巢改名《唯一意志》（`ap_one_vision_hive`）、机械改名《万律归一》（`ap_one_vision_machine`），格式塔效果改为 **`-10%` 行星飞升成本**（启用 `意志之力` 再加 **`-10` 偏离度**）。
-  4. **`ap_eternal_vigilance`（《戒心永存》）自动建平台移除**：自动建防御平台事件 `country.2050` 与对应政策已在 `4.6` 注释移除，改为直接常驻加成 + `深空擎天堡` 上限 `+1`；游牧版（`ap_eternal_vigilance_nomads`）大幅增强。
-  5. **`ap_arcology_project` 1-AP 绕过**：`意志之力` 的《巨型城市建筑师》（`civic_megacity_architects` / `_corporate`）**仅需 1 个前置 AP 且免 `MegaCorp` DLC** 即可建造理想城。
-  6. **`ap_consecrated_worlds`（《祝圣星球》）确定性梯度**：拥有 `1 / 2 / ≥ 3` 颗祝圣星球固定赋予 `+10% / +20% / +40%` 凝聚力、`+5% / +10% / +20%` 舒适度、`+10% / +20% / +40%` 唯灵吸引，取消随机摇奖。
-  7. **`4.6.1` 实装变更与 `[4.6.2 前瞻预览]`**：`4.6.1` 明确存在 `星海帝国`（银河帝国）时禁用《星河卫士》（`ap_defender_of_the_galaxy_nomads`），并修复合成帝国双《诱变水疗中心》漏洞、`ap_force_of_will` 5 阶改为每个非同思潮失落帝国对全阵营宣单场联合战争；`4.6.2 前瞻预览`（开发日志 #442）拟开放威权主义选择 `ap_force_of_will`。
+  3. **`ap_one_vision`（《[万众一心](<#万众一心>)》）格式塔重做**：蜂巢改名《[唯一意志](<#唯一意志>)》（`ap_one_vision_hive`）、机械改名《[万律归一](<#万律归一>)》（`ap_one_vision_machine`），格式塔效果改为 **`-10%` 行星飞升成本**（启用 `意志之力` 再加 **`-10` 偏离度**）。
+  4. **`ap_eternal_vigilance`（《[戒心永存](<#戒心永存>)》）自动建平台移除**：自动建防御平台事件 `country.2050` 与对应政策已在 `4.6` 注释移除，改为直接常驻加成 + `深空擎天堡` 上限 `+1`；游牧版（`ap_eternal_vigilance_nomads`）大幅增强。
+  5. **`ap_arcology_project` 1-AP 绕过**：`意志之力` 的《[巨型城市建筑师](<#巨型城市建筑师>)》（`civic_megacity_architects` / `_corporate`）**仅需 1 个前置 AP 且免 `MegaCorp` DLC** 即可建造[理想城](<#理想城>)。
+  6. **`ap_consecrated_worlds`（《[祝圣星球](<#祝圣星球>)》）确定性梯度**：拥有 `1 / 2 / ≥ 3` 颗[祝圣星球](<#祝圣星球>)固定赋予 `+10% / +20% / +40%` 凝聚力、`+5% / +10% / +20%` 舒适度、`+10% / +20% / +40%` 唯灵吸引，取消随机摇奖。
+  7. **`4.6.1` 实装变更与 `[4.6.2 前瞻预览]`**：`4.6.1` 明确存在 `星海帝国`（银河帝国）时禁用《[星河卫士](<#星河卫士>)》（`ap_defender_of_the_galaxy_nomads`），并修复合成帝国双《[诱变水疗中心](<#诱变水疗中心>)》漏洞、`ap_force_of_will` 5 阶改为每个非同思潮失落帝国对全阵营宣单场联合战争；`4.6.2 前瞻预览`（开发日志 #442）拟开放威权主义选择 `ap_force_of_will`。
 
 #### Wiki 补遗：4.6 失落帝国觉醒自动飞升全表与 `4.6.1` 正式实装核定
 
 依据 Stellaris Wiki（`Fallen_empire`（https://stellaris.paradoxwikis.com/Fallen_empire）、`Patch 4.6`（https://stellaris.paradoxwikis.com/Patch_4.6）、`Patch 4.6.X`（https://stellaris.paradoxwikis.com/Patch_4.6.X））与本地 、v4.6.1 正式版 核验：
 
-1. **4.6 失落帝国觉醒自动完成飞升路线映射表**：`4.6` 起，失落帝国在觉醒（`setup_awakened_fallen_empire_ascension`）时会自动获得对应飞升天赋、点满整棵飞升传统树并立即结算对应飞升局势（《意识碎片》蜂巢失落帝国觉醒合并为《融合圣权》时按主导分巢分化三线）：
+1. **4.6 失落帝国觉醒自动完成飞升路线映射表**：`4.6` 起，失落帝国在觉醒（`setup_awakened_fallen_empire_ascension`）时会自动获得对应飞升天赋、点满整棵飞升传统树并立即结算对应飞升局势（《[意识碎片](<#意识碎片>)》蜂巢失落帝国觉醒合并为《融合圣权》时按主导分巢分化三线）：
 
 | 失落帝国类型（官方简中） | 觉醒授予飞升天赋 | 点满飞升传统树 | 无对应 DLC 回退与特殊机制说明 |
 | --- | --- | --- | --- |
-| 《上古看护者》（机械智能） | `ap_synthetic_age`《合成时代》 | `tradition_nanotech`《纳米》 | 无 `The Machine Age` 回退为 `ap_synthetic_evolution` + `tradition_synthetics`《合成》 |
-| 《神秘观察者》（亲外主义） | `ap_the_flesh_is_weak`《血肉苦弱》 | `tradition_cybernetics`《义体》 | 自动建造《强化改造中心》并结算义体化局势（1979-1981`） |
-| 《军事孤立者》（排外主义） | `ap_engineered_evolution`《基因重塑》 | `tradition_purity`《纯净》 | 无 《生物创世纪》 回退为 `tradition_genetics`《基因》（1984-1992`） |
-| 《圣地守护者》（唯心主义） | `ap_mind_over_matter`《心胜于物》 | `tradition_psionics_shroud`《灵能》 | 随机绑定 4 大主超主偏好；无《虚境之影》回退 `tradition_psionics` |
-| 《知识管理者》（唯物主义） | `ap_synthetic_evolution`《合成进化》 | `tradition_synthetics`《合成》 | 自动建造《人格复合体》并结算合成化局势（2000-2002`） |
-| 《意识碎片》（蜂巢三分巢） | `ap_engineered_evolution`《基因重塑》 | 《主控分巢》选《纯净》（`tradition_purity`） / 《增生分巢》选《变异》（`tradition_mutation`） / 《战争分巢》选《克隆》（`tradition_cloning`） | 吞并其余两分巢组建《融合圣权》；无 《生物创世纪》 回退 `tradition_genetics` |
+| 《[上古看护者](<#上古看护者>)》（机械智能） | `ap_synthetic_age`《[合成时代](<#合成时代>)》 | `tradition_nanotech`《[纳米](<#纳米>)》 | 无 `The Machine Age` 回退为 `ap_synthetic_evolution` + `tradition_synthetics`《[合成](<#合成>)》 |
+| 《[神秘观察者](<#神秘观察者>)》（亲外主义） | `ap_the_flesh_is_weak`《[血肉苦弱](<#血肉苦弱>)》 | `tradition_cybernetics`《[义体](<#义体>)》 | 自动建造《[强化改造中心](<#强化改造中心>)》并结算义体化局势（1979-1981`） |
+| 《[军事孤立者](<#军事孤立者>)》（排外主义） | `ap_engineered_evolution`《[基因重塑](<#基因重塑>)》 | `tradition_purity`《[纯净](<#纯净>)》 | 无 《[生物创世纪](<#生物创世纪>)》 回退为 `tradition_genetics`《[基因](<#基因>)》（1984-1992`） |
+| 《[圣地守护者](<#圣地守护者>)》（唯心主义） | `ap_mind_over_matter`《[心胜于物](<#心胜于物>)》 | `tradition_psionics_shroud`《[灵能](<#灵能>)》 | 随机绑定 4 大主超主偏好；无《[虚境之影](<#虚境之影>)》回退 `tradition_psionics` |
+| 《[知识管理者](<#知识管理者>)》（唯物主义） | `ap_synthetic_evolution`《[合成进化](<#合成进化>)》 | `tradition_synthetics`《[合成](<#合成>)》 | 自动建造《[人格复合体](<#人格复合体>)》并结算合成化局势（2000-2002`） |
+| 《[意识碎片](<#意识碎片>)》（蜂巢三分巢） | `ap_engineered_evolution`《[基因重塑](<#基因重塑>)》 | 《主控分巢》选《[纯净](<#纯净>)》（`tradition_purity`） / 《增生分巢》选《[变异](<#变异>)》（`tradition_mutation`） / 《战争分巢》选《[克隆](<#克隆>)》（`tradition_cloning`） | 吞并其余两分巢组建《融合圣权》；无 《[生物创世纪](<#生物创世纪>)》 回退 `tradition_genetics` |
 
-2. **`4.6.1` 正式服上线同步核定**：本地实装客户端已更新至 `Corona Borealis v4.6.1`（`2026-12-01` 发布，使  行号顺延 `5` 行），正式实装四项飞升与野望调整（历史对照：`4.6.0` 旧规无以下修复与限制）：① 存在银河帝国（`has_galactic_emperor = no`）时硬禁《星河卫士》（`ap_defender_of_the_galaxy_nomads`）；② 合成帝国不可再同时建造两种版本的《诱变水疗中心》；③《[意志之力](<#01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）>)》DLC 新增国策均已补充 `+60` 对应虚境超主调和度；④《意志之力》野望 5 阶《团结一致》（`menp_force_of_will_unification`）改为每个非同思潮失落帝国对阵营发起单场联合战争（`forceofwill.6070`，同意识形态追随者作为防御方参战），且野望共享胜利条件仅校验点出 `ap_force_of_will` 帝国自身的交战状态（`forceofwill.6090`）；此外 `4.6` 已修复觉醒格式塔失落帝国拥有双倍内阁节点的缺陷。
+2. **`4.6.1` 正式服上线同步核定**：本地实装客户端已更新至 `Corona Borealis v4.6.1`（`2026-12-01` 发布，使  行号顺延 `5` 行），正式实装四项飞升与野望调整（历史对照：`4.6.0` 旧规无以下修复与限制）：① 存在银河帝国（`has_galactic_emperor = no`）时硬禁《[星河卫士](<#星河卫士>)》（`ap_defender_of_the_galaxy_nomads`）；② 合成帝国不可再同时建造两种版本的《[诱变水疗中心](<#诱变水疗中心>)》；③《[意志之力](<#意志之力>)》DLC 新增国策均已补充 `+60` 对应[虚境](<#虚境>)超主调和度；④《[意志之力](<#意志之力>)》野望 5 阶《团结一致》（`menp_force_of_will_unification`）改为每个非同思潮失落帝国对阵营发起单场联合战争（`forceofwill.6070`，同[意识形态](<#意识形态>)追随者作为防御方参战），且野望共享胜利条件仅校验点出 `ap_force_of_will` 帝国自身的交战状态（`forceofwill.6090`）；此外 `4.6` 已修复觉醒格式塔失落帝国拥有双倍内阁节点的缺陷。
 
 ---
 
@@ -66,85 +66,85 @@ type: text/markdown
 
 | 飞升体系 | 入口 AP（官方简中） | 局势总量与基础流速 | 关键节点与停滞风险 |
 | --- | --- | --- | --- |
-| 生物三线（《基因重塑》） | `ap_engineered_evolution`（《基因重塑》） | `1000` 点 @ `base = 5/月`（3 阶段 **`333 / 667 / 1000`**，含首座基因组设施约 `16–18` 年） | `bio.5/10/15` 自由混搭 1–3 阶灵活槽，第 2 阶段需 `tech_gene_tailoring`，完成后 `bio.20` 选定三线；灭绝/《终末使者》禁 |
-| 义体与合成进化 | `ap_the_flesh_is_weak`（《血肉苦弱》）/ `ap_organo_machine_interfacing` / `ap_synthetic_evolution`（《合成进化》） | `1000` 点 @ `base = 5/月`（`origin_cybernetic_creed` 约 `8–12` 年最速；`origin_synthetic_fertility` 特殊局势 `6000` @ `15`） | 义体可先点传统树吃 `+25%` 局势加速；`origin_unplugged` 走 `situation_paperclips`（`120` 进度） |
-| 机械时代三线 | `ap_synthetic_age`（《合成时代》） | `situation_transformation` `1000` 点 @ `base = 5/月`（4 阶段 `250 / 500 / 750 / 1000`） | 第 4 阶段 `machine_age.4400` 抉择模组/虚拟/纳米；`origin_shroud_forged` 强制先完成灵能抉择 |
-| 虚境灵能（《虚境之影》） | `ap_mind_over_matter`（《心胜于物》；机械/合成版换 `ap_interdimensional_processing`《跨维度运算》） | `situation_breach_shroud` 总进度 **`1000`**（3 阶段 **`500 / 750 / 1000`**，；`set = 5/月`，默认约 `22.2` 年，喂泽珞加速至约 `13.3` 年） | **第 2 阶段检查 `has_active_psi_corps = yes`**（：须点节点 1 并至少建成激活 1 座 `building_psi_corps` / `ring_psi_corps` / `arkship_psi_corps`，仅点节点 1 仍会被 `mult = 0` 卡死）；第 3 阶段须点节点 2 `tr_psionics_shroud_great_awakening`；`origin_endbringers` 禁天灾并跑专属局势 |
+| 生物三线（《[基因重塑](<#基因重塑>)》） | `ap_engineered_evolution`（《[基因重塑](<#基因重塑>)》） | `1000` 点 @ `base = 5/月`（3 阶段 **`333 / 667 / 1000`**，含首座基因组设施约 `16–18` 年） | `bio.5/10/15` 自由混搭 1–3 阶灵活槽，第 2 阶段需 `tech_gene_tailoring`，完成后 `bio.20` 选定三线；灭绝/《[终末使者](<#终末使者>)》禁 |
+| 义体与合成进化 | `ap_the_flesh_is_weak`（《[血肉苦弱](<#血肉苦弱>)》）/ `ap_organo_machine_interfacing` / `ap_synthetic_evolution`（《[合成进化](<#合成进化>)》） | `1000` 点 @ `base = 5/月`（`origin_cybernetic_creed` 约 `8–12` 年最速；`origin_synthetic_fertility` 特殊局势 `6000` @ `15`） | 义体可先点传统树吃 `+25%` 局势加速；`origin_unplugged` 走 `situation_paperclips`（`120` 进度） |
+| 机械时代三线 | `ap_synthetic_age`（《[合成时代](<#合成时代>)》） | `situation_transformation` `1000` 点 @ `base = 5/月`（4 阶段 `250 / 500 / 750 / 1000`） | 第 4 阶段 `machine_age.4400` 抉择模组/虚拟/纳米；`origin_shroud_forged` 强制先完成灵能抉择 |
+| 虚境灵能（《[虚境之影](<#虚境之影>)》） | `ap_mind_over_matter`（《[心胜于物](<#心胜于物>)》；机械/合成版换 `ap_interdimensional_processing`《跨维度运算》） | `situation_breach_shroud` 总进度 **`1000`**（3 阶段 **`500 / 750 / 1000`**，；`set = 5/月`，默认约 `22.2` 年，喂泽珞加速至约 `13.3` 年） | **第 2 阶段检查 `has_active_psi_corps = yes`**（：须点节点 1 并至少建成激活 1 座 `building_psi_corps` / `ring_psi_corps` / `arkship_psi_corps`，仅点节点 1 仍会被 `mult = 0` 卡死）；第 3 阶段须点节点 2 `tr_psionics_shroud_great_awakening`；`origin_endbringers` 禁天灾并跑专属局势 |
 
 #### 2.2 分政体飞升路线 S–D 强度矩阵（含 EN/CN 共识与分歧）
 
 > **跨社区分歧透明裁决**：
-> - **分歧 1（常规有机：`tradition_psionics_shroud`《灵能》对比 `tradition_cloning`《克隆》与 `tradition_purity`《纯净》）**：EN 评测（`gamerofpassion`）将 `灵能` 设为唯一 S 级（`+10%` 科研/官僚/心灵岗效 + `-10%` 规模惩罚 + 超主光环），把 `克隆` 评为 C 级（因 `4.3` 削弱人造人口岗效）；CN 社区（贴吧规模流实测）指出纯种田非特化开局下 **`克隆`（克隆池爆发与高人口上限）与 `纯净`（医疗+基因组中心最高 `+30%` 岗效+优生层级）** 表现更稳，而 `灵能` 的真正天花板在 **和平蜂巢 `-95%` 规模、游牧《渴求之器具》、机械灵能与 T7 泽珞鱼雷**。本指南综合评定：各系均具备 S/A 场景，切忌无脑唯灵论或一刀切贬低克隆。
-> - **分歧 2（机械智能：`tradition_modularity`《模组》对比 `tradition_virtuality`《虚拟》与机械灵能）**：EN 判 `模组` S > `虚拟` A（受限于 `≥7` 球衰减）；CN 精铺/寻宝流仍视 `虚拟`（1–6 球即时填岗）与机械灵能（借高规模免疫+《魂灵之月窠》/《虚空之低语》）为 T0 竞品；双方共同认可 虚境铸就 拒灵转 `纳米`（配泽珞鱼雷）为 4.6 黑马 A 级。
+> - **分歧 1（常规有机：`tradition_psionics_shroud`《[灵能](<#灵能>)》对比 `tradition_cloning`《[克隆](<#克隆>)》与 `tradition_purity`《[纯净](<#纯净>)》）**：EN 评测（`gamerofpassion`）将 `灵能` 设为唯一 S 级（`+10%` 科研/官僚/心灵岗效 + `-10%` 规模惩罚 + 超主光环），把 `克隆` 评为 C 级（因 `4.3` 削弱[人造人口](<#人造人口>)岗效）；CN 社区（贴吧规模流实测）指出纯种田非特化开局下 **`克隆`（克隆池爆发与高人口上限）与 `纯净`（医疗+基因组中心最高 `+30%` 岗效+优生层级）** 表现更稳，而 `灵能` 的真正天花板在 **和平蜂巢 `-95%` 规模、游牧《[渴求之器具](<#渴求之器具>)》、机械灵能与 T7 泽珞鱼雷**。本指南综合评定：各系均具备 S/A 场景，切忌无脑唯灵论或一刀切贬低克隆。
+> - **分歧 2（机械智能：`tradition_modularity`《[模组](<#模组>)》对比 `tradition_virtuality`《[虚拟](<#虚拟>)》与机械灵能）**：EN 判 `模组` S > `虚拟` A（受限于 `≥7` 球衰减）；CN 精铺/寻宝流仍视 `虚拟`（1–6 球即时填岗）与机械灵能（借高规模免疫+《[魂灵之月窠](<#魂灵之月窠>)》/《[虚空之低语](<#虚空之低语>)》）为 T0 竞品；双方共同认可 [虚境铸就](<#虚境铸就>) 拒灵转 `纳米`（配泽珞鱼雷）为 4.6 黑马 A 级。
 
 ##### 表 A：常规有机、蜂巢思维与巨型企业评级
 
 | 飞升传统树 | 常规有机 | 蜂巢思维 | 巨型企业 |
 | --- | --- | --- | --- |
-| 灵能（tradition_psionics_shroud） | **S(EN) / A(CN)** | **S/A**（`-95%` 和平蜂巢） | **A** |
-| 纯净（tradition_purity） | **A**（全能/优生） | **B**（荒野唯一可选） | **B** |
-| 克隆（tradition_cloning） | **B(EN) / A–S(CN 人口流)** | **S/A**（`auth_bio_hive_cloning`《复制游牧群》`-93%`） | **A** |
-| 变异（tradition_mutation） | **B** | **A**（蜂巢球/低微操） | **B** |
-| 合成进化（tradition_synthetics） | **A**（物理/虚拟双终态） | × | **A** |
-| 义体（tradition_cybernetics） | **S（义体信条）/ C（常规）** | **B** | **S（义体信条）/ A（常规）** |
+| [灵能](<#灵能>)（tradition_psionics_shroud） | **S(EN) / A(CN)** | **S/A**（`-95%` 和平蜂巢） | **A** |
+| [纯净](<#纯净>)（tradition_purity） | **A**（全能/优生） | **B**（荒野唯一可选） | **B** |
+| [克隆](<#克隆>)（tradition_cloning） | **B(EN) / A–S(CN 人口流)** | **S/A**（`auth_bio_hive_cloning`《[复制游牧群](<#复制游牧群>)》`-93%`） | **A** |
+| [变异](<#变异>)（tradition_mutation） | **B** | **A**（蜂巢球/低微操） | **B** |
+| [合成进化](<#合成进化>)（tradition_synthetics） | **A**（物理/虚拟双终态） | × | **A** |
+| [义体](<#义体>)（tradition_cybernetics） | **S（义体信条）/ C（常规）** | **B** | **S（义体信条）/ A（常规）** |
 
 ##### 表 B：机械智能、机仆与游牧体制评级
 
 | 飞升传统树 | 机械智能 / 机仆 | 游牧体制 | 核心定位与 4.6 警示 |
 | --- | --- | --- | --- |
-| 模组（tradition_modularity） | **S**（全机械最稳上限） | **A**（机械游牧） | 暗物质引擎 + 完成 `-15%` 岗位维护，无殖民地负惩罚 |
-| 虚拟（tradition_virtuality） | **A(EN) / S(CN 精铺)** | **B（禁永恒巡游）** | `+75% − 10%/球`，7 球拐点；**`origin_forever_cruise` 触发死循环缺陷** |
-| 纳米（tradition_nanotech） | **C(常规) / A(虚境铸就拒灵)** | **C**（方舟吞噬纳米星） | 常规慢启动，配《虚境铸就》泽珞鱼雷质变 |
-| 灵能（tradition_psionics_shroud） | **A(虚境铸就) / B(普械)** | **S**（配《渴求之器具》） | 游牧高机动借光环与超主契约，机械可享无惩罚规模 |
-| 义体（tradition_cybernetics） · （含 `_assimilator`） | **B**（仅同化者） | **A**（毒圣游牧） | 常规强化中心增组装；方舟轰炸 `+10%` 增长（灭绝） |
-| **生物三线 / 合成** | ×（无 `The Machine Age` 时机械走合成） | **A(合成) / B(生物)** | 游牧《合成进化》虚拟态可规避部分定居惩罚 |
+| [模组](<#模组>)（tradition_modularity） | **S**（全机械最稳上限） | **A**（机械游牧） | 暗物质引擎 + 完成 `-15%` 岗位维护，无殖民地负惩罚 |
+| [虚拟](<#虚拟>)（tradition_virtuality） | **A(EN) / S(CN 精铺)** | **B（禁永恒巡游）** | `+75% − 10%/球`，7 球拐点；**`origin_forever_cruise` 触发死循环缺陷** |
+| [纳米](<#纳米>)（tradition_nanotech） | **C(常规) / A(虚境铸就拒灵)** | **C**（方舟吞噬纳米星） | 常规慢启动，配《[虚境铸就](<#虚境铸就>)》泽珞鱼雷质变 |
+| [灵能](<#灵能>)（tradition_psionics_shroud） | **A(虚境铸就) / B(普械)** | **S**（配《[渴求之器具](<#渴求之器具>)》） | 游牧高机动借光环与超主契约，机械可享无惩罚规模 |
+| [义体](<#义体>)（tradition_cybernetics） · （含 `_assimilator`） | **B**（仅同化者） | **A**（毒圣游牧） | 常规强化中心增组装；方舟轰炸 `+10%` 增长（灭绝） |
+| **生物三线 / 合成** | ×（无 `The Machine Age` 时机械走合成） | **A(合成) / B(生物)** | 游牧《[合成进化](<#合成进化>)》虚拟态可规避部分定居惩罚 |
 
 #### 2.3 三大飞升体系机制深拆
 
 ##### 1. 《基因重塑》三线
 - **灵活阶段最优混搭策略**：第 1–3 阶段可跨树混抓，且**最终完成哪门传统树决定你的进阶政体与完成奖励**。
   - **高岗效科研/综合混搭（`纯净` 终态）**：第 1 阶段选 `纯净`（每级医疗建筑 `+5%` + 基因组中心 `+15%` = `+25%–30%` 有机岗效；荒野固定 `-25%` 区划/殖民规模） → 第 2 阶段选 `变异`（`+1` 技能、`+10%` 经验/寿命）或 `纯净`（`+1` 初始特质、`+1` 随机普通特质） → 第 3 阶段选 `纯净`（`-10%` 人口规模）或 `变异`（解锁利维坦特质）。最终解锁 `gov_bio_oligarchic_eugenic_hierarchy` 等纯净进阶政体。
-  - **人口爆发与规模流（`克隆` 终态）**：第 1 阶段选 `克隆`（`-10%` 人口维护/舒适度，基因组中心增月增长） → 第 2 阶段选 `克隆`（《再生克隆》赐备用克隆体，格式塔 `+2` 内阁技能） → 第 3 阶段选 `克隆`（每百基因研究员 `-10` 犯罪、`trait_vat_grown` `-10%` 规模）。完成每级首府 `+1` 克隆仓上限，蜂巢解锁的进阶政体 `auth_bio_hive_cloning`（《复制游牧群》）提供 `-33%` 规模惩罚（`empire_size_penalty_mult = -0.33`，挂载于进阶政体而非 `tradition_cloning` 传统树本身）。
-  - **低微操泛用扩张（`变异` 终态）**：第 1 阶段选 `变异`（转 `trait_auto_hab_preference`，宜居上限 `+50%`；变异进阶政体达 **`+125%`** 即 `225%` 宜居！） + 节点《计划多态》将自适应自动改造拉至 `+10%`（演化猎手 `+15%`）。
+  - **人口爆发与规模流（`克隆` 终态）**：第 1 阶段选 `克隆`（`-10%` 人口维护/舒适度，基因组中心增月增长） → 第 2 阶段选 `克隆`（《[再生克隆](<#再生克隆>)》赐[备用克隆体](<#备用克隆体>)，格式塔 `+2` 内阁技能） → 第 3 阶段选 `克隆`（每百基因研究员 `-10` 犯罪、`trait_vat_grown` `-10%` 规模）。完成每级首府 `+1` [克隆仓](<#克隆仓>)上限，蜂巢解锁的进阶政体 `auth_bio_hive_cloning`（《[复制游牧群](<#复制游牧群>)》）提供 `-33%` 规模惩罚（`empire_size_penalty_mult = -0.33`，挂载于进阶政体而非 `tradition_cloning` 传统树本身）。
+  - **低微操泛用扩张（`变异` 终态）**：第 1 阶段选 `变异`（转 `trait_auto_hab_preference`，宜居上限 `+50%`；变异进阶政体达 **`+125%`** 即 `225%` 宜居！） + 节点《[计划多态](<#计划多态>)》将自适应自动改造拉至 `+10%`（[演化猎手](<#演化猎手>) `+15%`）。
 
 ##### 2. 义体、合成与机械时代三线
-- **义体**：`ap_the_flesh_is_weak` / `ap_organo_machine_interfacing` 局势期间累计 `cyber_individualist_society` 对比 `cyber_collectivist_society`（蜂巢为 `cyber_hive_volitional` 对比 `cyber_hive_integrated`，同化者为 `driven_memory_aggregator` 对比 `driven_neural_chorus`）。常规有机 `8–12` 年最速记录由 `origin_cybernetic_creed`（《义体信条》）保持，巨企祭司可叠加高额全产出。
-- **合成进化（`合成`）**：局势选择实体（`synth_physical`）或虚拟（`synth_virtual`，直接调用 `cybernetics.5046` 授予不朽 `leader_trait_virtual`）。合成虚拟终态**不吃殖民地数量惩罚**，且在 `4.6` 中《罐中之体》（`civic_tankbound`）完成合成飞升后可借此解除枷锁。
+- **义体**：`ap_the_flesh_is_weak` / `ap_organo_machine_interfacing` 局势期间累计 `cyber_individualist_society` 对比 `cyber_collectivist_society`（蜂巢为 `cyber_hive_volitional` 对比 `cyber_hive_integrated`，同化者为 `driven_memory_aggregator` 对比 `driven_neural_chorus`）。常规有机 `8–12` 年最速记录由 `origin_cybernetic_creed`（《[义体信条](<#义体信条>)》）保持，巨企祭司可叠加高额全产出。
+- **[合成进化](<#合成进化>)（`合成`）**：局势选择实体（`synth_physical`）或虚拟（`synth_virtual`，直接调用 `cybernetics.5046` 授予不朽 `leader_trait_virtual`）。合成虚拟终态**不吃殖民地数量惩罚**，且在 `4.6` 中《[罐中之体](<#罐中之体>)》（`civic_tankbound`）完成合成飞升后可借此解除枷锁。
 - **机械时代三线（`ap_synthetic_age` → `situation_transformation`）**：
-  - **`模组`**：`tr_modularity_5` 解锁高级机械特质（含《暗物质引擎》`+20%` 岗效）、`tr_modularity_1` `+10%` 劳工与 `+400` 自动改造、`tr_modularity_4` 官僚加劳工产出（机仆给活体陈设 `+1` 凝聚），完成 `-15%` 岗位维护与全领袖《合成人》特质，是 4.6 综合下限与上限最均衡的机械飞升。
-  - **`虚拟`**：`tr_virtuality_1` 实装公式为 **`+75% − 10% × 拥有殖民地数`**（`1` 球 `+65%`、`6` 球 `+15%`、`7` 球 `+5%`、`8` 球 `-5%`；同时殖民地规模 `+100%`、人口维护每球 `+0.1` 能量）。配合 `tr_virtuality_3`《能力同调》（解锁《虚拟经济专注》政策中的《虚拟研究专注》：`+80%` 三系科研 / `-50%` 凝聚与经验 / `-1` 技能）及 `decision_server_shut_down` 销毁多余星球，仍是 3–6 球精铺神线。** 致命缺陷警示（`4.6.1` 仍未修复，必避）**：`origin_forever_cruise`（《永恒巡游》）**严禁选择《虚拟》飞升**！因 `num_free_virtual_jobs`仅扣除 `bio_trophy` 与 `mortal_initiate` 而漏扣头等舱旅客岗 `cruise_passenger`（主物种禁入），点满 `tr_virtuality_finish` 后每有 1 个空旅客岗即触发 `cybernetics.2025/2026 → 2027/5030` **每月无限生成并销毁虚拟人口**，导致卡顿与统计崩溃。
-  - **`纳米`**：25 年后借恒星基地《纳米机器人收割机》（每 5 年翻倍矿藏）与零合金 `1` 舰容《纳米虫群》滚雪球；常规开局因 4.0.22 科研建筑每球限 6 与慢启动仅 B/C 级，但 **`origin_shroud_forged`（《虚境铸就》）选择拒灵路线转纳米并携带 T7 泽珞鱼雷** 在 4.6 跃升为高强度战力 A 级构筑。
+  - **`模组`**：`tr_modularity_5` 解锁高级机械特质（含《[暗物质引擎](<#暗物质引擎>)》`+20%` 岗效）、`tr_modularity_1` `+10%` 劳工与 `+400` 自动改造、`tr_modularity_4` 官僚加劳工产出（机仆给[活体陈设](<#活体陈设>) `+1` 凝聚），完成 `-15%` 岗位维护与全领袖《[合成人](<#合成人>)》特质，是 4.6 综合下限与上限最均衡的机械飞升。
+  - **`虚拟`**：`tr_virtuality_1` 实装公式为 **`+75% − 10% × 拥有殖民地数`**（`1` 球 `+65%`、`6` 球 `+15%`、`7` 球 `+5%`、`8` 球 `-5%`；同时殖民地规模 `+100%`、人口维护每球 `+0.1` 能量）。配合 `tr_virtuality_3`《[能力同调](<#能力同调>)》（解锁《虚拟经济专注》政策中的《虚拟研究专注》：`+80%` 三系科研 / `-50%` 凝聚与经验 / `-1` 技能）及 `decision_server_shut_down` 销毁多余星球，仍是 3–6 球精铺神线。** 致命缺陷警示（`4.6.1` 仍未修复，必避）**：`origin_forever_cruise`（《[永恒巡游](<#永恒巡游>)》）**严禁选择《[虚拟](<#虚拟>)》飞升**！因 `num_free_virtual_jobs`仅扣除 `bio_trophy` 与 `mortal_initiate` 而漏扣[头等舱旅客](<#头等舱旅客>)岗 `cruise_passenger`（主物种禁入），点满 `tr_virtuality_finish` 后每有 1 个空旅客岗即触发 `cybernetics.2025/2026 → 2027/5030` **每月无限生成并销毁虚拟人口**，导致卡顿与统计崩溃。
+  - **`纳米`**：25 年后借恒星基地《[纳米机器人收割机](<#纳米机器人收割机>)》（每 5 年翻倍矿藏）与零合金 `1` 舰容《[纳米虫群](<#纳米虫群>)》滚雪球；常规开局因 4.0.22 科研建筑每球限 6 与慢启动仅 B/C 级，但 **`origin_shroud_forged`（《[虚境铸就](<#虚境铸就>)》）选择拒灵路线转纳米并携带 T7 泽珞鱼雷** 在 4.6 跃升为高强度战力 A 级构筑。
 
 ##### 3. 虚境灵能重做（《虚境之影》）
-- **双线终态政体（`shroud.7099 / 7100`）**：`situation_breach_shroud` 完成 **`1000` 点总进度**后进入 `is_transcendent_authority`（超凡系进阶政体，如《超凡民主制》/《超凡思维》等）或 `is_corporeal_authority`（唯心/灵能系进阶政体，如《唯心联盟》/《灵能网络》等）进阶政体（签约 轮回之终末 或 `origin_endbringers` 禁用进阶政体）。
+- **双线终态政体（`shroud.7099 / 7100`）**：`situation_breach_shroud` 完成 **`1000` 点总进度**后进入 `is_transcendent_authority`（超凡系进阶政体，如《[超凡民主制](<#超凡民主制>)》/《[超凡思维](<#超凡思维>)》等）或 `is_corporeal_authority`（唯心/灵能系进阶政体，如《[唯心联盟](<#唯心联盟>)》/《[灵能网络](<#灵能网络>)》等）进阶政体（签约 [轮回之终末](<#轮回之终末>) 或 `origin_endbringers` 禁用进阶政体）。
 - **4 大主超主、2 大太古超主与 8 大次级超主**：
-  - `the_eater_of_worlds`（《世界之喰煞》）：心灵使 `+2.5` 海容；神谕可爆荒废度减敌船体/装甲并召唤吞世舰队。
-  - `the_cradle_of_souls`（《魂灵之月窠》）：心灵使 `+5%` 派系产出（格式塔 `+0.01` 凝聚/人口）；神谕消耗外交支持换凝聚/影响力或 `10` 年 `+100%` 派系产出（格式塔 `+25%` 岗位凝聚）。
-  - `the_instrument_of_desire`（《渴求之器具》）：心灵使 `+1500` 舒适度；神谕提供**免费行星飞升**或 `10` 年按演艺者提升产出（格式塔 `+25%` 复合子个体产出）；其光环 `desire_aura`（《渴求光环》）1–3 阶降低行星飞升成本 `-10% / -20% / -30%`。
-  - `the_composer_of_strands`（《生命之织缕》）：心灵使 `+5%` 增长（格式塔组装）；神谕可造 10 格盖亚/完美方舟或在光环殖民地每球产 `+100` 主物种人口。
-  - `whisperers_in_the_void`（《虚空之低语》）：心灵使 `+2` 科研；神谕 `+50%` 科技进度、`2×` 跃迁航程、`+100%` 太空站产出、转化遗珍世界。
+  - `the_eater_of_worlds`（《[世界之喰煞](<#世界之喰煞>)》）：心灵使 `+2.5` 海容；神谕可爆[荒废度](<#荒废度>)减敌船体/装甲并召唤吞世舰队。
+  - `the_cradle_of_souls`（《[魂灵之月窠](<#魂灵之月窠>)》）：心灵使 `+5%` 派系产出（格式塔 `+0.01` 凝聚/人口）；神谕消耗[外交支持](<#外交支持>)换凝聚/影响力或 `10` 年 `+100%` 派系产出（格式塔 `+25%` 岗位凝聚）。
+  - `the_instrument_of_desire`（《[渴求之器具](<#渴求之器具>)》）：心灵使 `+1500` 舒适度；神谕提供**免费行星飞升**或 `10` 年按演艺者提升产出（格式塔 `+25%` 复合子个体产出）；其光环 `desire_aura`（《[渴求光环](<#渴求光环>)》）1–3 阶降低行星飞升成本 `-10% / -20% / -30%`。
+  - `the_composer_of_strands`（《[生命之织缕](<#生命之织缕>)》）：心灵使 `+5%` 增长（格式塔组装）；神谕可造 10 格盖亚/完美方舟或在光环殖民地每球产 `+100` 主物种人口。
+  - `whisperers_in_the_void`（《[虚空之低语](<#虚空之低语>)》）：心灵使 `+2` 科研；神谕 `+50%` 科技进度、`2×` 跃迁航程、`+100%` 太空站产出、转化遗珍世界。
   - `the_animator_of_clay` 等 8 大次级超主（`the_outsider`、`the_endless_tide`、`the_pale_mountain`、`the_golden_dream`、`the_hollow_point`、`the_vacant_throne`、`the_black_river`）提供专精共鸣加成。
-- **[灵能光环](<#08.5 · 虚境庇护者、契约与灵能光环全表>)与 T7 泽珞鱼雷**：`tech_psionic_aura`（T3）与 `tech_aura_intensification`（T4）解锁 7 种光环（最高 3 阶 `+100%` 岗位与太空站产出）。`tech_zro_launcher`（T5 稀有，不可逆向工程）解锁 G 槽 **`PSIONIC_TORPEDO` / `BIO_PSIONIC_TORPEDO`**：实装造价 **`500` 合金 + `1.563` `sr_zro`**（`l_t7_cost` / `l_t4_rare`；注意  的 `# 1.0` 注释已过时；`500` 合金覆盖  旧值 `120.00`），`130–280` 伤、`1.75×` 船体、`1.5×` 装甲、`0.5` 穿盾穿甲、`120` 射程、`0.20` 体型系数。
-- **《轮回之终末》（`end_of_the_cycle`）4.6 重做机制**：常规签约变为 4 阶段 `600` 进度局势（`150/300/450/600`，`base = +1/月`，代价含全非失落帝国全面战争）；**仅 `origin_endbringers` 专属变体（`end_of_the_cycle_endbringers`）拥有削减 `-60/-120/-180/-240` 进度的 4 项专属神谕**（`ACCORD_ANNIHILATION`/`ACCORD_EXTERMINATION`/`ACCORD_DESTRUCTION`/`ACCORD_ERADICATION`，标准《轮回之终末》无此 4 项减进度神谕）。只要 `end_aura` 覆盖星海所有有效星系（`count_end_cycle_systems`），即触发 `shroud.4972` **立即赢得游戏（`win = yes`）**；若进度先达 `600` 仍未全覆盖，则触发 `utopia.3320`/`shroud.8610` 生成清算者毁灭收场。
+- **[灵能光环](<#灵能光环>)与 T7 泽珞鱼雷**：`tech_psionic_aura`（T3）与 `tech_aura_intensification`（T4）解锁 7 种光环（最高 3 阶 `+100%` 岗位与太空站产出）。`tech_zro_launcher`（T5 稀有，不可逆向工程）解锁 G 槽 **`PSIONIC_TORPEDO` / `BIO_PSIONIC_TORPEDO`**：实装造价 **`500` 合金 + `1.563` `sr_zro`**（`l_t7_cost` / `l_t4_rare`；注意  的 `# 1.0` 注释已过时；`500` 合金覆盖  旧值 `120.00`），`130–280` 伤、`1.75×` 船体、`1.5×` 装甲、`0.5` 穿盾穿甲、`120` 射程、`0.20` 体型系数。
+- **《[轮回之终末](<#轮回之终末>)》（`end_of_the_cycle`）4.6 重做机制**：常规签约变为 4 阶段 `600` 进度局势（`150/300/450/600`，`base = +1/月`，代价含全非失落帝国全面战争）；**仅 `origin_endbringers` 专属变体（`end_of_the_cycle_endbringers`）拥有削减 `-60/-120/-180/-240` 进度的 4 项专属神谕**（`ACCORD_ANNIHILATION`/`ACCORD_EXTERMINATION`/`ACCORD_DESTRUCTION`/`ACCORD_ERADICATION`，标准《[轮回之终末](<#轮回之终末>)》无此 4 项减进度神谕）。只要 `end_aura` 覆盖星海所有有效星系（`count_end_cycle_systems`），即触发 `shroud.4972` **立即赢得游戏（`win = yes`）**；若进度先达 `600` 仍未全覆盖，则触发 `utopia.3320`/`shroud.8610` 生成清算者毁灭收场。
 
 #### Wiki 补遗：《基因重塑》叠层奖励、虚境调和度阶梯与 Wiki `3.14` 勘误
 
 依据 Stellaris Wiki（`Ascension_situations`（https://stellaris.paradoxwikis.com/Ascension_situations）、`The_Shroud`（https://stellaris.paradoxwikis.com/The_Shroud））与本地 、 实装核对：
 
-1. **《基因重塑》局势三阶段同向叠层永久修正（与阶段先后顺序无关）**：除决定可变传统槽外，在 3 个阶段累计选择同一方向 `1 / 2 / 3` 次会叠加永久帝国修正（挂载于每座《基因组研究所》）：
+1. **《[基因重塑](<#基因重塑>)》局势三阶段同向叠层永久修正（与阶段先后顺序无关）**：除决定可变传统槽外，在 3 个阶段累计选择同一方向 `1 / 2 / 3` 次会叠加永久帝国修正（挂载于每座《[基因组研究所](<#基因组研究所>)》）：
 
 | 同向累计次数 | 《纯净》叠层奖励 | 《克隆》叠层奖励 | 《变异》叠层奖励 |
 | --- | --- | --- | --- |
 | 选满（1） 次 | 每座基因组研究所 `+10%` 逻辑人口增长 | 每座基因组研究所 `+1.0` 月度有机组装 | 每座基因组研究所 `+10%` 宜居性 |
 | 选满（2） 次 | 国家领袖最大负面特质 `-1` | 每座基因组研究所 `+500` 舒适度 | 每座基因组研究所每月额外优化 `+100` 自动改造人口 |
-| 选满（3） 次 | `+50%`《基因种子纯化》（`tech_gene_seed_purification`）进度 | `+50%`《基因库》（`tech_gene_banks`）进度 | `+50%`《基因定向表达》（`tech_gene_expressions`）进度（已研发则改授 `24` 个月凝聚力，`350`–`1,000,000`） |
+| 选满（3） 次 | `+50%`《[基因种子纯化](<#基因种子纯化>)》（`tech_gene_seed_purification`）进度 | `+50%`《[基因库](<#基因库>)》（`tech_gene_banks`）进度 | `+50%`《[基因定向表达](<#基因定向表达>)》（`tech_gene_expressions`）进度（已研发则改授 `24` 个月凝聚力，`350`–`1,000,000`） |
 
-2. **《嬗变》矿藏三倍化与《灵能飞升》星界丝缕方针**：《嬗变》（`situation_transformation`）前 3 阶段分别研究纳米、模组与虚拟并在首都生成纳米机器人、活体金属或能量/暗物质矿藏，第 4 阶段选定路线后**对应矿藏产出翻至 `3` 倍**；《灵能飞升》（`situation_breach_shroud`）在启用 `Astral Planes` 时开放第 4 方针——研发《星界采收》（`tech_astral_harvesting`）前以 `-50%` 凝聚换每月 `+1%` 该科技进度，研发后月耗 `10` 星界丝缕获得 **`+10%` 局势进度与 `+10%` 月度凝聚力**。
+2. **《[嬗变](<#嬗变>)》矿藏三倍化与《[灵能飞升](<#灵能飞升>)》星界丝缕方针**：《[嬗变](<#嬗变>)》（`situation_transformation`）前 3 阶段分别研究纳米、模组与虚拟并在首都生成纳米机器人、[活体金属](<#活体金属>)或能量/[暗物质矿藏](<#暗物质矿藏>)，第 4 阶段选定路线后**对应矿藏产出翻至 `3` 倍**；《[灵能飞升](<#灵能飞升>)》（`situation_breach_shroud`）在启用 `Astral Planes` 时开放第 4 方针——研发《[星界采收](<#星界采收>)》（`tech_astral_harvesting`）前以 `-50%` 凝聚换每月 `+1%` 该科技进度，研发后月耗 `10` 星界丝缕获得 **`+10%` 局势进度与 `+10%` 月度凝聚力**。
 3. **虚境超主调和度阈值、《塑造虚境》无契约路线与协定实装差异**：
-   - **调和度阶梯**：`300` 解锁一阶被动协定；`500`（单主超主或双主超主合计）永久解锁《灵能光环》（`tech_psionic_aura`）研究选项；`600` 解锁二阶被动协定与圣所建筑（同时与两名主超主均达 `≥600` 触发 `5,000` 社会学次级超主接触项目）；`800` 下次潜入虚境触发契约事件。
-   - **拒签全契约《塑造虚境》路线**：逐一拒绝全部主超主契约后解锁 `10,000` 社会学特殊项目《塑造虚境》，完成后永久提供《灵能光环增强》（`tech_aura_intensification`）选项、赋予 1 名领袖《虚境塑造者》（`leader_trait_shroudshaper`）特质，且任意主超主达 `800` 调和度即永久解锁其第 1 项主动神谕（`10` 年冷却，耗 `50` 泽珞，《虚空之低语》耗 `150` 泽珞；需契约的 `20` 年神谕耗 `150`/`300` 泽珞并需全星系 `1000` 光环强度）；集齐全部协定且无契约获《灵能精通》永久修正。此外与《虚空之低语》缔约会强制移除《天选》（`civic_chosen` / `civic_corporate_chosen` / `civic_hive_chosen` / `civic_machine_chosen`）国策，使其成为唯一可事后毁约转入《塑造虚境》的破局跳板。
+   - **调和度阶梯**：`300` 解锁一阶被动协定；`500`（单主超主或双主超主合计）永久解锁《[灵能光环](<#灵能光环>)》（`tech_psionic_aura`）研究选项；`600` 解锁二阶被动协定与圣所建筑（同时与两名主超主均达 `≥600` 触发 `5,000` 社会学次级超主接触项目）；`800` 下次潜入虚境触发契约事件。
+   - **拒签全契约《塑造虚境》路线**：逐一拒绝全部主超主契约后解锁 `10,000` 社会学特殊项目《塑造虚境》，完成后永久提供《[灵能光环增强](<#灵能光环增强>)》（`tech_aura_intensification`）选项、赋予 1 名领袖《[虚境塑造者](<#虚境塑造者>)》（`leader_trait_shroudshaper`）特质，且任意主超主达 `800` 调和度即永久解锁其第 1 项主动神谕（`10` 年冷却，耗 `50` 泽珞，《[虚空之低语](<#虚空之低语>)》耗 `150` 泽珞；需契约的 `20` 年神谕耗 `150`/`300` 泽珞并需全星系 `1000` 光环强度）；集齐全部协定且无契约获《灵能精通》永久修正。此外与《[虚空之低语](<#虚空之低语>)》缔约会强制移除《[天选](<#天选>)》（`civic_chosen` / `civic_corporate_chosen` / `civic_hive_chosen` / `civic_machine_chosen`）国策，使其成为唯一可事后毁约转入《塑造虚境》的破局跳板。
    - **协定“产出 vs 岗效”实装提示**：部分虚境协定提示框虽写“岗位效率”，但  实际授予 `planet_jobs_produces_mult`（**岗位产出**，不放大岗位维护消耗）。
-4. **Wiki `Ascension_situations`（滞后 `3.14`）数值勘误**：该页面仍标义体/合成/嬗变/灵能局势基础月进度 `+10`、《基因重塑》总进度 `1800`（基础 `+15`/月）、《合成繁衍》月进度 `+30` 及《环境整合》宜居上限 `175%/250%`；本地 `4.6.1` 全线实装为 **`1000` 总进度 @ `base = 5`/月**（《合成繁衍》`6000` @ `base = 15`/月，《环境整合》宜居上限为 **`150%` / 变异政体 `225%`**）。
+4. **Wiki `Ascension_situations`（滞后 `3.14`）数值勘误**：该页面仍标义体/合成/嬗变/灵能局势基础月进度 `+10`、《[基因重塑](<#基因重塑>)》总进度 `1800`（基础 `+15`/月）、《[合成繁衍](<#合成繁衍>)》月进度 `+30` 及《[环境整合](<#环境整合>)》宜居上限 `175%/250%`；本地 `4.6.1` 全线实装为 **`1000` 总进度 @ `base = 5`/月**（《[合成繁衍](<#合成繁衍>)》`6000` @ `base = 15`/月，《[环境整合](<#环境整合>)》宜居上限为 **`150%` / 变异政体 `225%`**）。
 
 ---
 
@@ -156,46 +156,46 @@ type: text/markdown
 
 | 政体 / 流派 | 第 1 槽黄金首抓 | 第 2 槽枢纽衔接 | 第 3 槽路线 / 质变节点 |
 | --- | --- | --- | --- |
-| 常规科技 / 贸科 | `ap_technological_ascendancy`（《科技至上》） | `ap_transcendent_learning` / `ap_imperial_prerogative` | 飞升路线 AP / `ap_arcology_project`（《巨型城市建筑师》1-AP 绕过） |
-| 唯灵 / 凝聚力速冲 | `ap_consecrated_worlds`（《祝圣星球》） | `ap_technological_ascendancy` / `ap_transcendent_learning` | `ap_mind_over_matter` / `ap_engineered_evolution` |
-| 巨型企业 | `ap_universal_transactions`（《寰宇贸易》） | `ap_technological_ascendancy` | 飞升路线 AP / `ap_arcology_project` |
-| 游牧体制 | `ap_wanderlust`（《浪迹星涯》） | `ap_interstellar_dominion` / `ap_technological_ascendancy` | `ap_eternal_vigilance_nomads` / 飞升路线 AP |
+| 常规科技 / 贸科 | `ap_technological_ascendancy`（《[科技至上](<#科技至上>)》） | `ap_transcendent_learning` / `ap_imperial_prerogative` | 飞升路线 AP / `ap_arcology_project`（《[巨型城市建筑师](<#巨型城市建筑师>)》1-AP 绕过） |
+| 唯灵 / 凝聚力速冲 | `ap_consecrated_worlds`（《[祝圣星球](<#祝圣星球>)》） | `ap_technological_ascendancy` / `ap_transcendent_learning` | `ap_mind_over_matter` / `ap_engineered_evolution` |
+| 巨型企业 | `ap_universal_transactions`（《[寰宇贸易](<#寰宇贸易>)》） | `ap_technological_ascendancy` | 飞升路线 AP / `ap_arcology_project` |
+| 游牧体制 | `ap_wanderlust`（《[浪迹星涯](<#浪迹星涯>)》） | `ap_interstellar_dominion` / `ap_technological_ascendancy` | `ap_eternal_vigilance_nomads` / 飞升路线 AP |
 | 格式塔（蜂巢 / 机械） | `ap_technological_ascendancy` | `ap_one_vision`（唯一意志/万律归一） / `ap_imperial_prerogative` | `ap_synthetic_age` / `ap_engineered_evolution` / 飞升世界 |
 
 #### 3.2 第 1–2 槽 / 第 0 阶黄金开局组（13 块）
 
 | 脚本 ID / 官方简中 | 评级 | 前置 / 互斥条件 | 精确修正与 `file:line` |
 | --- | --- | --- | --- |
-| `ap_technological_ascendancy`《科技至上》 | **S** | 无前置 | 稀缺科技权重 `+50%`，解锁 3 项《研究重点》政策（全系 `+10%` 速度，或单系 `+10%` 速度 + `+25%` 子类权重），`9×` 科学枢纽权重 |
-| `ap_wanderlust`《浪迹星涯》 | **S（游牧）** | `游牧`；`is_nomadic = yes` | `+1` 人工最大区划、`-10%` 领袖维护；完成 ≥4 条异常/探索链后**双倍收益并追加 `-10%` 传统花费** |
-| `ap_transcendent_learning`《卓越学术》 | **A** | 无前置 | 科学家上限 `+2`、领袖经验 `+25%`、领袖维护 `-15%` |
-| `ap_imperial_prerogative`《中央特权》 | **A** | 禁巨企（`is_megacorp = no`） | 行政官上限 `+2`；定居殖民地帝国规模 `-25%`；游牧改为统治者岗位效率 `+15%` |
-| `ap_consecrated_worlds`《祝圣星球》 | **A（唯灵）** | 唯灵主义、`is_nomadic = no` | 4.5 重做为确定性梯度：`1 / 2 / ≥3` 颗祝圣星球分别赋予 `+10% / +20% / +40%` 凝聚力、`+5% / +10% / +20%` 舒适度、`+10% / +20% / +40%` 唯灵吸引，`+30` 织缕调和度；、 |
-| `ap_universal_transactions`《寰宇贸易》 | **A（巨企）** | `Megacorp`；非黑帮巨企 | 行政官 `+1`、分部造价 `-15%`、商业协定零影响力维护、`+30` 渴求调和度 |
-| `ap_one_vision`《万众一心》（`ap_one_vision_hive`《唯一意志》/ `ap_one_vision_machine`《万律归一》） | **B（普政）/ A–B（格式塔）** | 无前置（同 ID 下条件替换（`swap`）变体） | 全政体 `+10%` 凝聚力 + `+30` 月窠调和度；常规加 `+50%` 执政吸引（`意志之力` 加 `+15%` 意识形态派系吸引）；**4.6 格式塔重做为 `-10%` 行星飞升成本（`意志之力` 加 `-10` 偏离度）** |
-| `ap_interstellar_dominion`《星际主权》 | **B（铺地）** | 无前置 | 定居星基/宣称影响力 `-20%`、星系规模 `-25%`；游牧驿站影响力 `-20%`、库存上限 `+15%`，`+30` 喰煞调和度 |
-| `ap_nihilistic_acquisition`《强取豪夺》 | **B（奴隶/克隆）** | 威权/排外/格式塔；禁《野蛮掠夺者》、《通天之梯》（`origin_slavers`）、《可汗的继业者》（`origin_khan_successor`）与《生体荒野》（`origin_wilderness`）（`4.6.1` 开放灭绝掠夺土著） | 解锁掠夺性轨道轰炸掠走人口 |
-| `ap_executive_vigor`《高效行政》 | **B** | 无前置 | 法令经费 `+100`、议程速度 `+15%`、`+30` 渴求调和度 |
-| `ap_mastery_of_nature`《掌控自然》（游牧替换 `ap_mastery_of_nature_nomads`） | **B（精铺）** | 禁《环保主义者》 | 定居版清理障碍 `-33%`、行星决议 `+2` 最大区划、`+30` 渴求调和度；**游牧版（`inherit_effects = no`）改为方舟采集产出 `+50%`、星基收集入库速率 `+10%`** + `+30` 渴求调和度 |
-| `ap_shared_destiny`《共同命运》 | **C** | 禁灭绝、禁闭境锁国 | 定居版分裂附庸上限 `+1`、专科附庸转型耗时 `-20%`、特使 `+2`、`+30` 渴求调和度；**游牧版（`inherit_effects = no`）将专科转型减时替换为附庸海军容量贡献 `+10%`** |
-| `ap_lord_of_war`《战争之王》 | **C/D** | 《四海皆臣》；禁狂热净化/焦土 | 雇佣兵飞地上限 `+1`、海军外交权重 `+25%` |
+| `ap_technological_ascendancy`《[科技至上](<#科技至上>)》 | **S** | 无前置 | 稀缺科技权重 `+50%`，解锁 3 项《研究重点》政策（全系 `+10%` 速度，或单系 `+10%` 速度 + `+25%` 子类权重），`9×` 科学枢纽权重 |
+| `ap_wanderlust`《[浪迹星涯](<#浪迹星涯>)》 | **S（游牧）** | `游牧`；`is_nomadic = yes` | `+1` 人工最大区划、`-10%` 领袖维护；完成 ≥4 条异常/探索链后**双倍收益并追加 `-10%` 传统花费** |
+| `ap_transcendent_learning`《[卓越学术](<#卓越学术>)》 | **A** | 无前置 | 科学家上限 `+2`、领袖经验 `+25%`、领袖维护 `-15%` |
+| `ap_imperial_prerogative`《[中央特权](<#中央特权>)》 | **A** | 禁巨企（`is_megacorp = no`） | 行政官上限 `+2`；定居殖民地帝国规模 `-25%`；游牧改为统治者岗位效率 `+15%` |
+| `ap_consecrated_worlds`《[祝圣星球](<#祝圣星球>)》 | **A（唯灵）** | 唯灵主义、`is_nomadic = no` | 4.5 重做为确定性梯度：`1 / 2 / ≥3` 颗祝圣星球分别赋予 `+10% / +20% / +40%` 凝聚力、`+5% / +10% / +20%` 舒适度、`+10% / +20% / +40%` 唯灵吸引，`+30` 织缕调和度；、 |
+| `ap_universal_transactions`《[寰宇贸易](<#寰宇贸易>)》 | **A（巨企）** | `Megacorp`；非黑帮巨企 | 行政官 `+1`、分部造价 `-15%`、商业协定零影响力维护、`+30` 渴求调和度 |
+| `ap_one_vision`《[万众一心](<#万众一心>)》（`ap_one_vision_hive`《[唯一意志](<#唯一意志>)》/ `ap_one_vision_machine`《[万律归一](<#万律归一>)》） | **B（普政）/ A–B（格式塔）** | 无前置（同 ID 下条件替换（`swap`）变体） | 全政体 `+10%` 凝聚力 + `+30` 月窠调和度；常规加 `+50%` 执政吸引（`意志之力` 加 `+15%` 意识形态派系吸引）；**4.6 格式塔重做为 `-10%` 行星飞升成本（`意志之力` 加 `-10` 偏离度）** |
+| `ap_interstellar_dominion`《[星际主权](<#星际主权>)》 | **B（铺地）** | 无前置 | 定居星基/宣称影响力 `-20%`、星系规模 `-25%`；游牧驿站影响力 `-20%`、库存上限 `+15%`，`+30` 喰煞调和度 |
+| `ap_nihilistic_acquisition`《[强取豪夺](<#强取豪夺>)》 | **B（奴隶/克隆）** | 威权/排外/格式塔；禁《[野蛮掠夺者](<#野蛮掠夺者>)》、《[通天之梯](<#通天之梯>)》（`origin_slavers`）、《[可汗的继业者](<#可汗的继业者>)》（`origin_khan_successor`）与《[生体荒野](<#生体荒野>)》（`origin_wilderness`）（`4.6.1` 开放灭绝掠夺土著） | 解锁掠夺性轨道轰炸掠走人口 |
+| `ap_executive_vigor`《[高效行政](<#高效行政>)》 | **B** | 无前置 | 法令经费 `+100`、议程速度 `+15%`、`+30` 渴求调和度 |
+| `ap_mastery_of_nature`《[掌控自然](<#掌控自然>)》（游牧替换 `ap_mastery_of_nature_nomads`） | **B（精铺）** | 禁《[环保主义者](<#环保主义者>)》 | 定居版清理障碍 `-33%`、行星决议 `+2` 最大区划、`+30` 渴求调和度；**游牧版（`inherit_effects = no`）改为方舟采集产出 `+50%`、星基收集入库速率 `+10%`** + `+30` 渴求调和度 |
+| `ap_shared_destiny`《[共同命运](<#共同命运>)》 | **C** | 禁灭绝、禁闭境锁国 | 定居版分裂附庸上限 `+1`、专科附庸转型耗时 `-20%`、特使 `+2`、`+30` 渴求调和度；**游牧版（`inherit_effects = no`）将专科转型减时替换为附庸海军容量贡献 `+10%`** |
+| `ap_lord_of_war`《[战争之王](<#战争之王>)》 | **C/D** | 《[四海皆臣](<#四海皆臣>)》；禁狂热净化/焦土 | 雇佣兵飞地上限 `+1`、海军外交权重 `+25%` |
 
 #### 3.3 第 2–4 槽 / 第 1 阶与科技门组（12 块）
 
 | 脚本 ID / 官方简中 | 评级 | 前置 / 互斥条件 | 精确修正与 `file:line` |
 | --- | --- | --- | --- |
-| `ap_eternal_vigilance_nomads`《戒心永存》（游牧版） | **S/A（游牧）** | `is_nomadic = yes`；`tech_waystation_3` 或 `tr_expansion_finish` | **游牧必选战力件**：指挥官 `+1`、驿站甲硬 `+25%`、盾硬 `+15%`、驿站船体 `+25%`、驿站合金 `-25%`、**方舟射速 `+25%`、全舰船体 `+25%`**、`+30` 月窠调和度 |
-| `ap_enigmatic_engineering`《天机工程》 | **A** | 《启示录》；`>0` AP | 加密 `+2`、防残骸逆向；**拥有 `First Contact` 时（`ap_enigmatic_engineering_cloaking`）额外提供 `+2` 隐形强度（`ship_cloaking_strength_add = 2`）**；**协同《宇宙创生》立即解锁 FE 建筑随机研究池**，`+30` 月窠调和度 |
-| `ap_voidborn`《太空子民》 | **A（虚居/游牧）/ C** | **无 AP 数量锁**；禁虚居、禁荒野；`tech_habitat_1` 或 `tech_arkship_tier_2` | **定居版**：仅加**居住站**最大区划 `+2`（`habitat_max_districts_add = 2`）、居住站与居住站区划造价 `-20%`、居住站区划岗位 `+50%`、`+0.25` 附属居住站区划；**游牧版（`inherit_effects = no`）**：方舟最大区划 `+2`（`pc_ark_max_districts_add = 2`）、方舟巨构造价 `-10%`、方舟升级费 `-15%`、方舟宜居 `+20%` |
-| `ap_grasp_the_void`《掌握太虚》 | **B** | `>0` AP | 恒星基地上限 `+5`、`+30` 织缕调和度（纳米/格式塔贸易星基强） |
-| `ap_eternal_vigilance`《戒心永存》（定居版） | **B/C（铁乌龟 A）** | `is_nomadic = no`；`tech_starbase_4` 或 `tr_unyielding_finish` | **4.6 起已移除 `country.2050` 自动建平台与政策**；常驻指挥官 `+1`、星基/平台伤 `+25%`、星基船体 `+25%`、平台上限 `+5`、维护 `-50%`、本土射速 `+20%`、**深空擎天堡上限 `+1`** |
-| `ap_mechromancy`《死灵机师》 | **B（L/X/T）/ C** | 《死灵族》；仅机械智能 | L/X/T 槽武器伤害 `+15%`、可复活生物成义体僵尸、`+30` 喰煞调和度 |
-| `ap_hydrocentric`《水之心》 | **B（水生/荒野）/ D** | 《水生族》；`is_nomadic = no`、`tech_terrestrial_sculpting`、水生特质（`has_aquatic_trait = yes`）及海洋/湿润/全适应宜居偏好（`trait_pc_ocean_preference` / `trait_cyborg_climate_adjustment_wet` / `trait_robot_aquatic` / `trait_auto_hab_preference`） | 海洋改地 `-25%`、扩海决议与采冰、`+30` 织缕调和度 |
-| `ap_xeno_compatibility`《跨物种杂交》 | **B** | `Megacorp`；`tech_gene_tailoring`、常规亲外、禁荒野、有外星人口 | 失业迁徙 `+33%`、难民吸引 `+100%`、跨物种增长机制、`+30` 织缕调和度 |
-| `ap_archaeoengineers`《考古工程师》 | **C** | 《上古之遗》；`tech_archaeostudies` | 科学家 `+1`、考古武器伤 `+33%`、小文物舰费 `-20%`（有 《博物天枢》 藏品 `+25%`） |
-| `ap_world_shaper`《星球塑形师》 | **C** | `>0` AP、`tech_climate_restoration`、`is_nomadic = no`（允许常规、荒野、机仆、同化） | 改地 `-25%`、解锁盖亚改地、`+30` 织缕调和度；被理想城/机械/蜂巢世界压制 |
-| `ap_detox`《排毒》 | **D** | `Toxoids`；`tech_climate_restoration`、`is_nomadic = no` | 仅在图内大量毒星时可用，解锁毒性星球改造 |
-| `ap_weather_control`《星系天气控制》 | **D** | `Cosmic Storms`；`>0` AP、`tech_advanced_storm_manipulation` | 解锁风暴发生器与人工召风暴、`+30` 月窠调和度 |
+| `ap_eternal_vigilance_nomads`《[戒心永存](<#戒心永存>)》（游牧版） | **S/A（游牧）** | `is_nomadic = yes`；`tech_waystation_3` 或 `tr_expansion_finish` | **游牧必选战力件**：指挥官 `+1`、驿站甲硬 `+25%`、盾硬 `+15%`、驿站船体 `+25%`、驿站合金 `-25%`、**方舟射速 `+25%`、全舰船体 `+25%`**、`+30` 月窠调和度 |
+| `ap_enigmatic_engineering`《[天机工程](<#天机工程>)》 | **A** | 《[启示录](<#启示录>)》；`>0` AP | 加密 `+2`、防残骸逆向；**拥有 `First Contact` 时（`ap_enigmatic_engineering_cloaking`）额外提供 `+2` 隐形强度（`ship_cloaking_strength_add = 2`）**；**协同《[宇宙创生](<#宇宙创生>)》立即解锁 FE 建筑随机研究池**，`+30` 月窠调和度 |
+| `ap_voidborn`《[太空子民](<#太空子民>)》 | **A（虚居/游牧）/ C** | **无 AP 数量锁**；禁虚居、禁荒野；`tech_habitat_1` 或 `tech_arkship_tier_2` | **定居版**：仅加**居住站**最大区划 `+2`（`habitat_max_districts_add = 2`）、居住站与居住站区划造价 `-20%`、居住站区划岗位 `+50%`、`+0.25` 附属居住站区划；**游牧版（`inherit_effects = no`）**：方舟最大区划 `+2`（`pc_ark_max_districts_add = 2`）、方舟巨构造价 `-10%`、方舟升级费 `-15%`、方舟宜居 `+20%` |
+| `ap_grasp_the_void`《[掌握太虚](<#掌握太虚>)》 | **B** | `>0` AP | 恒星基地上限 `+5`、`+30` 织缕调和度（纳米/格式塔贸易星基强） |
+| `ap_eternal_vigilance`《[戒心永存](<#戒心永存>)》（定居版） | **B/C（铁乌龟 A）** | `is_nomadic = no`；`tech_starbase_4` 或 `tr_unyielding_finish` | **4.6 起已移除 `country.2050` 自动建平台与政策**；常驻指挥官 `+1`、星基/平台伤 `+25%`、星基船体 `+25%`、平台上限 `+5`、维护 `-50%`、本土射速 `+20%`、**深空擎天堡上限 `+1`** |
+| `ap_mechromancy`《[死灵机师](<#死灵机师>)》 | **B（L/X/T）/ C** | 《[死灵族](<#死灵族>)》；仅机械智能 | L/X/T 槽武器伤害 `+15%`、可复活生物成义体僵尸、`+30` 喰煞调和度 |
+| `ap_hydrocentric`《[水之心](<#水之心>)》 | **B（水生/荒野）/ D** | 《[水生族](<#水生族>)》；`is_nomadic = no`、`tech_terrestrial_sculpting`、水生特质（`has_aquatic_trait = yes`）及海洋/湿润/全适应宜居偏好（`trait_pc_ocean_preference` / `trait_cyborg_climate_adjustment_wet` / `trait_robot_aquatic` / `trait_auto_hab_preference`） | 海洋改地 `-25%`、扩海决议与采冰、`+30` 织缕调和度 |
+| `ap_xeno_compatibility`《[跨物种杂交](<#跨物种杂交>)》 | **B** | `Megacorp`；`tech_gene_tailoring`、常规亲外、禁荒野、有外星人口 | 失业迁徙 `+33%`、难民吸引 `+100%`、跨物种增长机制、`+30` 织缕调和度 |
+| `ap_archaeoengineers`《[考古工程师](<#考古工程师>)》 | **C** | 《[上古之遗](<#上古之遗>)》；`tech_archaeostudies` | 科学家 `+1`、考古武器伤 `+33%`、小文物舰费 `-20%`（有 《[博物天枢](<#博物天枢>)》 藏品 `+25%`） |
+| `ap_world_shaper`《[星球塑形师](<#星球塑形师>)》 | **C** | `>0` AP、`tech_climate_restoration`、`is_nomadic = no`（允许常规、荒野、机仆、同化） | 改地 `-25%`、解锁盖亚改地、`+30` 织缕调和度；被理想城/机械/蜂巢世界压制 |
+| `ap_detox`《[排毒](<#排毒>)》 | **D** | `Toxoids`；`tech_climate_restoration`、`is_nomadic = no` | 仅在图内大量毒星时可用，解锁毒性星球改造 |
+| `ap_weather_control`《[星系天气控制](<#星系天气控制>)》 | **D** | `Cosmic Storms`；`>0` AP、`tech_advanced_storm_manipulation` | 解锁风暴发生器与人工召风暴、`+30` 月窠调和度 |
 
 #### 3.4 第 3–4 槽飞升路线 AP 组（7 块）
 
@@ -206,30 +206,30 @@ type: text/markdown
 
 | 脚本 ID / 官方简中 | AP 硬前置与 `potential` 排除 | 对应局势 / 传统树与科技检查 | `file:line` |
 | --- | --- | --- | --- |
-| `ap_engineered_evolution`《基因重塑》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，仅 `origin_clone_army` 与觉醒堕落豁免；克隆大军另需生育/潜能旗标）、空传统槽、非机械物种；排除机械/义体/自然设计/强化集市/天选/饮熵/虚境导师/义体信条/合成繁衍/终末使者 | 启动 `genetic_ascension_situation`（第 2 阶段需 `tech_gene_tailoring`）→ 解锁克隆/变异/纯净（无 DLC 走 `tradition_genetics`） | v4.6.1 实装生效 |
-| `ap_the_flesh_is_weak`《血肉苦弱》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，准入校验列 `origin_unplugged` 与觉醒堕落豁免；前置条件第 184 行已直接排除 `origin_cybernetic_creed`、`origin_synthetic_fertility`、`origin_evolutionary_predators` 等）、空传统槽、常规非格式塔非独立机械非饮熵 | 启动 `situation_cyberization` → `tradition_cybernetics`（`tr_cybernetics_adopt` 检查 `tech_integrated_cybernetics`） | v4.6.1 实装生效 |
-| `ap_organo_machine_interfacing`《有机机械交互》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起）**、空传统槽、非灵能且未进行 `situation_shroud_forged`；限非荒野/非演化猎手/非自然设计/非天选/非饮熵的蜂巢 | 启动 `situation_cyberization_hive` → `tradition_cybernetics`（`tr_cybernetics_adopt` 检查 `tech_integrated_cybernetics`） | v4.6.1 实装生效 |
-| `ap_organo_machine_interfacing_assimilator`《有机机械交互》（同化者） | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起）**、空传统槽、互斥 `ap_synthetic_age` 与灵能；限 `civic_machine_assimilator` 且非天选/非饮熵 | 直接解锁 `tradition_cybernetics_assimilator`（`tr_cybernetics_assimilator_adopt` 检查 `tech_integrated_cybernetics`） | v4.6.1 实装生效 |
-| `ap_synthetic_evolution`《合成进化》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，仅觉醒堕落豁免）、空传统槽、非机械物种；前置条件第 422 行直接排除 `origin_synthetic_fertility`（走起源局势）及义体信条/演化猎手/格/械/电能合成/饮熵等 | 启动 `situation_digitization` → `tradition_synthetics`（`tr_synthetics_adopt` 检查 **`tech_synthetic_workers`**，采纳后送 10% `tech_synthetic_leaders` 进度） | v4.6.1 实装生效 |
-| `ap_mind_over_matter`《心胜于物》（机械/合成版替换 `ap_interdimensional_processing`《跨维度运算》） | **无 AP 科技前置**；常规有机/`origin_shroud_forged`/`is_chosen_empire` 硬需 **`num_ascension_perks > 1`（第 3 槽起）**，其余合成/机械帝国硬需 **`num_ascension_perks > 2`（第 4 槽起）**（493`）；需空传统槽、`origin_unplugged` 需去义体；无 《虚境之影》 时禁格式塔/机械/义体；排除灵督/荒野/终末使者等 | 解锁 `tradition_psionics_shroud`（或 `tradition_psionics`；**传统 采纳节点 阶段检查 `tech_psionic_theory`**） | v4.6.1 实装生效 |
-| `ap_synthetic_age`《合成时代》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，仅觉醒堕落豁免）、空传统槽、互斥同化者与灵能/未完 `situation_shroud_forged`；限机械智能或独立机械且非天选/非饮熵 | 启动 `situation_transformation` → 模组/虚拟/纳米（无 `The Machine Age` 时走 `tr_synthetics_adopt` 检查 **`tech_robomodding_m`**） | v4.6.1 实装生效 |
+| `ap_engineered_evolution`《[基因重塑](<#基因重塑>)》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，仅 `origin_clone_army` 与觉醒堕落豁免；克隆大军另需生育/潜能旗标）、空传统槽、非机械物种；排除机械/义体/自然设计/强化集市/天选/饮熵/虚境导师/义体信条/合成繁衍/终末使者 | 启动 `genetic_ascension_situation`（第 2 阶段需 `tech_gene_tailoring`）→ 解锁克隆/变异/纯净（无 DLC 走 `tradition_genetics`） | v4.6.1 实装生效 |
+| `ap_the_flesh_is_weak`《[血肉苦弱](<#血肉苦弱>)》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，准入校验列 `origin_unplugged` 与觉醒堕落豁免；前置条件第 184 行已直接排除 `origin_cybernetic_creed`、`origin_synthetic_fertility`、`origin_evolutionary_predators` 等）、空传统槽、常规非格式塔非独立机械非饮熵 | 启动 `situation_cyberization` → `tradition_cybernetics`（`tr_cybernetics_adopt` 检查 `tech_integrated_cybernetics`） | v4.6.1 实装生效 |
+| `ap_organo_machine_interfacing`《[有机机械交互](<#有机机械交互>)》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起）**、空传统槽、非灵能且未进行 `situation_shroud_forged`；限非荒野/非演化猎手/非自然设计/非天选/非饮熵的蜂巢 | 启动 `situation_cyberization_hive` → `tradition_cybernetics`（`tr_cybernetics_adopt` 检查 `tech_integrated_cybernetics`） | v4.6.1 实装生效 |
+| `ap_organo_machine_interfacing_assimilator`《[有机机械交互](<#有机机械交互>)》（同化者） | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起）**、空传统槽、互斥 `ap_synthetic_age` 与灵能；限 `civic_machine_assimilator` 且非天选/非饮熵 | 直接解锁 `tradition_cybernetics_assimilator`（`tr_cybernetics_assimilator_adopt` 检查 `tech_integrated_cybernetics`） | v4.6.1 实装生效 |
+| `ap_synthetic_evolution`《[合成进化](<#合成进化>)》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，仅觉醒堕落豁免）、空传统槽、非机械物种；前置条件第 422 行直接排除 `origin_synthetic_fertility`（走起源局势）及义体信条/演化猎手/格/械/电能合成/饮熵等 | 启动 `situation_digitization` → `tradition_synthetics`（`tr_synthetics_adopt` 检查 **`tech_synthetic_workers`**，采纳后送 10% `tech_synthetic_leaders` 进度） | v4.6.1 实装生效 |
+| `ap_mind_over_matter`《[心胜于物](<#心胜于物>)》（机械/合成版替换 `ap_interdimensional_processing`《跨维度运算》） | **无 AP 科技前置**；常规有机/`origin_shroud_forged`/`is_chosen_empire` 硬需 **`num_ascension_perks > 1`（第 3 槽起）**，其余合成/机械帝国硬需 **`num_ascension_perks > 2`（第 4 槽起）**（493`）；需空传统槽、`origin_unplugged` 需去义体；无 《虚境之影》 时禁格式塔/机械/义体；排除灵督/荒野/终末使者等 | 解锁 `tradition_psionics_shroud`（或 `tradition_psionics`；**传统 采纳节点 阶段检查 `tech_psionic_theory`**） | v4.6.1 实装生效 |
+| `ap_synthetic_age`《[合成时代](<#合成时代>)》 | **无 AP 科技前置**；硬需 **`num_ascension_perks > 1`（第 3 槽起**，仅觉醒堕落豁免）、空传统槽、互斥同化者与灵能/未完 `situation_shroud_forged`；限机械智能或独立机械且非天选/非饮熵 | 启动 `situation_transformation` → 模组/虚拟/纳米（无 `The Machine Age` 时走 `tr_synthetics_adopt` 检查 **`tech_robomodding_m`**） | v4.6.1 实装生效 |
 
 #### 3.5 第 3–8 槽 / 第 2–3 阶中后期核心、世界与奇观组（11 块，含 3 项历史存根）
 
 | 脚本 ID / 官方简中 | 评级 | 前置 / 互斥条件 | 精确修正与 `file:line` |
 | --- | --- | --- | --- |
-| `ap_arcology_project`《理想城计划》 | **S/A** | `tech_housing_2`、`is_nomadic = no`、禁田园牧歌；常规需 `MegaCorp` + `>1` AP；**`is_megacity_architects_empire` 仅需 `>0` AP 且免 `MegaCorp` DLC** | 解锁《理想城计划》生态都市改造决议、`+30` 渴求调和度；、 |
-| `ap_galactic_force_projection`《星河力量投射》 | **S/A** | `>1` AP | 力量投射影响力 `+2`、指挥官 `+1`、**海军容量 `+150`、指挥上限 `+20%`**、`+30` 喰煞调和度 |
-| `ap_machine_worlds`《机械世界》 | **S（机械）** | `is_machine_empire = yes`、`is_nomadic = no`；`>1` AP + `tech_climate_restoration`（机械起源免除） | 解锁机械世界改造、`+30` 渴求调和度 |
-| `ap_hive_worlds`《蜂巢星球》 | **S（蜂巢）** | `is_hive_empire = yes`、`is_nomadic = no`、禁荒野/石质吞噬；`>1` AP（始祖蜂巢豁免）+ `tech_climate_restoration` | 解锁蜂巢星球改造、`+30` 织缕调和度 |
-| `ap_galactic_wonders`《星河奇迹》（+3 历史存根：`ap_galactic_wonders_utopia`、`ap_galactic_wonders_megacorp`、`ap_galactic_wonders_utopia_and_megacorp`） | **B** | 现行版无 AP 数限制，需 `tech_mega_engineering` + 已建造或修复 1 座完整巨构 + `is_nomadic = no`（3 存根设 `always = no`） | 解锁戴森球、物质解压器、环形世界；因成型晚于理想城而偏后期 |
-| `ap_colossus`《巨像计划》 | **B** | 《启示录》；`>2` AP、`tech_titans` | 解锁巨像、`−15%` 厌战、`-5%` 舰船维护、`+30` 喰煞调和度、总体战 CB |
-| `ap_galactic_contender`《逐鹿星河》 | **B/C** | `>2` AP、与失落/觉醒接触 | 外交权重 `+20%`、**对失落/觉醒/星门建造者伤害 `+33%`**（针对《意志之力》5 阶或强抢堕落科技） |
-| `ap_master_builders`《建筑大师》 | **C** | `>1` AP、`tech_mega_engineering`、`is_nomadic = no` | 巨构建造速度 `+50%`、巨构并发上限 `+1` |
+| `ap_arcology_project`《[理想城计划](<#理想城计划>)》 | **S/A** | `tech_housing_2`、`is_nomadic = no`、禁田园牧歌；常规需 `MegaCorp` + `>1` AP；**`is_megacity_architects_empire` 仅需 `>0` AP 且免 `MegaCorp` DLC** | 解锁《[理想城计划](<#理想城计划>)》生态都市改造决议、`+30` 渴求调和度；、 |
+| `ap_galactic_force_projection`《[星河力量投射](<#星河力量投射>)》 | **S/A** | `>1` AP | 力量投射影响力 `+2`、指挥官 `+1`、**海军容量 `+150`、指挥上限 `+20%`**、`+30` 喰煞调和度 |
+| `ap_machine_worlds`《[机械世界](<#机械世界>)》 | **S（机械）** | `is_machine_empire = yes`、`is_nomadic = no`；`>1` AP + `tech_climate_restoration`（机械起源免除） | 解锁机械世界改造、`+30` 渴求调和度 |
+| `ap_hive_worlds`《[蜂巢星球](<#蜂巢星球>)》 | **S（蜂巢）** | `is_hive_empire = yes`、`is_nomadic = no`、禁荒野/石质吞噬；`>1` AP（始祖蜂巢豁免）+ `tech_climate_restoration` | 解锁蜂巢星球改造、`+30` 织缕调和度 |
+| `ap_galactic_wonders`《[星河奇迹](<#星河奇迹>)》（+3 历史存根：`ap_galactic_wonders_utopia`、`ap_galactic_wonders_megacorp`、`ap_galactic_wonders_utopia_and_megacorp`） | **B** | 现行版无 AP 数限制，需 `tech_mega_engineering` + 已建造或修复 1 座完整巨构 + `is_nomadic = no`（3 存根设 `always = no`） | 解锁戴森球、物质解压器、环形世界；因成型晚于理想城而偏后期 |
+| `ap_colossus`《[巨像计划](<#巨像计划>)》 | **B** | 《[启示录](<#启示录>)》；`>2` AP、`tech_titans` | 解锁巨像、`−15%` 厌战、`-5%` 舰船维护、`+30` 喰煞调和度、总体战 CB |
+| `ap_galactic_contender`《[逐鹿星河](<#逐鹿星河>)》 | **B/C** | `>2` AP、与失落/觉醒接触 | 外交权重 `+20%`、**对失落/觉醒/星门建造者伤害 `+33%`**（针对《[意志之力](<#意志之力>)》5 阶或强抢堕落科技） |
+| `ap_master_builders`《[建筑大师](<#建筑大师>)》 | **C** | `>1` AP、`tech_mega_engineering`、`is_nomadic = no` | 巨构建造速度 `+50%`、巨构并发上限 `+1` |
 
 #### 3.6 第 4–8 槽天灾与银河野望组（7 块，对应 6 条 5 阶路径 + 常规旧版卫士）
 
-本组 7 项 AP 为：`ap_cosmogenesis`（《宇宙创生》）、`ap_behemoths`（《巨兽之怒》）、`ap_galactic_hyperthermia`（《星系热症》）、`ap_become_the_crisis`（《星海天罚》）、`ap_defender_of_the_galaxy_nomads`（《星河卫士》游牧 DLC 5 阶版）、`ap_defender_of_the_galaxy`（《星河卫士》无游牧 DLC 静态版：，无阶段直接赋予 `+50%` 危机伤害、`+25%` 虚空蠕虫伤害、`+200` 好感、`+30` 月窠调和度）与 `ap_force_of_will`（《意志之力》）。详细数值与战法对比见第四章。
+本组 7 项 AP 为：`ap_cosmogenesis`（《[宇宙创生](<#宇宙创生>)》）、`ap_behemoths`（《[巨兽之怒](<#巨兽之怒>)》）、`ap_galactic_hyperthermia`（《[星系热症](<#星系热症>)》）、`ap_become_the_crisis`（《[星海天罚](<#星海天罚>)》）、`ap_defender_of_the_galaxy_nomads`（《[星河卫士](<#星河卫士>)》游牧 DLC 5 阶版）、`ap_defender_of_the_galaxy`（《[星河卫士](<#星河卫士>)》无游牧 DLC 静态版：，无阶段直接赋予 `+50%` 危机伤害、`+25%` 虚空蠕虫伤害、`+200` 好感、`+30` 月窠调和度）与 `ap_force_of_will`（《[意志之力](<#意志之力>)》）。详细数值与战法对比见第四章。
 
 #### Wiki 补遗：飞升天赋隐藏抽卡倍率与触发概率补全
 
@@ -237,11 +237,11 @@ type: text/markdown
 
 | 飞升天赋（官方简中） | 隐藏数值与附加机制 | 源码验证定位 |
 | --- | --- | --- |
-| `ap_mastery_of_nature`《掌控自然》 | 定居版额外将清理地块障碍类社会学科技的抽中权重乘以 **`×4`** | v4.6.1 实装生效 |
-| `ap_grasp_the_void`《掌握太虚》 | 将超空间突破、虫洞稳定、星门激活与建造、超空间中继器、量子弹弓及跃迁引擎等航行科技抽中权重提高 **`+50%`（`×1.5`）** | v4.6.1 实装生效 |
-| `ap_mechromancy`《死灵机师》 | 每组被非驱逐净化的智慧有机人口有 **`33%`** 概率复活为义体僵尸，且可复活被击败的有机星神兽与阵亡太空兽群 | v4.6.1 实装生效 |
-| `ap_hydrocentric`《水之心》 | 将《水生》（`trait_aquatic`）与《防水》（`trait_robot_aquatic`）的正负面行星修正同步放大 **`×1.5`（`+50%`）**（海洋球住房 `-15%`/劳工岗效 `+15%`，干冷球住房惩罚增至 `+45%`），点出后**永久禁止移除水生/防水特质**，并解锁巨像武器《天洪浩荡》 | v4.6.1 实装生效 |
-| `ap_lord_of_war`《战争之王》 | 除雇佣兵城邦上限 `+1` 与海军外交权重 `+25%` 外，赞助雇佣兵城邦的分红等待周期缩短 **`2.5` 个月** | `Ascension_perks`、 |
+| `ap_mastery_of_nature`《[掌控自然](<#掌控自然>)》 | 定居版额外将清理地块障碍类社会学科技的抽中权重乘以 **`×4`** | v4.6.1 实装生效 |
+| `ap_grasp_the_void`《[掌握太虚](<#掌握太虚>)》 | 将超空间突破、虫洞稳定、星门激活与建造、超空间中继器、量子弹弓及跃迁引擎等航行科技抽中权重提高 **`+50%`（`×1.5`）** | v4.6.1 实装生效 |
+| `ap_mechromancy`《[死灵机师](<#死灵机师>)》 | 每组被非驱逐净化的智慧有机人口有 **`33%`** 概率复活为义体僵尸，且可复活被击败的有机星神兽与阵亡太空兽群 | v4.6.1 实装生效 |
+| `ap_hydrocentric`《[水之心](<#水之心>)》 | 将《[水生](<#水生>)》（`trait_aquatic`）与《[防水](<#防水>)》（`trait_robot_aquatic`）的正负面行星修正同步放大 **`×1.5`（`+50%`）**（海洋球住房 `-15%`/劳工岗效 `+15%`，干冷球住房惩罚增至 `+45%`），点出后**永久禁止移除水生/防水特质**，并解锁巨像武器《[天洪浩荡](<#天洪浩荡>)》 | v4.6.1 实装生效 |
+| `ap_lord_of_war`《[战争之王](<#战争之王>)》 | 除雇佣兵城邦上限 `+1` 与海军外交权重 `+25%` 外，赞助雇佣兵城邦的分红等待周期缩短 **`2.5` 个月** | `Ascension_perks`、 |
 
 ---
 
@@ -249,9 +249,9 @@ type: text/markdown
 
 #### 4.1 全局互斥锁与准入门槛
 
-- **`is_player_crisis`**：持有 `ap_become_the_crisis`、`ap_cosmogenesis`、`ap_behemoths`、`ap_galactic_hyperthermia` 任一即成立——**立即封锁星海监护者、银河帝国皇帝、星河卫士、意志之力及其他玩家天灾**，且需非附庸独立国（外加 `>2` AP，唯热症可由红巨星结晶熵事件豁免 3 AP）。
+- **`is_player_crisis`**：持有 `ap_become_the_crisis`、`ap_cosmogenesis`、`ap_behemoths`、`ap_galactic_hyperthermia` 任一即成立——**立即封锁星海监护者、银河帝国皇帝、[星河卫士](<#星河卫士>)、[意志之力](<#意志之力>)及其他玩家天灾**，且需非附庸独立国（外加 `>2` AP，唯热症可由[红巨星](<#红巨星>)结晶熵事件豁免 3 AP）。
 - **`has_ambition`**：覆盖 `ap_defender_of_the_galaxy_nomads`、`ap_become_the_crisis`、`ap_cosmogenesis`、`ap_behemoths`、`ap_galactic_hyperthermia` 与 `ap_force_of_will`，保证全 6 条 5 阶路径与旧版卫士严格 **6 选 1**。
-- **起源与生态锁**：`origin_slavers` 禁用前 4 条玩家天灾；`origin_endbringers` **禁用全部 6 条路径**（含旧版卫士）；`is_wilderness_empire = yes`（荒野）受限于 `origin_wilderness` 硬锁 `auth_hive_mind`（`is_fanatic = no`），无法满足 `ap_force_of_will` 所需的 `is_fanatic = yes`，且天罚/创生/热症均设 `is_wilderness_empire = no`，故荒野帝国**仅可使用《巨兽之怒》（`ap_behemoths`）与《星河卫士》（`ap_defender_of_the_galaxy` / `_nomads`）**；`4.6.1` 已实装存在银河帝国（`has_galactic_emperor = no`，`:23-26`）时硬禁《星河卫士》。
+- **起源与生态锁**：`origin_slavers` 禁用前 4 条玩家天灾；`origin_endbringers` **禁用全部 6 条路径**（含旧版卫士）；`is_wilderness_empire = yes`（荒野）受限于 `origin_wilderness` 硬锁 `auth_hive_mind`（`is_fanatic = no`），无法满足 `ap_force_of_will` 所需的 `is_fanatic = yes`，且天罚/创生/热症均设 `is_wilderness_empire = no`，故荒野帝国**仅可使用《[巨兽之怒](<#巨兽之怒>)》（`ap_behemoths`）与《[星河卫士](<#星河卫士>)》（`ap_defender_of_the_galaxy` / `_nomads`）**；`4.6.1` 已实装存在银河帝国（`has_galactic_emperor = no`，`:23-26`）时硬禁《[星河卫士](<#星河卫士>)》。
 
 #### 4.2 6 条路径核心参数、压级线与终局对比
 
@@ -259,89 +259,89 @@ type: text/markdown
 
 | 路径 ID / 入口 AP（官方简中） | 专属货币与核心目标（`crisis_objectives`） | 关键限制与 `4.6.1` 特性 | 综合评级 |
 | --- | --- | --- | --- |
-| `cosmogenesis_path` / `ap_cosmogenesis`（《宇宙创生》） | `advanced_logic`（超然逻辑）；科研/论文/学者附庸/突触芯片/科学枢纽 | 禁荒野；非全面战争强绑定；突触凝练机可烧格式塔人口零外交惩罚 | **S** |
-| `behemoth_path` / `ap_behemoths`（《巨兽之怒》） | `feral_insight`（野性洞见）；造生物舰/繁育猎杀兽群/巨兽蛋与狂怒 | **严格要求 `country_uses_bio_ships = yes`（仅走生物飞升而未选生物舰船型仍不可选）**；禁亲外/和平；**荒野唯一可用天灾** | **S（荒野）/ A** |
-| `hyperthermia_path` / `ap_galactic_hyperthermia`（《星系热症》） | `entropy_crystals`（结晶熵）；火山球/红巨星/火焰风暴/聚焦光束（`LENS_FLARE_BEAM`）/熵站 | 禁亲外/和平/荒野及 `civic_hive_familiar_face`；**全 5 阶 `required_crisis_currency = 0`**，改由造/升 `galactic_crucible_0..4` 耗 `40,500` 结晶解锁 | **A** |
-| `defender_path` / `ap_defender_of_the_galaxy_nomads`（《星河卫士》） | `英武值`；防约/联邦/非侵略战/星海活动/斩灭危机 | 禁可汗/极排外/闭境/恶意；`4.6.1` 禁存在银河帝国时选择；非游牧 DLC 版退化为静态 `+50%` 危机伤 | **A（游牧 DLC）/ B（旧版）** |
-| `nemesis_path` / `ap_become_the_crisis`（《星海天罚》） | `威慑力`；灭国/毁舰拆星基/净化/附庸/毁球/违宪 | 禁亲外/和平（机仆虽豁免亲外和平但 **`civic_machine_servitor` 与 `civic_hive_familiar_face` 仍被硬禁**）/荒野；纯矿产造天罚舰强推 | **B** |
-| `force_of_will_path` / `ap_force_of_will`（《意志之力》；唯心版《天命神权》`ap_force_of_will_spiritual`） | `意志力`；转人口/附庸/意识形态强度正增长/意识战争 | 需狂热+意识形态守护者；**`4.6.1` 硬禁军国、排外、威权**（`4.6.2 前瞻预览` 拟放威权） | **B（4 阶压级 A-）** |
+| `cosmogenesis_path` / `ap_cosmogenesis`（《[宇宙创生](<#宇宙创生>)》） | `advanced_logic`（超然逻辑）；科研/论文/学者附庸/突触芯片/科学枢纽 | 禁荒野；非全面战争强绑定；突触凝练机可烧格式塔人口零外交惩罚 | **S** |
+| `behemoth_path` / `ap_behemoths`（《[巨兽之怒](<#巨兽之怒>)》） | `feral_insight`（野性洞见）；造生物舰/繁育猎杀兽群/巨兽蛋与狂怒 | **严格要求 `country_uses_bio_ships = yes`（仅走生物飞升而未选生物舰船型仍不可选）**；禁亲外/和平；**荒野唯一可用天灾** | **S（荒野）/ A** |
+| `hyperthermia_path` / `ap_galactic_hyperthermia`（《[星系热症](<#星系热症>)》） | `entropy_crystals`（结晶熵）；火山球/红巨星/火焰风暴/聚焦光束（`LENS_FLARE_BEAM`）/熵站 | 禁亲外/和平/荒野及 `civic_hive_familiar_face`；**全 5 阶 `required_crisis_currency = 0`**，改由造/升 `galactic_crucible_0..4` 耗 `40,500` 结晶解锁 | **A** |
+| `defender_path` / `ap_defender_of_the_galaxy_nomads`（《[星河卫士](<#星河卫士>)》） | `英武值`；防约/联邦/非侵略战/星海活动/斩灭危机 | 禁可汗/极排外/闭境/恶意；`4.6.1` 禁存在银河帝国时选择；非游牧 DLC 版退化为静态 `+50%` 危机伤 | **A（游牧 DLC）/ B（旧版）** |
+| `nemesis_path` / `ap_become_the_crisis`（《[星海天罚](<#星海天罚>)》） | `威慑力`；灭国/毁舰拆星基/净化/附庸/毁球/违宪 | 禁亲外/和平（机仆虽豁免亲外和平但 **`civic_machine_servitor` 与 `civic_hive_familiar_face` 仍被硬禁**）/荒野；纯矿产造天罚舰强推 | **B** |
+| `force_of_will_path` / `ap_force_of_will`（《[意志之力](<#意志之力>)》；唯心版《天命神权》`ap_force_of_will_spiritual`） | `意志力`；转人口/附庸/意识形态强度正增长/意识战争 | 需狂热+意识形态守护者；**`4.6.1` 硬禁军国、排外、威权**（`4.6.2 前瞻预览` 拟放威权） | **B（4 阶压级 A-）** |
 
 ##### 表 B：1–4 阶（或 3 阶）安全压级收益与 5 阶全面决战及胜利条件
 
 | 路径 ID | 1–4 阶（或 3 阶）安全压级核心红利 | 5 阶质变、全面战争触发与胜利条件（`win = yes`） |
 | --- | --- | --- |
-| `cosmogenesis_path` | **全游最强白嫖线**：解锁 FE 建筑与 FE 舰船（含生物 `32` 舰容 `2T+4X+4L` 神秘刺蜂 `cosmo_crisis_stinger` 与机械 `80` 舰容泰坦），不惹全银河 | 5 阶触发失落帝国敌对（`crisis.7120`）；造完 `cosmogenesis_needle`（《视界刺针》，`4800d`、`17.5k` 逻辑）登船入黑洞触发 `crisis.7516`**胜利** |
-| `behemoth_path` | 2 阶解锁《I级噬天巨兽》/《II级噬天巨兽》；3 阶解锁 `-95%` 生物舰合金费 + `+25%` 生物学 + 《III级噬天巨兽》（4.5 降喂食增速后前中期较慢） | 5 阶自动对共同体宣危机全面战争，`menp_behemoth_mind_meld`《心智融合》产《IV级噬天巨兽》（`320` 舰容）给首都极端科研/凝聚（荒野 `200×` 需保巨兽不死并斩远古虚空孳孽），完成 `biocrisis.191`**胜利** |
-| `hyperthermia_path` | **3 阶安全止步线**：`infernals.1015` 选路线 B 设 `Hyperthermia_Lv4_denied` 并开和平 `galactic_crucible_5`（《星系熔炉研究院》，`+350` 合金/月），保留《余烬巡洋舰》 | 5 阶打通银心 6 星系点亮星火并按对手与难度引 `1–6` 个失落宣战，建造《余烬战列舰》（带 X 槽《透镜麻痹者》`LENS_FLARE_BEAM`）与《星火炮》，烧毁非嗜热物种触发 `infernals.1055`**胜利** |
-| `defender_path` | **4 阶压级**：`+40%` 危机伤 + 《圣盾卫》 `40%` + `嘲讽` `45%` + **3 名《圣盾卫》内阁 `15%` = `100%` 舰船减伤** | 5 阶累积 `+75%` 危机伤并解锁《保存实力》`+10%` 减伤（**仅需 1 名内阁即满 `100%` 减伤**）；无在世危机且累计击败 `≥2` 场终局危机触发 `ambition.325` **胜利** |
-| `nemesis_path` | **4 阶压级**：矿产造《威慑级护卫舰》/《威慑级驱逐舰》/《威慑级巡洋舰》（`4/8/16` 舰容）、**`+50%` 武器伤害**、末日轰炸、`-75%` 厌战，零强制全战 | 5 阶强制退群并遭全共同体宣危机全面战争，获双《焚天神兵》与《以太相引擎》（`160,000` 暗物质），完工触发 `crisis.6050` / `crisis.6052`炸碎星海 **胜利** |
+| `cosmogenesis_path` | **全游最强白嫖线**：解锁 FE 建筑与 FE 舰船（含生物 `32` 舰容 `2T+4X+4L` 神秘刺蜂 `cosmo_crisis_stinger` 与机械 `80` 舰容泰坦），不惹全银河 | 5 阶触发失落帝国敌对（`crisis.7120`）；造完 `cosmogenesis_needle`（《[视界刺针](<#视界刺针>)》，`4800d`、`17.5k` 逻辑）登船入黑洞触发 `crisis.7516`**胜利** |
+| `behemoth_path` | 2 阶解锁《[I级噬天巨兽](<#I级噬天巨兽>)》/《[II级噬天巨兽](<#II级噬天巨兽>)》；3 阶解锁 `-95%` 生物舰合金费 + `+25%` 生物学 + 《[III级噬天巨兽](<#III级噬天巨兽>)》（4.5 降喂食增速后前中期较慢） | 5 阶自动对共同体宣危机全面战争，`menp_behemoth_mind_meld`《心智融合》产《[IV级噬天巨兽](<#IV级噬天巨兽>)》（`320` 舰容）给首都极端科研/凝聚（荒野 `200×` 需保巨兽不死并斩远古虚空孳孽），完成 `biocrisis.191`**胜利** |
+| `hyperthermia_path` | **3 阶安全止步线**：`infernals.1015` 选路线 B 设 `Hyperthermia_Lv4_denied` 并开和平 `galactic_crucible_5`（《[星系熔炉研究院](<#星系熔炉研究院>)》，`+350` 合金/月），保留《[余烬巡洋舰](<#余烬巡洋舰>)》 | 5 阶打通银心 6 星系点亮星火并按对手与难度引 `1–6` 个失落宣战，建造《[余烬战列舰](<#余烬战列舰>)》（带 X 槽《[透镜麻痹者](<#透镜麻痹者>)》`LENS_FLARE_BEAM`）与《[星火炮](<#星火炮>)》，烧毁非嗜热物种触发 `infernals.1055`**胜利** |
+| `defender_path` | **4 阶压级**：`+40%` 危机伤 + 《[圣盾卫](<#圣盾卫>)》 `40%` + `嘲讽` `45%` + **3 名《[圣盾卫](<#圣盾卫>)》内阁 `15%` = `100%` 舰船减伤** | 5 阶累积 `+75%` 危机伤并解锁《保存实力》`+10%` 减伤（**仅需 1 名内阁即满 `100%` 减伤**）；无在世危机且累计击败 `≥2` 场终局危机触发 `ambition.325` **胜利** |
+| `nemesis_path` | **4 阶压级**：矿产造《[威慑级护卫舰](<#威慑级护卫舰>)》/《[威慑级驱逐舰](<#威慑级驱逐舰>)》/《[威慑级巡洋舰](<#威慑级巡洋舰>)》（`4/8/16` 舰容）、**`+50%` 武器伤害**、末日轰炸、`-75%` 厌战，零强制全战 | 5 阶强制退群并遭全共同体宣危机全面战争，获双《[焚天神兵](<#焚天神兵>)》与《[以太相引擎](<#以太相引擎>)》（`160,000` 暗物质），完工触发 `crisis.6050` / `crisis.6052`炸碎星海 **胜利** |
 | `force_of_will_path` | **4 阶安全压级线**：3 阶全科研 `+25%`/幸福 `+25%`，4 阶 `menp_force_of_will_codification` 解锁 **第 4 信条槽** + `50%` 强度增益 + 偷舰谍报，**不惹失落** | 5 阶 `menp_force_of_will_utopian` 赋予和平 **`+40` 稳定**（唯物 `+30%` 科研、平等 `+30%` 专家、唯灵 `+60%` 凝聚、亲外 `+60%` 贸易），但 `menp_force_of_will_unification` 触发 `forceofwill.6070` **全非同思潮失落帝国立即宣战全面战争**；全阵营免战失落且占 `≥50%` 银河强度触发 `forceofwill.6090` **胜利** |
 
 #### 4.3 全 30 阶（`crisis_levels`）实装拆解与关键战法
 
-1. **《宇宙创生》（`cosmogenesis_path`）**
-   - `crisis_cosmogenesis_level_1`（`0` 逻辑，`令人担忧`）：`menp_cosmo_objectives`（`+10%` 物理/`+3%` 研究员维护）、解锁《突触凝练机》（`15k` 合金/食物，`2400d`，游牧驿站可用）与暗物质反应堆。
-   - `crisis_cosmogenesis_level_2`（`4,000` + `tech_cosmogenesis_crisis_1`，`略有风险`）：`+10%` 社会学、暗物质推进/解码器，解锁机械护航舰（`10` 舰容）或生物《密文颚蚁》（`4`）+《困境织蛛》（`8`）。
-   - `crisis_cosmogenesis_level_3`（`10,000` + `tech_cosmogenesis_crisis_2`，`如刃在颈`）：`+10%` 工程学、暗物质偏导/编码器，解锁战列巡洋舰（`40`）或生物《迷宫孵后》（`16`）。
-   - `crisis_cosmogenesis_level_4`（`22,000` + `tech_cosmogenesis_crisis_3`，`灾祸天降`）：`+10%` 物理学、快子光矛、龙鳞甲、超然论文循环，解锁 FE 泰坦（`80`）或生物 **`cosmo_crisis_stinger`（`32` 舰容、`fleet_slot_size = 4`、`2T + 4X + 4L` 黄金槽位！）**。
-   - `crisis_cosmogenesis_level_5`（`60,000` + `tech_cosmogenesis_crisis_4`，`存亡之敌`）：触发失落敌对并解锁纳米船件与《视界刺针》（`cosmogenesis_needle`）。实战若欲稳妥破局，可先释放附庸再登船避战。
-2. **《巨兽之怒》（`behemoth_path`）**
-   - `crisis_behemoth_level_1`（`0` 洞见，`令人担忧`）：解锁 `behemoth_egg`（《噬天巨兽卵》，`3600d`、`50k` 食物 + `100k` 孵化）、农夫 `+1.5` 社会学、生物舰 `+10%` 船体/`+20%` 甲硬。
-   - `crisis_behemoth_level_2`（`2,000` + 蛋完工，`风险`）：生物舰成长 `+30%`、指挥上限 `+50%`、社会学 `+15%`、农夫 `+3` 食物、《I级噬天巨兽》/《II级噬天巨兽》（`80`/`120` 舰容）。
-   - `crisis_behemoth_level_3`（`6,000` + 蛋孵化，`危险`）：**造船厂生物舰合金造价 `-95%`**、生物学 `+25%`、《III级噬天巨兽》（`160` 舰容）。
+1. **《[宇宙创生](<#宇宙创生>)》（`cosmogenesis_path`）**
+   - `crisis_cosmogenesis_level_1`（`0` 逻辑，`令人担忧`）：`menp_cosmo_objectives`（`+10%` 物理/`+3%` 研究员维护）、解锁《[突触凝练机](<#突触凝练机>)》（`15k` 合金/食物，`2400d`，游牧驿站可用）与[暗物质反应堆](<#暗物质反应堆>)。
+   - `crisis_cosmogenesis_level_2`（`4,000` + `tech_cosmogenesis_crisis_1`，`略有风险`）：`+10%` 社会学、[暗物质推进](<#暗物质推进>)/解码器，解锁机械[护航舰](<#护航舰>)（`10` 舰容）或生物《[密文颚蚁](<#密文颚蚁>)》（`4`）+《[困境织蛛](<#困境织蛛>)》（`8`）。
+   - `crisis_cosmogenesis_level_3`（`10,000` + `tech_cosmogenesis_crisis_2`，`如刃在颈`）：`+10%` 工程学、暗物质偏导/编码器，解锁[战列巡洋舰](<#战列巡洋舰>)（`40`）或生物《[迷宫孵后](<#迷宫孵后>)》（`16`）。
+   - `crisis_cosmogenesis_level_4`（`22,000` + `tech_cosmogenesis_crisis_3`，`灾祸天降`）：`+10%` 物理学、[快子光矛](<#快子光矛>)、龙鳞甲、超然论文循环，解锁 FE [泰坦](<#泰坦>)（`80`）或生物 **`cosmo_crisis_stinger`（`32` 舰容、`fleet_slot_size = 4`、`2T + 4X + 4L` 黄金槽位！）**。
+   - `crisis_cosmogenesis_level_5`（`60,000` + `tech_cosmogenesis_crisis_4`，`存亡之敌`）：触发失落敌对并解锁纳米船件与《[视界刺针](<#视界刺针>)》（`cosmogenesis_needle`）。实战若欲稳妥破局，可先释放附庸再登船避战。
+2. **《[巨兽之怒](<#巨兽之怒>)》（`behemoth_path`）**
+   - `crisis_behemoth_level_1`（`0` 洞见，`令人担忧`）：解锁 `behemoth_egg`（《[噬天巨兽卵](<#噬天巨兽卵>)》，`3600d`、`50k` 食物 + `100k` 孵化）、农夫 `+1.5` 社会学、生物舰 `+10%` 船体/`+20%` 甲硬。
+   - `crisis_behemoth_level_2`（`2,000` + 蛋完工，`风险`）：生物舰成长 `+30%`、指挥上限 `+50%`、社会学 `+15%`、农夫 `+3` 食物、《[I级噬天巨兽](<#I级噬天巨兽>)》/《[II级噬天巨兽](<#II级噬天巨兽>)》（`80`/`120` 舰容）。
+   - `crisis_behemoth_level_3`（`6,000` + 蛋孵化，`危险`）：**造船厂生物舰合金造价 `-95%`**、生物学 `+25%`、《[III级噬天巨兽](<#III级噬天巨兽>)》（`160` 舰容）。
    - `crisis_behemoth_level_4`（`18,000` + `12k` 社会项目，`灾难`）：生物舰射速 `+15%`、噬天巨兽变异研究。
-   - `crisis_behemoth_level_5`（`45,000` + `360d` 项目，`存亡之敌`）：宣危机全战、《心智融合》造《IV级噬天巨兽》（`320` 舰容）、`600k` 物理项目破局。
-3. **《星系热症》（`hyperthermia_path`）**
-   - `crisis_hyperthermia_level_1`（`INF_CRISIS_ENTROPY` `25k` 物理，`关注`）：解锁 `galactic_crucible_0`（《星系熔炉框架》，`500` 结晶），非炼狱物种自动触发嗜热适应项目。
-   - `crisis_hyperthermia_level_2`（`galactic_crucible_1`，`5,000` 结晶，`风险`）：巨构并发上限 `+1`、强化结晶产出与《星系熔炉研究院》。
-   - `crisis_hyperthermia_level_3`（`galactic_crucible_2`，`7,500` 结晶，`危险`）：解锁《余烬巡洋舰》（`20` 舰容）与[轨道轰炸](<#09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴>) `+30%`；事件 `infernals.1015` 抉择开启 **3 阶安全止步线（路线 B）** 或冲击 **4 阶（路线 A，触发银心热症星系）**。
-   - `crisis_hyperthermia_level_4`（`galactic_crucible_3`，`12,500` 结晶，`灾难`）：余烬舰航速 `+30%`、厌战 `-50%`、**每名研究员与冶金师提供 `+1` 海军容量**。
-   - `crisis_hyperthermia_level_5`（`galactic_crucible_4`，`15,000` 结晶，`存亡之敌`）：解锁《余烬战列舰》（`40` 舰容、《透镜麻痹者》`LENS_FLARE_BEAM` X 槽眩晕主炮）、《太阳耀斑发射器》（`SOLARFLARE_EMITTER` `2500–6500` 伤）、余烬武器 `+25%` 伤，启动 `situation_galactic_hyperthermia_timer`（`150` 进度 @ `base = 3/月`）全面战争冲刺。**4.6 唯物机械/《虚境铸就》（`origin_shroud_forged`）与热症搭配极强**。
-4. **《星河卫士》（`defender_path`）**
-   - `crisis_defender_level_1`（`0` 英武，`志士`）：`+20%` 外交权重、`+1` 特使、`+50` 联邦舰容、`+25%` 联邦航速，解锁[星海共同体](<#08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴>)危机议案与《圣武士舰船》（`paladin_ship`，`10` 舰容、`+50` 闪避）。
+   - `crisis_behemoth_level_5`（`45,000` + `360d` 项目，`存亡之敌`）：宣危机全战、《心智融合》造《[IV级噬天巨兽](<#IV级噬天巨兽>)》（`320` 舰容）、`600k` 物理项目破局。
+3. **《[星系热症](<#星系热症>)》（`hyperthermia_path`）**
+   - `crisis_hyperthermia_level_1`（`INF_CRISIS_ENTROPY` `25k` 物理，`关注`）：解锁 `galactic_crucible_0`（《[星系熔炉框架](<#星系熔炉框架>)》，`500` 结晶），非炼狱物种自动触发嗜热适应项目。
+   - `crisis_hyperthermia_level_2`（`galactic_crucible_1`，`5,000` 结晶，`风险`）：巨构并发上限 `+1`、强化结晶产出与《[星系熔炉研究院](<#星系熔炉研究院>)》。
+   - `crisis_hyperthermia_level_3`（`galactic_crucible_2`，`7,500` 结晶，`危险`）：解锁《[余烬巡洋舰](<#余烬巡洋舰>)》（`20` 舰容）与轨道轰炸 `+30%`；事件 `infernals.1015` 抉择开启 **3 阶安全止步线（路线 B）** 或冲击 **4 阶（路线 A，触发银心热症星系）**。
+   - `crisis_hyperthermia_level_4`（`galactic_crucible_3`，`12,500` 结晶，`灾难`）：余烬舰航速 `+30%`、厌战 `-50%`、**每名研究员与[冶金师](<#冶金师>)提供 `+1` 海军容量**。
+   - `crisis_hyperthermia_level_5`（`galactic_crucible_4`，`15,000` 结晶，`存亡之敌`）：解锁《[余烬战列舰](<#余烬战列舰>)》（`40` 舰容、《[透镜麻痹者](<#透镜麻痹者>)》`LENS_FLARE_BEAM` X 槽眩晕主炮）、《[太阳耀斑发射器](<#太阳耀斑发射器>)》（`SOLARFLARE_EMITTER` `2500–6500` 伤）、余烬武器 `+25%` 伤，启动 `situation_galactic_hyperthermia_timer`（`150` 进度 @ `base = 3/月`）全面战争冲刺。**4.6 唯物机械/《[虚境铸就](<#虚境铸就>)》（`origin_shroud_forged`）与热症搭配极强**。
+4. **《[星河卫士](<#星河卫士>)》（`defender_path`）**
+   - `crisis_defender_level_1`（`0` 英武，`志士`）：`+20%` 外交权重、`+1` 特使、`+50` 联邦舰容、`+25%` 联邦航速，解锁[星海共同体](<#星海共同体>)危机议案与《[圣武士舰船](<#圣武士舰船>)》（`paladin_ship`，`10` 舰容、`+50` 闪避）。
    - `crisis_defender_level_2`（`2,000` + 共同体成员 + 项目 1，`卫士`）：**`+15%` 危机伤害**、`+20%` 影响力、紧急措施冷却 `-25%`、`+100` 联邦舰容与联邦经验 `+2`。
-   - `crisis_defender_level_3`（`6,000` + 理事会成员 + 项目 2，`勇士`）：**`+50%` 舰船护盾（`menp_defender_crisis_damage_2`）**、研究协定共享 `+20%`、防御站船体 `+15%` / 甲 `+10%` / 盾硬 `+15%`。
+   - `crisis_defender_level_3`（`6,000` + 理事会成员 + 项目 2，`勇士`）：**`+50%` 舰船护盾（`menp_defender_crisis_damage_2`）**、研究协定共享 `+20%`、[防御站](<#防御站>)船体 `+15%` / 甲 `+10%` / 盾硬 `+15%`。
    - `crisis_defender_level_4`（`18,000` + 监护者，`英雄`）：**`+25%` 危机伤害（累计 `+40%`）**、防御平台维护 `-15%`/建造 `+30%`。
    - `crisis_defender_level_5`（`45,000` + 监护者 + 活跃终局/5 阶危机，`传奇`）：**`+35%` 危机伤害（合计 `+75%`）**、解锁《保存实力》学说（`force_preservation_doctrine`：**`+10%` 减伤**、`+50%` 脱离、`+10%` 射程）与《崇高牺牲》（`final_price_doctrine`）学说。
-   - **圣盾卫 `100%` 减伤精确算式**：`leader_trait_paladin_defender`（舰队 `+40%` 减伤 + 每名《圣盾卫》内阁全军 `+5%`）+ `paladin_taunt`《嘲讽》（`90` 天 `+45%` 减伤与 `+35` 固定减伤）。故 **5 阶只需 `1` 名内阁**（`40% + 5% + 45% + 10% = 100%`），而 **4 阶压级需 `3` 名内阁**（`40% + 15% + 45% = 100%`）。
-5. **《星海天罚》（`nemesis_path`）**
+   - **[圣盾卫](<#圣盾卫>) `100%` 减伤精确算式**：`leader_trait_paladin_defender`（舰队 `+40%` 减伤 + 每名《[圣盾卫](<#圣盾卫>)》内阁全军 `+5%`）+ `paladin_taunt`《[嘲讽](<#嘲讽>)》（`90` 天 `+45%` 减伤与 `+35` 固定减伤）。故 **5 阶只需 `1` 名内阁**（`40% + 5% + 45% + 10% = 100%`），而 **4 阶压级需 `3` 名内阁**（`40% + 15% + 45% = 100%`）。
+5. **《[星海天罚](<#星海天罚>)》（`nemesis_path`）**
    - `crisis_level_1`（`0` 威慑，`引人关切`）：`+500%` 净化速度、`+25` 附庸接受度。
-   - `crisis_level_2`（`1,000` + 项目 1，`略有风险`）：`-75%` 厌战、对星基 `+30%` 伤、解锁《威慑级护卫舰》（`crisis_corvette`，`4` 舰容）。
-   - `crisis_level_3`（`2,000` + 项目 2，`如刃在颈`）：造船速度 `+50%`、轰炸 `+20%`、护卫闪避 `+15%`/脱离 `+50%`、解锁《威慑级驱逐舰》（`crisis_destroyer`，`8` 舰容）。
-   - `crisis_level_4`（`5,000` + 项目 3，`灾祸天降`）：**全舰船武器伤害 `+50%`**、`menp_flyswatter`（威慑级驱逐舰追踪 `+30%`）、解锁《威慑级巡洋舰》（`crisis_cruiser`，`16` 舰容）。
-   - `crisis_level_5`（`10,000` + 项目 4，`存亡之敌`）：舰船维护 `-30%`、**`menp_mobile_bulwark`（威慑级巡洋舰船体 `+30%`）**、解锁《焚天神兵》（`star_eater`，`40` 舰容）与《以太相引擎》（`5` 阶段共 `160,000` 暗物质），宣战全星海并引爆银河胜利。
-6. **《意志之力》（`force_of_will_path`）**
+   - `crisis_level_2`（`1,000` + 项目 1，`略有风险`）：`-75%` 厌战、对星基 `+30%` 伤、解锁《[威慑级护卫舰](<#威慑级护卫舰>)》（`crisis_corvette`，`4` 舰容）。
+   - `crisis_level_3`（`2,000` + 项目 2，`如刃在颈`）：造船速度 `+50%`、轰炸 `+20%`、护卫闪避 `+15%`/脱离 `+50%`、解锁《[威慑级驱逐舰](<#威慑级驱逐舰>)》（`crisis_destroyer`，`8` 舰容）。
+   - `crisis_level_4`（`5,000` + 项目 3，`灾祸天降`）：**全舰船武器伤害 `+50%`**、`menp_flyswatter`（[威慑级驱逐舰](<#威慑级驱逐舰>)追踪 `+30%`）、解锁《[威慑级巡洋舰](<#威慑级巡洋舰>)》（`crisis_cruiser`，`16` 舰容）。
+   - `crisis_level_5`（`10,000` + 项目 4，`存亡之敌`）：舰船维护 `-30%`、**`menp_mobile_bulwark`（[威慑级巡洋舰](<#威慑级巡洋舰>)船体 `+30%`）**、解锁《[焚天神兵](<#焚天神兵>)》（`star_eater`，`40` 舰容）与《[以太相引擎](<#以太相引擎>)》（`5` 阶段共 `160,000` 暗物质），宣战全星海并引爆银河胜利。
+6. **《[意志之力](<#意志之力>)》（`force_of_will_path`）**
    - `crisis_force_of_will_level_1`（`0` 意志力，`团结之种`）：执政吸引 `+50%`、特使 `+2`、信任上限 `+25`。
-   - `crisis_force_of_will_level_2`（`1,000` + 拥抱绝对思潮 + 项目 1，`凝聚共识`）：解锁《文化特使船》（`cultural_envoy_default`）、加密 `+3`、基础情报 `+25`、附庸月忠诚 `+1`。
+   - `crisis_force_of_will_level_2`（`1,000` + 拥抱绝对思潮 + 项目 1，`凝聚共识`）：解锁《[文化特使船](<#文化特使船>)》（`cultural_envoy_default`）、加密 `+3`、基础情报 `+25`、附庸月忠诚 `+1`。
    - `crisis_force_of_will_level_3`（`2,000` + 项目 2，`运动崛起`）：基础影响力 `+2`、幸福 `+25%`、消费品产出 `+25%`、**全科研速度 `+25%`**、星基上限 `+5` 与升级 `-50%`/速度 `+50%`。
    - `crisis_force_of_will_level_4`（`5,000` + 项目 3，`星海天命`）：**解锁第 4 意识形态信条槽（`additional_tenet_add = 1`）**、强度增益 `+50%`、外交/采用意识形态维护 `-25%`、外交接受度 `+10`，且**不触发失落帝国宣战**。
-   - `crisis_force_of_will_level_5`（`10,000` + 项目 4 + `galactic_strength ≥ 0.3`，`乌托邦`）：星系/人口规模 `-25%`、意识形态建筑维护 `-100%`，并赐予思潮终极修正（**和平实为 `+40` 星球稳定度**，非旧传闻 `+30`），但同步触发 `forceofwill.6070`（原 `4.6.0` 为多线全面战争，`4.6.1` 已改为每个非同思潮失落帝国对阵营发起单场联合战争，同思潮追随者作为防御方参战；共享胜利条件 `forceofwill.6090` `:7416-7512` 仅校验 `ap_force_of_will` 发起国是否仍在交战并要求 `galactic_strength ≥ 0.5`）。**和平流切忌未做军事准备即冲入 5 阶**；`[4.6.2 前瞻预览]` 拟开放威权主义准入。
+   - `crisis_force_of_will_level_5`（`10,000` + 项目 4 + `galactic_strength ≥ 0.3`，`乌托邦`）：星系/人口规模 `-25%`、意识形态建筑维护 `-100%`，并赐予思潮终极修正（**和平实为 `+40` 星球[稳定度](<#稳定度>)**，非旧传闻 `+30`），但同步触发 `forceofwill.6070`（原 `4.6.0` 为多线全面战争，`4.6.1` 已改为每个非同思潮失落帝国对阵营发起单场联合战争，同思潮追随者作为防御方参战；共享胜利条件 `forceofwill.6090` `:7416-7512` 仅校验 `ap_force_of_will` 发起国是否仍在交战并要求 `galactic_strength ≥ 0.5`）。**和平流切忌未做[军事准备](<#军事准备>)即冲入 5 阶**；`[4.6.2 前瞻预览]` 拟开放威权主义准入。
 
 #### Wiki 补遗：六大野望货币 ID、特殊项目成本、主动召唤危机与 Wiki 勘误
 
 依据 Stellaris Wiki（`Ambition`（https://stellaris.paradoxwikis.com/Ambition）、`Fallen_empire`（https://stellaris.paradoxwikis.com/Fallen_empire））与本地 、 实装核对：
 
-1. **六大野望专属货币脚本 ID、进阶科研成本与外交好感规则汇总**：1–4 阶野望产生的外交好感惩罚仅对掌握己方“中等”以上政府情报的帝国生效，升入 5 阶后无视情报全局生效（《巨兽之怒》1–4 阶零好感惩罚）：
+1. **六大野望专属货币脚本 ID、进阶科研成本与外交好感规则汇总**：1–4 阶野望产生的外交好感惩罚仅对掌握己方“中等”以上政府情报的帝国生效，升入 5 阶后无视情报全局生效（《[巨兽之怒](<#巨兽之怒>)》1–4 阶零好感惩罚）：
 
 | 野望路径（官方简中） | 专属货币脚本 ID（简中） | 1–5 阶进阶特殊项目或科技成本 | 1–5 阶外交好感修正 |
 | --- | --- | --- | --- |
-| `cosmogenesis_path`《宇宙创生》 | `advanced_logic`（《超然逻辑》） | 4 项专属科研阶梯 + 2 次《应用无限课题》（`tech_cosmogenesis_thesis`） | `0 / -30 / -70 / -120 / -200` |
-| `behemoth_path`《巨兽之怒》 | `feral_insight`（《野性洞见》） | 建卵 → 孵卵 → `12,000` 社会学项目 → `360` 天《心智融合》项目 | `0 / 0 / 0 / 0 / -1000` |
-| `hyperthermia_path`《星系热症》 | `entropy_crystals`（《结晶熵》） | `25,000` 物理《新能量源》（《红巨星》`origin_red_giant` 完成局势免做） + 3 阶分岔 `25,000` 工程《策划火风暴》或 `25,000` 物理《意外关联》 | `0 / -50 / -100 / -200 / -350` |
-| `defender_path`《星河卫士》 | `integrity`（《英武值》） | `7,500` 社会学 + `10,000` 工程学（另含 4 阶主动召唤危机项目） | **`+40 / +40 / +40 / +100 / +200`**（累计正面好感） |
-| `nemesis_path`《星海天罚》 | `menace`（《威慑力》） | `3,000` 社会学 / `6,000` 物理学 / `12,000` 社会学 / `20,000` 工程学 | `0 / -60 / -140 / -240 / -400` |
-| `force_of_will_path`《意志之力》 | `willpower`（《意志力》） | `3,000` / `6,000` / `12,000` / `20,000` 社会学（每次完成项目额外奖励影响力） | 按意识形态阵营分化 |
+| `cosmogenesis_path`《[宇宙创生](<#宇宙创生>)》 | `advanced_logic`（《超然逻辑》） | 4 项专属科研阶梯 + 2 次《[应用无限课题](<#应用无限课题>)》（`tech_cosmogenesis_thesis`） | `0 / -30 / -70 / -120 / -200` |
+| `behemoth_path`《[巨兽之怒](<#巨兽之怒>)》 | `feral_insight`（《野性洞见》） | 建卵 → 孵卵 → `12,000` 社会学项目 → `360` 天《心智融合》项目 | `0 / 0 / 0 / 0 / -1000` |
+| `hyperthermia_path`《[星系热症](<#星系热症>)》 | `entropy_crystals`（《结晶熵》） | `25,000` 物理《新能量源》（《[红巨星](<#红巨星>)》`origin_red_giant` 完成局势免做） + 3 阶分岔 `25,000` 工程《策划火风暴》或 `25,000` 物理《意外关联》 | `0 / -50 / -100 / -200 / -350` |
+| `defender_path`《[星河卫士](<#星河卫士>)》 | `integrity`（《英武值》） | `7,500` 社会学 + `10,000` 工程学（另含 4 阶主动召唤危机项目） | **`+40 / +40 / +40 / +100 / +200`**（累计正面好感） |
+| `nemesis_path`《[星海天罚](<#星海天罚>)》 | `menace`（《威慑力》） | `3,000` 社会学 / `6,000` 物理学 / `12,000` 社会学 / `20,000` 工程学 | `0 / -60 / -140 / -240 / -400` |
+| `force_of_will_path`《[意志之力](<#意志之力>)》 | `willpower`（《意志力》） | `3,000` / `6,000` / `12,000` / `20,000` 社会学（每次完成项目额外奖励影响力） | 按意识形态阵营分化 |
 
 2. **高危实战红线与隐藏破局机制**：
-   - **《星河卫士》无危机局强行召唤双危机机制**：4 阶星海监护者解锁特殊项目《主动出击》（`25,000` 物理学），完成后立即强制触发 1 场终局危机；若本局累计终局危机未满 2 场，继续解锁《先发制人》（`30,000` 物理学）触发第 2 场终局危机——**即便开局星系设置关闭了终局危机，两项目依然照常运作**，确保卫士路线能满足“击败 2 场终局危机并通过卸任监护者议案”的胜利条件。
-   - **《巨兽之怒》IV 级巨兽阵亡即灭国红线**：完成《心智融合》培育出《IV级噬天巨兽》后，**若该 IV 级巨兽在战斗中被击毁，所属帝国将立即判定灭亡**！此外 I–III 级巨兽超过 `2` 年未进食有 `75%` 概率失控狂暴（若带义体巨兽变异则 `100%` 必狂暴）。
-   - **《宇宙创生》遭《知识管理者》惩戒与多黑洞专属结局**：首次研发《应用无限课题》（`tech_cosmogenesis_thesis`）时若银河存在《知识管理者》（`crisis.7285`），须在“承受 `30` 年全科研速度 **`-85%`** 与岗位超然逻辑 **`-85%`**（`cosmogenesis_sorry`）”、“立即爆发全面战争”或“永久中止创生后两阶并自毁突触凝练机”间抉择（每次研发该科技另有 `1%` 概率唤醒星海守护者）。《视界刺针》驶入银心黑洞、大伤口、卡冈都亚、庞大古埃、终末出口、次元恶魔/太古者黑洞、视界信号黑洞或《恒固指令》（`civic_machine_obsessional_directive`）零违约局均触发独立结局。
-   - **《星系热症》5 阶失落帝国宣战随难度分级**：5 阶《动员》（`situation_galactic_hyperthermia_timer`）结束时，平民／学员／尉官难度下宣战数为 **`0` 个**，自校官难度起依次触发 **`1`（校官）、`2`（准将）、`4`（上将）至全部 `6` 个（大将）**在世失落帝国宣战（未觉醒的《意识碎片》除外）。
+   - **《[星河卫士](<#星河卫士>)》无危机局强行召唤双危机机制**：4 阶星海监护者解锁特殊项目《主动出击》（`25,000` 物理学），完成后立即强制触发 1 场终局危机；若本局累计终局危机未满 2 场，继续解锁《[先发制人](<#先发制人>)》（`30,000` 物理学）触发第 2 场终局危机——**即便开局星系设置关闭了终局危机，两项目依然照常运作**，确保卫士路线能满足“击败 2 场终局危机并通过卸任监护者议案”的胜利条件。
+   - **《[巨兽之怒](<#巨兽之怒>)》IV 级巨兽阵亡即灭国红线**：完成《心智融合》培育出《[IV级噬天巨兽](<#IV级噬天巨兽>)》后，**若该 IV 级巨兽在战斗中被击毁，所属帝国将立即判定灭亡**！此外 I–III 级巨兽超过 `2` 年未进食有 `75%` 概率失控狂暴（若带义体巨兽变异则 `100%` 必狂暴）。
+   - **《[宇宙创生](<#宇宙创生>)》遭《[知识管理者](<#知识管理者>)》惩戒与多黑洞专属结局**：首次研发《[应用无限课题](<#应用无限课题>)》（`tech_cosmogenesis_thesis`）时若银河存在《[知识管理者](<#知识管理者>)》（`crisis.7285`），须在“承受 `30` 年全科研速度 **`-85%`** 与岗位超然逻辑 **`-85%`**（`cosmogenesis_sorry`）”、“立即爆发全面战争”或“永久中止创生后两阶并自毁[突触凝练机](<#突触凝练机>)”间抉择（每次研发该科技另有 `1%` 概率唤醒星海[守护者](<#守护者>)）。《[视界刺针](<#视界刺针>)》驶入银心黑洞、大伤口、卡冈都亚、庞大古埃、终末出口、次元恶魔/太古者黑洞、[视界信号](<#视界信号>)黑洞或《[恒固指令](<#恒固指令>)》（`civic_machine_obsessional_directive`）零违约局均触发独立结局。
+   - **《[星系热症](<#星系热症>)》5 阶失落帝国宣战随难度分级**：5 阶《[动员](<#动员>)》（`situation_galactic_hyperthermia_timer`）结束时，平民／学员／尉官难度下宣战数为 **`0` 个**，自校官难度起依次触发 **`1`（校官）、`2`（准将）、`4`（上将）至全部 `6` 个（大将）**在世失落帝国宣战（未觉醒的《[意识碎片](<#意识碎片>)》除外）。
 3. **Wiki `Ambition` 与 `Fallen_empire` 四处数值勘误（以本地 `v4.6.1` 脚本为准）**：
-   - **《视界刺针》建造耗时**：Wiki `Ambition` 误写为 `2400` 天（与《突触凝练机》混淆），本地脚本实装为 **`4800` 天**。
-   - **《意志之力》3 阶《昭昭天命》（`menp_force_of_will_manifest_destiny`）月度影响力**：Wiki `Ambition` 误写为 `+1`，本地脚本实装为 **`+2`**。
-   - **《星河卫士》1 阶《卓越演说家》（`menp_defender_galcom_1`）外交权重**：Wiki `Ambition` 误写为 `+25%`，本地脚本实装为 **`+20%`**。
-   - **《知识管理者》对《宇宙创生》惩罚**：Wiki `Fallen_empire` 残留旧值“`20` 年 `-10%` 科研速度与 `-25%` 超然逻辑”，本地脚本实装为 **`30` 年（`10800` 天）全科研速度 `-85%` 与岗位超然逻辑产出 `-85%`**。
+   - **《[视界刺针](<#视界刺针>)》建造耗时**：Wiki `Ambition` 误写为 `2400` 天（与《[突触凝练机](<#突触凝练机>)》混淆），本地脚本实装为 **`4800` 天**。
+   - **《[意志之力](<#意志之力>)》3 阶《[昭昭天命](<#昭昭天命>)》（`menp_force_of_will_manifest_destiny`）月度影响力**：Wiki `Ambition` 误写为 `+1`，本地脚本实装为 **`+2`**。
+   - **《[星河卫士](<#星河卫士>)》1 阶《卓越演说家》（`menp_defender_galcom_1`）外交权重**：Wiki `Ambition` 误写为 `+25%`，本地脚本实装为 **`+20%`**。
+   - **《[知识管理者](<#知识管理者>)》对《[宇宙创生](<#宇宙创生>)》惩罚**：Wiki `Fallen_empire` 残留旧值“`20` 年 `-10%` 科研速度与 `-25%` 超然逻辑”，本地脚本实装为 **`30` 年（`10800` 天）全科研速度 `-85%` 与岗位超然逻辑产出 `-85%`**。
 
 ---
 

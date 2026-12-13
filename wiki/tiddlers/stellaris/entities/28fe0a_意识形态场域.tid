@@ -1,0 +1,15 @@
+created: 20261213020258000
+entity-category: 扩展包 DLC
+entity-summary: 《群星》官方中文场域百分比修正在基础场域结算前生效，压缩极端膨胀值；游牧驿站模块《意识形态阵列》每个驿站网络限建 `1` 座（已核验： 校验同网络 `waystation_ideology_array` 数量为 `0`；场域顺序属引擎层）。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 [[词条/扩展包 DLC]] Stellaris v4.6.1 agent-inbox
+title: 意识形态场域
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[00 · 总索引与版本变更]]

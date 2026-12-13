@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 星基模块
+entity-category: 武器与舰载机
+entity-en: Reshaping Projectile Accelerator
+entity-ids: LM_ACCELERATOR_SET, LM_BIO_ACCELERATOR_SET, LM_BIO_ACCELERATOR, LM_ACCELERATOR, arkship_lm_accelerator
+entity-summary: 用活体金属制造的火炮能在磨损后自行再生，并重新塑形以优化物理特性，以便使用更强弹药。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 重塑投射加速器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

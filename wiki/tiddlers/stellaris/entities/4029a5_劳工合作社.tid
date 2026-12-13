@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 扩展包 DLC / 国民理念 / 政府类型
+entity-category: 扩展包 DLC
+entity-en: Worker Cooperative
+entity-ids: gov_worker_coop, civic_worker_coop
+entity-summary: 《群星》官方中文两者强制要求极端/纯粹平等；`civic_worker_coop` 仅限巨企，`civic_shared_burden` 禁用巨企（`4.6.1` 维持原锁；`4.6.2 前瞻预览` 拟新增《拓展辩证法》（4.6.2 前瞻未实装）理念，允许使用任意非格式塔政体）。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 [[词条/扩展包 DLC]] Stellaris v4.6.1 agent-inbox
+title: 劳工合作社
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+* [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+* [[00 · 总索引与版本变更]]

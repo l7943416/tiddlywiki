@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Class G Star
+entity-ids: pc_g_star
+entity-summary: G型恒星通常被称为黄矮星，实际上G型恒星的颜色范围是从白色到微黄色。主序星在演变成红巨星前，往往先需要聚变约100亿年。虽然它们的寿命短于K型恒星，但G型恒星往往被认为更加适合生命的存在。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: G型恒星
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

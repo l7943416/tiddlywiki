@@ -1,0 +1,1051 @@
+caption: 16 · 特有名词双链总索引
+created: 20261213020258000
+modified: 20261213020258000
+source-file: data/ + notebooklm_export/
+stellaris-kind: volume
+stellaris-order: 16
+stellaris-version: 4.6.1
+stellaris-vol: 16
+tags: [[《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]] 群星 Stellaris v4.6.1 攻略百科 群星分卷 agent-inbox
+title: 16 · 全库特有名词词条双链总索引
+type: text/vnd.tiddlywiki
+
+<div class="stellaris-meta">
+
+* ''所属知识库''：[[《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]]
+* ''词条总规模''：共 `3,233` 个官方特有名词双链词条（覆盖 `68` 大游戏体系，双向连接 `9,500` 条正文→词条出链与 `5,917` 条词条→定义出处回链）
+* ''数据真源''：`Stellaris Corona Borealis v4.6.1 (25d2)` 官方实装数据 + 全库 15 卷攻略百科（同步日期：2026-12-13）
+
+</div>
+
+<div class="stellaris-nav">
+[[← 返回知识库总览|《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]] ｜ 上一项：[[15 · 配套信息流程图]]
+</div>
+
+!! 实时词条筛选器（支持中文名 / 英文名 / 脚本 ID / 分类）
+
+<div class="stellaris-glossary-search">
+<$edit-text tiddler="$:/temp/stellaris/glossary-search" field="text" tag="input" placeholder="输入关键词实时筛选（如：意志之力、origin_toxic_knights、戴森球、Dyson）"/>
+</div>
+
+<$reveal state="$:/temp/stellaris/glossary-search" type="nomatch" text="">
+''匹配结果（最多显示前 80 项）''：
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[群星词条]search:title,entity-en,entity-ids,entity-category{$:/temp/stellaris/glossary-search}sort[title]limit[80]]" emptyMessage="无匹配词条"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+
+!! 全库高频枢纽特有名词 Top 50（按跨章节反向链接数排序）
+
+|!排名 |!特有名词词条 |!所属体系 |!主脚本 ID |!被引用篇数 |
+|`01` |[[意志之力]] |天灾野望路径 |`ap_force_of_will` |`29` 篇 |
+|`02` |[[意识形态]] |联邦法律 |`succession_type_ideology` |`27` 篇 |
+|`03` |[[帝国规模]] |核心机制术语 |`EMPIRE_SIZE` |`24` 篇 |
+|`04` |[[虚境]] |核心机制术语 |`shroud` |`20` 篇 |
+|`05` |[[虚境之影]] |扩展包 DLC |— |`19` 篇 |
+|`06` |[[地狱物种包]] |扩展包 DLC |— |`18` 篇 |
+|`07` |[[理想城]] |行星类别 |`pc_city` |`18` 篇 |
+|`08` |[[稳定度]] |意志之力信条 |`tenet_stability` |`18` 篇 |
+|`09` |[[博物天枢]] |扩展包 DLC |`grand_archive` |`17` 篇 |
+|`10` |[[护卫舰]] |科技 |`tech_corvettes` |`17` 篇 |
+|`11` |[[泰坦]] |科技 |`tech_titans` |`17` 篇 |
+|`12` |[[宇宙创生]] |天灾野望路径 |`ap_cosmogenesis` |`16` 篇 |
+|`13` |[[战列舰]] |科技 |`tech_battleships` |`16` 篇 |
+|`14` |[[活体金属]] |科技 |`tech_mine_living_metal` |`16` 篇 |
+|`15` |[[灵能飞升]] |局势 |`situation_breach_shroud` |`16` 篇 |
+|`16` |[[星海共同体]] |核心机制术语 |`galactic_community` |`14` 篇 |
+|`17` |[[深空擎天堡]] |巨型结构 |`tech_deep_space_citadel` |`14` 篇 |
+|`18` |[[突触凝练机]] |巨型结构 |`col_cosmogenesis_world` |`14` 篇 |
+|`19` |[[巨像]] |科技 |`tech_colossus` |`13` 篇 |
+|`20` |[[星海殿堂]] |巨型结构 |`tech_galactic_halls` |`13` 篇 |
+|`21` |[[星系管理]] |科技 |`tech_galactic_administration` |`13` 篇 |
+|`22` |[[灵能理论]] |科技 |`tech_psionic_theory` |`13` 篇 |
+|`23` |[[生物创世纪]] |扩展包 DLC |— |`13` 篇 |
+|`24` |[[飞升天赋]] |核心机制术语 |`ascension_perk` |`13` 篇 |
+|`25` |[[冶金师]] |岗位职业 |`foundry` |`12` 篇 |
+|`26` |[[巡洋舰]] |科技 |`tech_cruisers` |`12` 篇 |
+|`27` |[[机械时代]] |扩展包 DLC |`col_pre_ftl_machine` |`12` 篇 |
+|`28` |[[终局天灾]] |天灾与星神兽 |`crisis` |`12` 篇 |
+|`29` |[[至臻完人]] |扩展包 DLC |— |`12` 篇 |
+|`30` |[[贸易政策]] |政策 |`trade_policy` |`12` 篇 |
+|`31` |[[大可汗]] |天灾与星神兽 |`leader_trait_ruler_great_khan` |`11` 篇 |
+|`32` |[[巨兽之怒]] |天灾野望路径 |`ap_behemoths` |`11` 篇 |
+|`33` |[[游牧]] |扩展包 DLC |— |`11` 篇 |
+|`34` |[[游牧方舟]] |舰船与星基 |`arkship` |`11` 篇 |
+|`35` |[[电弧熔炉]] |科技 |`tech_orbital_arc_furnace` |`11` 篇 |
+|`36` |[[主宰]] |科技 |`tech_juggernaut` |`10` 篇 |
+|`37` |[[义体信条]] |起源 |`origin_cybernetic_creed` |`10` 篇 |
+|`38` |[[先驱者]] |核心机制术语 |`precursor` |`10` 篇 |
+|`39` |[[包容并蓄]] |起源 |`origin_great_mosaic` |`10` 篇 |
+|`40` |[[四海皆臣]] |扩展包 DLC |— |`10` 篇 |
+|`41` |[[守护者]] |物种特质 |`leader_trait_guardian` |`10` 篇 |
+|`42` |[[巨型结构工程]] |科技 |`tech_mega_engineering` |`10` 篇 |
+|`43` |[[星界位面]] |扩展包 DLC |— |`10` 篇 |
+|`44` |[[星系热症]] |天灾野望路径 |`ap_galactic_hyperthermia` |`10` 篇 |
+|`45` |[[毒圣骑士]] |起源 |`origin_toxic_knights` |`10` 篇 |
+|`46` |[[泽珞发射器]] |科技 |`tech_zro_launcher` |`10` 篇 |
+|`47` |[[演化猎手]] |起源 |`origin_evolutionary_predators` |`10` 篇 |
+|`48` |[[生体荒野]] |起源 |`origin_wilderness` |`10` 篇 |
+|`49` |[[维护子个体]] |岗位职业 |`maintenance_drone` |`10` 篇 |
+|`50` |[[首都方舟]] |殖民地专精 |`col_capital_nomad` |`10` 篇 |
+
+!! 全体系分类统计（共 68 类）
+
+|!序号 |!词条体系分类 |!词条数量 |!对应标签 |
+|`01` |''天灾野望路径'' |`6` 个 |`词条/天灾野望路径` |
+|`02` |''飞升天赋'' |`38` 个 |`词条/飞升天赋` |
+|`03` |''起源'' |`74` 个 |`词条/起源` |
+|`04` |''扩展包 DLC'' |`38` 个 |`词条/扩展包 DLC` |
+|`05` |''先驱者与重大事件'' |`8` 个 |`词条/先驱者与重大事件` |
+|`06` |''遗珍'' |`60` 个 |`词条/遗珍` |
+|`07` |''天灾与星神兽'' |`12` 个 |`词条/天灾与星神兽` |
+|`08` |''虚境庇护者'' |`14` 个 |`词条/虚境庇护者` |
+|`09` |''灵能光环'' |`7` 个 |`词条/灵能光环` |
+|`10` |''巨型结构'' |`53` 个 |`词条/巨型结构` |
+|`11` |''核心机制术语'' |`26` 个 |`词条/核心机制术语` |
+|`12` |''国民理念'' |`275` 个 |`词条/国民理念` |
+|`13` |''传统树'' |`30` 个 |`词条/传统树` |
+|`14` |''政体'' |`7` 个 |`词条/政体` |
+|`15` |''意识形态'' |`7` 个 |`词条/意识形态` |
+|`16` |''意志之力信条'' |`94` 个 |`词条/意志之力信条` |
+|`17` |''伦理思潮'' |`18` 个 |`词条/伦理思潮` |
+|`18` |''传奇与著名英杰'' |`37` 个 |`词条/传奇与著名英杰` |
+|`19` |''联邦类型'' |`7` 个 |`词条/联邦类型` |
+|`20` |''专精附庸'' |`3` 个 |`词条/专精附庸` |
+|`21` |''失落帝国'' |`6` 个 |`词条/失落帝国` |
+|`22` |''宇宙风暴'' |`8` 个 |`词条/宇宙风暴` |
+|`23` |''科技'' |`640` 个 |`词条/科技` |
+|`24` |''武器与舰载机'' |`234` 个 |`词条/武器与舰载机` |
+|`25` |''舰船与星基'' |`225` 个 |`词条/舰船与星基` |
+|`26` |''甲盾与辅件'' |`217` 个 |`词条/甲盾与辅件` |
+|`27` |''武器与组件'' |`40` 个 |`词条/武器与组件` |
+|`28` |''星球建筑'' |`209` 个 |`词条/星球建筑` |
+|`29` |''行星类别'' |`51` 个 |`词条/行星类别` |
+|`30` |''物种特质'' |`100` 个 |`词条/物种特质` |
+|`31` |''AI 性格'' |`39` 个 |`词条/AI 性格` |
+|`32` |''谍报行动'' |`26` 个 |`词条/谍报行动` |
+|`33` |''贸易政策'' |`4` 个 |`词条/贸易政策` |
+|`34` |''政策'' |`18` 个 |`词条/政策` |
+|`35` |''法令'' |`44` 个 |`词条/法令` |
+|`36` |''内阁席位'' |`13` 个 |`词条/内阁席位` |
+|`37` |''内阁议程'' |`48` 个 |`词条/内阁议程` |
+|`38` |''星海共同体议案'' |`12` 个 |`词条/星海共同体议案` |
+|`39` |''传统条目'' |`34` 个 |`词条/传统条目` |
+|`40` |''区划特化'' |`8` 个 |`词条/区划特化` |
+|`41` |''区划'' |`20` 个 |`词条/区划` |
+|`42` |''殖民地专精'' |`3` 个 |`词条/殖民地专精` |
+|`43` |''岗位职业'' |`61` 个 |`词条/岗位职业` |
+|`44` |''星球决议'' |`33` 个 |`词条/星球决议` |
+|`45` |''巨型结构阶段'' |`30` 个 |`词条/巨型结构阶段` |
+|`46` |''星基模块'' |`13` 个 |`词条/星基模块` |
+|`47` |''星基建筑'' |`9` 个 |`词条/星基建筑` |
+|`48` |''政府类型'' |`16` 个 |`词条/政府类型` |
+|`49` |''物种大类'' |`2` 个 |`词条/物种大类` |
+|`50` |''联邦法律'' |`7` 个 |`词条/联邦法律` |
+|`51` |''派系'' |`13` 个 |`词条/派系` |
+|`52` |''局势'' |`34` 个 |`词条/局势` |
+|`53` |''星界行动'' |`1` 个 |`词条/星界行动` |
+|`54` |''文物行动'' |`11` 个 |`词条/文物行动` |
+|`55` |''博物标本'' |`19` 个 |`词条/博物标本` |
+|`56` |''行星地貌'' |`18` 个 |`词条/行星地貌` |
+|`57` |''陆军'' |`63` 个 |`词条/陆军` |
+|`58` |''轨道轰炸姿态'' |`12` 个 |`词条/轨道轰炸姿态` |
+|`59` |''宣战理由'' |`4` 个 |`词条/宣战理由` |
+|`60` |''战争目标'' |`5` 个 |`词条/战争目标` |
+|`61` |''线人资产'' |`1` 个 |`词条/线人资产` |
+|`62` |''异常现象'' |`7` 个 |`词条/异常现象` |
+|`63` |''考古遗址'' |`34` 个 |`词条/考古遗址` |
+|`64` |''星界裂隙'' |`8` 个 |`词条/星界裂隙` |
+|`65` |''游牧合同'' |`3` 个 |`词条/游牧合同` |
+|`66` |''游牧任务'' |`3` 个 |`词条/游牧任务` |
+|`67` |''共同体议案类'' |`5` 个 |`词条/共同体议案类` |
+|`68` |''扩展专有名词'' |`8` 个 |`词条/扩展专有名词` |
+
+!! 按体系按需展开浏览（懒加载零卡顿）
+
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/01" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/01" setTo="show">展开「天灾野望路径」（6 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/01" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/01" setTo="hide">收起「天灾野望路径」（6 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/01" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/天灾野望路径]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/02" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/02" setTo="show">展开「飞升天赋」（38 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/02" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/02" setTo="hide">收起「飞升天赋」（38 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/02" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/飞升天赋]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/03" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/03" setTo="show">展开「起源」（74 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/03" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/03" setTo="hide">收起「起源」（74 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/03" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/起源]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/04" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/04" setTo="show">展开「扩展包 DLC」（38 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/04" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/04" setTo="hide">收起「扩展包 DLC」（38 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/04" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/扩展包 DLC]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/05" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/05" setTo="show">展开「先驱者与重大事件」（8 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/05" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/05" setTo="hide">收起「先驱者与重大事件」（8 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/05" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/先驱者与重大事件]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/06" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/06" setTo="show">展开「遗珍」（60 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/06" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/06" setTo="hide">收起「遗珍」（60 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/06" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/遗珍]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/07" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/07" setTo="show">展开「天灾与星神兽」（12 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/07" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/07" setTo="hide">收起「天灾与星神兽」（12 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/07" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/天灾与星神兽]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/08" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/08" setTo="show">展开「虚境庇护者」（14 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/08" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/08" setTo="hide">收起「虚境庇护者」（14 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/08" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/虚境庇护者]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/09" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/09" setTo="show">展开「灵能光环」（7 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/09" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/09" setTo="hide">收起「灵能光环」（7 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/09" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/灵能光环]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/10" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/10" setTo="show">展开「巨型结构」（53 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/10" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/10" setTo="hide">收起「巨型结构」（53 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/10" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/巨型结构]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/11" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/11" setTo="show">展开「核心机制术语」（26 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/11" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/11" setTo="hide">收起「核心机制术语」（26 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/11" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/核心机制术语]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/12" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/12" setTo="show">展开「国民理念」（275 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/12" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/12" setTo="hide">收起「国民理念」（275 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/12" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/国民理念]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/13" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/13" setTo="show">展开「传统树」（30 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/13" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/13" setTo="hide">收起「传统树」（30 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/13" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/传统树]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/14" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/14" setTo="show">展开「政体」（7 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/14" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/14" setTo="hide">收起「政体」（7 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/14" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/政体]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/15" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/15" setTo="show">展开「意识形态」（7 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/15" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/15" setTo="hide">收起「意识形态」（7 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/15" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/意识形态]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/16" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/16" setTo="show">展开「意志之力信条」（94 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/16" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/16" setTo="hide">收起「意志之力信条」（94 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/16" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/意志之力信条]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/17" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/17" setTo="show">展开「伦理思潮」（18 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/17" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/17" setTo="hide">收起「伦理思潮」（18 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/17" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/伦理思潮]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/18" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/18" setTo="show">展开「传奇与著名英杰」（37 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/18" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/18" setTo="hide">收起「传奇与著名英杰」（37 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/18" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/传奇与著名英杰]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/19" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/19" setTo="show">展开「联邦类型」（7 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/19" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/19" setTo="hide">收起「联邦类型」（7 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/19" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/联邦类型]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/20" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/20" setTo="show">展开「专精附庸」（3 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/20" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/20" setTo="hide">收起「专精附庸」（3 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/20" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/专精附庸]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/21" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/21" setTo="show">展开「失落帝国」（6 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/21" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/21" setTo="hide">收起「失落帝国」（6 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/21" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/失落帝国]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/22" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/22" setTo="show">展开「宇宙风暴」（8 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/22" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/22" setTo="hide">收起「宇宙风暴」（8 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/22" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/宇宙风暴]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/23" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/23" setTo="show">展开「科技」（640 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/23" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/23" setTo="hide">收起「科技」（640 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/23" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/科技]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/24" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/24" setTo="show">展开「武器与舰载机」（234 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/24" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/24" setTo="hide">收起「武器与舰载机」（234 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/24" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/武器与舰载机]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/25" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/25" setTo="show">展开「舰船与星基」（225 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/25" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/25" setTo="hide">收起「舰船与星基」（225 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/25" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/舰船与星基]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/26" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/26" setTo="show">展开「甲盾与辅件」（217 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/26" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/26" setTo="hide">收起「甲盾与辅件」（217 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/26" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/甲盾与辅件]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/27" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/27" setTo="show">展开「武器与组件」（40 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/27" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/27" setTo="hide">收起「武器与组件」（40 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/27" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/武器与组件]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/28" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/28" setTo="show">展开「星球建筑」（209 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/28" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/28" setTo="hide">收起「星球建筑」（209 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/28" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/星球建筑]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/29" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/29" setTo="show">展开「行星类别」（51 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/29" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/29" setTo="hide">收起「行星类别」（51 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/29" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/行星类别]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/30" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/30" setTo="show">展开「物种特质」（100 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/30" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/30" setTo="hide">收起「物种特质」（100 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/30" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/物种特质]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/31" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/31" setTo="show">展开「AI 性格」（39 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/31" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/31" setTo="hide">收起「AI 性格」（39 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/31" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/AI 性格]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/32" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/32" setTo="show">展开「谍报行动」（26 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/32" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/32" setTo="hide">收起「谍报行动」（26 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/32" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/谍报行动]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/33" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/33" setTo="show">展开「贸易政策」（4 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/33" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/33" setTo="hide">收起「贸易政策」（4 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/33" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/贸易政策]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/34" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/34" setTo="show">展开「政策」（18 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/34" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/34" setTo="hide">收起「政策」（18 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/34" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/政策]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/35" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/35" setTo="show">展开「法令」（44 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/35" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/35" setTo="hide">收起「法令」（44 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/35" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/法令]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/36" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/36" setTo="show">展开「内阁席位」（13 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/36" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/36" setTo="hide">收起「内阁席位」（13 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/36" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/内阁席位]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/37" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/37" setTo="show">展开「内阁议程」（48 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/37" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/37" setTo="hide">收起「内阁议程」（48 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/37" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/内阁议程]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/38" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/38" setTo="show">展开「星海共同体议案」（12 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/38" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/38" setTo="hide">收起「星海共同体议案」（12 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/38" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/星海共同体议案]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/39" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/39" setTo="show">展开「传统条目」（34 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/39" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/39" setTo="hide">收起「传统条目」（34 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/39" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/传统条目]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/40" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/40" setTo="show">展开「区划特化」（8 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/40" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/40" setTo="hide">收起「区划特化」（8 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/40" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/区划特化]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/41" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/41" setTo="show">展开「区划」（20 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/41" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/41" setTo="hide">收起「区划」（20 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/41" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/区划]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/42" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/42" setTo="show">展开「殖民地专精」（3 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/42" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/42" setTo="hide">收起「殖民地专精」（3 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/42" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/殖民地专精]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/43" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/43" setTo="show">展开「岗位职业」（61 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/43" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/43" setTo="hide">收起「岗位职业」（61 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/43" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/岗位职业]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/44" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/44" setTo="show">展开「星球决议」（33 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/44" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/44" setTo="hide">收起「星球决议」（33 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/44" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/星球决议]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/45" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/45" setTo="show">展开「巨型结构阶段」（30 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/45" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/45" setTo="hide">收起「巨型结构阶段」（30 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/45" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/巨型结构阶段]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/46" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/46" setTo="show">展开「星基模块」（13 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/46" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/46" setTo="hide">收起「星基模块」（13 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/46" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/星基模块]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/47" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/47" setTo="show">展开「星基建筑」（9 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/47" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/47" setTo="hide">收起「星基建筑」（9 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/47" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/星基建筑]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/48" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/48" setTo="show">展开「政府类型」（16 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/48" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/48" setTo="hide">收起「政府类型」（16 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/48" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/政府类型]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/49" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/49" setTo="show">展开「物种大类」（2 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/49" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/49" setTo="hide">收起「物种大类」（2 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/49" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/物种大类]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/50" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/50" setTo="show">展开「联邦法律」（7 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/50" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/50" setTo="hide">收起「联邦法律」（7 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/50" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/联邦法律]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/51" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/51" setTo="show">展开「派系」（13 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/51" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/51" setTo="hide">收起「派系」（13 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/51" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/派系]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/52" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/52" setTo="show">展开「局势」（34 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/52" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/52" setTo="hide">收起「局势」（34 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/52" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/局势]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/53" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/53" setTo="show">展开「星界行动」（1 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/53" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/53" setTo="hide">收起「星界行动」（1 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/53" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/星界行动]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/54" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/54" setTo="show">展开「文物行动」（11 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/54" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/54" setTo="hide">收起「文物行动」（11 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/54" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/文物行动]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/55" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/55" setTo="show">展开「博物标本」（19 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/55" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/55" setTo="hide">收起「博物标本」（19 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/55" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/博物标本]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/56" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/56" setTo="show">展开「行星地貌」（18 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/56" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/56" setTo="hide">收起「行星地貌」（18 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/56" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/行星地貌]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/57" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/57" setTo="show">展开「陆军」（63 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/57" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/57" setTo="hide">收起「陆军」（63 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/57" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/陆军]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/58" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/58" setTo="show">展开「轨道轰炸姿态」（12 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/58" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/58" setTo="hide">收起「轨道轰炸姿态」（12 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/58" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/轨道轰炸姿态]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/59" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/59" setTo="show">展开「宣战理由」（4 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/59" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/59" setTo="hide">收起「宣战理由」（4 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/59" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/宣战理由]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/60" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/60" setTo="show">展开「战争目标」（5 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/60" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/60" setTo="hide">收起「战争目标」（5 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/60" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/战争目标]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/61" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/61" setTo="show">展开「线人资产」（1 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/61" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/61" setTo="hide">收起「线人资产」（1 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/61" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/线人资产]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/62" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/62" setTo="show">展开「异常现象」（7 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/62" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/62" setTo="hide">收起「异常现象」（7 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/62" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/异常现象]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/63" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/63" setTo="show">展开「考古遗址」（34 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/63" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/63" setTo="hide">收起「考古遗址」（34 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/63" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/考古遗址]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/64" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/64" setTo="show">展开「星界裂隙」（8 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/64" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/64" setTo="hide">收起「星界裂隙」（8 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/64" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/星界裂隙]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/65" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/65" setTo="show">展开「游牧合同」（3 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/65" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/65" setTo="hide">收起「游牧合同」（3 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/65" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/游牧合同]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/66" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/66" setTo="show">展开「游牧任务」（3 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/66" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/66" setTo="hide">收起「游牧任务」（3 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/66" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/游牧任务]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/67" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/67" setTo="show">展开「共同体议案类」（5 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/67" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/67" setTo="hide">收起「共同体议案类」（5 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/67" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/共同体议案类]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+<div class="stellaris-expand-bar">
+<$reveal state="$:/temp/stellaris/glossary-cat/68" type="nomatch" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/68" setTo="show">展开「扩展专有名词」（8 项）</$button>
+</$reveal>
+<$reveal state="$:/temp/stellaris/glossary-cat/68" type="match" text="show">
+<$button set="$:/temp/stellaris/glossary-cat/68" setTo="hide">收起「扩展专有名词」（8 项）</$button>
+</$reveal>
+</div>
+<$reveal state="$:/temp/stellaris/glossary-cat/68" type="match" text="show">
+<div class="stellaris-entity-drawer-body">
+<$list filter="[tag[词条/扩展专有名词]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$reveal>
+
+{{||群星知识库/页脚反向链接}}

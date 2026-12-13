@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 星球建筑 / 传统条目 / 星基建筑
+entity-category: 星球建筑
+entity-en: Psi Corps
+entity-ids: tr_psionics_psi_corps, tr_psionics_shroud_psi_corps, building_psi_corps, arkship_psi_corps
+entity-summary: 帝国的各路精英灵能个体被征召到此军团中发挥各自的专长。 灵能军团是你的朋友。相信我们。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
+title: 灵能军团
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+* [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]

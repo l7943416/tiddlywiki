@@ -1,0 +1,19 @@
+created: 20261213020258000
+entity-all-categories: 天灾与星神兽 / 物种特质
+entity-category: 天灾与星神兽
+entity-en: Enigmatic Fortress
+entity-ids: trait_robot_enigmatic_fortress, trait_cyborg_enigmatic_fortress, guardian_fortress
+entity-summary: 星神兽解谜堡垒，完成后可解锁暗物质级别解码器/编码器组件。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/天灾与星神兽 Stellaris v4.6.1 agent-inbox
+title: 神秘堡垒
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+* [[06.4 · 全 9 大先驱者、视界信号、L-星团与重大事件链]]

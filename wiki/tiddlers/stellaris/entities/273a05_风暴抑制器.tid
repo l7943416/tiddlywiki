@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 星球建筑
+entity-en: Storm Nullifier
+entity-ids: building_advanced_storm_resistant_production
+entity-summary: 在风暴救援中心部署天气控制系统后，宇宙风暴的负面影响大为减轻。此外，救援队伍能更高效地部署，行星贸易也几乎不再受当地天气条件的影响。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
+title: 风暴抑制器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.4 · 工程学科技全图鉴（全 199 项）与优先级评析]]

@@ -1,0 +1,22 @@
+created: 20261213020258000
+entity-all-categories: 科技 / 巨型结构阶段
+entity-category: 科技
+entity-en: Dyson Swarm
+entity-ids: tech_dyson_swarm, dyson_swarm_3
+entity-summary: 物理学 · 计算技术 · Tier 2
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
+title: 戴森云
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.2 · 物理学科技全图鉴（全 167 项）与优先级评析]]
+* [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]
+* [[09.7 · 全 70 项行星自然修正效果全表]]

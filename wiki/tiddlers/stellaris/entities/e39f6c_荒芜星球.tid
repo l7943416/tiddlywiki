@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Barren World
+entity-ids: pc_barren, pc_barren_cold
+entity-summary: 荒芜的岩石星球，几乎不存在大气层。表面布满了陨石坑，完全没有生命存在。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: 荒芜星球
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

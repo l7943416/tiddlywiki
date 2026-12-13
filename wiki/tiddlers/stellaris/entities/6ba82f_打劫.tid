@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-category: 轨道轰炸姿态
+entity-en: Plundering
+entity-ids: plundering
+entity-summary: 打劫轨道轰炸方式会用特殊的劫掠艇攻击敌方基础设施，掠夺资源。 —对陆军造成非常轻微伤害 —对行星造成中等伤害 —在70%荒废度状态下：每月有几率窃取该星球所产出资源的40%。星球上每多一支陆军都会相应降低此几率。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/轨道轰炸姿态 Stellaris v4.6.1 agent-inbox
+title: 打劫
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]
+* [[12.2 · 全 70 陆军模板与 13 轨道轰炸姿态原始数值表]]

@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件
+entity-category: 武器与舰载机
+entity-ids: BIO_SWARMER_MISSILE_2, TORPEDO_BIO_SWARMER_MISSILE_2, MEDIUM_BIO_SWARMER_MISSILE_2
+entity-summary: 新的微型化技术将使得我们可以在蜂群导弹上安装更加强力的弹头，并提高飞行能力。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 生物旋风导弹
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]

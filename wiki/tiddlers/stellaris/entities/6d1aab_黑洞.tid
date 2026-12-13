@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-category: 行星类别
+entity-en: Black Hole
+entity-ids: pc_black_hole
+entity-summary: 黑洞通常是由非常大质量的恒星在其寿命周期结束时坍塌而形成的，黑洞具有极强的重力场，能够阻止一切事物——包括光——逃逸出其视界边界。黑洞发出的引力波会干扰超光速引擎的工作，使战舰难以紧急脱离战斗。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/行星类别 Stellaris v4.6.1 agent-inbox
+title: 黑洞
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[09.6 · 全 38 类恒星系与环境战局修正表]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

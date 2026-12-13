@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-all-categories: 甲盾与辅件 / 武器与组件
+entity-category: 甲盾与辅件
+entity-ids: ANTIMATTER_REACTOR, CORVETTE_ANTIMATTER_REACTOR, DESTROYER_ANTIMATTER_REACTOR, CRUISER_ANTIMATTER_REACTOR, BATTLESHIP_ANTIMATTER_REACTOR, TITAN_ANTIMATTER_REACTOR
+entity-summary: 通过利用正反物质结合产生的能源，我们生成舰船能源的效率将会远超核聚变。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
+title: 反物质反应堆
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]

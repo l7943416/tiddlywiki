@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 国民理念 / AI 性格 / 政府类型
+entity-category: 国民理念
+entity-en: Ravenous Hive
+entity-ids: gov_devouring_swarm, civic_hive_devouring_swarm, devouring_swarm
+entity-summary: 噬杀蜂群只懂得为了自我繁殖而进食，并且把所有其他生物都当做食物捕杀。它们不接受任何形式的外交。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
+title: 噬杀蜂群
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+* [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+* [[12.3 · 全 52 套 AI 性格底层参数矩阵]]

@@ -1,6 +1,6 @@
 caption: 11.4 · 舰船区段槽位全表
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md
 stellaris-anchor: 11_sections
 stellaris-kind: chapter
@@ -43,11 +43,11 @@ type: text/markdown
 | 雷击框架（COSMO_CRISIS_BATTLECRUISER_2H1X4G4M） | cosmo_crisis_battlecruiser / mid | X×2 H×2 M×8 | 大8 中0 小0 辅3 | alloys:1200 |
 | 炮击框架（COSMO_CRISIS_DESTROYER_1L4S4P） | cosmo_crisis_destroyer / mid | L×2 S×4 P×4 | 大0 中6 小0 辅2 | alloys:600 |
 | 雷击框架（COSMO_CRISIS_DESTROYER_2G4S4P） | cosmo_crisis_destroyer / mid | M×3 S×4 P×4 | 大0 中6 小0 辅2 | alloys:600 |
-| 远古孵后（COSMO_CRISIS_HARBINGER_SECTION） | cosmo_crisis_harbinger / mid | H×6 | 大6 中0 小0 辅3 | food:800 mult:5 |
-| 远古颚蚁（COSMO_CRISIS_MAULER_SECTION） | cosmo_crisis_mauler / mid | S×2 P×2 | 大0 中0 小8 辅2 | food:160 mult:5 |
-| 远古刺蜂（COSMO_CRISIS_STINGER_SECTION） | cosmo_crisis_stinger / mid | T×2 X×4 L×4 | 大12 中0 小0 辅3 | food:1440 mult:5 |
-| 悖论泰坦舰（COSMO_CRISIS_TITAN_1T8L4M4H） | cosmo_crisis_titan / mid | T×2 H×4 L×8 M×4 | 大20 中0 小0 辅4 | alloys:8000 |
-| 远古织蛛（COSMO_CRISIS_WEAVER_SECTION） | cosmo_crisis_weaver / mid | M×6 P×6 | 大0 中4 小2 辅3 | food:320 mult:5 |
+| [远古孵后](<#远古孵后>)（COSMO_CRISIS_HARBINGER_SECTION） | cosmo_crisis_harbinger / mid | H×6 | 大6 中0 小0 辅3 | food:800 mult:5 |
+| [远古颚蚁](<#远古颚蚁>)（COSMO_CRISIS_MAULER_SECTION） | cosmo_crisis_mauler / mid | S×2 P×2 | 大0 中0 小8 辅2 | food:160 mult:5 |
+| [远古刺蜂](<#远古刺蜂>)（COSMO_CRISIS_STINGER_SECTION） | cosmo_crisis_stinger / mid | T×2 X×4 L×4 | 大12 中0 小0 辅3 | food:1440 mult:5 |
+| [悖论泰坦舰](<#悖论泰坦舰>)（COSMO_CRISIS_TITAN_1T8L4M4H） | cosmo_crisis_titan / mid | T×2 H×4 L×8 M×4 | 大20 中0 小0 辅4 | alloys:8000 |
+| [远古织蛛](<#远古织蛛>)（COSMO_CRISIS_WEAVER_SECTION） | cosmo_crisis_weaver / mid | M×6 P×6 | 大0 中4 小2 辅3 | food:320 mult:5 |
 | 巨炮舰艏（CRUISER_BOW_L1） | cruiser / bow | L×1 | 大0 中4 小0 辅0 | alloys:240 |
 | 鱼雷舰艏（CRUISER_BOW_M1S2） | cruiser / bow | M×1 S×2 | 大0 中4 小0 辅0 | alloys:240 |
 | 齐射舰艏（CRUISER_BOW_M2） | cruiser / bow | M×2 | 大0 中4 小0 辅0 | alloys:240 |
@@ -95,9 +95,9 @@ type: text/markdown
 | 成熟体（线列）（HARBINGER_STAGE_2_picket） | harbinger_stage_2 / mid | H×3 P×6 | 大4 中2 小0 辅2 | food:400 mult:3.5 |
 | 完全体（炮击）（HARBINGER_STAGE_3_artillery） | harbinger_stage_3 / mid | H×4 | 大6 中0 小0 辅3 | food:800 mult:3.5 |
 | 完全体（线列）（HARBINGER_STAGE_3_picket） | harbinger_stage_3 / mid | H×4 P×8 | 大6 中0 小0 辅3 | food:800 mult:3.5 |
-| 主宰（CORE_JUGGERNAUT_SECTION） | juggernaut / core | X×2 H×6 M×5 | 大21 中0 小0 辅4 | alloys:10000 |
+| [主宰](<#主宰>)（CORE_JUGGERNAUT_SECTION） | juggernaut / core | X×2 H×6 M×5 | 大21 中0 小0 辅4 | alloys:10000 |
 | large_fallen_harbinger_section | large_fallen_harbinger / mid | H×6 | 大6 中0 小0 辅3 | food:800 mult:3.5 |
-| 远古颚蚁（large_fallen_mauler） | large_fallen_mauler / mid | S×4 | 大0 中0 小8 辅2 | food:160 mult:3.5 |
+| [远古颚蚁](<#远古颚蚁>)（large_fallen_mauler） | large_fallen_mauler / mid | S×4 | 大0 中0 小8 辅2 | food:160 mult:3.5 |
 | large_fallen_stinger_section | large_fallen_stinger / mid | T×2 X×4 L×4 | 大12 中0 小0 辅3 | food:1440 mult:3.5 |
 | large_fallen_weaver_section | large_fallen_weaver / mid | M×6 P×6 | 大0 中4 小2 辅3 | food:320 mult:3.5 |
 | 成长体（哨戒）（MAULER_STAGE_1_picket） | mauler_stage_1 / mid | P×1 | 大0 中0 小2 辅1 | food:40 mult:3.5 |

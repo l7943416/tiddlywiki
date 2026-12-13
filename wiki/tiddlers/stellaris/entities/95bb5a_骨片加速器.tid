@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Shard Accelerator
+entity-ids: SHARD_ACCELERATOR, BIO_MASS_DRIVER_1, SHARD_ACCELERATOR_SMALL, SHARD_ACCELERATOR_MEDIUM, SHARD_ACCELERATOR_LARGE, SHARD_ACCELERATOR_EXTRA_LARGE
+entity-summary: 骨片加速器将静电势武器化，以极快的速度发射磁化的骨头碎片。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 骨片加速器
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

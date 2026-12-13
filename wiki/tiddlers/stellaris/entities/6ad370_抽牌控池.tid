@@ -1,0 +1,17 @@
+created: 20261213020258000
+entity-category: 核心机制术语
+entity-en: Tech Pool Pruning
+entity-ids: tech_pool
+entity-summary: 通过规避冗余前置、利用帝国焦点与精准凑齐 6 项低阶科技，加速抽出战列舰/巨型工程等核心卡。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
+title: 抽牌控池
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[13.7 · 科技运营经验：抽牌控池、每阶凑 6 与核心破局节点]]

@@ -1,6 +1,6 @@
 caption: 01.2 · 政体思潮与意志之力
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 01_核心机制_起源政体伦理思潮.md
 stellaris-anchor: 01_gov_ethic
 stellaris-kind: chapter
@@ -30,10 +30,10 @@ type: text/markdown
 
 | 评估维度 | 权重 | 核心判据 |
 | --- | --- | --- |
-| 前期节奏 | `25%` | 开局选举/派系/凝聚力/科研起速与第 1 信条槽（如《开源思想》）启动速度 |
+| 前期节奏 | `25%` | 开局选举/派系/凝聚力/科研起速与第 1 信条槽（如《[开源思想](<#开源思想>)》）启动速度 |
 | 后期上限与成长 | `25%` | 规模乘区（如 `−93%/−95%`）、自由岗位效率或绝对思潮/高政的终局极限 |
-| 协同广度 | `20%` | 与起源、国策（《劳工合作社》《自我之道》《饮熵者》）、游牧及天灾路径的兼容性 |
-| 机会成本与限制 | `15%` | 思潮锁、禁用《意志之力》、高额犯罪/维护惩罚或剔除副思潮导致国策失效的风险 |
+| 协同广度 | `20%` | 与起源、国策（《[劳工合作社](<#劳工合作社>)》《[自我之道](<#自我之道>)》《[饮熵者](<#饮熵者>)》）、游牧及天灾路径的兼容性 |
+| 机会成本与限制 | `15%` | 思潮锁、禁用《[意志之力](<#意志之力>)》、高额犯罪/维护惩罚或剔除副思潮导致国策失效的风险 |
 | 稳定性与容错 | `15%` | 对负动量、守护者争夺、内阁空窗及 `4.6.1` 脚本缺陷的容错空间 |
 
 - **S 级（`≥ 4.40`）**：版本核心定义者；**A 级（`3.70–4.39`）**：流派骨干强权；**B 级（`2.90–3.69`）**：稳健可用或窄赛道专精；**C 级（`2.10–2.89`）**：含明显负面惩罚或收益偏弱；**D 级（`< 2.10`）**：严重陷阱或全 DLC 不可达低优先级填充池。
@@ -42,12 +42,12 @@ type: text/markdown
 
 | 涉及机制 | `4.6.0` 旧规对照 | `4.6.1` 现行正式版 / `4.6.2 前瞻预览` |
 | --- | --- | --- |
-| 《意志之力》威权限制 | `ap_force_of_will` 硬性禁用威权、军国、排外 | `4.6.1` 维持禁用；`4.6.2 前瞻预览` 拟向 **威权主义** 开放选择 `ap_force_of_will` |
-| 商业协定贸易滚雪球 | 开源思想 解锁《知识交流》后，双方商业协定可触发失控膨胀 | **`4.6.1` 正式版已修复**商业协定收入失控上升漏洞 |
+| 《[意志之力](<#意志之力>)》威权限制 | `ap_force_of_will` 硬性禁用威权、军国、排外 | `4.6.1` 维持禁用；`4.6.2 前瞻预览` 拟向 **威权主义** 开放选择 `ap_force_of_will` |
+| 商业协定贸易滚雪球 | 开源思想 解锁《[知识交流](<#知识交流>)》后，双方商业协定可触发失控膨胀 | **`4.6.1` 正式版已修复**商业协定收入失控上升漏洞 |
 | 格式塔意识形态政策 | 格式塔即使高强度亦难以触发部分意识形态政策 | **`4.6.1` 正式版已实装**格式塔在 `75%`（`750` 点）意识形态强度时解锁意识形态政策 |
-| 《星海殿堂》生物舰造价 | 仅写 `alloys = 2500`，无生物船食物替代 | **`4.6.1` 正式版已实装**生物船《星海殿堂》合金减半（`1250`）+ 按 `1.75` 倍率折算食物成本 |
+| 《[星海殿堂](<#星海殿堂>)》生物舰造价 | 仅写 `alloys = 2500`，无生物船食物替代 | **`4.6.1` 正式版已实装**生物船《[星海殿堂](<#星海殿堂>)》合金减半（`1250`）+ 按 `1.75` 倍率折算食物成本 |
 | 纯粹思潮锁国策漏洞 | 拥抱非对应纯粹思潮剔除副思潮后，`civic_void_reavers`/`civic_pyrolatry` 永久失效且不可卸 | `4.6.1` 仍未自动移除；`4.6.2 前瞻预览` 拟在拥抱绝对思潮时自动移除不合法国策 |
-| 平等国策跨政体 | `civic_worker_coop` 限巨企+极端平等，转绝对平等强制变民主制 | `4.6.1` 维持原锁；`4.6.2 前瞻预览` 拟新增《拓展辩证法》（4.6.2 前瞻未实装）信条开放任意非格式塔政体 |
+| 平等国策跨政体 | `civic_worker_coop` 限巨企+极端平等，转绝对平等强制变民主制 | `4.6.1` 维持原锁；`4.6.2 前瞻预览` 拟新增《[拓展辩证法](<#拓展辩证法>)》（4.6.2 前瞻未实装）信条开放任意非格式塔政体 |
 
 ---
 
@@ -57,23 +57,23 @@ type: text/markdown
 
 | 脚本 ID / 中文名 | 选举与制度规则 | 帝国修正与统治者内阁位 | 评级与行号 |
 | --- | --- | --- | --- |
-| `auth_democratic`《民主制》 | 可游玩；每 `10` 年 `民主制` 选举，用 `uses_mandates = yes` | `faction_approval +10%`、`country_leader_pool_size +1`，选新领袖重置改制与政策冷却；`councilor_ruler_democratic` 每级派系产出 `+2%`、基金 `+5` | **A** |
-| `auth_oligarchic`《寡头制》 | 可游玩；每 `20` 年 `寡头制` 选举（最多 `4` 候选），用 `has_agendas = yes` | `councilor_skill_add +2`；`councilor_ruler_oligarchic` 每级内阁经验 `+5%`、基金 `+5` | **A** |
-| `auth_dictatorial`《独裁制》 | 可游玩；终身 `寡头制` 选举，用 `has_agendas = yes` | 统治者经验 `+25%`、领袖池 `−1`；`councilor_ruler_dictatorial` 每级舒适度需求 `−2%`、基金 `+10` | **B** |
-| `auth_imperial`《帝制》 | 可游玩；世袭 `has_heir = yes`，用 `has_agendas = yes` | 领袖池 `−1`；**首都星系内殖民地全岗位产出 `+10%`**（转任何飞升进阶帝制后均失去该 `+10%`）；`councilor_ruler_imperial` 每级投射影响 `+0.25`、基金 `+5` | **A** |
-| `auth_corporate`《企业政府》 | 可游玩（`Megacorp`）；`20` 年选举；`4.6` **解禁极端威权与极端平等**，仅禁格式塔及绝对威权/平等 | 岗位贸易 `+10%`、游牧合同价值 `+10%`、殖民地规模 `+50%`、特使 `+1`；`councilor_ruler_corporate` 每级分部价值 `+2%`、基金 `+5` | **S** |
-| `auth_hive_mind`《蜂巢思维》 | 可游玩格式塔；无选举/派系，`can_reform = no` | 物流增长 `+25%`、帝国规模效应 `−25%`；`councilor_ruler_hive_mind` 每级凝聚力 `+2%`、基金 `+5` | **S** |
-| `auth_machine_intelligence`《机械智能》 | 可游玩格式塔；不朽节点，`can_reform = no` | 开局城市区 `+1`、殖民发育 `+25%`、组装 `+1`、采集站 `+10%`；`councilor_ruler_machine_intelligence` 每级人口规模 `−1%`、无幸福舒适度 `+500`、基金 `+5` | **S** |
-| `auth_ancient_machine_intelligence`《远古机械智能》 | **不可游玩**（`potential = { country_type = { value = ai_empire } }`） | 无国家修正，专供远古监护者等特殊 AI 帝国使用 | **非玩家** |
+| `auth_democratic`《[民主制](<#民主制>)》 | 可游玩；每 `10` 年 `民主制` 选举，用 `uses_mandates = yes` | `faction_approval +10%`、`country_leader_pool_size +1`，选新领袖重置改制与政策冷却；`councilor_ruler_democratic` 每级派系产出 `+2%`、基金 `+5` | **A** |
+| `auth_oligarchic`《[寡头制](<#寡头制>)》 | 可游玩；每 `20` 年 `寡头制` 选举（最多 `4` 候选），用 `has_agendas = yes` | `councilor_skill_add +2`；`councilor_ruler_oligarchic` 每级内阁经验 `+5%`、基金 `+5` | **A** |
+| `auth_dictatorial`《[独裁制](<#独裁制>)》 | 可游玩；终身 `寡头制` 选举，用 `has_agendas = yes` | 统治者经验 `+25%`、领袖池 `−1`；`councilor_ruler_dictatorial` 每级舒适度需求 `−2%`、基金 `+10` | **B** |
+| `auth_imperial`《[帝制](<#帝制>)》 | 可游玩；世袭 `has_heir = yes`，用 `has_agendas = yes` | 领袖池 `−1`；**首都星系内殖民地全岗位产出 `+10%`**（转任何飞升进阶帝制后均失去该 `+10%`）；`councilor_ruler_imperial` 每级投射影响 `+0.25`、基金 `+5` | **A** |
+| `auth_corporate`《[企业政府](<#企业政府>)》 | 可游玩（`Megacorp`）；`20` 年选举；`4.6` **解禁极端威权与极端平等**，仅禁格式塔及绝对威权/平等 | 岗位贸易 `+10%`、游牧合同价值 `+10%`、殖民地规模 `+50%`、特使 `+1`；`councilor_ruler_corporate` 每级分部价值 `+2%`、基金 `+5` | **S** |
+| `auth_hive_mind`《[蜂巢思维](<#蜂巢思维>)》 | 可游玩格式塔；无选举/派系，`can_reform = no` | 物流增长 `+25%`、帝国规模效应 `−25%`；`councilor_ruler_hive_mind` 每级凝聚力 `+2%`、基金 `+5` | **S** |
+| `auth_machine_intelligence`《[机械智能](<#机械智能>)》 | 可游玩格式塔；不朽节点，`can_reform = no` | 开局城市区 `+1`、殖民发育 `+25%`、组装 `+1`、采集站 `+10%`；`councilor_ruler_machine_intelligence` 每级人口规模 `−1%`、无幸福舒适度 `+500`、基金 `+5` | **S** |
+| `auth_ancient_machine_intelligence`《[远古机械智能](<#远古机械智能>)》 | **不可游玩**（`potential = { country_type = { value = ai_empire } }`） | 无国家修正，专供远古监护者等特殊 AI 帝国使用 | **非玩家** |
 
 #### 2.2 `is_nomadic` 游牧体制机制（S 级高微操模式，非第 9 政体）
 
-1. **并非独立政体**： 仅有上述 `8` 项政体，不存在 `auth_nomadic`。游牧是由 4 个游牧起源赋予的帝国标记 `is_nomadic = yes`，可自由叠加于上述 `7` 种可游玩政体之上（其中《可汗后裔》限寡头/独裁/帝制）。
+1. **并非独立政体**： 仅有上述 `8` 项政体，不存在 `auth_nomadic`。游牧是由 4 个游牧起源赋予的帝国标记 `is_nomadic = yes`，可自由叠加于上述 `7` 种可游玩政体之上（其中《[可汗后裔](<#可汗后裔>)》限寡头/独裁/帝制）。
 2. **跨政体叠加效果**：
    - 全部 `7` 种可游玩统治者内阁位（及 `councilor_ruler_imperial_cyber/synth/transcendent`）在 `is_nomadic = yes` 时额外赋予每级 `commercial_pacts_upkeep_mult −5%` 与 `waystation_pacts_upkeep_mult −5%`。
    - `auth_corporate` 直接持有 `nomadic_contract_value_mult +10%`，且贴脸建分部大幅节约影响力。
-   - **内阁/外交与预算规则**：科研/防御/外交内阁槽位切换为游牧版；《星海殿堂》禁建常规巨构版，改在方舟安装半价凝聚力的 `arkship_galactic_hall` 模块；节约预算 `situation_nomad_economy_stringent_budget` 在 `4.6` 附带 **`−50%` 专家与复杂子个体[劳动力](<#10 · 底层演算法与全数值公式手册>)效率**。
-   - **特殊兼容分支**：《荒野》专属替换政体 `auth_mutualistic_intelligence`（《共生智能》，`wilderness_l_simp_chinese.yml:70`，：`empire_size_penalty_mult −25%`、`empire_size_districts_mult +200%`、`empire_size_colonies_mult +100%`、`diplo_weight_economy_mult +100%`）因荒野起源禁游牧仅限定居；《演化猎手》蜂巢高政 `auth_bio_hive_mind_evopred` 则专门拆分 `is_nomadic = no/yes` 双分支。
+   - **内阁/外交与预算规则**：科研/防御/外交内阁槽位切换为游牧版；《[星海殿堂](<#星海殿堂>)》禁建常规巨构版，改在方舟安装半价凝聚力的 `arkship_galactic_hall` 模块；节约预算 `situation_nomad_economy_stringent_budget` 在 `4.6` 附带 **`−50%` 专家与复杂子个体劳动力效率**。
+   - **特殊兼容分支**：《[荒野](<#荒野>)》专属替换政体 `auth_mutualistic_intelligence`（《共生智能》，`wilderness_l_simp_chinese.yml:70`，：`empire_size_penalty_mult −25%`、`empire_size_districts_mult +200%`、`empire_size_colonies_mult +100%`、`diplo_weight_economy_mult +100%`）因荒野起源禁游牧仅限定居；《[演化猎手](<#演化猎手>)》蜂巢高政 `auth_bio_hive_mind_evopred` 则专门拆分 `is_nomadic = no/yes` 双分支。
 
 #### 2.3 全 70 项进阶飞升政府（S–D 梯队与完整参数）
 
@@ -83,8 +83,8 @@ type: text/markdown
 
 | 中文名与政府 ID | 前置与切换政体 | 核心正负修正与专属机制 | 评级 |
 | --- | --- | --- | --- |
-| 并行民主制（gov_cyber_democracy_individualist） | `:25-37`；民主+个体义体 → `auth_cyber_democratic_individualist` | 义体幸福 `+20%`、非义体 `−15%`、人口规模 `−10%`、领袖招募 `−25%`、派系 `+20%`、专家 `+10%`；选举重置改革冷却 | **B** |
-| 互联民主制（gov_cyber_democracy_collectivist） | `:40-52`；民主+集体义体 → `auth_cyber_democratic_collectivist` | 义体免幸福度并入互联派系、非义体幸福 `−15%`、人口规模 `−10%`、领袖招募费用 `−25%`、劳工 `+15%`、稳定 `+10` | **B** |
+| [并行民主制](<#并行民主制>)（gov_cyber_democracy_individualist） | `:25-37`；民主+个体义体 → `auth_cyber_democratic_individualist` | 义体幸福 `+20%`、非义体 `−15%`、人口规模 `−10%`、领袖招募 `−25%`、派系 `+20%`、专家 `+10%`；选举重置改革冷却 | **B** |
+| [互联民主制](<#互联民主制>)（gov_cyber_democracy_collectivist） | `:40-52`；民主+集体义体 → `auth_cyber_democratic_collectivist` | 义体免幸福度并入互联派系、非义体幸福 `−15%`、人口规模 `−10%`、领袖招募费用 `−25%`、劳工 `+15%`、稳定 `+10` | **B** |
 | 超频寡头制（gov_cyber_oligarchy_individualist） | `:55-67`；寡头+个体义体 → `auth_cyber_oligarchic_individualist` | 稳定 `+6`、统治者幸福 `+25%`、专家 `+10%`、**专家幸福 `−10%`、劳工产出 `−15%`**；首府每专家加统治者 `+1%` | **C** |
 | 眠工寡头制（gov_cyber_oligarchy_collectivist） | `:70-82`；寡头+集体义体 → `auth_cyber_oligarchic_collectivist` | 专家产出 `+10%`、**劳工产出 `−15%`**；解锁派系压榨与诏令 `stately_acclaim` | **C** |
 | 网监独裁制（gov_cyber_dictatorial_individualist） | `:85-97`；独裁+个体义体 → `auth_cyber_dictatorial_individualist` | 执政思潮吸引 `+100%`、诏令维护 `−25%`、**义体工作力 `+15%`**、执法者产团结度与稳定各 `+1` | **S** |
@@ -93,20 +93,20 @@ type: text/markdown
 | 帝国网络（gov_cyber_imperial_collectivist） | `:135-152`；帝制+集体义体 → `auth_cyber_imperial_collectivist` | 同用 `councilor_ruler_imperial_cyber`；非核心幸福 `−10%`（开 `neurocasted_spectacles` 逆转为 `+10%`） | **B** |
 | 神经商贸企业（gov_cyber_corporate_individualist） | `:155-167`；企业+个体义体 → `auth_cyber_corporate_individualist` | 国家贸易 `+10%`、犯罪 `+20`、生活标准贸易 `+1`、义体幸福 `+10%` | **A** |
 | 改良企业（gov_cyber_corporate_collectivist） | `:170-182`；企业+集体义体 → `auth_cyber_corporate_collectivist` | 国家贸易 `+10%`、犯罪 `+20`、内阁议程速度 `+25%` | **A** |
-| 意志型蜂巢（gov_cyber_hive_volitional） | `:185-199`；蜂巢+意志义体 → `auth_cyber_hive_volitional` | 人口增长 `+15%`、领袖上限 `+1`、科研备选 `+1`、**反常度 `+50%`**、领袖维护 `+5%` | **B** |
+| [意志型蜂巢](<#意志型蜂巢>)（gov_cyber_hive_volitional） | `:185-199`；蜂巢+意志义体 → `auth_cyber_hive_volitional` | 人口增长 `+15%`、领袖上限 `+1`、科研备选 `+1`、**反常度 `+50%`**、领袖维护 `+5%` | **B** |
 | 一体化蜂巢（gov_cyber_hive_integrated） | `:202-216`；蜂巢+一体义体 → `auth_cyber_hive_integrated` | 人口增长 `+15%`、**帝国规模惩罚 `−33%`**（替换原 `−25%`）、领袖维护 `+5%`、维护子个体 `+2` 舒适度 | **S** |
 | 义体主权国（gov_cyber_creed_monarchy） | `:222-240`；教团+帝制+唯心 → `auth_cyber_creed_imperial` | 唯心思潮吸引 `+20%`、义体幸福 `+20%`、非义体 `−20%`、统治者技能 `+3`、研究速度 `+5%`、劳工产出 `+10%` | **A** |
 | 神圣技术官僚国（gov_cyber_creed_dictatorship） | `:243-256`；教团+独裁+唯心 → `auth_cyber_creed_dictatorial` | 唯心思潮吸引 `+20%`、义体幸福 `+10%`、派系 `+10%`、研究速度 `+10%`、执法者产 `+3` 工程研究 | **A** |
 | 科技显圣主教团（gov_cyber_creed_oligarchy） | `:259-272`；教团+寡头+唯心 → `auth_cyber_creed_oligarchic` | 唯心思潮吸引 `+20%`、义体幸福 `+15%`、派系 `+10%`、专家产出 `+10%`、稳定 `+3` | **A** |
 | 超然共和国（gov_cyber_creed_democracy） | `:275-288`；教团+民主+唯心 → `auth_cyber_creed_democratic` | 唯心思潮吸引 `+20%`、义体幸福 `+15%`、非义体 `−15%`、派系 `+15%`、领袖维护 `−25%` | **B** |
-| 神圣强化体帝国（gov_cyber_creed_divine_empire） | `:291-315`；教团+帝制+《帝国信仰》 → `auth_cyber_creed_imperial` | 共享 `auth_cyber_creed_imperial` 修正（含唯心思潮吸引 `+20%`），统治者称号“神皇” | **B** |
-| 强化体教会商团（gov_cyber_creed_megachurch） | `:318-350`；教团+企业福音/企业圣职 → `auth_cyber_creed_corporate` | 唯心思潮吸引 `+20%`、义体幸福 `+15%`、非义体 `−15%`、派系 `+10%`、研究速度 `+5%`（配《义体信条》极强） | **A** |
+| 神圣强化体帝国（gov_cyber_creed_divine_empire） | `:291-315`；教团+帝制+《[帝国信仰](<#帝国信仰>)》 → `auth_cyber_creed_imperial` | 共享 `auth_cyber_creed_imperial` 修正（含唯心思潮吸引 `+20%`），统治者称号“神皇” | **B** |
+| [强化体教会商团](<#强化体教会商团>)（gov_cyber_creed_megachurch） | `:318-350`；教团+企业福音/企业圣职 → `auth_cyber_creed_corporate` | 唯心思潮吸引 `+20%`、义体幸福 `+15%`、非义体 `−15%`、派系 `+10%`、研究速度 `+5%`（配《[义体信条](<#义体信条>)》极强） | **A** |
 | 科技显圣审判庭（gov_cyber_creed_holy_tribunal） | `:353-376`；教团+寡头+崇高圣职 → `auth_cyber_creed_oligarchic` | 共享 `auth_cyber_creed_oligarchic` 修正（含唯心思潮吸引 `+20%`） | **A** |
 | 机械邪教（gov_cyber_creed_subversive_cult） | `:379-403`；教团+企业+犯罪+福音 → `auth_cyber_creed_corporate` | 共享 `auth_cyber_creed_corporate` 修正（含唯心思潮吸引 `+20%`） | **B** |
 | 移识民主制（gov_synth_democracy_physical） | `:409-421`；民主+物理合成 → `auth_synth_democratic_physical` | 诏令基金 `+50%`、思潮吸引 `−25%`、自动迁徙 `+100%`；首府使每区划专家工作力 `+1%`（维护 `+1%`） | **A** |
 | 替身民主制（gov_synth_democracy_virtual） | `:424-436`；民主+虚拟合成 → `auth_synth_democratic_virtual` | 诏令基金 `+50%`、执政思潮吸引 `−25%`、厌战度 `−50%`、舰速 `+15%`、船坞造船速度 `+25%` | **B** |
-| 覆写寡头制（gov_synth_oligarchy_physical） | `:439-451`；寡头+物理合成 → `auth_synth_oligarchic_physical` | 每名执法者使统治者产出 `+10%`；统治者维护 `+15%`、官僚团结度 `+25%`/维护 `−10%` | **B** |
-| 监视寡头制（gov_synth_oligarchy_virtual） | `:454-466`；寡头+虚拟合成 → `auth_synth_oligarchic_virtual` | 每执法者统治者 `+10%`；统治者维护 `+15%`、**诏令花费 `−75%`、维护 `−20%`、区划规模 `−15%`、殖民地规模 `−30%`** | **S** |
+| [覆写寡头制](<#覆写寡头制>)（gov_synth_oligarchy_physical） | `:439-451`；寡头+物理合成 → `auth_synth_oligarchic_physical` | 每名执法者使统治者产出 `+10%`；统治者维护 `+15%`、官僚团结度 `+25%`/维护 `−10%` | **B** |
+| [监视寡头制](<#监视寡头制>)（gov_synth_oligarchy_virtual） | `:454-466`；寡头+虚拟合成 → `auth_synth_oligarchic_virtual` | 每执法者统治者 `+10%`；统治者维护 `+15%`、**诏令花费 `−75%`、维护 `−20%`、区划规模 `−15%`、殖民地规模 `−30%`** | **S** |
 | 独裁流型（gov_synth_dictatorship_physical） | `:469-481`；独裁+物理合成 → `auth_synth_dictatorial_physical` | 统治者技能 `+5`、科研 `−5%`、劳工 `+15%`、建筑/区划花费 `−25%`/维护 `−50%` | **A** |
 | 教导独裁制（gov_synth_dictatorship_virtual） | `:484-496`；独裁+虚拟合成 → `auth_synth_dictatorial_virtual` | 统治者技能 `+5`、执政思潮吸引 `+100%`、思潮转变速度 `+50%`、建筑造价 `−10%`、建筑维护 `−20%`；**惩罚：科研速度 `−5%`、研究员维护 `+5%`** | **C** |
 | 反馈帝制（gov_synth_imperial_physical） | `:499-516`；帝制+物理合成 → `auth_synth_imperial_physical` | 领袖初始 `+2`/经验 `+10%`、劳工 `+10%`、去世领袖产三科研究；`councilor_ruler_imperial_synth` | **B** |
@@ -122,18 +122,18 @@ type: text/markdown
 
 | 中文名与政府 ID | 前置与切换政体 | 核心正负修正与专属机制 | 评级 |
 | --- | --- | --- | --- |
-| 表型自治制（gov_bio_democratic_phenotypical_autonomy） | `:9-23`；民主+纯净 → `auth_bio_democratic_purity` | 随基因纯度：人口幸福 `±2.5%`、领袖维护 `∓2.5%`、领袖经验 `±2.5%` | **A** |
+| [表型自治制](<#表型自治制>)（gov_bio_democratic_phenotypical_autonomy） | `:9-23`；民主+纯净 → `auth_bio_democratic_purity` | 随基因纯度：人口幸福 `±2.5%`、领袖维护 `∓2.5%`、领袖经验 `±2.5%` | **A** |
 | 生物自治领（gov_bio_imperial_biotic_dominion） | `:26-40`；帝制+纯净 → `auth_bio_imperial_purity` | 基因纯度提高君主与继承人等级（`+0.5`/级）；同物种领袖获“帝国血脉” | **A** |
 | 优生阶序制（gov_bio_oligarchic_eugenic_hierarchy） | `:43-62`；寡头+纯净 → `auth_bio_oligarchic_purity` | 按物种基因纯度缩放全岗位效率（`+1.25%`/完美度）与议程速度（`+2.5%`/完美度） | **S** |
 | 器官集团（gov_bio_corporate_organic_syndicate） | `:65-79`；企业+纯净 → `auth_bio_corporate_purity` | 有机领袖贸易维护；每人口群组贸易 `±0.25`；奴隶市场花费 `−33%` | **A** |
 | 核酸司法制（gov_bio_dictatorial_nucleic_judiciary） | `:82-96`；独裁+纯净 → `auth_bio_dictatorial_purity` | 每人口群组社会学 `±0.25`；总督行星犯罪 `∓5.0`/稳定 `±5.0`、星域 `∓2.5`/`±2.5` | **B** |
 | 纯化范式（gov_bio_hive_mind_purity_paradigm） | `:100-114`；蜂巢+纯净 → `auth_bio_hive_purity` | 亚种同化 `+300%`、改基因花费 `−25%`；每人口群组凝聚力 `±0.25` | **A** |
-| 和谐多元制（gov_bio_democratic_cordant_multiplicity） | `:119-133`；民主+克隆 → `auth_bio_democratic_cloning` | 人口规模 `−10%`、派系 `+25%`、备用克隆领袖维护 `−25%` | **A** |
+| [和谐多元制](<#和谐多元制>)（gov_bio_democratic_cordant_multiplicity） | `:119-133`；民主+克隆 → `auth_bio_democratic_cloning` | 人口规模 `−10%`、派系 `+25%`、备用克隆领袖维护 `−25%` | **A** |
 | 复制摄政制（gov_bio_oligarchic_replicating_regency） | `:136-150`；寡头+克隆 → `auth_bio_oligarchic_cloning` | 内阁技能 `+2`、政治家团结度 `+2`；“拥有备用克隆”特质额外强化内阁官员 | **A** |
 | 世袭延续制（gov_bio_imperial_hereditary_continuity） | `:153-172`；帝制+克隆 → `auth_bio_imperial_cloning` | `has_heir = no` 改以克隆君主无限续存、**统治者技能 `+5`**、帝王备用克隆无递增惩罚 | **A** |
-| 复制协会制（gov_bio_corporate_replicatory_association） | `:175-189`；企业+克隆 → `auth_bio_corporate_cloning` | 领袖转贸易维护；**克隆仓提供岗位贸易 `+10%` 与 `+500` 舒适度**；解锁保险政策 | **S** |
+| [复制协会制](<#复制协会制>)（gov_bio_corporate_replicatory_association） | `:175-189`；企业+克隆 → `auth_bio_corporate_cloning` | 领袖转贸易维护；**克隆仓提供岗位贸易 `+10%` 与 `+500` 舒适度**；解锁保险政策 | **S** |
 | 均一臣服制（gov_bio_dictatorial_homogenous_submission） | `:192-206`；独裁+克隆 → `auth_bio_dictatorial_cloning` | 独裁统治者经验 `+25%`、执政思潮吸引 `+100%`、稳定 `+3`、解锁 `policy_homogenous_class` | **B** |
-| 复制游牧群（gov_bio_hive_mind_replicating_horde） | `:209-223`；蜂巢+克隆 → `auth_bio_hive_cloning` | 人口增长 `+15%`、**帝国规模惩罚 `−33%`**、科研备选 `+1`、领袖维护 `+5%`、节点剔除科技减克隆劣化 | **S** |
+| [复制游牧群](<#复制游牧群>)（gov_bio_hive_mind_replicating_horde） | `:209-223`；蜂巢+克隆 → `auth_bio_hive_cloning` | 人口增长 `+15%`、**帝国规模惩罚 `−33%`**、科研备选 `+1`、领袖维护 `+5%`、节点剔除科技减克隆劣化 | **S** |
 | 生物多样自由制（gov_bio_democratic_biodiverse_liberty） | `:228-243`；民主+常规变异 → `auth_bio_democratic_mutation` | 自动改造月速度 `+50%`、工作力 `+5%`、幸福 `+10%`、凝聚力 `+10%`、研究 `+5%`、领袖池 `+1` | **A** |
 | 基因选民（gov_bio_democratic_evopred_mutation） | `:246-261`；民主+演化猎手 → `auth_bio_democratic_evopred` | 每特质人口规模 `−1%`；按最强派系强化可塑基因，外星物种提供 `+100%` 进化进度 | **B** |
 | 催化统御（gov_bio_oligarchic_catalytic_command） | `:264-279`；寡头+常规变异 → `auth_bio_oligarchic_mutation` | 统治者幸福 `+25%`、犯罪 `−10`、派系产出 `+10%`、科研 `+5%`、专家工作力 `+10%`、**专家幸福 `−10%`、劳工幸福 `−15%`** | **B** |
@@ -153,20 +153,20 @@ type: text/markdown
 
 | 中文名与政府 ID | 前置与切换政体 | 核心正负修正与专属机制 | 评级 |
 | --- | --- | --- | --- |
-| 超凡民主制（gov_shroud_transcendent_democracy） | `:25-37`；民主+超凡 → `auth_shroud_democratic_transcendent` | 派系产出 `+40%`、领袖寿命 `+20`、负面领袖特质 `−1` | **A** |
+| [超凡民主制](<#超凡民主制>)（gov_shroud_transcendent_democracy） | `:25-37`；民主+超凡 → `auth_shroud_democratic_transcendent` | 派系产出 `+40%`、领袖寿命 `+20`、负面领袖特质 `−1` | **A** |
 | 超凡贵族制（gov_shroud_transcendent_oligarchy） | `:40-52`；寡头+超凡 → `auth_shroud_oligarchic_transcendent` | 领袖技能 `+1`、内阁经验 `+25%`、领袖维护 `−25%`、任期 `+20` 年；**选后 5 年内心灵感应者产出 `−10%`** | **C** |
 | 超凡神权制（gov_shroud_transcendent_dictatorial） | `:55-67`；独裁+超凡 → `auth_shroud_dictatorial_transcendent` | 官僚/执法者产出 `+15%`、唯心吸引 `+50%`、心灵感应者 `+1` 基金、政治家换大祭司 | **B** |
-| 超凡帝制（gov_shroud_transcendent_imperial） | `:70-87`；帝制+超凡 → `auth_shroud_imperial_transcendent` | 特使与调和度 `+50%`、**犯罪 `+20`**；`councilor_ruler_imperial_transcendent` 每级光环效力 `+3%` | **B** |
+| [超凡帝制](<#超凡帝制>)（gov_shroud_transcendent_imperial） | `:70-87`；帝制+超凡 → `auth_shroud_imperial_transcendent` | 特使与调和度 `+50%`、**犯罪 `+20`**；`councilor_ruler_imperial_transcendent` 每级光环效力 `+3%` | **B** |
 | 超凡企业（gov_shroud_transcendent_corporate） | `:90-102`；企业+超凡 → `auth_shroud_corporate_transcendent` | 破译 `+1`、谍报影响 `−20%`、分部价值 `+20%`、特使 `+1`、心灵感应者贸易 `+2%` | **A** |
-| 超凡思维（gov_shroud_transcendent_hive） | `:105-119`；蜂巢+超凡 → `auth_shroud_hive_transcendent` | 稳定乘数 `+10%`、复杂子个体 `+10%`、**帝国规模 `−10%`**、宜居 `−10%`、潜入送 `200` 经验 | **S** |
+| [超凡思维](<#超凡思维>)（gov_shroud_transcendent_hive） | `:105-119`；蜂巢+超凡 → `auth_shroud_hive_transcendent` | 稳定乘数 `+10%`、复杂子个体 `+10%`、**帝国规模 `−10%`**、宜居 `−10%`、潜入送 `200` 经验 | **S** |
 | 超凡主机（gov_shroud_transcendent_machine） | `:122-135`；机械+超凡 → `auth_shroud_machine_transcendent` | 议程 `+25%`、**研究站产出 `−20%`**、调和度加科研、灵能机器人维护 `−15%`、潜入产科研、感应子个体减维护 | **A** |
-| 唯心联盟（gov_shroud_corporeal_democracy） | `:140-152`；民主+具现 → `auth_shroud_democratic_corporeal` | 派系赞许 `+10%`、灵能人口规模 `−5%`、团结度 `+10%`、人口政治力 `+10%`、灵能幸福 `+10%` | **A** |
+| [唯心联盟](<#唯心联盟>)（gov_shroud_corporeal_democracy） | `:140-152`；民主+具现 → `auth_shroud_democratic_corporeal` | 派系赞许 `+10%`、灵能人口规模 `−5%`、团结度 `+10%`、人口政治力 `+10%`、灵能幸福 `+10%` | **A** |
 | 神迹密会制（gov_shroud_corporeal_oligarchy） | `:155-167`；寡头+具现 → `auth_shroud_oligarchic_corporeal` | 领袖初始 `+2`、维护 `−25%`、招募年龄 `−15`、**负面领袖特质 `+1`** | **C** |
 | 命定独裁制（gov_shroud_corporeal_dictatorial） | `:170-182`；独裁+具现 → `auth_shroud_dictatorial_corporeal` | 议程速度 `+25%`、议程冷却 `−25%`、官僚维护 `−25%`、心灵感应者 `+1` 基金 | **A** |
-| 命力帝制（gov_shroud_corporeal_imperial） | `:185-202`；帝制+具现 → `auth_shroud_imperial_corporeal` | 统治技能 `+2`、内阁 `+1`、领袖寿命 `+10` 年、特使改善/恶化关系与调和度 `+50%`、光环随感应者增强；**惩罚：`4.6.1`《灵能使》基础凝聚力 `−0.5`、灵能工作力 `−20%`、增长 `−5%`、组装 `−5%`** | **C** |
+| [命力帝制](<#命力帝制>)（gov_shroud_corporeal_imperial） | `:185-202`；帝制+具现 → `auth_shroud_imperial_corporeal` | 统治技能 `+2`、内阁 `+1`、领袖寿命 `+10` 年、特使改善/恶化关系与调和度 `+50%`、光环随感应者增强；**惩罚：`4.6.1`《[灵能使](<#灵能使>)》基础凝聚力 `−0.5`、灵能工作力 `−20%`、增长 `−5%`、组装 `−5%`** | **C** |
 | 灵能董事会（gov_shroud_corporeal_corporate） | `:205-217`；企业+具现 → `auth_shroud_corporate_corporeal` | **分部影响力 `−40%`**、提前议程 `−25%`、议程冷却 `−25%`、领袖经验 `+25%`、感应者 `+2%` 贸易、分部加强光环 | **S** |
 | 灵能枢纽（gov_shroud_corporeal_hive） | `:220-234`；蜂巢+具现 → `auth_shroud_hive_corporeal` | 稳定乘数 `+10%`、议程速度 `+30%`、持续 `+30%`、调和度减岗位维护 | **A** |
-| 灵能网络（gov_shroud_corporeal_machine） | `:237-250`；机械+具现 → `auth_shroud_machine_corporeal` | 议程速度 `+25%`、复杂子个体 `+10%`、领袖维护 `−50%`、官僚维护 `+30%`、感应子个体加光环 | **A** |
+| [灵能网络](<#灵能网络>)（gov_shroud_corporeal_machine） | `:237-250`；机械+具现 → `auth_shroud_machine_corporeal` | 议程速度 `+25%`、复杂子个体 `+10%`、领袖维护 `−50%`、官僚维护 `+30%`、感应子个体加光环 | **A** |
 
 ---
 
@@ -174,43 +174,43 @@ type: text/markdown
 
 #### 3.1 全 25 项思潮参数与 S–D 评级
 
-开局可用 `MIN_ETHIC_POINTS = 3` 点。**纯粹思潮（`ethic_absolute_*`）** 开局不可选，需在对应狂热思潮意识形态强度达 `750` 后拥抱派系并完成 `180` 天特殊项目解锁；切换为纯粹思潮会**占满全部 `3` 点思潮点并彻底剔除原副思潮**。
+开局可用 `MIN_ETHIC_POINTS = 3` 点。**纯粹思潮（`ethic_absolute_*`）** 开局不可选，需在对应狂热思潮[意识形态](<#意识形态>)强度达 `750` 后拥抱派系并完成 `180` 天特殊项目解锁；切换为纯粹思潮会**占满全部 `3` 点思潮点并彻底剔除原副思潮**。
 
 | 脚本 ID / 中文名 | 点数与行号 | 完整数值修正（含 `is_nomadic` 与纯粹隐藏特效） | 评级 |
 | --- | --- | --- | --- |
-| `ethic_materialist`《唯物主义》 | `1` 点 | 机器人维护 `−10%`、研究速度 `+5%`、渴求之器具调和 `+50` | **S** |
-| `ethic_fanatic_materialist`《极端唯物主义》 | `2` 点 | 机器人维护 `−20%`、研究速度 `+10%`、渴求之器具调和 `+100` | **S** |
-| `ethic_absolute_materialist`《纯粹唯物主义》 | `3` 点 | 机器人维护 `−30%`、研究速度 `+15%`、**保底稀有/危险科技备选 `+1`**（`guaranteed_rare_or_dangerous_tech_add = 1`）、渴求之器具调和 `+150` | **S** |
-| `ethic_gestalt_consciousness`《格式塔意识》 | `3` 点 | 厌战度 `−20%`、思潮影响力 `+1`、情报加密 `+2`、魂灵之月窠调和 `+50` | **S** |
-| `ethic_fanatic_spiritualist`《极端唯心主义》 | `2` 点 | 凝聚力 `+20%`、诏令维护与花费 `−20%`、生命之织缕调和 `+100`（解锁《自我之道》） | **S** |
-| `ethic_absolute_spiritualist`《纯粹唯心主义》 | `3` 点 | 凝聚力 `+30%`、诏令维护与花费 `−30%`、**官僚/祭司与大祭司产出 `+30%`**、生命之织缕调和 `+150` | **S** |
-| `ethic_spiritualist`《唯心主义》 | `1` 点 | 凝聚力 `+10%`、诏令维护与花费 `−10%`、生命之织缕调和 `+50`（仅作单点挂件，无法开《自我之道》） | **B** |
-| `ethic_pacifist`《和平主义》 | `1` 点 | 人口规模 `−10%`、稳定 `+5`、魂灵之月窠调和 `+50`、世界之喰煞调和 `−25` | **A** |
-| `ethic_fanatic_pacifist`《极端和平主义》 | `2` 点 | 人口规模 `−20%`、稳定 `+10`、魂灵之月窠调和 `+100`、世界之喰煞调和 `−35` | **A** |
-| `ethic_absolute_pacifist`《纯粹和平主义》 | `3` 点 | 人口规模 `−30%`、稳定 `+15`、**稳定度 `≥ 90%` 星球全岗位产出 `+10%`**、魂灵之月窠 `+150`、世界之喰煞 `−45` | **A** |
-| `ethic_authoritarian`《威权主义》 | `1` 点 | 思潮影响力 `+0.5`、劳工工作力 `+5%`、渴求之器具调和 `+50` | **A** |
-| `ethic_fanatic_authoritarian`《极端威权主义》 | `2` 点 | 思潮影响力 `+1`、劳工工作力 `+10%`、渴求之器具调和 `+100` | **A** |
-| `ethic_absolute_authoritarian`《纯粹威权主义》 | `3` 点 | 思潮影响力 `+1.5`、劳工工作力 `+15%`、解锁《压榨》生活标准、渴求之器具调和 `+150` | **A** |
-| `ethic_egalitarian`《平等主义》 | `1` 点 | 派系产出 `+15%`、专家工作力 `+5%`、生命之织缕调和 `+50` | **A** |
-| `ethic_fanatic_egalitarian`《极端平等主义》 | `2` 点 | 派系产出 `+30%`、专家工作力 `+10%`、生命之织缕调和 `+100` | **A** |
-| `ethic_absolute_egalitarian`《纯粹平等主义》 | `3` 点 | 派系产出 `+45%`、专家工作力 `+15%`、**平民凝聚力产出 `+1`**、生命之织缕调和 `+150` | **A** |
-| `ethic_xenophile`《亲外主义》 | `1` 点 | 贸易产出 `+10%`、特使 `+1`、难民吸引 `+15%`、魂灵之月窠调和 `+50` | **A** |
-| `ethic_fanatic_xenophile`《极端亲外主义》 | `2` 点 | 贸易产出 `+20%`、特使 `+2`、难民吸引 `+30%`、魂灵之月窠调和 `+100` | **A** |
-| `ethic_absolute_xenophile`《纯粹亲外主义》 | `3` 点 | 贸易 `+30%`、特使 `+3`、难民 `+45%`、**洞察 `+150%`**、**内阁每多 `1` 物种加内阁技能 `+1`**（`abs_xenophile_council_species_councilor_skill`） | **A** |
-| `ethic_militarist`《军国主义》 | `1` 点 | 射速 `+10%`、世界之喰煞 `+50`；非游牧宣称影响 `−10%` / **游牧**打捞残骸 `+5%` | **B** |
-| `ethic_fanatic_militarist`《极端军国主义》 | `2` 点 | 射速 `+20%`、世界之喰煞 `+100`；非游牧宣称影响 `−20%` / **游牧**打捞残骸 `+10%` | **B** |
-| `ethic_absolute_militarist`《纯粹军国主义》 | `3` 点 | 射速 `+30%`、**厌战 `−50%`、海容 `+10%`**、世界之喰煞 `+150`；非游牧宣称 `−30%` / **游牧**打捞 `+15%` | **B** |
-| `ethic_xenophobe`《排外主义》 | `1` 点 | 主体生长 `+10%`、难民 `−15%`、世界之喰煞 `+50`；非游牧星基影响 `−20%` / **游牧**方舟巨构影响 `−5%` | **C** |
-| `ethic_fanatic_xenophobe`《极端排外主义》 | `2` 点 | 主体生长 `+20%`、难民 `−30%`、世界之喰煞 `+100`；非游牧星基影响 `−40%` / **游牧**方舟影响 `−10%` | **D** |
-| `ethic_absolute_xenophobe`《纯粹排外主义》 | `3` 点 | 主体生长 `+30%`、难民 `−45%`、世界之喰煞 `+150`；解锁专属生活标准 **《原生物种至上》（`living_standard_native_supremacy`：`+10%` 人口工作力、`+10%` 增长、自由阶层合计 `+30%` 幸福度〔全人口 `+10%` 与统治者/专家/劳工/平民阶层 `+20%` 叠加；奴隶仅 `+10%`〕）**；非游牧星基影响 `−60%` / **游牧**方舟影响 `−15%` | **D** |
+| `ethic_materialist`《[唯物主义](<#唯物主义>)》 | `1` 点 | 机器人维护 `−10%`、研究速度 `+5%`、渴求之器具调和 `+50` | **S** |
+| `ethic_fanatic_materialist`《[极端唯物主义](<#极端唯物主义>)》 | `2` 点 | 机器人维护 `−20%`、研究速度 `+10%`、渴求之器具调和 `+100` | **S** |
+| `ethic_absolute_materialist`《[纯粹唯物主义](<#纯粹唯物主义>)》 | `3` 点 | 机器人维护 `−30%`、研究速度 `+15%`、**保底稀有/危险科技备选 `+1`**（`guaranteed_rare_or_dangerous_tech_add = 1`）、渴求之器具调和 `+150` | **S** |
+| `ethic_gestalt_consciousness`《[格式塔意识](<#格式塔意识>)》 | `3` 点 | 厌战度 `−20%`、思潮影响力 `+1`、情报加密 `+2`、魂灵之月窠调和 `+50` | **S** |
+| `ethic_fanatic_spiritualist`《[极端唯心主义](<#极端唯心主义>)》 | `2` 点 | 凝聚力 `+20%`、诏令维护与花费 `−20%`、生命之织缕调和 `+100`（解锁《[自我之道](<#自我之道>)》） | **S** |
+| `ethic_absolute_spiritualist`《[纯粹唯心主义](<#纯粹唯心主义>)》 | `3` 点 | 凝聚力 `+30%`、诏令维护与花费 `−30%`、**官僚/祭司与大祭司产出 `+30%`**、生命之织缕调和 `+150` | **S** |
+| `ethic_spiritualist`《[唯心主义](<#唯心主义>)》 | `1` 点 | 凝聚力 `+10%`、诏令维护与花费 `−10%`、生命之织缕调和 `+50`（仅作单点挂件，无法开《[自我之道](<#自我之道>)》） | **B** |
+| `ethic_pacifist`《[和平主义](<#和平主义>)》 | `1` 点 | 人口规模 `−10%`、稳定 `+5`、魂灵之月窠调和 `+50`、世界之喰煞调和 `−25` | **A** |
+| `ethic_fanatic_pacifist`《[极端和平主义](<#极端和平主义>)》 | `2` 点 | 人口规模 `−20%`、稳定 `+10`、魂灵之月窠调和 `+100`、世界之喰煞调和 `−35` | **A** |
+| `ethic_absolute_pacifist`《[纯粹和平主义](<#纯粹和平主义>)》 | `3` 点 | 人口规模 `−30%`、稳定 `+15`、**稳定度 `≥ 90%` 星球全岗位产出 `+10%`**、魂灵之月窠 `+150`、世界之喰煞 `−45` | **A** |
+| `ethic_authoritarian`《[威权主义](<#威权主义>)》 | `1` 点 | 思潮影响力 `+0.5`、劳工工作力 `+5%`、渴求之器具调和 `+50` | **A** |
+| `ethic_fanatic_authoritarian`《[极端威权主义](<#极端威权主义>)》 | `2` 点 | 思潮影响力 `+1`、劳工工作力 `+10%`、渴求之器具调和 `+100` | **A** |
+| `ethic_absolute_authoritarian`《[纯粹威权主义](<#纯粹威权主义>)》 | `3` 点 | 思潮影响力 `+1.5`、劳工工作力 `+15%`、解锁《压榨》生活标准、渴求之器具调和 `+150` | **A** |
+| `ethic_egalitarian`《[平等主义](<#平等主义>)》 | `1` 点 | 派系产出 `+15%`、专家工作力 `+5%`、生命之织缕调和 `+50` | **A** |
+| `ethic_fanatic_egalitarian`《[极端平等主义](<#极端平等主义>)》 | `2` 点 | 派系产出 `+30%`、专家工作力 `+10%`、生命之织缕调和 `+100` | **A** |
+| `ethic_absolute_egalitarian`《[纯粹平等主义](<#纯粹平等主义>)》 | `3` 点 | 派系产出 `+45%`、专家工作力 `+15%`、**平民凝聚力产出 `+1`**、生命之织缕调和 `+150` | **A** |
+| `ethic_xenophile`《[亲外主义](<#亲外主义>)》 | `1` 点 | 贸易产出 `+10%`、特使 `+1`、难民吸引 `+15%`、魂灵之月窠调和 `+50` | **A** |
+| `ethic_fanatic_xenophile`《[极端亲外主义](<#极端亲外主义>)》 | `2` 点 | 贸易产出 `+20%`、特使 `+2`、难民吸引 `+30%`、魂灵之月窠调和 `+100` | **A** |
+| `ethic_absolute_xenophile`《[纯粹亲外主义](<#纯粹亲外主义>)》 | `3` 点 | 贸易 `+30%`、特使 `+3`、难民 `+45%`、**洞察 `+150%`**、**内阁每多 `1` 物种加内阁技能 `+1`**（`abs_xenophile_council_species_councilor_skill`） | **A** |
+| `ethic_militarist`《[军国主义](<#军国主义>)》 | `1` 点 | 射速 `+10%`、世界之喰煞 `+50`；非游牧宣称影响 `−10%` / **游牧**打捞残骸 `+5%` | **B** |
+| `ethic_fanatic_militarist`《[极端军国主义](<#极端军国主义>)》 | `2` 点 | 射速 `+20%`、世界之喰煞 `+100`；非游牧宣称影响 `−20%` / **游牧**打捞残骸 `+10%` | **B** |
+| `ethic_absolute_militarist`《[纯粹军国主义](<#纯粹军国主义>)》 | `3` 点 | 射速 `+30%`、**厌战 `−50%`、海容 `+10%`**、世界之喰煞 `+150`；非游牧宣称 `−30%` / **游牧**打捞 `+15%` | **B** |
+| `ethic_xenophobe`《[排外主义](<#排外主义>)》 | `1` 点 | 主体生长 `+10%`、难民 `−15%`、世界之喰煞 `+50`；非游牧星基影响 `−20%` / **游牧**方舟巨构影响 `−5%` | **C** |
+| `ethic_fanatic_xenophobe`《[极端排外主义](<#极端排外主义>)》 | `2` 点 | 主体生长 `+20%`、难民 `−30%`、世界之喰煞 `+100`；非游牧星基影响 `−40%` / **游牧**方舟影响 `−10%` | **D** |
+| `ethic_absolute_xenophobe`《[纯粹排外主义](<#纯粹排外主义>)》 | `3` 点 | 主体生长 `+30%`、难民 `−45%`、世界之喰煞 `+150`；解锁专属生活标准 **《原生物种至上》（`living_standard_native_supremacy`：`+10%` 人口工作力、`+10%` 增长、自由阶层合计 `+30%` 幸福度〔全人口 `+10%` 与统治者/专家/劳工/平民阶层 `+20%` 叠加；奴隶仅 `+10%`〕）**；非游牧星基影响 `−60%` / **游牧**方舟影响 `−15%` | **D** |
 
 #### 3.2 `v4.6.1` 核心思潮规则、漏洞与内阁新规
 
-1. **巨企 `auth_corporate` 思潮锁**：`4.6` 解禁了 **极端威权与极端平等**，`4.6.1` 仍仅禁用 `ethic_gestalt_consciousness`、`ethic_absolute_egalitarian` 与 `ethic_absolute_authoritarian`（即其余 6 种纯粹思潮均可合法持有）。因此携带《劳工合作社》的巨企若强行转纯粹平等将被迫改制民主制《同甘共苦》（`4.6.2 前瞻预览` 拟新增《拓展辩证法》（4.6.2 前瞻未实装）修复）。
-2. **纯粹思潮永久锁死国策漏洞**： 仅执行 `shift_ethic = ethic_absolute_xenophobe` 切换事件本身；真正的 `# For absolute compatibility` 兼容规则写在脚本中，全游共覆盖 **`4`** 项国策：**`civic_imperial_cult`（《帝国信仰》，`:52-79`，具体兼容见 `:67-68, 75-76`，无 `modification = no` 可手动卸除）**，以及全部含 `modification = no` 的 `civic_inwards_perfection`（749-750, 757-758`）、`civic_fanatic_purifiers`（1677-1678`）与 `civic_barbaric_despoilers`（1785-1786, 1807`）。相反，依赖单点/极端思潮且设 `modification = no` 的 **`civic_scorched_earth`（《炙热星球先驱》，需排外且禁和平，`:4241-4254, 4299`）**、**`civic_void_reavers`（《虚空掠夺者》，需军国，`:4529`）**、**`civic_pyrolatry`（《火焰教派》，需唯心，`:4402`）** 与 **`civic_dystopian_society`（《压迫性独裁》，需极端/纯粹威权，`:3056-3116`，`:3057` 含 `modification = no`）** 均未写 `# For absolute compatibility` 兼容——其中 `civic_scorched_earth` 虽在拥抱 `ethic_absolute_xenophobe` 时仍保持有效，但若 `INF` 帝国以“排外 + 极端他思潮”开局并转入**任意非排外方向的纯粹思潮**，同样会与后三者一样**永久失效且无法手动卸除**（`4.6.2 前瞻预览` 拟自动移除不合法国策）。
-3. **第 5 内阁席位与《哲人王》规则**：
-   - **第 5 常规内阁席位**：完全绑定 阶 3 社会学科技 **`tech_galactic_administration`（《星系管理》）**，不再与第 3 国策槽绑定。
-   - **《哲人王》（`civic_philosopher_king`）**：依据 （`ruler_can_govern_planet`），允许非企业独裁/帝制统治者**直接担任首都星球的星球总督**并正常吃总督经验。另注：`ruler_can_be_ideology_advocate = { always = no }`是**面向全游戏所有帝国统治者的全局规则**，并非《哲人王》专属惩罚。
+1. **巨企 `auth_corporate` 思潮锁**：`4.6` 解禁了 **极端威权与极端平等**，`4.6.1` 仍仅禁用 `ethic_gestalt_consciousness`、`ethic_absolute_egalitarian` 与 `ethic_absolute_authoritarian`（即其余 6 种纯粹思潮均可合法持有）。因此携带《[劳工合作社](<#劳工合作社>)》的巨企若强行转纯粹平等将被迫改制[民主制](<#民主制>)《[同甘共苦](<#同甘共苦>)》（`4.6.2 前瞻预览` 拟新增《[拓展辩证法](<#拓展辩证法>)》（4.6.2 前瞻未实装）修复）。
+2. **纯粹思潮永久锁死国策漏洞**： 仅执行 `shift_ethic = ethic_absolute_xenophobe` 切换事件本身；真正的 `# For absolute compatibility` 兼容规则写在脚本中，全游共覆盖 **`4`** 项国策：**`civic_imperial_cult`（《[帝国信仰](<#帝国信仰>)》，`:52-79`，具体兼容见 `:67-68, 75-76`，无 `modification = no` 可手动卸除）**，以及全部含 `modification = no` 的 `civic_inwards_perfection`（749-750, 757-758`）、`civic_fanatic_purifiers`（1677-1678`）与 `civic_barbaric_despoilers`（1785-1786, 1807`）。相反，依赖单点/极端思潮且设 `modification = no` 的 **`civic_scorched_earth`（《炙热星球先驱》，需排外且禁和平，`:4241-4254, 4299`）**、**`civic_void_reavers`（《虚空掠夺者》，需军国，`:4529`）**、**`civic_pyrolatry`（《火焰教派》，需唯心，`:4402`）** 与 **`civic_dystopian_society`（《压迫性独裁》，需极端/纯粹威权，`:3056-3116`，`:3057` 含 `modification = no`）** 均未写 `# For absolute compatibility` 兼容——其中 `civic_scorched_earth` 虽在拥抱 `ethic_absolute_xenophobe` 时仍保持有效，但若 `INF` 帝国以“排外 + 极端他思潮”开局并转入**任意非排外方向的纯粹思潮**，同样会与后三者一样**永久失效且无法手动卸除**（`4.6.2 前瞻预览` 拟自动移除不合法国策）。
+3. **第 5 内阁席位与《[哲人王](<#哲人王>)》规则**：
+   - **第 5 常规内阁席位**：完全绑定 阶 3 社会学科技 **`tech_galactic_administration`（《[星系管理](<#星系管理>)》）**，不再与第 3 国策槽绑定。
+   - **《[哲人王](<#哲人王>)》（`civic_philosopher_king`）**：依据 （`ruler_can_govern_planet`），允许非企业独裁/帝制统治者**直接担任首都星球的星球总督**并正常吃总督经验。另注：`ruler_can_be_ideology_advocate = { always = no }`是**面向全游戏所有[帝国统治者](<#帝国统治者>)的全局规则**，并非《[哲人王](<#哲人王>)》专属惩罚。
 
 ---
 
@@ -218,13 +218,13 @@ type: text/markdown
 
 #### 4.1 九大意识形态与核心运行参数
 
- 定义了全部 `9` 种意识形态（常规称意识形态/宗教，蜂巢称本能，机械称指令）：`authoritarian`（《威权主义》）、`egalitarian`（《平等主义》）、`xenophobe_militarist`（《排外军国》）、`xenophobe_pacifist`（《排外和平》）、`xenophile`（《亲外主义》）、`militarist`（《军国主义》）、`pacifist`（《和平主义》）、`spiritualist`（《唯心主义》）、`materialist`（《唯物主义》）。
+ 定义了全部 `9` 种意识形态（常规称意识形态/宗教，蜂巢称本能，机械称指令）：`authoritarian`（《[威权主义](<#威权主义>)》）、`egalitarian`（《[平等主义](<#平等主义>)》）、`xenophobe_militarist`（《排外军国》）、`xenophobe_pacifist`（《排外和平》）、`xenophile`（《[亲外主义](<#亲外主义>)》）、`militarist`（《[军国主义](<#军国主义>)》）、`pacifist`（《[和平主义](<#和平主义>)》）、`spiritualist`（《[唯心主义](<#唯心主义>)》）、`materialist`（《[唯物主义](<#唯物主义>)》）。
 
 - **创立、采纳与放弃**：常规派系动作 `advocate_faction`、主动采纳 `action_adopt_ideology` 与主动放弃 `action_abandon_ideology` 均固定消耗 **`1000` 凝聚力 + `100` 影响力**。采纳需 `180` 天 `5000` 社会学（附带转思潮 `+2500` = `7500`）。持有 `ap_force_of_will` 禁止放弃意识形态。
 - **格式塔自我创立（`forceofwill.1200`）**：格式塔首遇他国已揭示意识形态后触发 `forceofwill.1200`，完成 **`2000` 社会学项目**即可在 `forceofwill.1210` 自选 `8` 大常规思潮之一建构本能/指令（灭绝禁和平/亲外、机仆/引导禁排外、饮熵/扭曲禁平等）。
-- **`0–1000` 强度 4 阶与维持费**：门槛为 `0–250`（Lv 0）、`250–500`（Lv 1）、`500–750`（Lv 2）、`750–1000`（Lv 3， 配合）。辐射范围内宣称/星基影响力花费最高 `−60%`、敌方宣称己方花费最高 `+30%`，Lv 3 额外赋空间站维护 `−15%`。月度影响力维护为 `0.25 × 已激活信条数`（守护者常规另 `+0.5` / 格式塔 `+1.0`）。
-- **`120` 个月推动力与惩罚**：窗口 `IDEOLOGICAL_MOMENTUM_MONTHS_COUNT = 120`。正动量 `≥ 0` 给予 `country_unity_produces_mult +5%`；负动量分三档（`0 / −100 / −200`）削弱非首都稳定度 `−5 / −25 / −50`（格式塔为非首都人口凝聚力维护 `+0.005 / +0.0075 / +0.01`），持续恶化触发 `situation_ideological_revolt`。
-- **意识形态场域**：距离衰减 `10 × ReachScore^0.35 − 10`；非格式塔派驻倡导者每级提供 `+0.2`/月强度（`思想家 +50%`、`帝国代表 +25%`）。
+- **`0–1000` 强度 4 阶与维持费**：门槛为 `0–250`（Lv 0）、`250–500`（Lv 1）、`500–750`（Lv 2）、`750–1000`（Lv 3， 配合）。辐射范围内宣称/星基影响力花费最高 `−60%`、敌方宣称己方花费最高 `+30%`，Lv 3 额外赋空间站维护 `−15%`。月度影响力维护为 `0.25 × 已激活信条数`（[守护者](<#守护者>)常规另 `+0.5` / 格式塔 `+1.0`）。
+- **`120` 个月推动力与惩罚**：窗口 `IDEOLOGICAL_MOMENTUM_MONTHS_COUNT = 120`。正动量 `≥ 0` 给予 `country_unity_produces_mult +5%`；负动量分三档（`0 / −100 / −200`）削弱非首都[稳定度](<#稳定度>) `−5 / −25 / −50`（格式塔为非首都人口凝聚力维护 `+0.005 / +0.0075 / +0.01`），持续恶化触发 `situation_ideological_revolt`。
+- **[意识形态场域](<#意识形态场域>)**：距离衰减 `10 × ReachScore^0.35 − 10`；非格式塔派驻倡导者每级提供 `+0.2`/月强度（`思想家 +50%`、`帝国代表 +25%`）。
 - **`360` 天意识形态危殆**：非守护者成员满足 `外交权重 > 守护者` 且 `意识形态强度 ≥ 守护者` 即触发 **`360` 天倒计时**（`IDEOLOGY_CUSTODY_JEOPARDY_DAYS_COUNTDOWN = 360`）；易主后新守护者获得 **`3600` 天（`10` 年）保护冷却**。
 
 #### 4.2 《星海殿堂》奇观巨构与游牧方舟模块
@@ -235,15 +235,15 @@ type: text/markdown
 - **迁址与冷却纠偏**：`galactic_hall_relocate` 基础消耗 `2000` 能量（满科技后降至 `1000`），源码实装冷却为 **`1800` 天（`5` 年**，、，特此纠偏部分外部 Wiki 误写的 `10` 年）。
 - **基础加成与 8 思潮专属效果（均随 `hall_colony_effect_mult` 放大，`+25%/级` × 2 项投射科技 = 最高 `1.5x`）**：
   - 全部 8 型共享：`+1500` 舒适度、`+25%` 行星飞升效果、`+50%` 执政思潮吸引、`+10%` 殖民地意识形态辐射；初始 `1` 模块槽（最高 `3` 槽）。
-  - 军国：士兵维护 `−15%`；和平：幸福 `+10%`（格式塔稳定 `+4`）；亲外：岗位贸易 `+15%`；排外：物流增长 `+10%`；唯物：机械师 `+15%`（格式塔三科脑虫 `+10%`）；唯心：岗位凝聚力 `+15%`；威权：统治者 `+15%`（格式塔复杂子个体维护 `−5%`）；平等：政治力 `+25%`（格式塔物流子个体 `+15%`）。
+  - 军国：士兵维护 `−15%`；和平：幸福 `+10%`（格式塔稳定 `+4`）；亲外：岗位贸易 `+15%`；排外：物流增长 `+10%`；唯物：[机械师](<#机械师>) `+15%`（格式塔三科脑虫 `+10%`）；唯心：岗位凝聚力 `+15%`；威权：统治者 `+15%`（格式塔复杂子个体维护 `−5%`）；平等：政治力 `+25%`（格式塔物流子个体 `+15%`）。
 - **9 项议事厅模块（每项限 `1` 个，`50` 合金、`180` 天、维护 `1` 能量）**：
-  - 信息厅（禁唯心）：研究员三科基础 `+0.75`（研究员另 `+0.25 CG / +0.5 电 / +0.67 矿` 维护）；文化厅（禁唯物）：每 `100` 人口 `+0.5` 凝聚力（**全帝国每 `100` 人口 `+0.25 CG / +0.5 电 / +0.67 矿` 维护**，`pop_group_unit = 100`）；防务厅（禁和平）：冶金师 `+0.5` 合金（维护 `+1.0` 矿）、士兵 `+1.0` 凝聚力；和平厅（禁军国）：所在殖民地规模 `−25%`；司法厅（禁平等）：执法者 `+1.5` 凝聚力（维护 `+0.5` 电）；福利厅（禁威权）：每 `100` 人口 `+1` 贸易（**全帝国每 `100` 人口 `+0.25 CG / +0.5 电 / +0.67 矿` 维护**）；宣传厅（禁亲外）：组装 `+1.5`；团结厅（禁排外）：行星/全帝国人口维护 `−10%`；商业厅（无禁）：商人 `+1.5` 贸易（维护 `+0.15 CG / +0.3 电 / +0.42 矿`）。（模块译名见 `forceofwill_l_simp_chinese.yml:2268-2306`）
-- **[游牧方舟](<#07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴>)半价模块（`arkship_galactic_hall`）**：造于方舟生活区划模块槽，消耗 **`100` 稀有水晶 + `1000` 合金 + `2500` 凝聚力（半价）+ `500` 影响力**，直接打包对应思潮的殿堂+模块双效；游牧投影科技每级 `+25%` 效果放大。
-- **占领与合并销毁（`forceofwill.15` / `forceofwill.4030`）**：征服或外交吞并附庸时，若宗主/征服方已拥有星海殿堂，第 2 座会被立即**摧毁**；若无殿堂且有意识形态则自动重铸为己方思潮版本。
+  - 信息厅（禁唯心）：研究员三科基础 `+0.75`（研究员另 `+0.25 CG / +0.5 电 / +0.67 矿` 维护）；文化厅（禁唯物）：每 `100` 人口 `+0.5` 凝聚力（**全帝国每 `100` 人口 `+0.25 CG / +0.5 电 / +0.67 矿` 维护**，`pop_group_unit = 100`）；防务厅（禁和平）：[冶金师](<#冶金师>) `+0.5` 合金（维护 `+1.0` 矿）、士兵 `+1.0` 凝聚力；和平厅（禁军国）：所在殖民地规模 `−25%`；司法厅（禁平等）：[执法者](<#执法者>) `+1.5` 凝聚力（维护 `+0.5` 电）；福利厅（禁威权）：每 `100` 人口 `+1` 贸易（**全帝国每 `100` 人口 `+0.25 CG / +0.5 电 / +0.67 矿` 维护**）；宣传厅（禁亲外）：组装 `+1.5`；团结厅（禁排外）：行星/全帝国人口维护 `−10%`；商业厅（无禁）：商人 `+1.5` 贸易（维护 `+0.15 CG / +0.3 电 / +0.42 矿`）。（模块译名见 `forceofwill_l_simp_chinese.yml:2268-2306`）
+- **[游牧方舟](<#游牧方舟>)半价模块（`arkship_galactic_hall`）**：造于方舟生活区划模块槽，消耗 **`100` 稀有水晶 + `1000` 合金 + `2500` 凝聚力（半价）+ `500` 影响力**，直接打包对应思潮的殿堂+模块双效；游牧投影科技每级 `+25%` 效果放大。
+- **占领与合并销毁（`forceofwill.15` / `forceofwill.4030`）**：征服或外交吞并附庸时，若宗主/征服方已拥有[星海殿堂](<#星海殿堂>)，第 2 座会被立即**摧毁**；若无殿堂且有意识形态则自动重铸为己方思潮版本。
 
 #### 4.3 `tenet_civility`（《文明守序》）全 9 池不可达性数学证明
 
-- **引擎硬规则**： 规定每次选槽展示 `TENETS_SELECTION_AMOUNT = 3` 个候选；基础 `3` 个槽位，开启《意志之力》Lv4 特权 `menp_force_of_will_codification` 后最多 **`4`** 个槽位。抽选优先级严格分层：`高` → `默认` → `低`，仅当更高优先级池中剩余可用未选信条数 **`< 3`** 时，下一层才会补位进入 3 选 1 界面。
+- **引擎硬规则**： 规定每次选槽展示 `TENETS_SELECTION_AMOUNT = 3` 个候选；基础 `3` 个槽位，开启《[意志之力](<#意志之力>)》Lv4 特权 `menp_force_of_will_codification` 后最多 **`4`** 个槽位。抽选优先级严格分层：`高` → `默认` → `低`，仅当更高优先级池中剩余可用未选信条数 **`< 3`** 时，下一层才会补位进入 3 选 1 界面。
 - **全 36 DLC 各池计数验证**：全部 `高` 信条均有起源/国策/先驱/天选前提（即便触发也只会先占槽位，使 `默认` 剩余更多）。在全 DLC 下，各池基础 `默认` 数量为：
 
 | 意识形态池 | 关联思潮 | `默认` 数（全 DLC / 无《至臻完人》） | 第 3 槽 / 第 4 槽可达性（全 DLC） |
@@ -253,25 +253,25 @@ type: text/markdown
 | `排外军国` | `ethic_xenophobe`（+军国） | `6`（双思潮计 `12`）/ `6`（`11`） | 否 / 否 |
 | `排外和平` | `ethic_xenophobe`（+和平） | `6`（双思潮计 `12`）/ `6`（`12`） | 否 / 否 |
 | `亲外主义` | `ethic_xenophile` | `6` / `6` | 否 / 否 |
-| `军国主义` | `ethic_militarist` | `6` / `5` | 否 / 否（且禁《意志之力》） |
+| `军国主义` | `ethic_militarist` | `6` / `5` | 否 / 否（且禁《[意志之力](<#意志之力>)》） |
 | `和平主义` | `ethic_pacifist` | `6` / `6` | 否 / 否 |
-| `唯心主义` | `ethic_spiritualist` | `6` / `5` | 否 / 否（仅无《至臻完人》4 槽可触） |
+| `唯心主义` | `ethic_spiritualist` | `6` / `5` | 否 / 否（仅无《[至臻完人](<#至臻完人>)》4 槽可触） |
 | `唯物主义` | `ethic_materialist` | `8` / `7` | 否 / 否 |
 
 - **形式化结论**：
   1. **全 36 DLC 绝对不可达**：全 9 池均满足 `N_default ≥ 6`（即便按单一 `ethic_xenophobe` 思潮统计亦为 `6`，双思潮联合计为 `12`）。在开启 4 槽时，前 3 槽最多取走 `3` 项，第 4 槽候选抽卡时 `默认` 池仍至少剩 `N_default − 3 ≥ 3 = TENETS_SELECTION_AMOUNT` 项！全游戏共有 **`19` 项 `低` 优先级信条**（`3` 通用 + `8` 战略主义 + `8` 宣传主义 `tenet_propagandism_*`，其中  显式设 `priority = low` 且无任何旁路抽取或事件授予逻辑；每个单思潮池固定含 `5` 项 `低` 信条），因此 **`tenet_civility` 以及全部 `19` 项 `低` 信条在全 DLC 下第 1–4 槽抽中概率严格为 `0%`**。
-  2. **关闭 《至臻完人》 的唯一边界特例**：禁选《至臻完人》会移除 `tenet_chain_of_command`、`tenet_sacred_counsel` 与 `tenet_rationality`，使唯心与军国 `N_default` 降至 `5`。因军国被禁用《意志之力》，仅无《至臻完人》的 **唯心帝国在点出第 4 槽时** 出现 `5 − 3 = 2 < 3`，第 3 候选框溢出至 `5` 项 `低` 池，`tenet_civility` 方出现 **`1/5 = 20%`** 的中签率。
+  2. **关闭 《[至臻完人](<#至臻完人>)》 的唯一边界特例**：禁选《[至臻完人](<#至臻完人>)》会移除 `tenet_chain_of_command`、`tenet_sacred_counsel` 与 `tenet_rationality`，使唯心与军国 `N_default` 降至 `5`。因军国被禁用《[意志之力](<#意志之力>)》，仅无《[至臻完人](<#至臻完人>)》的 **唯心帝国在点出第 4 槽时** 出现 `5 − 3 = 2 < 3`，第 3 候选框溢出至 `5` 项 `低` 池，`tenet_civility` 方出现 **`1/5 = 20%`** 的中签率。
 
 #### 4.4 重点核心信条深度拆解
 
-1. **`tenet_open_sourcing`（《开源思想》）与 `trade_policy_knowledge_exchange`（《知识交流》）**
-   - 常规帝国 1 级即可解锁《知识交流》：`set_trade_conversions = { trade = 0.5 physics_research = 0.1 society_research = 0.1 engineering_research = 0.1 energy = 0.15 }`。即 **每 `1` 点收集贸易值保留 `0.5` 贸易，另 `50%` 转为 `0.1` 物理 + `0.1` 社会 + `0.1` 工程（共 `0.3` 科研）+ `0.15` 能量**（等价每 `1` 被转化贸易产 `0.6` 科研 + `0.3` 能量），且 **未排除《劳工合作社》**（`excludes_worker_coop: false`）。非荒野格式塔则由维护子个体直接产 `1/2/3` 贸易与 `0.1/0.2/0.3` 三科科研；荒野加贸易与全科研速度。
-2. **`tenet_techno_synergy`（《技术协同》）与突触芯片排除**
-   -  中 `count_calculator_div_100` 严格只计数 `calculator_physicist` / `calculator_biologist` / `calculator_engineer`，**完全排除突触凝练机的 `neural_chip` 岗位**。常规帝国每 100 研究员使工匠效率 `+0.5% / +1% / +1.5%`；定居蜂巢使矿工效率 `+0.5% / +1% / +1.5%`；机械使技术员效率 `+0.5% / +1% / +1.5%`；游牧蜂巢使方舟稀有气/晶/微粒开采 `+1% / +2% / +3%`。
-3. **`tenet_moral_pacifism`（《道德和平主义》）与 `-93%/−95%` 叠算 vs `-90%` 硬上限**
-   - 提供 `empire_size_penalty_mult −10% / −20% / −30%`（不限格式塔/游牧），加上蜂巢 `−25%`（克隆/一体蜂巢 `−33%`）+ `civic_hive_divided_attention −25%` + 灵能传统完成 `−10%` + 洞察科技 `−5%` = **理论叠加 `−93%` 至 `−95%`**。注意  设 **`MIN_MODIFIER_MULT = −0.9`**，行星飞升亦设 **`PLANETARY_ASCENSION_COST_REDUCTION_MIN = 0.1`**，引擎实际将最终减免截断在 **`−90%`**（保留最低 `10%` 惩罚）。
-4. **`tenet_chain_of_command`（《指挥链路》/ 格式塔《组织管理》）与 `tenet_rationality`（《理性思辨》）**：均需 《至臻完人》；各自开放军国司令、唯物科学家担任**任意非太空城邦内阁席位**并最高 `+3` 技能（格式塔《理性思辨》科学家技能 `+3 / +4 / +5`）。
-5. **`tenet_hedonism`（《享乐主义》）与 `tenet_supreme_will`（《至上意志》）**：均属 `高` 池；前者将平民转为享乐者（产凝聚力与随平民数缩放逻辑增长），后者按统治者技能每级降低岗位维护 `−0.25% / −0.5% / −1%`（格式塔直接加统治者技能 `+2 / +4 / +6`）。
+1. **`tenet_open_sourcing`（《[开源思想](<#开源思想>)》）与 `trade_policy_knowledge_exchange`（《[知识交流](<#知识交流>)》）**
+   - 常规帝国 1 级即可解锁《[知识交流](<#知识交流>)》：`set_trade_conversions = { trade = 0.5 physics_research = 0.1 society_research = 0.1 engineering_research = 0.1 energy = 0.15 }`。即 **每 `1` 点收集贸易值保留 `0.5` 贸易，另 `50%` 转为 `0.1` 物理 + `0.1` 社会 + `0.1` 工程（共 `0.3` 科研）+ `0.15` 能量**（等价每 `1` 被转化贸易产 `0.6` 科研 + `0.3` 能量），且 **未排除《[劳工合作社](<#劳工合作社>)》**（`excludes_worker_coop: false`）。非荒野格式塔则由[维护子个体](<#维护子个体>)直接产 `1/2/3` 贸易与 `0.1/0.2/0.3` 三科科研；荒野加贸易与全科研速度。
+2. **`tenet_techno_synergy`（《[技术协同](<#技术协同>)》）与突触芯片排除**
+   -  中 `count_calculator_div_100` 严格只计数 `calculator_physicist` / `calculator_biologist` / `calculator_engineer`，**完全排除[突触凝练机](<#突触凝练机>)的 `neural_chip` 岗位**。常规帝国每 100 研究员使工匠效率 `+0.5% / +1% / +1.5%`；定居蜂巢使矿工效率 `+0.5% / +1% / +1.5%`；机械使技术员效率 `+0.5% / +1% / +1.5%`；游牧蜂巢使方舟稀有气/晶/微粒开采 `+1% / +2% / +3%`。
+3. **`tenet_moral_pacifism`（《[道德和平主义](<#道德和平主义>)》）与 `-93%/−95%` 叠算 vs `-90%` 硬上限**
+   - 提供 `empire_size_penalty_mult −10% / −20% / −30%`（不限格式塔/游牧），加上蜂巢 `−25%`（克隆/一体蜂巢 `−33%`）+ `civic_hive_divided_attention −25%` + [灵能传统完成](<#灵能传统完成>) `−10%` + 洞察科技 `−5%` = **理论叠加 `−93%` 至 `−95%`**。注意  设 **`MIN_MODIFIER_MULT = −0.9`**，行星飞升亦设 **`PLANETARY_ASCENSION_COST_REDUCTION_MIN = 0.1`**，引擎实际将最终减免截断在 **`−90%`**（保留最低 `10%` 惩罚）。
+4. **`tenet_chain_of_command`（《[指挥链路](<#指挥链路>)》/ 格式塔《组织管理》）与 `tenet_rationality`（《[理性思辨](<#理性思辨>)》）**：均需 《[至臻完人](<#至臻完人>)》；各自开放军国司令、唯物科学家担任**任意非[太空城邦](<#太空城邦>)内阁席位**并最高 `+3` 技能（格式塔《[理性思辨](<#理性思辨>)》科学家技能 `+3 / +4 / +5`）。
+5. **`tenet_hedonism`（《[享乐主义](<#享乐主义>)》）与 `tenet_supreme_will`（《[至上意志](<#至上意志>)》）**：均属 `高` 池；前者将平民转为享乐者（产凝聚力与随平民数缩放逻辑增长），后者按统治者技能每级降低岗位维护 `−0.25% / −0.5% / −1%`（格式塔直接加统治者技能 `+2 / +4 / +6`）。
 
 #### 4.5 全 95 项信条数值、格式塔映射与 S–D 梯队总表
 
@@ -281,162 +281,162 @@ type: text/markdown
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 稳定度（tenet_stability） | `低` / 无 | 全政体：星球稳定度 `+3 / +6 / +9` | **D** |
-| 凝聚力（tenet_unity） | `低` / 无 | 全政体：国家凝聚力 `+5% / +10% / +20%`（机械称《同步性》） | **D** |
-| 文明守序（tenet_civility） | `低` / 无 | 人口规模 `−2.5% / −5% / −10%`、犯罪/反常度 `−10 / −20 / −40`（蜂巢《循规蹈矩》、机械《运转正常》） | **D** |
+| [稳定度](<#稳定度>)（tenet_stability） | `低` / 无 | 全政体：星球稳定度 `+3 / +6 / +9` | **D** |
+| [凝聚力](<#凝聚力>)（tenet_unity） | `低` / 无 | 全政体：国家凝聚力 `+5% / +10% / +20%`（机械称《同步性》） | **D** |
+| [文明守序](<#文明守序>)（tenet_civility） | `低` / 无 | 人口规模 `−2.5% / −5% / −10%`、犯罪/反常度 `−10 / −20 / −40`（蜂巢《循规蹈矩》、机械《运转正常》） | **D** |
 
 ##### B. 威权池（`6` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 权威展示（tenet_spectacle_of_authority） | `默认` / 威权 | 影响 `+0.5 / +1 / +2`、基金 `+1 / +2 / +4`/百政客(协调员)、文娱(官僚)社会学 `+0.5 / +1 / +2` | **A** |
-| 青年用工（tenet_juvenile_employment） | `默认` / 威权 | 奴隶与劳工/简单子个体工作力 `+10% / +20% / +40%`（格式塔称《实用秩序》） | **A** |
-| 偶像崇拜（tenet_idolism） | `默认` / 威权 | 常规政客加执法者 `+2/3/4%` 与 `+0.5/1/2` 凝聚力；非荒野格式塔（《高阶功能》）复杂子个体 `+5/10/15%`、巡逻凝聚力 `+0.75/1.5/3`、**每百复杂子个体 `+1 / +2 / +3` 反常度**（`planet_crime_add`）；荒野增长 `+5/10/15%` | **B** |
-| 严格监控（tenet_surveillance） | `默认` / 威权 | 常规统治者 `+5/10/20%`、格式塔全工作力 `+2.5/5/10%`、执法/巡逻每百减人口维护 `−1/2/4%`（能量维护 `+0.25/0.5/1`） | **A** |
-| 行政执行（tenet_administrative_enforcement） | `默认` / 威权 | 解锁行星决议加政客/孵化/复制岗位；常规政客维护 `−10/20/30%`；格式塔（《中心主导》）稳定 `+4/6/8` | **B** |
-| 天赋特权（tenet_nepotism） | `默认` / 威权 | 免选举费、帝制自选继承职业；常规内阁技能 `+1/2/3`；格式塔（《认知优化》）内阁技能 `+2/3/4` | **A** |
-| 威权主义战略主义（tenet_strategism_authoritarian） | `低` / 威权 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%`（蜂巢《威权主义本能主义》/机械《威权主义指令主义》） | **D** |
-| 威权主义宣传主义（tenet_propagandism_authoritarian） | `低` / 威权 | 解锁广播诏令（`+10%` 辐射/推进）、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（设 `priority = low`，全 DLC 不可抽） | **D** |
+| [权威展示](<#权威展示>)（tenet_spectacle_of_authority） | `默认` / 威权 | 影响 `+0.5 / +1 / +2`、基金 `+1 / +2 / +4`/百政客(协调员)、文娱(官僚)社会学 `+0.5 / +1 / +2` | **A** |
+| [青年用工](<#青年用工>)（tenet_juvenile_employment） | `默认` / 威权 | 奴隶与劳工/简单子个体工作力 `+10% / +20% / +40%`（格式塔称《实用秩序》） | **A** |
+| [偶像崇拜](<#偶像崇拜>)（tenet_idolism） | `默认` / 威权 | 常规政客加执法者 `+2/3/4%` 与 `+0.5/1/2` 凝聚力；非荒野格式塔（《高阶功能》）复杂子个体 `+5/10/15%`、巡逻凝聚力 `+0.75/1.5/3`、**每百复杂子个体 `+1 / +2 / +3` 反常度**（`planet_crime_add`）；荒野增长 `+5/10/15%` | **B** |
+| [严格监控](<#严格监控>)（tenet_surveillance） | `默认` / 威权 | 常规统治者 `+5/10/20%`、格式塔全工作力 `+2.5/5/10%`、执法/巡逻每百减人口维护 `−1/2/4%`（能量维护 `+0.25/0.5/1`） | **A** |
+| [行政执行](<#行政执行>)（tenet_administrative_enforcement） | `默认` / 威权 | 解锁行星决议加政客/孵化/复制岗位；常规政客维护 `−10/20/30%`；格式塔（《中心主导》）稳定 `+4/6/8` | **B** |
+| [天赋特权](<#天赋特权>)（tenet_nepotism） | `默认` / 威权 | 免选举费、帝制自选继承职业；常规内阁技能 `+1/2/3`；格式塔（《认知优化》）内阁技能 `+2/3/4` | **A** |
+| [威权主义战略主义](<#威权主义战略主义>)（tenet_strategism_authoritarian） | `低` / 威权 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%`（蜂巢《威权主义本能主义》/机械《威权主义指令主义》） | **D** |
+| [威权主义宣传主义](<#威权主义宣传主义>)（tenet_propagandism_authoritarian） | `低` / 威权 | 解锁广播诏令（`+10%` 辐射/推进）、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（设 `priority = low`，全 DLC 不可抽） | **D** |
 
 ##### C. 平等池（`7` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 个人问责（tenet_personal_accountability） | `默认` / 平等 | 犯罪/反常度 `−7 / −15 / −30`、**稳定性收益乘数翻倍**（`stability_scaling_mult = 1`；蜂巢《对齐一致》/机械《系统完整性》） | **S** |
-| 自由通行（tenet_free_passage） | `默认` / 平等 | 失业迁徙 `+40/80/120%`、舰速 `+10/20/30%`、贸易站/超空间中继贸易 `+2/3/4`、难民吸引力 `+15/30/45%`（常规及失控机仆）、非游牧迁徙费 `−40/50/75%`（格式塔《机动主义》） | **B** |
-| 贤能统治（tenet_epistocracy） | `默认` / 平等 | 提前议程费 `−10/20/30%`、议程冷却 `−10/20/30%`、持续 `+10/20/30%`、负面领袖特质 `−1/2/3`（格式塔《知统系统》） | **B** |
-| 侧翼优先（tenet_laterality） | `默认` / 平等 | `4.6.1` 拆分为双段 `triggered_colony_modifier`（取代 `4.6.0` 单值）：常规每 `100` `worker` 劳工 + 每 `100` `ruler` 统治者各加专家产出 `+0.1% / +0.2% / +0.3%`（`count_owned_pop_category`）；非荒野格式塔每 `100` `complex_drone` 复杂子个体加初级子个体效率 `+0.1% / +0.2% / +0.3%`；荒野增长 `+5% / +10% / +15%` | **B** |
-| 共同参与（tenet_participation） | `默认` / 平等 | 常规派系 `+10/20/40%`、解锁《同心协力》（`living_standard_united_effort`）生活标准（统治者/专家/劳工三阶层幸福 `+20%`〔不含平民与奴隶〕、统治者与劳工工作力 `+5/10/20%`）；格式塔（《共振共鸣》）岗位产出 `+5/7.5/10%`、维护 `−10/20/30%` | **B** |
-| 高效立法（tenet_efficient_legislature） | `默认` / 平等 | 常规官僚维护 `−10/20/30%`、议程速 `+12/25/50%`、议程加政治力；格式塔（《适应能力》/《迭代升级》）协调员凝聚力 `+0.5/1/2` | **B** |
-| 和谐学说（tenet_harmonicism） | `默认` / 平等 | 共同体生态/大义/市场决议投票 `+15/30/45%`、决议效果强化 `1.5/2/2.5`、可紧急提交、难民吸引力 `+15/30/45%`（常规及失控机仆） | **C** |
-| 平等主义战略主义（tenet_strategism_egalitarian） | `低` / 平等 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
-| 平等主义宣传主义（tenet_propagandism_egalitarian） | `低` / 平等 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
+| [个人问责](<#个人问责>)（tenet_personal_accountability） | `默认` / 平等 | 犯罪/反常度 `−7 / −15 / −30`、**稳定性收益乘数翻倍**（`stability_scaling_mult = 1`；蜂巢《对齐一致》/机械《系统完整性》） | **S** |
+| [自由通行](<#自由通行>)（tenet_free_passage） | `默认` / 平等 | 失业迁徙 `+40/80/120%`、舰速 `+10/20/30%`、贸易站/超空间中继贸易 `+2/3/4`、难民吸引力 `+15/30/45%`（常规及失控机仆）、非游牧迁徙费 `−40/50/75%`（格式塔《机动主义》） | **B** |
+| [贤能统治](<#贤能统治>)（tenet_epistocracy） | `默认` / 平等 | 提前议程费 `−10/20/30%`、议程冷却 `−10/20/30%`、持续 `+10/20/30%`、负面领袖特质 `−1/2/3`（格式塔《知统系统》） | **B** |
+| [侧翼优先](<#侧翼优先>)（tenet_laterality） | `默认` / 平等 | `4.6.1` 拆分为双段 `triggered_colony_modifier`（取代 `4.6.0` 单值）：常规每 `100` `worker` 劳工 + 每 `100` `ruler` 统治者各加专家产出 `+0.1% / +0.2% / +0.3%`（`count_owned_pop_category`）；非荒野格式塔每 `100` `complex_drone` 复杂子个体加初级子个体效率 `+0.1% / +0.2% / +0.3%`；荒野增长 `+5% / +10% / +15%` | **B** |
+| [共同参与](<#共同参与>)（tenet_participation） | `默认` / 平等 | 常规派系 `+10/20/40%`、解锁《同心协力》（`living_standard_united_effort`）生活标准（统治者/专家/劳工三阶层幸福 `+20%`〔不含平民与奴隶〕、统治者与劳工工作力 `+5/10/20%`）；格式塔（《共振共鸣》）岗位产出 `+5/7.5/10%`、维护 `−10/20/30%` | **B** |
+| [高效立法](<#高效立法>)（tenet_efficient_legislature） | `默认` / 平等 | 常规官僚维护 `−10/20/30%`、议程速 `+12/25/50%`、议程加政治力；格式塔（《适应能力》/《迭代升级》）协调员凝聚力 `+0.5/1/2` | **B** |
+| [和谐学说](<#和谐学说>)（tenet_harmonicism） | `默认` / 平等 | 共同体生态/大义/市场决议投票 `+15/30/45%`、决议效果强化 `1.5/2/2.5`、可紧急提交、难民吸引力 `+15/30/45%`（常规及失控机仆） | **C** |
+| [平等主义战略主义](<#平等主义战略主义>)（tenet_strategism_egalitarian） | `低` / 平等 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
+| [平等主义宣传主义](<#平等主义宣传主义>)（tenet_propagandism_egalitarian） | `低` / 平等 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
 
 ##### D. 排外池（`6` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 安全保障（tenet_security） | `默认` / 排外 | 加密 `+2`；非游牧防御陆军 `+25/50/75%`、星基/平台甲 `+15/30/45%` 与伤害 `+10/20/30%`；**游牧**工程/生物学家产出 `+10/15/20%` | **C** |
-| 主权至上（tenet_sovereignty） | `默认` / 排外 | 星基速 `+5/10/20%`、上限 `+2/3/4`；非游牧星基建费 `−5/10/20%` 与建筑产出 `+20/40/60%`；**游牧**航站费 `−5/10/20%` 与星系采集 `+20/40/60%` | **C** |
-| 自给自足（tenet_self_sufficiency） | `默认` / 排外 | **仅不在星海共同体生效**：平民/维护工作力 `+10/20/30%`、商人贸易 `+1/2/3`（荒野贸易 `+10/20/30%`） | **D** |
-| 同质均一（tenet_homogeneity） | `默认` / 排外 | 文化工作者社会学 `+1/2/3`、每百名提供 `+2.5/5/7.5%` 物流增长（机械组装）；注：全 `common/` 未赋予 `capital_buildings_assembler_add`，故 乘数为 `0`（格式塔首都实际不加孵化/复制岗） | **C** |
-| 主张声明（tenet_assertion） | `默认` / 排外 | 宿敌影响 `+30/60/120%`、对手权重 `+10/20/30%`；非游牧宣称影响 `−10/20/30%` | **C** |
-| 闭关主义（tenet_seclusionism） | `默认` / 排外 | 犯罪/反常度乘数 `−5/10/20%`、稳定 `+3/5/10`、舒适度需求 `−10/20/40%`（格式塔《反离散主义》） | **C** |
-| 排外主义战略主义（tenet_strategism_xenophobe） | `低` / 排外 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
-| 排外主义宣传主义（tenet_propagandism_xenophobe） | `低` / 排外 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
+| [安全保障](<#安全保障>)（tenet_security） | `默认` / 排外 | 加密 `+2`；非游牧防御陆军 `+25/50/75%`、星基/平台甲 `+15/30/45%` 与伤害 `+10/20/30%`；**游牧**工程/生物学家产出 `+10/15/20%` | **C** |
+| [主权至上](<#主权至上>)（tenet_sovereignty） | `默认` / 排外 | 星基速 `+5/10/20%`、上限 `+2/3/4`；非游牧星基建费 `−5/10/20%` 与建筑产出 `+20/40/60%`；**游牧**航站费 `−5/10/20%` 与星系采集 `+20/40/60%` | **C** |
+| [自给自足](<#自给自足>)（tenet_self_sufficiency） | `默认` / 排外 | **仅不在星海共同体生效**：平民/维护工作力 `+10/20/30%`、商人贸易 `+1/2/3`（荒野贸易 `+10/20/30%`） | **D** |
+| [同质均一](<#同质均一>)（tenet_homogeneity） | `默认` / 排外 | 文化工作者社会学 `+1/2/3`、每百名提供 `+2.5/5/7.5%` 物流增长（机械组装）；注：全 `common/` 未赋予 `capital_buildings_assembler_add`，故 乘数为 `0`（格式塔首都实际不加孵化/复制岗） | **C** |
+| [主张声明](<#主张声明>)（tenet_assertion） | `默认` / 排外 | 宿敌影响 `+30/60/120%`、对手权重 `+10/20/30%`；非游牧宣称影响 `−10/20/30%` | **C** |
+| [闭关主义](<#闭关主义>)（tenet_seclusionism） | `默认` / 排外 | 犯罪/反常度乘数 `−5/10/20%`、稳定 `+3/5/10`、舒适度需求 `−10/20/40%`（格式塔《反离散主义》） | **C** |
+| [排外主义战略主义](<#排外主义战略主义>)（tenet_strategism_xenophobe） | `低` / 排外 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
+| [排外主义宣传主义](<#排外主义宣传主义>)（tenet_propagandism_xenophobe） | `低` / 排外 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
 
 ##### E. 亲外池（`6` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 多元主义（tenet_pluralism） | `默认` / 亲外 | **人口帝国规模 `−7% / −15% / −30%`**、外交影响维护 `−10/20/30%`、每 1% 星海力量 `+1/1.5/2` 基金、难民 `+20/40/60%` | **S** |
-| 网络化（tenet_networking） | `默认` / 亲外 | 影响 `+0.25/0.5/0.75`、每特使 `+1/2/3%` 贸易、每 1% 力量 `+0.2/0.4/0.6%` 外交权重 | **B** |
-| 和谐一致（tenet_concordance） | `默认` / 亲外 | 官员初始技能 `+1/2/3`、每百官僚/协调员提升信任上限 `+1` | **B** |
-| 包容并蓄（tenet_integration） | `默认` / 亲外 | 难民吸引力 `+10/20/30%`（常规及失控机仆）；常规外部领袖初始 `+1/2/3`、文娱贸易 `+1/2/4`、多物种增速 `+5%/种`；格式塔大使馆增速 `+2/3/4%`、商人贸易 `+1/2/4` | **B** |
-| 离散社群（tenet_diaspora） | `默认` / 亲外 | 需移民条约/开放边境：商科协议加成 `+10/20/40%`（格式塔减半）、好感 `+0.05/0.1/0.2`、信任上限 `+25/50/75`（格式塔 `+15/30/45`） | **C** |
-| 互利共生（tenet_mutualism） | `默认` / 亲外 | 外交权重 `+10/20/30%`、恩惠几率 `+0.5/1/2%`、每大使馆 `+6/9/12` 贸易、难民 `+10/20/30%` | **B** |
-| 亲外主义战略主义（tenet_strategism_xenophile） | `低` / 亲外 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
-| 亲外主义宣传主义（tenet_propagandism_xenophile） | `低` / 亲外 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
+| [多元主义](<#多元主义>)（tenet_pluralism） | `默认` / 亲外 | **人口帝国规模 `−7% / −15% / −30%`**、外交影响维护 `−10/20/30%`、每 1% 星海力量 `+1/1.5/2` 基金、难民 `+20/40/60%` | **S** |
+| [网络化](<#网络化>)（tenet_networking） | `默认` / 亲外 | 影响 `+0.25/0.5/0.75`、每特使 `+1/2/3%` 贸易、每 1% 力量 `+0.2/0.4/0.6%` 外交权重 | **B** |
+| [和谐一致](<#和谐一致>)（tenet_concordance） | `默认` / 亲外 | 官员初始技能 `+1/2/3`、每百官僚/协调员提升信任上限 `+1` | **B** |
+| [包容并蓄](<#包容并蓄>)（tenet_integration） | `默认` / 亲外 | 难民吸引力 `+10/20/30%`（常规及失控机仆）；常规外部领袖初始 `+1/2/3`、文娱贸易 `+1/2/4`、多物种增速 `+5%/种`；格式塔大使馆增速 `+2/3/4%`、商人贸易 `+1/2/4` | **B** |
+| [离散社群](<#离散社群>)（tenet_diaspora） | `默认` / 亲外 | 需移民条约/开放边境：商科协议加成 `+10/20/40%`（格式塔减半）、好感 `+0.05/0.1/0.2`、信任上限 `+25/50/75`（格式塔 `+15/30/45`） | **C** |
+| [互利共生](<#互利共生>)（tenet_mutualism） | `默认` / 亲外 | 外交权重 `+10/20/30%`、恩惠几率 `+0.5/1/2%`、每大使馆 `+6/9/12` 贸易、难民 `+10/20/30%` | **B** |
+| [亲外主义战略主义](<#亲外主义战略主义>)（tenet_strategism_xenophile） | `低` / 亲外 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
+| [亲外主义宣传主义](<#亲外主义宣传主义>)（tenet_propagandism_xenophile） | `低` / 亲外 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
 
 ##### F. 唯心池（`6` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 神圣谏言（tenet_sacred_counsel） | `默认` / 唯心+《至臻完人》 | 内阁技能 `+1/2/3`、执政吸引 `+15/30/45%`；**唯心官员可入任意非飞地内阁**（格式塔《灵性指引》） | **A** |
-| 神圣联合（tenet_sacred_union） | `默认` / 唯心 | 每百官僚/协调员加物流增长/组装 **`+0.5% / +1% / +1.5%`**（官僚另加 `+0.5/1/1.5` 食物/电/矿或 `+0.125/0.25/0.375` 合金维护；格式塔《广泛传播》） | **A** |
-| 统一主义（tenet_unism） | `默认` / 唯心 | 全政体：国家凝聚力 `+10% / +15% / +20%`、星球稳定 `+3 / +5 / +7` | **A** |
-| 更高律法（tenet_higher_law） | `默认` / 唯心 | 官僚维护 `−5/10/20%`；每百官僚/协调员加基金 `+1/1.5/2`、议程持续 `+0.3/0.6/0.9%` | **B** |
-| 谦逊克制（tenet_humility） | `默认` / 唯心 | 常规幸福 `+10/15/20%`、住房 `−10/20/30%`、解锁低维护生活标准；格式塔稳定 `+3/5/7`、人口维护 `−20/30/40%` | **B** |
-| 欢庆典礼（tenet_jubilation） | `默认` / 唯心 | 官僚/协调员每百产 `+1/2/4` 贸易；解锁议程 `agenda_jubilee`（运行期间随机资源 `+20%`） | **B** |
-| 神圣仪式（tenet_strategism_spiritualist） | `低` / 唯心 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
-| 传教主义（tenet_propagandism_spiritualist） | `低` / 唯心 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（设 `priority = low`，全 DLC 不可抽；仅无《至臻完人》唯心 4 槽可触） | **D** |
+| [神圣谏言](<#神圣谏言>)（tenet_sacred_counsel） | `默认` / 唯心+《[至臻完人](<#至臻完人>)》 | 内阁技能 `+1/2/3`、执政吸引 `+15/30/45%`；**唯心官员可入任意非飞地内阁**（格式塔《灵性指引》） | **A** |
+| [神圣联合](<#神圣联合>)（tenet_sacred_union） | `默认` / 唯心 | 每百官僚/协调员加物流增长/组装 **`+0.5% / +1% / +1.5%`**（官僚另加 `+0.5/1/1.5` 食物/电/矿或 `+0.125/0.25/0.375` 合金维护；格式塔《广泛传播》） | **A** |
+| [统一主义](<#统一主义>)（tenet_unism） | `默认` / 唯心 | 全政体：国家凝聚力 `+10% / +15% / +20%`、星球稳定 `+3 / +5 / +7` | **A** |
+| [更高律法](<#更高律法>)（tenet_higher_law） | `默认` / 唯心 | 官僚维护 `−5/10/20%`；每百官僚/协调员加基金 `+1/1.5/2`、议程持续 `+0.3/0.6/0.9%` | **B** |
+| [谦逊克制](<#谦逊克制>)（tenet_humility） | `默认` / 唯心 | 常规幸福 `+10/15/20%`、住房 `−10/20/30%`、解锁低维护生活标准；格式塔稳定 `+3/5/7`、人口维护 `−20/30/40%` | **B** |
+| [欢庆典礼](<#欢庆典礼>)（tenet_jubilation） | `默认` / 唯心 | 官僚/协调员每百产 `+1/2/4` 贸易；解锁议程 `agenda_jubilee`（运行期间随机资源 `+20%`） | **B** |
+| [神圣仪式](<#神圣仪式>)（tenet_strategism_spiritualist） | `低` / 唯心 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
+| [传教主义](<#传教主义>)（tenet_propagandism_spiritualist） | `低` / 唯心 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（设 `priority = low`，全 DLC 不可抽；仅无《[至臻完人](<#至臻完人>)》唯心 4 槽可触） | **D** |
 
 ##### G. 唯物池（`8` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 开源思想（tenet_open_sourcing） | `默认` / 唯物 | 常规解锁 **《知识交流》** + 贸易 `+5/7.5/10%`；非荒野格式塔维护子个体产 `+1/2/3` 贸易与 `+0.1/0.2/0.3` 三科研；荒野 `+5/10/15%` 贸易与 `+3/5/7%` 科研 | **S** |
-| 技术协同（tenet_techno_synergy） | `默认` / 唯物 | 每百研究员/计算子个体（**排除 `neural_chip`**）加常规工匠/蜂巢矿工/机械技工 `+0.5/1/1.5%`（游牧蜂巢加方舟稀有资源 `+1/2/3%`） | **S** |
-| 理性思辨（tenet_rationality） | `默认` / 唯物+《至臻完人》 | 常规科学家技能 `+1/2/3` 且 **可入任意非飞地内阁**；格式塔科学家技能 `+3/4/5` | **S** |
-| 求知精神（tenet_curiosity） | `默认` / 唯物 | 常规平民/非荒野格式塔维护子个体产 `+0.25/0.5/0.75` 三科科研（常规 `+0.1/0.2/0.3` CG；格式塔 `+0.2/0.4/0.6` 维生）；荒野科研速 `+5/7.5/10%` | **A** |
-| 消费主义（tenet_consumerism） | `默认` / 唯物 | 常规工匠贸易 `+2/3/4`；格式塔（《丰饶富足》）蜂巢农/矿/冶或机械技工贸易 `+1/1.5/2`（游牧石质蜂巢国家贸易 `+5/10/15%`） | **A** |
-| 观察洞见（tenet_observation） | `默认` / 唯物 | 非游牧研究站 `+20/40/60%`（游牧星基收集三科科研 `+20/40/60%`）、全政体岗位社会学研究 `+10/20/30%` | **B** |
-| 物质之理（tenet_physicality） | `默认` / 唯物 | 全政体：巨构凝聚力花费 `−15/30/45%`、星球岗位物理学研究 `+10/20/30%` | **B** |
-| 工程思维（tenet_engineering） | `默认` / 唯物 | 全政体：巨构维护 `−10/20/30%`、星球岗位工程学研究 `+10/20/30%` | **B** |
-| 唯物主义战略主义（tenet_strategism_materialist） | `低` / 唯物 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
-| 唯物主义宣传主义（tenet_propagandism_materialist） | `低` / 唯物 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
+| [开源思想](<#开源思想>)（tenet_open_sourcing） | `默认` / 唯物 | 常规解锁 **《[知识交流](<#知识交流>)》** + 贸易 `+5/7.5/10%`；非荒野格式塔维护子个体产 `+1/2/3` 贸易与 `+0.1/0.2/0.3` 三科研；荒野 `+5/10/15%` 贸易与 `+3/5/7%` 科研 | **S** |
+| [技术协同](<#技术协同>)（tenet_techno_synergy） | `默认` / 唯物 | 每百研究员/计算子个体（**排除 `neural_chip`**）加常规工匠/蜂巢矿工/机械技工 `+0.5/1/1.5%`（游牧蜂巢加方舟稀有资源 `+1/2/3%`） | **S** |
+| [理性思辨](<#理性思辨>)（tenet_rationality） | `默认` / 唯物+《[至臻完人](<#至臻完人>)》 | 常规科学家技能 `+1/2/3` 且 **可入任意非飞地内阁**；格式塔科学家技能 `+3/4/5` | **S** |
+| [求知精神](<#求知精神>)（tenet_curiosity） | `默认` / 唯物 | 常规平民/非荒野格式塔维护子个体产 `+0.25/0.5/0.75` 三科科研（常规 `+0.1/0.2/0.3` CG；格式塔 `+0.2/0.4/0.6` 维生）；荒野科研速 `+5/7.5/10%` | **A** |
+| [消费主义](<#消费主义>)（tenet_consumerism） | `默认` / 唯物 | 常规工匠贸易 `+2/3/4`；格式塔（《丰饶富足》）蜂巢农/矿/冶或机械技工贸易 `+1/1.5/2`（游牧石质蜂巢国家贸易 `+5/10/15%`） | **A** |
+| [观察洞见](<#观察洞见>)（tenet_observation） | `默认` / 唯物 | 非游牧研究站 `+20/40/60%`（游牧星基收集三科科研 `+20/40/60%`）、全政体岗位社会学研究 `+10/20/30%` | **B** |
+| [物质之理](<#物质之理>)（tenet_physicality） | `默认` / 唯物 | 全政体：巨构凝聚力花费 `−15/30/45%`、星球岗位物理学研究 `+10/20/30%` | **B** |
+| [工程思维](<#工程思维>)（tenet_engineering） | `默认` / 唯物 | 全政体：巨构维护 `−10/20/30%`、星球岗位工程学研究 `+10/20/30%` | **B** |
+| [唯物主义战略主义](<#唯物主义战略主义>)（tenet_strategism_materialist） | `低` / 唯物 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
+| [唯物主义宣传主义](<#唯物主义宣传主义>)（tenet_propagandism_materialist） | `低` / 唯物 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
 
 ##### H. 和平池（`6` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 道德和平主义（tenet_moral_pacifism） | `默认` / 和平 | **帝国规模效应 `−10% / −20% / −30%`**、边境摩擦 `−10/20/30%`、每 1% 星海力量加平民/维护工作力 `+0.5/1/1.5%` | **S** |
-| 维护和平（tenet_peacekeeping） | `默认` / 和平 | 影响 `+0.35/0.75/1.5`、解锁 `维护和平` 战争学说、按星海力量降低星基/航站建造与影响费 `−0.125/0.25/0.5%`/百分点 | **A** |
-| 和平繁荣（tenet_peaceful_prosperity） | `默认` / 和平 | 巨构造价 `−15/25/35%`、难民 `+20/40/60%`、解锁《和平繁荣》永久诏令（`−10/20/30%` 海容换 `+2.5/5/7.5%` 全岗位工作力） | **B** |
-| 自主自治（tenet_autonomy） | `默认` / 和平 | 乡村区(荒野全区)可造科研建筑；农民凝聚力 `+0.5/1/1.5`、矿工(游牧技工)合金 `+0.25/0.5/0.75`、技工(游牧士兵)CG `+0.5/1/1.5`（无 CG 加舒适） | **B** |
-| 生命尊崇（tenet_life_reverence） | `默认` / 和平 | 常规增速与医疗 `+5/10/20%`、陆军与海容 `−5/10/20%`；格式塔（机械《感性主义》）增速/组装与孵化/维护 `+10/20/30%`、陆军与海容 `−10/20/30%` | **B** |
-| 裁军主张（tenet_disarmament） | `默认` / 和平 | 持续和平每年 `+1` 稳定（上限 `+5/10/15`）与月好感 `+0.1`（上限 `+50/100/150`）；裁军议程减射速维护并在完成时拆 25% 舰队 | **C** |
-| 和平主义战略主义（tenet_strategism_pacifist） | `低` / 和平 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
-| 和平主义宣传主义（tenet_propagandism_pacifist） | `低` / 和平 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
+| [道德和平主义](<#道德和平主义>)（tenet_moral_pacifism） | `默认` / 和平 | **帝国规模效应 `−10% / −20% / −30%`**、边境摩擦 `−10/20/30%`、每 1% 星海力量加平民/维护工作力 `+0.5/1/1.5%` | **S** |
+| [维护和平](<#维护和平>)（tenet_peacekeeping） | `默认` / 和平 | 影响 `+0.35/0.75/1.5`、解锁 `维护和平` 战争学说、按星海力量降低星基/航站建造与影响费 `−0.125/0.25/0.5%`/百分点 | **A** |
+| [和平繁荣](<#和平繁荣>)（tenet_peaceful_prosperity） | `默认` / 和平 | 巨构造价 `−15/25/35%`、难民 `+20/40/60%`、解锁《[和平繁荣](<#和平繁荣>)》永久诏令（`−10/20/30%` 海容换 `+2.5/5/7.5%` 全岗位工作力） | **B** |
+| [自主自治](<#自主自治>)（tenet_autonomy） | `默认` / 和平 | 乡村区(荒野全区)可造科研建筑；农民凝聚力 `+0.5/1/1.5`、矿工(游牧技工)合金 `+0.25/0.5/0.75`、技工(游牧士兵)CG `+0.5/1/1.5`（无 CG 加舒适） | **B** |
+| [生命尊崇](<#生命尊崇>)（tenet_life_reverence） | `默认` / 和平 | 常规增速与医疗 `+5/10/20%`、陆军与海容 `−5/10/20%`；格式塔（机械《感性主义》）增速/组装与孵化/维护 `+10/20/30%`、陆军与海容 `−10/20/30%` | **B** |
+| [裁军主张](<#裁军主张>)（tenet_disarmament） | `默认` / 和平 | 持续和平每年 `+1` 稳定（上限 `+5/10/15`）与月好感 `+0.1`（上限 `+50/100/150`）；裁军议程减射速维护并在完成时拆 25% 舰队 | **C** |
+| [和平主义战略主义](<#和平主义战略主义>)（tenet_strategism_pacifist） | `低` / 和平 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
+| [和平主义宣传主义](<#和平主义宣传主义>)（tenet_propagandism_pacifist） | `低` / 和平 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
 
 ##### I. 军国池（`6` 项 `默认` + `2` 项 `低`）
 
 | 中文名与脚本 ID | 池权重与前提 | 常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名 | 评级与行号 |
 | --- | --- | --- | --- |
-| 指挥链路（tenet_chain_of_command） | `默认` / 军国+《至臻完人》 | 海容 `+5/10/20%`；常规司令初始 `+1/2/3` 且 **可入任意非飞地内阁**；格式塔（《组织管理》）内阁技能 `+1/2/3` | **S** |
-| 备战状态（tenet_readiness） | `默认` / 军国 | 全政体：冶金师产出 **`+7% / +15% / +30%`**（`planet_metallurgists_produces_mult`）、每百士兵海军容量 **`+1 / +2 / +4`**（`job_soldier_naval_cap_add`） | **A** |
-| 熔炉原则（tenet_crucible_principle） | `默认` / 军国 | 冶金师三科科研 `+0.2/0.4/0.6`、宇航与推进速 `+10/20/30%`；击毁敌舰按舰容获工程科研（基数 `25/50/100`） | **B** |
-| 力量投射（tenet_force_projection） | `默认` / 军国 | 驻扎 `≥75` 舰容军舰星系内殖民地工作力 `+3/5/7%`；议程 `agenda_show_of_force` 推进期按已用海容每点产 `0.2/0.4/0.8` 凝聚力 | **B** |
-| 战争债券（tenet_war_bonds） | `默认` / 军国 | 舰船维护 `−5/10/15%`；战时市场最高价降 `−15/30/45%`、交易费 `−5%` | **B** |
-| 民兵征召（tenet_militia_conscription） | `默认` / 军国 | 陆军成本 `−10/20/40%`、维护 `−30/60/90%`；非游牧平民加防卫军且防卫军产 `+0.1/0.2/0.3` 合金；**游牧**（《本能动员》/《防御分配》）每百平民方舟船体 `+1%`、士兵维护 `−10/20/30%` | **C** |
-| 军国主义战略主义（tenet_strategism_militarist） | `低` / 军国 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
-| 军国主义宣传主义（tenet_propagandism_militarist） | `低` / 军国 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
+| [指挥链路](<#指挥链路>)（tenet_chain_of_command） | `默认` / 军国+《[至臻完人](<#至臻完人>)》 | 海容 `+5/10/20%`；常规司令初始 `+1/2/3` 且 **可入任意非飞地内阁**；格式塔（《组织管理》）内阁技能 `+1/2/3` | **S** |
+| [备战状态](<#备战状态>)（tenet_readiness） | `默认` / 军国 | 全政体：冶金师产出 **`+7% / +15% / +30%`**（`planet_metallurgists_produces_mult`）、每百士兵海军容量 **`+1 / +2 / +4`**（`job_soldier_naval_cap_add`） | **A** |
+| [熔炉原则](<#熔炉原则>)（tenet_crucible_principle） | `默认` / 军国 | 冶金师三科科研 `+0.2/0.4/0.6`、宇航与推进速 `+10/20/30%`；击毁敌舰按舰容获工程科研（基数 `25/50/100`） | **B** |
+| [力量投射](<#力量投射>)（tenet_force_projection） | `默认` / 军国 | 驻扎 `≥75` 舰容军舰星系内殖民地工作力 `+3/5/7%`；议程 `agenda_show_of_force` 推进期按已用海容每点产 `0.2/0.4/0.8` 凝聚力 | **B** |
+| [战争债券](<#战争债券>)（tenet_war_bonds） | `默认` / 军国 | 舰船维护 `−5/10/15%`；战时市场最高价降 `−15/30/45%`、交易费 `−5%` | **B** |
+| [民兵征召](<#民兵征召>)（tenet_militia_conscription） | `默认` / 军国 | 陆军成本 `−10/20/40%`、维护 `−30/60/90%`；非游牧平民加防卫军且防卫军产 `+0.1/0.2/0.3` 合金；**游牧**（《本能动员》/《防御分配》）每百平民方舟船体 `+1%`、士兵维护 `−10/20/30%` | **C** |
+| [军国主义战略主义](<#军国主义战略主义>)（tenet_strategism_militarist） | `低` / 军国 | 议程速 `+10/20/40%`、冷却 `−5/10/20%`、对应议程效果 `+10/20/40%` | **D** |
+| [军国主义宣传主义](<#军国主义宣传主义>)（tenet_propagandism_militarist） | `低` / 军国 | 解锁广播诏令、基金 `+25/50/100`、常规倡导强度 `+10/20/30%`（全 DLC 不可抽） | **D** |
 
 ##### J. 《失落造主》先驱专属高权重池（`9` 项，`priority = high`，均仅 `1` 阶）
 
 | 中文名与脚本 ID | 匹配思潮与先驱 | 单阶效果与机制 | 评级与行号 |
 | --- | --- | --- | --- |
-| 战斗情报（tenet_lost_makers_vultaum） | 军国 / 沃陶姆 | 破译 `+3`、战时谍报上限 `+20`、每日谍报 `+100%` | **B** |
-| 栽培（tenet_lost_makers_yuht） | 排外 / 尤特 | 解锁生态改造、改造费 `−50%` 速 `+50%`、改造星获 `+1` 区划与 `+15%` 增速 | **C** |
-| 冲击学说（tenet_lost_makers_first_league） | 军国 / 第一联盟 | 造成厌战 `+25%`、陆军经验与伤害 `+50%`、舰速 `+15%` | **A** |
-| 有序卫生（tenet_lost_makers_irassian） | 威权 / 伊瑞森 | 主体增长 `+10%`；人口控制决议使受影响人口工作力 `+30%` | **A** |
-| 不侵犯（tenet_lost_makers_cybrex） | 和平 / 赛布雷克斯 | 非灭绝信任上限 `+25`、星系内舰船维护 `−15%` | **A** |
-| 维度性（tenet_lost_makers_zroni） | 唯物 / 泽珞 | 物理学速 `+25%`、异常研究 `+25%`、裂隙探索 `+25%`、潜入虚境冷却 `−25%` | **A** |
-| 根除信条（tenet_lost_makers_baol） | 军国 / 巴奥 | 死寂宜居 `+50%`；焦土决议转死寂并永久加 `+4` 最大区划与 `+50%` 防御陆军伤害 | **C** |
-| 感官享受（tenet_lost_makers_inetian） | 亲外 / 因内特贸易体 | 有机信任上限 `+30`、有机附庸月忠诚 `+2`、有机帝国好感 `+50` | **C** |
-| 主观性（tenet_lost_makers_adakkaria） | 唯物 / 阿达卡利亚 | 领袖维护 `−40%`、招募池 `+1`、每名领袖 `+1%` 社会学产出（蜂巢《情感性》/机械《情感处理》） | **A** |
+| [战斗情报](<#战斗情报>)（tenet_lost_makers_vultaum） | 军国 / 沃陶姆 | 破译 `+3`、战时谍报上限 `+20`、每日谍报 `+100%` | **B** |
+| [栽培](<#栽培>)（tenet_lost_makers_yuht） | 排外 / 尤特 | 解锁生态改造、改造费 `−50%` 速 `+50%`、改造星获 `+1` 区划与 `+15%` 增速 | **C** |
+| [冲击学说](<#冲击学说>)（tenet_lost_makers_first_league） | 军国 / 第一联盟 | 造成厌战 `+25%`、陆军经验与伤害 `+50%`、舰速 `+15%` | **A** |
+| [有序卫生](<#有序卫生>)（tenet_lost_makers_irassian） | 威权 / 伊瑞森 | 主体增长 `+10%`；人口控制决议使受影响人口工作力 `+30%` | **A** |
+| [不侵犯](<#不侵犯>)（tenet_lost_makers_cybrex） | 和平 / 赛布雷克斯 | 非灭绝信任上限 `+25`、星系内舰船维护 `−15%` | **A** |
+| [维度性](<#维度性>)（tenet_lost_makers_zroni） | 唯物 / 泽珞 | 物理学速 `+25%`、异常研究 `+25%`、裂隙探索 `+25%`、潜入虚境冷却 `−25%` | **A** |
+| [根除信条](<#根除信条>)（tenet_lost_makers_baol） | 军国 / 巴奥 | 死寂宜居 `+50%`；焦土决议转死寂并永久加 `+4` 最大区划与 `+50%` 防御陆军伤害 | **C** |
+| [感官享受](<#感官享受>)（tenet_lost_makers_inetian） | 亲外 / 因内特贸易体 | 有机信任上限 `+30`、有机附庸月忠诚 `+2`、有机帝国好感 `+50` | **C** |
+| [主观性](<#主观性>)（tenet_lost_makers_adakkaria） | 唯物 / 阿达卡利亚 | 领袖维护 `−40%`、招募池 `+1`、每名领袖 `+1%` 社会学产出（蜂巢《情感性》/机械《情感处理》） | **A** |
 
 ##### K. 《黄金世代》专属高权重池（`5` 项，`priority = high`，`ethics = []`）
 
 | 中文名与脚本 ID | 前置旗标 | `T1 → T3` 效果 | 评级与行号 |
 | --- | --- | --- | --- |
-| 领导之柱（tenet_pillars_leadership） | `golden_generation_tenet_pillars_leadership` | 领袖上限 `+1 / +1 / +1`、领袖维护 `−10% / −20% / −40%` | **A** |
-| 卓越信条（tenet_excellence_doctrine） | `golden_generation_tenet_excellence_doctrine` | 领袖经验 `+15% / +30% / +60%`、领袖寿命 `+10 / +20 / +40` 年 | **A** |
-| 最高指令（tenet_high_command） | `golden_generation_tenet_high_command` | 领袖技能 `+1 / +1 / +1`、执政思潮吸引 `+10% / +20% / +40%` | **A** |
-| 偏袒领导（tenet_favoritist_leadership） | `golden_generation_favoritism_tenet` | 负面领袖特质 `−1`、5 级及以上领袖经验 `+10% / +20% / +40%` | **B** |
-| 公正领导（tenet_equitable_leadership） | `golden_generation_equitable_tenet` | 负面领袖特质 `−1`、全体领袖经验 `+5% / +10% / +20%` | **B** |
+| [领导之柱](<#领导之柱>)（tenet_pillars_leadership） | `golden_generation_tenet_pillars_leadership` | 领袖上限 `+1 / +1 / +1`、领袖维护 `−10% / −20% / −40%` | **A** |
+| [卓越信条](<#卓越信条>)（tenet_excellence_doctrine） | `golden_generation_tenet_excellence_doctrine` | 领袖经验 `+15% / +30% / +60%`、领袖寿命 `+10 / +20 / +40` 年 | **A** |
+| [最高指令](<#最高指令>)（tenet_high_command） | `golden_generation_tenet_high_command` | 领袖技能 `+1 / +1 / +1`、执政思潮吸引 `+10% / +20% / +40%` | **A** |
+| [偏袒领导](<#偏袒领导>)（tenet_favoritist_leadership） | `golden_generation_favoritism_tenet` | 负面领袖特质 `−1`、5 级及以上领袖经验 `+10% / +20% / +40%` | **B** |
+| [公正领导](<#公正领导>)（tenet_equitable_leadership） | `golden_generation_equitable_tenet` | 负面领袖特质 `−1`、全体领袖经验 `+5% / +10% / +20%` | **B** |
 
 ##### L. 国民理念与虚境天选者触发高权重池（`11` 项，`priority = high`，`ethics = []`）
 
 | 中文名与脚本 ID | 前置条件 | 常规 / 格式塔（及游牧）`T1 → T3` 效果 | 评级与行号 |
 | --- | --- | --- | --- |
-| 享乐主义（tenet_hedonism） | 《寻乐者》 / 《企业享乐主义》 | 常规平民转享乐者（格式塔维护）产 `+0.1/0.2/0.3` 凝聚力、每百岗 `+0.15/0.3/0.6%` 逻辑增速（合成 `+0.05/0.1/0.15%`；荒野 `+10/20/30%`） | **S** |
-| 至上意志（tenet_supreme_will） | 《君临天下》或《帝国信仰》 | 常规每级统治者技能降低星球岗位维护 `−0.25/0.5/1%`（《君临天下》另加统治者经验 `+30/60/90%` 与 `+1` 特质备选）；格式塔统治技能 `+2/4/6` | **S** |
-| 器具狂信（tenet_cult_of_the_instrument） | 渴求之器具天选者 | 全政体：全人口工作力 `+5% / +10% / +15%`（同天选加好感、敌对减好感） | **S** |
-| 织缕狂信（tenet_cult_of_the_composer） | 生命之织缕天选者 | 物流增长与人口组装 `+10% / +20% / +30%`、信条影响力 `+0.1 / +0.15 / +0.2` | **S** |
-| 维度主义（tenet_dimensionalism） | 维度崇拜系列国策 | 稀有科技抽取 `+5/10/20%`、维度圣殿（游牧含方舟）凝聚力产出 `+50/100/200%` | **A** |
-| 隐秘（tenet_secrecy） | 秘密结社系列国策 | 情报加密 `+1 / +2 / +3`、信条影响力 `+0.5 / +1 / +1.5` | **A** |
-| 喰煞狂信（tenet_cult_of_the_eater） | 世界之喰煞天选者 | 陆军伤害 `+15% / +30% / +45%`、舰船射速 `+5% / +10% / +15%` | **A** |
-| 月窠狂信（tenet_cult_of_the_cradle） | 魂灵之月窠天选者 | 外交权重 `+5% / +10% / +15%`、信任增长 `+15% / +30% / +45%` | **B** |
-| 环保主义（tenet_environmentalism） | 《环保主义者》 | 常规人口 CG 维护 `−10/20/30%`（非 CG 每障碍 `−5/10/15%`）、宜居 `+5/10/15%`；游牧维护 `−5/10/15%`、枯竭冷却缩短 `−15/30/45%`、采集 `+10/20/30%` | **B** |
-| 献祭主义（tenet_sacrifism） | 死亡教团系列国策 | 舒适度需求 `−5/10/20%`；每次献祭加 `+0.1/0.2/0.3` 强度几率（非死教改解锁献祭 `600/1200/1800` 人口诏令） | **C** |
-| 星系涤净（tenet_galactic_purification） | 洁癖/灭绝/噬杀/炙热/纵火灭绝国策 | 净化岗位产出凝聚力 `+1 / +2 / +3` 与社会学研究 `+1 / +2 / +3` | **C** |
+| [享乐主义](<#享乐主义>)（tenet_hedonism） | 《[寻乐者](<#寻乐者>)》 / 《[企业享乐主义](<#企业享乐主义>)》 | 常规平民转享乐者（格式塔维护）产 `+0.1/0.2/0.3` 凝聚力、每百岗 `+0.15/0.3/0.6%` 逻辑增速（合成 `+0.05/0.1/0.15%`；荒野 `+10/20/30%`） | **S** |
+| [至上意志](<#至上意志>)（tenet_supreme_will） | 《[君临天下](<#君临天下>)》或《[帝国信仰](<#帝国信仰>)》 | 常规每级统治者技能降低星球岗位维护 `−0.25/0.5/1%`（《[君临天下](<#君临天下>)》另加统治者经验 `+30/60/90%` 与 `+1` 特质备选）；格式塔统治技能 `+2/4/6` | **S** |
+| [器具狂信](<#器具狂信>)（tenet_cult_of_the_instrument） | 渴求之器具天选者 | 全政体：全人口工作力 `+5% / +10% / +15%`（同天选加好感、敌对减好感） | **S** |
+| [织缕狂信](<#织缕狂信>)（tenet_cult_of_the_composer） | 生命之织缕天选者 | 物流增长与人口组装 `+10% / +20% / +30%`、信条影响力 `+0.1 / +0.15 / +0.2` | **S** |
+| [维度主义](<#维度主义>)（tenet_dimensionalism） | 维度崇拜系列国策 | 稀有科技抽取 `+5/10/20%`、维度圣殿（游牧含方舟）凝聚力产出 `+50/100/200%` | **A** |
+| [隐秘](<#隐秘>)（tenet_secrecy） | 秘密结社系列国策 | 情报加密 `+1 / +2 / +3`、信条影响力 `+0.5 / +1 / +1.5` | **A** |
+| [喰煞狂信](<#喰煞狂信>)（tenet_cult_of_the_eater） | 世界之喰煞天选者 | 陆军伤害 `+15% / +30% / +45%`、舰船射速 `+5% / +10% / +15%` | **A** |
+| [月窠狂信](<#月窠狂信>)（tenet_cult_of_the_cradle） | 魂灵之月窠天选者 | 外交权重 `+5% / +10% / +15%`、信任增长 `+15% / +30% / +45%` | **B** |
+| [环保主义](<#环保主义>)（tenet_environmentalism） | 《[环保主义者](<#环保主义者>)》 | 常规人口 CG 维护 `−10/20/30%`（非 CG 每障碍 `−5/10/15%`）、宜居 `+5/10/15%`；游牧维护 `−5/10/15%`、枯竭冷却缩短 `−15/30/45%`、采集 `+10/20/30%` | **B** |
+| [献祭主义](<#献祭主义>)（tenet_sacrifism） | 死亡教团系列国策 | 舒适度需求 `−5/10/20%`；每次献祭加 `+0.1/0.2/0.3` 强度几率（非死教改解锁献祭 `600/1200/1800` 人口诏令） | **C** |
+| [星系涤净](<#星系涤净>)（tenet_galactic_purification） | 洁癖/灭绝/噬杀/炙热/纵火灭绝国策 | 净化岗位产出凝聚力 `+1 / +2 / +3` 与社会学研究 `+1 / +2 / +3` | **C** |
 
 ---
 
 #### Wiki 补遗：思潮转变矩阵、意识形态场域/政策、信条议程与 `4.6.1` 实装校正
 
-> 来源：Stellaris Wiki 页面 `Ethics`、`Government`、`Ideology`、`Council`、《意志之力》、`Patch_4.6`、`Patch_4.6.X`（CC 授权，已改写为中文并逐项对照本地 `Corona Borealis v4.6.1` 脚本核验；凡 Wiki 与脚本不一致处一律保留本地脚本数值并注明差异）。
+> 来源：Stellaris Wiki 页面 `Ethics`、`Government`、`Ideology`、`Council`、《[意志之力](<#意志之力>)》、`Patch_4.6`、`Patch_4.6.X`（CC 授权，已改写为中文并逐项对照本地 `Corona Borealis v4.6.1` 脚本核验；凡 Wiki 与脚本不一致处一律保留本地脚本数值并注明差异）。
 
 ##### W1 思潮转变规则、`4.6` 派系镇压/扶持成本与领袖阶层权重（Wiki 页 `Ethics` / `Patch_4.6`）
 
@@ -451,16 +451,16 @@ type: text/markdown
 2. **`4.6` 派系操作成本对 Wiki“暂停换思潮技巧”的修正**：
    - Wiki `Ethics` 页面建议在暂停状态下先镇压拟剔除思潮、扶持其他派系，拥抱后再取消镇压。但 **`4.6` 实装规则**已将扶持与镇压派系动作改为每次固定消耗 **`1000` 凝聚力**（常量 `1000`；AI 保底预留 `3000`），且被镇压至覆灭的派系在 **`15–25` 年内无法重生**、其思潮吸引力惩罚持续保留 **`10` 年**（`Patch_4.6`）。执行暂停定向剔除前必须计入每次 `1000` 凝聚力的硬成本。
 3. **`4.6` 思潮领袖出身权重与特殊派系归类**：
-   - 思潮现决定新领袖优先抽取的社会阶层与岗位：威权偏向统治者阶层，平等偏向劳工与专家阶层，《同甘共苦》`civic_shared_burden` 与《劳工合作社》`civic_worker_coop` 从全阶层等权抽取，唯物主义额外偏好研究员等专业岗位；极端/纯粹思潮开局统治者固定持有该思潮的温和形态（`Patch_4.6`）。
-   - 《宣泄派》`pft_manifesti` 与《火山之灾》`pft_fire_cult` 等特殊派系现正式计入对应思潮派系，正常参与思潮吸引力与派系条件判定（`Patch_4.6`）。
+   - 思潮现决定新领袖优先抽取的社会阶层与岗位：威权偏向统治者阶层，平等偏向劳工与专家阶层，《[同甘共苦](<#同甘共苦>)》`civic_shared_burden` 与《[劳工合作社](<#劳工合作社>)》`civic_worker_coop` 从全阶层等权抽取，唯物主义额外偏好研究员等专业岗位；极端/纯粹思潮开局统治者固定持有该思潮的温和形态（`Patch_4.6`）。
+   - 《[宣泄派](<#宣泄派>)》`pft_manifesti` 与《[火山之灾](<#火山之灾>)》`pft_fire_cult` 等特殊派系现正式计入对应思潮派系，正常参与思潮吸引力与派系条件判定（`Patch_4.6`）。
 
 ##### W2 意识形态权威缩放、场域四阶全表与跨国传播修正（Wiki 页 `Ideology`）
 
 1. **同阵营外交、放弃惩罚与信条重抽/替换**：
    - 采纳同一意识形态的帝国互享 **`+50` 好感** 与 **`+0.1` 月度信任增长**（对意识形态权威翻倍）。
-   - **《意识形态权威》`ideological_custodian_modifier` 每多 `1` 个追随国加成**（叠加上限 `CUSTODIAN_MODIFIER_MULT_MAX = 5`）：执政思潮吸引 **`+25%`**、外交权重 **`+10%`**、官方意识形态维护 **`−10%`**、殖民地与星海殿堂意识形态场域各 **`+10%`**；新晋权威当场获 `100` 影响力、少量凝聚力及《星海殿堂》`tech_galactic_halls` 永久研究备选。
+   - **《意识形态权威》`ideological_custodian_modifier` 每多 `1` 个追随国加成**（叠加上限 `CUSTODIAN_MODIFIER_MULT_MAX = 5`）：执政思潮吸引 **`+25%`**、外交权重 **`+10%`**、官方意识形态维护 **`−10%`**、殖民地与星海殿堂意识形态场域各 **`+10%`**；新晋权威当场获 `100` 影响力、少量凝聚力及《[星海殿堂](<#星海殿堂>)》`tech_galactic_halls` 永久研究备选。
    - **主动放弃意识形态惩罚**：强制镇压对应派系且期间不可取消，施加 **`−5` 稳定度** 与每月 **`−10` 意识形态强度**（常量 `-10`）直至清零，且 **`10` 年内禁止重新采纳**。
-   - **强度自然衰减与里程碑**：每 `1` 点当前意识形态强度施加 `−0.005` 月度增长阻力；`250` 强度保底给《星海殿堂》`tech_galactic_halls` 备选并开第 `1` 信条槽（替换耗 `100` 影响力），`500` 强度解锁《意识形态投射》`tech_ideology_projection_1` 抽取并开第 `2` 信条槽（替换耗 `200` 影响力，装《四海皆臣》时同步开放[星海共同体](<#08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴>)意识形态法案），`750` 强度解锁常规转纯粹思潮/格式塔意识形态政策并开第 `3` 信条槽（替换耗 `300` 影响力），`1000` 强度在达成星海授命野望阶梯后开放第 `4` 槽（替换耗 `300` 影响力）。权威每 `180` 天可付 `100` 影响力重抽备选信条，各槽位替换独立享有 `3600` 天（`10` 年）冷却。
+   - **强度自然衰减与里程碑**：每 `1` 点当前意识形态强度施加 `−0.005` 月度增长阻力；`250` 强度保底给《[星海殿堂](<#星海殿堂>)》`tech_galactic_halls` 备选并开第 `1` 信条槽（替换耗 `100` 影响力），`500` 强度解锁《[意识形态投射](<#意识形态投射>)》`tech_ideology_projection_1` 抽取并开第 `2` 信条槽（替换耗 `200` 影响力，装《[四海皆臣](<#四海皆臣>)》时同步开放[星海共同体](<#星海共同体>)[意识形态法案](<#意识形态法案>)），`750` 强度解锁常规转纯粹思潮/格式塔意识形态政策并开第 `3` 信条槽（替换耗 `300` 影响力），`1000` 强度在达成星海授命野望阶梯后开放第 `4` 槽（替换耗 `300` 影响力）。权威每 `180` 天可付 `100` 影响力重抽备选信条，各槽位替换独立享有 `3600` 天（`10` 年）冷却。
 2. **意识形态场域（`Ideological Reach`）四阶完整收益表**（场域内人口思潮转变速度翻倍 `pop_ethics_shift_speed_mult = 1`）：
 
 | 强度区间与等级（关联科技） | 星基与宣称影响力花费 | 他国宣称己方花费 | 场域内自有星系规模与维护 |
@@ -472,42 +472,42 @@ type: text/markdown
 
 3. **外邦场域施压、方舟折减、跨国渗透与理念交锋勘误**：
    - **异端场域压制**：格式塔星系落入未采纳的外邦场域时，每月递增 **`+1` 反常度**（上限 **`+50`**）；常规帝国则解锁《压制意识形态》`decision_suppress_foreign_ideology` 决议（取消为 `decision_cancel_suppress_foreign_ideology`，；注：`decision_suppress_ideology` 仅为图标与本地化键名）。游牧方舟产生的基础意识形态场域比行星/巨构殖民地低 **`25%`**。
-   - **跨国境传播速率修正**：破译高于对方加密每点 `+5%`、拥有分部 `+25%`、附庸建有《真理部》`holding_propaganda_office` `+20%`、激活广播法令 `+10%`、同处联邦 `+10%`、移民条约 `+5%`、商业协定/科研协议/使馆各 `+2.5%`；宿敌 `−25%`、交战 `−25%`、含祝圣星球星系 `−25%`（外邦场域抗性下限 `FOREIGN_REACH_RESISTANCE_MIN = -0.9`）。
+   - **跨国境传播速率修正**：破译高于对方加密每点 `+5%`、拥有分部 `+25%`、附庸建有《[真理部](<#真理部>)》`holding_propaganda_office` `+20%`、激活广播法令 `+10%`、同处联邦 `+10%`、移民条约 `+5%`、商业协定/科研协议/使馆各 `+2.5%`；宿敌 `−25%`、交战 `−25%`、含[祝圣星球](<#祝圣星球>)星系 `−25%`（外邦场域抗性下限 `FOREIGN_REACH_RESISTANCE_MIN = -0.9`）。
    - **双场域交汇 `20` 年事件与 Wiki 勘误**：非灭绝帝国每 `20` 年可选择持续 `10` 年的应对修正——非游牧可选《外来影响力抗性》`foreign_influence_resistance`（闭境场域抗性 `+100%`、意识形态维护 `+25%`）；权威可选宣布对方为意识形态宿敌并获《理念交锋》`contest_of_ideas`（**交锋产生的意识形态强度 `+50%`** `ideological_strength_from_clashes_mult = 0.5`、意识形态维护 `+25%`，`:1261-1265`；**Wiki 勘误**：Wiki `Ideology` 页误写为“`+50%` 交锋场域抗性”，以本地脚本为准；另拥有至少 `1` 名意识形态宿敌时自动减免 `−20%` 意识形态维护）。
 
 ##### W3 《意识形态影响》政策与 `4.6.1` 格式塔 `75%` 强度解锁勘误（Wiki 页 `Ideology` / `Patch_4.6.X`）
 
-- **解锁门槛勘误（`750` 解锁、`1000` 触发）**：Wiki `Ideology` 页声称外交政策《意识形态影响》`policy_ideological_leverage` 在 `1000` 强度时解锁；实装脚本中，常规帝国在 **`750` 强度** 弹出纯粹思潮抉择事件 `forceofwill.2010/2015` 时（无论接受或拒绝）即置入解锁旗标 `ideological_leverage_unlocked`；`4.6.0` 旧版因格式塔无纯粹思潮事件导致漏发旗标，**`4.6.1` 正式版新增 `forceofwill.2060`，令格式塔同样在 `750` 强度（阈值 `750` 即 `75%`）解锁该政策**。当强度涨满 `1000` 时按所选政策自动结算：
+- **解锁门槛勘误（`750` 解锁、`1000` 触发）**：Wiki `Ideology` 页声称外交政策《[意识形态影响](<#意识形态影响>)》`policy_ideological_leverage` 在 `1000` 强度时解锁；实装脚本中，常规帝国在 **`750` 强度** 弹出纯粹思潮抉择事件 `forceofwill.2010/2015` 时（无论接受或拒绝）即置入解锁旗标 `ideological_leverage_unlocked`；`4.6.0` 旧版因格式塔无纯粹思潮事件导致漏发旗标，**`4.6.1` 正式版新增 `forceofwill.2060`，令格式塔同样在 `750` 强度（阈值 `750` 即 `75%`）解锁该政策**。当强度涨满 `1000` 时按所选政策自动结算：
 
 | 政策选项（官方名与脚本 ID） | 适用政体 | 满 `1000` 强度时的触发消耗 | 结算收益与持续时间 |
 | --- | --- | --- | --- |
 | 理想巡礼（ideological_leverage_triumph） | 常规帝国 | 消耗 `250` 意识形态强度 | 追随人口占比 `> 30%` 的所有殖民地获 `3` 年《理念游行》`parade_of_ideals`（执政思潮吸引 `+50%`、殖民地场域 `+10%`） |
-| 理想共振（ideological_leverage_resonation） | 格式塔意识 | 消耗 `250` 意识形态强度 | 所有自有殖民地获 `3` 年《理想共振》`resonation_of_ideals`（反常度 `−10`、殖民地场域 `+10%`） |
+| 理想共振（ideological_leverage_resonation） | [格式塔意识](<#格式塔意识>) | 消耗 `250` 意识形态强度 | 所有自有殖民地获 `3` 年《理想共振》`resonation_of_ideals`（反常度 `−10`、殖民地场域 `+10%`） |
 | 兑现人情（ideological_leverage_obligations） | 全政体通用 | 消耗 `250` 意识形态强度 | 向每一个采纳同一意识形态的其他帝国各收取 `+1` 外交人情 |
 | 保留影响力（ideological_leverage_preserve） | 全政体通用 | 不消耗强度（保持 `1000`） | 无额外爆发奖励，用于常驻维持满强度场域或冲刺第 `4` 信条槽 |
 
 ##### W4 思潮内阁议程、信条专属议程与多处 Wiki 数值勘误（Wiki 页 `Council` / `Patch_4.6` / `Patch_4.6.X`）
 
-1. **八大基础思潮[内阁议程](<#08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴>) 《意志之力》 加成（`Patch_4.6`）**：《崇高理想》《力量展示》《互惠互让》《敞开怀抱》《维持秩序》《激进增长》《自立自强》《我们为和平而来》八项思潮议程在筹备期间统一提供 **`−5%` 意识形态维护、`+5%` 意识形态场域**，启动后翻倍为 **`−10%` 意识形态维护、`+10%` 意识形态场域**。
-2. **六项《意志之力》信条与格式塔专属议程实装表**（*forceofwill*`）：
+1. **八大基础思潮[内阁议程](<#内阁议程>) 《[意志之力](<#意志之力>)》 加成（`Patch_4.6`）**：《[崇高理想](<#崇高理想>)》《[力量展示](<#力量展示>)》《[互惠互让](<#互惠互让>)》《[敞开怀抱](<#敞开怀抱>)》《[维持秩序](<#维持秩序>)》《[激进增长](<#激进增长>)》《[自立自强](<#自立自强>)》《[我们为和平而来](<#我们为和平而来>)》八项思潮议程在筹备期间统一提供 **`−5%` 意识形态维护、`+5%` 意识形态场域**，启动后翻倍为 **`−10%` 意识形态维护、`+10%` 意识形态场域**。
+2. **六项《[意志之力](<#意志之力>)》信条与格式塔专属议程实装表**（*forceofwill*`）：
 
 | 议程官方名与脚本 ID | 解锁前提 | 筹备期间持续修正（`T1 / T2 / T3`） | 启动瞬间效果与 Wiki 勘误说明 |
 | --- | --- | --- | --- |
-| 宪法改进（agenda_constitutional_improvement_1） | 常规 + 《高效立法》`tenet_efficient_legislature` | 月社会学研究 **`+5% / +10% / +20%`** | 永久提升人口政治力 **`+2 / +3 / +4`** 并获阶梯凝聚力（**Wiki 勘误**：Wiki 误写为每阶 `+5%` 即最高 `15%` 且政治力恒为 `+2`） |
-| 裁军（agenda_disarmament_1） / `agenda_disarmament_2` / `agenda_disarmament_3` | 《裁军主张》`tenet_disarmament` | 舰船维护与舰船射速各 **`−12% / −25% / −50%`**（内联展开 3 阶） | 拆毁 `25%` 自有军舰换取凝聚力与消费品；**`4.6.1` 修复不再波及联邦舰队、雇佣兵舰队与泛星系防卫军**（**Wiki 勘误**：Wiki 仅列一阶 `−12%` 漏写二三阶） |
-| 欢庆典礼（agenda_jubilee） | 《欢庆典礼》`tenet_jubilation` | 随机抽取基础或高级资源月收入 **`+20%`** | 立即获得该庆典资源 **`6` 个月** 产量；`4.6.1` 修复取消议程重抽资源的刷取漏洞 |
-| 武力展示（agenda_show_of_force） | 《力量投射》`tenet_force_projection` | 每点已用海军容量产 **`+0.2 / +0.4 / +0.8`** 月凝聚力 | 立即获得阶梯社会学研究奖励（**Wiki 勘误**：Wiki 仅列一阶 `+0.2` 漏写二三阶倍增） |
-| 颁定本能（agenda_codify_instinct） | 蜂巢首遇意识形态后暂拒创立项目 | 领袖经验获取 **`+15%`** | 重新开启 `2000` 社会学的蜂巢本能创立特殊项目 |
-| 颁定指令（agenda_codify_directive） | 机械首遇意识形态后暂拒创立项目 | 领袖经验获取 **`+15%`** | 重新开启 `2000` 社会学的机械指令创立特殊项目 |
+| [宪法改进](<#宪法改进>)（agenda_constitutional_improvement_1） | 常规 + 《[高效立法](<#高效立法>)》`tenet_efficient_legislature` | 月社会学研究 **`+5% / +10% / +20%`** | 永久提升人口政治力 **`+2 / +3 / +4`** 并获阶梯凝聚力（**Wiki 勘误**：Wiki 误写为每阶 `+5%` 即最高 `15%` 且政治力恒为 `+2`） |
+| [裁军](<#裁军>)（agenda_disarmament_1） / `agenda_disarmament_2` / `agenda_disarmament_3` | 《[裁军主张](<#裁军主张>)》`tenet_disarmament` | 舰船维护与舰船射速各 **`−12% / −25% / −50%`**（内联展开 3 阶） | 拆毁 `25%` 自有军舰换取凝聚力与消费品；**`4.6.1` 修复不再波及联邦舰队、雇佣兵舰队与泛星系防卫军**（**Wiki 勘误**：Wiki 仅列一阶 `−12%` 漏写二三阶） |
+| [欢庆典礼](<#欢庆典礼>)（agenda_jubilee） | 《[欢庆典礼](<#欢庆典礼>)》`tenet_jubilation` | 随机抽取基础或高级资源月收入 **`+20%`** | 立即获得该庆典资源 **`6` 个月** 产量；`4.6.1` 修复取消议程重抽资源的刷取漏洞 |
+| [武力展示](<#武力展示>)（agenda_show_of_force） | 《[力量投射](<#力量投射>)》`tenet_force_projection` | 每点已用海军容量产 **`+0.2 / +0.4 / +0.8`** 月凝聚力 | 立即获得阶梯社会学研究奖励（**Wiki 勘误**：Wiki 仅列一阶 `+0.2` 漏写二三阶倍增） |
+| [颁定本能](<#颁定本能>)（agenda_codify_instinct） | 蜂巢首遇意识形态后暂拒创立项目 | 领袖经验获取 **`+15%`** | 重新开启 `2000` 社会学的蜂巢本能创立特殊项目 |
+| [颁定指令](<#颁定指令>)（agenda_codify_directive） | 机械首遇意识形态后暂拒创立项目 | 领袖经验获取 **`+15%`** | 重新开启 `2000` 社会学的机械指令创立特殊项目 |
 
-3. **《文明守序》`tenet_civility` 三阶犯罪减免勘误**：Wiki `Ideology` 页将三阶犯罪减免误记为 `−30`，本地脚本实装值为 **`−40`**（正文 4.5.A 表已按 `−40` 著录）。
+3. **《[文明守序](<#文明守序>)》`tenet_civility` 三阶犯罪减免勘误**：Wiki `Ideology` 页将三阶犯罪减免误记为 `−30`，本地脚本实装值为 **`−40`**（正文 4.5.A 表已按 `−40` 著录）。
 
 ##### W5 `Patch 4.6.1` 场域算法、星海殿堂生物舰造价与外交校正（Wiki 页 `Patch_4.6.X`）
 
-- **场域加成顺序重算与游牧驿站限流**：`4.6.1` 将意识形态场域百分比修正改为在幂函数 `10 × ReachScore^0.35 − 10` **之前**结算，大幅压缩了极端膨胀场景（尤其是游牧驿站叠乘）的异常辐射半径；同时驿站模块《意识形态阵列》`sm_waystation_ideology_array` 现限制为**每个驿站网络唯一（限 `1` 座）**。
-- **《星海殿堂》生物舰食物替代转正**：现对生物舰帝国（`country_uses_bio_ships = yes`）将合金成本减半（`1250` 合金）并按 `1.75` 倍率（`halved_alloy_to_food_cost_ratio`）折算追加食物建造成本。
-- **方舟庆典、反常度与战争退盟修复**：游牧方舟驶离自身意识形态场域后不再丢失《弘扬意识形态》`decision_celebrate_ideology` 决议；格式塔谍报负面修正《认知失调》`modifier_sow_ideological_doubt_gestalt` 的反常度惩罚恢复正常生效；处于战争状态的国家不能再通过意识形态最后通牒退出联邦；已修复商业协定配合《知识交流》收入失控暴涨的漏洞。
-- **《意志之力》终局统一战争归并**：解锁统一阶段（`force_of_will_unification_unlock`，按星海强度最高提供 `+100%` 对失落/觉醒帝国伤害）后，每个失落帝国现改为对意识形态追随者发起**单一战争**（其余追随国作为防御方参战），且野望胜利判定现仅统计《意志之力》帝国自身参与的战争。
+- **场域加成顺序重算与游牧驿站限流**：`4.6.1` 将意识形态场域百分比修正改为在幂函数 `10 × ReachScore^0.35 − 10` **之前**结算，大幅压缩了极端膨胀场景（尤其是游牧驿站叠乘）的异常辐射半径；同时驿站模块《[意识形态阵列](<#意识形态阵列>)》`sm_waystation_ideology_array` 现限制为**每个驿站网络唯一（限 `1` 座）**。
+- **《[星海殿堂](<#星海殿堂>)》生物舰食物替代转正**：现对生物舰帝国（`country_uses_bio_ships = yes`）将合金成本减半（`1250` 合金）并按 `1.75` 倍率（`halved_alloy_to_food_cost_ratio`）折算追加食物建造成本。
+- **方舟庆典、反常度与战争退盟修复**：游牧方舟驶离自身意识形态场域后不再丢失《[弘扬意识形态](<#弘扬意识形态>)》`decision_celebrate_ideology` 决议；格式塔谍报负面修正《认知失调》`modifier_sow_ideological_doubt_gestalt` 的反常度惩罚恢复正常生效；处于战争状态的国家不能再通过意识形态最后通牒退出联邦；已修复商业协定配合《[知识交流](<#知识交流>)》收入失控暴涨的漏洞。
+- **《[意志之力](<#意志之力>)》终局统一战争归并**：解锁统一阶段（`force_of_will_unification_unlock`，按星海强度最高提供 `+100%` 对失落/[觉醒帝国](<#觉醒帝国>)伤害）后，每个失落帝国现改为对意识形态追随者发起**单一战争**（其余追随国作为防御方参战），且野望胜利判定现仅统计《[意志之力](<#意志之力>)》帝国自身参与的战争。
 
 ---
 

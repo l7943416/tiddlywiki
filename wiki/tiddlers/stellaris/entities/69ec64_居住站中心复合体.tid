@@ -1,0 +1,21 @@
+created: 20261213020258000
+entity-all-categories: 巨型结构 / 舰船与星基 / 巨型结构阶段
+entity-category: 巨型结构
+entity-en: Habitat Central Complex
+entity-ids: habitat_central_complex, habitat_central_complex_restored
+entity-summary: 居住站复合体的核心轨道站，可以容纳若干人口并在非宜居行星的轨道上为建筑和区划提供空间。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
+title: 居住站中心复合体
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.7 · 全舰船、失落舰、方舟、巨兽与星基完整图鉴（320 船体）]]
+* [[11.2 · 全舰船尺寸原始数值表（共 320 项）]]
+* [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+* [[14 · 控制台指令作弊码与全实体ID速查手册]]

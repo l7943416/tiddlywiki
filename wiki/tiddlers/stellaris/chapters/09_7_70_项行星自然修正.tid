@@ -1,6 +1,6 @@
 caption: 09.7 · 70 项行星自然修正
-created: 20261212164756000
-modified: 20261212164756000
+created: 20261213020258000
+modified: 20261213020258000
 source-file: 09_百科_博物标本风暴地貌地面战谍报与AI性格.md
 stellaris-anchor: 09_planet_mod
 stellaris-kind: chapter
@@ -24,13 +24,13 @@ type: text/markdown
 | --- | --- | --- | --- |
 | 丰富的地热活动（pm_abundant_geothermal_activity） | abundant_geothermal_activity | 条件生成 | planet_technician_engineering_research_produces_add=1；district_generator_max_add=4 |
 | 古代自动化技术（pm_ancient_automation） | ancient_automation | 条件生成 | 无额外数值修正 |
-| 古代工厂（pm_ancient_factory） | ancient_factory | 条件生成 | 无额外数值修正 |
+| [古代工厂](<#古代工厂>)（pm_ancient_factory） | ancient_factory | 条件生成 | 无额外数值修正 |
 | 古代铸造星球（pm_ancient_forgeworld） | ancient_forgeworld | 条件生成 | 无额外数值修正 |
 | 古代轨道武器（pm_ancient_weapon） | ancient_weapon | 条件生成 | 无额外数值修正 |
 | 电弧熔炉：赤道环带（pm_arc_furnace_1） | orbital_arc_furnace_1_mod | 条件生成 | station_gatherers_produces_mult=0.25 |
 | 电弧熔炉：钻井泵机（pm_arc_furnace_2） | orbital_arc_furnace_2_mod | 条件生成 | station_gatherers_produces_mult=0.50 |
 | 电弧熔炉：超深钻提取（pm_arc_furnace_3） | orbital_arc_furnace_3_mod | 条件生成 | station_gatherers_produces_mult=0.75 |
-| 电弧熔炉（pm_arc_furnace_4） | orbital_arc_furnace_4_mod | 条件生成 | station_gatherers_produces_mult=1.00 |
+| [电弧熔炉](<#电弧熔炉>)（pm_arc_furnace_4） | orbital_arc_furnace_4_mod | 条件生成 | station_gatherers_produces_mult=1.00 |
 | 小行星带（pm_asteroid_belt） | asteroid_belt | 条件生成 | planet_miners_engineering_research_produces_add=1；district_mining_max_add=4 |
 | 小行星撞击（pm_asteroid_impacts） | asteroid_impacts | 条件生成 | pop_environment_tolerance=-0.05；planet_jobs_minerals_produces_mult=0.05；district_mining_max_add=2 |
 | 催情大气（pm_atmospheric_aphrodisiac） | atmospheric_aphrodisiac | 条件生成 | pop_environment_tolerance=0.05；logistic_growth_mult=0.1；pop_government_ethic_attraction=-0.20 |
@@ -43,7 +43,7 @@ type: text/markdown
 | 温顺生物群（pm_docile_fauna） | docile_fauna | 条件生成 | pop_environment_tolerance=0.1；pop_happiness=0.05；planet_jobs_society_research_produces_mult=0.25 |
 | 戴森云：阵列（pm_dyson_swarm_1） | dyson_swarm_1_mod | 条件生成 | station_gatherers_produces_mult=5；station_researchers_produces_mult=5 |
 | 戴森云：星座（pm_dyson_swarm_2） | dyson_swarm_2_mod | 条件生成 | station_gatherers_produces_mult=15；station_researchers_produces_mult=15 |
-| 戴森云（pm_dyson_swarm_3） | dyson_swarm_3_mod | 条件生成 | station_gatherers_produces_mult=30；station_researchers_produces_mult=30 |
+| [戴森云](<#戴森云>)（pm_dyson_swarm_3） | dyson_swarm_3_mod | 条件生成 | station_gatherers_produces_mult=30；station_researchers_produces_mult=30 |
 | 卫星繁多（pm_extensive_moon_system） | extensive_moon_system | 条件生成 | 无额外数值修正 |
 | 三星开泰（pm_favorable_trine） | favorable_trine | 条件生成 | planet_stability_mult=0.13；planet_jobs_unity_produces_mult=0.13 |
 | 地热冶金（pm_geothermic_metallurgy） | geothermic_metallurgy | 条件生成 | planet_miners_alloys_produces_add=1 |
@@ -59,7 +59,7 @@ type: text/markdown
 | 高品质矿物（pm_mineral_rich） | mineral_rich | 条件生成 | planet_jobs_minerals_produces_mult=0.15；district_mining_max_add=4 |
 | 航行（pm_mobile） | mobile | - | planet_jobs_unity_produces_mult=0.75；planet_jobs_physics_research_produces_mult=0.75；planet_jobs_society_research_produces_mult=0.75；planet_jobs_engineering_research_produces_mult=0.75；planet_jobs_energy_produces_mult=-0.75；planet_jobs_minerals_produces_mult=-0.75；等共10项 |
 | 自然景观（pm_natural_beauty） | natural_beauty | 条件生成 | pop_happiness=0.05；planet_resettlement_unemployed_destination_mult=0.25 |
-| 产品尖塔（pm_obsessional_directive） | obsessional_directive_mod | 条件生成 | 无额外数值修正 |
+| [产品尖塔](<#产品尖塔>)（pm_obsessional_directive） | obsessional_directive_mod | 条件生成 | 无额外数值修正 |
 | 黑曜石湖泊（pm_obsidian_lakes） | obsidian_lakes | 条件生成 | district_mining_max_add=2；planet_miners_rare_crystals_produces_add=0.2；planet_housing_mult=-0.1 |
 | 黑曜石湖泊（pm_obsidian_lakes_volcanic） | obsidian_lakes_volcanic | 条件生成 | district_mining_max_add=2；planet_miners_rare_crystals_produces_add=0.2；planet_housing_mult=-0.1 |
 
@@ -67,19 +67,19 @@ type: text/markdown
 
 | 行星修正（ID） | 静态修正键名 | 基础生成权重 | 实装数值修正（Habitability / Jobs / Districts） |
 | --- | --- | --- | --- |
-| 残骸场（pm_payback_debris_field） | payback_debris_field | 条件生成 | pop_environment_tolerance=-0.30；planet_structures_cost_mult=0.15；planet_structures_upkeep_mult=0.50 |
+| [残骸场](<#残骸场>)（pm_payback_debris_field） | payback_debris_field | 条件生成 | pop_environment_tolerance=-0.30；planet_structures_cost_mult=0.15；planet_structures_upkeep_mult=0.50 |
 | 耀眼光芒（pm_radiant_luminary） | radiant_luminary | 条件生成 | planet_jobs_energy_produces_mult=0.33 |
 | 丰富的菌群（pm_rich_mircoflora） | rich_mircoflora | 条件生成 | district_farming_max_add=4；planet_farmers_society_research_produces_add=1 |
-| 机器人劳工（pm_robot_workers） | robot_workers | 条件生成 | 无额外数值修正 |
-| 虚境之门（pm_shroud_portal） | shroud_portal | 条件生成 | pop_happiness=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
-| 虚境之门（pm_shroud_portal_gestalt） | shroud_portal_gestalt | 条件生成 | planet_jobs_unity_produces_mult=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
-| 虚境落穴（pm_shroudfall） | shroudfall | 条件生成 | planet_jobs_society_research_produces_mult=-0.15；planet_researchers_upkeep_mult=0.15 |
-| 停泊（pm_stationary） | stationary | - | planet_jobs_energy_produces_mult=0.75；planet_jobs_minerals_produces_mult=0.75；planet_jobs_food_produces_mult=0.75；planet_jobs_consumer_goods_produces_mult=0.75；planet_jobs_alloys_produces_mult=0.75；planet_jobs_trade_produces_mult=0.75；等共10项 |
+| [机器人劳工](<#机器人劳工>)（pm_robot_workers） | robot_workers | 条件生成 | 无额外数值修正 |
+| [虚境之门](<#虚境之门>)（pm_shroud_portal） | shroud_portal | 条件生成 | pop_happiness=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
+| [虚境之门](<#虚境之门>)（pm_shroud_portal_gestalt） | shroud_portal_gestalt | 条件生成 | planet_jobs_unity_produces_mult=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
+| [虚境落穴](<#虚境落穴>)（pm_shroudfall） | shroudfall | 条件生成 | planet_jobs_society_research_produces_mult=-0.15；planet_researchers_upkeep_mult=0.15 |
+| [停泊](<#停泊>)（pm_stationary） | stationary | - | planet_jobs_energy_produces_mult=0.75；planet_jobs_minerals_produces_mult=0.75；planet_jobs_food_produces_mult=0.75；planet_jobs_consumer_goods_produces_mult=0.75；planet_jobs_alloys_produces_mult=0.75；planet_jobs_trade_produces_mult=0.75；等共10项 |
 | 平流层喷口（pm_stratovents） | stratovents | 条件生成 | planet_jobs_society_research_produces_mult=0.05；planet_jobs_engineering_research_produces_mult=0.05 |
 | 强力磁场（pm_strong_magnetic_field） | strong_magnetic_field | 条件生成 | planet_technician_physics_research_produces_add=1；district_generator_max_add=4 |
 | 地底野生动物（pm_subterranean_wildlife） | subterranean_wildlife | 条件生成 | planet_max_districts_add=2；planet_structures_upkeep_mult=0.2；planet_miners_society_research_produces_add=1；district_mining_max_add=4 |
 | 潮汐锁定（pm_tidal_locked） | tidal_locked | 条件生成 | planet_max_districts_mult=-0.30；district_farming_max_add=-3 |
-| 泰坦巨兽（pm_titanic_life） | titanic_life | 条件生成 | planet_jobs_society_research_produces_mult=0.25 |
+| [泰坦巨兽](<#泰坦巨兽>)（pm_titanic_life） | titanic_life | 条件生成 | planet_jobs_society_research_produces_mult=0.25 |
 | 超品矿物（pm_ultra_rich） | ultra_rich | 条件生成 | planet_jobs_minerals_produces_mult=0.25；district_mining_max_add=8 |
 | 未校准的护盾投射器（pm_unaligned_shields） | checklist_unaligned_shields | 条件生成 | ship_shield_mult=-0.50；ship_shield_regen_mult=-0.50 |
 | 战场回收（pm_unplugged_battlefield） | unplugged_battlefield | 条件生成 | pop_amenities_usage_mult=-0.5 |

@@ -1,0 +1,20 @@
+created: 20261213020258000
+entity-all-categories: 武器与舰载机 / 武器与组件 / 太空兽群变异
+entity-category: 武器与舰载机
+entity-en: Zro Pods
+entity-ids: PSIONIC_BIO_LAUNCHER, BIO_PSIONIC_TORPEDO, PSIONIC_BIO_LAUNCHER_SMALL, PSIONIC_BIO_LAUNCHER_MEDIUM, PSIONIC_BIO_LAUNCHER_LARGE, PSIONIC_BIO_LAUNCHER_EXTRA_LARGE
+entity-summary: 这些高度集中的泽珞喷发物可以在多重现实之间相移，使得绝大部分能量可以不受干扰地穿透敌方护盾。一旦最终与实体物体接触，其破坏效果将呈指数级增长。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/武器与舰载机 Stellaris v4.6.1 agent-inbox
+title: 泽珞荚
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[05.6 · 全武器与舰载机完整图鉴（329 武器族／652 模板）]]
+* [[11.1 · 全武器与舰载机原始数值表（共 652 项）]]
+* [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]

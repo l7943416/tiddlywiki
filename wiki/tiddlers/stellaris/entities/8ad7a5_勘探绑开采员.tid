@@ -1,0 +1,18 @@
+created: 20261213020258000
+entity-all-categories: 物种特质 / 领袖特质
+entity-category: 物种特质
+entity-en: Prospectorium Extractor
+entity-ids: leader_trait_prospectorium_extractor
+entity-summary: 能量、合金、矿物，这一切都能实现我们的雄心。开采员可以最大化这些物资的获取量。
+modified: 20261213020258000
+stellaris-kind: entity
+stellaris-version: 4.6.1
+tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
+title: 勘探绑开采员
+type: text/vnd.tiddlywiki
+
+{{||群星知识库/词条模板}}
+
+!! 核心定义与主要出处
+
+* [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
