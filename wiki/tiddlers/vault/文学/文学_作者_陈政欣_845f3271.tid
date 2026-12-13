@@ -1,0 +1,74 @@
+caption: 作者档案：陈政欣
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 陈政欣
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/陈政欣.md
+vault-zone: 文学
+
+# 陈政欣
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `9` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `9` 篇），主署名正文约 `19,733` 字
+- **副刊活跃年份**：`2019–2025`
+- **专栏 / 特辑**：`我的那本书` · `颠覆名言之一` · `颠覆名言之二`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-08-05` | [[《荡漾水乡》|我的那本书陈政欣荡漾水乡]] | 我的那本书 | `1,231` |
+| `2021-08-03` | [[瑰丽年华（下）|陈政欣瑰丽年华下]] | 星洲日报·文艺春秋 | `1,474` |
+| `2021-07-30` | [[瑰丽年华（上）|陈政欣瑰丽年华上]] | 星洲日报·文艺春秋 | `2,523` |
+| `2020-12-08` | [[站蹲论|颠覆名言之二陈政欣站蹲论]] | 颠覆名言之二 | `396` |
+| `2020-10-30` | [[独立那一天|陈政欣独立那一天]] | 星洲日报·文艺春秋 | `2,524` |
+| `2020-08-25` | [[站与跪|颠覆名言之一陈政欣站与跪]] | 颠覆名言之一 | `439` |
+| `2019-12-24` | [[暗流涌动（下）|陈政欣暗流涌动下]] | 星洲日报·文艺春秋 | `4,579` |
+| `2019-12-20` | [[暗流涌动（上）|陈政欣暗流涌动上]] | 星洲日报·文艺春秋 | `4,847` |
+| `2019-08-16` | [[云端深处故乡情（下）|陈政欣云端深处故乡情下]] | 星洲日报·文艺春秋 | `1,720` |

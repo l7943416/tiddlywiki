@@ -1,0 +1,237 @@
+caption: 用ChatGPT写开发信：一个prompt搞定客户开发！
+created: 20261125002615000
+modified: 20261125002615000
+source-url: https://mp.weixin.qq.com/s?src=11&timestamp=1732115232&ver=5640&signature=RngBi0TtfAEeb*r4N8QTprD-AlmmIP-BcIgLr0wrOCOKjBliBDDTPQz0EStsiIVFSPGr0ENcdip4eci2Z6dfW8u1abpe*zyklyrS9SjGRQdty1xuNAiRU1CL746SXWq6&new=1
+tags: obsidian-vault 温区参考 Clippings clippings
+title: 用ChatGPT写开发信：一个prompt搞定客户开发！
+type: text/markdown
+vault-path: Clippings/用ChatGPT写开发信：一个prompt搞定客户开发！.md
+vault-zone: Clippings
+
+**!大家好，我是阿拉蕾。
+
+在米课圈APP，我看到大家把ChatGPT玩出花来了，但好像还没人提到如何用GPT写开发信。
+
+米友@张晓克 又研究出了让GPTs写mailgroup的操作流程，咱们外贸人真是学无止境，开发客户越来越轻松了！
+
+作者 | 张晓克
+
+来源 | 米课圈
+
+上篇文章[《六步教你创建外贸人专用GPT，让开发客户事半功倍！》](http://mp.weixin.qq.com/s?__biz=MzIwMjY2MTcxOA==&mid=2247534200&idx=1&sn=183e6a88be67084fe1b926030c51268d&chksm=96d94c41a1aec557ed13deead696348c099984a1a68f5636afc5ad88c5f8303ee097cca5a3f7&scene=21#wechat_redirect)尝试写了一下GPTS和Google主动开发的结合。
+
+有米友问到关于GPTS提问方式的问题，如果大家GPTS用的不是特别多，在跟GPTS提问的时候建议可以参考以下这个公式：
+
+**GPT沟通初阶万能公式：角色+背景+任务+格式要求 = 初阶完美格式**，举两个例子
+
+**举例1：**
+
+角色：美妆博主
+
+背景：针对新上市的口红
+
+任务：写一篇小红书文案
+
+格式要求：吸引性简介和使用体验
+
+那么准确提示词应该是：
+
+我是一名美妆博主，最近试用了一款新上市的口红，你能帮我撰写一篇小红书文案吗？要求集合吸引性的简介和真实使用体验来描述。
+
+**举例2：**
+
+角色：外贸业务员
+
+任务：专业5段落mailgroup开发信内容
+
+背景：开发客户
+
+格式要求：要求商务性更强，体现公司产品的价值value，内容中有钩子，并且内容层次递进。
+
+那么准确提示词应该是：
+
+我是一名有10年专业出口外贸经验的业务员，我正在针对国外潜在客户写开发信做开发，现在需要也5段专业的mailgroup开发信来发客户。
+
+了解了跟GPT沟通提问的方式，我们进入今天的主题，这篇文章主要思考三个点：
+
+**一. 如何让GPTS更好地理解和懂我们的公司和产品**
+
+**二. 在第1点的基础上，让GPTS帮我们写许可式开发**
+
+**三. 在第1点的基础上，让GTPS帮我们写Mailgroups**
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibp4jtg0SbHLpzvicO1TBfjmn9ZDq4RPs6mZ8PrzrxX3ONlKHOvibQc2icDA/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**如何让GPTS更好地理解和懂我们的公司和产品**
+
+为了让GPTS更好地了解和懂公司，我提前准备好公司的信息、产品介绍和卖点、服务优势三块内容。
+
+我以自己公司为例，把这三块内容整理在文档中，我命名为【关于xx公司介绍-GTP喂投版】
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpibaVtbLjsKu1ucws7ibMaxm2m1WxrKEord02icVw9apqBuOehiaF4OmmYw/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+这里就是为了给GPTS做了一个喂投，word我命名为【xx公司介绍-GTP喂投版】，主要是包含了三块内容：
+
+**1.公司介绍：**  
+
+About Lingang：对公司发展历程，历史，主营业务做了介绍。
+
+Why choose cooperate with Linggang：从公司角度，提炼工厂卖点。  
+
+Numerous overseas cooperation cases：介绍了公司的一些合作案例。  
+
+**2.产品特点：**这块的核心是从产品角度，关于产品的卖点和我们可以提供的价值
+
+**3.服务特点：**这块的核心是从服务角度，我们可以提供的价值。  
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpibFwEVuowxlnqXDgiaM7ST7k9PmWqm0abpIRqG5JlA8p65fPrwMziaQlg/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpqut3S2lITCaOfH22a9LhNvlcdncJFiaAvvMSVohVI7wDuWFqfYmU8bg/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**在第1点的基础上，让GPTS帮我们写许可式开发**
+
+这里我也是给GPTS做了一个喂投，word我命名为【许可式营销-GTP喂投版】，主要是包含了两块内容，分别为：
+
+什么是许可式营销和许可式营销的案列。
+
+**一、什么是许可式营销**
+
+根据对冰大课程的理解许可式营销就是在领英等社交平台上，在开发营销潜在买家的过程中，⼀条精心编写的私信，也可以理解为更加简练的开发信。
+
+许可式营销的核心可以分为两块：
+
+**第一块是价值传递。**所谓价值传递就是从买家的视角考虑，可以给客户提供哪些我们的价值value。
+
+如果我们做好第1步的喂投，GPTS可以快速帮我们总结我们公司的value，这就是为什么需要先做好第一步关于公司，产品和服务介绍的喂投。
+
+当然在开发的时候需要做好背调，从客户视角出发去考虑我们可以给这个客户提供什么。
+
+**第二块是下钩子。**所谓的下钩子，就是从call to action，在传递价值完之后，引导买家和客户做下一步的沟通语句。
+
+在实践中，要从“利他”角度入手，融入我们产品的价值，私信不是邮件，许可式营销不可以长篇大论。
+
+冰大课程上分享了十种营销角度，这里就不做详细展示了（这块是冰大线下课内容，上过线下课的米友会比较了解）
+
+**二、许可式营销的案列**
+
+给GPTS介绍完许可式营销的概念之后，**我把冰大课程上介绍的十种许可式营销案列全部喂投给了GPTs**，也算是站在巨人肩膀上偷懒。
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpviaibKXL4V5ZS9JQ9NjTHwZvLib1UtfjKhO9rtppxEMZ3fV0ktcSbozPQ/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+到这里，就是让GPTs了解了我们公司，也了解了什么是许可式营销并学习了冰大提供的案例。
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpjxSOic9XqeTZQWxtIQ8UuQlgLMtzBUaHmPG8yrBOicIiaQM6A4XToBj5w/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+我们可以先看以下最终的结果。
+
+**问1：你了解什么是许可式营销了吗？**
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibp4Nad8Ph1Tewe36q8ownL6ibvSlEJN9MI8mk1NDWicsqoomt252B5CZuQ/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**问2：你可以结合我们公司的特点，帮我从多个角度写10段许可式营销开发信吗吗，记每段要带上钩子？**
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpE4ka7CDgzTRRTAKtQ8nPhXrDicwo2vlhIAxNTkgFXBlTibCJSEJw7eyg/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibp2h0DLGVnsONSXMXmBlnVoqnEQGmmAPrKqbjO4cxbo1NtA6QTXIWAhA/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**问3：从马屁入手再帮写三段许可式营销**
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpReCAHwFSz6hS3RL1CUz7B6XbKqMAEdwBwT4EUpb7S2Mzl9TXKxkRAw/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+感觉输出结果还是很不错，已经提前喂投了公司的情况，所以输出结果的价值点也是结合了我们公司的实际情况。
+
+不过在实际应用中，还是需要针对开发对象的背调结果，结合自己的实际情况做调整。  
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpXxw0wlYz7SOA8wU9eVpepIXEF3WNYHMMicRy8WEvhGsgY08WpOHavfg/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**在第1点的基础上，让GPTS帮我们写Mailgroup**
+
+这里我也是给GPTs做了一个喂投，word我命名为【Mailgroup邮件群介绍-GTP喂投版】。
+
+主要是介绍了以下Mailgroup的概念描述，关于Mailgroup的理解本质上我个人感觉是千人千面的，我这边喂投的内容如下：
+
+Mailgroup思路主要是关于邮件群的内容和邮件列表管理的策略或方法。
+
+需要根据不同客户的背调情况，阶段性沟通情况，来制定不同的策略，所以Mailgroup需要灵活地运用。
+
+Mailgroup内容的意义主要是为了引起客户的注意，多维度展现自己优势，用不同主题作为切入点，这样循序渐进。
+
+Mailgroup核心需要关注以下几个点：
+
+**关于邮件群的内容：**
+
+**1\. 内容策略：**确定发送的邮件群的内容类型，确保信息和客户的相关性，并从买家视角提供价值。
+
+**2\. 下钩子：**所谓的下钩子，就是call to action，在传递价值完之后，引流买家和客户做下一步的沟通语句。
+
+**3\. 连贯性：**邮件群和上下封之间尽量存在沟通和内容的连贯性。
+
+**关于邮件列表管理：**
+
+**4\. 邮件群的管理：**高效地组织和管理邮件列表，确保信息传达给正确的开发对象。
+
+**5\. 数据分析：**利用数据分析来优化邮件策略，如分析开启率和点击率，以改善未来的邮件内容和发送时间。
+
+**6\. 工具的应用：**使用合适的工具来自动化和简化邮件群组的管理过程。
+
+ok，喂投完之后，我们来看一下**效果**
+
+**问1：请描述一下mailgroup**
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpwGdyROxibQ81TT4hLgLdXhicoydrmFoQhQdNViatWsYXk7SDCaTlGiaE1g/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**问2: 请根据我们公司情况，写5段mailgroup，要求邮件之间有连贯性，有递进层次感，每段内容能站在买家角度提供价值value，并带有有钩子。用英文输出**
+
+（这里我就不加入上下文情境，如果买家有在某个节点有某一方面的沟通，可以结合买家沟通的上下问给GPTS提出需求）
+
+以下是GPTs输出的内容：
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWibH9iazzwz8Oia2iakLJxyNnIOkXP795VgicnajBMRaAwuiatXPnOQUNfyoGXyh7ATIYnJJ4GvWdWIDicg/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWibH9iazzwz8Oia2iakLJxyNnIicjmFIF6qTP273X4GkMFYr1Dj8iaLH9unK6tvQCJyPB4BuKichRrysOog/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWibH9iazzwz8Oia2iakLJxyNnIh8sOY1Ll9UkLen8wAoQUwicdheYVjIHlndkQkp2DLAw100nRaaDuKtg/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWibH9iazzwz8Oia2iakLJxyNnI74IAoCDKkLlgrnuOG8rk3RhUt5PUtSpMicojWO24QkDMZiaiaNUnicrxMQ/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_png/xyibyJNdsNaWibH9iazzwz8Oia2iakLJxyNnIeX8umHT0oQUK1CF8E2DsEx6QmZsBHNwph6oFgFRZibdOKuY5CRBF8lA/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+每段中GPTS还给出了他认为的价值和钩子，并且上下文之间也具备一定的连贯性。这里需要注意的时候，还是需要根据实际的应用场景，自己做一下文案上的提炼和改编。
+
+好了，上面就是让GPTS了解和内容输出的结果，然后我再演示一下，**如何制作自己的GPT助手，并且喂投三块内容。**
+
+\----------------分割线----------------
+
+**第一步：点击GPTS4.0右侧的【Explore】点击【Create a GPT】**  
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibp2Pc3lJ4HdMqPoslRK5ia4fGYI60H2ZcwoUpOtuXhyMeibqxiciboywfiaJA/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**第二步：自定义GPTs的内容**  
+
+这里有些同学会有疑问，这部分的内容到底要如何去描述，我个人觉得，就是根据GPT的提示，根据实际情况书写即可。
+
+因为这块的内容你在后期也是随时可以沟通的，特别是如果我们自己有文件喂投的动作，这块的自定义只要大概描述清楚方向即可。
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpL1D6KLBzk0q0EI9S6iaAYQ4gxMVcMibmxfYNMB3icyy92PXgBW4pib7w6A/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpMukcsNwqqjVUIGkOuIiaKZ4RB6dpGLUDL28Kd3iaFlTljLYJ086DXI0A/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpDZ60CEm7NAq1FRia8fFz3k5MCxQZTEQIrEJcic8XIRwc3EQeYXHc1ibtA/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**第三步：在Configure中的Knowledge中喂投内容**
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpAIDicOHf2MK9QXtYhDSHUgHC5K7bcMGkeq4adJOrxULaUS5WvwDF2Wg/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+提交我们三个文档：
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpGBHcsYow8wSuVlevB8ceNhccdIVAianjicz7Dyic7INSCEibP6NzCdlfpw/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibp1bFb4TOibTb7TiaT2Mp8rvK0ic0lE236m79ictMPMWkudPCuUt1QNzd8sg/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+**第四步：点击右上角的SAVE即完成设置**
+
+![图片](https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyibyJNdsNaWMbO6gJKHxghWGg07e60ibpHN06b9icl52bu4ibpmAfSlbjzyuCtrSziaeJdVqCpYRzSoiasa5OsNlZvg/640?wx_fmt=jpeg&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+这篇的内容就到这里，GPTS还是需要不断地调式，让GPTS更好地了解你得公司，并且不断培养定制GPTS的内容，让GPTS更加符合你需要他实现的功能。
+
+到这里，突然有个大胆的想法，如果把冰大的几本书喂投给GPTS，会不会出现GPTS版冰大？

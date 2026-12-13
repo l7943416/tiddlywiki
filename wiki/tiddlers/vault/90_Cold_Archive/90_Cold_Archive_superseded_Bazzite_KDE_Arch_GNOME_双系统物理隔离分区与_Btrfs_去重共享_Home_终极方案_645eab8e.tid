@@ -1,0 +1,252 @@
+caption: Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案
+created: 20261202072544000
+modified: 20261202072544000
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded linux bazzite archlinux btrfs deduplication kde gnome snapper limine
+title: Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案
+type: text/markdown
+vault-path: 90_Cold_Archive/superseded/Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案.md
+vault-zone: 90_Cold_Archive
+
+# Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案
+
+## 一、 核心设计原则与架构优势
+
+针对在同一块 SSD（`/dev/sda` 后半部 `653.9 GiB`）上共存 **Bazzite (KDE, Fedora Atomic 不可变系统)** 与 **Arch Linux (GNOME, 滚动发行版 + Btrfs 快照备份)** 的需求，本方案确立了四大工程原则：
+
+1. **Root 与 Home 物理分区彻底隔离（防重装误格）**：
+   - `Arch /`、`Bazzite /`、以及 `Shared /home` 在 GPT 分区表上分为**三个完全独立的物理分区**。
+   - 日后无论重装 Bazzite 还是重装 Arch（或更换衍生版），在安装器中直接格式化对应的 `/` 分区即可，**物理层面 100% 杜绝误格式化 `/home` 数据的风险**。
+2. **双桌面（KDE + GNOME）与 SELinux 零冲突（独立子卷隔离目录树）**：
+   - 在独立的 `/home` 物理分区（`sda10`）内部，利用 Btrfs 顶层创建 **`/@home_bazzite`** 与 **`/@home_arch`** 两个并列子卷（子目录），分别挂载到 Bazzite 的 `/var/home` 与 Arch 的 `/home`。
+   - **同用户名零冲突**：两边均使用标准用户名 `l7943416` (`UID=1000, GID=1000`) 和标准路径（`/var~` 与 `~`）。
+   - **彻底杜绝配置打架**：KDE 与 GNOME 各自的 `~/.config`（如 `gtk-3.0`/`gtk-4.0` 主题覆盖）、密钥环（KWallet vs GNOME Keyring）、着色器缓存（`~/.cache`）完全隔离。
+   - **天然免疫 SELinux 报错**：Bazzite 的 `/@home_bazzite` 完整保留 `security.selinux` 扩展属性，不会因 Arch 无 SELinux 写入文件而触发 `Permission denied`。
+3. **跨子卷块级去重与透明强压缩（极致节省空间）**：
+   - `/home` 分区不做 Snapper 快照（核心笔记已由 Syncthing 同步，避免缓存与大文件锁死历史快照空间），挂载开启 **`compress-force=zstd:3`**（强制对 SQLite 数据库、Electron `asar`、Wine/Proton `.dll/.exe`、Python `.whl/.so` 分块压缩，立省 30%~35% 物理空间）。
+   - 依托 Btrfs 全分区共享底层数据块（`EXTENT_TREE`）的特性，通过 **`cp --reflink=always`**（0 字节跨系统秒拷）与 **`jdupes -B` / `duperemove`**（内核 `FIDEDUPERANGE` 跨子卷去重），让两套独立家目录中的相同文件/数据块在物理 SSD 上**仅占单份空间**。
+4. **冷热与性能分级存储（联动 PCIe 4.0 NVMe 游戏盘）**：
+   - 将原本堆在 SATA SSD (`sda`) 家目录中的 ~25 GiB 游戏容器（Heroic、Bottles、Lutris 的 Wine Prefix 与 Proton 运行时）迁往读写 7000 MB/s 的 `nvme0n1p3` (`/run/media/l7943416/game`)，既为 `/home` 减负，又实现双系统复用与游戏加载提速。
+
+---
+
+## 二、 磁盘现状盘点与迁移前瘦身清单
+
+### 1. 全机磁盘拓扑基准
+
+- **`/dev/sda` (Micron 1100 1TB SATA SSD, `953.9 GiB`)**：
+  - `sda1` ~ `sda4` (`300.0 GiB`)：Windows 系统与引导区（保持不动）
+  - `sda5` ~ `sda10` (`653.9 GiB`)：**Linux 双系统与共享 Home 规划区**
+- **`/dev/nvme0n1p3` (Predator GM7 1TB PCIe 4.0 NVMe, `953.9 GiB`, Btrfs)**：
+  - 挂载于 `/run/media/l7943416/game`（已用 `397 GiB`，空闲 **`550 GiB`**），用作高速游戏盘、重装时的 `/home` 临时中转盘、以及 Arch 系统快照的 `btrfs send/receive` 异盘冷备盘。
+- **`/dev/nvme1n1p1` (Intel Optane 32GB)**：`27.2 GiB` 高速 Swap 分区。
+- **`/dev/sdb1` (Seagate 3TB HDD, `2.7 TiB`, ext4)**：挂载于 `/run/media/l7943416/store` 仓库盘。
+
+### 2. 迁移 `/var/home` 前的无损瘦身命令（立减 ~38 GiB，拷贝提速一倍）
+
+原 Bazzite `/var/home` 共占用 `116 GiB`（纯系统仅占 `35 GiB`）。在备份迁移 `/var/home` 前，先执行以下清理与外迁：
+
+```bash
+# 1. 清理 Python uv 历史包缓存（实测占用 9.5 GiB）
+uv cache clean
+
+# 2. 清空桌面回收站（实测占用 1.2 GiB）与 Homebrew 下载缓存（817 MiB）
+rm -rf ~/.local/share/Trash/*
+brew cleanup -s
+
+# 3. 清理浏览器与开发工具冗余缓存（合计约 7.4 GiB）
+rm -rf ~/.var/app/com.brave.Browser/cache/* \
+       ~/.var/app/com.google.Chrome/cache/* \
+       ~/.cache/opencode \
+       ~/.cache/camoufox \
+       ~/.cache/ms-playwright*
+
+# 4. （可选推荐）将 Heroic (8.2G) / Bottles (5.5G) / Lutris (5.8G) 的游戏容器迁往 NVMe 游戏盘
+mkdir -p /run/media/l7943416/game/prefixes
+```
+
+---
+
+## 三、 终极分区方案表（`sda5`–`sda10` 共 `653.9 GiB`）
+
+```mermaid
+flowchart TD
+    subgraph Disk_SDA["/dev/sda Linux 区域物理分区布局（共 653.9 GiB）"]
+        direction LR
+        P5["sda5: 4.0 GiB (FAT32)<br/>Arch ESP (/boot)"] --> P6["sda6: 100.0 GiB (Btrfs)<br/>Arch 独立根分区 (/)"]
+        P6 --> P7["sda7: 800 MiB (FAT32)<br/>Bazzite ESP (/boot/efi)"]
+        P7 --> P8["sda8: 2.0 GiB (ext4)<br/>Bazzite /boot"]
+        P8 --> P9["sda9: 95.0 GiB (Btrfs/XFS)<br/>Bazzite 独立根分区 (/)"]
+        P9 --> P10["sda10: 452.1 GiB (Btrfs)<br/>双系统独立 /home 共享池"]
+    end
+
+    subgraph Arch_Root["sda6: Arch 根分区子卷 (Snapper 备份)"]
+        P6 --> AR1["/@ (挂载于 /)"]
+        P6 --> AR2["/@.snapshots (挂载于 /.snapshots)"]
+        P6 --> AR3["/@var_log (挂载于 /var/log)"]
+        P6 --> AR4["/@var_cache (挂载于 /var/cache)"]
+    end
+
+    subgraph Home_Pool["sda10: 独立 /home 分区子卷 (compress-force=zstd:3，无快照)"]
+        P10 --> HP_Top["Btrfs 顶层 (subvolid=5，Arch 挂载于 /mnt/home_pool)"]
+        HP_Top --> HP_B["/@home_bazzite<br/>(Bazzite 挂载于 /var/home)<br/>KDE 独立环境 + SELinux"]
+        HP_Top --> HP_A["/@home_arch<br/>(Arch 挂载于 /home)<br/>GNOME 独立环境"]
+        HP_Top --> HP_S["/@shared (可选)<br/>存放 syncthing / 下载 等需实时共用的纯数据目录"]
+        HP_B -.->|"Reflink / jdupes -B / duperemove<br/>跨子卷共享同一份物理闪存块"| Extent["Btrfs 全局数据块池 (EXTENT_TREE)"]
+        HP_A -.-> Extent
+    end
+```
+
+### 分区参数与容量定额明细表
+
+| 分区号 | 建议容量 | 文件系统 | 挂载点 | 内部子卷与设计依据 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`sda5`** | **`4.0 GiB`** | `FAT32` (`vfat`) | **Arch `/boot` (ESP)** | 满足 `Limine + Snapper + limine-snapper-sync` 存储去重历史快照内核的推荐容量（$\ge 2\text{G}$，推荐 $4\text{G}$）；重装 Arch 时可单独格式化。 |
+| **`sda6`** | **`100.0 GiB`** | **`Btrfs`**<br/>(`compress=zstd:3`) | **Arch `/`** | **Arch 独立系统盘**：创建 `@` (`/`)、`@.snapshots` (`/.snapshots`)、`@var_log` (`/var/log`)、`@var_cache` (`/var/cache`)。足够容纳桌面软件包 + Pacman 缓存 + 20 个 Snapper 只读快照。重装 Arch 时直接格此分区。 |
+| **`sda7`** | **`800 MiB`** | `FAT32` (`vfat`) | **Bazzite `/boot/efi`** | Bazzite 独立 EFI 分区，与 Arch/Windows 引导物理隔离。 |
+| **`sda8`** | **`2.0 GiB`** | `ext4` | **Bazzite `/boot`** | Bazzite `bazzite_xboot`，符合 Fedora Atomic / `bootc` 规范。 |
+| **`sda9`** | **`95.0 GiB`** | `btrfs` 或 `xfs` | **Bazzite `/`** (`/sysroot` + `/var`) | **Bazzite 独立系统盘（不含 `/var/home`）**：实测双部署镜像 + 系统级 Flatpak 仅占 `35 GiB`，给 `95 GiB` 预留近 3 倍余量，重装 Bazzite 时只动 `sda7`~`sda9`。 |
+| **`sda10`** | **`452.1 GiB`** | **`Btrfs`**<br/>(`compress-force=zstd:3`) | • Bazzite: `/var/home`<br/>• Arch: `/home` & `/mnt/home_pool` | **双系统独立 `/home` 存储池（位于磁盘最末尾）**：<br/>• `/@home_bazzite`：供 Bazzite (KDE) 挂载<br/>• `/@home_arch`：供 Arch (GNOME) 挂载<br/>• 开启 `compress-force=zstd:3` 后等效可用空间达 **`~580 GiB`**。 |
+
+---
+
+## 四、 完整实操落地步骤（Step-by-Step）
+
+### 阶段 1：将现有 `/var/home` 备份至 NVMe 游戏盘（重划分区前必做）
+
+在重装或重划 `sda5`–`sda9` 之前，先把瘦身后的 `/var/home` 完整备份到空闲 `550 GiB` 的 `nvme0n1p3`：
+
+```bash
+# 在当前系统或 Live USB 中执行（-aAXHv 完整保留权限、软硬链接与 SELinux 扩展属性）
+sudo mkdir -p /run/media/l7943416/game/backup_home
+sudo rsync -aAXHv --info=progress2 /var/home/ /run/media/l7943416/game/backup_home/
+```
+
+### 阶段 2：格式化并初始化 `sda6`（Arch 根）与 `sda10`（独立 Home 池）的子卷
+
+在 Live USB 下按上表划分好 `sda5`–`sda10` 后，创建对应的文件系统与 Btrfs 子卷：
+
+```bash
+# 1. 格式化 Arch ESP (sda5) 与 Arch Root (sda6)
+sudo mkfs.fat -F 32 -n ARCH_EFI /dev/sda5
+sudo mkfs.btrfs -f -L ARCH_ROOT /dev/sda6
+
+# 创建 Arch Root (sda6) 的标准 Snapper 解耦子卷
+sudo mount /dev/sda6 /mnt
+sudo btrfs subvolume create /mnt/@
+sudo btrfs subvolume create /mnt/@.snapshots
+sudo btrfs subvolume create /mnt/@var_log
+sudo btrfs subvolume create /mnt/@var_cache
+sudo umount /mnt
+
+# 2. 格式化独立共享 Home 池 (sda10) 并创建双桌面隔离子卷
+sudo mkfs.btrfs -f -L SHARED_HOME /dev/sda10
+sudo mount -o compress-force=zstd:3 /dev/sda10 /mnt
+sudo btrfs subvolume create /mnt/@home_bazzite
+sudo btrfs subvolume create /mnt/@home_arch
+sudo btrfs subvolume create /mnt/@shared
+```
+
+紧接着将备份在 NVMe 盘上的原家目录数据恢复进 `/mnt/@home_bazzite`：
+
+```bash
+sudo rsync -aAXHv --info=progress2 /run/media/l7943416/game/backup_home/ /mnt/@home_bazzite/
+sudo umount /mnt
+```
+
+### 阶段 3：双系统 `/etc/fstab` 标准挂载配置
+
+> [!IMPORTANT]
+> **去 `subvolid` 铁律**：所有 Btrfs 挂载项中**只写 `subvol=/@xxx`（顶层池除外），严禁保留 `subvolid=xxx`**，确保快照替换或子卷调整后永远不会出现引导失败。
+
+#### 1. Bazzite (KDE) 的 `/etc/fstab` 追加/修改项
+
+```fstab
+# 挂载 sda10 的 @home_bazzite 子卷到 /var/home（天然保留原 SELinux 标签与 KDE 配置）
+UUID=<sda10-SHARED_HOME-UUID>  /var/home  btrfs  rw,noatime,compress-force=zstd:3,space_cache=v2,discard=async,subvol=/@home_bazzite  0 0
+```
+
+*(注：若重装 Bazzite，也可在安装器自定义分区时直接将 `sda7` 挂 `/boot/efi`、`sda8` 挂 `/boot`、`sda9` 挂 `/`、并在安装后修改 `/etc/fstab` 将 `/var/home` 指向 `sda10` 的 `/@home_bazzite`。)*
+
+#### 2. Arch Linux (GNOME) 的 `/etc/fstab` 配置
+
+```fstab
+# 1. Arch 独立根分区 (sda6) 与子卷
+UUID=<sda6-ARCH_ROOT-UUID>     /               btrfs  rw,noatime,compress=zstd:3,space_cache=v2,discard=async,subvol=/@            0 0
+UUID=<sda6-ARCH_ROOT-UUID>     /.snapshots     btrfs  rw,noatime,compress=zstd:3,space_cache=v2,discard=async,subvol=/@.snapshots  0 0
+UUID=<sda6-ARCH_ROOT-UUID>     /var/log        btrfs  rw,noatime,compress=zstd:3,space_cache=v2,discard=async,subvol=/@var_log     0 0
+UUID=<sda6-ARCH_ROOT-UUID>     /var/cache      btrfs  rw,noatime,compress=zstd:3,space_cache=v2,discard=async,subvol=/@var_cache   0 0
+
+# 2. Arch ESP (sda5)
+UUID=<sda5-ARCH_EFI-UUID>      /boot           vfat   rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro 0 2
+
+# 3. Arch 独立 GNOME 家目录 (@home_arch) + 顶层池 (/mnt/home_pool，用于跨系统 Reflink 拷贝与去重)
+UUID=<sda10-SHARED_HOME-UUID>  /home           btrfs  rw,noatime,compress-force=zstd:3,space_cache=v2,discard=async,subvol=/@home_arch  0 0
+UUID=<sda10-SHARED_HOME-UUID>  /mnt/home_pool  btrfs  rw,noatime,compress-force=zstd:3,space_cache=v2,discard=async,subvolid=5          0 0
+```
+
+并在 Arch 中创建 `/var/home` 兼容软链接（确保从 Bazzite 克隆过来的工具配置路径 100% 兼容）：
+
+```bash
+sudo ln -s /home /var/home
+```
+
+---
+
+## 五、 跨子卷秒级克隆（Reflink）与日常去重维护
+
+装好 Arch (GNOME) 并登录 `l7943416` (`UID=1000`) 后，所有 Bazzite 的家目录文件都可以在 `/mnt/home_pool/@home_bazzite/l7943416/` 下直接访问。
+
+### 1. 初始化 Arch 家目录：0 字节跨系统秒拷 (`cp --reflink=always`)
+
+对于希望直接复用但后续各自独立维护的工具目录（如 `.gemini`、`.codex`、`.hermes`、`AppImages`、`Apps`、`.ssh` 等），直接用 `reflink` 克隆到 Arch 家目录：
+
+```bash
+# 耗时 < 0.5 秒，物理磁盘占用增加 0 MB！
+cp -a --reflink=always \
+  /mnt/home_pool/@home_bazzite/l7943416/{AppImages,Apps,.gemini,.codex,.hermes,.openclaw,.ssh} \
+  ~/
+```
+
+### 2. 需要两边实时看到同一份内容的目录（如 `syncthing` 笔记库与 `下载`）
+
+因为 Btrfs 去重只合并底层空间、不会自动同步新文件名，对于 **`~/syncthing`（13G Obsidian 笔记库）** 和 **`~/下载`**，建议将其放在 `/mnt/home_pool/@shared/` 下并通过软链接（或 `fstab` `bind` 挂载）接入两个系统，这样在任一系统修改笔记或下载文件，切到另一系统立即可见：
+
+```bash
+# 将 syncthing 移入 @shared 并在两边建立软链接（由于在同一个 Btrfs 分区，mv 是秒级元数据操作）
+mv /mnt/home_pool/@home_bazzite/l7943416/syncthing /mnt/home_pool/@shared/syncthing
+ln -s /mnt/home_pool/@shared/syncthing ~/syncthing
+```
+
+### 3. 定期跨系统去重命令（合并两边重复下载的依赖包、缓存与运行时）
+
+在 Arch Linux 中安装去重工具：
+
+```bash
+sudo pacman -S jdupes duperemove
+```
+
+- **日常极速文件级去重（推荐，耗时仅 10~30 秒）**：
+  扫描 `@home_bazzite` 与 `@home_arch` 中所有完全相同的文件（如两边各自的 `uv`/`npm` 包、浏览器文件、Flatpak 数据），将底层物理块合并为一份：
+
+  ```bash
+  sudo jdupes -B -r /mnt/home_pool/@home_bazzite /mnt/home_pool/@home_arch
+  ```
+
+- **深度块级去重（针对大文件/SQLite 数据库内部相同块合并）**：
+
+  ```bash
+  sudo duperemove -drh --hashfile=/var/cache/duperemove.hash /mnt/home_pool/@home_bazzite /mnt/home_pool/@home_arch
+  ```
+
+### 4. 查看 Btrfs 压缩与去重真实节省的空间
+
+随时运行以下命令查看 `sda10` (`/home`) 的实际压缩率与物理占用：
+
+```bash
+# 查看透明压缩节省的物理空间比例
+sudo compsize /mnt/home_pool
+
+# 查看 Btrfs 真实物理块分配情况
+sudo btrfs filesystem usage /mnt/home_pool
+```

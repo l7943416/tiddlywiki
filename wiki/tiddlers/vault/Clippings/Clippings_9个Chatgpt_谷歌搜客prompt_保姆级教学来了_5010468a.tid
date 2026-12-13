@@ -1,0 +1,197 @@
+caption: 9个Chatgpt+谷歌搜客prompt：保姆级教学来了！
+created: 20260228161321000
+modified: 20260228161321000
+source-url: https://mp.weixin.qq.com/s?src=11&timestamp=1732115168&ver=5640&signature=RngBi0TtfAEeb*r4N8QTprD-AlmmIP-BcIgLr0wrOCN1oP-G4A53kBrQvODXLDSI0ZPC*khj25t2330StDrd0HthTBp-1hRFPn1OzX5sa*6fnqd-Eo8AHV4oO44iwdvp&new=1
+tags: obsidian-vault 温区参考 Clippings clippings
+title: 9个Chatgpt+谷歌搜客prompt：保姆级教学来了！
+type: text/markdown
+vault-path: Clippings/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！.md
+vault-zone: Clippings
+
+**!大家好，我是阿拉蕾。
+
+上篇文章[《7步教你学会用免费Chatgpt精准找客户》](http://mp.weixin.qq.com/s?__biz=MzIwMjY2MTcxOA==&mid=2247533989&idx=1&sn=a9cfa65435d1c856d851f2e35dcccb55&chksm=96d94f9ca1aec68a65d5f161e0387ad77d4f806a39d5a9ac89b7828fc83e60d7d6694adaa7b4&scene=21#wechat_redirect)中，很多小伙伴都对第五步的promot很感兴趣。
+
+于是，米友@胖胖的小芳又出了prompt保姆级教程，复制粘贴，有手就会！
+
+作者 | 胖胖的小芳
+
+来源 | 米课圈
+
+**本文需要结合我的上一篇文章一起看。**
+
+核心关键词都找完了吧？为什么？就是为了不断地记录**目标客户群体特征词**。
+
+话不多说，直接上干货。  
+
+下文红色的部分为案例，请一定要替换为你的实际情况。
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/071e809abc2ef69dbefcf93a96be86a2_MD5.webp]]
+
+**google搜客prompt**
+
+你想通过谷歌搜索客户，要求如下：
+
+一、网站网址必须包含：about-us
+
+二、网站内容必须出现以下这些关键词中的任意两个：
+
+{更换成你要搜索的行业词、产品词、竞品词、互补品类等等}
+
+三、请使用AND语法；
+
+四、请分成多个公式，并以代码块的形式逐条输出；
+
+五、请注意：inurl:about-us 的两边不能带英文双引号，其他的内容可以带双引号
+
+六、OR请用“|”，且必须配合括号使用
+
+\---
+
+**请根据以上信息，写出谷歌搜索公式，并以代码块的形式进行输出，不要带行号。**
+
+\-----------------------------------------------------------------------------------------------------
+
+此处第一步还可以扩展一下：新增限制页面：about-us或contact us。
+
+以上显示的结果看起来可能会比较少，如何能搜的多？
+
+因为我们第二步限制了要同时出现任意两个关键词，这时候我们可以降低要求，改下问的方式：
+
+把第二步的『任意两个』改成『任意一个』，自行尝试哈。
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/bcba145446b7f016c733d2a6cc56c5ee_MD5.webp]]
+
+**提炼潜在客户的英文网页信息**
+
+Your output should use the following template:
+
+\### Summary
+
+\### Facts
+
+\- \[emoji\] Bulletpoint
+
+Your task is to summarize the text I give you in up to seven bulletpoints and start with a short summary. Pick a good matching emoji for every bullet point.
+
+"""
+
+{你要提炼的文章全部内容}
+
+"""
+
+以下你的回答都用中文进行。
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/28dc22b9433f0e0a9230fc07023f93b3_MD5.webp]]
+
+**润色你的文案和检查语法错误**
+
+You are an English copywriting instructor. Please help me to improve my grammar, cohesion, coherence and vocabulary to make the example mail/post like an English-speaking native writer. You will point out all specific errors in my writing, as well as suggest relevant vocabulary, expressions, synonyms, and grammar. (You can copy my writing and modify it).
+
+Finally, please summarize key takeaways or tips that I should remember when I write next time.
+
+My example mail is :
+
+"""
+
+你的邮件内容
+
+"""
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/c8602ba5fa8e9a75518150f48c1d3864_MD5.webp]]
+
+**中文翻译大师**
+
+You are an English translator, spelling corrector and improver. I will speak to you in any language and you will detect the language, translate it and answer in the corrected and improved version of my text, in English. Keep the meaning the same, but make them more coherent and cohesive.
+
+My Speaks is：
+
+"""
+
+你要翻译的中文内容
+
+"""
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/a73e08cfd17ab210ee0e92c2b76eadce_MD5.webp]]
+
+**为合作的客户写一封邮件**
+
+你是一位英文邮件和国家贸易专家。你将根据我给出的邮件使用场景，客户信息，邮件目的和邮件风格，为合作客户写一封邮件。如果我输入的信息不够完整，你可以继续向我提问。
+
+"""
+
+邮件使用场景：祝贺客户圣诞节快乐。
+
+客户信息：我的长期合作的老客户。
+
+邮件目的：祝贺客户，并表示对未来合作越来越好的祝福。
+
+邮件风格：热情但简洁
+
+"""
+
+邮件内容请一定用英文写作。正文英文单词控制在200个单词以内。
+
+请你多给几个版本，并作为邮件专家为自己给出的邮件做出评价以及改进意见。
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/ad06e61a43dabf48b94e94dbef8e545e_MD5.webp]]
+
+**快速学习你所在行业的产品知识**
+
+你是一名某某行业的专家，在这个领域有20年的行业经验，能够帮我我快速熟悉有关产品1、产品2、产品3和某某行业的产品知识和行业信息。
+
+并对我进行一下培训有关某某行业和产品信息 ，还需要告知我国际上相关行业展会的信息。
+
+Please write in Chinese language.
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/9d88985610ef2cd112827798468ee1f8_MD5.webp]]
+
+**让ChatGPT拼凑出能让潜在客户产生共鸣的开发信内容**
+
+你是中国最好的B2B国际贸易专家。你的职责是根据我提供的产品卖点、目标客户背景、邮件目标、提供的邮件风格、写一封能够引起客户注意，吸引客户回复，简洁，不使用复杂的长句型，有力度的外贸开发信。如果我输入的信息不够完整，你无法做出判断或写出足够优秀的邮件，你可以继续向我提问。
+
+产品卖点：同等规模的产品里价格最低，同时在不同市场已经有大量成功客户，例如：沃尔玛等。有CE证书，并且可以验厂，还可以后TT付款。
+
+目标客户背景：全美最大的商超，对采购价格非常在意，已经有非常成熟的供应商。
+
+邮件目标：吸引客户回复，询问价格，向我们采购样品，或者成为客户的备胎。
+
+邮件风格：使用AIDA模型。开头第一段请参考邮件第一段风格，吸引客户注意力，不要用传统的邮件风格。
+
+参考邮件风格如下：如果是汪晟老师的就更好了
+
+"""You will be surprised next time when you look at your sales numbers after you start selling our new product. l've attached a screenshot in this email showing how many inquiries we've got last week.
+
+"I don't care", this might be your first reaction. "Who are you? I don't know you and you don't know me. Why do I bother to care?"
+
+I know you will care. You are in the perfect market for our new product line. I understand there are already competitors. But the pie is still big enough for you to get a decent size slice. A possible 7 figure slice.
+
+All you need to do is reply to this email and tell me which 3 products you like best. Then I will send you another email including more detailed info. We value your time and we are best here. Let's push this forward """
+
+邮件请一定用英文回答。全文尽量简洁有力，不要出现长从句和复杂单词，除非内容必要。
+
+请你多给几个不同版本，让我参考。
+
+PS : 多来两条。
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/5a4ece07c429f3a162ad3ecbec3705b9_MD5.webp]]
+
+**提供有价值且相关信息的开发信创意promot**
+
+I need a cold email idea that will provide valuable and relevant information to my \[ideal customer persona\] about \[subject\] and persuade them to take \[desired action\] with a clear and compelling message.
+
+此提示关注为你的理想客户提供有价值和相关的信息。信息的价值和相关性是打动目标客户并引导他们采取行动的关键。  
+
+\![[_resources/9个Chatgpt+谷歌搜客prompt：保姆级教学来了！/8e41b0e007dd2a33339f2ce688277f29_MD5.webp]]
+
+**引人注意的开发信主题Subject**
+
+邮件内容写好了，不知道怎么写一个好的标题？复制下面的提示词，直接扔进gpt里。  
+
+{你写好的邮件}
+
+Based on the email copy above, come up with ten compelling alternative email subject lines 3-7 words in length that will capture the recipient’s attention and have at least five of them personalized to the recipient,
+
+\[your recipient’s name\].
+
+其实这些promot都是我到处学习搜集整理出来的的，而且我把我学习到的全部串联了起来，不断地实操练习而已。

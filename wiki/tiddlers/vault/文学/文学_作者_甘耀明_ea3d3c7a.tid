@@ -1,0 +1,68 @@
+caption: 作者档案：甘耀明
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/台湾文学
+title: 甘耀明
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/甘耀明.md
+vault-zone: 文学
+
+# 甘耀明
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：台湾文学 · 中国台湾
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `7` 篇（单行本 `1` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `123,151` 字
+
+## 作家简介
+
+甘耀明，台湾当代小说家，擅长乡土魔幻与历史寓言叙事。本库收录其长篇小说《冬将军来的夏天》（全 5 章及推荐语、谢词共 7 篇）。
+
+## 收录单行本与作品集
+
+| 书目名称 | 体裁 | 篇/章数 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| [[《冬将军来的夏天》|文学/作品集/冬将军来的夏天 - 甘耀明/_目录]] | 长篇小说 | `7` | `123,151` |
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

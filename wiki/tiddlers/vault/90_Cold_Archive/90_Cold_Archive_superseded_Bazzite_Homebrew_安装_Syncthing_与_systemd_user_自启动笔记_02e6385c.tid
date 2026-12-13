@@ -1,0 +1,160 @@
+created: 20261202072544000
+modified: 20261202072544000
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded
+title: Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记
+type: text/markdown
+vault-path: 90_Cold_Archive/superseded/Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记.md
+vault-zone: 90_Cold_Archive
+
+# Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记
+
+## 摘要
+
+在 Bazzite（Atomic/Fedora 系）上用 `brew install syncthing` 可以安装到 Homebrew 前缀路径，但 Homebrew 不一定能完成“服务文件/日志目录”等集成步骤，因此可能出现权限导致的 “Failed to install service files”。[web:16]  
+要实现开机/登录自启，优先推荐使用 systemd **user service**（`systemctl --user ...`），按 Syncthing 官方文档放置 unit 到 `~/.config/systemd/user/` 后启用即可。[web:4]
+
+---
+
+## 结论要点
+
+- `brew install syncthing` 主要提供二进制与其 Homebrew 前缀内文件；遇到“service files”失败通常不影响二进制已安装这一事实（仍可直接运行）。[web:16]  
+- `systemctl --user enable/start syncthing.service` 这条路径在 Bazzite 可用，但前提是用户级 systemd 里确实存在 `syncthing.service` unit（需要你自己创建/放置）。[web:4][web:23]  
+- 若希望“未登录也自启”，可按 Syncthing 文档使用 `loginctl enable-linger <user>`（可选）。[web:4]
+
+---
+
+## 现象与错误含义（你遇到的）
+
+- 报错：`Permission denied @ dir_s_mkdir - /home/linuxbrew/.linuxbrew/var/log`
+  - 含义：当前用户对 `/home/linuxbrew/.linuxbrew/var/log`（或其父目录）没有写权限，导致无法创建日志目录，从而触发 `Error: Failed to install service files`。
+- 输出 Caveats 提示 `brew services start syncthing`
+  - 含义：Homebrew 公式提供了“用 brew services 管理后台服务”的提示，但在你的环境中服务文件写入阶段已因权限失败，需要先修权限或绕开 brew 的 service 集成。
+
+---
+
+## 推荐做法（两条路线）
+
+### 路线 A：修复 Homebrew 前缀权限（让 brew 能创建 var/log 与 service 文件）
+
+适用于：你希望继续用 Homebrew 的“服务集成”能力（或至少不再报错）。[web:16]
+
+```
+
+sudo mkdir -p /home/linuxbrew/.linuxbrew/var/log
+sudo chown -R "$(whoami)":"$(whoami)" /home/linuxbrew/.linuxbrew/var
+
+# 如果整个前缀都不是你所有，可能需要（注意会影响多用户共享安装）：
+
+# sudo chown -R "$(whoami)":"$(whoami)" /home/linuxbrew/.linuxbrew
+
+```
+
+> 说明：是否要 `chown` 整个 `/home/linuxbrew/.linuxbrew` 取决于你是不是“多用户共享 Homebrew 前缀”。（共享场景不建议随意改所有权。）
+
+---
+
+### 路线 B：绕开 brew services，改用 systemd user service（更贴近 Atomic 桌面用法）
+
+适用于：你只需要 Syncthing 稳定自启，不在意 Homebrew 的 service 集成提示。[web:4][web:16]
+
+1) 创建 user unit：
+
+```
+
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/syncthing.service <<'EOF'
+[Unit]
+Description=Syncthing (user)
+After=network-online.target
+
+[Service]
+ExecStart=/home/linuxbrew/.linuxbrew/opt/syncthing/bin/syncthing --no-browser --no-restart
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+EOF
+
+```
+
+1) 重新加载并启用：
+
+```
+
+systemctl --user daemon-reload
+systemctl --user enable --now syncthing.service
+
+```
+
+> 说明：上述 unit 放置路径、`systemctl --user` 用法属于 Syncthing 官方“systemd 自动启动”支持范围。[web:4]
+
+---
+
+## 核实与排障（建议保存）
+
+- 确认 Syncthing 可执行文件位置：
+
+```
+
+which syncthing
+
+```
+
+- 检查 user unit 是否存在/内容是否正确：
+
+```
+
+systemctl --user cat syncthing.service
+
+```
+
+- 检查 user service 状态：
+
+```
+
+systemctl --user status syncthing.service
+
+```
+
+- 若希望未登录也能跑（可选）：
+
+```
+
+loginctl enable-linger "\$(whoami)"
+
+```
+
+（该思路来自 Syncthing 官方对 user service 的补充说明。）[web:4]
+
+---
+
+## 本会话提到的可用指令清单
+
+- 安装与运行
+  - `brew install syncthing`
+  - `/home/linuxbrew/.linuxbrew/opt/syncthing/bin/syncthing --no-browser --no-restart`
+  - `which syncthing`
+
+- 修复 Homebrew 前缀权限（与本次报错直接相关）
+  - `sudo mkdir -p /home/linuxbrew/.linuxbrew/var/log`
+  - `sudo chown -R "$(whoami)":"$(whoami)" /home/linuxbrew/.linuxbrew/var`
+  - （可选）`sudo chown -R "$(whoami)":"$(whoami)" /home/linuxbrew/.linuxbrew`
+
+- systemd user service 管理
+  - `mkdir -p ~/.config/systemd/user`
+  - `cat > ~/.config/systemd/user/syncthing.service <<'EOF' ... EOF`
+  - `systemctl --user daemon-reload`
+  - `systemctl --user enable --now syncthing.service`
+  - `systemctl --user start syncthing.service`
+  - `systemctl --user status syncthing.service`
+  - `systemctl --user cat syncthing.service`
+
+- （可选）开机不登录也启动
+  - `loginctl enable-linger "$(whoami)"`[web:4]
+
+---
+
+## 标签
+
+# bazzite #universal-blue #fedora-atomic #homebrew #syncthing #systemd #user-service #权限 #linux

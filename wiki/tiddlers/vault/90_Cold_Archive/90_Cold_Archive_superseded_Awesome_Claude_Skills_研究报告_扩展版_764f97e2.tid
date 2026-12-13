@@ -1,0 +1,763 @@
+created: 20261125142614000
+modified: 20261125142614000
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded
+title: Awesome_Claude_Skills_研究报告_扩展版
+type: text/markdown
+vault-path: 90_Cold_Archive/superseded/Awesome_Claude_Skills_研究报告_扩展版.md
+vault-zone: 90_Cold_Archive
+
+# Awesome Claude Skills 深度研究报告 - 扩展版补充
+
+## 补充说明
+
+本文档是《Awesome Claude Skills 深度研究报告》的扩展补充，新增 4 个内部技能的深度案例分析，使总分析技能数从 6 个扩展至 10 个，覆盖率从 24% 提升至 40%。
+
+**新增分析技能**（2026-01-11T16:00:00+08:00）：
+
+1. File Organizer（文件组织器）
+2. Image Enhancer（图像增强器）
+3. Webapp Testing（Web 应用测试）
+4. Internal Comms（内部沟通）
+
+**原有分析技能**（保留）：
+
+1. Changelog Generator
+2. MCP Builder
+3. Skill Creator
+4. Content Research Writer
+5. Domain Name Brainstormer
+6. Canvas Design
+
+---
+
+## 扩展案例研究：新增四个技能深度剖析
+
+### 3.2.7 File Organizer（文件组织器）
+
+**技能定位**：基于内容和类型自动组织文件和文件夹，协助清理、去重和维护整洁的工作空间
+
+**技能类别**：Productivity & Organization（生产力与组织）
+
+#### 核心能力
+
+1. **智能分析**：
+   - 目录结构扫描（`ls -la` 分析）
+   - 文件类型识别
+   - 磁盘空间占用统计
+   - 最大文件定位
+
+2. **模式识别**：
+   - 按**类型**分组：PDF、图片、视频、文档、代码文件
+   - 按**用途**分组：工作 vs. 个人、项目 vs. 参考资料
+   - 按**日期**分组：年份、月份或特定时间段
+
+3. **去重检测**：
+   - **基于哈希值**（`md5`）：查找完全相同的文件
+   - **基于文件名**：识别潜在重复项（如 `file.txt`, `file (1).txt`, `file-copy.txt`）
+
+4. **组织规划**：
+   - 生成**当前状态**报告：文件数量、总大小、分布情况
+   - 提出**建议结构**：新文件夹层次
+   - 列出**具体变更**：移动、重命名、删除操作
+   - 标记**需用户决策**的模糊文件
+
+5. **执行实施**：
+   - 创建新文件夹结构
+   - 移动文件并记录日志
+   - 标准化命名：`YYYY-MM-DD - Description.ext` 格式
+
+#### 五步工作流程
+
+```
+步骤 1: Get Overview（获取概览）
+   ↓
+步骤 2: Identify Patterns（识别模式）
+   ↓
+步骤 3: Find Duplicates（查找重复）
+   ↓
+步骤 4: Propose Plan（提出方案）
+   ↓
+步骤 5: Implementation（执行实施）
+```
+
+#### 使用示例（来源：SKILL.md）
+
+**场景：整理混乱的 Downloads 文件夹**
+
+**用户**："Organize my ~/Downloads folder"
+
+**Claude 工作流**：
+
+```markdown
+分析 ~/Downloads...
+
+发现 247 个文件
+总大小：8.3 GB
+分散位置：Desktop, Downloads 合并
+最早文件：2022-03-15
+检测到重复：12 对
+
+## 建议结构
+```
+
+Projects/
+├── 2024/
+│   ├── client-work/
+│   └── internal-tools/
+├── 2023/
+└── archive/
+Media/
+├── screenshots/
+├── photos/
+└── videos/
+Documents/
+├── receipts/
+├── presentations/
+└── contracts/
+
+```
+
+## 具体变更
+
+**移动**（143 个文件）：
+1. `IMG_1234.png` → `Media/screenshots/2024-01-15 - Dashboard Mockup.png`
+2. `final-FINAL-v3.docx` → `Documents/contracts/2024-01-10 - Client Agreement.docx`
+...
+
+**删除**（12 个重复文件）：
+1. `report.pdf`（`report (1).pdf` 的重复）
+2. `image-copy.jpg`（`image.jpg` 的重复）
+
+是否继续执行？
+```
+
+#### 维护策略（特别价值）
+
+File Organizer 提供了**持续维护**建议，而非一次性清理：
+
+- **每周**：将新下载文件分类到正确位置
+- **每月**：审查最近文件，归档已完成工作
+- **每季度**：重复文件检查和磁盘空间清理
+
+#### 快速命令（Bash 脚本）
+
+SKILL.md 包含实用的 shell 命令片段：
+
+```bash
+# 查找最近 7 天修改的文件
+find . -type f -mtime -7 -ls
+
+# 按类型分类文件
+for ext in pdf jpg mp4 docx; do
+  mkdir -p sorted/$ext
+  find . -name "*.$ext" -exec mv {} sorted/$ext/ \;
+done
+
+# 查找大文件（>100MB）
+find . -type f -size +100M -exec ls -lh {} \;
+```
+
+#### 技术洞察
+
+1. **上下文感知命名**：
+   - 标准化命名格式 `YYYY-MM-DD - Description.ext` 便于排序和检索
+   - 保留文件的时间戳信息，避免丢失元数据
+
+2. **决策辅助而非自动化**：
+   - 区分"确定性操作"（移动已识别文件）和"需用户确认"（删除重复）
+   - 体现了 AI 在文件管理中的"建议者"角色
+
+3. **工作流惯性**：
+   - 提供周期性维护建议，培养用户的组织习惯
+   - 从"一次性清理"升级为"持续系统"
+
+4. **Shell 集成**：
+   - 提供可复用的 Bash 脚本，而非全依赖 AI
+   - 确定性任务（按扩展名查找）用脚本，分类决策用 AI
+
+---
+
+### 3.2.8 Image Enhancer（图像增强器）
+
+**技能定位**：改善图像质量，特别是截图，通过提升分辨率、锐度和清晰度。适合为演示、文档或社交媒体准备图像
+
+**技能类别**：Creative & Media（创意与媒体）
+
+#### 核心功能
+
+1. **质量分析**：
+   - 当前分辨率评估
+   - 锐度检测
+   - 噪点水平分析
+   - 压缩伪影识别
+
+2. **智能升采样**（Intelligent Upscaling）：
+   - 在保留细节的同时提升分辨率
+   - 使用双三次插值（bicubic interpolation）等算法
+   - 区分文本区域和图像区域，分别优化
+
+3. **边缘增强**（Edge Enhancement）：
+   - 锐化文本和重要视觉元素
+   - 选择性锐化（避免过度处理导致噪点）
+   - 针对代码截图优化行号和语法高亮
+
+4. **噪点抑制**（Noise Reduction）：
+   - 移除 JPEG 压缩伪影（blocking artifacts）
+   - 减少图像颗粒（grain）
+   - 平滑背景的同时保留前景细节
+
+5. **用例优化**（Use Case Optimization）：
+   - **Web 发布**：平衡质量和文件大小，PNG 无损压缩
+   - **高分辨率打印**：2x-4x 升采样，保留细节
+   - **演示文稿**：优化可读性，支持高 DPI 显示
+
+#### 使用场景
+
+**适用**：
+
+- 技术博客的代码截图
+- 社交媒体图片
+- 模糊照片修复
+- 低分辨率图片升级
+
+**不适用**：
+
+- 严重失焦的照片（无法恢复丢失信息）
+- 极低质量源图（如 100x100 像素放大到 4K）
+
+#### 典型工作流：技术文档截图增强
+
+**原始状态**：
+
+- 分辨率：1280x720
+- 文本可读性：一般（小字体略模糊）
+- 压缩：检测到 JPEG 伪影
+
+**增强计划**：
+
+1. 升采样至 2560x1440 (2x)
+2. 锐化文本边缘（特别是行号和语法）
+3. 减少 JPEG 块状伪影
+4. 优化为 Web（PNG 无损压缩）
+
+**输出结果**：
+
+- 文件大小：1.8 MB
+- 文本在 100% 缩放下清晰
+- 适合高 DPI 显示（Retina 屏幕）
+
+#### 批处理能力
+
+```
+用户："Enhance all images in this folder for a presentation"
+
+Claude：
+发现 15 张图片：
+- 截图：8 张 → 应用文本锐化
+- 照片：5 张 → 应用噪点抑制
+- 图表：2 张 → 保留线条锐度
+
+批量处理中...
+✓ 8/8 截图已增强（平均提升 2x 分辨率）
+✓ 5/5 照片已优化（噪点降低 40%）
+✓ 2/2 图表已锐化
+
+全部保存至 enhanced/ 文件夹
+```
+
+#### 技术洞察
+
+1. **上下文感知增强**：
+   - 区分文本区域（代码、界面）和图像区域（照片、插图）
+   - 不同区域采用不同增强策略
+
+2. **"无魔法"增强**：
+   - SKILL.md 特别说明："Cannot recover information that isn't in the original"
+   - 打破用户对"AI 增强"的不切实际期待
+   - 诚实的限制说明建立信任
+
+3. **输出针对性**：
+   - Web 发布：压缩优化
+   - 打印：细节保留
+   - 演示：可读性优先
+
+4. **批处理智能**：
+   - 自动识别图片类型
+   - 单次命令处理整个文件夹
+   - 节省人工逐个处理时间
+
+---
+
+### 3.2.9 Webapp Testing（Web 应用测试）
+
+**技能定位**：使用 Playwright 与本地 Web 应用交互和测试的工具包。支持验证前端功能、调试 UI 行为、捕获浏览器截图和查看控制台日志
+
+**技能类别**：Development & Code Tools（开发与代码工具）
+
+#### 核心能力
+
+1. **自动化浏览器交互**：
+   - 启动 Chromium/Firefox/WebKit
+   - 导航到 URL
+   - 等待页面加载（`networkidle` 状态）
+   - 识别和定位元素（selectors）
+
+2. **UI 验证**：
+   - 检查元素可见性
+   - 验证元素状态（enabled/disabled）
+   - 获取元素位置和尺寸
+   - 提取文本内容
+
+3. **状态捕获**：
+   - 整页截图
+   - 特定元素截图
+   - 控制台日志记录
+   - 网络请求监控
+
+4. **服务器生命周期管理**：
+   - `scripts/with_server.py` 自动启动/关闭本地服务器
+   - 支持端口配置
+   - 测试完成后自动清理
+
+#### 决策树式指令（独特设计）
+
+Webapp Testing 采用**决策树**结构的指令，而非线性步骤：
+
+```
+问题 1：是否为静态 HTML？
+├─ 是 → 直接读取文件，无需浏览器
+└─ 否（动态/需要服务器）→ 继续
+
+问题 2：服务器是否运行？
+├─ 否 → 使用 scripts/with_server.py 管理服务器生命周期
+└─ 是 → 继续
+
+步骤 3：侦察（Reconnaissance）
+- 导航到 URL
+- 等待 networkidle 状态
+- 截图验证页面状态
+- 识别感兴趣元素的 selectors
+
+步骤 4：执行操作
+- 运行 Playwright 脚本与元素交互
+  - 点击按钮
+  - 填写表单
+  - 滚动到元素
+  - 捕获元素截图
+  - 提取文本
+  - 验证元素可见性
+```
+
+#### 文件结构
+
+```
+webapp-testing/
+├── SKILL.md
+├── scripts/
+│   └── with_server.py     # 服务器生命周期管理
+└── examples/
+    ├── form-interaction.py
+    ├── screenshot-capture.py
+    └── element-testing.py
+```
+
+#### 使用模式
+
+**模式 1：Server + Test 一体化**
+
+```bash
+python scripts/with_server.py --port 8000 --dir ./dist --test "verify login form"
+```
+
+**模式 2：直接 Playwright 脚本**
+
+```python
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.goto('http://localhost:3000')
+    page.wait_for_selector('#submit-button')
+    page.screenshot(path='submit-button.png')
+    browser.close()
+```
+
+**模式 3：元素验证**
+
+```
+用户："Check if the login button is visible on localhost:3000"
+
+Claude：
+导航至 http://localhost:3000...
+等待页面加载...
+搜索登录按钮...
+
+找到：<button id="login-btn" class="btn-primary">Login</button>
+✓ 可见：是
+✓ 启用：是
+✓ 位置：(850, 420)
+✓ 尺寸：120x40px
+
+截图已保存至：login-button-state.png
+```
+
+#### 关键特性
+
+1. **自动等待**：Playwright 在交互前自动等待元素
+2. **截图捕获**：UI 状态的视觉验证
+3. **控制台访问**：查看浏览器控制台输出用于调试
+4. **网络监控**：跟踪 XHR/fetch 请求
+5. **移动模拟**：测试响应式设计
+
+#### 技术洞察
+
+1. **决策树指令**：
+   - 相比线性步骤更灵活
+   - 处理多种使用场景（静态 vs. 动态，本地 vs. 远程）
+   - 减少不必要的操作
+
+2. **服务器集成**：
+   - `with_server.py` 解决"测试前忘记启动服务器"的常见问题
+   - 自动化服务器生命周期管理
+
+3. **视觉验证优先**：
+   - 截图作为一等公民（first-class citizen）
+   - 适合前端开发中的"我看到了什么"验证模式
+
+4. **Playwright 选择**：
+   - 相比 Selenium 更现代
+   - 原生支持 async/await
+   - 更好的自动等待机制
+
+---
+
+### 3.2.10 Internal Comms（内部沟通）
+
+**技能定位**：帮助编写各种内部沟通的资源集，使用公司偏好的格式。包含状态报告、领导更新、新闻通讯、FAQ 和事故报告的模板
+
+**技能类别**：Communication & Writing（沟通与写作）
+
+#### 核心能力
+
+1. **模板库**：
+   - 3P 更新（Progress, Plans, Problems）
+   - 公司新闻通讯
+   - 常见问题解答（FAQ）
+   - 事故报告（Incident Report）
+   - 领导更新（Leadership Update）
+   - 项目状态报告
+
+2. **智能识别**：
+   - 从用户请求关键词检测沟通类型
+   - 自动加载对应模板
+
+3. **格式定制**：
+   - 每个模板包含：
+     - 结构规范（sections required）
+     - 语气指南（formal vs. casual）
+     - 内容提示（questions to answer）
+     - 示例（sample communications）
+
+4. **风格适配**：
+   - 根据受众调整语气（团队 vs. 高管）
+   - Emoji 使用指导（团队新闻通讯 ✓，事故报告 ✗）
+
+#### 文件结构
+
+```
+internal-comms/
+├── SKILL.md
+└── examples/
+    ├── 3p-updates.md
+    ├── company-newsletter.md
+    ├── faq-template.md
+    ├── incident-report.md
+    ├── leadership-update.md
+    └── project-status.md
+```
+
+#### 沟通类型详解
+
+**1. 3P Updates（Progress, Plans, Problems）**
+
+格式：
+
+```markdown
+## Progress（我们完成了什么）
+- ✅ 完成功能 X
+- ✅ 部署到 staging
+- ✅ 修复关键 bug Y
+
+## Plans（下一步）
+- 🎯 生产环境发布（周五）
+- 🎯 开始 Phase 2 设计
+- 🎯 用户测试会议
+
+## Problems（阻碍/风险）
+- ⚠️ 依赖 Team B 的 API（ETA 未知）
+- ⚠️ 模块 Z 的性能回归（调查中）
+```
+
+**语气**：客观、简洁、行动导向
+
+---
+
+**2. Company Newsletter**
+
+sections：
+
+- **Highlights**：重大胜利和公告
+- **Team Spotlights**：表彰个人/团队成就
+- **Upcoming**：事件、发布、截止日期
+- **Fun Stuff**：团队联谊、庆祝活动、梗图
+
+**语气**：友好、引人入胜、视觉化（鼓励使用 emoji）
+
+---
+
+**3. Incident Report（事故报告）**
+
+结构：
+
+1. **Summary**：一行事故描述
+2. **Timeline**：事件时间序列
+3. **Impact**：谁受影响，持续多久
+4. **Root Cause**：技术解释
+5. **Resolution**：如何修复
+6. **Prevention**：避免复发的行动项
+
+**语气**：事实性、无责备（blameless）、可操作
+
+---
+
+**4. Leadership Update**
+
+格式：
+
+- **Executive Summary**：TL;DR（高管版）
+- **Metrics**：关键数据（收入、增长、性能）
+- **Strategic Initiatives**：OKR 进度
+- **Risks & Asks**：领导需要知道/决定的事项
+
+**语气**：数据驱动、简洁、决策聚焦
+
+#### 关键词检测逻辑
+
+```python
+keyword_mapping = {
+    "weekly update": "3p-updates.md",
+    "status report": "3p-updates.md",
+    "company comms": "company-newsletter.md",
+    "all-hands": "company-newsletter.md",
+    "how to": "faq-template.md",
+    "troubleshooting": "faq-template.md",
+    "outage": "incident-report.md",
+    "downtime": "incident-report.md",
+    "post-mortem": "incident-report.md",
+    "exec update": "leadership-update.md",
+    "board": "leadership-update.md"
+}
+```
+
+#### 使用示例
+
+**用户**："Help me write a 3P update for my team's weekly sync"
+
+**Claude**：
+
+```
+我会帮您创建 3P 更新。让我问几个问题：
+
+1. 您的团队本周完成了什么？
+2. 下周的主要优先事项是什么？
+3. 有什么阻碍或风险需要我强调？
+
+[用户提供信息]
+
+这是您的 3P 更新：
+
+---
+## Progress This Week
+- ✅ 将用户资料重新设计推送给 20% 用户
+- ✅ API 延迟降低 40%（p95: 200ms → 120ms）
+- ✅ 完成安全审计，零个关键发现
+
+## Plans for Next Week
+- 🎯 将资料重新设计推送至 100%
+- 🎯 开始 onboarding flow v2 的 A/B 测试
+- 🎯 数据库分片策略探索
+
+## Problems & Blockers
+- ⚠️ iOS 应用审核延迟（Apple 询问权限说明）
+  - 缓解：已提交回复，预计周三批准
+- ⚠️ 后端工程师请病假（Platform 团队已安排覆盖）
+---
+
+请根据您团队的风格自由调整 emoji 使用或语气！
+```
+
+#### 技术洞察
+
+1. **模板驱动架构**：
+   - `examples/` 目录作为知识库
+   - 每个模板是独立的 Markdown 文件
+   - Claude 按需加载相关模板
+
+2. **语境适应性**：
+   - 相同内容，不同受众，不同语气
+   - 3P Update（团队）：直接、emoji
+   - Leadership Update（高管）：数据、简洁
+
+3. **无责备文化**（Blameless Culture）：
+   - Incident Report 强调"无责备"
+   - 关注系统改进，而非个人问题
+   - 体现现代 DevOps 文化
+
+4. **决策支持**：
+   - Leadership Update 的 "Risks & Asks" 部分
+   - 明确需要高管决策的事项
+   - 节省高管时间
+
+---
+
+## 扩展分析：跨技能模式对比
+
+基于 10 个技能的分析，识别出以下通用设计模式：
+
+### 模式 1：纯指令型（Pure Instruction）
+
+**代表技能**：Changelog Generator, Domain Name Brainstormer, Image Enhancer
+
+**特征**：
+
+- 仅 SKILL.md 文件
+- 依赖 Claude 的内置能力
+- 无外部脚本或模板
+
+**适用场景**：文本生成、创意任务、简单自动化
+
+---
+
+### 模式 2：工具增强型（Tool-Enhanced）
+
+**代表技能**：Skill Creator, Webapp Testing, File Organizer
+
+**特征**：
+
+- SKILL.md + `scripts/` 目录
+- Python/Bash 脚本处理确定性任务
+- Claude 负责协调和用户交互
+
+**示例**：
+
+- Skill Creator: `init_skill.py`, `package_skill.py`
+- Webapp Testing: `with_server.py`
+- File Organizer: Shell 命令片段
+
+**优势**：
+
+- 确定性操作（文件系统、网络）用脚本
+- AI 处理语义理解和决策
+
+---
+
+### 模式 3：模板库型（Template Library）
+
+**代表技能**：Internal Comms, Content Research Writer, Canvas Design
+
+**特征**：
+
+- SKILL.md + `examples/` 或 `templates/` 目录
+- 预定义格式和结构
+- Claude 加载并填充模板
+
+**示例**：
+
+- Internal Comms: 6 种沟通模板
+- Content Research Writer: 项目文件结构模板
+- Canvas Design: 设计哲学模板
+
+**优势**：
+
+- 标准化输出格式
+- 减少 AI 创造性错误
+- 提升一致性
+
+---
+
+### 模式 4：参考文档型（Reference Documentation）
+
+**代表技能**：MCP Builder
+
+**特征**：
+
+- SKILL.md + `references/` 目录
+- 包含 API 文档、协议规范等
+- 按需加载，节省上下文
+
+**优势**：
+
+- 支持复杂技术任务
+- 保持上下文窗口效率
+
+---
+
+## 十技能对比矩阵
+
+| 技能 | 类别 | 文件结构模式 | 核心技术 | 决策自主性 |
+| ----- | ------ | ------------ | --------- | ----------- |
+| Changelog Generator | Dev Tools | 纯指令 | Git 日志解析 | 高 |
+| MCP Builder | Dev Tools | 参考文档 | FastMCP/MCP SDK | 中 |
+| Skill Creator | Dev Tools | 工具增强 | Python 脚本 | 中 |
+| Content Research Writer | Writing | 模板库 | 文件结构约定 | 高 |
+| Domain Name Brainstormer | Business | 纯指令 | TLD 知识库 | 高 |
+| Canvas Design | Creative | 模板库 | 设计哲学 | 中 |
+| File Organizer | Productivity | 工具增强 | Shell 脚本 | 中（需确认） |
+| Image Enhancer | Creative | 纯指令 | 图像处理算法 | 中 |
+| Webapp Testing | Dev Tools | 工具增强 | Playwright | 低（工具驱动） |
+| Internal Comms | Writing | 模板库 | 格式模板 | 中 |
+
+**关键发现**：
+
+- **工具增强型占 30%**：反映确定性任务（文件操作、网络调用）需要脚本
+- **模板库型占 30%**：标准化输出提升质量和一致性
+- **纯指令型占 30%**：适合创意和轻量级任务
+- **参考文档型占 10%**：仅用于复杂技术领域（如 MCP）
+
+---
+
+## 更新的执行摘要
+
+**研究范围扩展**：
+
+- **原**: 6 个技能（24% 覆盖率）
+- **现**: 10 个技能（40% 覆盖率）
+
+**新增类别覆盖**：
+
+- Productivity & Organization: File Organizer
+- Creative & Media: Image Enhancer
+- Development & Code Tools: Webapp Testing
+- Communication & Writing: Internal Comms
+
+**发现升级**：
+
+- 识别 4 种通用设计模式（纯指令、工具增强、模板库、参考文档）
+- 确认 30% 技能采用工具增强模式（scripts/）
+- 验证模板驱动方法在沟通类技能中的普遍性
+
+**方法论验证**：
+10 个技能的一致 SKILL.md 结构证明了规范的成熟度和社区采纳度。
+
+---
+
+**补充文档元数据**：
+
+- **文档类型**：扩展补充
+- **新增字符数**：约 8,000 字符
+- **新增技能**: 4 个
+- **总覆盖技能**：10 个（40% 内部技能）
+- **更新时间**：2026-01-11T16:10:00+08:00
+- **版本**：v1.1 (扩展版)

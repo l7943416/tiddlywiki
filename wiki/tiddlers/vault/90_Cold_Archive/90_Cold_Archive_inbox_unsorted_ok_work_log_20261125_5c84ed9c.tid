@@ -1,0 +1,19 @@
+caption: Work Log
+created: 20261125145823000
+modified: 20261125145823000
+tags: obsidian-vault 冷区归档 90_Cold_Archive inbox_unsorted
+title: ok_work_log_20261125
+type: text/markdown
+vault-path: 90_Cold_Archive/inbox_unsorted/ok_work_log_20261125.md
+vault-zone: 90_Cold_Archive
+
+# Work Log
+
+Append-only audit trail. Add one dated entry per turn that creates, edits, or restructures content. The knowledge-base skill describes what to log and the entry shape.
+
+## 2026-11-25: OpenKnowledge（Inkeep）全面深度调研与一手信源归档
+
+- 完成 `inkeep/open-knowledge` 的一手信源抓取归档与六维阶段性研究报告撰写（覆盖三层架构、安装使用方式、八大场景与三层工作流、配置体系、Kubuntu 26.04 `ok v0.89.16` 实证及 Obsidian / Logseq / 思源笔记 / SilverBullet 横向对比），并将活跃三层目录重新纳入 `.okignore` 索引范围。
+- 涉及文档：[research/inkeep-open-knowledge-overview](./research/inkeep-open-knowledge-overview.md)、[10_AI_Engineering/_INDEX](./10_AI_Engineering/_INDEX.md)、[10_AI_Engineering/AI_Agent_工作台与ACP生态全景对比](./10_AI_Engineering/AI_Agent_工作台与ACP生态全景对比.md)
+- 归档信源：[inkeep-open-knowledge-readme](./external-sources/inkeep-open-knowledge-readme.md)、[openknowledge-docs-overview](./external-sources/openknowledge-docs-overview.md)、[openknowledge-docs-quickstart](./external-sources/openknowledge-docs-quickstart.md)、[openknowledge-core-concepts](./external-sources/openknowledge-core-concepts.md)、[openknowledge-cli-reference](./external-sources/openknowledge-cli-reference.md)、[openknowledge-configuration](./external-sources/openknowledge-configuration.md)、[openknowledge-mcp-and-search](./external-sources/openknowledge-mcp-and-search.md)、[openknowledge-workflow-llm-wiki](./external-sources/openknowledge-workflow-llm-wiki.md)、[openknowledge-migrate-obsidian](./external-sources/openknowledge-migrate-obsidian.md)、[openknowledge-show-hn-launch](./external-sources/openknowledge-show-hn-launch.md)、[openknowledge-antigravity-integration](./external-sources/openknowledge-antigravity-integration.md)、[openknowledge-features-and-plugins](./external-sources/openknowledge-features-and-plugins.md)、[obsidian-official-overview](./external-sources/obsidian-official-overview.md)、[logseq-github-readme](./external-sources/logseq-github-readme.md)、[siyuan-github-readme](./external-sources/siyuan-github-readme.md)、[silverbullet-github-readme](./external-sources/silverbullet-github-readme.md)
+- 后续跟进方向：本地模型向量检索延迟与召回基准实测、远程控制零信任鉴权网关部署模式、大规模多代理并发写入 CRDT 冲突边界测试

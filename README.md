@@ -23,6 +23,9 @@ npm run dev
 # 本地构建单文件交互 HTML（产物在 wiki/output/index.html）
 npm run build
 
+# 可选：重新从本地 obsidian-vault 增量全量同步 Markdown 与热区图片
+npm run sync:obsidian
+
 # 可选：构建 SEO 静态页集合
 npm run build:static
 ```

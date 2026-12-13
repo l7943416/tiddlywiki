@@ -1,0 +1,94 @@
+caption: Ubuntu 26.04.1 LTS (GNOME 50) 本机硬件实盘基线、混合包管理与密钥环排障总纲
+created: 20261202072400000
+domain: linux-system
+evidence-grade: A
+kind: runbook
+modified: 20261202072400000
+review-after: 2027-06-02
+status: active
+tags: obsidian-vault 热区主档 20_Linux_System
+title: Ubuntu_2604_本机实盘基线与排障总纲
+type: text/markdown
+valid-as-of: 2026-12-02
+vault-path: 20_Linux_System/Ubuntu_2604_本机实盘基线与排障总纲.md
+vault-zone: 20_Linux_System
+
+# Ubuntu 26.04.1 LTS (GNOME 50) 本机硬件实盘基线、混合包管理与密钥环排障总纲
+
+> [!IMPORTANT]
+> **单一事实源声明**：本文档为本机（`l7943416-home`）自 `2026-12-02` 完成从 `Kubuntu 26.04.1 LTS (KDE Plasma 6.6 / SDDM / ksecretd)` 到 **`Ubuntu 26.04.1 LTS (GNOME 50.1 / GDM3 / gnome-keyring 50.0-1)`** 原地无损桌面底座转换后的**现行唯一权威运维基线**。原 Kubuntu 基线与早期 Bazzite/Arch 规划草稿均已标记 `status: superseded` 归档至 `90_Cold_Archive/superseded/`。
+
+---
+
+## 一、本机物理硬件探针与现行四盘拓扑（`2026-12-02` 实盘）
+
+### 1. 核心计算、图形与显示外设基线
+
+| 硬件子系统 | 实机型号与 PCI/USB ID | 现行驱动与软件栈 | 关键调优与运维约束 |
+| :--- | :--- | :--- | :--- |
+| **处理器 (CPU)** | `AMD Ryzen 7 5800X3D`（8C/16T, Zen 3, `96 MiB` 3D V-Cache） | `Kernel 7.0.0-44-generic` · `amd-pstate-epp` · `gamemode` | 指令集 `x86-64-v3`（已启用 `/etc/apt/apt.conf.d/99enable-amd64v3`）；BIOS `P2.80` 建议 PBO Curve Optimizer 全核 `−20` |
+| **显卡 (GPU)** | `Sapphire Radeon RX 9060 XT 16GB`（Navi 44 / RDNA 4, `1002:7590` `GFX1200`） | `amdgpu` + `Mesa 26.0.8` (`RADV`) + `/dev/kfd` + `/dev/dri/renderD128` | `16 GiB` 显存就绪，支撑 `2560×1440` 高刷 `VRR` Wayland 游戏与本地双语向量加速 |
+| **显示器** | `AOC Q27G42ZE`（27", `DP-1`, `2560×1440` 最高 `240Hz`） | `Mutter 50.1` Wayland 原生 `VRR`（`<ratemode>variable</ratemode>`） | `experimental-features` 已启用 `scale-monitor-framebuffer` 与 `xwayland-native-scaling`；若开启 `125%` 缩放游玩老日系引擎游戏，在 `Heroic` 启用 `Gamescope` + `--force-grab-cursor` |
+| **主板与外设** | `ASRock B550M Phantom Gaming 4` · Razer DeathAdder (`1532:0098`) · 8BitDo (`2dc8:3208`) | 主线 `r8169` 有线千兆 · `openrazer` / `game-devices-udev` | 无无线网卡；保留桌面无关的 `gaming-kubuntu.conf`（`ntsync`）、`99-kubuntu-*.conf`（`tcp_bbr`）与 `60-ioschedulers.rules` |
+
+### 2. 四盘实盘挂载与 Btrfs 快照架构
+
+*(注：Linux 内核启动时 `nvme0n1` 与 `nvme1n1` 枚举顺序会动态互换，`/etc/fstab` 一律通过 `UUID` 稳定挂载，严禁硬编码 `/dev/nvme*` 设备号。)*
+
+| 物理介质与容量 | 文件系统与挂载点 | 子卷或特性配置 | 当前职责与核心约束 |
+| :--- | :--- | :--- | :--- |
+| Micron 1100 1TB SATA SSD (`/dev/sda`) | `vfat` `/boot/efi` (`1G`) · `btrfs` `/` 与 `/home` | 子卷 `@` (`/`) 与 `@home` (`/home`) | `Ubuntu 26.04.1` 主系统盘；由 **`Timeshift`（Btrfs 模式）** 秒级回滚 `@` 子卷（`include_btrfs_home_for_backup="false"`，不回滚 `@home`） |
+| Predator GM7 1TB PCIe 4.0 NVMe | `ext4` · `/media/l7943416/game` | 已开启 `+F` 目录大小写不敏感折叠 | 主力高速 Steam (`.deb` `steam-launcher`) 与 `Heroic` 游戏库及 Mod 盘 |
+| Intel Optane 32GB (`MEMPEK1W032GA`) | `swap`（`27.2G` 分区） | 超低延迟二级交换分区 | 配合 S3 挂起显存预驱逐钩子承接冷匿名页回收 |
+| Seagate 3TB SATA HDD | `ext4` · `/media/l7943416/store` | `~/switch` 与 `SEX/pfx -> .` 软链完好 | 冷数据仓库、系统归档、传统日系游戏前缀与 Switch ROM/固件库 |
+
+---
+
+## 二、Ubuntu 26.04.1 (GNOME 50) 桌面底座与混合包治理法则
+
+### 1. 系统底座核心特性与 GNOME 50 加固项
+- **桌面与显示管理器基线**：运行 `gnome-shell 50.1` + `mutter 50.1` 纯 Wayland 会话（`XDG_CURRENT_DESKTOP=ubuntu:GNOME`），由 `/usr/sbin/gdm3`（`50.1`）接管登录，默认开机动画 `bgrt.plymouth`，GPG 密码框指向 `/usr/bin/pinentry-gnome3`，系统区域保持 `LANG=zh_CN.UTF-8`（兼容《鬼谷八荒》及 `CP936` 中文路径游戏）。
+- **26.04 Rust 核心工具链与 Ubuntu Pro**：`/usr/bin/sudo` 默认指向 **`sudo-rs 0.2.13`**，`ls`/`cp`/`mv`/`df`/`dd` 等默认指向 **`rust-coreutils`（`uutils 0.8.0`）**；`Ubuntu Pro`（含 `canonical-livepatch` 与 `esm-apps`）保持激活。
+- **游戏与高负载防误杀加固**：
+  - **`systemd-oomd` 双重禁用**：已同时执行 `sudo systemctl disable --now systemd-oomd.socket systemd-oomd.service`（若仅停 `.service` 不停 `.socket` 会被再次唤醒），防止《光与影：33 号远征队》着色器编译、《环世界》340+ Mod 加载与本地 AI 任务在内存压力峰值时被整组强杀。
+  - **Mutter 无响应弹窗放宽至 60 秒**：已设置 `gsettings set org.gnome.mutter check-alive-timeout 60000`，消除 Unity/MelonLoader/BepInEx 重度 Mod 游戏启动时的 5 秒「应用无响应」暗屏遮罩。
+  - **空闲与休眠策略**：`org.gnome.desktop.session idle-delay = 0`（从不自动息屏）、`org.gnome.desktop.screensaver lock-enabled = false`、`sleep-inactive-ac-type = 'nothing'`（手动挂起仍触发锁屏）。
+- **Wayland 剪贴板协议边界**：`Mutter 50.1` 未开放 `ext-data-control-v1` / `zwlr_data_control_manager_v1`，后台无焦点脚本无法使用 `wl-paste --watch`，须改用 `xclip`（XWayland）或 GNOME Shell 剪贴板扩展。
+
+### 2. 五通道零冲突软件包治理矩阵
+
+| 软件形态 | 标准管理通道 | 本机实装代表资产 | 严禁踩坑红线 |
+| :--- | :--- | :--- | :--- |
+| **系统库与 CLI** | 原生 `apt` + `~/.local/opt` + `uv tool` | `node v26.13.0`、`uv v0.13.7`、`ast-grep`、`ddgs`、`webclaw`、`officecli`、`qmd-kb` | `node`/`npm`/`npx`/`uv`/`uvx` 固化于 `~/.local/opt/`；严禁恢复 `~/.local/bin/sg` 防遮蔽 `/usr/bin/sg`；`paper-search-mcp` 与 `steamdb-mcp` 必须约束 `mcp<2`；`/usr/bin/orca` 为 GNOME 屏幕阅读器，严禁当作 Agent CLI 调用 |
+| **GitHub `.deb`** | 自研 **`gh-apt`** 本地源钩子 | `/etc/gh-apt/packages.conf`：`goose` (`1.61.1`)、`opencode` (`2.4.3`)、`openchamber`、`openknowledge` | 由 `/usr/local/sbin/gh-apt-sync` 与 `/etc/apt/sources.list.d/local-github.sources` 随 `apt update` 自动同步；`Goose.desktop` 保留 `--disable-features=kWaylandWpColorManagerV1` 屏蔽 Chromium Ozone-Wayland 色彩报错 |
+| **核心系统 Snap** | 官方 `snapd` (`2.78`) | `antigravity`、`canonical-livepatch`、`snap-store` (`2/stable`)、`snapd-desktop-integration`、`desktop-security-center`、`prompting-client`、`firmware-updater` | **严禁安装 Snap 版 `steam`**（必须保留 `.deb` 版 `steam-launcher` 以兼容 `cream.sh` `LD_PRELOAD` 与外置盘挂载）；跳过已有 Flatpak 的 `firefox` |
+| **沙盒 GUI 应用** | `Flatpak` + **`Bazaar`** (`io.github.kolunmi.Bazaar`) | `Heroic`、`Ryujinx`、`Eden`、`Obsidian`、`Calibre`、`Firefox`、`Flatseal`、`Gear Lever`（共 27 款） | 维持轻量 `Bazaar` 管理 Flatpak，不装 `gnome-software`；PDF 默认关联系统原生 `org.gnome.Papers.desktop` |
+| **独立 AppImage** | `~/AppImages` + **`Gear Lever`** | `Cherry Studio`、`RimSort` | 统一由 `Gear Lever` 托管桌面入口；卸载任何 Agent 客户端时同步清理 `hooks.json` / `cli.json` 残留钩子 |
+
+---
+
+## 三、`gnome-keyring` (`50.0-1`) 凭证体系与 `Fcitx5` 纯 Wayland 输入法基线
+
+### 1. 密钥环与登录态自动解锁机制（彻底告别 `kwallet6` 死锁与 `Brave v11↔v10` 掉登录）
+- **D-Bus Secret Service 单一接管**：`org.freedesktop.secrets` 现由 `/usr/bin/gnome-keyring-daemon`（`gnome-keyring 50.0-1`）独占提供，默认集合为 `/org/freedesktop/secrets/collection/login`（`Label='Login'`），无旧版 `oo7` 冲突，原 `kwallet6`/`ksecretd` 已彻底卸载。
+- **GDM3 密码登录联动 PAM 自动解锁**：`/etc/gdm3/custom.conf` **严禁开启 `AutomaticLoginEnable=true`**。开机在 GDM3 输入一次系统密码登录 Wayland 会话时，`pam_gnome_keyring.so` 自动解锁 `Login` 密钥环。
+- **全量凭证无缝承接**：通过本机 `~/.local/bin/keyring-migrate` 完成 SHA-256 字节级回读校验，`Antigravity (agy)`、`AionUi`、`Brave`、`Chrome`、`Goose`、`OpenCode`、`Obsidian` 的 `Safe Storage` 密钥及全部 5 把 `xdg-desktop-portal` 沙盒密钥均已完整运行于 `Login` 集合中。
+
+### 2. GNOME 50 纯 Wayland 下 `Fcitx5`（自然码双拼）标准配置
+- **底层红线保留包**：`gir1.2-ibus-1.0`、`libibus-1.0-5` 与 `ibus-data` 为 `gnome-shell 50.1` 硬依赖，**绝对不可卸载**；通过 `im-config -n fcitx5` 将用户默认输入法框架切至 `fcitx5`（`5.1.19-1`），自然码双拼配置位于 `~/.config/fcitx5/conf/pinyin.conf`（`ShuangpinProfile=Ziranma`）。
+- **环境变量防冲突铁律**：
+  - `~/.config/environment.d/fcitx5.conf` 仅声明 `XMODIFIERS=@im=fcitx`、`QT_IM_MODULE=fcitx`、`QT_IM_MODULES=wayland;fcitx`、`SDL_IM_MODULE=fcitx`；**严禁在此设置全局 `GTK_IM_MODULE=fcitx`**（以免破坏原生 Wayland `zwp_text_input_v3` 协议）。
+  - 传统 XWayland / GTK 客户端通过 `~/.gtkrc-2.0`、`~/.config/gtk-3.0/settings.ini`、`~/.config/gtk-4.0/settings.ini` 单行 `gtk-im-module=fcitx` 以及 `gsettings set org.gnome.settings-daemon.plugins.xsettings overrides "{'Gtk/IMModule':<'fcitx'>}"` 桥接。
+  - 顶栏状态与光标跟随：通过 `Extension Manager`（`gnome-shell-extension-manager`）安装 **Input Method Panel**（扩展 ID `261`，`Kimpanel`）获得原生 GNOME 顶栏状态与候选框光标精准跟随。
+
+---
+
+## 四、`RX 9060 XT` S3 深度睡眠显存驱逐防 OOM 与禁退回 `s2idle` 防护（跨桌面保留红线）
+
+在 Linux `7.0` 内核下，独立显卡执行 S3 挂起（`amdgpu_device_suspend`）发生于内核 `pm_restrict_gfp_mask()` 锁死 `__GFP_IO`（Swap 写入）与 `__GFP_FS`（Btrfs 页缓存元数据释放）之后：当 `16 GiB` 显存占用较高而空闲物理内存不足时，显存 BO 驱逐会触发 `GFP_NOIO` 分配失败（`−12`）、`dc_state_create` 下溢黑屏及降级重试 `s2idle`（`−16`）。以下双组件防护与桌面环境无关，在 Ubuntu GNOME 50 下**继续原样生效，严禁删改**：
+
+1. **挂起前主动内存水位预清理钩子（`/usr/lib/systemd/system-sleep/10-amdgpu-vram-evict-guard`）**：
+   - 在 `systemd-sleep` 冻结 `user.slice` 后、内核关闭 `__GFP_IO`/`__GFP_FS` 前介入，计算安全空闲水位 `required = vram_used + 2 GiB`（`AMDGPU_SUSPEND_MARGIN_KB=2097152`）。
+   - 若 `MemFree < required`：先执行 `sync` 与 `drop_caches=3` 释放干净页缓存；若仍不足且 `SwapFree ≥ 512 MiB`，向 `/sys/fs/cgroup/user.slice/memory.reclaim` 最多分 4 轮将冷匿名页预驱逐至 Optane Swap，日志写入 `journalctl -t amdgpu-suspend-guard`。
+2. **锁定纯 S3 深度挂起禁止降级 `s2idle`（`/etc/systemd/sleep.conf.d/10-deep-only.conf`）**：
+   - 显式声明 `[Sleep] SuspendState=mem`，阻止 `systemd-sleep` 异常退回 `s2idle`（`freeze`）。

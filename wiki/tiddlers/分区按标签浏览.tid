@@ -1,0 +1,34 @@
+created: 20261213033000000
+modified: 20261213033000000
+tags: 导航
+title: 分区按标签浏览
+type: text/vnd.tiddlywiki
+
+! 按分区筛选浏览文档
+
+选择分区：
+<$select tiddler="$:/temp/vault-zone-filter" default="10_AI_Engineering">
+<option value="00_Index">00_Index</option>
+<option value="10_AI_Engineering">10_AI_Engineering</option>
+<option value="20_Linux_System">20_Linux_System</option>
+<option value="30_Gaming_Lab">30_Gaming_Lab</option>
+<option value="40_Life_Analytics">40_Life_Analytics</option>
+<option value="80_Inbox_Sources">80_Inbox_Sources</option>
+<option value="Clippings">Clippings</option>
+<option value="Obsidian">Obsidian</option>
+<option value="食谱">食谱</option>
+<option value="历史">历史</option>
+<option value="笔记">笔记</option>
+<option value="book">book</option>
+<option value="90_Cold_Archive">90_Cold_Archive</option>
+<option value="reddit">reddit</option>
+<option value="文学">文学（前 200 篇，更多请用搜索框）</option>
+</$select>
+
+<$let zone={{{ [{$:/temp/vault-zone-filter}!is[blank]else[10_AI_Engineering]] }}}>
+当前分区 ''<$text text=<<zone>>/>'' 共 ''<$count filter="[field:vault-zone<zone>type[text/markdown]]"/>'' 篇：
+
+<$list filter="[field:vault-zone<zone>type[text/markdown]sort[title]limit[200]]">
+* <$link/> <span style="opacity:0.6;font-size:0.85em;">({{!!vault-path}})</span>
+</$list>
+</$let>

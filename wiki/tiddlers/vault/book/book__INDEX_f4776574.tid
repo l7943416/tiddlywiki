@@ -1,0 +1,93 @@
+caption: book 电子书与深度研究 PDF 书库索引
+created: 20261130015616000
+domain: ai-engineering
+kind: index
+modified: 20261130015616000
+status: active
+tags: obsidian-vault 冷区归档 book
+title: book/_INDEX
+type: text/markdown
+valid-as-of: 2026-11-30
+vault-path: book/_INDEX.md
+vault-zone: book
+
+# `book` · 电子书与深度研究 PDF 书库
+
+返回：[[全库总导航|Obsidian全库总目录]] ｜ [[热区总目录|_MASTER_INDEX]]
+
+> [!NOTE]
+> 本书库共收录 `27` 份专题深度研究 PDF、`2` 本技术电子书（EPUB）、`1` 份 Word 评估报告（DOCX）以及 `1` 部结构化 Markdown 拆书笔记（`book/ai-agent/`，`12` 章 + 索引）。
+
+---
+
+## 一、结构化 Markdown 拆书知识库
+
+- [[《AI Agent 开发与应用：基于大模型的智能体构建》（凌峰，2025）全 12 章索引|book/ai-agent/_index]]（配套说明：[[README|book/ai-agent/README]]）
+  - Part I 基础篇（`ch01`–`ch05`）：智能体概念、架构、LangChain、LlamaIndex、OpenAI API
+  - Part II 初阶应用（`ch06`–`ch07`）：订票智能体、翻译智能体
+  - Part III 高阶应用（`ch08`–`ch12`）：邮件助手、面试助手、推荐系统、写作助手、客服系统
+
+---
+
+## 二、AI Agent 架构、安全与多智能体研究（PDF，9 份）
+
+| 文件名（点击打开） | 体积 | 核心主题 |
+| :--- | :--- | :--- |
+| [[book/AI Agent Code Execution Security Architecture.pdf]] | `2.91 MB` | AI Agent 代码执行沙盒与安全架构 |
+| [[book/AI Agent_ Claude vs. Open Source.pdf]] | `2.37 MB` | Claude 与开源生态 Agent 对比 |
+| [[book/Agent Context & Loop Management Research.pdf]] | `1.13 MB` | 智能体上下文与循环管理研究 |
+| [[book/Autonomous Agent Context & Loops.pdf]] | `1.53 MB` | 自治智能体上下文工程与执行环 |
+| [[book/Anthropic Engineering Blog Deep Dive.pdf]] | `3.58 MB` | Anthropic 工程博客深度研读 |
+| [[book/GraphRAG 与 Agentic Workflows 研究.pdf]] | `1.68 MB` | GraphRAG 与 Agentic 工作流 |
+| [[book/LLM 持续学习的 agents.md 架构.pdf]] | `1.55 MB` | 基于 `AGENTS.md` 的 LLM 持续学习架构 |
+| [[book/ReAct Paradigm_ Deep Dive 2026.pdf]] | `1.85 MB` | 2026 年 ReAct 范式深度剖析 |
+| [[book/多智能体软件工程深度研究.pdf]] | `1.52 MB` | 多智能体协作软件工程研究 |
+
+---
+
+## 三、Claude Code、Skills 与编码自动化专题（PDF，7 份）
+
+| 文件名（点击打开） | 体积 | 核心主题 |
+| :--- | :--- | :--- |
+| [[book/Claude Code 实现深度研究指南.pdf]] | `2.37 MB` | Claude Code 内部实现与工程指南 |
+| [[book/Claude Code_ Ralph-Wiggum Loop Analysis.pdf]] | `2.30 MB` | Claude Code Ralph-Wiggum 持久循环分析 |
+| [[book/Claude Skill 开发 SOP 逆向工程.pdf]] | `0.74 MB` | Claude Skill 开发流程与逆向研究 |
+| [[book/Claude Skills 研究与聚合.pdf]] | `0.64 MB` | Claude Skills 生态资料聚合 |
+| [[book/Antigravity 集成 Claude Code.pdf]] | `0.64 MB` | Google Antigravity 与 Claude Code 集成方案 |
+| [[book/AI 自动化编码实践研究.pdf]] | `0.87 MB` | AI 自动化编码工作流实践 |
+| [[book/Vibe Coding 深度研究解析.pdf]] | `0.87 MB` | Vibe Coding 范式与工程边界解析 |
+
+---
+
+## 四、OpenCode 深度专题研究（PDF，4 份）
+
+| 文件名（点击打开） | 体积 | 核心主题 |
+| :--- | :--- | :--- |
+| [[book/OpenCode 架构逆向研究报告.pdf]] | `0.82 MB` | OpenCode 底层架构逆向解析 |
+| [[book/OpenCode 平台增强工具深度评估.pdf]] | `1.48 MB` | OpenCode 插件与增强工具横评 |
+| [[book/OpenCode 培训手册：深度分析.pdf]] | `1.44 MB` | OpenCode 培训手册结构化分析 |
+| [[book/OpenCode 使用手册撰写计划.pdf]] | `1.46 MB` | OpenCode 中文手册编写蓝图 |
+
+---
+
+## 五、提示工程、深度思考与知识工具（PDF，6 份）
+
+| 文件名（点击打开） | 体积 | 核心主题 |
+| :--- | :--- | :--- |
+| [[book/提示工程核心概念深度研究.pdf]] | `2.13 MB` | Prompt Engineering 核心原理综述 |
+| [[book/大模型深度思考能力研究.pdf]] | `0.62 MB` | 大模型推理与深度思考机制研究 |
+| [[book/Gemini 网页端自定义指令研究.pdf]] | `0.94 MB` | Gemini 网页端自定义指令配置研究 |
+| [[book/NotebookLM 学习效率最大化指南.pdf]] | `2.91 MB` | NotebookLM 深度学习与资料整合实践 |
+| [[book/NotebookLM 自定义指令研究.pdf]] | `3.75 MB` | NotebookLM 自定义指令调优研究 |
+| [[book/Obsidian AI 知识管理实践指南.pdf]] | `1.51 MB` | Obsidian 结合 AI 的知识库工作流指南 |
+
+---
+
+## 六、Linux 系统与编程电子书（4 份）
+
+| 文件名（点击打开） | 格式与体积 | 核心主题 |
+| :--- | :--- | :--- |
+| [[book/Linux 发行版 AI 开发选型评估.pdf]] | PDF · `1.87 MB` | 面向 AI 开发场景的 Linux 发行版选型评估 |
+| [[book/Linux 发行版与桌面环境评估.docx]] | DOCX · `6.06 MB` | Linux 发行版与桌面环境综合评估文档 |
+| [[book/Linux Application Development by Example The Fundamental APIs (Arnold Robbins) (Z-Library).epub]] | EPUB · `4.58 MB` | Arnold Robbins 著 Linux 系统调用与核心 API 编程实战 |
+| [[book/搬书匠-5208-The Quick Python Book 4th Edition-2025-英文版.epub]] | EPUB · `7.93 MB` | *The Quick Python Book*（第 4 版，2025 英文原版） |

@@ -1,0 +1,71 @@
+caption: 作者档案：志摩
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 志摩
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/志摩.md
+vault-zone: 文学
+
+# 志摩
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `7` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `7` 篇），主署名正文约 `2,200` 字
+- **副刊活跃年份**：`2019–2021`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2021-01-15` | [[诗二首|诗二首志摩]] | 星洲日报·文艺春秋 | `240` |
+| `2020-10-30` | [[诗两首|志摩诗两首]] | 星洲日报·文艺春秋 | `362` |
+| `2020-09-04` | [[诗三首|志摩诗三首]] | 星洲日报·文艺春秋 | `368` |
+| `2020-06-12` | [[四月诗抄|志摩四月诗抄]] | 星洲日报·文艺春秋 | `403` |
+| `2020-05-01` | [[春天情诗组|志摩春天情诗组]] | 星洲日报·文艺春秋 | `390` |
+| `2020-01-03` | [[当我们谈论时间时，我们谈论了什么|志摩当我们谈论时间时我们谈论了什么]] | 星洲日报·文艺春秋 | `276` |
+| `2019-11-22` | [[寂寞山丘|志摩寂寞山丘]] | 星洲日报·文艺春秋 | `161` |

@@ -1,0 +1,71 @@
+created: 20260125104732000
+modified: 20260125104732000
+tags: obsidian-vault 温区参考 80_Inbox_Sources learnopencode_markdown
+title: v1.1.34
+type: text/markdown
+vault-path: 80_Inbox_Sources/learnopencode_markdown/changelog/v1.1.34.md
+vault-zone: 80_Inbox_Sources
+
+# v1.1.34：修复同步问题，新增行选择功能 ​
+
+# v1.1.34：修复同步问题，新增行选择功能 ​
+
+**发布日期**：2026年01月23日
+
+## 一句话总结 ​
+
+这次更新修复了全局项目缓存同步的反馈循环问题，并新增了实用的行选择功能。
+
+## 问题修复：全局项目缓存同步问题 ​
+
+### 之前的问题 ​
+
+在某些情况下，全局项目缓存同步会出现反馈循环，导致性能下降或意外行为。
+
+### 现在的情况 ​
+
+感谢社区贡献者 @Eric-Guo 的修复，这个问题已得到解决，缓存同步现在更加稳定高效。
+
+## 新功能：行选择 ​
+
+### 这次更新了什么？ ​
+
+现在可以在 OpenCode 应用中选择代码行，更精准地定位和操作代码。
+
+### 如何使用？ ​
+
+在会话中，你可以：
+
+1. **鼠标选择**：用鼠标在代码区域拖动选择需要关注的行
+2. **精确定位**：选中特定行后，AI 会更关注你选中的代码部分
+3. **提高效率**：减少上下文噪音，让 AI 更准确地理解你的意图
+
+## 要不要升级？ ​
+
+| 情况 | 建议 |
+| --- | --- |
+| 使用 Desktop 版 | ✅ 推荐升级（修复同步问题） |
+| 需要精确代码选择 | ✅ 推荐升级 |
+| 用得好好的 | 可以等下次 |
+
+**升级命令**：
+
+```
+opencode upgrade
+```
+
+## 技术细节（可跳过） ​
+
+### Desktop ​
+
+- Fixed a reactive feedback loop in the global project cache sync (@Eric-Guo)
+- Add line selection functionality to the app
+
+**Thank you to 1 community contributor:**
+
+- @Eric-Guo: fix(desktop): Fixed a reactive feedback loop in the global project cache sync (#10139)
+  - fix(desktop): Fixed a reactive feedback loop in the global project cache sync (#10139)
+
+- fix(desktop): Fixed a reactive feedback loop in the global project cache sync (#10139)
+
+[← 返回更新日志](/changelog/index.html)

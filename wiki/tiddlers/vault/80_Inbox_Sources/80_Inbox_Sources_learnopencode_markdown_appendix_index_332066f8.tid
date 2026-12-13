@@ -1,0 +1,37 @@
+created: 20260125104536000
+modified: 20260125104536000
+tags: obsidian-vault 温区参考 80_Inbox_Sources learnopencode_markdown
+title: 80_Inbox_Sources/learnopencode_markdown/appendix/index
+type: text/markdown
+vault-path: 80_Inbox_Sources/learnopencode_markdown/appendix/index.md
+vault-zone: 80_Inbox_Sources
+
+# 速查手册 ​
+
+# 速查手册 ​
+
+> 💡 这里是 OpenCode 的速查手册，遇到问题时来查阅。
+
+## 📚 速查目录 ​
+
+| 章节 | 内容 | 用途 |
+| --- | --- | --- |
+| A. 快捷键速查 | TUI/桌面/IDE 快捷键 | 提高效率 |
+| B. 斜杠命令 | 所有 / 命令 | 快速查找 |
+| C. CLI 参考 | 命令行参数 | 自动化脚本 |
+| D. 配置选项 | opencode.json 字段 | 深度配置 |
+| E. 模型提供商 | 75+ 支持的模型 | 选择模型 |
+| F. Prompt 模板库 | 实用 Prompt 模板 | 快速使用 |
+| F2. Prompt 工程规范 | 提示词编写规范 | 编写高质量模板 |
+| G. 常见问题 | FAQ | 解答疑惑 |
+| H. 故障排除 | 错误和解决方案 | 解决问题 |
+| I. 生态系统 | 社区插件和项目 | 扩展能力 |
+| J. 迁移指南 | 从 0.x 到 1.0 | 版本升级 |
+| K. OpenCode Zen | OpenCode 精选模型服务 | 模型选择 |
+
+## 如何使用 ​
+
+- **遇到问题**：先看 [G. 常见问题](/appendix/faq.html) 和 [H. 故障排除](/appendix/troubleshoot.html)
+- **找命令**：看 [B. 斜杠命令](/appendix/commands.html) 和 [C. CLI 参考](/appendix/cli.html)
+- **选模型**：看 [E. 模型提供商](/appendix/providers.html)
+- **找灵感**：看 [F. Prompt 模板库](/appendix/prompts.html)

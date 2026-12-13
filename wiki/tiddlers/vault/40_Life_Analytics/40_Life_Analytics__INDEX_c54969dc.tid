@@ -1,0 +1,22 @@
+caption: 40_Life_Analytics 分区索引
+created: 20261207035502000
+domain: life-analytics
+kind: index
+modified: 20261207035502000
+status: active
+tags: obsidian-vault 热区主档 40_Life_Analytics
+title: 40_Life_Analytics/_INDEX
+type: text/markdown
+valid-as-of: 2026-12-07
+vault-path: 40_Life_Analytics/_INDEX.md
+vault-zone: 40_Life_Analytics
+
+# `40_Life_Analytics` · 生活制度精算与社会计量实证
+
+返回总目录：[[_MASTER_INDEX]]
+
+## 马来西亚制度精算与计量实证
+
+- [[马来西亚_TNB_RP4智能电表与ToU分时电价指南]] — `RP4` 峰谷时段、非高峰 `> 36.4%` 盈亏平衡点与四大阶梯计费悬崖
+- [[马来西亚_合法博彩百万奖金精算与投注策略指南]] — 万能/大马彩/多多全 `20` 款玩法 `C_1M`/`L_1M` 精算、`mGold` 并发共享、四大份额杠杆对照、`+EV` 窗口与倾泻陷阱实证
+- [[马来西亚_博彩选号博弈与中奖地理计量实证]] — 41 年 `18,580` 期均匀性检验、大马彩 60 期选号偏差、`DOSM 2026` 族群人口回归与旺店马太闭环

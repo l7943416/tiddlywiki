@@ -1,0 +1,156 @@
+caption: RimWorld（边缘世界）本机实盘基线、1.7 架构演进与核心 Mod 排障总纲
+created: 20261207072717000
+domain: gaming-lab
+evidence-grade: A
+kind: runbook
+modified: 20261207072717000
+review-after: 2027-05-29
+status: active
+tags: obsidian-vault 热区主档 30_Gaming_Lab
+title: RimWorld_本机实盘与Mod排障基线
+type: text/markdown
+valid-as-of: 2026-11-29
+vault-path: 30_Gaming_Lab/RimWorld_本机实盘与Mod排障基线.md
+vault-zone: 30_Gaming_Lab
+
+# RimWorld（边缘世界）本机实盘基线、1.7 架构演进与核心 Mod 排障总纲
+
+> [!IMPORTANT]
+> **单一事实源声明**：本文档整合本机 `Ubuntu 26.04.1 LTS` 实盘游戏本体、全套官方 DLC、云存档与创意工坊拓扑、双端 `rimsage` / `steamdb-mcp` 工具链规范，以及 `2026-10-25` 至 `2026-11-29` 经多源交叉核验（`mcp-reddit` 实时热帖 + Arctic Shift 全月归档 + Steam Workshop / GitHub 上游提交）的 `RimWorld 1.6 / 1.7` 与核心 Mod 生态基线。
+
+---
+
+## 一、本机实盘路径、官方 DLC 清单与运行基线
+
+### 1. 核心目录拓扑与实盘规模
+
+本机 `RimWorld`（Steam AppID `294100`，`buildid 23969874`，语言 `schinese`）以 **Linux 原生客户端**（非 Proton 转译）部署于高速 NVMe 游戏盘（`/dev/nvme1n1` `ext4 +F` 大小写折叠分区）：
+
+| 资产类别 | 本机真实权威路径 | 当前版本与实盘状态（`2026-11-29`） | 运维与防错约束 |
+| :--- | :--- | :--- | :--- |
+| **游戏本体目录** | `/media/l7943416/game/SteamLibrary/steamapps/common/RimWorld` | 公开稳定版 `1.6.4871 rev598`（`RimWorldLinux` + `UnityPlayer.so` `2022.3.35f1`） | 旧路径 `~/Games/Apps/rimworld` 已废弃不存在，严禁引用 |
+| **官方原版与 DLC** | `/media/l7943416/game/SteamLibrary/steamapps/common/RimWorld/Data` | `Core` + 全部 `5` 部官方 DLC 均已在盘就绪（合计约 `494 MiB`） | 官方模块 `About.xml` 不含 `name` 字段，严禁手工改动目录结构 |
+| **本地内置与手动 Mod** | `/media/l7943416/game/SteamLibrary/steamapps/common/RimWorld/Mods` | 当前为 `0` 个本地 Mod（仅含默认占位文件 `Place mods here.txt`） | 对预警下架工坊条目（如 `Ponpeco` 系列）应提前从工坊目录完整复制至此 |
+| **Steam 创意工坊库** | `/media/l7943416/game/SteamLibrary/steamapps/workshop/content/294100` | 已订阅下载 **`846` 个**工坊目录（解析出 `845` 个独立 `packageId`） | 工坊 `About.xml` 缺失新版本标签仅显示黄色提示，不代表二进制失效 |
+| **配置与存档根目录** | `~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios` | 已由 Steam 云同步拉取 `Saves/`（`44` 个 `.rws`）与 `Scenarios/`（`5` 个 `.rsc`） | 新装系统后尚未首次启动（`LastPlayed = 0`），`Config/ModsConfig.xml` 与 `Player.log` 暂未生成 |
+| **独立 Mod 排序器** | `~/AppImages/rimsort.appimage`（`Gear Lever` 托管） | `RimSort v1.17.4`（`230.7 MiB`；社区替代另可选 Rust 版 `RimStack v1.2+`） | **`RimPy` 已长期停更彻底废弃**；游玩预设超大型整合包（如 `Progression`）严禁重排作者预设顺序 |
+
+### 2. RimWorld 本机已安装官方原版与全量 DLC 清单（`Data/` 与 `ModsConfig` 对照）
+
+经逐一核验 `Data/*/About/About.xml` 与 `appmanifest_294100.acf`，本机 `RimWorld` 已完整安装原版核心与截至 `2026-11` 的全部 `5` 部官方 DLC 扩展包，强制加载序位由官方 `forceLoadAfter` / `forceLoadBefore` 锁定：
+
+| 官方模块目录与中文名 | 标准 `packageId`（`ModsConfig` 内全小写） | Steam AppID 与 Depot | 强制加载序位与实盘体积 |
+| :--- | :--- | :--- | :--- |
+| **`Core`**（原版核心） | `Ludeon.RimWorld`（`ludeon.rimworld`） | 本体 `294100` · Depot `294103` | 官方第 `1` 位 · `Data/Core` `119 MiB` |
+| **`Royalty`**（皇权） | `Ludeon.RimWorld.Royalty`（`ludeon.rimworld.royalty`） | DLC `1149640` · Depot `1149643` | 官方第 `2` 位 · `Data/Royalty` `59 MiB` |
+| **`Ideology`**（文化） | `Ludeon.RimWorld.Ideology`（`ludeon.rimworld.ideology`） | DLC `1392840` · Depot `294108` | 官方第 `3` 位 · `Data/Ideology` `56 MiB` |
+| **`Biotech`**（生物技术） | `Ludeon.RimWorld.Biotech`（`ludeon.rimworld.biotech`） | DLC `1826140` · Depot `367686` | 官方第 `4` 位 · `Data/Biotech` `67 MiB` |
+| **`Anomaly`**（异常） | `Ludeon.RimWorld.Anomaly`（`ludeon.rimworld.anomaly`） | DLC `2380740` · Depot `294112` | 官方第 `5` 位 · `Data/Anomaly` `101 MiB` |
+| **`Odyssey`**（奥德赛） | `Ludeon.RimWorld.Odyssey`（`ludeon.rimworld.odyssey`） | DLC `3022790` · Depot `294116` | 官方第 `6` 位 · `Data/Odyssey` `92 MiB` |
+
+- **官方排序铁律**：启用 `Harmony` 时，顶层固定顺序为 `brrainz.harmony`（及 `Better Stacktraces` 等前置异常捕获库）→ `Core` → `Royalty` → `Ideology` → `Biotech` → `Anomaly` → `Odyssey` → 第三方框架库（`HugsLib` / `VEF` / `Vehicle Framework`）。
+
+### 3. RimWorld 本机 `ModsConfig.xml`、DLC 云存档与 `Player.log` 实盘基线
+
+- **当前配置文件与日志生成状态**：本机于 `2026-11-21` 完成游戏下载后，`appmanifest_294100.acf` 中 `LastPlayed` 仍为 `0`，且 `RimSort`（`~/.config/RimSort`、`~/.local/share/RimSort`）尚未首次运行初始化。因此 `~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/` 下当前仅存在 `Saves/`、`Scenarios/` 与 `steam_autocloud.vdf`（`52 B`），**`Config/ModsConfig.xml`、`Config/Prefs.xml` 及 `Player.log` 均处于首次启动前待生成状态**（无历史残留报错）。
+- **云存档与历史激活链交叉核验**：
+  - `Saves/` 现存 **`44` 个 `.rws` 存档**（总体积 `819.7 MiB`，时间跨度 `2025-11-12` `新移民1.rws` 至 `2026-10-10` `Autosave-2.rws`）；`Scenarios/` 现存 **`5` 个 `.rsc` 自定义剧本**（`古代.rsc`、`异世界主角-00.rsc`、`异世界主角-ce.rsc`、`异世界主角-古代.rsc`、`迫降.rsc`）。
+  - 解析最新存档 `Autosave-2.rws`（存档版本号 `1.6.4871 rev600`，`30.8 MB`）头部 `meta` 节点：历史激活列表共 **`346` 项**，包含 `Core` + 全部 **`5` 部官方 DLC** + **`340` 个第三方 Mod**。
+  - 与本机 `workshop/content/294100` 下 `846` 个目录交叉比对：`340` 个历史激活第三方 Mod 中 **`338` 个已在本地工坊就绪**，仅 `koth.isid`（*Infestations Spawn in Darkness 1.6*）与 `dq.ae.ce`（*Anomalies Expected CE Patch*）`2` 个无工坊 ID 条目缺席。首次启动进入「加载游戏」点击「从存档加载 Mod 列表」即可自动生成并还原 `Config/ModsConfig.xml`。
+
+### 4. `Ubuntu 26.04` Wayland / `RX 9060 XT` 原生运行环境变量与日志定位速查
+
+针对本机图形与音频底座（内核 `7.0.0-44-generic`、`GNOME 50.1` Wayland 会话、`AMD Radeon RX 9060 XT 16GB` `Mesa 26.0.8`、`PipeWire 1.6.2`），不同引擎分支的启动参数与日志定位如下：
+
+| 诊断与调优维度 | `1.6` 稳定版（`Unity 2022.3.35f1`） | `1.7` 测试版（`Waylith Engine`） | 本机排障与 Steam 启动项建议 |
+| :--- | :--- | :--- | :--- |
+| **图形 API 与窗口层** | 默认经 `XWayland` 走 `OpenGL Core`（`radeonsi`）；可加 `-force-vulkan` 走 `Mesa RADV` | 原生强制 `Vulkan 1.2` | **`1.6` 严禁强设 `SDL_VIDEODRIVER=wayland`**（经典 SDL2 存在 HiDPI 与剪贴板异常）；`1.7` 若偶发 `Vulkan surface exposes no supported formats` 闪退，设 `SDL_VIDEODRIVER=x11 %command%` 或挂 `Wayland Crash Guard`（`3818675338`） |
+| **区域设置与中文输入** | 官方 `start_RimWorld.sh` 注入 `LC_ALL=C` 防非英语浮点数解析崩溃 | `.NET 10` 原生不变文化解析 | `LC_ALL=C` 会阻断 `Fcitx5` 在游戏内输入中文；需重命名小人或据点时，Steam 启动项设为 `LC_NUMERIC=C LANG=zh_CN.UTF-8 %command%` |
+| **实时与崩溃日志路径** | `~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Player.log`（上轮 `Player-prev.log`） | 迁入配置或游戏目录下 `Logs/Player.log` | 若调用 `start_RimWorld_openglfix.sh` 日志会改写至 `/tmp/rimworld_log_<UID>`；`1.6` 可用 `-logfile <path>` 指定输出，`1.7` 新增 `-mod=`、`-Headless`、`-ColdBoot` |
+| **音频输出端点** | `FMOD` / SDL 经 `PipeWire-Pulse` 输出 | `miniaudio` 原生后端 | 显示器 DP 休眠或切换音频设备时须确保 `PipeWire` 存在有效激活 Sink，否则 `1.7` 启动即抛 `miniaudio failed to initialize` 秒退 |
+
+---
+
+## 二、专用工具链（`rimsage` / `steamdb-mcp` / `mcp-reddit`）与本地 `rg` 排障速查
+
+### 1. 双端 MCP 挂载基线与检索优先级
+
+排查 `RimWorld` 原版机制、XML `Def` 继承、C# 反编译签名或近期 Mod 兼容性时，严禁凭预训练记忆猜测，按以下优先级调用本机已挂载工具：
+
+1. **原版 XML `Def` 与 C# 源码/Harmony 钩子核查（`rimsage` 双端默认启用）**：
+   - 挂载状态：`https://mcp.rimsage.com/mcp`（只读无密钥 Streamable HTTP MCP，共 `6` 个工具：`search_source`、`read_file`、`list_directory`、`get_def_details`、`search_defs`、`read_csharp_symbol`）已在 `Antigravity`（`~/.gemini/config/mcp_config.json` 与 `~/.gemini/antigravity-cli/mcp_config.json`）及 `Codex CLI`（`~/.codex/config.toml` `[mcp_servers.rimsage]`）**全端对齐启用**。
+   - 用途：精确定位原版与官方 DLC 的 `ThingDef`、`HediffDef`、`JobDriver` 与方法签名，避免手写错误 XML 节点或过期 Harmony 补丁目标。
+2. **工坊条目元数据与更新时间核查（`steamdb-mcp` + Steam Web API）**：
+   - 挂载状态：`~/.local/bin/steamdb-mcp`（`v1.30.0`，`9` 个工具）在 `Antigravity` 桌面与 CLI 双端默认启用；`Codex CLI` 为精简常驻工具默认未常驻，单次会话可按需传 `-c 'mcp_servers.steamdb.command="~/.local/bin/steamdb-mcp"'` 挂载，或直接 POST Steam 官方无密钥接口 `ISteamRemoteStorage/GetPublishedFileDetails/v1/` 核实目标 Workshop ID 的真实 `time_updated`、前置依赖与支持版本号。
+3. **社区兼容性与近期报错检索（`mcp-reddit` + `ddgs` / `webclaw`）**：
+   - Reddit 检索**统一锁定活跃主版 `r/RimWorld`**（实测 `r/RimWorldMods` 最新热帖停留在 `2023` 年、`r/CombatExtended` 近期归档发帖为 `0`，二者均处于休眠状态，所有 `CE` 与 Mod 讨论均集中在 `r/RimWorld`）。
+   - 在多代理 Swarm 调研中，`mcp-reddit` 限制由单一采集代理串行拉取并共享结果，历史时间窗检索结合 `ddgs + webclaw` 或 Arctic Shift API 交叉验证。
+
+### 2. 本地创意工坊库（`workshop/content/294100`）`rg` 极速反查命令速查
+
+针对本机已下载的 `846` 个工坊目录与 `11,728` 个补丁 XML，使用 `ripgrep`（`rg 15.1.0`）开展本地零延迟冲突溯源时，遵循以下经实盘验证的标准范式（注：向 `rg` 传入绝对目录路径时，`--glob` 必须以 `**/` 开头）：
+
+```bash
+# 1. 按 packageId 精确反查工坊目录 ID（利用 PCRE2 负向前瞻剔除 modDependencies/loadAfter 引用干扰）
+rg -UPil --glob '**/About/About.xml' \
+  '(?s)<ModMetaData>(?:(?!(?:modDependencies|loadAfter|loadBefore|incompatibleWith)).)*?<packageId>\s*ceteam\.combatextended\s*</packageId>' \
+  /media/l7943416/game/SteamLibrary/steamapps/workshop/content/294100
+
+# 2. 定位特定 DefName 的原始定义所属工坊 Mod（扫描全部 Defs/ XML）
+rg -n --glob '**/Defs/**/*.xml' '<defName>\s*CE_Apparel_Backpack\s*</defName>' \
+  /media/l7943416/game/SteamLibrary/steamapps/workshop/content/294100
+
+# 3. 反查哪些工坊 Mod 的 XPath PatchOperation 覆写或删改了目标 DefName（扫描全部 Patches/ XML）
+rg -n --glob '**/Patches/**/*.xml' 'Gun_ChargeRifle' \
+  /media/l7943416/game/SteamLibrary/steamapps/workshop/content/294100
+
+# 4. 按 Player.log 报错堆栈中的命名空间、类名或引用的程序集反查二进制 DLL（必须加 -a 扫描 PE 符号表）
+rg -a -l --glob '**/Assemblies/*.dll' 'VehicleFramework' \
+  /media/l7943416/game/SteamLibrary/steamapps/workshop/content/294100
+
+# 5. 批量检索工坊内声明的显式硬冲突列表（incompatibleWith）
+rg -n -C 3 --glob '**/About/About.xml' '<incompatibleWith>' \
+  /media/l7943416/game/SteamLibrary/steamapps/workshop/content/294100
+```
+
+---
+
+## 三、`1.6` 稳定版 vs `1.7`（`Waylith Engine`）架构演进与兼容红线
+
+### 1. 双分支状态与底层引擎换代（截至 `2026-11` 下旬）
+- **分支现状**：Steam 默认稳定分支仍为 **`1.6`（本机实装 `1.6.4871 rev598`）**；`1.7` 自 `2026-10-12` 官宣后在 Steam `Betas → unstable`（如 `1.7.5014 rev1195`）持续高频迭代，存档可平滑升级未来正式版。
+- **三大底层换代**：`1.7` 采用 Ludeon 自研 **`Waylith Engine`**（基于 BRUTAL 原生绑定）、**`.NET 10`（`net10.0` CoreCLR）** 与 **`Vulkan 1.2`** 彻底替换 Unity / Mono / `.NET Framework 4.x`。实测 `1,500+` Mod 超大型整合包（如 Ferny 的 `Progression`，工坊合集 `3521297585`）启动加载时间从 `1.6` 的 `20–40` 分钟骤降至 `3–8` 分钟，中后期殖民地 TPS 大幅提升（另修复了原版 Biotech `Refugee Pod Crash: Baby` 因缺权重长期不触发的遗留问题，若嫌频繁可用 `Cherry Picker` 屏蔽）。
+- **兼容层与四大硬性破坏面**：借助 `UnityStubs.dll` 与四大程序集（`Assembly-CSharp.dll`、`Waylith.dll`、`UnityStubs.dll`、`RimWorld.dll`）垫片，官方实测约 **`99%` 的 `1.6` Mod 无需重编译即可运行**；但以下四类机制存在硬性破坏：
+  1. **`Prepatcher` 及早期字节码注入彻底失效**：`Waylith` 移除 Doorstop 重启链路，所有强依赖 `Prepatcher` 的底层 Mod 无法工作；
+  2. **自定义 Shader 与资产包**：旧版 Unity Shader 失效，新着色器须改用 `GLSL #version 450` 或兼容 Linux 的 Vulkan 字节码；
+  3. **多线程框架迁移**：`Waylith.Jobs` 取代 Unity Jobs/Burst（导致强依赖 Burst 流体求解器的 *Atmosphere Overhaul* 暂无法迁入 `1.7`）；
+  4. **命令行与日志变动**：新增 `-mod=`、`-Headless`、`-ColdBoot` 启动参数与内置 `Frame Profiler`，日志迁至 `Logs/Player.log`。
+
+### 2. 核心前置库与传统优化 Mod 处置矩阵
+
+| 组件与工坊 ID | `1.6` 稳定版策略 | `1.7` 测试版兼容裁定 | 关键排障与版本红线 |
+| :--- | :--- | :--- | :--- |
+| **`Harmony` (`2009463077`)** | 必装置顶前置 | **官方原生支持（须 `≥ v3.0.4.0`）** | `v3.0.3.0` 曾引发 *Alpha Memes*/*Common Sense*/*VFE Medieval 2* 批量报错，`v3.0.4.0` 已修复；弃用无参 `PatchAll()` |
+| **`Prepatcher` (`2934420800`)** | 可选底层前置 | **严禁启用（硬性崩溃）** | 停更于 `2026-02`，在 `1.7` 启用直接引发启动崩溃或右键菜单消失 |
+| **`Performance Fish`** | `1.6` 顶级性能优化 | **严禁启用（无 `1.7` 版）** | 强绑定 `Prepatcher` 与 `Fishery`，主仓停更，且 `Waylith` 原生提速已覆盖其核心收益 |
+| **`RocketMan` (`2479389928`)** | 可选旧版优化 | **无需安装（已过时）** | 停更于 `2024-04`；警惕 `1.7` 工坊内低质量 AI 生成“伪性能加速 Mod”破坏稳定性 |
+| **`HugsLib`** | 传统前置库 | **官方停更 / 按需用移植版** | 官方停更于 `2025-07`；确有旧 Mod 依赖时在 `1.7` 选用 `.NET 10` 社区移植版 `3842919025` |
+| **UI 美化类（`RimThemes` 等）** | 正常可用 | **高危（易致 UI 消失）** | `RimThemes` 与原版 `CM Color Coded Mood Bar` 在 `1.7` 会导致界面消失（心情条需换修复版 `3841792534`） |
+
+### 3. Linux / 硬件端典型启动故障速查
+- **无音频输出端点导致 `1.7` 瞬间闪退**：当系统未连接或未激活有效扬声器/耳机输出设备（如切换显示器 DP 音频断连）时，`Waylith` 初始化音频后端直接抛出 `InvalidOperationException: miniaudio failed to initialize` 退出；恢复任一有效 PipeWire/PulseAudio 输出端点即可解决。
+- **显存与 Vulkan 边界**：本机 `RX 9060 XT 16GB`（`Mesa RADV` Vulkan 1.3+）完全满足 `1.7` 要求；若在其他核显轻薄本（`8 GB` RAM）加载 `400+` 高清贴图 Mod，超越约 `2.7 GB` 共享显存上限会在世界生成阶段直接硬崩。
+
+---
+
+## 四、三大核心 Mod 体系与热门生态避坑基线
+
+| 核心体系 | 工坊主包状态 | `1.7` 适配路线 | 实盘配装与排障要点 |
+| :--- | :--- | :--- | :--- |
+| **`Combat Extended` (`2890901044`)** | 正式版停在 `v1.6.7.4.0`（仅标 `1.6`） | 官方 GitHub `1.7-Test` 与 `Development` 已锁 `net10.0`/`C# 15`；工坊暂靠移植包（如 `3830357850`） | `1.6.7.4.0` 存在近防炮（CIWS）战斗读档空引用已知 Issue `#4841`；`1.7` 混装 `Vehicle Framework` 需选带 `loadAfter` 修补的构建或 `Genesis - CE Edition` |
+| **`Medieval Overhaul` (`3219596926`)** | 主包停在 `2026-06`（`1.4–1.6`，无 `1.7` 标） | 靠维护者 `EvilEyeGuy` 补丁群（`QoL & Fixes 3796380591`、`Adaptive Storage 3425601715`、`Compat17Fixes`）支持 `1.7` | **MO 本体不锁世界科技**，开局必配 `World Tech Level`；`3796380591` 因故障已撤回弩炮自动装填补丁；配 `CE` 时早期板甲敌人极硬属正常护甲机制 |
+| **`Vanilla Expanded` (`2023507013`)** | `VEF` 与 `14+` 模块持续活跃维护 | `VEF`、`VFE Medieval 2`、`VEE v3.02`、`VCE Sushi v5.101` 等已适配 `1.7` | 新作 *Vanilla Ranching Expanded* 已完工但官方刻意暂缓上架等 `1.7` 正式版；`RimStack` 报 `VOE` 与 `Vehicle Framework` 冲突系读取后者声明提示 |
+
+**高关注单品特别避坑提示**：
+- **`Atmosphere Overhaul`（`3830470974`）**：全图 8 层气象与气压/含氧量流体模拟神作（内置 CE 与 *Dubs Bad Hygiene* 兼容），但**仅支持 `1.6`**，且**严禁在已有存档中途卸载**（已实证会永久损坏世界存档，另外注意装饰性密封门会阻断通风导致缺氧昏迷）。
+- **高频必装 QoL 共识清单（`1.6` / `1.7` 通用）**：*Pick Up And Haul*（配 *Shuttle Loader* 补丁）、*RimHUD*、*Character Editor*（或 *Pawn Editor*）、*Achtung!*、*Simple Sidearms*、*Replace Stuff*、*Common Sense*、*Colony Manager Redux*、*Dubs Bad Hygiene*。

@@ -1,0 +1,61 @@
+caption: Pop!_OS 与 Rust COSMIC 桌面生态追踪（2026Q3–Q4 社区实证与份额变迁）
+created: 20261125144630000
+domain: linux-system
+evidence-grade: A
+kind: empirical-study
+modified: 20261125144630000
+review-after: 2027-05-25
+status: active
+tags: obsidian-vault 热区主档 20_Linux_System
+title: PopOS_与_COSMIC_生态追踪
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 20_Linux_System/PopOS_与_COSMIC_生态追踪.md
+vault-zone: 20_Linux_System
+
+# Pop!_OS 与 Rust COSMIC 桌面生态追踪（2026Q3–Q4 社区实证与份额变迁）
+
+> [!IMPORTANT]
+> **宏观趋势定性**：截至 `2026-11`，`Pop!_OS` 呈现出鲜明的**「讨论围观热度高位运行，但真实桌面玩家装机份额与通用首选地位显著下滑」**结构性分化——其传统游戏与新手生态位已被 `CachyOS`、`Bazzite` 与 `Linux Mint` 分流，当前正转型为以自研 Rust 桌面 `COSMIC` 为核心差异化的特色发行版。
+
+---
+
+## 一、多源市场份额与社区热度客观对账（2021 峰值 vs 2026 实测）
+
+| 权威数据源与统计口径 | 2021–2022 鼎盛期基准 | 2026 年最新实测数据 | 趋势裁决 |
+| :--- | :--- | :--- | :--- |
+| **Valve Steam Linux 细分占比** | `2021-09` 达 **`7.57%`** (`21.04`) | `2026-10` 仅 **`1.27%`**（`24.04 LTS`，第 16 位） | **显著下滑** |
+| **ProtonDB 桌面玩家占比**（剔除掌机） | `2021` 稳定在 **`12%–14%`** | `2025` 勉强超 `3%`，`2026-08` **逼近 `2%`** | **持续萎缩** |
+| **GamingOnLinux 活跃调查** | 长期位列前五 | `2026-11` 为 **`1.65%`**（`10/607`，并列第 14） | **退居二线** |
+| **DistroWatch 页面点击 (PHR)** | 稳居前五 | `2026` 仍居 **第 4–5 位**（约 `1,356` 次/天） | **围观度仍高** |
+| **社区与开源仓库体量** | `2026` 初 `r/pop_os` 约 `103K` | `2026-11` 达 **`112K` 订阅** · `cosmic-epoch` **`7,063` Stars** | **开发者扩张** |
+
+### 1. 统计口径校准与四大衰退根因
+- **排除分母偏差后衰退依然确凿**：虽然 Steam Linux 总占比从 `1.91%` 翻倍至 `2026-10` 的 `3.95%`（其中掌机 `SteamOS` 占 `21.98%`）且 `22.04` 存量被拆入 `Other`，但在剔除掌机的 ProtonDB 桌面玩家池以及同受稀释的 Steam 非掌机榜上，`CachyOS`（Steam Linux 单一榜首 **`16.39%`**、DistroWatch 连续 18+ 个月第 1 达 `3,400–3,800` 次/天）、`Arch Linux`（`8.92%`）、`Linux Mint 22.3`（`8.41%`）、`Bazzite`（`6.74%`）均大幅增长，唯独 `Pop!_OS` 掉队。
+- **四大结构性失血原因**：
+  1. **长达 3 年半的大版本空窗与再度延期**：`22.04 LTS`（`2022-04`）后全力重写 Rust `COSMIC`，直到 `2025-12-11` 才发 `24.04 LTS`（晚于上游 20 个月）；截至 `2026-11` 下旬，`Pop!_OS 26.04 LTS` 正式镜像仍未发布。
+  2. **生态位被精准接管**：追新与游戏性能玩家流向 `CachyOS` 与不可变 `Bazzite`，求稳新手流向 `Linux Mint` 与 `Fedora`。
+  3. **首发初期预期落差**：将早期快速迭代的 `COSMIC Epoch 1.0` 作为 LTS 默认桌面引发稳定性争议，叠加 2026 年春外部媒体评测放大，削弱了“新手默认推荐”口碑。
+  4. **`COSMIC` 跨发行版分流**：`COSMIC` 面向全 Linux 开源，大量开发者直接在底座更新更快的 `Fedora`、`Arch Linux` 乃至 `Asahi Linux`（Apple Silicon）上安装最新 `COSMIC`，无需安装 `Pop!_OS` 本体。
+
+---
+
+## 二、`r/pop_os` 近三个月（`2026-08-24` – `2026-11-24`）665 帖实证热点
+
+通过 `mcp-reddit` 抓取 750 条帖子并结合 `pop-os/cosmic-epoch` GitHub Release 时间戳做 Base36 ID 锚点校准，精确截取近 3 个月内 **665 条**样本，核心工程动态如下：
+
+### 1. 开源治理标志事件：全面拒收 LLM 生成 PR（单帖最高 `425` 赞）
+- 维护者 `jackpot51` 官宣更新全仓 `.github/PULL_REQUEST_TEMPLATE.md`，**正式拒绝接受任何由大语言模型（LLM）生成的 PR 代码**（仅外部自维护的 `cosmic-flatpak` 清单例外），原因是陌生贡献者提交的非计划 AI 代码缺陷率高、严重挤占核心团队审查精力，获社区压倒性支持。
+
+### 2. `Pop!_OS 26.04 LTS` 底层架构变更与加密盘 `TRIM` 隐患修复
+- **官方工程师 `mmstick` 披露的 `26.04` 实质变更**：内核、驱动与 `COSMIC` 在 `24.04` 与 `26.04` 同步滚动；`26.04` 重点将原 `4 GB cryptswap` 分区转为新 `ESP` 分区、改用物理内存 `40%` 大小的 `swapfile`、以 **`dracut`** 替换 `initramfs-tools` 缩减镜像体积、内置 `CuteCOSMIC`（`QT_QPA_PLATFORMTHEME=cosmic` 改善原生 Qt6 配色）并在官方源原生提供 `gamescope`。注意 `-f` 强制开发版升级存在第三方 PPA 冲突与掉图形界面风险。
+- **默认 `LUKS` 未开 `TRIM` 促成官方秒改代码**：11 月下旬社区披露 `Pop!_OS` 默认 `LUKS` 加密盘的 `/etc/crypttab` 缺失 `discard` 参数，且 `fstrim.timer` 带 `--quiet-unsupported` 导致 SSD 长期静默不执行 `TRIM`；`jackpot51` 当场提交 `pop-os/distinst#358` 与 `pop-os/upgrade#416`，确认在 `26.04` 新装与升级中默认启用 `discard`。
+- **内核 `7.2.6` 回归预警**：部分老显卡与笔记本升级 `Kernel 7.2.6` 后遭遇 `NVIDIA 580` 驱动 DKMS 编译失败及 `MT7922` 无线网卡断联，需临时退回 `7.1.5` 内核。
+
+### 3. `COSMIC Epoch 1.7.0` – `1.11.0` 迭代与原生应用生态
+
+| 版本与发布时间 | 核心桌面与协议进展 | 同期高热第三方 `libcosmic` 原生生态 |
+| :--- | :--- | :--- |
+| **`Epoch 1.7` – `1.8`** (`08-25` / `09-10`) | 矢量可缩放光标、`xdg-desktop-portal-cosmic`、升级 `Smithay` 修鼠标捕获与 Steam 覆盖层卡顿 | **`cosmic-comp` 横向滚动平铺原型**（类 `PaperWM` / `niri`，累计近 500 赞呼吁合入） |
+| **`Epoch 1.9` – `1.10`** (`09-23` / `10-08`) | 上线原生看图编辑器 `COSMIC Viewer`、手柄屏幕键盘 `COSMIC OSK`、数位板映射，修面板误占独显 | **`Orbit` 文件暂存架**（获邀入 `cosmic-utils`）、`Glyphie` 表情器、`Status Hub`、`Clip Keep` |
+| **`Epoch 1.11`** (`10-20` 置顶) | 实现 Wayland `xdg-dialog-v1` 防弹窗遮挡、触控板双击拖拽开关、混合显卡游戏 GPU 选择修复 | `Halcyon` 主题工具（因 AI 构建且破坏默认主题引争议）；日常排障仍集中于多屏 FPS 鼠标锁定与锁屏息屏细节 |

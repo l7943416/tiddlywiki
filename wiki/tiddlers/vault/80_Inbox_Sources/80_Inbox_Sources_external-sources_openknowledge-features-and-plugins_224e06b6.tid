@@ -1,0 +1,42 @@
+author: Inkeep
+caption: Features, Plugins, Remote Control, and System Footprint · OpenKnowledge Docs
+created: 20261125145106000
+modified: 20261125145106000
+source-url: https://openknowledge.ai/docs/reference/what-open-knowledge-writes
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge
+title: openknowledge-features-and-plugins
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-features-and-plugins.md
+vault-zone: 80_Inbox_Sources
+
+Summary of built-in plugins, Skills Studio, Timeline & Recovery, Share Links, Remote Control, and system write footprint in OpenKnowledge.
+
+## Built-in Plugins (<https://openknowledge.ai/docs/plugins/overview>)
+
+| Plugin | Scope | Function |
+| --- | --- | --- |
+| `markdownlint` | Project | Real-time 53-rule markdownlint checks, honoring native `.markdownlint.*` |
+| `Frontmatter schemas` | Project | Validates YAML frontmatter against folder-scoped JSON Schema files |
+| `OKF` | Project | Open Knowledge Format v0.2 portability checks and optional generated index (Beta) |
+| `Slidev` | User | Desktop-only slide deck window for docs with `slides: true` (requires external `@slidev/cli`, Beta) |
+| `Themes` | User | Separate light/dark palettes plus custom 16-slot `base16` YAML schemes (enabled by default) |
+
+## Skills Studio (<https://openknowledge.ai/docs/features/skills>)
+
+- Skills live at **Project** scope (shared via git) or **Global** scope (`~/.ok/skills`, personal across projects).
+- Authoring once projects managed copies or symlinks across selected agent directories (`.claude/skills`, `.cursor/skills`, `.codex/skills`, `.opencode/skills`, `.agents/skills`, etc.).
+
+## Timeline, Recovery, and Shadow Git Repo (<https://openknowledge.ai/docs/features/timeline-and-recovery>)
+
+- History is stored per branch in a **shadow git repo** inside the project, tracking attributed human edits, agent edits, upstream git syncs, `file-system` external edits, and automatic collision recovery (`Recovered content`, `Version in OpenKnowledge` + `Outside version` both-kept paragraphs, and `Not merged` snapshots).
+- Fallback backup directory when no shadow repo exists: `~/.ok/edit-backups/discarded/` (retains 5 newest copies).
+
+## GitHub Share Links and Remote Control
+
+- **Share links (`https://openknowledge.ai/d/...`)**: backed by GitHub remotes; includes a no-code **Publish to GitHub** wizard, local freshness checks (`current`, `stale`, `absent`, empty-folder detection), deep-link dispatch to Desktop app (`openknowledge://`) or `ok clone <owner/repo> -b <branch>`, and fast-forward-only branch-switch handling.
+- **Remote Control (`ok start --external-url <url>`)**: serves web UI (`/`) and HTTP MCP (`/mcp`) over a single HTTPS tunnel; requires explicit per-machine `server.allowExternal: true` or `OK_ALLOW_EXTERNAL=1`. OpenKnowledge has **no built-in user accounts** yet — access control must be enforced at the network/tunnel edge (e.g., Tailscale or auth proxy).
+
+## Privacy & System Footprint (<https://openknowledge.ai/docs/reference/what-open-knowledge-writes>)
+
+- **Zero document egress by default**: telemetry and diagnostic spans stay local (`~/.ok/logs/`). Only desktop update checks and a one-time first-launch share-link check run automatically without touching document content; embeddings, GitHub sync, skill install counts, and bug reports are strictly opt-in or on-demand.
+- **Linux package layout**: installs to `/opt/OpenKnowledge/`, symlinks `/usr/bin/ok`, `/usr/bin/open-knowledge`, `/usr/bin/openknowledge`, registers `openknowledge://` desktop handler and Ubuntu 24.04+ AppArmor profile, and stores app state in `~/.config/OpenKnowledge/` plus shared lock coordination in `~/.ok/local/server-authority.sqlite`.

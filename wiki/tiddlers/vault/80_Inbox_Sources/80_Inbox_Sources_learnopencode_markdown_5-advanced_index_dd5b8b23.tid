@@ -1,0 +1,63 @@
+created: 20260125104415000
+modified: 20260125104415000
+tags: obsidian-vault 温区参考 80_Inbox_Sources learnopencode_markdown
+title: 80_Inbox_Sources/learnopencode_markdown/5-advanced/index
+type: text/markdown
+vault-path: 80_Inbox_Sources/learnopencode_markdown/5-advanced/index.md
+vault-zone: 80_Inbox_Sources
+
+# 第五阶段：深度定制 ​
+
+# 第五阶段：深度定制 ​
+
+> 💡 目标：深度定制 OpenCode，打造个人专属工具
+
+## 🎯 阶段目标 ​
+
+- 掌握 OpenCode 的完整配置系统
+- 能创建自定义 Agent、Skill、命令
+- 能配置权限、主题、MCP 扩展
+- 能集成 IDE 和远程模式
+
+## ⚠️ 阅读提示 ​
+
+这是**参考手册**性质的阶段，不需要从头到尾看完。
+
+**推荐用法**：
+
+- 遇到具体需求时来查阅
+- 先看目录，找到相关章节
+- 按需学习，用到再看
+
+## 📚 本阶段课程 ​
+
+| 课程 | 内容 | 类型 |
+| --- | --- | --- |
+| 5.1 配置全解 | opencode.json 完整配置 | 参考 |
+| 5.2 自定义 Agent | 创建专属 AI 人格 | 实操 |
+| 5.3 Skill | 封装复杂指令 | 实操 |
+| 5.4 快捷命令 | 一键触发任务 | 实操 |
+| 5.5 权限管控 | 安全策略配置 | 参考 |
+| 5.6 主题与快捷键 | 外观和按键定制 | 实操 |
+| 5.7 MCP 扩展 | 连接外部服务 | 实操 |
+| 5.8 IDE 集成 | VS Code/Zed/JetBrains 等 | 实操 |
+| 5.9 远程模式 | 服务器和 Web 界面 | 延伸 |
+| 5.10 SDK 开发 | 开发者扩展 | 延伸 |
+| 5.11 企业版功能 | 团队和企业特性 | 参考 |
+| 5.12 插件开发 | 扩展功能开发 | 延伸 |
+| 5.12c Hook 教程 | 插件钩子/配置钩子全解 | 延伸 |
+| 5.13 自定义工具 | 工具封装技巧 | 实操 |
+| 5.14 GitHub 集成 | 代码协作工作流 | 实操 |
+| 5.15 GitLab 集成 | 团队协作配置 | 实操 |
+| 5.20 上下文压缩 | 智能管理超长对话 | 参考 |
+
+## 🎒 你将收获 ​
+
+完成本阶段后，你将能够：
+
+1. 完全掌控 OpenCode 的配置
+2. 创建个性化的 AI 工作环境
+3. 集成到你的开发工具链
+4. 根据需求扩展功能
+
+按需查阅，[从配置全解开始 →](/5-advanced/01a-config-basics.html)

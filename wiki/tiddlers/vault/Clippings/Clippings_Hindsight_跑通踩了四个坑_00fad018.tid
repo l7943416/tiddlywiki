@@ -1,0 +1,145 @@
+caption: Hindsight 跑通踩了四个坑
+created: 20261204072641000
+modified: 20261204072641000
+source-url: https://zhuanlan.zhihu.com/p/2107854998809876106
+tags: obsidian-vault 温区参考 Clippings clippings
+title: Hindsight 跑通踩了四个坑
+type: text/markdown
+vault-path: Clippings/Hindsight 跑通踩了四个坑.md
+vault-zone: Clippings
+
+1 人赞同了该文章
+
+我按官方文档装 [hindsight](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=1&q=hindsight&zhida_source=entity) ，连踩四个坑才让它跑起来
+
+我想验证一件事：这个被吹成「Agent 记忆天花板」的项目，从零到能跑到底要几步。官方 quickstart 写得很轻，一行 Docker 就完事。我在真实环境里走了一遍，卡了四次，也顺手看清了它这一版真实的样子。这篇不转述 README，只讲我跑出来的东西。
+
+先说结论：能跑，但不是文档写的那样
+
+hindsight 是 [Vectorize.io](http://vectorize.io/) 开源的 Agent 记忆系统，MIT 协议，定位是让 agent 从历史轨迹里学习，而不只是检索对话。它确实能在我这台机器上跑起来，服务日志正常打印，API 正常暴露。但官方文档给的路径有断层：pip 路线会踩依赖冲突，切远程 provider 时又有两个隐藏前提没写。下面按我实际踩坑的顺序讲，每条都带原始报错。
+
+77路径 / 99 操作README 只讲三操作，实际 openapi 里的体量
+
+4个文档未写的坑pip 依赖冲突、provider 隐藏前提、none 非法、企业内网无解
+
+坑一：pip 装完，它顺手把你环境里的 torch 顶了
+
+我选了 pip 路线（本机 [ghcr.io](http://ghcr.io/) 拉不动镜像，Docker 那条路走不通，这本身也是国内常见情况）。安装本身很顺，包能装、能导入，版本 0.10.2。但装完我看了眼依赖变化，问题来了。
+
+bash · 真实回显
+
+$ pip3 install hindsight-api  
+Successfully installed hindsight-api-0.10.2...  
+  
+\# 然后依存关系报警：它把 [transformers](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=1&q=transformers&zhida_source=entity) 顶到了 5.15.1  
+ERROR: pip's dependency resolver...  
+torchaudio 2.10.0 requires torch==2.10.0, but you have torch 2.14.0  
+torchvision 0.25.0 requires torch==2.10.0, but you have torch 2.14.0
+
+hindsight 依赖链会把 transformers 升到 5.x，连带把 torch 从 2.10 顶到 2.14，于是你机器上原有的 [torchaudio](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=2&q=torchaudio&zhida_source=entity) 、torchvision 全部对不上版本。我这次是干净沙箱，影响可控；如果你在跑模型训练的机器上直接装，等于给自己埋一颗雷。结论很简单：装它之前先开 venv，别装进主环境。
+
+坑二：跟着报错提示做，反而掉进下一个坑
+
+装完想启动，第一条命令就直接失败。它的 macOS 风格提示让我二选一：装本地依赖，或者切远程 provider。我按第一种照做了，结果撞进第二个坑。
+
+bash · 真实回显
+
+$ hindsight-api --help  
+Local ML provider configured for embeddings and reranker,  
+but 'sentence-transformers' is not installed.  
+The API will fail at startup. Either:  
+1\. Install local ML deps: pip install hindsight-api\[local-ml\]  
+2\. Use a remote provider instead  
+  
+$ pip3 install "hindsight-api\[local-ml\]"  
+$ python3.11 -c "import sentence\_transformers"  
+ModuleNotFoundError: Could not import module 'PreTrainedModel'.
+
+按提示装了 local-ml，sentence-transformers 仍然起不来，报 \`Could not import module 'PreTrainedModel'\`。根因是坑一留下的：hindsight 把 transformers 顶到 5.x，而 sentence-transformers 还不适配这个版本。两个本应无关的库，因为这条依赖链互锁了。所以官方提示里的方案一，在 transformers 5.x 环境下是假的出路。
+
+坑三：想绕开本地依赖，又撞上两个隐形前提
+
+既然本地 ML 路线不通，我改走方案二：切远程 provider。这里藏着两个文档没讲清的前提，我试了三种配置才摸对。
+
+| 我设的配置 | 结果 | 教训 |
+| --- | --- | --- |
+| EMBEDDINGS=none | 启动即报错：Unknown embeddings provider: none | none 对 embeddings 无效，只对 reranker 有效 |
+| EMBEDDINGS=onnx | 去 HuggingFace 下模型，内网 TLS 被断，启动失败 | onnx 不是离线方案，仍需连外网 |
+| EMBEDDINGS=openai（未设 reranker） | 仍报 sentence-transformers is required for LocalSTCrossEncoder | 只改 embeddings 不够，reranker 也得改 |
+| EMBEDDINGS=openai + RERANKER=rrf | 服务成功启动 | 两个都要设，这才是完整前提 |
+
+文档断层在这里
+
+\`none\` 这个值只对重排器（reranker）合法，对向量（embeddings）不合法。这是我逐条试出来的：源码里 embeddings 支持 12 个值、reranker 支持 13 个值，两份清单不一样，官方文档把两者混在一起讲了。
+
+坑四：跑通之后才明白，「能起」不等于「能用」
+
+用 \`EMBEDDINGS=openai\` 加 \`RERANKER=rrf\` 的组合，服务终于起来了。但我用的是假 key，于是看到了它最诚实的一段日志。
+
+启动真实回显
+
+Hindsight: Agent Memory That Learns  
+Version: v0.10.2  
+LLM: openai / [gpt-4o-mini](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=1&q=gpt-4o-mini&zhida_source=entity)  
+Embeddings: openai  
+Reranker: rrf  
+Extensions: pgvector (vector) / native (text)  
+MCP: enabled at /mcp  
+  
+Embeddings: OpenAI provider initialized (model: [text-embedding-3-small](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=1&q=text-embedding-3-small&zhida_source=entity), dim: 1536)  
+Reranker: RRF passthrough provider initialized (neural reranking disabled)  
+Starting embedded PostgreSQL (name=hindsight, port=auto)...  
+  
+\# 但是（LLM 连不上时）：  
+openai.APIConnectionError: Connection error.  
+WARNING: Server will start but LLM-dependent operations may fail  
+until the provider is available.
+
+注意最后这行：服务在 LLM 不可用时\*\*照常启动\*\*，但 retain、recall、reflect 三个核心操作全部依赖 LLM 参与（抽取、推理、整合），没有可用 key 就等于跑不通业务。我一开始以为「服务起来了就是跑通了」，看到这行才明白，「能起」和「能用」是两件事。这是自建 hindsight 最先要认清的边界：它不是一个纯本地的向量库，它每次写入和检索都要调一次大模型，成本和可用性都绑在 LLM 提供方身上。
+
+| 你以为 | 实际 | 落地影响 |
+| --- | --- | --- |
+| 装上就能用 | 必须配可用 LLM + embedding 提供方 | 没有 API key 或内网无外网出口，直接不可用 |
+| Docker 一行就完事 | [ghcr.io](http://ghcr.io/) 在部分网络拉不动，需换源或走 pip | 国内环境要预留镜像方案 |
+| 本地优先，不依赖外部 | 默认走 openai 的 gpt-4o-mini 加 text-embedding-3-small | 默认配置就是要联网调 OpenAI |
+
+顺手看清的：README 说三操作，实际是 99 个操作
+
+服务起来之后，我做了件文档不会告诉你的事：把它的 OpenAPI 规格导出来，看这个「记忆系统」到底暴露了多大的面。结果和 README 的轻描淡写差得很远。
+
+| README 讲的 | API 实际有的 | 说明什么 |
+| --- | --- | --- |
+| retain / recall / reflect 三操作 | 77 个路径、99 个操作 | 三操作只是最外层入口 |
+| 「记忆」听起来是存储层 | 还含知识库、实体图谱、心智模型、异步任务、审计日志、Webhook | 底层是一套完整的记忆平台 |
+| bank 是记忆库 | 含 aliases、config、profile、tags、export/import/clone 等全套 | bank 的治理能力接近一个租户系统 |
+
+三个核心操作的真实端点是 POST /memories、/memories/recall、/reflect，都挂在 \`/v1/default/banks/{bank\_id}/\` 下，bank\_id 内嵌在路径里。README 没提但 API 里确实存在的一大块包括：\`mental-models\`（含刷新与历史）、\` [directives](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=1&q=directives&zhida_source=entity) \`（长期指令）、\`knowledge-base\`（目录树与搜索）、\`entities/graph\`（实体关系图）、\`operations\`（异步任务重试）、\`webhooks\`（事件回调）、\`memories/dry-run-extract\`（抽取预演，调试神器）。看完这张盘点我改了判断：这不是一个「记忆插件」，是一个想接管 agent 全部长期状态的基础设施，三操作只是它的门面。
+
+这版值不值得上手
+
+诚实说：值得试，但要带着预期管理。它在工程完成度上明显超过大多数同类开源项目，API 面、MCP 支持、嵌入式 Postgres、异步任务、审计一应俱全，不是玩具。代价也很清楚。
+
+| 维度 | 实测结论 |
+| --- | --- |
+| 上手成本 | 比文档给人的印象高，pip 路线至少踩四个坑，强烈建议 venv 加 Docker |
+| 运行依赖 | 必须有可用 LLM 与 [embedding](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=10&q=embedding&zhida_source=entity) 提供方，内网无外网出口的环境基本无解 |
+| 默认配置 | gpt-4o-mini 加 text-embedding-3-small，开箱就是联网调 OpenAI，不是本地跑 |
+| 适用判断 | 想给 agent 长期记忆且能接受 LLM 调用成本的团队，值得投入；只想本地私有化的，先解决 provider 问题 |
+
+数字的态度
+
+关于它的基准成绩：官方主打的 [LongMemEval](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=1&q=LongMemEval&zhida_source=entity) 数字是 Hindsight 94.6%，对比 GPT-4o 全上下文回填 60.2%、Zep 71.2%、 [Supermemory](https://zhida.zhihu.com/search?content_id=288029516&content_type=Article&match_order=1&q=Supermemory&zhida_source=entity) 85.2%，并标注结果被弗吉尼亚理工 Sanghani 中心独立复现，同表其他家为厂商自报。我的实测没有覆盖这个基准（跑基准要成规模调 LLM，成本不低），所以这里只引用官方口径，不替它背书。真要比较，去它的实时榜单看，别信任何静态截图，包括这张。
+
+3 句话带走
+
+1.官方 quickstart 看着轻，pip 路线实际有四个坑：依赖顶 torch、local-ml 假出路、provider 隐藏前提、LLM 缺失服务空转。
+
+2.embeddings 与 reranker 必须同时配，且 embeddings 不接受 none；这是文档混讲、源码才说清的分界。
+
+3.服务在 LLM 不可用时照样启动，但三操作全废：「能起」不等于「能用」，自建前先解决 provider。
+
+4.README 说三操作，实际 77 路径 99 操作：它想做的是接管 agent 长期状态的基础设施，不是记忆插件。
+
+发布于 2026-11-22 15:17・湖南
+
+赞同 1

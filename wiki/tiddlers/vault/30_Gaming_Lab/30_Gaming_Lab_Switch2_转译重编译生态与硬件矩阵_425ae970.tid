@@ -1,0 +1,235 @@
+caption: Switch 2 转译、静态重编译生态与跨平台硬件矩阵（2026-11）
+created: 20261125142614000
+domain: gaming-lab
+evidence-grade: B
+kind: empirical-study
+modified: 20261125142614000
+review-after: 2027-02-24
+status: active
+tags: obsidian-vault 热区主档 30_Gaming_Lab
+title: Switch2_转译重编译生态与硬件矩阵
+type: text/markdown
+valid-as-of: 2026-11-24
+vault-path: 30_Gaming_Lab/Switch2_转译重编译生态与硬件矩阵.md
+vault-zone: 30_Gaming_Lab
+
+# 最近 3 个月 Reddit 平台 Switch 2 转译游戏话题调研报告（2026-08-24 至 2026-11-24）
+
+> [!NOTE]
+> **时间对齐与数据核验边界**
+> - **调研基准日期**：`2026-11-24`；严格覆盖窗口为 **`2026-08-24` 至 `2026-11-24`**。
+> - **核心数据源**：由协调节点调用 `mcp-reddit`（`fetch_reddit_hot_threads` 与 `fetch_reddit_post_content`）拉取原始帖子与评论，共纳入 **50 个唯一窗口内 `post_id`**（42 篇深度拉取正文与评论的核心帖 + 8 篇热门流补充信号帖），经独立核验成员（`verifier`）逐项交叉比对与去重。
+> - **接口局限说明**：`mcp-reddit` 不提供历史搜索接口，且其返回字段不包含发帖时间戳（`created_utc`），`fetch_reddit_post_content` 亦不返回总评论数。本报告采用“外部检索发现 + `mcp-reddit` 逐帖拉取”流水线，并通过 `GitHub API` 仓库创建时间、官方固件/新闻发布时间、帖内日期锚点及 Reddit base36 `post_id` 单调递增序列进行三重时间验证；所有 2026-08-24 之前的历史帖子均已剥离，不计入本窗口统计。
+
+---
+
+## 一、核心结论概览
+
+在 `2026-08-24` 至 `2026-11-24` 的三个月内，Reddit 上关于“Switch 2 转译游戏”的讨论呈现**显著的双轨分化与中后期结构性爆发**：
+
+1. **最大突发热点（10 月下旬–11 月）：第三方 Switch 2 游戏转译/重编译浪潮**
+   - 2026 年 10 月 21 日开发者 `pepsipu` 公开首个纯软件用户态/FS 越狱 `ns2jb`（固件 `23.0.1`），解锁已解密的 Switch 2 游戏转储。由于 Switch 2 沿用了 `HorizonOS`、ARM64 架构与演进式 `NVN→NVN2` / `Maxwell→Ampere` 图形栈，社区在 4 周内并行演化出三大技术路线：
+     - **静态重编译（ARM64 → C → 原生 PC/Linux 程序）**：通用重编译器 `Switch2Recomp` / `Kabosu` 以及针对单款大作的原生重编译（如 *Ocarina of Time Remake* 的 `Hookshot` / `NX2Navi`、*Donkey Kong Bananza* 的 `dkb-pc-recomp`）。
+     - **ARM64 原生指令/API 转译层（类 Wine / AOT 预编译）**：Apple Silicon 平台的 `nxnative`（Metal 后端，M4 Pro 运行 *Donkey Kong Bananza* 达 60 FPS）与 Android Snapdragon 平台的 `BananaNative`（Vulkan 后端）。
+     - **基于 Switch 1 引擎转译的模拟器分支**：以 `Eglantine`、`Lichii`、`PokeDinner` 为代表的 `Eden` 分支，通过将 `Ampere` 着色器实时降级转译至 `Maxwell` 快速运行多款独占作品。
+   - 任天堂已于 11 月 10 日发布 `23.5.0` 固件封堵漏洞、熔断 `efuse` 并大概率轮换密钥代次，随后对联网未升级主机限制启动漏洞入口游戏，形成“2026 年及以前游戏库已暴露、后续新作暂时被隔离”的攻防格局。
+
+2. **持续主线（9 月–11 月）：官方 Switch 1 → Switch 2 向下兼容实时转译层进入成熟期**
+   - `2026-09-10` 发布的 `v23.0.0` 固件为 **Handheld Mode Boost**（掌机模式下以 Switch 1 底座规格运行转译游戏）新增了快捷菜单开关并修复外接手柄限制，基本缓解了此前社区关于“Switch 1 掌机 720p/次 720p 画面拉伸至 Switch 2 1080p 屏幕模糊”的核心抱怨。
+   - `2026-09-18/19` 任天堂批量修复 22 款 Switch 1 游戏的兼容问题，官方标注不兼容的游戏数降至 **6 款**（其中 *Herdling* 于 11 月推出原生 Switch 2 版）。社区评价焦点已从“能否运行”转向“逐游戏 Boost 配置缺失、部分 Boost 闪退/触屏与陀螺仪冲突、以及付费升级包与低质量第三方移植的性价比争议”。
+
+3. **语义边界核验（排除干扰项）**
+   - 近 3 个月 Reddit 上与 Switch 2 相关的“translation”讨论压倒性地指向**二进制指令/GPU 着色器转译与静态重编译**；并未出现围绕 Switch 2 游戏“民间语言翻译/汉化补丁”的集中讨论潮（仅零星涉及常规视觉小说本地化评价 `1y3rjhi` 及非 `mcp-reddit` 检出的日版主机英文菜单自制工具）。
+
+---
+
+## 二、时间轴总览（2026-09 至 2026-11）
+
+| 时间 | 关键事件 | 影响范围 | 代表帖 `post_id` |
+| :--- | :--- | :--- | :--- |
+| 2026-09-10 | 固件 `23.0.0` 发布（TV VRR + Handheld Boost 快捷开关） | 官方转译层体验大幅改善 | `1wc9jxk`, `1wca1f9`, `1wcjz30` |
+| 2026-09-18/19 | 任天堂批量修复 22 款 Switch 1 兼容游戏 | 官方不兼容列表缩至 6 款 | `1wkwzd4`, `1wkwujw`, `1wlnb1j` |
+| 2026-09-30/10-01 | 固件 `23.0.1` 发布（修复启动/暂停/关闭卡顿） | 修复 `23.0.0` 回归；成为越狱基线 | `1wum7i1`, `1wv6bmq` |
+| 2026-10-18 | 社区技术帖剖析 Switch 1→2 实时着色器转译机制 | 明确原生 CPU + GPU 转译分工 | `1x971yk`, `1x973gg` |
+| 2026-10-21 | `pepsipu` 发布 `ns2jb`（基于 *SmileBASIC 4*） | 解锁已解密 Switch 2 游戏转储 | `1xce3np` |
+| 2026-10-29 至 11-15 | `eden-nx2` → `Eglantine` / `Lichii` / `nxnative` 爆发 | 多款独占作品登陆 PC/Mac | `1xhkd7s`, `1xm2gvi`, `1xpko7h` |
+| 2026-11-10 至 11-12 | 固件 `23.5.0` 封堵 `ns2jb`；任天堂启用联网强制升级门禁 | 隔离后续新作；*Civ VII* / *SmileBASIC* 受限 | `1xs9nss`, `1xsed38`, `1xun1r1` |
+| 2026-11-10 至 11-24 | `Switch2Recomp` / `Kabosu` / `BananaNative` / `KaiHEN` 涌现 | 静态重编译、Android 转译与本机自制齐发 | `1xsoief`, `1xy53uc`, `1y232ks`, `1xvny1v` |
+
+---
+
+## 三、方向一：第三方 Switch 2 游戏转译、静态重编译与模拟浪潮
+
+### 3.1 技术爆发根因与社区核心争论
+
+2026 年 8 月 24 日至 10 月 20 日期间，Reddit 模拟器社区共识仍是“尚无可用的 Switch 2 商业游戏模拟器”，仅存在洁净室概念验证项目（如 Rust 编写的 `oboromi` 与 `Pound`）。转折点发生在 **10 月 21 日** `ns2jb` 越狱发布之后（[r/emulation `1xce3np`](https://www.reddit.com/r/emulation/comments/1xce3np/nintendo_switch_2_has_been_jailbroken/)，Score 500）。
+
+随后仅一周左右，多款 Switch 2 独占游戏便开始在 PC 与 Mac 上运行，引发爆款讨论（[r/emulation `1xhkd7s`](https://www.reddit.com/r/emulation/comments/1xhkd7s/nintendos_worst_nightmare_begins_as_switch_2/)，Score 2944；[r/pcmasterrace `1xyiqz9`](https://www.reddit.com/r/pcmasterrace/comments/1xyiqz9/why_is_switch_2_emulators_and_recomps_development/)，Score 82）。高赞技术剖析（如 `landblord`，Score 1048）指出进度远超 PS5 的三大原因：
+- **架构高度延续**：Switch 2 沿用 `HorizonOS` 基础架构、ARM64 指令集及 `NVN → NVN2` 图形接口，GPU 为文档较完备的 NVIDIA Ampere，被称为“GameCube 到 Wii 的重演”。
+- **免密钥已解密转储**：用户态 FS 漏洞直接导出已解密的 `exefs`/`romfs`（并衍生出 `.nup` 与 `nxformat` 无密钥容器格式，见 [r/decomps `1xtv1hq`](https://www.reddit.com/r/decomps/comments/1xtv1hq/switch_2_recomps_and_emulation_solved_a_big/)，Score 39），绕开了此前任天堂起诉 Yuzu 时的“非法使用解密密钥”核心法理抓手。
+- **AI 辅助开发（Vibe Coding）催化**：多名用户与开发者指出 AI 工具显著压缩了漏洞自动化探测、着色器修补与多分支合并周期，但同时也引发了代码安全性、稳定性退化与社区审核压力（`r/emulation` 早在 10 月中旬的 `1x6rvvz` 中便已收紧静态重编译帖规并强制标注 `AI-assisted` 标签）。
+
+### 3.2 四条并行技术路线与代表项目对比
+
+| 技术路线 | 代表项目 | 目标平台与原理 | 现状与主要短板 |
+| :--- | :--- | :--- | :--- |
+| 静态重编译（通用/单作） | `Switch2Recomp`, `Kabosu`, `Hookshot`, `dkb-pc-recomp` | Win/Linux x64；ARM64→C 编译为原生程序 | 性能优于模拟（Steam Deck 可运行），但碎片化且多有画面/安装缺陷 |
+| ARM64 原生转译层 | `nxnative`, `BananaNative` | macOS Apple Silicon (Metal) / Android SD (Vulkan) | AOT 预编译+API 转译，低开销高帧率；需逐游戏适配且要求 ≥12 GB 内存 |
+| Eden/Yuzu 系模拟器分支 | `Eglantine`, `Lichii`, `PokeDinner`, `Fritchii`, `Orchid` | Win/Linux/macOS；将 NVN2/Ampere 转译至 S1 引擎 | 可运行多款独占大作，但均不稳定，存在大量着色器卡顿与 AMD 兼容问题 |
+| Switch 2 本机自制生态 | `KaiHEN改変`, `RetroArch`, `SeedSwap` | Switch 2 (FW ≤23.0.1)；用户态 FS + `libounce` | 已可运行复古模拟与部分 S1 转储，但无内核隔离与 NAND 备份，具变砖风险 |
+
+各路线具体验证事实与代表性讨论如下：
+
+- **静态重编译（Static Recompilation）**：
+  - **通用重编译器**：`MZLabs` 发布 `Switch2Recomp` 0.4.0（AGPL v3，[r/yuzu `1xsoief`](https://www.reddit.com/r/yuzu/comments/1xsoief/switch2recomp_040_released_switch_and_switch_2/)，Score 237），支持 `NVN2`、`Ampere` 着色器、12 GB 堆内存及 `opengl`/`vulkan`/`eden` 三种渲染后端；随后衍生出分支 `Kabosu` 0.1.0（[r/decomps `1xy53uc`](https://www.reddit.com/r/decomps/comments/1xy53uc/kabosu_010_a_static_recompiler_for_switch_and/)，Score 78）与 `Switch2RECOMP-turbo`（新增 `NSP`/`NX`/`NUP` 格式支持与独立启动器 `RecompLauncher`，作者在顶配平台测得 *Mario Kart World* v1.8.0 稳定 60 FPS、*Donkey Kong Bananza* 约 30 FPS）。社区实测显示通用工具目前仍非常早期（如 Release 包缺少依赖脚本、部分游戏存在黑屏/贴图缺失/高硬件开销）。
+  - **单作原生重编译**：针对特定游戏的重编译表现显著优于通用工具与模拟器。代表作包括 *Ocarina of Time Remake* 的 `Hookshot`（因 GitHub 下架转至 `notrexed.dev`）与 `NX2Navi`、*Donkey Kong Bananza* 的 `dkb-pc-recomp`（[r/switch2emu `1y3dqsl`](https://www.reddit.com/r/switch2emu/comments/1y3dqsl/donkey_kong_bananza_native_linux_steam_deck/)，Score 25，可在 Steam Deck 原生 Linux 下流畅运行，明显优于模拟器约 20 FPS 的表现；另有用户报告 i5 14 代 + RTX 3050 6 GB 即可运行，见 [r/switch2emu `1y1wsy0`](https://www.reddit.com/r/switch2emu/comments/1y1wsy0/list_of_all_switch_2_recomps/)）、*Star Fox* 的 `Spaceanimalsrecomp`，以及 *Pokémon Pokopia* 的 Linux 重编译（评论称约 50 FPS，见 [r/SteamDeckPirates `1xo9plq`](https://www.reddit.com/r/SteamDeckPirates/comments/1xo9plq/best_emulatorsdecomp_for_switch_2_games/)，Score 23）。
+
+- **ARM64 原生指令/API 转译层（Wine/AOT 模式）**：
+  - **macOS (`nxnative`)**：[r/apple `1xm2gvi`](https://www.reddit.com/r/apple/comments/1xm2gvi/nxnative_gains_nintendo_switch_2_game_support/)（Score 299）引发热议，其在 M4 Pro Mac 上以 60 FPS 运行 *Donkey Kong Bananza*。高赞评论引用 `seedds/nxnative` 说明其本质并非传统模拟器，而是直接原生执行 ARM64 代码、仅重写极少数 Apple 内核不兼容指令（线程指针寄存器、系统调用、计时器），并将 `HorizonOS` API 转译至 macOS、着色器重编译至 Metal；截至 11 月 17 日已支持 11 款 Switch 2 游戏（`1xpko7h`），但对内存要求较高（预计 ≥12 GB）。
+  - **Android (`BananaNative` / `PeanutNative`)**：[r/EmulationOnAndroid `1y232ks`](https://www.reddit.com/r/EmulationOnAndroid/comments/1y232ks/what_exactly_is_banana_native_or_peanut_native/)（Score 30）与热门实测帖 `1y41jd1`（11 月 24 日，Poco F8 Pro / Snapdragon 8 Elite 运行 *Hyrule Warriors: Age of Imprisonment*，`BananaNative` 已迭代至 `v0.3.51`）确认两者移植了 `nxnative` 的 AOT 预编译与提前构建着色器思路，分别面向 Switch 2 与 Switch 1。玩家普遍反馈其发热更低、着色器卡顿更少，但当前仅支持高通 Snapdragon/Adreno、处于早期 Alpha 阶段且需逐作配置。
+
+- **Eden 系模拟器分支（动态转译至 Switch 1 引擎）**：
+  - [r/switch2emu `1xpko7h`](https://www.reddit.com/r/switch2emu/comments/1xpko7h/a_guide_to_eden_switch_2_forks/)（Score 355，由 `oboromi` 作者 `Nikilite_official` 维护，11 月 17 日更新）与 [r/switch2emulation `1xqccb4`](https://www.reddit.com/r/switch2emulation/comments/1xqccb4/eglantine_or_lychee/)（Score 7）梳理了高度碎片化的现状：官方 `Eden` v0.2.1 仍未合入 Switch 2 支持（PR `#4588` 处于草稿状态）；社区主力为 `Eglantine`（通用兼容性，支持 *Mario Kart World*、*Donkey Kong Bananza*、*Pokémon Pokopia*、*Splatoon Raiders*、*Fire Emblem: Fortune's Weave*、*OoT*）与 `Lichii`（基于 Eglantine，对 *OoT*、*Star Fox*、AMD 显卡与 Steam Deck PGO 优化更佳，甚至已有 DualSense 触觉插件 `1xyv2av`）；另有 `PokeDinner`（*Pokopia*）、`Fritchii`（Win x64 *OoT*）、`Orchid`（AMD GPU）。
+  - **普遍痛点**：无任何稳定版本；首轮编译 1.5 万+ 着色器期间帧率偏低；ARM 设备上 `NCE` 目前被禁用而退回较慢的 Dynarmic JIT；多分支内耗严重且假冒网站/恶意软件频现。
+
+- **Switch 2 本机自制与漏洞攻防局限**：
+  - `kurumuz` 于 11 月 13 日发布最小化自制固件 `KaiHEN改変`（[r/switch2hacks `1xvny1v`](https://www.reddit.com/r/switch2hacks/comments/1xvny1v/kaihen%E6%94%B9%E5%A4%89_a_homebrew_environment_and_minimal/)，Score 513），配套 `libounce` 与 `OunceVK`（可重编译 Switch 1 自制软件），随后一周内出现 `RetroArch`（支持 NES 至 N64/Dreamcast，[r/switch2hacks `1xw0q0a`](https://www.reddit.com/r/switch2hacks/comments/1xw0q0a/release_retroarch_for_kaihen/)，Score 81）、`UZDoom`（`1y3rqw8`）及 `SeedSwap`（利用数字版 *Seedsow Lullaby* 宿主运行 Switch 1 转储，[r/switch2hacks `1y4a7mv`](https://www.reddit.com/r/switch2hacks/comments/1y4a7mv/apparently_its_now_possible_to_run_switch_1_games/)，Score 90）。
+  - **严格负面核验（截至 2026-11-24 仍不存在）**：无内核或 BootROM 级不可修补漏洞；无 `emuNAND` / `Hekate2`；无 NAND 备份与恢复安全护栏（[r/switch2hacks `1y3jf2j`](https://www.reddit.com/r/switch2hacks/comments/1y3jf2j/why_does_kaihen_not_disable_nand_access_to/) 开发者审计确认 FS 代理暴露完整 NAND 写权限，`1y4a7mv` 中已有软砖导致被迫恢复出厂设置并丢失漏洞入口游戏的实测警告）。
+  - **任天堂反制效果**：[r/switch2hacks `1xsed38`](https://www.reddit.com/r/switch2hacks/comments/1xsed38/the_current_state_of_switch_2_hacking_and_game/)（Score 143）确认 `23.5.0` 已彻底修复 `SmileBASIC 4` 的 FS 漏洞并熔断 `efuse`；在发现新 FS/内核漏洞前，停留在 `≤23.0.1` 的主机无法解密未来要求更高固件的新作、eShop 数字版与 DLC。
+
+---
+
+## 四、方向二：官方 Switch 1 → Switch 2 向下兼容实时转译层讨论
+
+### 4.1 架构共识与近 3 个月固件演进
+
+在 `r/Switch`（[1x971yk](https://www.reddit.com/r/Switch/comments/1x971yk/insight_on_how_nintendo_switch_games_run_on_the/)）与 `r/digitalfoundry`（[1x973gg](https://www.reddit.com/r/digitalfoundry/comments/1x973gg/insight_on_how_nintendo_switch_games_run_on_the/)）的同步技术讨论中，社区结合任天堂《开发者访谈 Vol. 16 第 4 期》与 `switchbrew` 资料形成了明确共识：
+- **CPU 侧原生运行**：Switch 2 的 Cortex-A78C 与 Switch 1 的 Cortex-A57 二进制兼容，CPU 指令直接原生执行（IPC 提升 ≥2 倍，缺失的系统调用与时序由 OS 垫片接管）。
+- **GPU 侧实时着色器转译**：Switch 1 游戏硬编码的 Maxwell GPU 着色器无法在 Ampere 上原生执行，由系统级实时转译层（社区常类比为 Linux 下的 `Steam Proton`）在读取数据时动态转换，并支持通过系统配置按游戏重定向或屏蔽特定着色器；Ampere 的 Tensor 与 RT 核心对 Switch 1 软件全局禁用。绝大多数用户反馈转译层未带来明显输入延迟。
+
+近 3 个月官方固件更新与兼容列表推进集中在以下节点：
+
+| 固件/批次 | 发布时间 | 与转译层/兼容性相关核心变更 | 代表帖 `post_id` |
+| :--- | :--- | :--- | :--- |
+| `v23.0.0` | 2026-09-10 | 新增 Handheld Boost 快捷开关；修复插着 Joy-Con 2 时外接手柄不可用；新增 TV VRR | `1wc9jxk`, `1wca1f9`, `1wcjz30` |
+| 兼容修复潮 | 2026-09-18/19 | 批量修复 22 款 Switch 1 游戏，官方不兼容列表降至 6 款 | `1wkwzd4`, `1wkwujw`, `1wlnb1j` |
+| `v23.0.1` | 2026-09-30/10-01 | 修复 `v23.0.0` 导致的软件启动、暂停与关闭长时间卡顿 | `1wum7i1`, `1wv6bmq` |
+| `v23.5.0` 及门禁 | 2026-11-10 至 11-18 | 封堵 `ns2jb`；联网强制升级后方可启动 *SmileBASIC*/*Civ VII*；*SmileBASIC 4* 更新 4.4.10 上架 | `1xs9nss`, `1xun1r1`, `1y1bdwf` |
+
+**官方兼容列表与系统更新的主要社区争议**：
+- **兼容广度受肯定，但“漏网之鱼”遭集中吐槽**：9 月修复批次（含 *Attack on Titan 2*、*Ninja Five-O*、*Go Vacation*、*Hyperdimension Neptunia Re;Birth3* 等 22 作）使官方不兼容名单仅剩 *Herdling*（11 月已出原生 Switch 2 版）、*ILA: A Frosty Glide*、*Lost Twins 2*、*Operation: Tango*、*Rain World*、*Slay the Princess: The Pristine Cut* 共 6 款（[r/NintendoSwitch `1wkwzd4`](https://www.reddit.com/r/NintendoSwitch/comments/1wkwzd4/nintendo_has_issued_new_batch_of_switch_backwards/)，Score 2408）。然而玩家集中批评三点：*Borderlands 3* 仍未修复；*Kingdoms of Amalur* 在天空盒渲染损坏未修的情况下被过早标为“支持”（“不闪退不等于能正常玩”）；Switch 2 至今仍无原生 YouTube 应用。
+- **固件回归风险**：`v23.0.0` 除引发普遍的软件启停延迟（3 周后由 `v23.0.1` 修复）外，[r/switch2 `1wi7naq`](https://www.reddit.com/r/switch2/comments/1wi7naq/be_very_careful_with_2300_update/)（Score 479）记录了更新后触发 `2113-1202` 蓝牙/手柄通信闪存异常、恢复出厂后卡死在初始配对界面的个案（最终通过升级至二级客服免费处理）。
+- **Handheld Boost 仍缺“逐游戏开关”**：尽管 `v23.0.0` 允许长按 HOME 键随时切换 Boost，但玩家仍普遍呼吁支持按单款游戏记忆开关状态（`1wc9jxk`）。
+
+### 4.2 具体游戏实测表现：Handheld Boost 收益、缺陷与版本分层
+
+在 `v22.0.0`（2026 年 3 月，窗口外背景）上线 Handheld Mode Boost、以及 `v23.0.0`（9 月）补齐快捷开关后，近 3 个月关于具体 Switch 1 游戏转译体验的讨论（[r/Switch `1wz4nwh`](https://www.reddit.com/r/Switch/comments/1wz4nwh/do_switch_1_games_look_bad_on_the_switch_2_in/)、[r/switch2 `1wz9iw9`](https://www.reddit.com/r/switch2/comments/1wz9iw9/any_full_list_of_boost_mode_games/)、[r/NintendoSwitch2 `1y34zoq`](https://www.reddit.com/r/NintendoSwitch2/comments/1y34zoq/im_new_to_the_s2_and_i_want_to_know_which_switch/)）形成了清晰分层：
+
+1. **未打补丁却自动大幅受益的转译游戏**
+   - **无锁帧 / 双缓冲 V-Sync 直达 60 FPS**：*Fire Emblem Warriors: Three Hopes*（稳 60 FPS，`1x973gg`）、*Resident Evil 5* & *6*（掌机 1080p60，`1wz9iw9`、`1xnwkca`）、*Ni no Kuni II*（60 FPS，`1wz9iw9`）、*Trials of Mana*（60 FPS，`1wz9iw9`）、*NEO: The World Ends with You*（60 FPS，`1wodean`）、*Mario + Rabbids Kingdom Battle*（`1wz9iw9`）。相反，硬锁 30 FPS 的游戏（如 *Fire Emblem Engage*、*Ni no Kuni 1*、*Need for Speed Hot Pursuit*、*Monster Hunter Rise*、*DOOM*、*Paper Mario: TTYD*）必须等待厂商补丁，官方转译层无法突破帧率上限。
+   - **动态分辨率拉满与稳帧受益**：*Hyrule Warriors: Age of Calamity*、*Diablo 3*（消除 Switch 1 终局卡顿）、*Monster Hunter Rise*、*Octopath Traveler*（字体清晰度提升）、*Super Mario RPG*、*Resident Evil 4 (OG)*、*Remnant*（获得底座光照/贴图）、*Sakuna: Of Rice and Ruin*。
+   - **触发底座逻辑解锁隐藏掌机特性**（[r/switch2 `1xnwkca`](https://www.reddit.com/r/switch2/comments/1xnwkca/switch_1_games_in_switch_2_handheld_boost_mode/)）：*Crash Team Racing Nitro-Fueled* 掌机模式从 2 人扩展至 4 人本地分屏；*The Pathless* 获得更宽视野（FOV）；*Mega Man X Legacy Collections* 正常显示特定画面比例。
+
+2. **转译与 Handheld Boost 已知问题、副作用及争议案例**
+   - **底座伪装带来的输入冲突**：开启 Handheld Boost 后，绝大多数 Switch 1 游戏会禁用触屏（玩家靠 `v23.0.0` 快捷开关在查看地图/玩 *Dragon Ball Heroes* 时临时关闭，见 `1wcjz30`）；*Resident Evil Revelations* 会把插在机身上的 Joy-Con 2 误识别为 Pro 手柄，导致体感瞄准失效（`1xnwkca`）；同时开启 Boost 会加快续航消耗（`1wz4nwh`）。
+   - **Boost 模式闪退与负优化**（[r/switch2 `1x0f1r5`](https://www.reddit.com/r/switch2/comments/1x0f1r5/list_of_switch_1_games_that_have_issues_in_switch/)）：*Salt and Sanctuary* 开启 Boost 每次退出必闪退（关闭则正常）；*Dark Souls Remastered* 多次闪退被迫关闭 Boost；*Portal 2* 偶发启动闪退；*Pac-Man World Re-PAC* 分辨率模式流畅度反不如 Switch 1；*The Cub* 存在卡顿。
+   - **补丁与存档异常**：*Super Mario 3D All-Stars* 更新后被系统识别为 Switch 2 软件，导致无法开启 Handheld Boost，但本身并未获得画质或性能增强（[r/NintendoSwitch2 `1wodean`](https://www.reddit.com/r/NintendoSwitch2/comments/1wodean/every_switch_games_with_nintendo_switch_2/)，Score 553）；*Blue Fire* 继承 Switch 1 旧存档会触发锁 30 FPS 异常，需清除旧档后 60 FPS 才生效（`1wz9iw9`）。
+   - **稳定性评价分裂案例（保留双面证据）**：*Batman: Arkham Knight* 在 `1wz4nwh`（10 月 6 日）被玩家称赞“Boost 消除了 Switch 1 掉帧”，但在 `1y34zoq`（11 月 23 日）被指出仍有多人报告闪退，且在 `1wodean` 中因缺乏原生增强遭差评，表明该作表现仍不稳定。
+
+3. **纯转译运行 vs 原生 Switch 2 补丁/版本对比（社区风向）**
+
+| 升级层级 | 代表游戏 | 社区主流评价 | 代表帖 `post_id` |
+| :--- | :--- | :--- | :--- |
+| 免费 S1 增强补丁 | *MK8D* (4K/8 人分屏), *Mario Odyssey*, *Pokémon S/V* | 口碑正面，消除转译局限 | `1wodean`, `1y34zoq` |
+| 免费独立 S2 原生版 | *The Witcher 3 Remastered*, *Hollow Knight*, *No Man's Sky* | 广受好评；*Witcher 3* 经核验为免费独立数字版 | `1wodean`, `1wwuf8i` |
+| 付费 S2 升级包 | *Xenoblade 1/2/X*, *BotW/TotK*, *Pikmin 4* (\$9.99) | 质量分化：*XC2* 获赞；*XC1* 有新 Bug；*XCX* 超分涂抹感引争议 | `1y2uwhr`, `1xq1g54` |
+| 独立重买 S2 移植版 | *Sonic Frontiers*, *Sonic x Shadow Generations* | 缺乏升级路径遭诟病；*Frontiers* 约 480p 模糊被批敷衍 | `1y3mkna` |
+
+- **事实纠偏说明**：在 `1y34zoq` 中有个别评论误将 *The Witcher 3* 归类为付费 Switch 2 版本；经 `1wodean`、`1wwuf8i`（Digital Foundry 评测帖，Score 447）及 `cdprojekt.com` 官方信息交叉核验，持有 Switch 1 实体卡或数字版的玩家更新后可在主菜单免费领取独立的 Switch 2 数字重制版（无需插卡即可运行），仅首发阶段被指存在掌机略糊、HDR 与音频待补丁修复的问题。
+- **原生升级未必全面胜过转译/模拟**：[r/Xenoblade_Chronicles `1y2uwhr`](https://www.reddit.com/r/Xenoblade_Chronicles/comments/1y2uwhr/it_is_november_2026_how_are_the_three_switch_2/)（2026-11-22）显示，虽然 *Xenoblade Chronicles 2* 升级版获一致肯定，但 *XC1* v3.0 引入了 7 号队友自动攻击异常、多区域掉帧与过场音画不同步，而 *Xenoblade Chronicles X* 虽达 60 FPS 却因掌机“油画/涂抹感”超分引发激烈争议，甚至有玩家直言宁愿转去 PC 模拟加帧生成。
+
+---
+
+## 五、核验审计与参考索引
+
+### 5.1 Swarm 多源核验统计
+
+| 调研模块 | 深度拉取核心帖 | 热门流补充帖 | 核验结果与时间范围 |
+| :--- | :--- | :--- | :--- |
+| `emu-trans`（第三方重编译/转译/模拟/自制） | 18 篇 | 4 篇 | 通过（2026-10 中旬至 11-24） |
+| `bc-layer`（官方转译层/固件/兼容列表） | 12 篇 | 2 篇 | 通过（2026-09-10 至 11-20） |
+| `game-perf`（游戏实测/Boost/升级对比） | 12 篇 | 2 篇 | 通过（2026-09-11 至 11-24） |
+| **去重总计** | **42 篇** | **8 篇** | **50 篇唯一 `post_id`（0 重复）** |
+
+- 注：`1x971yk`（`r/Switch`）与 `1x973gg`（`r/digitalfoundry`）为同一作者 `juicysound` 于 2026-10-18 跨版发布的姐妹帖，各自拥有独立 `post_id` 与不同评论区，正文汇总时已合并分析。
+- 窗口外排除记录：2026 年 3 月 `v22.0.0` Handheld Mode Boost 首发讨论（`1rvstqn`, `1rw8hb0`, `1rw8oyv`, `1s2joql`）、2026 年 3–6 月早期兼容修复批次（`1s01tq1`, `1tsa3ec`, `1uhd5fq`）、2025 年首发架构解析（`1jty1je`, `1jwdbwd`）及 2025 年 6 月创建的 `oboromi` 初始记录，均已严格剥离出近 3 个月统计。
+
+---
+
+## 六、跨平台硬件性能与兼容性梯队对比（x86 PC vs ARM Mac）
+
+基于截至 `2026-11-24` 对 22 篇 `mcp-reddit` 硬件实测帖（`r/switch2emu`、`r/macgaming`、`r/SwitchPirates2`、`r/decomps`）及核心项目 GitHub 仓库（`seedds/nxnative`、`Eglantine`、`Lichii`、`Orchid`、`Fritchii`、`Switch2RECOMP`、`dkb-pc-recomp`、`ObeliskChamber` 等）的交叉核验，结论如下：
+
+### 一、直接结论
+
+**综合兼容性与峰值性能最佳：Windows x64 台式机 + NVIDIA RTX 独显（≥8–12 GB 显存）+ 8 核 16 线程以上 CPU + 32 GB 内存。**
+
+但“x86 PC 对比 ARM Mac”不能一概而论——x86 PC 内部按显卡阵营分化极大，而 ARM Mac 极度依赖芯片代际与统一内存容量。截至 2026 年 11 月底的实际体验排序为：
+
+1. **第一梯队（综合最优）**：**Windows x64 + NVIDIA RTX 中高端独显（≥12 GB VRAM）+ 32 GB RAM** — 生态覆盖最全、原生 Vulkan 1.3 与 DLSS 契合度最高、峰值帧率与分辨率上限最高。
+2. **第二梯队（各有侧重）**：
+   - **ARM Mac（M3 / M4 Pro / M4 Max / M5+ 且 ≥24–32 GB 统一内存）**：走 **`nxnative` / `NX2Apple` / `MacNativeGames` 原生 ARM64 转译 + Metal** 路线时，在已适配的 17 款 Switch 2 游戏上能效极高、无 CPU JIT 开销，表现稳压轻薄 x86 笔记本与 x86 掌机，但生态窄、首次编译代价大。
+   - **Windows x64 + AMD Radeon 中高端独显（RX 7800 XT / 7900 XTX / 9060 XT / 9070 XT，≥12–16 GB VRAM）**：在特定工具（`Orchid`、`Longshot v3.0.0`、`ObeliskChamber`、`dkb-pc-recomp`）上可达 60–80+ FPS，但跨项目稳定性显著弱于 NVIDIA。
+3. **第三梯队（勉强可玩 / 明显受限）**：**ARM Mac M1 / M2 或 16 GB 统一内存机型**、**4–6 GB 显存 x86 笔记本**、**Linux (RADV) 平台**、**x86 掌机（Steam Deck / ROG Ally Z1E）**。
+4. **末梯队（大面积不可用）**：**8 GB 内存 Mac**、**Intel Arc 独显/核显（A750 / A770 / B580 / Arc 140V）**。
+
+---
+
+### 二、x86 PC 与 ARM Mac 核心维度对比
+
+| 维度 | x86 PC（以 Win + NVIDIA 为基准） | ARM Mac（Apple Silicon） | 核验依据 |
+| :--- | :--- | :--- | :--- |
+| **最佳技术路线** | 静态重编译（`Hookshot`/`dkb-pc-recomp`）+ PGO 模拟器（`Eglantine`/`Lichii`/`Fritchii`） | ARM64 原生转译 + Metal（`nxnative` / `NX2Apple` / `MacNativeGames`） | `1xpko7h`, `1y3c5x6`, `1xphdvj` |
+| **软件与游戏兼容广度** | **领先**：覆盖全部通用/单作重编译、PGO 模拟器与未单独配置的新作 | **较窄**：`nxnative` 已测 17 款 Switch 2 游戏，未建档游戏常无法启动；多数 PC 重编译器无 macOS 版 | `seedds/nxnative`, `Switch2RECOMP`, `Fritchii v6.5` |
+| **峰值性能上限** | **领先**：RTX 4070S/4080S/5070 Ti 在 *DKB*/*OoT* 达 1440p–4K 60–100 FPS，支持 DLSS | **中高端良好**：M3 Air/M4 Pro/M5+ 在已适配游戏可达 60–120 FPS，无 DLSS/CUDA | `1xtgth4`, `1y3m8cw`, `nxnative #1789` |
+| **构建与存储代价** | 较低：如 `pokopia-recomp` 编译约 7 分钟 + 1–2 小时着色器缓存 | **极高**：*Pokopia* 在 `nxnative` 下需编译 7–10 小时（13.1 万着色器），占 130–180 GB 临时空间 + 40 GB 应用 | `1xw9jho`, `pokopia-recomp` |
+
+---
+
+### 三、分平台核心事实与瓶颈拆解
+
+#### 1. x86 PC：上限最高，但强烈绑定“Windows + NVIDIA”
+
+- **为什么 NVIDIA RTX 明显领先**：
+  - Switch 2 采用 NVIDIA Ampere（T239）架构，桌面端 NVIDIA 显卡在 Vulkan 1.3 着色器转译、驱动兼容与 DLSS 支持上具备天然亲和力。
+  - 实测上限：*Ocarina of Time Remake* 在 `Hookshot` 重编译下，RTX 4080 Super + R7 7700X 可达 **原生 1440p 70–90 FPS**（不开超分与帧生成），RTX 5070 Ti 搭配帧生成可达 **4K 80–100+ FPS**（`1xtgth4`）；*Donkey Kong Bananza* 在 `dkb-pc-recomp` 下，RTX 4070 Super 可稳 **60 FPS**，RTX 3060 + 16 GB RAM 可达 **40–60 FPS**（`1y3m8cw`）；*Fire Emblem: Fortune's Weave* 在 `Fortune's Eden` 下可达 **4K 60 FPS**（`1y2g7us`）。
+  - 静态重编译已大幅抵消 x86 的指令集劣势：`dkb-pc-recomp` 官方实测（`docs/requirements.md`）显示，其帧率主要由 **CPU 线程数**主导（16 线程 59–60 FPS，6 线程 46–48 FPS，4 线程 40 FPS），推荐 8 核 16 线程以上 CPU、≥8 GB 显存（12 GB+ 更稳，可缓解 `ObeliskChamber` 等早期重编译器的显存泄漏，见 `1y2g7us`）与 32 GB 内存。
+- **AMD Radeon（可用但不省心）**：
+  - 针对 AMD 专项优化的项目表现不错（如 `Orchid` 在 RX 9070 XT 上多作 60 FPS，`Longshot v3.0.0` Windows 版、*Hey Listen* 在 RX 7900 XTX 上 80+ FPS，`ObeliskChamber` 在 RX 9060 XT 上 2K 流畅运行，见 `1y05s53`、`1y2g7us`）。
+  - 但通用模拟器主干（`Eglantine`、`PokeDinner 2.7.7`）存在已知 AMD 兼容缺陷，`dkb-pc-recomp` 仍有未解决的 AMD `device-lost` 崩溃，RX 6800 / RX 7600 8 GB 与 AMD 核显（如 Strix 388）表现普遍较差（`1xtpkjd`、`1y05s53`）。
+- **Intel Arc（当前兼容性最差）**：
+  - 官方构建在 Windows Intel Arc 上因将 Switch 2 的 Tensor 超分回退到软件模拟且驱动版本号解析错误，导致 *OoT* 仅 **3–5 FPS**（`1xtjsi1`、`1xtpkjd`）。即便使用社区修复版，Arc 140V 也仅约 22 FPS，Arc A770 / B580 在 25–53 FPS 间频繁遭遇着色器编译 0 帧卡死与黑屏。
+- **Windows vs Linux 与 x86 掌机**：
+  - 生态高度偏向 **Windows x64**（`RecompLauncher` 上 `Longshot` 约 100 份玩家报告中 **97 份为 Windows**，见 `1y05s53`）。Linux（Bazzite / CachyOS / Arch）在部分组合下可用，但 AMD Linux `RADV` 驱动在前沿重编译器上常出现 GPU 挂起（`1y05s53`、`1xkoxbx`）。
+  - **Steam Deck / ROG Ally Z1E** 在传统模拟器下瓶颈明显：`Eglantine-steamdeck` 性能剖析显示 **61% CPU 时间耗在 Dynarmic JIT**，且 8 GB `amdgpu` GTT 显存上限与统一内存双倍纹理拷贝冲突，仅 15–29 FPS；这类设备必须依赖静态重编译（`dkb-pc-recomp`、`Hookshot`、`ObeliskChamber`）才能获得可玩帧率（`1y3dqsl`、`1xtpkjd`、`1y2g7us`）。
+
+#### 2. ARM Mac：原生转译能效极强，但绕不开三大硬门槛
+
+- **切忌在 Mac 上优先用 MoltenVK 模拟器**：
+  - 虽然 `Eglantine`、`Lichii`、`Orchid` 提供 macOS ARM64 版本，但**均无 PGO 优化构建**，且 `MoltenVK` 兼容债务沉重（截至 11 月 24 日，`Eglantine` 累计 206 条、`Lichii` 累计 271 条 macOS/MoltenVK 相关 Issue/PR）。实测 `Eglantine` macOS 版运行 *Mario Kart World* 内存占用飙升至 **约 36 GB**（16 GB 的 M5 Air 直接无法运行，见 `1xkings`）。
+- **正确路径是 `nxnative` / `NX2Apple` / `MacNativeGames`（原生 ARM64 + Metal）**：
+  - 得益于与 Switch 2 共享 **ARM64 指令集 + 统一内存架构（UMA）**，CPU 代码近乎原生执行、免去 JIT 与 PCIe 显存拷贝开销（`1xphdvj`、`1xohvwq`），且 Mac 社区收敛度高于碎片化的 PC 分支。
+  - 截至 `2026-11-24`，`seedds/nxnative` 官方列表已测试 **17 款 Switch 2 游戏**（包括 *OoT Remake* 已可全流程通关、*Fire Emblem: Fortune's Weave* 最高 120 FPS、*DK Bananza* / *Mario Kart World* / *Pokopia* 可达 60 FPS）。注：Windows 版 `NX2Apple` 仅用于编译 iOS/iPadOS 的 `.ipa`，不能在 Windows 上运行游戏（`1xphdvj`）。
+- **ARM Mac 的四大硬限制**：
+  1. **必须 M3 及以上芯片**：Switch 2 游戏广泛使用 Mesh Shaders（网格着色器），**M1 / M2 缺乏硬件 Mesh Shading 支持**（`1y3c5x6`）。基础版 M1 16 GB 跑 *OoT* 科奇里森林即便开动态分辨率与手动调优也仅 **22–28 FPS**（`1xuqf0f`），M1 Pro 降画质约 30 FPS 且伴随 GPU 挂起（`1y3c5x6`、`1xnoh9k`）。
+  2. **内存起步线实际为 24–32 GB**：Switch 2 自身为游戏预留 9 GB 内存（实际进程分配约 10.6 GB，`1xuqf0f`），**8 GB Mac 基本不可用**，**16 GB Mac 叠加 macOS 系统开销后易触发 Swap 卡顿**。
+  3. **Metal 几何管线开销依然存在**：`seedds/nxnative` 维护者在 **M4 Pro（20 核 GPU）** 的 Metal System Trace 实测（Discussion `#1789`）表明，*OoT* 全分辨率（1536×864）仅 **约 48 FPS（15.0 ms/帧）**，其中转译后的 NVIDIA Task/Mesh 着色器在 Metal 几何阶段耗时约 9 ms，NDSR 计算超分耗时约 5 ms，必须开启 `DM_DYNAMIC_RESOLUTION=1` 才能达到 60 FPS。
+  4. **PC 静态重编译生态大面积缺席 macOS + 巨量初次编译成本**：`Switch2RECOMP`、`Kabosu`、`Fritchii v6.5`、`ObeliskChamber`、`pokopia-recomp`、`Hookshot`/`Longshot` 均无正式 macOS 版（`dkb-pc-recomp` v0.5.2 的 macOS MoltenVK 预览版目前仅能进到模式选择界面）。同时 `nxnative` 依赖 `macOS 26.6+` 与 `Xcode 27.2`，大作初次 AOT 编译耗时极长且极占硬盘（如 *Pokopia* 需 7–10 小时与 130–180 GB 临时磁盘空间，`1xw9jho`）。
+
+---
+
+### 四、务实选择参考
+
+- **如果你追求最广的兼容性、最高画质/帧率上限，以及最少折腾成本**：选 **Windows x64 + NVIDIA RTX（≥12 GB 显存）+ 8 核以上 CPU + 32 GB 内存的 x86 PC**。
+- **如果你已经拥有 M3 / M4 Pro / M4 Max / M5+ 且 ≥24 GB 统一内存的 ARM Mac**，且想玩的游戏在 `nxnative` 已验证的 17 款热门大作范围内，直接使用 `nxnative` / `NX2Apple` / `MacNativeGames`（避免 MoltenVK 模拟器）可获得非常高的便携能效比，但需预留充足 SSD 空间用于首次着色器构建。
+- **如果你计划为了玩 Switch 2 转译游戏而专门升级硬件**：如 `r/macgaming`（`1y3c5x6`）与 `r/switch2hacks`（`1xsed38`）所指出的，将 Mac 升级至 M3/M4 Pro + 24 GB+ 的差价远超一台 Switch 2 主机本身，且任天堂 `23.5.0` 固件已封堵 `ns2jb` 并轮换密钥，未来新作在出现新漏洞前无法在 PC 或 Mac 上运行。

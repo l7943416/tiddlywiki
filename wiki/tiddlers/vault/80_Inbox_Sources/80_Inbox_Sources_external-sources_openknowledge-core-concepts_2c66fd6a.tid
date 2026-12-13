@@ -1,0 +1,63 @@
+author: Inkeep
+caption: Core Concepts · OpenKnowledge Docs
+created: 20261125144527000
+modified: 20261125144527000
+source-url: https://openknowledge.ai/docs/reference/core-concepts
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge
+title: openknowledge-core-concepts
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-core-concepts.md
+vault-zone: 80_Inbox_Sources
+
+How OpenKnowledge works: the three-layer model, the file system as the database, links and backlinks, the well-connected knowledge base, and attribution.
+
+## Three layers
+
+OpenKnowledge has three layers working together:
+
+- a surface you edit
+- an engine that keeps it consistent
+- the files underneath
+
+- [The editor](https://openknowledge.ai/docs/features/editor): The application you see: a beautiful, themeable markdown editor that renders rich extensions (Mermaid, LaTeX, video and asset embeds, callouts, collapsible sections, interactive HTML) and lets you read and write your knowledge base directly.
+- [The knowledge engine](https://openknowledge.ai/docs/reference/mcp): The framework underneath: an MCP server that lets any AI agent read and write your knowledge base while keeping front matter consistent, references intact, and the link graph healthy.
+- [The content](https://openknowledge.ai/docs/reference/core-concepts#the-file-system-is-the-database): The files underneath: plain markdown in your own project directory, version-controlled by git. This is the durable layer the other two operate on.
+
+All three layers operate on the **same files**. You can edit through the editor, an agent can edit through the knowledge engine's MCP tools, and you can always drop down to any text editor and change the markdown by hand. Nothing locks you out.
+
+Because the knowledge engine is exposed over [MCP](https://modelcontextprotocol.io), it is **agent-agnostic**. Bring Claude Code, Cursor, Codex, OpenCode, OpenClaw, or any MCP-capable client, and any model you have access to.
+
+## The file system is the database
+
+OpenKnowledge has **no database dependency**. Your knowledge base is plain markdown files in your own project directory, and the only persistence layer is the file system, version-controlled by git.
+
+- **No lock-in.** Your knowledge is portable markdown you can read, grep, diff, and commit with ordinary tools.
+- **Almost nothing to install.** The recommended path is the desktop app (macOS 13 or later, Windows, or Linux); there is no separate database or service to run.
+- **The engine is a management layer, not a gatekeeper.** It maintains consistency when you go through it, but editing the raw files yourself is always allowed.
+
+## Links and backlinks
+
+Internal cross-references are written with **standard markdown links**. The recommended form is **relative** (`./sibling.md`, `../folder/doc.md`), which stays portable across GitHub, Obsidian, VS Code, and published sites. A **root-absolute** form (`/folder/doc.md`, where the leading slash means the content root) is equally valid. Whenever document A links to document B, OpenKnowledge automatically records the inverse on B: a **backlink** from B back to A.
+
+## The well-connected knowledge base
+
+A well-connected knowledge base = backlinks + the link-graph tools (`dead` / `orphans` / `hubs` / `suggest`) + closed-loop grounding.
+
+| View | What it surfaces |
+| --- | --- |
+| `dead` | Links that point at documents that don't exist: broken references to fix or remove. |
+| `orphans` | Documents nothing links to: knowledge that's effectively unreachable. |
+| `hubs` | The most-linked-to documents: the natural centers of gravity in your KB. |
+| `suggest` | Likely-missing links between related documents: connections worth adding. |
+
+### Closed-loop grounding
+
+Every factual claim should trace back to a source **inside** the knowledge base. External material is pulled in and cited locally rather than linked off to the open web, so the knowledge base stays self-contained and auditable.
+
+## Attribution and collaboration
+
+Every change made through OpenKnowledge is tracked, with **attribution** to whoever made it: a human author or a specific AI agent. The change history is persisted in the file system with no dependency beyond git:
+
+- **A changelog** of every edit across the knowledge base.
+- **Point-in-time history.** Revert to any earlier state.
+- **Per-author views.** See exactly what one human or one agent changed.

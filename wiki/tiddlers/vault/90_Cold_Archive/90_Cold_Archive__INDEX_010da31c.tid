@@ -1,0 +1,65 @@
+caption: 90_Cold_Archive 冷归档与淘汰墓碑索引
+created: 20261202072542000
+domain: meta-governance
+kind: index
+modified: 20261202072542000
+status: active
+tags: obsidian-vault 冷区归档 90_Cold_Archive
+title: 90_Cold_Archive/_INDEX
+type: text/markdown
+valid-as-of: 2026-12-02
+vault-path: 90_Cold_Archive/_INDEX.md
+vault-zone: 90_Cold_Archive
+
+# `90_Cold_Archive` · 冷归档、已淘汰旧稿墓碑与未分类残片
+
+返回：[[全库总导航|Obsidian全库总目录]] ｜ [[热区总目录|_MASTER_INDEX]] ｜ [[治理宪章|_VAULT_SCHEMA]]
+
+> [!WARNING]
+> 本目录下所有文件均为历史淘汰版本、重复剪藏或未分类碎片，已通过 `.okignore` 与 `Brain/_brain.yaml` 永久隔离于默认 AI 检索之外，仅供溯源审计，严禁作为现行运维或技术依据引用。
+
+---
+
+## 一、`superseded/` · 已淘汰旧稿墓碑（15 份）
+
+| 已淘汰文档 | 替代现行主档 | 淘汰原因 |
+| :--- | :--- | :--- |
+| [[90_Cold_Archive/superseded/Kubuntu_2604_本机实盘基线与排障总纲|Kubuntu_2604_本机实盘基线与排障总纲]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | `2026-12-02` 本机原地无损转换至 Ubuntu 26.04.1 LTS (GNOME 50) |
+| [[90_Cold_Archive/superseded/2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）|2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | 旧版全景决选草稿已由现行实盘基线取代 |
+| [[90_Cold_Archive/superseded/本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案|本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | 2026-10-17 旧磁盘与系统规划已更新 |
+| [[90_Cold_Archive/superseded/Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案|Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | 旧双系统架构已淘汰 |
+| [[90_Cold_Archive/superseded/Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记|Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | Bazzite 旧笔记已淘汰 |
+| [[90_Cold_Archive/superseded/Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）|Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | GNOME Software 路线已淘汰 |
+| [[90_Cold_Archive/superseded/Google_Antigravity_用户手册|Google_Antigravity_用户手册]] | [[Google_Antigravity_完整用户手册]] | 合并入完整用户手册 |
+| [[90_Cold_Archive/superseded/Google_Antigravity_Zhihu_Research|Google_Antigravity_Zhihu_Research]] | [[Google_Antigravity_完整用户手册]] | 合并入完整用户手册 |
+| [[90_Cold_Archive/superseded/Awesome_Claude_Skills_研究报告_基础版|Awesome_Claude_Skills_研究报告_基础版]] | [[Awesome_Claude_Skills_生态与十佳案例全集]] | 三版合为一篇主档 |
+| [[90_Cold_Archive/superseded/Awesome_Claude_Skills_研究报告_扩展版|Awesome_Claude_Skills_研究报告_扩展版]] | [[Awesome_Claude_Skills_生态与十佳案例全集]] | 三版合为一篇主档 |
+| [[90_Cold_Archive/superseded/Awesome_Claude_Skills_最终交付摘要|Awesome_Claude_Skills_最终交付摘要]] | [[Awesome_Claude_Skills_生态与十佳案例全集]] | 三版合为一篇主档 |
+| [[90_Cold_Archive/superseded/inkeep-open-knowledge-overview|inkeep-open-knowledge-overview]] | [[OpenKnowledge_架构原理与本地优先知识库横评]] | 调研草稿升级为正式主档 |
+| [[90_Cold_Archive/superseded/笔记|笔记]] | [[Nano_Banana_影像模型玩法盘点]] | 合并入规范命名主档 |
+| [[90_Cold_Archive/superseded/OpenCode + Oh-My-OpenCode：从单模型到多代理协作的 AI 编程革命|OpenCode + Oh-My-OpenCode：从单模型到多代理协作的 AI 编程革命]] | [[OpenCode + Oh-My-OpenCode：从单模型到多代理协作的 AI 编程革命 1]] | 与 2026-01-16 含配图剪藏正文完全重复 |
+| `superseded/CLAUDE_CODE_SKILLS_SUPPLEMENTARY_ZH.md.pdf` | [[Claude_Skills_深度研究报告]] | 旧版 PDF 补充稿归档 |
+
+---
+
+## 二、`inbox_unsorted/` · 未分类历史碎片与旧教程（18 份）
+
+### 1. 旧 Prompt 教程与笔记（`Prompt/` 与根碎片）
+
+- [[90_Cold_Archive/inbox_unsorted/Prompt/Gemini 引导式学习系统提示词|Gemini 引导式学习系统提示词]]
+- [[90_Cold_Archive/inbox_unsorted/Prompt/提示工程指南|提示工程指南]]
+- [[90_Cold_Archive/inbox_unsorted/Prompt/🟢 简介  Prompt 学习指南|🟢 简介  Prompt 学习指南]]
+- [[90_Cold_Archive/inbox_unsorted/Prompt/🟢 聊天机器人基础  Prompt 学习指南|🟢 聊天机器人基础  Prompt 学习指南]]
+- [[90_Cold_Archive/inbox_unsorted/Prompt_未命名 1|Prompt_未命名 1]] — 李继刚即刻与提示词相关链接摘录
+- `Prompt_Prompt.md` · `Prompt_未命名.md` — 历史空文件占位
+
+### 2. 零散链接、日志与草片
+
+- [[90_Cold_Archive/inbox_unsorted/ok_work_log_20261125|ok_work_log_20261125]] — `2026-11-25` OpenKnowledge 操作工作日志
+- [[90_Cold_Archive/inbox_unsorted/科技_AI写肯德基疯狂星期四狗血文案（含鸡你太美和马保国）|科技_AI写肯德基疯狂星期四狗血文案（含鸡你太美和马保国）]] — 早期测试生成文案
+- [[90_Cold_Archive/inbox_unsorted/未命名|未命名]] — 早期 Dataview 查询测试片段
+- [[90_Cold_Archive/inbox_unsorted/2026-01-08|2026-01-08]] · [[90_Cold_Archive/inbox_unsorted/2026-01-10|2026-01-10]] · [[90_Cold_Archive/inbox_unsorted/未命名 1|未命名 1]] — 单条外部链接便签
+- `Untitled.canvas` — 早期旧画布（指向已迁移的 `科技/` 路径）
+- `未命名.base` — Obsidian Bases 测试空表
+- `learnopencode_gtag/js.md` — 早期网页抓取误存的 Google Analytics JS 文件
+- `科技_科技.md` · `笔记_笔记.sync-conflict-20260108-215101-OAWSVOK.md` — 历史空文件与同步冲突残留

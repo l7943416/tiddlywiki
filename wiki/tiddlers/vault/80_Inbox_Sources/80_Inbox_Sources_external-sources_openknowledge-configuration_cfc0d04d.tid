@@ -1,0 +1,89 @@
+author: Inkeep
+caption: Configuration · OpenKnowledge Docs
+created: 20261125144528000
+modified: 20261125144528000
+source-url: https://openknowledge.ai/docs/reference/configuration
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge
+title: openknowledge-configuration
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-configuration.md
+vault-zone: 80_Inbox_Sources
+
+The `.ok/config.yml` schema, three-scope hierarchy, precedence rules, semantic search, and environment variables.
+
+## Three configuration files and scopes
+
+OpenKnowledge reads YAML config from three places:
+
+- **Project**: `./.ok/config.yml` (this project; committed to git only when **Config sharing** is set to **Shared**, otherwise kept on this machine)
+- **User**: `~/.ok/global.yml` (every project on your machine; OpenKnowledge Beta reads `~/.ok-beta/global.yml`)
+- **Project-local**: `./.ok/local/config.yml` (this project on this machine; gitignored). Holds per-machine-per-project preferences such as `autoSync.mode`, `server.bind`, `server.allowExternal`, `search.semantic.*`, `terminal.*`, and `linkPreviews.enabled`.
+
+A key set in a file more specific than its scope (a user-scope key in `.ok/config.yml`, for example) is ignored.
+
+## Precedence
+
+CLI flags (when running the bundled `ok` CLI) → environment variables → project-local config (`.ok/local/config.yml`) → project config (`.ok/config.yml`) → user config (`~/.ok/global.yml`) → defaults. Leaf values at higher levels override the same leaf below; arrays replace, they do not concatenate.
+
+## Key Schema Fields
+
+| Field | Default | Scope | Purpose |
+| --- | --- | --- | --- |
+| `content.dir` | `"."` | project | Content directory relative to project root |
+| `content.attachmentFolderPath` | `"./{{filename}}.assets"` | project | Storage path for pasted/dropped files and bare-name MCP assets |
+| `contentRules.markdownlint.enabled` | `false` | project | Enable markdownlint content-rules plugin (rules read from `.markdownlint.*`) |
+| `contentRules.frontmatter.enabled` | `false` | project | Enable JSON Schema validation for frontmatter |
+| `contentRules.frontmatter.schemas` | `[]` | project | Array of `{ file, appliesTo?, enabled? }` schema mappings |
+| `validation.links` | `"warning"` | project | Severity of broken internal links (`off` / `warning` / `error`) |
+| `validation.suppressLogLinkAdvisories` | `true` | project | Suppress broken-link advisories in lowercase `log.md` / `log.mdx` |
+| `validation.fileTreeIndicators` | `true` | project | Tint and badge files with validation problems in sidebar |
+| `appearance.theme` | unset (`system`) | user | Editor light / dark / system theme |
+| `appearance.language` | unset (`system`) | user | UI chrome language (`en`, `zh-Hans`, `zh-Hant`, `es`, `fr`, `ko`, etc.) |
+| `appearance.colorThemeLight` | unset (`default`) | user | Light mode IDE palette (`default`, `catppuccin-latte`, `solarized`, `custom`, etc.) |
+| `appearance.colorThemeDark` | unset (`default`) | user | Dark mode IDE palette (`default`, `dracula`, `catppuccin-frappe`, `monokai`, `gruvbox`, `solarized`, `custom`) |
+| `appearance.customTheme` | unset | user | Custom 16-slot `base00`–`base0F` base16 color scheme |
+| `appearance.preview.autoOpen` | `true` | user | Whether MCP edits automatically open/refresh the preview |
+| `editor.wordWrap` | `true` | user | Soft-wrap long lines in source-mode CodeMirror editor |
+| `editor.previewTabs` | `true` | user | Reuse replaceable preview tab on single clicks |
+| `agents.autoApproveOkTools` | `true` | user | Auto-approve non-destructive OK MCP tools in docked terminal / ACP chats |
+| `agents.browserTools` | `false` | user | Provide Playwright MCP browser to in-app Claude Code / Codex chats |
+| `slides.enabled` | `false` | user | Enable Slidev presentation plugin in Desktop app (`slides: true` frontmatter) |
+| `git.hosts.<host>.provider` | unset | user | Declare GitHub Enterprise Server instances (`provider: github`) |
+| `skills.trustedPrivateOrigins` | `[]` | user | Approved HTTPS origins for private website skill hosting |
+| `autoSync.default` | `null` | project | Team seed for first-open sync mode (`off` / `follow` / `full`) |
+| `autoSync.mode` | `null` | project-local | Per-machine sync mode (`off` Manual, `follow` Pull-only, `full` Pull+Push) |
+| `autoSync.pullIntervalSeconds` | `30` | project-local | Scheduled pull interval in seconds (`30`–`3600`) |
+| `autoSync.pushIntervalSeconds` | `60` | project-local | Scheduled push interval in seconds (`30`–`3600`) |
+| `server.bind` | `["127.0.0.1"]` | project-local | Server bind addresses (non-loopback requires `server.allowExternal`) |
+| `server.port` | unset (dynamic) | project | TCP port the server listens on |
+| `server.externalUrl` | unset | project | Canonical external origin (`OK_EXTERNAL_URL` / `--external-url`) |
+| `server.allowExternal` | `false` | project-local | Per-machine exposure consent interlock (`OK_ALLOW_EXTERNAL=1` in containers) |
+| `server.idleShutdown` | `30m` (loopback) | project-local | Idle shutdown timer when no WebSocket editor clients are connected |
+| `terminal.enabled` | `null` (on) | project-local | Enable or disable the built-in OS shell terminal |
+| `search.semantic.enabled` | `false` | project-local | Enable opt-in OpenAI-compatible embeddings fusion in `search` and cmd-K |
+| `search.semantic.baseUrl` | `"https://api.openai.com/v1"` | project-local | OpenAI-compatible embeddings endpoint (supports Ollama / vLLM / LM Studio) |
+| `search.semantic.model` | `"text-embedding-3-small"` | project-local | Embeddings model ID (API key stored in OS credential store via `ok embeddings set-key`) |
+| `telemetry.localSink.enabled` | `true` | project | Local-only spans and logs under `~/.ok/logs/projects/<hash>/` |
+| `telemetry.skillInstallReports.enabled` | `false` | user | Opt-in public install count reporting to `skills.sh` |
+| `autolinks` | `[]` | project | Ticket prefix-to-URL templates (e.g., `PRD-<num>`) |
+| `linkPreviews.enabled` | `true` | project-local | Hover preview cards for external links and GitHub PRs/issues |
+
+## Folder properties and Ignore patterns
+
+- Folder metadata lives in `<folder>/.ok/frontmatter.yml` (self-only; does not cascade into child docs) and templates in `<folder>/.ok/templates/` (resolved leaf-to-root).
+- Path exclusions live in `.okignore` (gitignore syntax, honored alongside `.gitignore`; `!pattern` re-includes).
+
+## Environment variables
+
+| Variable | Effect |
+| --- | --- |
+| `HOST` / `PORT` | Server bind host and port (overridden by `--bind` / `--port`) |
+| `OK_MCP_AUTOSTART` | Set `0` to prevent MCP calls from auto-starting the Hocuspocus server |
+| `OK_FORCE_BROWSER` | Set `1` so bare `ok` runs browser server instead of desktop app |
+| `OK_FORCE_DESKTOP` | Set `1` to force desktop app launch |
+| `OK_LOG_LEVEL` | Log verbosity (`info`, `debug`, `trace`) |
+| `OK_ALLOW_EXTERNAL` | Set `1` to consent to non-loopback / external server exposure |
+| `OK_EXTERNAL_URL` | Canonical external origin URL |
+| `OK_IDLE_SHUTDOWN` | Override idle shutdown timer (e.g. `off` for remote MCP agents) |
+| `OK_EMBEDDINGS_API_KEY` | Fallback OpenAI embeddings key for CI / scripted runs |
+| `OTEL_SDK_DISABLED` | OTLP push gate (default off; set `false` to enable push) |

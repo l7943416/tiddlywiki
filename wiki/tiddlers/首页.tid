@@ -1,5 +1,5 @@
 created: 20261212160000000
-modified: 20261213024121000
+modified: 20261213034000000
 tags: 导航
 title: 首页
 type: text/vnd.tiddlywiki
@@ -7,18 +7,6 @@ type: text/vnd.tiddlywiki
 ! 欢迎使用 TiddlyWiki 知识库
 
 本知识库采用 ''Node.js 多文件 `.tid` 仓库 + GitHub Actions 自动构建发布'' 架构，底层版本为 `TiddlyWiki v5.4.1`。
-
-!! 已预装核心组件
-
-* ''简体中文语言包''（`$:/languages/zh-Hans`）
-* ''官方 Markdown 插件''（`$:/plugins/tiddlywiki/markdown`）与代码高亮（`$:/plugins/tiddlywiki/highlight`）
-* ''Relink `v2.6.2`'' 与 ''Relink Markdown `v2.6.0`''：重命名条目标题时自动重构 WikiText 与 Markdown 内部链接
-
-!! 本地与线上工作流
-
-# 本地启动编辑服务：`npm run dev`（浏览器访问 `http://127.0.0.1:8080`）
-# 本地构建单文件离线版：`npm run build`（输出至 `wiki/output/index.html`）
-# 推送至 `main` 分支后，GitHub Actions 自动构建并发布至 GitHub Pages
 
 <!-- STELLARIS-KB-PORTAL-START -->
 !! 已同步知识库
@@ -30,3 +18,51 @@ type: text/vnd.tiddlywiki
 <<toc-selective-expandable "《群星》Corona Borealis v4.6.1 全量攻略与百科知识库">>
 </div>
 <!-- STELLARIS-KB-PORTAL-END -->
+
+<!-- OBSIDIAN-VAULT-PORTAL-START -->
+---
+
+!! Obsidian 全库同步专区（<$count filter="[tag[obsidian-vault]type[text/markdown]]"/> 篇 Markdown · <$count filter="[tag[热区图片]]"/> 张热区静态图片）
+
+* ''核心入口''：[[Obsidian全库总目录]] · [[热区总目录（Master MOC）|_MASTER_INDEX]] · [[治理宪章|_VAULT_SCHEMA]] · [[变更账本|_CHANGELOG]] · [[按分区筛选浏览|分区按标签浏览]]
+
+!!! 热区常青主档（<$count filter="[tag[热区主档]type[text/markdown]]"/> 篇）
+
+* ''`10_AI_Engineering`''（<$count filter="[field:vault-zone[10_AI_Engineering]type[text/markdown]]"/> 篇）· [[分区目录|10_AI_Engineering/_INDEX]]
+<$list filter="[field:vault-zone[10_AI_Engineering]type[text/markdown]!suffix[/_INDEX]sort[title]]">
+** <$link/>
+</$list>
+
+* ''`20_Linux_System`''（<$count filter="[field:vault-zone[20_Linux_System]type[text/markdown]]"/> 篇）· [[分区目录|20_Linux_System/_INDEX]]
+<$list filter="[field:vault-zone[20_Linux_System]type[text/markdown]!suffix[/_INDEX]sort[title]]">
+** <$link/>
+</$list>
+
+* ''`30_Gaming_Lab`''（<$count filter="[field:vault-zone[30_Gaming_Lab]type[text/markdown]]"/> 篇）· [[分区目录|30_Gaming_Lab/_INDEX]]
+<$list filter="[field:vault-zone[30_Gaming_Lab]type[text/markdown]!suffix[/_INDEX]sort[title]]">
+** <$link/>
+</$list>
+
+* ''`40_Life_Analytics`''（<$count filter="[field:vault-zone[40_Life_Analytics]type[text/markdown]]"/> 篇）· [[分区目录|40_Life_Analytics/_INDEX]]
+<$list filter="[field:vault-zone[40_Life_Analytics]type[text/markdown]!suffix[/_INDEX]sort[title]]">
+** <$link/>
+</$list>
+
+!!! 温区缓冲与参考（<$count filter="[tag[温区参考]type[text/markdown]]"/> 篇）
+
+|!分区 |!文档数 |!分区目录入口 |
+|`80_Inbox_Sources` |<$count filter="[field:vault-zone[80_Inbox_Sources]type[text/markdown]]"/> |[[80_Inbox_Sources/_INDEX]] |
+|`Clippings` |<$count filter="[field:vault-zone[Clippings]type[text/markdown]]"/> |[[Clippings/_INDEX]] |
+|`Obsidian` |<$count filter="[field:vault-zone[Obsidian]type[text/markdown]]"/> |[[Obsidian/_INDEX]] |
+|`食谱` |<$count filter="[field:vault-zone[食谱]type[text/markdown]]"/> |[[食谱/_INDEX]] |
+
+!!! 冷区与个人藏书（<$count filter="[tag[冷区归档]type[text/markdown]]"/> 篇）
+
+|!分区 |!文档数 |!分区目录入口 |
+|`文学` |<$count filter="[field:vault-zone[文学]type[text/markdown]]"/> |[[文学/_INDEX]] · [[文艺春秋目录|文学/sinchew_文艺春秋/_INDEX]] |
+|`历史` |<$count filter="[field:vault-zone[历史]type[text/markdown]]"/> |[[历史/_INDEX]] |
+|`笔记` |<$count filter="[field:vault-zone[笔记]type[text/markdown]]"/> |[[笔记/_INDEX]] |
+|`book` |<$count filter="[field:vault-zone[book]type[text/markdown]]"/> |[[book/_INDEX]] |
+|`90_Cold_Archive` |<$count filter="[field:vault-zone[90_Cold_Archive]type[text/markdown]]"/> |[[90_Cold_Archive/_INDEX]] |
+|`reddit` |<$count filter="[field:vault-zone[reddit]type[text/markdown]]"/> |（前往 [[分区按标签浏览]] 或搜索查看） |
+<!-- OBSIDIAN-VAULT-PORTAL-END -->

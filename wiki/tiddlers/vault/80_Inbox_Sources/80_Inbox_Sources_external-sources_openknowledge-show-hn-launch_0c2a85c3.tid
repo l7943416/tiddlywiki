@@ -1,0 +1,40 @@
+author: engomez (Inkeep) & Hacker News Community
+caption: Show HN: OpenKnowledge – open source AI-first alternative to Obsidian/Notion
+created: 20261125144649000
+modified: 20261125144649000
+source-url: https://news.ycombinator.com/item?id=48675435
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge hacker-news
+title: openknowledge-show-hn-launch
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-show-hn-launch.md
+vault-zone: 80_Inbox_Sources
+
+Show HN launch announcement and early community feedback for OpenKnowledge by Inkeep (`engomez`).
+
+## Author Announcement (engomez)
+
+We're launching OpenKnowledge (<https://openknowledge.ai/>), a "what you see is what you get" markdown editor that has direct integrations with Claude, Codex, and other agents. Available as macOS app or Web UI + CLI. Fully free/local and OSS.
+
+We built this because we wanted a Notion-like experience for writing and sharing markdown files across our team. Obsidian is the best alternative we tried, but found it doesn't have a true WYSIWYG UI and it didn't integrate well with Claude/Codex outside of community plugins.
+
+So we built OpenKnowledge. It takes shape as:
+
+1. A desktop app with a file navigator, the WYSIWYG editor, and link explorer.
+2. Integrations with the Claude, Codex, and Cursor desktop apps. The agents can open an OpenKnowledge editor within their embedded web browsers for a side-by-side experience.
+3. Built-in MCPs, skills, and retrieval for LLM-wiki and "AI Second Brain" scenarios + spec writing.
+4. An embedded terminal and CLI for TUI-first users.
+
+OSS stack includes: `TipTap/ProseMirror`, `CodeMirror`, `Yjs` (CRDT), `Electron`, `Orama`, `remark/rehype/micromark/mdast`, `@pierre/trees`.
+
+On the architecture side, the interesting engineering challenges included:
+
+1. A pipeline to convert ProseMirror to markdown in a bidirectional lossless way. ProseMirror uses ASTs, which are not designed to have byte-fidelity.
+2. A dual-observer CRDT to keep the ProseMirror and markdown state in-sync.
+
+The CRDT + git also power a collaborative experience that shows what Agents are doing in the markdown, have undo/redo, and version history. The "Share" and cloud-sync functionality are geared for team collaboration. They feel "no-code" but leverage git/GitHub under the hood, which also means data stays fully private.
+
+## Representative Early Community Feedback (kylenessen)
+
+- Solo PKM perspective: compared against Obsidian + community plugins (such as `Claudian`) and VS Code, an early version felt split when juggling an external agent app rather than having an all-in-one in-app AI pane.
+- Local model & local embeddings demand: requested first-class support for local models and OpenAI-compatible local embedding servers such as LM Studio.
+- Team collaboration acknowledged as differentiator: noted that while solo users can customize Obsidian, making multi-user vault sharing painless over GitHub is where switching becomes compelling.

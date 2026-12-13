@@ -1,0 +1,47 @@
+author: Inkeep
+caption: MCP and Agentic Search · OpenKnowledge Docs
+created: 20261125144650000
+modified: 20261125144650000
+source-url: https://openknowledge.ai/docs/reference/mcp
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge
+title: openknowledge-mcp-and-search
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-mcp-and-search.md
+vault-zone: 80_Inbox_Sources
+
+Tools the OpenKnowledge MCP server exposes to AI agents, plus how agentic search works over live files without a vector database.
+
+## MCP Server Architecture and 19 Tools
+
+A few tools answer without a running server: `exec` (fs-direct shell reads straight off disk; history comes from the shadow repo on disk; backlink/forward-link enrichment uses the server), `config`, and `palette`. `preview_url` resolves from lock files and auto-starts a server on demand under `OK_MCP_AUTOSTART`. Every other read tool (`search`, `links`, `history`, `lint`, `audit`, `skills`) and all write tools (`write`, `edit`, `delete`, `move`, `install`, `import`, `checkpoint`, `restore_version`) route through the **Hocuspocus CRDT server**, auto-started on demand.
+
+| Tool | Purpose |
+| --- | --- |
+| `exec` | Read-only allowlisted shell (`cat`, `ls`, `grep`, `find`, `head`, `tail`, `wc`, `sort`, `uniq`, `cut`); attaches frontmatter, backlinks, history, unresolved comments, and JSON Schema contracts |
+| `search` | Ranked workspace search (title boost + BM25 + recency, plus optional semantic embeddings fusion) |
+| `links` | Link graph inspection (`backlinks`, `forward`, `dead`, `orphans`, `hubs`, `suggest`) |
+| `lint` | Content-rule validation (`markdownlint`, `frontmatter` JSON Schema, document-level `okf`), with attributed `fix: true` |
+| `audit` | Unified read-only audit of content rules and broken internal links across project/folder/doc |
+| `write` | Polymorphic create/replace over `document`, `documents` (batch), `folder`, `template`, `skill`, or `asset` |
+| `edit` | In-place modification of `document` (body find/replace XOR frontmatter merge-patch), `folder`, `template`, or `skill` |
+| `delete` | Delete `document`, `folder`, `template`, `skill`, or `asset` |
+| `move` | Move/rename content while rewriting inbound markdown/wiki links to preserve link graph integrity; also moves skills Project ↔ Global |
+| `skills` | Query `skills.sh` marketplace or list/read Project and Global managed skills |
+| `install` | Manage skill source and projection across editor directories (`copy` vs `symlink`) |
+| `import` | Acquire external skill bundles into `.agents/skills/<name>/` without executing scripts, recording provenance in `.ok/skills-lock.json` |
+| `history` | Inspect commit timeline (`checkpoint`, `wip`, `upstream`) with human/agent attribution |
+| `checkpoint` | Create a named project-wide restore point |
+| `restore_version` | Roll back a `document` or `skill` to a specific version SHA |
+| `palette` | Read markdown-native components, `html preview` starters, JSX prop schemas, and CSS tokens |
+| `config` | Read merged effective configuration (`defaults → user → project → project-local`) |
+| `preview_url` | Resolve browser-reachable preview URL (auto-starting session if needed) |
+| `share_link` | Build GitHub-backed deep link with `current` / `stale` / `absent` freshness verdict |
+
+## Agentic Search Loop
+
+OpenKnowledge answers questions across thousands of files with no vector database required:
+
+1. **Retrieval is a loop**: instead of single-shot RAG chunking, the model iterates over MCP calls (`search` → `exec` → `links`), reformulating and following backlinks as needed.
+2. **Every read is a briefing**: `exec("cat ...")`, `exec("ls ...")`, and `exec("grep ...")` return virtualized context (frontmatter, folder descriptions, available templates, backlinks, outbound links, and attributed edit history).
+3. **Writing talks back**: `write` and `edit` return `brokenLinks`, `mermaid-parse-error`, `lint-violation`, and conflict reconciliation outcomes (`merged-first`, `both-kept`, `kept-live`) immediately at write time.
+4. **The index is authored, not extracted**: folders, titles, links, and `<folder>/.ok/frontmatter.yml` serve directly as the index with zero drift.

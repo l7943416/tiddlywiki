@@ -1,0 +1,552 @@
+caption: 2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）
+created: 20261202072544000
+modified: 20261202072544000
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded linux distro bazzite ubuntu kubuntu gnome kde rdna4 5800x3d optane btrfs dmemcg flatpak snap security antivirus hips opensnitch apparmor
+title: 2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）
+type: text/markdown
+vault-path: 90_Cold_Archive/superseded/2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）.md
+vault-zone: 90_Cold_Archive
+
+# 2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）
+
+> [!IMPORTANT]
+> **零猜测核实基准**：本文汇总 2026 年 11 月 13 日连续 21 轮深度技术对话的全部结论。所有内核配置、版本号、软件源包名、Bug 单号及实机状态均已通过本机探针、Canonical Launchpad / Salsa、Fedora / Universal Blue 上游仓库及官方文档一手核实，**已剔除并专项勘误**讨论初期出现的 8 处经验类比偏差（见第四篇）。
+
+---
+
+## 导言：本机实测硬件画像、真实负载约束与终极决策树
+
+### 0.1 本机实测软硬件基准（`2026-11-13` 探针）
+
+| 维度 | 实测规格与本机当前运行态 | 选型与调优硬性约束 |
+| :--- | :--- | :--- |
+| **CPU** | **AMD Ryzen 7 5800X3D**（8C/16T Zen 3 单 CCD，**96 MiB 3D V-Cache**） | 基线指令集为 `x86-64-v3`（无 AVX-512）；单机模拟游戏瓶颈靠 96MB 大缓存解决，全仓 `amd64v3` 增益微弱 |
+| **GPU** | **Sapphire Radeon RX 9060 XT 16GB**（Navi 44 / RDNA 4 / `gfx1200`） | 2025.06 发布，硬性要求 **Kernel $\ge 6.14/7.x$ + Mesa $\ge 26.x$ + 最新 `linux-firmware`**；慢更旧版会直接掉到 `llvmpipe` 软渲染 |
+| **内存与显示器** | **32 GiB DDR4** + **AOC Q27G42ZE**（`DP-1` `2560×1440 @ 165Hz`，100% 缩放） | Wayland 原生 VRR（Adaptive-Sync）+ HDR（`MaxLuminance=480 / Reference=417`） |
+| **外设生态** | Razer（依赖 `openrazer` 内核模块）+ 8BitDo 手柄 | 涉及 OOT 内核模块签名、udev 权限与蓝牙低功耗/手柄延迟 |
+| **四级存储与 Swap** | • `sda3`（Micron 1100 1TB SATA SSD）：`XFS` + `composefs` 只读 `/usr`（当前 `bazzite:stable-45`）<br>• `nvme0n1p3`（Predator GM7 1TB PCIe 4.0）：`Btrfs noatime,compress=zstd` 挂载于 `/run/media/l7943416/game`<br>• `nvme1n1p1`（**Intel Optane 32GB `MEMPEK1W032GA`**）：27.2 GiB 物理 Swap（`pri=60`） | 内核参数启用 `zswap.enabled=1`，并以 0 字节 `/etc/systemd/zram-generator.conf` 显式屏蔽 `zram0`，避免 `zram0` 与傲腾产生 LRU 倒置 |
+| **AI 与桌面栈** | 7×24h AI 中枢：`hermes-gateway.service`、`cliproxyapi.service`、Podman `trendradar-mcp`、`deja-index.timer`、`osb-maintenance-e4f76264.timer`；`~/AppImages` 含 `Antigravity`、`goose`（Vulkan）、`DeepSeek-Harness`、`Cherry Studio`、`Orca` 等 9 款工具 | 需标准 FHS 路径兼容 AI 二进制与自更新（直接否决 NixOS）；连续 **数周不关机**，后台 AI 常驻吃显存与内存 |
+| **游戏与桌面偏好** | • 游戏：**不追近两年新 3A**，主玩《觅长生》《群星 Stellaris》《环世界 RimWorld》+ `Limo` 硬链接管理器<br>• 桌面：偏爱 **Ubuntu GNOME 的视觉秩序感与顶栏“在线账号 + 日历 + 通知 + 天气”四合一联动**，追求零折腾“家电化”稳定与防毒隔离 | 不依赖极限帧率或追新内核，核心诉求是**长周期不崩溃 + 前台游戏不被后台 AI 挤掉显存 + 安全隔离 + 高集成 UI** |
+
+### 0.2 三条终极可执行路线决策树
+
+```mermaid
+flowchart TD
+    START["本机核心诉求: 长挂机稳定 + AI 并行不抢显存 + 游戏防毒隔离"] --> Q1{"是否强烈割舍不下 Ubuntu GNOME 顶栏四合一联动与桌面秩序?"}
+    Q1 -- "是: 兼顾 GNOME 秩序与零折腾原子底座" --> R1["路线 A: 备份后全新安装 bazzite-gnome (stable-45)"]
+    R1 --> R1_NOTE["获得 GNOME 51.1 + 宿主 Calendar/Weather + OGC 7.3/Mesa 26.2 + uupd 冻结能力; 补装 Dash to Dock 还原 Ubuntu 布局; 严禁从 KDE 直接 rebase"]
+    Q1 -- "否: 可接受保留当前系统、零重装成本" --> Q2{"是否必须依赖原生 APT 开发态或交互式 OpenSnitch / HIPS 控制?"}
+    Q2 -- "否: 家电化省心优先" --> R2["路线 B: 留守当前 Bazzite 45 KDE (零重装)"]
+    R2 --> R2_NOTE["开启 ostree pin + uupd system disable (LTS 冻结); 宿主机安装 fcitx5; 高 IOPS AI 库迁至 NVMe Btrfs + snapper"]
+    Q2 -- "是: 偏爱正规大厂 LTS 与原生 APT 掌控感" --> Q3{"选择 5 年支持与 GNOME 秩序, 还是 3 年支持与 KDE 显存隔离?"}
+    Q3 -- "5 年官方主线支持 + GNOME 50" --> R3["路线 C1: Ubuntu Desktop 26.04.1 LTS (Ext4 根分区)"]
+    R3 --> R3_NOTE["去 Snap 化装原生 Steam/浏览器; 6 行 AppArmor userns 放行 AI; OpenSnitch eBPF; Flatpak Bottles 或 gamescope/vram-protect"]
+    Q3 -- "显存 dmemcg 完整移植 + Plasma 热自愈" --> R4["路线 C2: Kubuntu 26.04.1 LTS (注意仅 3 年支持至 2029.04)"]
+    R4 --> R4_NOTE["Calamares 自动建 @/@home; 手动配 ntsync; 编译 dmemcg-booster + pixelcluster/kcgroups (-DCMAKE_INSTALL_PREFIX=/usr)"]
+```
+
+---
+
+## 第一篇：2026 Linux 主力桌面发行版八方横评与宏观生态解析
+
+### 1.1 五大主力候选方案硬核参数对照表
+
+| 维度 | **Bazzite 45 KDE** (`bazzite:stable-45`) | **Bazzite GNOME 45** (`bazzite-gnome:stable-45`) | **Ubuntu Desktop 26.04.1 LTS** | **Kubuntu 26.04.1 LTS** | **Fedora 45 KDE + CachyOS COPR** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **定位与底座** | Fedora Kinoite 45 不可变镜像（OGC 维护） | Fedora Silverblue 45 不可变镜像（OGC 维护） | Canonical 亲儿子传统 APT 旗舰 | Canonical 社区风味版（传统 APT） | Red Hat 旗舰社区版 + 双第三方 COPR |
+| **内核与驱动栈** | `7.2.15 / 7.3.3-ogc1` + `Mesa 26.2.6` + 原生 `/dev/ntsync` (`0666`) | 同左侧（100% 共享 OGC 内核与 Mesa） | `Linux 7.0`（2027.02 `26.04.2` HWE 升 `7.3`）+ `Mesa 26.0.8` | 同 Ubuntu 26.04.1（须手动配置 `ntsync` 模块加载） | `kernel-cachyos-lto`（BORE + ThinLTO） |
+| **桌面环境** | **KDE Plasma 6.8.2**（Wayland，`plasmashell` 崩溃可无损自愈） | **GNOME 51.1 / Mutter 51.1**（去 `gnome-software`，用 `Bazaar` + `Ptyxis`） | **GNOME 50**（`gnome-shell` 单进程，无 Wayland 会话恢复） | **KDE Plasma 6.6.6**（Qt 6.10.2，锁死版本，仅官方支持 Wayland） | KDE Plasma 6.8+（每周高频滚更） |
+| **生命周期** | 跟随 Fedora 45（约 13 个月，需每半年~1 年原子 rebase 换代） | 同左侧 | **Canonical `main` 5 年（至 2031.05）** | **社区风味仅 3 年（至 2029.04）** | ~13 个月，周更频率高 |
+| **显存与资源抢占保护** | **全套预置**：`dmemcg-booster` + `plasma-foreground-booster-dmemcg` + `uresourced` | **部分预置**：有 `uresourced`（RAM/CPU 保护），**无** `dmemcg` 前台自动切换 | **内核已含 `CONFIG_CGROUP_DMEM=y`**，无用户态工具（需配 `gamescope` 或包装脚本） | **内核已含 `CONFIG_CGROUP_DMEM=y`**，可自行源码编译 1:1 复刻全套 `dmemcg` | 需手动开启 `scx_lavd`；不预置 `dmemcg` |
+| **长挂机更新安全性** | **极高**：`uupd` 写入闲置 `ostree` 槽位，零撕裂运行中 `/usr` | **极高**：同左侧 | **中低**：原位热更易撕裂运行时 `.so`；Livepatch 仅修高危 CVE 且排斥 OOT 模块 | **中高**：APT 3.2 支持 `history-rollback`，`plasmashell` 可热重启 | **差**：周更体积大、易撕裂锁屏 `kscreenlocker_greet` |
+| **外设与 Secure Boot** | 预置 `kmod-openrazer`（支持 MOK 签名） | 同左侧 | DKMS 需手动签 MOK；默认已关或需配置 | 同 Ubuntu | Clang ThinLTO 内核与 `openrazer` DKMS 易错配且破坏 Secure Boot |
+| **安全防毒特性** | `composefs` 只读 `/` + `SELinux Enforcing` + Flatpak 隔离 | 同左侧；内置 `Bazaar` + 原生 Portal | AppArmor 4.0 `userns` 默认封锁 + `OpenSnitch` eBPF 原生源支持 | 同 Ubuntu；无 Ubuntu Security Center Snap 弹窗 | SELinux 需手动 `setsebool -P domain_kernel_load_modules on` |
+
+---
+
+### 1.2 `Bazzite 45 KDE` vs `bazzite-gnome (stable-45)` 深度实况
+
+#### 共同底座：Open Gaming Collective（OGC）
+
+2025 年 7 月 Fedora 社区曾提出停用 `i686` 支持并最终撤回；为防止上游策略波动影响 Linux 桌面游戏栈，Universal Blue、Nobara、Fyra Labs（Terra 源）与 ASUS Linux 于 **2026 年 1 月联合成立 Open Gaming Collective（OGC）**，统一维护面向游戏与硬件调优的内核（`7.2.15 / 7.3.3-ogc1`）与最新 Mesa 驱动（`26.2.6`），同时全系预置：
+
+- `kmod-openrazer`、`scx-scheds`（支持 `scx_lavd`）、`uresourced`（配置了 `MemoryMin=250M` 与 `ActiveCPUWeight=300`）。
+- 权限为 `0666` 的 `/dev/ntsync`，开箱即用的原生 Wine/Proton 同步加速。
+- 每日 `04:00` 触发的 `uupd`（Universal Update Daemon）静默原子更新机制。
+
+#### 为什么 `bazzite-gnome` 能还原你的“Ubuntu 审美 + 四合一顶栏”？
+
+- **顶栏四合一原生整合**：基于 Fedora Silverblue 45 打包 **`GNOME 51.1 / Mutter 51.1`**，完整保留宿主级 `gnome-online-accounts`、`evolution-data-server`（邮件/日历账号后端），并预装集成在顶栏菜单中的宿主版 `GNOME Calendar` 与 `GNOME Weather`。点击顶栏时钟即可同屏看到通知、月历、日程与天气预报。
+- **针对性桌面瘦身与调优**：剔除后台常驻吃内存的 `gnome-software`，改用轻量商店 **`Bazaar`** 与终端 **`Ptyxis`**；将窗口无响应判定 `check-alive-timeout` 放宽至 `20000ms`（20 秒），彻底消除游戏编译着色器时弹出“应用未响应”弹窗的烦躁感。
+- **开箱扩展矩阵**：预置 `AppIndicator`、`GSConnect`、`Caffeine`、`Blur my Shell`、`Hot Edge` 等 10 款扩展，只需额外补装 `Dash to Dock` 即可 95% 复刻 Ubuntu 左侧常驻 Dock 与视觉秩序。
+
+#### 从 KDE 版切向 GNOME 版必须接受的 3 个代价与 3 条保命铁律
+
+> [!WARNING]
+> **Bazzite GNOME 的三大功能差异与社区实况工单**
+>
+> 1. **【2026-11-15 源码与实机勘误】`bazzite-gnome` 实际上已原生具备全自动 16GB 前台显存保护！**：经直接核查 `OpenGamingCollective/uresourced-dmemcg` 源码（`src/r-app-monitor.c:271`、`src/r-app-policy.c:140-156`）与实机 cgroup，GNOME Shell 会在聚焦窗口 `app.slice` 上标记 `xattr::xdg.inactive-since = -1`，预装的 `uresourced-dmemcg 0.5.4` 通过 `inotify` 监听该属性后**自动为聚焦应用分配满额 16GB `dmem.low` 显存保护，失焦后台进程自动归 `0`**（详见终篇：[[2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]]）。
+> 2. **桌面模式无 `Allow Tearing`**：`mutter!3797` 在 GNOME 51.1 下仍未合入，桌面全屏无强制撕裂开关（但 Wayland VRR 正常工作，对于 165Hz 显示器 + 策略老游戏基本无感知）。
+> 3. **输入法锁定 `IBus`**：GNOME 51 Wayland 高度集成 `IBus`，强行替换 `Fcitx5` 极易触发 Wayland 候选框偏移与焦点丢失。
+
+此外，实机或重装切换时务必遵守以下 **3 条操作铁律**：
+
+- **铁律一（严禁直接 `rebase`）**：Universal Blue 官方明令**禁止**在 `bazzite`（KDE）与 `bazzite-gnome` 之间执行 `rpm-ostree rebase` 跨桌面迁移。两套桌面在 `~/.config`、dconf、GTK/Qt 主题与 portal 配置上互殴严重，**切 GNOME 必须备份数据后全新安装**。
+- **铁律二（规避 GNOME 51 `oo7` 密钥环死锁 `ublue-os/bazzite#6274`）**：GNOME 51 迁移至基于 Rust 的新密钥环后端 `oo7`。在 `bazzite-gnome 45` 上**切勿使用命令行 `passwd` 修改登录密码，也切勿开启开机自动登录（Autologin）**，否则会导致密钥环无法随登录自动解锁进而卡死桌面应用。
+- **铁律三（禁止外部 Flatpak 安装目录 `ublue-os/bazzite#6267`）**：不要把 Flatpak 仓库折腾到 `--installation=external` 挂载点，在 Bazzite 45 下会引发路径与 Portal 权限故障。
+
+---
+
+### 1.3 `Ubuntu Desktop 26.04.1 LTS (Resolute Raccoon)` vs `Kubuntu 26.04.1 LTS`
+
+两者共享 Canonical 打造的 LTS 底座：**`Linux 7.0`**（2027 年 2 月 `26.04.2` 起 HWE 将升至 `Linux 7.3`）、**`Mesa 26.0.8`**、**`APT 3.2`**（引入 `Solver3` 依赖求解器与原生的 `apt history-rollback`）、**`dracut`** 替代传统 `initramfs-tools`，以及 **`OpenSSL 3.5.6 LTS`**。
+
+然而，在 **2025–2026 周期的真实工程落地细节**上，有几起直接影响决策的实况事件必须写清：
+
+1. **`rust-coreutils (uutils)` 与 `sudo-rs` 换血阵痛**：
+   - Ubuntu 26.04 激进引入 Rust 重写的 `coreutils` 与 `sudo-rs`，导致 `26.04.1` 点版本发布从原定时间**推迟至 `2026-08-27`**。
+   - 官方随后紧急把高风险的 `cp`、`mv`、`rm` 切回 GNU 实现，并披露修复了 `uutils` 约 20 个权限位与符号链接竞态安全漏洞（`CVE-2026-35341` ~ `CVE-2026-35377`）。若遇冷门脚本在 `uutils` 下参数兼容报错，官方兜底回切命令为：`sudo apt install coreutils-from-gnu`。
+   - `sudo-rs` 移除了对 `sudo -E` 环境变量继承的传统兼容支持；若依赖旧脚本，需显式调用传统二进制 `/usr/bin/sudo.ws`。
+2. **Ubuntu Desktop 26.04.1（GNOME 50）的得与失**：
+   - **得**：Canonical `main` 仓库享受完整 **5 年支持（至 2031.05）**；正宗 Yaru 视觉、Ubuntu Dock、在线账号 + 日历 + 通知 + 天气四合一联动；`apparmor_restrict_unprivileged_userns=1` 与 `ptrace_scope=1` 默认内核锁。
+   - **失**：**GNOME 50/51 在 Wayland 下已移除 `GsmSessionSave` 会话恢复机制**（且 `xdg-session-management` 尚未落地），单进程 `gnome-shell` 一旦崩溃，所有已打开的 GUI 窗口会随 Wayland 合成器一并清零，连续挂机几周容错率远不如 KDE；另外，Subiquity 新安装器格式化 Btrfs 时存在 Bug `#1881932`（不自动建 `@`/`@home`）。
+3. **Kubuntu 26.04.1 LTS（Plasma 6.6.6）的得与失**：
+   - **得**：去 Snap 后冷启动净内存仅 **`1.1~1.3 GB`**、系统体积仅 **`10~14 GB`**；采用 **`Calamares` (`1:26.04.12`) 安装器**，选 Btrfs 时**自动创建标准的 `@` 与 `@home` 子卷**；`plasmashell` 与 `kwin_wayland` 分离，面板卡死可 1 秒热重启而不丢失工作窗口；且可 1:1 源码编译 Bazzite 同款 `dmemcg` 显存隔离保护。
+   - **失**：作为官方风味版（Flavour），Kubuntu 的桌面包位于 `universe`，**只享有 3 年支持（至 2029.04）**，而非 5 年；默认 Firefox 仍被打包成 Snap 过渡包；KDE Plasma 永久冻结在 **`6.6.6`**（Qt `6.10.2`），官方仅维护纯 Wayland 会话（`plasma-session-x11` 虽留在源里但不获支持），且已定格的 `6.6.6` 包含部分未向后移植的上游小缺陷（如多屏 `libkscreen` 与部分 BLE 蓝牙设备扫描瑕疵）；同时须手动写入 `/etc/modules-load.d/ntsync.conf` 加载 `ntsync` 模块。
+
+---
+
+### 1.4 四条淘汰支线一票否决档案
+
+| 被淘汰发行版 | 核心诱因（为什么曾考虑过） | 经核实后的一票否决硬伤 |
+| :--- | :--- | :--- |
+| **`Fedora 45 KDE + CachyOS COPR`** | `bieszczaders/kernel-cachyos-lto` + `kernel-cachyos-addons` + `dnf swap zram-generator-defaults cachyos-settings` 提供 BORE 调度器与极致系统调用吞吐（可达 CachyOS 约 96% 性能） | 1. 破坏 Secure Boot（COPR `vmlinuz` 无主线密钥签名，Clang ThinLTO 内核与 `openrazer` DKMS 易发生编译器版本错配）；<br>2. Fedora 45 引入 **`OpenSSL 4.0.3`** 与 **`RPM 6.1`**（强制 `%_pkgverify_level all`），第三方包与旧工具链兼容摩擦骤增；<br>3. 需执行 `setsebool -P domain_kernel_load_modules on` 放宽 SELinux，且每周大流量滚动更新极易撕裂长挂机运行态，导致 `kscreenlocker_greet` 锁屏黑屏 |
+| **`Kubuntu 26.10` (`Stonking Stingray`)** | 比 `26.04.1` 更新的 Plasma/Mesa 版本 | 仅 **9 个月生命周期（2027.07 即 EOL）**，既无 LTS 的 3~5 年静态稳定，也无 Fedora/Bazzite 的 7.3+OGC 生态，纯粹两头不靠 |
+| **`NixOS 26.05`** | 声明式配置 + 世代级（Generation）秒级原子回滚 | 1. 仅约 **7 个月**分支周期，且 `system.autoUpgrade` 默认每天 `04:40` 在本地执行全量求值并默认 **`switch` 现行热切**（求值阶段峰值吃 3~6 GB 内存，照样冲击正在运行的服务）；<br>2. 官方既无 `dmemcg-booster` 也无 `uresourced`；<br>3. **致命否决项**：非 FHS 文件系统布局直接撞翻本机全套 AI 矩阵——自更新下载的 `Antigravity`、`Goose`、MCP 自动拉取的 Playwright 预编译浏览器、`uv`/`manylinux` 动态 `.so` 轮子及普通 AppImage 均无法免折腾开箱即用 |
+| **`openSUSE Slowroll / Aeon`** | Slowroll 搭载 `Kernel 7.3.1 + Mesa 26.2.5 + GNOME 51.1`，且原生配备教科书级 Btrfs `@/.snapshots` + `@/var` 回滚拓扑 | 1. Slowroll 仍处 **Beta 状态**，openQA 测试矩阵（Job Group 131）已缩减，正逢 YaST 退役向 Agama/Myrlyn 过渡期；<br>2. 无镜像双槽机制，升级必须原位跑 `zypper dup`，遇 `Packman` 源供应商冲突即阻塞在交互确认上；<br>3. 无 `uresourced`/`dmemcg`，Flatpak Proton 需补 `selinux-policy-targeted-gaming`；而不可变兄弟版 **Aeon** 官方拒绝宿主层安装 `openrazer` 内核模块 |
+| **`Debian 13 Stable (Trixie) & Testing (Forky)`** | 传说中“最老牌、最稳、纯社区无商业套路”的 Debian | 1. **RX 9060 XT 物理断档**：`Trixie` 冻结于 2025 年春（`Kernel 6.12.107` + `firmware-amd-graphics 20250410` + `Mesa 25.0.7` + `GNOME 48.7`），**早于 RX 9060 XT（2025.06）发布**，默认安装直接进 `llvmpipe` 软件渲染；<br>2. 强开 `trixie-backports`（`7.2.12 + Mesa 26.1.6`）丧失 `Debian-Security` 安全团队 SLA，不被默认 `unattended-upgrades` 覆盖，存在 `amd64`/`i386` Mesa 异步上传死锁隐患，且生命周期在 Debian 14 发布后仅剩 1 年；<br>3. `Forky (Testing)` 安全补丁需经 `Sid` 等候 2~10 天迁移队列，反而是安全响应最慢的一档 |
+
+---
+
+### 1.5 为什么 Ubuntu 全球市占率第一却在游戏圈失宠？附 Snap 七宗罪与客观平反
+
+#### 市场割裂实据（企业开发主场 vs 桌面游戏主场）
+
+Ubuntu 在 Stack Overflow 开发者调研与 Dell/Lenovo 企业 OEM 预装中稳居第一，原因在于 Canonical 把工程重心押注在企业合规上：**ADSys 组策略**与域控无缝对接、面向 Section 508 / 欧盟《无障碍法案》打磨 **Orca 读屏**、依托 Snaps 构建 **TPM 2.0 硬件测量的 `pc-kernel` 全盘加密启动链**、坚守稳妥抗新手误操作的 **`ext4`**（避免 Btrfs 元数据写满导致 `ENOSPC`），以及**绝不偏向游戏进程抢占显存**（防止后台 CUDA/ROCm 推理或渲染任务被桌面游戏挤死）。
+
+但在纯桌面游戏生态中，根据 **2026 年 10 月 Steam Linux 硬件与系统调查实测占比**：
+
+- `SteamOS Holo`：**21.98%**
+- `CachyOS`：**16.39%**
+- `Arch Linux`：**8.92%**
+- `Linux Mint`：**8.41%**
+- `Bazzite`：**6.74%**
+- `Ubuntu 26.04.1 LTS`：**3.63%**（另有 `Ubuntu Core 24` 占 **2.97%**——这部分正是被 Canonical Steam Snap 容器强行套壳后上报出来的宿主识别名）
+
+#### 为什么社区极度讨厌 Snap？（5 条真实痛点 + 2 条过时偏见平反）
+
+| 维度 | 真实痛点与一手证据（2026 年现状） |
+| :--- | :--- |
+| **1. `apt` 空壳包静默劫持** | 执行 `sudo apt install firefox` 或 `chromium-browser` 时，APT 仓库用空过渡包在后台静默调起 `snapd`，剥夺用户命令预期，成为 Linux Mint 等分支拉黑 Snap 的直接导火索。 |
+| **2. 后端闭源的唯一垄断商店** | 客户端 `snapd` 开源，但 **Snap Store 后端服务端完全闭源且地址硬编码**，违背去中心化开放仓库原则（Flatpak 可任意挂载 Flathub、Fedora 源或私有库）。 |
+| **3. Canonical 强行代打包 + 中心化投毒事件** | Valve 官方只支持 `.deb` 版 Steam，Snap 商店页被迫标注 *“Maintained by Canonical and not officially supported by Valve”*，导致路径与权限异常引发 Mod 失灵与手柄故障；且 **2026 年 1 月** Snap Store 刚发生攻击者抢注过期开发者域名接管休眠账号、通过自动更新推送伪装 Exodus/Ledger 钱包盗取助记词的安全事故。 |
+| **4. `~/snap` 显眼包与几十个 `/dev/loop*` 挂载** | 核查 `canonical/snapd` 2026 年源码 `features.go`：将目录隐藏为 `~/.snap` 的开关 `HiddenSnapDataHomeDir` **至今仍默认关闭**；同时每个 Snap 包均占一个 SquashFS 只读压缩镜像，导致 `lsblk`/`df` 充斥数十个 `/dev/loop*` 虚拟设备。 |
+| **5. AppArmor 路径硬锁与 `mutter` 卡顿** | 据 Canonical 官方文档，Steam Snap 重定向至 `~/snap/steam/` 并拦截外置盘路径，令 `Limo`/Protontricks 跨盘软链接与浏览器密码管理器（KeePassXC）本地通信受阻；Ubuntu 26.04 还曾因 `mutter` 主线程同步轮询 `snapd` 导致新建窗口偶发卡顿（Bug `#2147501`）。 |
+| **【客观平反 1】冷启动卡 15 秒已成历史** | 早期 Snap 使用高解压开销的 `XZ` 算法导致首开极慢；如今全线切为 **`LZO`** 并优化字体缓存后，在 NVMe 上冷启动仅比原生 `.deb` 慢约 0.5 秒。 |
+| **【客观平反 2】后台强制杀进程热更已修复** | 现行 `snapd` 具备进程运行感知（程序开启期间自动延后更新，最长可推迟 14 天弹窗），并官方提供 `sudo snap refresh --hold=forever` 永久暂停命令。 |
+
+> [!TIP]
+> **对 Ubuntu 用户的实战处理准则**：在 Ubuntu 26.04.1 上**不要暴力脚本全盘强拆 `snapd`**（否则易在跨小版本升级时损坏固件更新或桌面依赖）；最稳的做法是“敬而远之”——保留固件工具等底座 Snap，**Steam（装 `.deb` 版 `steam-installer`）、Chrome/Brave（加官方 APT 源）、AI 工具全部走原生二进制或 Flatpak**。
+
+---
+
+## 第二篇：底层工程机制深挖（`amd64v3`、长挂机更新、Swap、Btrfs 与 `dmemcg` 移植）
+
+### 2.1 `amd64v3` 指令集与 Frame Pointer 实测真相
+
+- **Ubuntu 26.04 的 `amd64v3` 并非全局默认开启**：虽然 Canonical 构建了完整的 `amd64v3` 二进制存档，但系统默认仍跑在兼容基准 `amd64` 上，用户需显式写入 APT 配置才可切换（内核本身排除在 `amd64v3` 变体之外）：
+
+  ```text
+  # /etc/apt/apt.conf.d/99-amd64v3
+  APT::Architecture-Variants "amd64v3";
+  ```
+
+- **实测性能收益为什么微乎其微（`0.3% ~ 1.5%`）？**
+  1. 关键系统热路径（`glibc`、`OpenSSL`、Rust/Python AI 运行时）早已利用 `IFUNC` 与 `CPUID` 在运行时自动分派 AVX2/FMA，无需重编整个用户空间。
+  2. `zstd` 等部分算法在 `amd64v3` 构建下甚至出现 **`-7%`** 的性能回退。
+  3. 对《群星》《RimWorld》后期模拟，真正的瓶颈是指针追逐造成的 L3 Cache Miss（你本机 5800X3D 的 **96 MiB 3D V-Cache** 才是降维打击所在）；而 Switch 模拟器跑在自带运行时和动态 JIT 的 Flatpak 沙盒内，根本不吃宿主的 `amd64v3` 包。
+- **开启后必须防范的源失效坑**：一旦全局设定 `Architecture-Variants "amd64v3"`，凡是没有同步提供 `binary-amd64v3` 索引的第三方 APT 源（如 Steam、Chrome、PPA）会**在 `apt update` 时被静默跳过甚至无法安装**！必须在对应的 `.sources` 文件里显式锁定架构（如第三方工具锁定 `Architectures: amd64`，Steam 锁定 `Architectures: amd64 i386`）。
+- **Frame Pointer（`-fno-omit-frame-pointer`）**：Ubuntu 24.04+ 与 Fedora 45 均强制默认启用该编译选项以便全身性能剖析（Profiling），两者开销基本持平（约 1%~2% 级别），不存在谁吃亏谁占便宜的问题。
+
+---
+
+### 2.2 连续数周不重启（15~90 天）长挂机架构指南
+
+#### 1. 更新机制的本质鸿沟：原位覆盖 `/usr` vs `ostree` 双槽原子部署
+
+传统发行版（Ubuntu / Fedora / Kubuntu）哪怕开启无人值守安全更新，本质也是**在系统运行的同时直接替换硬盘上的共享库 `.so` 与二进制文件**：一旦运行数周不重启的桌面组件（如 KDE 的锁屏进程 `kscreenlocker_greet`、Chrome/Electron 的 `zygote` 子进程）按需加载了硬盘上已升级的新版动态库，内存旧指针与硬盘新 ABI 立即撕裂，极易出现锁屏黑屏输入密码无效、打开文件对话框崩溃。
+
+Bazzite 的 `uupd`（由 `uupd.service` 每日 `04:00` 调度）采取截然不同的策略：
+
+1. 更新前先过 **`hw-check` 门控**（仅当 `CPU < 50%`、`内存 < 90%`、`网络占用 < 700 KB/s` 时才允许后台执行）；
+2. 将全部系统变更写入**另一个未挂载运行的闲置 `ostree` 部署槽位**，当前运行中的 `composefs` 只读 `/usr` **1 个字节都不会被改写**；
+3. 挂机期间 100% 免疫库撕裂，仅在你自己选定某天主动重启的 1 分钟内切入新版本。
+
+#### 2. Bazzite 一分钟开启“LTS 静态冻结模式”（无需重装获得 LTS 确定性）
+
+如果你只想保住 Bazzite 的零撕裂底座与 `dmemcg`，却厌烦每两周被推送一次底层镜像变更，只需两步：
+
+```bash
+# 1. 将当前已验证稳定的一切状态（系统 + 驱动 + 内核）永久钉死，免疫垃圾回收清理
+sudo ostree admin pin booted
+```
+
+然后修改 `/etc/uupd/config.json`，冻结底层系统镜像拉取，仅放行日常 Flatpak 与 Homebrew 应用层更新：
+
+```json
+{
+    "modules": {
+        "distrobox": {
+            "disable": true
+        },
+        "system": {
+            "disable": true
+        }
+    }
+}
+```
+
+此后每挂机一两个月，挑自己方便的时间手工执行一次 `ujust update`（或利用 `bazzite-rollback-helper` 指定标签）完成可控升级即可。
+
+#### 3. Canonical Livepatch 真实能力边界核实
+
+切勿神化 Ubuntu Pro 免费个人版附带的 **Canonical Livepatch**：
+
+- **它能做什么**：在不断电重启的情况下，仅针对**不修改内核内部结构体内存布局**的 High/Critical 安全漏洞（CVE）打二进制函数跳板热补丁。
+- **它不能做什么**：**不包含**普通内核 Bug 修复、驱动更新、AMD S3/S0ix 休眠唤醒故障修复（如 `#2147396`）或内存/AI 调度性能回归修复（如 `#2158267`）；并且一旦加载了未按 Ubuntu 密钥签名的第三方 DKMS 内核模块（如 `openrazer`），Livepatch 会被 `taint` 标记拒绝生效甚至出现兼容冲突。因此普通核心功能升级仍需人工挑时间重启。
+
+#### 4. 长挂机 Swap 黄金配置与防内存碎片调优（5800X3D + 32GB RAM + Optane 32GB）
+
+- **绝对禁止 `zram0` 与物理 Optane Swap 共存**：经核实内核 `mm/vmscan.c` 逻辑，`zram0` 在内核眼中是一块独立的高优先级块设备，内存紧张换出时页面进入 `zram0` 后**无法自动向下下刷写到低优先级的 Optane 分区**——长挂机两三周后会出现冷 AI 进程死占压缩内存、而 Optane 使用量却为 `0 B` 的“LRU 倒置”。
+- **唯一正确的双层 Swap 架构（`zswap` + Optane 物理 Swap）**：
+  - 彻底屏蔽 `zram0`（0 字节 `/etc/systemd/zram-generator.conf`）；
+  - 内核参数启用 **`zswap`**：`zswap.enabled=1 zswap.compressor=zstd zswap.max_pool_percent=25 zswap.shrinker_enabled=1`；
+  - 挂载 Intel Optane 32GB 分区作为统一物理后端 Swap（`pri=60`）。
+  - 这样热页面先在内存压缩池高速缓冲，真正长挂机闲置的冷页面经 `zswap shrinker` 自动淘汰写入 Optane 3D XPoint 颗粒，彻底解放宝贵的 32GB 物理内存。
+- **长期运行内存防碎片参数**：在 `/etc/sysctl.d/` 保持 `vm.compaction_proactiveness = 20`，防止运行数周后大页（2MB THP）碎片化导致游戏卡顿或 AI 模型分配内存缓慢。
+
+#### 5. 留守 Bazzite KDE 的零重装止痛清单
+
+1. **输入法迁回宿主层**：解决 Flatpak `Fcitx5` 与浏览器/AI 客户端候选框断联：
+
+   ```bash
+   sudo rpm-ostree install --apply-live fcitx5 fcitx5-chinese-addons fcitx5-rime kcm-fcitx5
+   ```
+
+2. **高 IOPS AI / 知识库目录迁移至 NVMe Btrfs**：将向量索引、SQLite（如 `deja`、OSB、Syncthing 索引）放到 `nvme0n1p3` PCIe 4.0 NVMe 盘以消除 `sda` SATA SSD 的长尾延迟，并对重要目录启用 `snapper` 只读快照。
+3. **后台用户态守护进程保活**：执行 `loginctl enable-linger l7943416`，确保无图形交互或退出重登会话期间，你的 `hermes-gateway.service`、`cliproxyapi.service` 等后台 systemd user 服务永不被杀。
+
+---
+
+### 2.3 Btrfs 子卷拓扑与快照回滚三大致命深坑
+
+无论使用 Kubuntu、Fedora 还是单独挂载 Btrfs 数据盘，涉及系统级快照回滚必须避开以下三个经仓库实测的深坑：
+
+1. **坑一：独立 `ext4` 的 `/boot` 分区引发“内核—模块断层”**
+   - 若将 `/boot` 单独划成 `ext4` 分区，快照回滚根分区 `/` 后，`/boot/vmlinuz` 还是新版本内核，而 `/usr/lib/modules/` 已经回退成旧版本驱动树，重启即失去网卡/显卡/键鼠甚至卡在 initramfs。**系统级 Btrfs 回滚必须保证 `/boot` 留在根 Btrfs 子卷之内。**
+2. **坑二：`/etc/fstab` 写死 `subvol=/@` 制造“假回滚”**
+   - 若 `/etc/fstab` 中对 `/` 硬编码了 `subvol=/@`，即便引导器启动了 `@snapshots/123/snapshot` 快照，系统完成挂载后会重新把原来的老破 `@` 覆盖挂载上去，导致回滚无效。应始终遵循基于 `default-subvolume` 切换的设计（`snapper rollback` 标准模型）。
+3. **坑三：切勿在 Ubuntu / Fedora 上整个拆出 `@var`（必毁包数据库）**
+   - Debian/Ubuntu 的包状态数据库在 `/var/lib/dpkg`，RPM 发行版的在 `/var/lib/rpm`（部分迁移至 `/usr/lib/sysimage/rpm`）。**如果把整个 `/var` 拆成不随 `/` 回滚的独立子卷，一旦做系统回滚，`dpkg`/APT 记录的“已安装软件状态”与 `/usr` 里的真实文件将彻底错乱！**
+   - 正确做法是**仅将高吞吐/无需回滚的子目录单独划子卷**：`@var_log`、`@var_cache`、`@var_tmp`、`@var_lib_containers`、`@var_lib_flatpak`。
+   - **Bazzite 特例**：系统盘 `/` 由 `ostree` + `composefs` 接管回滚，**绝对禁止**在 Bazzite 系统根分区部署 `snapper`；仅对 `nvme0n1p3`（游戏与个人数据 Btrfs 分区）使用 `snapper`。
+
+---
+
+### 2.4 `dmemcg` 显存硬件级隔离机制与 Ubuntu / Kubuntu 26.04 源码级移植实战
+
+#### 1. 内核真相（已对照 Canonical `resolute` `7.0.14` 源码 tree 100% 核实）
+
+- **Ubuntu 26.04 官方 `7.0-generic` 内核原生满血开启**：`debian.master/config/annotations` 第 7 行已设定 `CONFIG_CGROUP_DMEM = y`。
+- `drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c` 调用 `drmm_cgroup_register_region(adev_to_drm(adev), "vram", adev->gmc.real_vram_size)`，开机即生成 `/sys/fs/cgroup/dmem.capacity`。
+- `drivers/gpu/drm/ttm/ttm_bo.c` 内置两趟 LRU 驱逐函数 `ttm_bo_evict_cb()`：当显存吃紧时，第一趟（`try_low = false`）**严格跳过受 `dmem.low` 保护的进程（前台游戏），率先将 `dmem.low = 0` 的后台 AI 服务、浏览器页面显存驱逐至系统内存 GTT**。
+- **两个必须牢记的内核与 systemd 边界**：
+  1. 核查内核 `kernel/cgroup/dmem.c` 源码：**仅暴露 `capacity`、`current`、`min`、`low`、`max` 五个控制文件，压根不存在 `dmem.high`**；
+  2. **上游 `systemd`（截止 `262` 版本）不支持 `Delegate=dmem`**，正因如此 Valve 才不得不开发 `dmemcg-booster` 作为系统服务，通过监听 D-Bus `UnitNew` 信号主动向 `user.slice` / `app.slice` 写入 `+dmem` 委托权限。
+
+#### 2. 方案 A：在 Kubuntu 26.04.1 LTS（KDE Wayland）上 1:1 源码编译 Bazzite 同款保护套件
+
+第一步，安装编译依赖：
+
+```bash
+sudo apt update
+sudo apt install -y git cmake build-essential pkg-config cargo rustc \
+  libdrm-dev libsystemd-dev libdbus-1-dev extra-cmake-modules \
+  qt6-base-dev qt6-declarative-dev libkf6windowsystem-dev \
+  libkf6config-dev libkf6dbusaddons-dev libkf6coreaddons-dev \
+  libkf6service-dev libkf6kio-dev libkf6itemmodels-dev \
+  libkf6notifications-dev plasma-workspace-dev
+```
+
+第二步，编译安装并启动 `dmemcg-booster`（`0.1.3`，也可直接使用 GitHub C 语言同构实现 `DistrictD64/dmemcg-booster` 或复制 Bazzite 宿主二进制）：
+
+```bash
+mkdir -p ~/build-dmemcg && cd ~/build-dmemcg
+git clone --branch 0.1.3 https://gitlab.steamos.cloud/holo/dmemcg-booster.git
+cd dmemcg-booster
+cargo build --frozen --release
+
+sudo install -Dm755 target/release/dmemcg-booster /usr/bin/dmemcg-booster
+sudo install -Dm644 dmemcg-booster-system.service /usr/lib/systemd/system/dmemcg-booster-system.service
+sudo install -Dm644 dmemcg-booster-user.service /usr/lib/systemd/user/dmemcg-booster-user.service
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now dmemcg-booster-system.service
+sudo systemctl --user --global enable dmemcg-booster-user.service
+systemctl --user start dmemcg-booster-user.service
+```
+
+第三步，编译安装 `pixelcluster/kcgroups` 与 `plasma-foreground-booster-dmemcg`：
+
+> [!CAUTION]
+> **必须保留 `-DCMAKE_INSTALL_PREFIX=/usr`**：经核实本机 `/etc/xdg/autostart/org.kde.foreground-booster.desktop` 第 25–28 行，KWin Wayland 校验特权接口 `X-KDE-Wayland-Interfaces=org_kde_plasma_window_management` 时硬编码了 `Exec=/usr/bin/foreground_booster`！如果私改安装前缀为 `/usr/local`，KWin 将直接拒绝授予焦点探测权限！
+
+> [!WARNING]
+> **【2026-11-15 源码与上游分支勘误】**：
+>
+> 1. 上游 `pixelcluster/kcgroups` 已于 `2026-11-06` 重命名分支（下方命令已更正为最新有效分支 **`dmemcg`** 与 **`dmemcg-foreground-booster`**）；
+> 2. Ubuntu / Kubuntu `26.04.1 LTS` 默认的 **`Linux 7.0` 内核尚缺 `Linux 7.3` 主线的 6 个 TTM 主动驱逐补丁**（`bbc744c062f8` / `3d33e9c726d6` 等），在 `2027.02` `26.04.2` HWE 升级到 `Linux 7.3` 之前，建议优先直接用 **`dmem.max`** 硬上限限制后台 AI 显存占用（详细三层核查与过渡方案见终篇：[[2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]]）。
+
+```bash
+cd ~/build-dmemcg
+git clone --branch dmemcg https://github.com/pixelcluster/kcgroups.git kcgroups
+git clone --branch dmemcg-foreground-booster https://github.com/pixelcluster/kcgroups.git plasma-foreground-booster
+
+# 1. 编译安装 kcgroups（必须开启 -DBUILD_WITH_QT6=ON）
+cmake -B kcgroups-build -S kcgroups \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DBUILD_WITH_QT6=ON
+cmake --build kcgroups-build -j$(nproc)
+sudo cmake --install kcgroups-build
+sudo ldconfig
+
+# 2. 编译安装 plasma-foreground-booster
+cmake -B booster-build -S plasma-foreground-booster \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DBUILD_TESTING=OFF
+cmake --build booster-build -j$(nproc)
+sudo cmake --install booster-build
+
+# 3. 启动服务
+systemctl --user daemon-reload
+systemctl --user enable --now plasma-foreground-booster.service
+```
+
+#### 3. 方案 B：在 Ubuntu Desktop 26.04.1 LTS（GNOME 50）下的官方/无依赖可用方案
+
+GNOME Mutter 缺乏 KDE 的焦点窗口广播协议。先完成上面第二步启动 `dmemcg-booster`，之后根据 **Nobara 官方 Wiki（`wiki.nobaraproject.org/graphics/amd/dmemcg-booster`）** 与内核 `dmem` 规范，采取以下两种方式之一：
+
+1. **Nobara 官方指定路线**：游戏通过 `gamescope` 合成器启动；
+2. **原生 Steam 零嵌套单游戏保护包装脚本（`/usr/local/bin/vram-protect`）**：
+   由于内核 `dmem` 驱动禁止单次 `write()` 写入多行（`dmemcg-booster 0.1.3` 提交说明已证实），必须使用 `while read` **逐行写入 `dmem.low`**：
+
+   ```bash
+   #!/usr/bin/env bash
+   exec systemd-run --user --scope --slice=app.slice sh -c '
+     CG="/sys/fs/cgroup$(awk -F: "\$1==\"0\"{print \$3}" /proc/$$/cgroup)"
+     while IFS= read -r line; do
+       [ -n "$line" ] && printf "%s\n" "$line" > "$CG/dmem.low"
+     done < /sys/fs/cgroup/dmem.capacity
+     exec "$@"
+   ' -- "$@"
+   ```
+
+   执行 `sudo chmod +x /usr/local/bin/vram-protect` 后，在需要保护的 Steam 游戏启动项填入 `vram-protect %command%`，即可令该游戏在运行期间独享满额 `dmem.low` 防驱逐保护，退出游戏自动回收 `.scope`。
+
+---
+
+## 第三篇：Linux 实战防毒、免费杀软、类 Comodo HIPS 架构、防 Windows 病毒与 Ubuntu 26.04 五层加固
+
+### 3.1 真实威胁模型与发行版自带防线评估
+
+对于日常挂机 AI 开发 + 玩 Steam 与少量第三方单机游戏的本机，真正可能中招的 3 个现实风险入口是：
+
+1. **伪装成游戏修改器、民间汉化 `.exe` 或 `.dll` 插件的恶意载荷**：在 Wine/Proton 下同样可直接执行文件勒索加密与凭证窃取；
+2. **AI / Node / Python 开发供应链投毒**：`npm`、`PyPI` 安装脚本或恶意 MCP 插件窃取 `~/.ssh`、环境变量密钥与浏览器 Cookie；
+3. **社工诱导执行提权命令**：拿到桌面用户密码并在 `~/.config/systemd/user/` 或 `/etc/cron*` 落地持久化。
+
+**发行版先天防毒底座对比**：
+
+- **Bazzite（当前公认最优原生防毒桌面架构之一）**：`composefs` 只读根分区物理杜绝恶意软件篡改 `/usr` 系统核心二进制；`SELinux Enforcing` 限制守护进程越权；浏览器（Chrome/Firefox）与非官方 Windows 容器（`Bottles`）全部位于 Flatpak 沙盒内。
+  - *额外加固提示*：Bazzite 为了游戏修改器兼容性默认放开了 `kernel.yama.ptrace_scope = 0`。如果平时不用 `Cheat Engine`/CEServer 内存扫描，建议在 `/etc/sysctl.d/99-security.conf` 设回 `kernel.yama.ptrace_scope = 1`，防止同用户普通进程直接读取其他进程内存中的明文密钥。
+- **Ubuntu 26.04.1 LTS**：先天手握两条硬核内核锁（`kernel.apparmor_restrict_unprivileged_userns = 1` + `kernel.yama.ptrace_scope = 1`）以及官方源完备的 `OpenSnitch` 与 `AppArmor 4.0`。但注意 **Ubuntu Security Center 的交互式权限弹窗（`prompting-client`）目前仅保护 Snap 应用**，对原生 `.deb` 进程、脚本或传统 Wine 默认不弹窗。
+
+---
+
+### 3.2 2026 年 Linux 免费杀毒软件全面摸底
+
+经查各大安全厂商官网：**面向个人用户的、提供 7×24h 常驻实时查杀（On-Access）的免费商业杀毒软件当前为 0**：
+
+- `Sophos Antivirus for Linux` 免费版已彻底退役；
+- 2026 年 10 月进入公开预览的 `Microsoft Defender for Endpoint` Linux 桌面保护界面仅限商业订阅（Defender Plan 2 / M365 E5/E7）；
+- `Bitdefender GravityZone`、`ESET`、`Malwarebytes` 均只卖企业授权。
+
+**2026 年个人桌面真正免费且强悍的 4 个替代工具**：
+
+| 工具名称 | 引擎与定位 | 核心优势与适用场景 | 避坑限制说明 |
+| :--- | :--- | :--- | :--- |
+| **1. Kaspersky `KVRT for Linux` (`kvrt.run`)** | 卡巴斯基免费商业引擎按需绿色单文件扫描器 | 查杀 Windows 恶意软件（木马/修改器/捆绑包）的实战检出率顶级；平时 0 内存占用 | **无常驻守护进程与内置自更新**，每隔几周或大扫前直接重新下载最新 `kvrt.run` 即可带最新病毒库 |
+| **2. `Elastic Defend` Basic / `Wazuh`** | 免费开源实时 EDR / 行为防线 | 真正的免费内核级实时拦截与行为防病毒 | **架构太重**：需要后端部署吃掉 4~8 GB 内存的 `Elasticsearch + Kibana + Fleet Server`，适合服务器集群，**不建议个人桌面硬塞** |
+| **3. `ClamAV` + `Kapitano` (GTK4 Flatpak) / `ClamUI` + `fangfrisch 1.9.2`** | 开源签名杀软 + 第三方增强病毒库 | 配合 Ubuntu 源 `fangfrisch` 可拉取 `Sanesecurity`、`URLhaus` 社区热库，按需右击扫描下载目录 | **不要在游戏或 AI 编译机上开启 `clamonacc` 实时常驻监控**，极易在磁盘高频小文件读写时拖慢 I/O 并大量吃光内存 |
+| **4. `OpenSnitch`** | 开源内核级 **eBPF 出站交互式防火墙** | 任何本地未知程序、`npm` 脚本或 Wine 木马首次尝试外联 IP/域名时立即弹框拦截 | Ubuntu 26.04 必须**手动补装 `opensnitch-ebpf-modules`**；Bazzite 不可变系统上不建议 `rpm-ostree` 叠装（防内核升级后触发打包断层） |
+
+---
+
+### 3.3 当年 Windows 上的 Comodo HIPS 四大能力在 Linux 下的精准平替
+
+| Comodo 核心能力 | Linux 下最精准的真实替代方案 | 实操评价与避坑提醒 |
+| :--- | :--- | :--- |
+| **1. 防火墙（新程序首次联网弹窗）** | **`OpenSnitch`**（配合 **`UFW`** / **`firewalld`** 负责入站兜底） | 体验与 Comodo 出站规则弹窗 **95% 相似**（支持按二进制路径、哈希、目的域名/端口放行或仅本次阻断） |
+| **2. Defense+（敏感文件读写/外设授权弹窗）** | • **Flatpak `XDG Desktop Portal`**（`Flatseal` 配合精细控权）<br>• **Ubuntu Security Center (`prompting-client` + AppArmor 4.0)** | Flatpak Portal 机制通用且成熟；Ubuntu 自带 Security Center 当前仅管 Snap，不管 `.deb` |
+| **3. Auto-Containment（自动沙盒跑不可信软件）** | **`Bubblewrap (`bwrap`)` / `Flatpak` / `Bottles`** | 无特权 User Namespace 白名单强隔离。<br>**千万别用 `Firejail`！** ArchWiki 已明确预警：`Firejail` 主程序带 **`setuid root`** 提权风险，且依赖宽泛黑名单机制，安全隔离可靠度远不如基于内核白名单的 `bwrap` |
+| **4. Anti-Executable / HIPS 内核主动防御** | • **`fapolicyd`**（`FANOTIFY_OPEN_EXEC_PERM`，阻止未经信任的临时目录二进制执行）<br>• **`KubeArmor` / `Tetragon`**（BPF-LSM / AppArmor 实时拦截策略）<br>• **`roddhjav/apparmor.d`**（1500+ 桌面级全量规则库，**已支持 Ubuntu 26.04**） | `roddhjav/apparmor.d` 官方**红字提醒**：必须先在 `complain` 仅日志模式运行排错观察一周确认不误杀日常 AI 与开发链后，才能切 `enforce` 强制执行，非省心路线勿贸然开启 |
+
+---
+
+### 3.4 100% 防住 Windows 病毒跨 Wine/Proton 感染宿主机的四步铁桶阵
+
+#### 必须破除的两个致命误区
+
+> [!CAUTION]
+> **致命误区 1：“原生 Steam 运行的 Windows 程序只困在游戏目录里”**
+> 经直接核查本机原生 Steam Proton（`pressure-vessel`）容器映射：**它默认挂载了 `Z: -> /`（整个根目录）、`X: -> ~`（完整真实家目录）、`V: -> /run/media`（所有游戏与外置硬盘）！** 它只做运行库兼容，**零家目录安全隔离**！绝对禁止用原生 Steam“添加非 Steam 游戏”来跑来路不明的第三方整合包、民间汉化 `.exe` 或野路子修改器。
+>
+> **致命误区 2：“在 `winecfg` 里把 `Z:` 盘删了就安全了”**
+> Wine 官方明文声明 **Wine 不是安全沙盒**——它只是一个普通用户态进程。现代 Windows 恶意程序完全可以绕过 Wine 盘符接口，直接在 x86_64 指令集里发起原生 Linux **`syscall`** 去遍历读取 `~/.ssh` 或加密整个家目录！唯有套在 Wine 外层的 **Linux 内核容器（`Bubblewrap` / `Flatpak`）**才能锁死系统调用和文件系统视野。
+
+补充核查：本机 [binfmt_misc](file:///proc/sys/fs/binfmt_misc) **未注册 Windows PE（`MZ`）自动解释器**，哪怕误触双击 `.exe` 内核也不会自动调用 Wine（若切换 Ubuntu 务必注意**切勿安装 `wine-binfmt` 包**）。此外本机 Flatpak `Bottles`（`com.usebottles.bottles`）默认即**无 `home` 与 `host` 权限**，从底盘隔绝了 SSH 密钥和独立沙盒中的浏览器 Cookie。
+
+#### 四步铁桶防线落地步骤
+
+1. **严格“正野分流”**：
+   - 正版游戏走原生 Steam；打少量 Unity/RimWorld/老游戏单 `.dll` 插件前先丢进浏览器网页版 `VirusTotal` 扫描（70+ 商业引擎 5 秒过检）。
+   - 一切野生单机整合包、非官方汉化安装器、来源可疑的修改器**只准扔进 Flatpak 版 `Bottles`** 运行。
+2. **用 `Flatseal` 锁定 `Bottles` 最后两道闸门**：
+   - 在游戏盘专门划出单一隔离区（如 `/run/media/l7943416/game/SandboxGames`），在 `Flatseal` -> `Bottles` -> `Filesystem` -> `Other files` **仅授权这一个孤立子目录**（切忌开放整个 `game` 盘或 `home`）；
+   - **直接在 `Flatseal` 顶部关闭 `Network`（网络）开关**，物理阻断离线单机壳里的木马向外部服务器发包窃密。
+3. **超大离线打包先用 `KVRT` 过一遍**：数十 GB 传不上 `VirusTotal` 的安装包，直接拖给免费的 `kvrt.run` 单文件扫毒后再进 `Bottles`。
+4. **Btrfs 只读快照防勒索终极兜底**：游戏盘 `/run/media/l7943416/game`（Btrfs）上的个人存档与重要数据配置定时 **Read-only 快照（`btrfs subvolume snapshot -r` / `snapper` / `btrbk`）**，普通权限勒索软件绝对无法改写内核级只读快照。
+
+---
+
+### 3.5 Flatpak 游戏性能真相与最优混合部署架构（`flatpak/flatpak#4187`）
+
+网上“Flatpak 游戏性能差”的说法**半对半错**，真相藏在 **GPU 直通机制 vs `seccomp` BPF 系统调用过滤**：
+
+1. **为什么 2K 分辨率单机下，GPU 帧率几乎 0 损耗（差 0%~1%）？**
+   Flatpak 对硬件加速（DRM/DRI3/Vulkan `RADV`）是**直接透明直通给物理 RX 9060 XT 的**。本机 Flatpak 运行时内置 `Mesa 26.2.5`，与宿主机 `26.2.6` 基本处于同一代，在《觅长生》或 2K 单机重负载下显卡瓶颈段完全不掉帧。
+2. **那 `2% ~ 8%` 的性能损耗真实发生在哪里？**
+   源自 Flatpak 为封锁逃逸必须强制挂载的 **Linux `seccomp` 系统调用黑名单过滤器**——每次用户态向内核发起 `syscall`，CPU 都要走一遍 eBPF 过滤；外加若使用 Flatpak 版 Steam，会叠出 **`Flatpak bwrap` + `Valve pressure-vessel` 的双层容器嵌套**。在以下三种极端 CPU `syscall` 爆炸场景会体现出差距：
+   - 1080p 300+ FPS 超高频竞技网游；
+   - Switch / PS3 模拟器密集内存重映射（未完全走 JIT 绕过内核时）；
+   - 未启用 `ntsync`、高频多线程同步的 P 社游戏极后期运算。
+3. **本机最优混合兵法（Bazzite 已默认帮你排好）**：
+   - **原生 `Steam` + `Lutris`**：0 `seccomp` 损耗、原生 `dmemcg` 显存守护、`Limo` 硬链接 Mod 零阻拦、正版满血帧率；
+   - **Flatpak `Bottles` + `Heroic`**：专治非授信第三方整合包、小黄油与野路子修改器——即便真遭遇极少见吃满 CPU 的野生单机，Ubuntu/Bazzite 宿主下还可直接用 **原生 `/usr/bin/bwrap --unshare-net`（不带 `seccomp` 过滤器，0 性能损失且彻底隔绝网络和真实 `/home`）** 替代跑它。
+
+---
+
+### 3.6 Ubuntu 26.04.1 LTS (`resolute`) 五层实战安全加固完整手册
+
+> [!NOTE]
+> 以下包名、版本号及路径已于 `2026-11-13` 针对 Ubuntu `26.04 (resolute)` 官方源（Salsa / Launchpad）100% 核实，切勿套用过时网络教程。
+
+#### 第一层：守住 Ubuntu 26.04 自带三把内核锁，并用 6 行白名单放行合法 AI 软件
+
+Google 安全团队统计显示 **44% 的 Linux 内核提权漏洞利用链依赖非特权 `userns`**。Ubuntu 默认强制开启 `kernel.apparmor_restrict_unprivileged_userns = 1`、`kernel.yama.ptrace_scope = 1`、`fs.suid_dumpable = 0`。
+
+面对 `Antigravity`、Electron AI 客户端或 AppImage 启动报错，**严禁把系统全局锁改回 `0`**！按 Canonical 官方《Restricted unprivileged user namespaces》规范写一个 6 行专属放行规则：
+
+```text
+# /etc/apparmor.d/antigravity（AppImage 挂载路径通常在 /tmp/.mount_*/**，按实测路径填写）
+abi <abi/4.0>,
+include <tunables/global>
+/你的实际路径/antigravity flags=(default_allow) {
+  userns,
+}
+```
+
+载入规则：`sudo apparmor_parser -r /etc/apparmor.d/antigravity`。合法 AI 客户端丝滑运行，任何未知恶意程序依然无法开启 `userns` 提权。
+
+#### 第二层：开启 UFW 入站封锁 + 满血 eBPF 版 `OpenSnitch`（缺包必漏抓！）
+
+```bash
+# 1. 入站默认全拒
+sudo ufw enable
+
+# 2. 安装 OpenSnitch 守护进程 + GUI + 最关键的内核 eBPF 探针包（Suggests 包默认不装！）
+sudo apt install opensnitch python3-opensnitch-ui opensnitch-ebpf-modules
+```
+
+装完务必打开 OpenSnitch 设置确认 **`Process monitor method = ebpf`**——不装第三个包则会退化为 `/proc` 轮询，导致仅存活几十毫秒外传密钥的恶意 `curl` 子进程直接逃逸监控。
+
+#### 第三层：非授信 Windows 游戏隔离双选（Flatpak `Bottles` 或 0 `seccomp` 损耗原生 `bwrap`）
+
+- **主力懒人路线**：使用 Ubuntu 源自带的 `flatpak 1.16.6-1` + `gnome-software-plugin-flatpak` 安装 Flathub 版 `Bottles`，在 `Flatseal` 关闭网络并限死孤立游戏目录；
+- **零性能损耗极端路线**：依赖 Ubuntu `main` 仓库预置的 `bubblewrap 0.11.1-1ubuntu0.3` 及官方内置策略 `/etc/apparmor.d/bwrap-userns-restrict`（允许普通用户无 `seccomp` 损耗建立 `unpriv_bwrap` 隔离沙盒），直接调用 `bwrap --unshare-net` 挂载空目录伪装家目录启动极限吃 CPU 的野生单机——同屏保留主用户 Wayland 声音与手柄通道，完美避开跨 UID 踩坑。
+
+#### 第四层：AI Agent 与开发环境密钥防护
+
+- 日常工作账号**严禁**配置 `NOPASSWD: ALL` 免密 `sudo`；
+- `hermes-gateway`、`cliproxyapi`、Podman 容器端口严格绑定在 `127.0.0.1`，绝不暴露 `0.0.0.0` 到局域网；
+- API Key、Token 放入 `.env` 或独立安全管理器，避免全部硬编码塞进全局可读的 `~/.bashrc`。
+
+#### 第五层：分区架构避坑 + 数据盘 Btrfs 只读快照防勒索
+
+- **Ubuntu 系统盘 `/` 直接选官方默认 `Ext4`**：彻底规避 Subiquity Btrfs 安装器至今未建 `@`/`@home` 子卷的 Bug `#1881932`，以及 `26.04` 源中既无 `timeshift` 也无 `grub-btrfs` 的维护断层（可用 APT 3.2 新增的 `apt history-rollback` 处理常规包升级失误）；
+- **个人重要资料、Obsidian 知识库与 `/run/media/l7943416/game` 游戏盘继续保留 Btrfs**，安装 Ubuntu `resolute` 官方源自带的 **`snapper`（`0.10.6`）** 或 **`btrbk`（`0.32.6`）** 打定期只读快照，实现物理免疫普通用户态勒索加密。
+
+---
+
+## 第四篇：一手资料核查勘误表（八大推理误区纠偏）与全局记忆固化索引
+
+### 4.1 全程交叉核实抓出的八大经验类比误区（永久避坑指南）
+
+| # | 常见网络误传 / 经验推测 | 经源码与上游仓库核实后的一手真相 |
+| :--- | :--- | :--- |
+| **1** | 可以通过写入 `dmem.high` 来限制后台 AI 的显存上限 | **假**！核查内核 `kernel/cgroup/dmem.c` 源码：`dmem` cgroup 只有 `capacity`、`current`、`min`、`low`、`max` 五个文件，**根本没有 `dmem.high`**；游戏保护机制靠的是给游戏设 `dmem.low` 并依赖 TTM 双趟 LRU 驱逐其余进程 |
+| **2** | 可以在 `systemd` 的 `.slice`/`.service` 中直接配 `Delegate=dmem` | **假**！核查上游 `systemd` 至 `262` 版本，**仍未实现 `Delegate=dmem`**；必须靠独立特权服务 `dmemcg-booster` 监听 D-Bus 信号人工往 `cgroup.subtree_control` 写 `+dmem` |
+| **3** | Ubuntu 官方源可直接 `apt install uresourced` 获得类似资源倾斜 | **假**！核查 Ubuntu `resolute` 官方源：无此包，它是 Fedora/Universal Blue 生态专属组件 |
+| **4** | Ubuntu 带有 `grub-boot-success`，连崩几次会自动回滚系统快照 | **假**！该机制仅在正常进入桌面后重置 `recordfail=0` 以隐藏 GRUB 菜单，**没有任何自动回滚或切快照功能** |
+| **5** | GNOME 50/51 已支持完整的 `GsmSessionSave` 会话恢复，挂机重启不丢工作窗口 | **假**！GNOME 上游已移除基于旧 X11 SM 的会话保存逻辑，而新的 Wayland `xdg-session-management` 协议尚未合并可用 |
+| **6** | Ubuntu 下 `apt install opensnitch python3-opensnitch-ui` 即完事 | **假**！核查 Launchpad/Salsa `debian/control`：内核 eBPF 探针被拆在 **`opensnitch-ebpf-modules`（`1.6.9-3ubuntu1`）** 且仅列为 `Suggests`（APT 默认不装），漏装即默默退化为会漏抓短命进程的 `/proc` 轮询 |
+| **7** | Ubuntu 26.04 安装选 Btrfs + 装 `timeshift` + `grub-btrfs` 就能像 Fedora/Arch 一样开机选快照 | **假**！Launchpad Bug `#1881932` 证实 Subiquity 安装 Btrfs **仍不建 `@`/`@home` 子卷**，且 `resolute` 官方仓库**既无 `timeshift` 也无 `grub-btrfs`** |
+| **8** | GNOME 50 Wayland 下随便建个副账号 `adduser gamer` 再用 `xhost` 就能同屏隔离跑游戏 | **假**！Pure Wayland 的 `/run/user/1000/wayland-0` 与 PipeWire 严格锁死当前登录用户 UID，跨用户直接启动 GUI 游戏会遭遇黑屏打不开、无声音、手柄失灵；正道是用 `Flatpak Bottles` 或同用户 `bwrap --unshare-net` |
+
+---
+
+### 4.2 本机全系 AI Agent 全局规则与双层记忆固化索引（`2026-11-13` 已生效）
+
+为确保今后全机任意 AI 客户端在技术问答前均强制先查真实一手资料（`ddgs + webclaw` / 上游源码 / 本机实探），严禁先推理猜测，已同步写入并校验以下持久化规则与记忆文件：
+
+- **通用 `AGENTS.md` 族**：[AGENTS.md](file://~/.config/goose/AGENTS.md)（及其软链 `~/AGENTS.md`、`~/.agents/AGENTS.md`、`~/.codex/AGENTS.md`、Flatpak Goose `AGENTS.md`）、[.goosehints](file://~/.config/goose/.goosehints)
+- **Antigravity 全局系统协议**：[GEMINI.md](file://~/.gemini/GEMINI.md)（§6 `MANDATORY DEEP SEARCH & ZERO-SPECULATION PROTOCOL`）
+- **双层持久记忆层**：
+  - Open Second Brain 常驻准则：[standing-rules.md](file://~/.local/share/open-second-brain/vault/Brain/standing-rules.md) 与置顶偏好 [pref-deep-search-before-reasoning.md](file://~/.local/share/open-second-brain/vault/Brain/preferences/pref-deep-search-before-reasoning.md)（`pinned: true`）
+  - Hermes Agent 记忆：[USER.md](file://~/.hermes/memories/USER.md)
+  - `deja-vu` 跨会话决策库：已写入全局长期约束与知识库归档坐标
+
+---
+
+## 关联知识库延伸阅读
+
+- [[Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）]]
+- [[2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]]
+- [[本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案]]
+- [[2026 AMD 游戏 Linux 发行版研究（Bazzite、Fedora KDE、CachyOS、Nobara、PikaOS）]]
+- [[Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）]]
+- [[Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记]]
+- [[Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案]]

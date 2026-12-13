@@ -1,0 +1,998 @@
+created: 20261125002532000
+modified: 20261125002532000
+source-url: AI Agent开发与应用：基于大模型的智能体构建
+tags: obsidian-vault 冷区归档 book ai-agent langchain react-framework booking-system multi-step-reasoning
+title: ch06-booking-agent
+type: text/markdown
+vault-path: book/ai-agent/part2-initial-apps/ch06-booking-agent.md
+vault-zone: book
+
+# 贴身管家：出行订票智能体
+
+## 核心概念
+
+本章通过开发一个**出行订票智能体**,详细讲解如何将**多轮推理、工具调用和上下文记忆**结合起来,为复杂任务提供自动化解决方案。
+
+**核心能力**:
+
+- 查询车票信息
+- 优化出行方案
+- 自动完成购票
+- 多轮交互中保持逻辑一致性
+
+---
+
+## LangChain与ReAct核心思想
+
+### 1. LangChain设计理念
+
+**核心目标**: 将大语言模型与外部工具整合,构建可扩展的智能体框架
+
+#### 四大核心原理
+
+| 核心原理 | 功能描述 |
+| --------- | --------- |
+| **多工具调用** | 动态调用API、数据库查询等工具 |
+| **记忆模块** | 保持上下文信息,实现自然对话 |
+| **Prompt模板化** | 灵活构建提示词,提升推理能力 |
+| **模块化设计** | 自由选择、组合和扩展LLM、工具、模板 |
+
+#### LangChain工具定义示例
+
+**适用场景**: 封装查询火车票功能
+
+```python
+from langchain_core.tools import StructuredTool
+
+def search_train_tickets(departure, destination, date):
+    """
+    查询火车票
+    """
+    # 模拟查询逻辑
+    tickets = [
+        {"train_no": "G123", "time": "08:00", "price": 553},
+        {"train_no": "G125", "time": "09:30", "price": 553}
+    ]
+    return tickets
+
+# 封装为StructuredTool
+search_tool = StructuredTool.from_function(
+    func=search_train_tickets,
+    name="查询火车票",
+    description="根据出发地、目的地和日期查询火车票"
+)
+```
+
+> [!NOTE]
+> 这体现了LangChain的核心设计思想——将外部功能模块化,简化了开发和调用过程。
+
+---
+
+### 2. ReAct框架: Reasoning + Acting
+
+#### 核心目标
+
+赋予智能体**逐步推理与分步执行**的能力,使其在复杂任务中具备思考能力。
+
+#### Think-Act-Observe循环
+
+```
+接收任务 → 推理分析 → 选择工具 → 执行操作 → 观察结果 → 继续推理 → 完成任务
+```
+
+#### ReAct Prompt模板
+
+**适用场景**: 指导智能体思考与行动
+
+```python
+from langchain_core.prompts import PromptTemplate
+
+template = '''
+问题：{input}
+思考：{agent_scratchpad}
+行动：执行 {tool}，输入：{tool_input}
+观察：{observation}
+思考：基于观察结果分析下一步
+最终答案：{final_answer}
+'''
+
+prompt = PromptTemplate.from_template(template)
+```
+
+**关键特性**:
+
+- 每一步都有明确的推理与观察记录
+- 智能体可以动态思考和调整策略
+- 避免盲目执行,确保逻辑连贯
+
+---
+
+### 3. LangChain常用API
+
+| API名称 | 功能描述 | 应用场景 |
+| --------- | --------- | --------- |
+| `PromptTemplate` | 定义提示词格式 | 为LLM提供上下文和任务指令 |
+| `StructuredTool` | 封装函数为工具 | 任务执行中动态调用 |
+| `ConversationTokenBufferMemory` | 提供记忆能力 | 保存上下文,提升对话流畅性 |
+| `PydanticOutputParser` | 解析LLM输出 | 转换为结构化数据格式 |
+
+#### 完整集成示例
+
+```python
+from langchain.memory import ConversationTokenBufferMemory
+from langchain_openai import ChatOpenAI
+from langchain_core.output_parsers import PydanticOutputParser
+from langchain_core.prompts import PromptTemplate
+
+# 初始化记忆模块
+memory = ConversationTokenBufferMemory(
+    llm=ChatOpenAI(model_name="gpt-4-turbo"),
+    max_token_limit=2000
+)
+
+# 初始化LLM
+llm = ChatOpenAI(model_name="gpt-4-turbo", temperature=0)
+
+# 定义输出解析器
+output_parser = PydanticOutputParser(pydantic_object=MyResponse)
+
+# 创建智能体
+class MyAgent:
+    def __init__(self, llm, memory, tools):
+        self.llm = llm
+        self.memory = memory
+        self.tools = tools
+
+    def run(self, task):
+        # 执行任务逻辑
+        prompt_template = PromptTemplate.from_template(template)
+        response = self.llm(prompt_template.format(task=task))
+        return response
+
+# 实例化
+agent = MyAgent(llm, memory, [search_tool])
+result = agent.run("查询明天北京到上海的火车票")
+print(result)
+```
+
+> [!SUCCESS] 集成价值
+> ConversationTokenBufferMemory确保模型可以保存上下文信息,PydanticOutputParser将输出转换为结构化数据,实现了完整的智能体任务执行流程。
+
+---
+
+## 智能体简化订票流程
+
+### 订票流程三大步骤
+
+#### 步骤1: 接收需求与查询车票
+
+**用户输入**:
+
+- 出发地
+- 目的地
+- 日期
+- 时间范围
+
+**智能体推理**:
+
+- 分析参数
+- 确定调用查询工具
+- 从外部系统获取车次信息
+
+**返回数据**:
+
+```json
+{
+  "train_no": "G123",
+  "departure_time": "08:00",
+  "arrival_time": "13:30",
+  "price": 553,
+  "seat_types": ["一等座", "二等座"]
+}
+```
+
+---
+
+#### 步骤2: 筛选最佳方案
+
+**智能体推理能力**:
+
+- 利用LLM对多个候选结果进行排序
+- 选择时间或价格最优的方案
+- 如果结果不符合需求,调整参数再次查询
+
+**交互示例**:
+
+```
+用户: 我想要最早出发的车次
+智能体: [分析查询结果] → 推荐G123(08:00出发)
+```
+
+---
+
+#### 步骤3: 确认购票
+
+**购票流程**:
+
+- 用户确认车次
+- 智能体调用购票工具
+- 完成支付和座位分配
+
+**返回确认信息**:
+
+```json
+{
+  "status": "success",
+  "train_no": "G123",
+  "seat_type": "二等座",
+  "seat_no": "5车06A"
+}
+```
+
+#### 异常处理
+
+> [!IMPORTANT]
+> 如果购票过程中出现异常(票源不足、系统错误),智能体会立即反馈,并尝试重新调整方案或给出替代建议。
+
+---
+
+### 记忆模块的关键作用
+
+**上下文保持**:
+
+- 保存用户查询历史
+- 记录用户偏好
+- 确保多轮交互中的一致性
+
+**优势**:
+
+- 提高响应效率
+- 提升用户体验
+- 避免重复输入信息
+
+---
+
+### 错误处理与超时控制
+
+**必须注意的问题**:
+
+> [!WARNING] 外部系统集成风险
+> 查询和购票过程涉及外部系统,必须设置完善的异常捕获机制,避免系统崩溃。
+
+**超时策略**:
+
+```python
+import time
+
+def query_with_timeout(func, timeout=5):
+    """
+    带超时的工具调用
+    """
+    try:
+        start_time = time.time()
+        result = func()
+        if time.time() - start_time > timeout:
+            return {"error": "请求超时"}
+        return result
+    except Exception as e:
+        return {"error": str(e)}
+```
+
+---
+
+### 订票流程简化总结
+
+| 传统流程 | 智能体流程 |
+| --------- | ----------- |
+| 手动打开12306网站 | 自然语言输入需求 |
+| 依次选择出发地、目的地、日期 | 智能体自动解析参数 |
+| 浏览所有车次,手动对比 | LLM自动推荐最优方案 |
+| 手动选择座位,填写信息 | 智能体自动购票 |
+| 多步骤,耗时5-10分钟 | 自动化,耗时1-2分钟 |
+
+---
+
+## 从0到1开发出行助手
+
+### 1. 搭建开发环境
+
+#### 安装依赖库
+
+```bash
+pip install langchain
+pip install langchain-openai
+pip install uuid
+pip install pydantic
+```
+
+**关键库说明**:
+
+- `langchain`: 智能体框架
+- `langchain-openai`: OpenAI模型集成
+- `uuid`: 生成唯一标识符
+- `pydantic`: 数据模型验证
+
+---
+
+#### 导入核心模块
+
+```python
+import json
+import sys
+from typing import List, Optional, Dict, Any, Tuple, Union
+from uuid import UUID
+
+# LangChain核心模块
+from langchain.memory import ConversationTokenBufferMemory
+from langchain.tools.render import render_text_description
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_core.language_models import BaseChatModel
+from langchain_core.output_parsers import PydanticOutputParser, StrOutputParser
+from langchain_core.outputs import GenerationChunk, ChatGenerationChunk, LLMResult
+from langchain_core.prompts import PromptTemplate
+from langchain_core.tools import StructuredTool
+from langchain_openai import ChatOpenAI
+
+# Pydantic数据模型
+from pydantic import BaseModel, Field, ValidationError
+```
+
+---
+
+### 2. 定义Prompt模板
+
+#### 核心任务Prompt
+
+```python
+template = '''Answer the following questions as best you can. You have access to the following tools:
+
+{tools}
+
+Use the following format:
+
+Question: the input question you must answer
+Thought: you should always think about what to do
+Action: the action to take, should be one of [{tool_names}]
+Action Input: the input to the action
+Observation: the result of the action
+... (this Thought/Action/Action Input/Observation can repeat N times)
+Thought: I now know the final answer
+Final Answer: the final answer to the original input question
+
+Begin!
+
+Question: {input}
+Thought:{agent_scratchpad}'''
+
+prompt = PromptTemplate.from_template(template)
+```
+
+**Prompt占位符说明**:
+
+| 占位符 | 描述 |
+| ------- | ------ |
+| `{tools}` | 智能体可用的工具列表 |
+| `{tool_names}` | 工具名称列表 |
+| `{input}` | 用户输入的问题 |
+| `{agent_scratchpad}` | 智能体推理过程的思考 |
+
+**输出示例**:
+
+```
+input_variables=['agent_scratchpad', 'input', 'tool_names', 'tools']
+template='Answer the following questions as best you can...'
+```
+
+---
+
+### 3. 封装业务工具
+
+#### 查询火车票工具
+
+```python
+from typing import List
+from langchain_core.tools import StructuredTool
+
+def search_train_tickets(departure: str, destination: str, date: str) -> List[Dict]:
+    """
+    查询火车票
+    """
+    # 模拟查询逻辑
+    tickets = [
+        {
+            "train_no": "G123",
+            "departure_time": "08:00",
+            "arrival_time": "13:30",
+            "price": 553,
+            "seat_types": ["一等座", "二等座"]
+        },
+        {
+            "train_no": "G125",
+            "departure_time": "09:30",
+            "arrival_time": "15:00",
+            "price": 553,
+            "seat_types": ["一等座", "二等座"]
+        }
+    ]
+    return tickets
+
+# 封装为StructuredTool
+search_tool = StructuredTool.from_function(
+    func=search_train_tickets,
+    name="查询火车票",
+    description="根据出发地、目的地和日期查询火车票"
+)
+```
+
+---
+
+#### 购票工具
+
+```python
+def book_ticket(train_no: str, seat_type: str) -> Dict:
+    """
+    购买火车票
+    """
+    # 模拟购票逻辑
+    result = {
+        "status": "success",
+        "train_no": train_no,
+        "seat_type": seat_type,
+        "seat_no": "5车06A",
+        "message": "购票成功"
+    }
+    return result
+
+# 封装为StructuredTool
+book_tool = StructuredTool.from_function(
+    func=book_ticket,
+    name="购买火车票",
+    description="购买指定车次和座位类型的火车票"
+)
+```
+
+---
+
+#### 任务完成标记工具
+
+```python
+def task_completed() -> str:
+    """
+    标记任务完成
+    """
+    return "DONE"
+
+# 封装为StructuredTool
+done_tool = StructuredTool.from_function(
+    func=task_completed,
+    name="完成任务",
+    description="当所有任务完成后调用此工具"
+)
+```
+
+> [!TIP] 占位符工具的价值
+> 使用占位符工具明确任务的结束状态,增强了智能体执行流程的可控性。
+
+---
+
+### 4. 智能体核心模块
+
+#### Prompt指令设计
+
+**任务Prompt**:
+
+```python
+prompt_text = """
+你是一个AI火车票助手。你的任务是:
+{task_description}
+
+你可以使用以下工具或指令:
+{tools}
+
+目前已完成的任务:
+{memory}
+
+请根据上述信息,按照以下格式输出你的决策:
+{format_instructions}
+"""
+```
+
+**Prompt各部分功能**:
+
+- **角色设定**: 明确LLM的角色——"AI火车票助手"
+- **任务描述**: `{task_description}`占位符接收用户传入的任务
+- **工具说明**: `{tools}`列出所有可用工具
+- **任务执行记录**: `{memory}`展示历史步骤和上下文
+- **格式说明**: `{format_instructions}`告诉模型如何生成输出
+
+---
+
+#### 最终回复Prompt
+
+```python
+final_prompt = """
+你的任务是:
+{task_description}
+
+以下是你的思考过程和使用工具与外部资源交互的结果：
+{memory}
+
+你已经完成任务。
+现在请根据上述结果简要总结出你的最终答案。
+直接给出答案。不用再解释或分析你的思考过程。
+"""
+```
+
+> [!NOTE]
+> 这个Prompt指引LLM忽略思考和分析的细节,仅给出最终的答案。在实际任务结束时非常重要,能够提供用户需要的简明结果。
+
+---
+
+#### 自定义工具属性模型
+
+```python
+from pydantic import BaseModel, Field
+from typing import Optional, Dict, Any
+
+class Action(BaseModel):
+    """
+    定义工具的结构化属性
+    """
+    name: str = Field(description="工具或指令名称")
+    args: Optional[Dict[str, Any]] = Field(description="工具或指令参数，由参数名称和参数值组成")
+```
+
+---
+
+#### 自定义回调处理器
+
+```python
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_core.outputs import LLMResult
+import sys
+
+class MyPrintHandler(BaseCallbackHandler):
+    """
+    自定义回调处理器,实时打印LLM输出
+    """
+
+    def on_llm_new_token(self, token: str, **kwargs) -> None:
+        """
+        当LLM生成新Token时调用
+        """
+        sys.stdout.write(token)
+        sys.stdout.flush()
+
+    def on_llm_end(self, response: LLMResult, **kwargs) -> None:
+        """
+        当LLM完成任务时调用
+        """
+        print("\n[LLM任务完成]")
+```
+
+> [!SUCCESS] 回调处理器的价值
+> 在调试和任务跟踪时非常有用,可以实时查看LLM的思考过程和输出内容,实现逐字打印的流式输出效果。
+
+---
+
+### 5. 智能体类实现
+
+#### MyAgent类定义
+
+```python
+from typing import List, Tuple, Dict, Any
+from langchain_core.prompts import PromptTemplate
+from langchain_core.output_parsers import PydanticOutputParser, StrOutputParser
+from langchain.memory import ConversationTokenBufferMemory
+from langchain_openai import ChatOpenAI
+from langchain.tools.render import render_text_description
+from pydantic import ValidationError
+import json
+
+class MyAgent:
+    """
+    智能体核心类
+    """
+
+    def __init__(self, llm: BaseChatModel, tools: List[StructuredTool],
+                 prompt: PromptTemplate, final_prompt: str,
+                 output_parser: PydanticOutputParser,
+                 max_thought_steps: int = 10):
+        """
+        初始化智能体
+
+        Args:
+            llm: 大语言模型
+            tools: 工具列表
+            prompt: 任务Prompt模板
+            final_prompt: 最终回复Prompt
+            output_parser: 输出解析器
+            max_thought_steps: 最大思考步数
+        """
+        self.llm = llm
+        self.tools = {tool.name: tool for tool in tools}
+        self.prompt = prompt
+        self.final_prompt = final_prompt
+        self.output_parser = output_parser
+        self.max_thought_steps = max_thought_steps
+
+        # 初始化记忆模块
+        self.memory = ConversationTokenBufferMemory(
+            llm=llm,
+            max_token_limit=2000
+        )
+
+        # 初始化任务链
+        self.agent_chain = (
+            self.prompt | self.llm | StrOutputParser()
+        )
+
+    def run(self, task_description: str) -> str:
+        """
+        执行任务主流程
+        """
+        thought_step_count = 0
+
+        while thought_step_count < self.max_thought_steps:
+            print(f"\n[第{thought_step_count + 1}轮思考]")
+
+            # 执行单步推理
+            action, response = self.__step(task_description)
+
+            # 更新记忆
+            self.__update_memory(response)
+
+            # 检查是否完成
+            if action.name == "完成任务":
+                break
+
+            # 执行工具
+            observation = self.__exec_action(action)
+
+            # 更新记忆
+            self.__update_memory(f"观察: {observation}")
+
+            thought_step_count += 1
+
+        # 生成最终答案
+        final_answer = self.__final_step(task_description)
+        return final_answer
+
+    def __step(self, task_description: str) -> Tuple[Action, str]:
+        """
+        执行单步推理
+        """
+        # 格式化Prompt
+        prompt_input = {
+            "task_description": task_description,
+            "tools": render_text_description(list(self.tools.values())),
+            "tool_names": ", ".join(self.tools.keys()),
+            "memory": self.memory.load_memory_variables({})['history'],
+            "format_instructions": self.output_parser.get_format_instructions()
+        }
+
+        # 调用LLM
+        response = self.agent_chain.invoke(prompt_input)
+
+        # 解析Action
+        try:
+            action = self.output_parser.parse(response)
+        except ValidationError as e:
+            action = Action(name="完成任务", args={})
+
+        return action, response
+
+    def __exec_action(self, action: Action) -> str:
+        """
+        执行工具操作
+        """
+        tool = self.tools.get(action.name)
+        if not tool:
+            return f"错误: 未找到工具 {action.name}"
+
+        try:
+            observation = tool.func(**action.args)
+            return json.dumps(observation, ensure_ascii=False)
+        except Exception as e:
+            return f"工具执行失败: {str(e)}"
+
+    def __update_memory(self, content: str) -> None:
+        """
+        更新记忆
+        """
+        self.memory.save_context(
+            {"input": content},
+            {"output": ""}
+        )
+
+    def __final_step(self, task_description: str) -> str:
+        """
+        生成最终答案
+        """
+        final_prompt_input = {
+            "task_description": task_description,
+            "memory": self.memory.load_memory_variables({})['history']
+        }
+
+        final_chain = (
+            PromptTemplate.from_template(self.final_prompt)
+            | self.llm
+            | StrOutputParser()
+        )
+
+        final_answer = final_chain.invoke(final_prompt_input)
+        return final_answer
+```
+
+---
+
+### 6. 测试智能体
+
+#### 测试代码
+
+```python
+# 初始化LLM
+llm = ChatOpenAI(
+    model_name="gpt-4-turbo",
+    temperature=0,
+    callbacks=[MyPrintHandler()]
+)
+
+# 初始化输出解析器
+output_parser = PydanticOutputParser(pydantic_object=Action)
+
+# 创建智能体
+agent = MyAgent(
+    llm=llm,
+    tools=[search_tool, book_tool, done_tool],
+    prompt=prompt,
+    final_prompt=final_prompt,
+    output_parser=output_parser,
+    max_thought_steps=10
+)
+
+# 执行任务
+task = "查询明天从北京到上海的火车票,并购买最早出发的二等座"
+result = agent.run(task)
+print(f"\n最终答案: {result}")
+```
+
+---
+
+#### 第一轮思考输出
+
+```
+[第1轮思考]
+思考: 用户需要查询明天从北京到上海的火车票
+行动: 查询火车票
+参数: {"departure": "北京", "destination": "上海", "date": "明天"}
+观察: [{"train_no": "G123", "departure_time": "08:00", "price": 553, "seat_types": ["一等座", "二等座"]}]
+```
+
+---
+
+#### 第二轮思考输出
+
+```
+[第2轮思考]
+思考: 根据查询结果,G123是最早出发的车次
+行动: 购买火车票
+参数: {"train_no": "G123", "seat_type": "二等座"}
+观察: {"status": "success", "seat_no": "5车06A"}
+```
+
+---
+
+#### 第三轮思考输出
+
+```
+[第3轮思考]
+思考: 任务已完成
+行动: 完成任务
+
+最终答案: 已成功购买明天08:00从北京到上海的G123次列车二等座,座位号为5车06A。
+```
+
+> [!SUCCESS] 多轮推理的价值
+> Agent根据要求选择了需要使用的Tool,组装请求参数并完成调用,展示了完整的思考→行动→观察循环。
+
+---
+
+## 核心代码完整示例
+
+```python
+"""
+出行订票智能体完整实现
+"""
+
+import json
+import sys
+from typing import List, Optional, Dict, Any, Tuple
+from uuid import UUID
+
+from langchain.memory import ConversationTokenBufferMemory
+from langchain.tools.render import render_text_description
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_core.language_models import BaseChatModel
+from langchain_core.output_parsers import PydanticOutputParser, StrOutputParser
+from langchain_core.outputs import LLMResult
+from langchain_core.prompts import PromptTemplate
+from langchain_core.tools import StructuredTool
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel, Field, ValidationError
+
+# ==================== 工具定义 ====================
+
+def search_train_tickets(departure: str, destination: str, date: str) -> List[Dict]:
+    """查询火车票"""
+    return [
+        {"train_no": "G123", "departure_time": "08:00", "price": 553},
+        {"train_no": "G125", "departure_time": "09:30", "price": 553}
+    ]
+
+def book_ticket(train_no: str, seat_type: str) -> Dict:
+    """购买火车票"""
+    return {
+        "status": "success",
+        "train_no": train_no,
+        "seat_type": seat_type,
+        "seat_no": "5车06A"
+    }
+
+def task_completed() -> str:
+    """任务完成"""
+    return "DONE"
+
+# 封装工具
+search_tool = StructuredTool.from_function(func=search_train_tickets, name="查询火车票")
+book_tool = StructuredTool.from_function(func=book_ticket, name="购买火车票")
+done_tool = StructuredTool.from_function(func=task_completed, name="完成任务")
+
+# ==================== Pydantic模型 ====================
+
+class Action(BaseModel):
+    """工具属性"""
+    name: str = Field(description="工具名称")
+    args: Optional[Dict[str, Any]] = Field(description="工具参数")
+
+# ==================== 回调处理器 ====================
+
+class MyPrintHandler(BaseCallbackHandler):
+    """实时打印LLM输出"""
+
+    def on_llm_new_token(self, token: str, **kwargs) -> None:
+        sys.stdout.write(token)
+        sys.stdout.flush()
+
+# ==================== 智能体类 ====================
+
+class MyAgent:
+    """订票智能体"""
+
+    def __init__(self, llm, tools, prompt, final_prompt, output_parser, max_thought_steps=10):
+        self.llm = llm
+        self.tools = {tool.name: tool for tool in tools}
+        self.prompt = prompt
+        self.final_prompt = final_prompt
+        self.output_parser = output_parser
+        self.max_thought_steps = max_thought_steps
+        self.memory = ConversationTokenBufferMemory(llm=llm, max_token_limit=2000)
+        self.agent_chain = self.prompt | self.llm | StrOutputParser()
+
+    def run(self, task_description: str) -> str:
+        """执行任务"""
+        for step in range(self.max_thought_steps):
+            action, response = self.__step(task_description)
+            self.__update_memory(response)
+
+            if action.name == "完成任务":
+                break
+
+            observation = self.__exec_action(action)
+            self.__update_memory(f"观察: {observation}")
+
+        return self.__final_step(task_description)
+
+    def __step(self, task_description: str) -> Tuple[Action, str]:
+        """单步推理"""
+        response = self.agent_chain.invoke({
+            "task_description": task_description,
+            "tools": render_text_description(list(self.tools.values())),
+            "memory": self.memory.load_memory_variables({})['history']
+        })
+
+        try:
+            action = self.output_parser.parse(response)
+        except:
+            action = Action(name="完成任务", args={})
+
+        return action, response
+
+    def __exec_action(self, action: Action) -> str:
+        """执行工具"""
+        tool = self.tools.get(action.name)
+        if not tool:
+            return f"错误: 未找到工具 {action.name}"
+
+        try:
+            return json.dumps(tool.func(**action.args), ensure_ascii=False)
+        except Exception as e:
+            return f"工具执行失败: {str(e)}"
+
+    def __update_memory(self, content: str) -> None:
+        """更新记忆"""
+        self.memory.save_context({"input": content}, {"output": ""})
+
+    def __final_step(self, task_description: str) -> str:
+        """生成最终答案"""
+        final_chain = PromptTemplate.from_template(self.final_prompt) | self.llm | StrOutputParser()
+        return final_chain.invoke({
+            "task_description": task_description,
+            "memory": self.memory.load_memory_variables({})['history']
+        })
+
+# ==================== 主程序 ====================
+
+if __name__ == "__main__":
+    # Prompt模板
+    template = '''你是AI火车票助手。任务: {task_description}
+    可用工具: {tools}
+    已完成任务: {memory}
+    '''
+
+    final_prompt = '''任务: {task_description}
+    思考过程: {memory}
+    请给出最终答案。'''
+
+    # 初始化
+    llm = ChatOpenAI(model_name="gpt-4-turbo", callbacks=[MyPrintHandler()])
+    prompt = PromptTemplate.from_template(template)
+    output_parser = PydanticOutputParser(pydantic_object=Action)
+
+    # 创建智能体
+    agent = MyAgent(llm, [search_tool, book_tool, done_tool], prompt, final_prompt, output_parser)
+
+    # 执行任务
+    result = agent.run("查询明天从北京到上海的火车票,并购买最早出发的二等座")
+    print(f"\n最终答案: {result}")
+```
+
+---
+
+## 相关知识点
+
+- [[ch03-langchain-basics]] - LangChain任务链与数据流管理
+- [[ch04-llamaindex-basics]] - LlamaIndex知识库构建
+- [[ch07-translation-agent]] - 智能翻译系统开发
+- [[ch08-email-assistant]] - 邮件助理智能体
+
+---
+
+## 本章思考题
+
+1. **PromptTemplate的作用**: 在LangChain框架中,PromptTemplate的作用是什么？请解释如何在智能体开发中使用它,并举一个例子。
+
+2. **记忆模块的作用**: ConversationTokenBufferMemory模块在智能体开发中起到了什么作用？它如何帮助智能体在多轮对话中保持上下文一致性？
+
+3. **工具封装的价值**: 如何使用StructuredTool封装查询火车票和购票的功能？为什么将这些功能封装成独立的工具有助于智能体的设计？
+
+4. **回调处理器实现**: MyPrintHandler类实现了自定义回调处理器。在模型推理过程中,它是如何将大语言模型生成的Token逐步打印出来的？这一功能有什么实际意义？
+
+5. **多轮推理流程**: MyAgent类的run方法实现了多轮推理。请解释这个方法的工作流程,并描述为什么需要设定最大思考步数。
+
+6. **异常处理**: 在执行工具的过程中,代码使用了try-except结构捕获异常。请解释代码中如何处理工具参数错误,并给出一个模拟错误的示例输入。
+
+7. **Prompt填充**: 智能体执行任务时,如何在Prompt模板中填充任务描述(task_description)和工具列表(tools)？请写出一个填充后的示例。
+
+8. **组合链的作用**: `prompt | llm | StrOutputParser()`这一组合链的作用是什么？它如何连接不同模块以完成任务执行？
+
+9. **功能扩展**: 如果要将订票智能体扩展为英语论文润色助手,所采用的工具以及相应的Prompt需要做哪些调整？请简要描述修改思路。
+
+10. **性能优化**: 智能体开发过程中可能遇到执行效率低、陷入死循环等问题。请描述如何通过代码优化(如设置步数限制、提升工具调用效率)来避免这些问题,并给出具体的代码片段作为示例。
+
+11. **上下文一致性**: 如何通过记忆模块确保智能体在多轮对话中保持上下文一致性？请描述其实现思路,并解释如何处理会话中的断点恢复。
+
+12. **错误恢复机制设计**: 设计一个错误恢复机制,确保智能体在工具调用失败时能够:
+    - 记录失败原因: 在记忆模块中存储失败的操作记录和错误日志
+    - 重试机制: 允许工具调用失败后最多重试两次,并在每次失败后提供不同的反馈
+    - 回退策略: 如果多次重试后依然失败,则智能体提供替代建议或返回错误消息,并优雅地结束任务

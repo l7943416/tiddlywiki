@@ -1,0 +1,207 @@
+caption: 本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案
+created: 20261202072544000
+domain: linux-system
+kind: reference
+modified: 20261202072544000
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded linux distro amd 5800x3d rx9060xt rdna4 optane btrfs snapper archlinux opensuse bazzite
+title: 本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 90_Cold_Archive/superseded/本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案.md
+vault-zone: 90_Cold_Archive
+
+# 本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案
+
+> [!IMPORTANT]
+> **规划基准说明**：本方案基于对本机底层硬件总线（PCIe/USB/DMI）、内核传感器（`k10temp`/`zenergy`/`amdgpu`）、块设备字节偏移量（`sda`/`nvme0n1`/`nvme1n1`/`sdb`）以及当前用户态进程栈（Bazzite 44 + 8 套 AI Agent 工具链 + Steam/RimWorld）的**实机探针数据**量身定制。
+
+---
+
+## 一、 实机硬件探针画像与四大隐藏瓶颈诊断
+
+### 1.1 核心硬件与驱动栈实测清单
+
+| 硬件子系统 | 实机探针型号与硬件 ID | 当前运行驱动 / 状态 | 发行版适配关键约束 |
+| :--- | :--- | :--- | :--- |
+| **处理器 (CPU)** | **AMD Ryzen 7 5800X3D** (8C/16T, Zen 3 Vermeer-X, **96 MiB L3 3D V-Cache**) | `amd-pstate-epp` (`performance` / `performance`)、`ryzen_smu`、`zenergy`、`k10temp` | 指令集基线为 **`x86-64-v3`**（无 AVX-512 / `v4`）；96MB 超大三级缓存对 Unity/RimWorld 模拟极度友好，但 3D 堆叠积热敏感 |
+| **显卡 (GPU)** | **Sapphire Radeon RX 9060 XT 16GB** (**Navi 44 / RDNA 4**, PCI ID `1002:7590` rev c0, Subsys `1da2:a493`) | `amdgpu` + **Mesa 26.2.4 (`RADV GFX1200`)** + LLVM 22.1.8；连接 `DP-1` (`2560x1440`) | **硬性门槛**：RDNA 4 (`GFX1200`) 属于最新代际架构，要求 **Kernel $\ge 6.14/7.x$ + Mesa $\ge 26.x$ + 最新 `linux-firmware`**，慢更新发行版会损失光追、FSR4/OptiScaler 与着色器编译性能 |
+| **主板与网卡** | **ASRock B550M Phantom Gaming 4** (BIOS `P2.80` 2023-05-05, Secure Boot 已关闭) + **Realtek RTL8111/8168** (`10ec:8168` rev 15) | 有线千兆 `r8169` 主线驱动（无无线网卡） | 主板 UEFI 对 GRUB/Limine 兼容性良好；`r8169` 在 7.x 内核下稳定，无需额外编译 `r8168` 树外模块 |
+| **外设生态** | • **Razer DeathAdder Essential** (`1532:0098`)<br/>• **8BitDo 手柄** (`2dc8:3208`)<br/>• **ASRock LED Controller** (`26ce:01a2`) | Bazzite 下通过 `rpm-ostree` 叠加 `openrazer-daemon` + Flatpak `Polychromatic`；内核参数含 `bluetooth.disable_ertm=1` | 新系统需在官方源或社区源中原生提供 `openrazer-daemon`、`polychromatic`、`openrgb` 与 `game-devices-udev` |
+| **内存与四级存储** | • **RAM**：32 GiB DDR4 + `zram0` (15.6 GiB, `pri=100`)<br/>• **`nvme1n1`**：**Intel Optane 32GB** (`MEMPEK1W032GA`, 27.3 GiB)<br/>• **`nvme0n1`**：**Predator GM7 1TB** (MAXIO MAP1602 PCIe 4.0 NVMe)<br/>• **`sda`**：**Micron 1100 1TB** (SATA 3.0 SSD)<br/>• **`sdb`**：**Seagate 3TB** (`ST3000VX000`, SATA HDD) | • `nvme1n1p1`：27.2 GiB Swap (`pri=60`，**实测使用量 `0B`**)<br/>• `nvme0n1p3`：953.9 GiB Btrfs (`/run/media/l7943416/game`，剩余 **549 GiB**)<br/>• `sda`：Windows (`sda1~4`) + 旧 Linux (`sda5~6`) + Bazzite (`sda7~9`) | **存储性能倒挂**：当前操作系统与全部 AI Agent 均跑在慢速 SATA SSD (`sda9`) 上，而超低延迟傲腾盘 (`nvme1n1`) 完全闲置，高速 PCIe 4.0 NVMe (`nvme0n1`) 过半空闲 |
+
+---
+
+### 1.2 探针揭示的四大实机瓶颈
+
+1. **瓶颈一：5800X3D 桌面高热降频陷阱（实测轻载 `Tctl` 高达 `79.4°C`）**
+   - **实测现象**：当前系统仅运行 `Antigravity` (`19% CPU`)、`kwin_wayland` (`4.9%`) 与 `openclaw` (`2.2%`)，CPU 传感器 `Tctl` 却高达 **`+79.4°C`**（`Tccd1` **`+72.8°C`**），全核频率维持在 81%（~3.7–4.55 GHz）。
+   - **根因分析**：`amd-pstate-epp` 被设为了 `governor=performance` + `EPP=performance`，阻止了空闲核心进入深层 C6 休眠。由于 5800X3D 的 96MB 3D V-Cache 堆叠在 CCD 上方造成热阻较高，一旦基底温度接近 80°C，运行 RimWorld 等单核敏感游戏时，Precision Boost 2 的单核最高加速频率（4550 MHz）反而会因温度墙提前回落。
+2. **瓶颈二：Intel 傲腾 32GB (`nvme1n1`) 100% 闲置浪费**
+   - **实测现象**：`nvme1n1p1` (27.2 GiB) 被设为 `pri=60` 的二级 Swap，排在 `15.6 GiB` 的 `zram0` (`pri=100`) 之后。在 32GB 物理内存 + 15.6GB ZRAM 的配置下，傲腾盘的 Swap 使用量为 **`0 Bytes`**。
+   - **工程机会**：3D XPoint 介质拥有 NAND 闪存无法企及的 **~10µs 级 4K QD1 随机读写延迟**与超高擦写寿命。将其拆出一半空间用于存放 **RimWorld Mod 配置/Unity 缓存、Mesa 着色器数据库 (`mesa_shader_cache_db`) 以及 AI Agent 的高频 SQLite/向量索引**，能直接消除 SATA SSD 的随机 I/O 卡顿。
+3. **瓶颈三：`Bazzite` 不可变架构与重度 AI Agent 工具链的摩擦**
+   - **实测现象**：为了在 Bazzite 只读根分区上跑通 `Antigravity`、`OpenClaw`、`Hermes`、`Claude Code`、`Codex`、`WorkBuddy`、`uv`、`bun`，当前系统被迫在 `/var/home/linuxbrew/.linuxbrew` 下维护了一整套庞大的 Homebrew 环境，并通过 `rpm-ostree` 叠加 `openrazer-daemon`。
+   - **架构结论**：对于同时重度使用 **8+ 款自更新 AI Agent / MCP 工具** 与 **Linux 底层性能实验（`scx_lavd`、`mimalloc`、`LACT`）** 的用户，基于标准 FHS 目录树 + Btrfs/Snapper 快照的现代可变滚动发行版，能彻底免除 `linuxbrew` 与 `rpm-ostree` 的套娃开销。
+4. **瓶颈四：`sda6` 隐藏的 GPT 自动挂载抢夺隐患 (`/dev/gpt-auto-root`)**
+   - **实测现象**：`udisksctl` 探针显示，未挂载的 `sda6` (394.1 GiB Btrfs) 带有 GPT 分区类型 `4f68bce3-e8cd-4db1-96e7-fbcaf984b709`（Linux x86-64 Root），已被 udev 自动链接为 `/dev/gpt-auto-root`。重装规划时必须明确重写分区标签与 `root=UUID=...` 参数，防止 `systemd-gpt-auto-generator` 误挂载。
+
+---
+
+## 二、 发行版深度选型裁决矩阵（针对 5800X3D + RX 9060 XT + AI Agent）
+
+围绕 **① 游戏与 AI Agent 双核并重、② 复用 `sda5+sda6` 保留 Windows 与现有盘、③ 稳健滚动 + 硬件精准调优** 三大原则，对五大候选发行版在本机硬件上的适配度裁决如下：
+
+```mermaid
+flowchart TD
+    HW["本机核心约束：<br/>1. RX 9060 XT (RDNA 4 / GFX1200) 需 Kernel ≥ 7.x & Mesa ≥ 26.x<br/>2. 5800X3D (Zen 3) 需 scx_lavd / EPP 调优 / x86-64-v3<br/>3. Antigravity / Hermes / OpenClaw / MCP 需标准 FHS 零报错<br/>4. 复用 sda5 (ESP) + sda6 (394G Btrfs) 需原生 Snapper 快照回滚"]
+
+    HW --> C1["🥇 并列首选 A：Arch Linux / EndeavourOS<br/>(官方源 + Snapper + Limine/GRUB)<br/>【Ventoy U盘已有镜像，极速构建双系统】"]
+    HW --> C2["🥇 并列首选 B：openSUSE Tumbleweed<br/>(官方源 + 原生 Snapper + glibc-hwcaps-v3)<br/>【openQA 门禁最稳，官方一键 v3 库加速】"]
+    HW --> C3["🥈 保留副系统：Bazzite 44 (Kinoite)<br/>(继续驻留 sda7~sda9，零改动)<br/>【作为永不滚挂的只读游戏安全舱】"]
+    HW --> C4["⚠️ 按需组件化吸收：CachyOS<br/>【无需换整套系统，在 Arch 下按需挂载内核/v3 源即可】"]
+    HW --> C5["❌ 不建议做主力：NixOS / Kubuntu / Slowroll<br/>【NixOS 困于 AI Agent 动态二进制 stub-ld；<br/>Ubuntu/Slowroll 对 RDNA 4 图形栈追新滞后】"]
+```
+
+### 2.1 五大候选发行版实机适配评分表
+
+| 评估维度 | **Arch / EndeavourOS**<br/>（配合 Snapper + Limine/GRUB） | **openSUSE Tumbleweed**<br/>（配合官方 Snapper + hwcaps） | **CachyOS**<br/>（Arch 性能特化衍生版） | **Bazzite 44**<br/>（当前 `sda7~sda9` 系统） | **NixOS 26.05 / Unstable** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **RX 9060 XT (`GFX1200`) 驱动新鲜度** | ⭐⭐⭐⭐⭐<br/>第一时间跟进 Kernel 7.2+ 与 Mesa 26.2+ | ⭐⭐⭐⭐⭐<br/>紧随上游且经 openQA 自动测试验证 | ⭐⭐⭐⭐⭐<br/>最快跟进 Mesa-git / Proton-CachyOS | ⭐⭐⭐⭐⭐<br/>已实测搭载 Kernel 7.2.9 + Mesa 26.2.4 | ⭐⭐⭐⭐<br/>需切 `nixos-unstable` 才能满足 RDNA 4 |
+| **5800X3D + RimWorld 调优便利度** | ⭐⭐⭐⭐⭐<br/>`extra` 官方源直装 `scx-scheds`、`mimalloc`、`lact`、`gamemode` | ⭐⭐⭐⭐⭐<br/>官方提供 `patterns-glibc-hwcaps-x86_64_v3`、`scx`、`libmimalloc3` | ⭐⭐⭐⭐⭐<br/>开箱预置 `x86-64-v3` 仓库、BORE 内核与 `ananicy-cpp` | ⭐⭐⭐<br/>修改底层需 `rpm-ostree` 叠加并重启 | ⭐⭐⭐<br/>`LD_PRELOAD` 注入 Steam 容器路径复杂 |
+| **AI Agent / Vibe Coding 零摩擦度** | ⭐⭐⭐⭐⭐<br/>标准 FHS + AUR 海量现成包，彻底告别 `linuxbrew` | ⭐⭐⭐⭐⭐<br/>标准 FHS，`agy`/`hermes`/`uv`/`obscura` 原生直跑 | ⭐⭐⭐⭐⭐<br/>标准 FHS，与 Arch 完全一致 | ⭐⭐⭐<br/>只读 `/usr` 迫使依赖 `linuxbrew` 与 Distrobox | ⭐⭐<br/>自更新 ELF 频繁触发 `stub-ld` 缺库报错 |
+| **Btrfs 快照与救砖可靠度** | ⭐⭐⭐⭐⭐<br/>`Snapper + snap-pac + Limine/GRUB` 闭环 | ⭐⭐⭐⭐⭐<br/>安装器原生开箱即用，`sudo snapper rollback` 一键恢复 | ⭐⭐⭐⭐<br/>支持 Snapper/Limine，但第三方源耦合度高 | ⭐⭐⭐⭐⭐<br/>`ostree` 双镜像原子回滚 | ⭐⭐⭐⭐⭐<br/>Generation 级配置回滚 |
+| **本机现有资源匹配度** | **极高**：Ventoy U 盘已有 `EndeavourOS_Titan-Nova-2026.08.15.iso`，且与双系统去重方案完全吻合 | **高**：需重新下载 Tumbleweed ISO（当前 U 盘内为 Slowroll，对 RDNA 4 偏保守） | **中**：需另行下载 ISO；且 Zen 3 无 AVX-512，全系统 v3 重编译对 5800X3D 边际收益有限 | **已安装**：保留在 `sda7~sda9` 无需卸载 | **中**：Ventoy 有 26.05 ISO，但迁移 8 套 Agent 成本高 |
+
+---
+
+## 三、 磁盘与四级存储精准重构规划（零风险复用 `sda5 + sda6`）
+
+### 3.1 关键发现：`sda5` 与 `sda6` 物理完全相邻，可无损合并重划
+
+通过 `udisksctl` 对 `/dev/sda` 字节偏移量的精确测算：
+
+- `sda5` 起始于 `322,123,595,776`，大小 `1,073,741,824` (1.0 GiB)，结束于 `323,197,337,599`；
+- `sda6` 起始于 `323,197,337,600`，大小 `423,147,601,920` (394.1 GiB)。
+
+> [!TIP]
+> **零风险重划红利**：`sda5` 与 `sda6` 严丝合缝地连在一起，构成了 **`395.1 GiB` 的连续未挂载空间**，夹在 Windows (`sda4`) 与 Bazzite (`sda7`) 之间！
+> 你可以直接删除 `sda5` 和 `sda6`，在完全不动 Windows (`sda1~4`) 和 Bazzite (`sda7~9`) 一分一毫的前提下，重新划出 **`sda5` (`4.0 GiB` FAT32 ESP，完美满足 Limine 快照内核仓库要求)** + **`sda6` (`391.1 GiB` Btrfs 新系统盘)**。
+
+### 3.2 实操分区命令（在 Live USB 或当前 Bazzite 下直接准备 `sda5 + sda6` 与 `nvme1n1`）
+
+#### 第一步：重划 `sda5` (`4 GiB` ESP) + `sda6` (`391.1 GiB` Btrfs)
+
+```bash
+# 仅操作 sda5 与 sda6，绝对不碰 sda1~4 和 sda7~9
+sudo parted /dev/sda --script \
+  rm 5 \
+  rm 6 \
+  mkpart ARCH_EFI fat32 322123595776B 326418563071B \
+  set 5 esp on \
+  mkpart ARCH_ROOT btrfs 326418563072B 746344939519B
+
+# 格式化并建立标准 Snapper 解耦子卷
+sudo mkfs.fat -F 32 -n ARCH_EFI /dev/sda5
+sudo mkfs.btrfs -f -L ARCH_ROOT /dev/sda6
+
+sudo mount /dev/sda6 /mnt
+sudo btrfs subvolume create /mnt/@
+sudo btrfs subvolume create /mnt/@home
+sudo btrfs subvolume create /mnt/@.snapshots
+sudo btrfs subvolume create /mnt/@var_log
+sudo btrfs subvolume create /mnt/@var_cache
+sudo umount /mnt
+```
+
+#### 第二步：激活闲置的 32GB Intel 傲腾盘 (`nvme1n1`)
+
+将目前 `0B` 使用率的 27.2 GiB 傲腾 Swap 拆分为 **`12 GiB` 二级 Swap + `15.3 GiB` 极速低延迟加速区 (`/mnt/optane`)**：
+
+```bash
+# 1. 临时关闭傲腾 Swap
+sudo swapoff /dev/nvme1n1p1
+
+# 2. 重新划分为 12GiB Swap + 15.3GiB Optane 加速分区
+sudo parted /dev/nvme1n1 --script \
+  mktable gpt \
+  mkpart OPTANE_SWAP linux-swap 1MiB 12289MiB \
+  mkpart OPTANE_FAST ext4 12289MiB 100%
+
+# 3. 格式化并启用
+sudo mkswap -L OPTANE_SWAP /dev/nvme1n1p1
+sudo mkfs.ext4 -F -L OPTANE_FAST -O ^has_journal /dev/nvme1n1p2
+```
+
+---
+
+## 四、 针对本机三大核心硬件的精准调优清单
+
+### 4.1 CPU 专项：`Ryzen 7 5800X3D` 降温 10°C 与满血单核 Boost 调优
+
+1. **修复桌面 79.4°C 积热：将默认 EPP 设为 `balance_performance`**
+
+   ```bash
+   echo powersave | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+   echo balance_performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference
+   ```
+
+2. **ASRock B550M Phantom Gaming 4 (`BIOS P2.80`) 必设黄金参数**
+   - 进入 BIOS $\rightarrow$ `Advanced` $\rightarrow$ `AMD Overclocking` $\rightarrow$ `Precision Boost Overdrive`：
+     - **Curve Optimizer**：`All Cores` $\rightarrow$ `Negative` $\rightarrow$ **`20`**（或 `25`）。
+     - **PBO Limits**：`PPT: 100W / TDC: 70A / EDC: 100A`。
+3. **`scx_lavd` 延迟感知调度器**
+
+   ```bash
+   # /etc/default/scx
+   SCX_SCHEDULER=scx_lavd
+   SCX_FLAGS="--performance"
+   sudo systemctl enable --now scx.service
+   ```
+
+### 4.2 GPU 专项：`Sapphire RX 9060 XT 16GB` (`RADV GFX1200`) 调优
+
+1. **安装 `LACT` (`Linux AMDGPU Controller`) 接管 RDNA 4 温控与功耗**
+
+   ```bash
+   sudo pacman -S lact && sudo systemctl enable --now lactd
+   ```
+
+2. **将 RADV 着色器缓存重定向至傲腾盘 (`/mnt/optane`)**
+
+   ```ini
+   MESA_SHADER_CACHE_DIR=/mnt/optane/mesa_shader_cache
+   MESA_SHADER_CACHE_MAX_SIZE=10G
+   RADV_PERFTEST=gpl
+   ```
+
+3. **RimWorld 单游戏分配器加速启动项**
+
+   ```bash
+   LD_PRELOAD="/usr/lib/libmimalloc.so" gamemoderun %command%
+   ```
+
+### 4.3 外设与 8 套 AI Agent 工具链无损迁移
+
+1. **外设驱动一键安装**
+
+   ```bash
+   sudo pacman -S openrazer-daemon openrgb game-devices-udev linux-headers
+   paru -S polychromatic
+   sudo gpasswd -a l7943416 plugdev
+   sudo systemctl enable --now openrazer-daemon
+   ```
+
+2. **从 `sda9` (Bazzite) 只读挂载提取全部 AI Agent 配置与凭据**
+
+   ```bash
+   sudo mkdir -p /mnt/bazzite_root
+   sudo mount -o ro /dev/sda9 /mnt/bazzite_root
+   cp -a /mnt/bazzite_root/ostree/deploy/default/var~/{.gemini,.codex,.hermes,.openclaw,.claude,.workbuddy-ai,.config/Antigravity,AppImages} ~/
+   ```
+
+## 相关笔记
+
+- [[Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案]]
+- [[Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）]]
+- [[2026 AMD 游戏 Linux 发行版研究（Bazzite、Fedora KDE、CachyOS、Nobara、PikaOS）]]

@@ -1,0 +1,28 @@
+author: Logseq Team
+caption: logseq/logseq — GitHub README
+created: 20261125144649000
+modified: 20261125144649000
+source-url: https://github.com/logseq/logseq
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text competitor logseq
+title: logseq-github-readme
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/logseq-github-readme.md
+vault-zone: 80_Inbox_Sources
+
+A privacy-first, open-source platform for knowledge management and collaboration (`AGPL-3.0`).
+
+## Database Version (DB Version)
+
+The Database version (DB version) of Logseq introduces DB graphs (SQLite-backed), a new mobile app, and a new sync approach: RTC (Real Time Collaboration) to sync graphs between multiple devices or collaborate with others. The DB version is in beta status while the new mobile app and RTC are in alpha.
+
+## Why Logseq
+
+Logseq is a knowledge management and collaboration platform focusing on privacy, longevity, and user control. It offers block-based outlining, PDF annotation, flashcards, and task management with support for Markdown and Org-mode, plus a plugin API (`plugins-doc.logseq.com`), themes, mobile apps, and a Node-based Logseq CLI.
+
+## Underlying Technical Stack
+
+- **Clojure & ClojureScript**: dynamic functional programming language powering core logic and UI.
+- **DataScript**: immutable in-memory database and Datalog query engine for Clojure, ClojureScript, and JS.
+- **OCaml & Angstrom**: powering the document parser `mldoc`.
+- **isomorphic-git**: pure JavaScript Git implementation for Node.js and browsers.
+- **SCI**: Small Clojure Interpreter.

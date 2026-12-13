@@ -1,0 +1,68 @@
+caption: 作者档案：张贵兴
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 张贵兴
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/张贵兴.md
+vault-zone: 文学
+
+# 张贵兴
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚/台湾
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `7` 篇（单行本 `1` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `155,606` 字
+
+## 作家简介
+
+张贵兴，砂拉越出身的旅台马华重量级小说家，以浓墨重彩的婆罗洲雨林意象与魔幻写实笔调著称。本库收录其“雨林三部曲”终章长篇代表作《猴杯》（自序 + 全 6 章，共 7 篇）。
+
+## 收录单行本与作品集
+
+| 书目名称 | 体裁 | 篇/章数 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| [[《猴杯》|文学/作品集/猴杯 - 张贵兴/_目录]] | 长篇小说 | `7` | `155,606` |
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

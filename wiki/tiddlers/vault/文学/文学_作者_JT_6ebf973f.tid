@@ -1,0 +1,73 @@
+caption: 作者档案：JT
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: JT
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/JT.md
+vault-zone: 文学
+
+# JT
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `9` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `9` 篇），主署名正文约 `2,796` 字
+- **副刊活跃年份**：`2021–2024`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-08-20` | [[诗作两首|JT诗作两首]] | 星洲日报·文艺春秋 | `115` |
+| `2023-12-15` | [[时局|JT时局]] | 星洲日报·文艺春秋 | `83` |
+| `2023-09-15` | [[眼耳十三则|JT眼耳十三则]] | 星洲日报·文艺春秋 | `208` |
+| `2023-07-18` | [[无题诗五首|JT无题诗五首]] | 星洲日报·文艺春秋 | `133` |
+| `2023-06-13` | [[诗八首|JT诗八首]] | 星洲日报·文艺春秋 | `230` |
+| `2023-03-28` | [[独行诗|JT独行诗]] | 星洲日报·文艺春秋 | `427` |
+| `2022-08-12` | [[诗作四首|JT诗作四首]] | 星洲日报·文艺春秋 | `295` |
+| `2022-01-14` | [[一行诗|JT一行诗]] | 星洲日报·文艺春秋 | `299` |
+| `2021-09-21` | [[家|JT家]] | 星洲日报·文艺春秋 | `1,006` |

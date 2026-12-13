@@ -1,0 +1,24 @@
+author: Inkeep
+caption: Antigravity Integration · OpenKnowledge Docs
+created: 20261125144930000
+modified: 20261125144930000
+source-url: https://openknowledge.ai/docs/integrations/antigravity
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge antigravity
+title: openknowledge-antigravity-integration
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-antigravity-integration.md
+vault-zone: 80_Inbox_Sources
+
+Official integration guide for using OpenKnowledge with Google Antigravity IDE and the `agy` CLI.
+
+## MCP Registration and Shared Global Config
+
+- **Desktop app** first-launch setup dialog or `ok init` detects Antigravity (`~/.gemini/`) and writes the `open-knowledge` server into **`~/.gemini/config/mcp_config.json`** under `mcpServers`.
+- Antigravity shares one user-global MCP config across the IDE, the desktop app, and the `agy` CLI. There is no per-project MCP config; each OpenKnowledge MCP call passes `cwd` to target a specific knowledge base.
+- Every `ok start` repairs the entry if it has drifted, without re-adding an entry the user explicitly removed.
+
+## Docked Terminal and `agy` Workflow
+
+- In the OpenKnowledge desktop app, when `agy` is on `PATH`, the **Open in Antigravity** action launches `agy` in the built-in docked terminal, pre-filled with a prompt scoped to the active doc, folder, or project.
+- Notice: `ok init` resolves upward into an existing `.ok` project rather than creating a nested project inside a subdirectory.
+- Because Antigravity reads skills from `~/.gemini/skills` rather than a project-local `.gemini/skills` directory, agents must follow two core rules: route all in-scope `.md`/`.mdx` operations through OpenKnowledge MCP tools (`exec`, `search`, `write`, `edit`, `links`), and reload/discover MCP tools before concluding the server is absent.

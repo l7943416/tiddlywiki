@@ -1,0 +1,24 @@
+author: SiYuan / B3log Team
+caption: siyuan-note/siyuan — GitHub README
+created: 20261125144930000
+modified: 20261125144930000
+source-url: https://github.com/siyuan-note/siyuan
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text competitor siyuan
+title: siyuan-github-readme
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/siyuan-github-readme.md
+vault-zone: 80_Inbox_Sources
+
+SiYuan is a privacy-first, open-source (`AGPL-3.0`) personal knowledge management system supporting fine-grained block-level reference and Markdown WYSIWYG.
+
+## Core Features and Ecosystem
+
+- **Content block model**: block-level reference, two-way links, custom attributes, SQL query embeds, and `siyuan://` protocol.
+- **Editor (`lute` engine)**: block-style Markdown WYSIWYG, list outline, block zoom-in, million-word large document editing, math, Mermaid/Gantt/charts, PDF annotation links, database table views, and `riff` flashcard spaced repetition.
+- **Built-in CLI (`siyuan`)**: direct access to workspace data via `<install-dir>/resources/kernel/SiYuan-Kernel` (`notebook`, `document`, `block`, `search`, `sql`, `ref`, `export`, `repo`, `sync`, `serve`) without a running GUI; encrypted notebooks are not accessible via CLI.
+- **Cross-platform & Self-hosting**: Desktop (Windows, macOS, Linux), Mobile (Android, iOS, HarmonyOS), and Docker (`b3log/siyuan serve --workspace=... --accessAuthCode=...`, with optional OIDC authentication).
+
+## Data Storage and Sync Constraints (Official FAQ)
+
+- **How SiYuan stores data**: notebook folders store ordinary documents as `.sy` JSON AST files (not plain `.md` files on disk; encrypted notebooks store ciphertext), alongside `assets/`, `storage/`, `templates/`, `widgets/`, `plugins/`, and `snippets/`. Standard Markdown is produced via `export`.
+- **Third-party sync disks**: data synchronization through third-party file synchronization disks (e.g., Dropbox, Syncthing, iCloud Drive) is **not supported**, otherwise data may be corrupted. Cloud sync (`dejavu` encrypted data repo) or connecting third-party S3/WebDAV object storage requires paid Membership or self-hosted Docker deployment.

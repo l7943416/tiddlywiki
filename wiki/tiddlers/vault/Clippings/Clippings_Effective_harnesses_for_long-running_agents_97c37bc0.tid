@@ -1,0 +1,168 @@
+caption: Effective harnesses for long-running agents
+created: 20261125002622000
+modified: 20261125002622000
+source-url: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+tags: obsidian-vault 温区参考 Clippings clippings
+title: Effective harnesses for long-running agents
+type: text/markdown
+vault-path: Clippings/Effective harnesses for long-running agents.md
+vault-zone: Clippings
+
+[Engineering at Anthropic  
+人类工程](https://www.anthropic.com/engineering)
+
+As AI agents become more capable, developers are increasingly asking them to take on complex tasks requiring work that spans hours, or even days. However, getting agents to make consistent progress across multiple context windows remains an open problem.  
+随着人工智能代理能力的不断提升，开发者们越来越多地要求它们承担复杂的任务，这些任务可能需要数小时甚至数天才能完成。然而，如何让代理在多个上下文窗口中持续取得进展仍然是一个尚未解决的问题。
+
+The core challenge of long-running agents is that they must work in discrete sessions, and each new session begins with no memory of what came before. Imagine a software project staffed by engineers working in shifts, where each new engineer arrives with no memory of what happened on the previous shift. Because context windows are limited, and because most complex projects cannot be completed within a single window, agents need a way to bridge the gap between coding sessions.  
+长时间运行的智能体面临的核心挑战在于，它们必须在离散的会话中工作，每个新会话开始时都对之前的工作一无所知。想象一下，一个软件项目由工程师轮班工作，每个新工程师都对上一班的工作内容毫无记忆。由于上下文窗口有限，而且大多数复杂项目无法在单个窗口内完成，智能体需要一种方法来弥合编码会话之间的空白。
+
+We developed a two-fold solution to enable the [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) to work effectively across many context windows: an **initializer agent** that sets up the environment on the first run, and a **coding agent** that is tasked with making incremental progress in every session, while leaving clear artifacts for the next session. You can find code examples in the accompanying [quickstart.](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)  
+我们开发了一套双重解决方案，使 [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) 能够在多个上下文窗口中高效运行：一个 **初始化代理** ，用于在首次运行时设置环境；以及一个 **编码代理** ，负责在每个会话中逐步推进，同时为下一个会话留下清晰的痕迹。您可以在随附的 [快速入门指南中找到代码示例。](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)
+
+## The long-running agent problem长期代理问题
+
+The Claude Agent SDK is a powerful, general-purpose agent harness adept at coding, as well as other tasks that require the model to use tools to gather context, plan, and execute. It has context management capabilities such as compaction, which enables an agent to work on a task without exhausting the context window. Theoretically, given this setup, it should be possible for an agent to continue to do useful work for an arbitrarily long time.  
+Claude Agent SDK 是一款功能强大的通用代理框架，它不仅擅长编码，还能胜任其他需要模型使用工具来收集上下文、规划和执行任务的工作。它具备上下文管理功能，例如上下文压缩，使代理能够在不耗尽上下文窗口的情况下完成任务。理论上，在这种配置下，代理应该能够持续执行任意长时间的有效工作。
+
+However, compaction isn’t sufficient. Out of the box, even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows will fall short of building a production-quality web app if it’s only given a high-level prompt, such as “build a clone of [claude.ai](http://claude.ai/redirect/website.v1.d9026d14-2f93-48e8-839e-9c03a337d4ad).”  
+然而，压缩是不够的。即使是像 Opus 4.5 这样前沿的编码模型，如果仅仅给出诸如“构建 [claude.ai](http://claude.ai/redirect/website.v1.d9026d14-2f93-48e8-839e-9c03a337d4ad) 的克隆”之类的高级提示，在多个上下文窗口中循环运行于 Claude Agent SDK 上，也无法构建出生产级的 Web 应用程序。
+
+Claude’s failures manifested in two patterns. First, the agent tended to try to do too much at once—essentially to attempt to one-shot the app. Often, this led to the model running out of context in the middle of its implementation, leaving the next session to start with a feature half-implemented and undocumented. The agent would then have to guess at what had happened, and spend substantial time trying to get the basic app working again. This happens even with compaction, which doesn’t always pass perfectly clear instructions to the next agent.  
+克劳德的失败主要体现在两个方面。首先，代理倾向于一次性执行过多操作——本质上是试图一次性完成整个应用程序。这通常会导致模型在执行过程中失去上下文，使得下一个会话开始时，某个功能只实现了一半，而且没有文档说明。代理随后不得不猜测发生了什么，并花费大量时间试图让应用程序的基本功能重新运行。即使使用了压缩机制，这种情况仍然会发生，因为压缩机制并非总是能将清晰明确的指令传递给下一个代理。
+
+A second failure mode would often occur later in a project. After some features had already been built, a later agent instance would look around, see that progress had been made, and declare the job done.  
+第二种故障模式通常会在项目后期出现。在某些功能已经构建完成后，后续的代理实例会检查项目进展，发现已经取得了一些进展，然后宣布任务完成。
+
+This decomposes the problem into two parts. First, we need to set up an initial environment that lays the foundation for *all* the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature. Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session. By “clean state” we mean the kind of code that would be appropriate for merging to a main branch: there are no major bugs, the code is orderly and well-documented, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.  
+这会将问题分解为两部分。首先，我们需要搭建一个初始环境，为给定提示所需的 *所有* 功能奠定基础，使代理能够逐步、逐个功能地完成任务。其次，我们应该引导每个代理逐步实现其目标，同时在会话结束时将环境清理干净。所谓“清理干净”的状态，是指代码适合合并到主分支：没有重大错误，代码结构清晰、文档齐全，通常情况下，开发人员可以轻松地开始开发新功能，而无需先清理无关的混乱代码。
+
+When experimenting internally, we addressed these problems using a two-part solution:  
+在内部试验中，我们采用两步解决方案来解决这些问题：
+
+1. Initializer agent: The very first agent session uses a specialized prompt that asks the model to set up the initial environment: an `init.sh` script, a claude-progress.txt file that keeps a log of what agents have done, and an initial git commit that shows what files were added.  
+ 初始化代理：第一个代理会话使用一个特殊的提示符，要求模型设置初始环境：一个 `init.sh` 脚本、一个 claude-progress.txt 文件（用于记录代理执行的操作）以及一个初始 git 提交（用于显示已添加的文件）。
+2. Coding agent: Every subsequent session asks the model to make incremental progress, then leave structured updates.<sup>1</sup>  
+ 编码代理：后续每个会话都要求模型取得增量进展，然后留下结构化的更新信息 <sup>。1</sup>
+
+The key insight here was finding a way for agents to quickly understand the state of work when starting with a fresh context window, which is accomplished with the claude-progress.txt file alongside the git history. Inspiration for these practices came from knowing what effective software engineers do every day.  
+关键在于找到一种方法，让代理在打开一个全新的上下文窗口时能够快速了解工作状态，这可以通过 claude-progress.txt 文件以及 Git 历史记录来实现。这些实践的灵感来源于了解高效软件工程师的日常工作。
+
+## Environment management 环境管理
+
+In the updated [Claude 4 prompting guide](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#multi-context-window-workflows), we shared some best practices for multi-context window workflows, including a harness structure that uses “a different prompt for the very first context window.” This “different prompt” requests that the initializer agent set up the environment with all the necessary context that future coding agents will need to work effectively. Here, we provide a deeper dive on some of the key components of such an environment.  
+在更新后的 [Claude 4 提示指南](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#multi-context-window-workflows) 中，我们分享了一些多上下文窗口工作流程的最佳实践，包括一种使用“针对第一个上下文窗口的不同提示”的框架结构。这种“不同的提示”要求初始化代理设置环境，使其包含后续编码代理有效工作所需的所有必要上下文。本文将深入探讨此类环境的一些关键组件。
+
+### Feature list 功能列表
+
+To address the problem of the agent one-shotting an app or prematurely considering the project complete, we prompted the initializer agent to write a comprehensive file of feature requirements expanding on the user’s initial prompt. In the [claude.ai](http://claude.ai/redirect/website.v1.d9026d14-2f93-48e8-839e-9c03a337d4ad) clone example, this meant over 200 features, such as “a user can open a new chat, type in a query, press enter, and see an AI response.” These features were all initially marked as “failing” so that later coding agents would have a clear outline of what full functionality looked like.  
+为了解决代理程序一次性完成应用程序或过早认为项目已完成的问题，我们要求初始化代理程序编写一份全面的功能需求文件，以扩展用户的初始提示。在 [claude.ai](http://claude.ai/redirect/website.v1.d9026d14-2f93-48e8-839e-9c03a337d4ad) 克隆示例中，这意味着超过 200 项功能，例如“用户可以打开一个新的聊天窗口，输入查询内容，按下回车键，然后查看 AI 回复”。这些功能最初都被标记为“未完成”，以便后续的编码代理程序能够清楚地了解完整功能应有的样子。
+
+We prompt coding agents to edit this file only by changing the status of a passes field, and we use strongly-worded instructions like “It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality.” After some experimentation, we landed on using JSON for this, as the model is less likely to inappropriately change or overwrite JSON files compared to Markdown files.  
+我们仅通过更改 pass 字段的状态来引导编码代理编辑此文件，并使用措辞强烈的指令，例如“删除或编辑测试是不可接受的，因为这可能导致功能缺失或出现错误”。经过一些实验，我们最终决定使用 JSON 格式，因为与 Markdown 文件相比，模型不太可能错误地更改或覆盖 JSON 文件。
+
+### Incremental progress 渐进式进展
+
+Given this initial environment scaffolding, the next iteration of the coding agent was then asked to work on only one feature at a time. This incremental approach turned out to be critical to addressing the agent’s tendency to do too much at once.  
+在搭建好初始环境框架后，下一轮编码代理被要求每次只处理一个功能。这种增量式方法对于解决代理一次性处理过多任务的倾向至关重要。
+
+Once working incrementally, it’s still essential that the model leaves the environment in a clean state after making a code change. In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file. This allowed the model to use git to revert bad code changes and recover working states of the code base.  
+即使采用增量式开发，模型在每次代码更改后保持环境的清洁状态仍然至关重要。在我们的实验中，我们发现实现这一目标的最佳方法是要求模型使用描述性的提交信息将其开发进度提交到 Git，并在进度文件中写入进度摘要。这样，模型就可以使用 Git 回滚错误的代码更改，并恢复代码库的正常状态。
+
+These approaches also increased efficiency, as they eliminated the need for an agent to have to guess at what had happened and spend its time trying to get the basic app working again.  
+这些方法也提高了效率，因为它们消除了代理需要猜测发生了什么事，并花费时间试图让基本应用程序重新运行的需要。
+
+### Testing 测试
+
+One final major failure mode that we observed was Claude’s tendency to mark a feature as complete without proper testing. Absent explicit prompting, Claude tended to make code changes, and even do testing with unit tests or `curl` commands against a development server, but would fail recognize that the feature didn’t work end-to-end.  
+我们观察到的最后一个主要故障模式是克劳德倾向于在没有进行充分测试的情况下将某个功能标记为已完成。如果没有人明确提醒，克劳德往往会修改代码，甚至使用单元测试或 `curl` 命令在开发服务器上进行测试，但他却无法意识到该功能并未全面正常运行。
+
+In the case of building a web app, Claude mostly did well at verifying features end-to-end once explicitly prompted to use browser automation tools and do all testing as a human user would.  
+在构建 Web 应用程序的过程中，一旦明确要求 Claude 使用浏览器自动化工具并像人类用户一样进行所有测试，Claude 在端到端验证功能方面大多表现良好。
+
+![[Effective harnesses for long-running agents/850431166c94ef15d98fabe9f54fb41d_MD5.gif]]
+
+Screenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone. Claude 通过 Puppeteer MCP 服务器测试 claude.ai 克隆程序时截取的屏幕截图。
+
+Providing Claude with these kinds of testing tools dramatically improved performance, as the agent was able to identify and fix bugs that weren’t obvious from the code alone.  
+为 Claude 提供这类测试工具显著提高了性能，因为该代理能够识别并修复仅从代码中无法明显看出的错误。
+
+Some issues remain, like limitations to Claude’s vision and to browser automation tools making it difficult to identify every kind of bug. For example, Claude can’t see browser-native alert modals through the Puppeteer MCP, and features relying on these modals tended to be buggier as a result.  
+仍然存在一些问题，例如 Claude 的视野和浏览器自动化工具的局限性，导致难以识别所有类型的错误。例如，Claude 无法通过 Puppeteer MCP 查看浏览器原生弹出框，因此依赖这些弹出框的功能往往更容易出现错误。
+
+## Getting up to speed 迅速进入状态
+
+With all of the above in place, every coding agent is prompted to run through a series of steps to get its bearings, some quite basic but still helpful:  
+完成以上所有步骤后，每个编码代理都会被提示执行一系列步骤来熟悉操作，其中一些步骤虽然很基础，但仍然很有帮助：
+
+1. *Run `pwd` to see the directory you’re working in. You’ll only be able to edit files in this directory.  
+ 运行 `pwd` 查看当前工作目录。您只能编辑此目录中的文件。*
+2. *Read the git logs and progress files to get up to speed on what was recently worked on.  
+ 阅读 git 日志和进度文件，了解最近的工作进展。*
+3. *Read the features list file and choose the highest-priority feature that’s not yet done to work on.  
+ 阅读功能列表文件，选择尚未完成的最高优先级功能进行开发。*
+
+This approach saves Claude some tokens in every session since it doesn’t have to figure out how to test the code. It also helps to ask the initializer agent to write an init.sh script that can run the development server, and then run through a basic end-to-end test before implementing a new feature.  
+这种方法可以节省 Claude 在每个会话中的一些令牌，因为它无需自行计算如何测试代码。此外，还可以让初始化代理编写一个 init.sh 脚本来运行开发服务器，然后在实现新功能之前运行一个基本的端到端测试。
+
+In the case of the claude.ai clone, this meant that the agent always started the local development server and used the Puppeteer MCP to start a new chat, send a message, and receive a response. This ensured that Claude could quickly identify if the app had been left in a broken state, and immediately fix any existing bugs. If the agent had instead started implementing a new feature, it would likely make the problem worse.  
+以 claude.ai 克隆版为例，这意味着代理程序始终启动本地开发服务器，并使用 Puppeteer MCP 发起新的聊天、发送消息并接收回复。这确保了 Claude 能够快速识别应用程序是否处于故障状态，并立即修复任何现有错误。如果代理程序转而开始实现新功能，则很可能会使问题更加严重。
+
+Given all this, a typical session starts off with the following assistant messages:  
+鉴于以上情况，典型的会话开始时会显示以下助手消息：
+
+```
+[Assistant] I'll start by getting my bearings and understanding the current state of the project.
+[Tool Use] <bash - pwd>
+[Tool Use] <read - claude-progress.txt>
+[Tool Use] <read - feature_list.json>
+[Assistant] Let me check the git log to see recent work.
+[Tool Use] <bash - git log --oneline -20>
+[Assistant] Now let me check if there's an init.sh script to restart the servers.
+<Starts the development server>
+[Assistant] Excellent! Now let me navigate to the application and verify that some fundamental features are still working.
+<Tests basic functionality>
+[Assistant] Based on my verification testing, I can see that the fundamental functionality is working well. The core chat features, theme switching, conversation loading, and error handling are all functioning correctly. Now let me review the tests.json file more comprehensively to understand what needs to be implemented next.
+<Starts work on a new feature>
+```
+
+Agent failure modes and solutions  
+代理故障模式及解决方案
+
+| **Problem 问题** | **Initializer Agent Behavior   初始化代理行为** | **Coding Agent Behavior 编码代理行为** |
+| --- | --- | --- |
+| Claude declares victory on the entire project too early.   克劳德过早地宣布整个项目取得了胜利。 | Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions.   设置功能列表文件：根据输入规范，设置一个结构化的 JSON 文件，其中包含端到端功能描述列表。 | Read the feature list file at the beginning of a session. Choose a single feature to start working on.   在会话开始时阅读功能列表文件。选择一个功能开始进行开发。 |
+| Claude leaves the environment in a state with bugs or undocumented progress.   Claude 留下的环境存在漏洞或未记录的进展。 | An initial git repo and progress notes file is written.   已创建初始 git 仓库和进度记录文件。 | Start the session by reading the progress notes file and git commit logs, and run a basic test on the development server to catch any undocumented bugs. End the session by writing a git commit and progress update.   会议开始时，请阅读进度说明文件和 Git 提交日志，并在开发服务器上运行基本测试，以发现任何未记录的错误。会议结束时，请提交 Git 代码并更新进度。 |
+| Claude marks features as done prematurely.   克劳德认为某些特征完成得太早了。 | Set up a feature list file.   创建功能列表文件。 | Self-verify all features. Only mark features as “passing” after careful testing.   请自行验证所有功能。只有在仔细测试后，才能将功能标记为“通过”。 |
+| Claude has to spend time figuring out how to run the app.   克劳德需要花时间弄清楚如何运行这个应用程序。 | Write an `init.sh` script that can run the development server.   编写一个可以运行开发服务器的 `init.sh` 脚本。 | Start the session by reading `init.sh`.   通过读取 `init.sh` 来启动会话。 |
+
+Summarizing four common failure modes and solutions in long-running AI agents.  
+总结长期运行的人工智能代理中四种常见的故障模式及解决方案。
+
+## Future work 未来工作
+
+This research demonstrates one possible set of solutions in a long-running agent harness to enable the model to make incremental progress across many context windows. However, there remain open questions.  
+这项研究展示了一种可能的解决方案，该方案适用于长时间运行的智能体框架，能够使模型在多个上下文窗口中逐步取得进展。然而，仍有一些问题尚未解决。
+
+Most notably, it’s still unclear whether a single, general-purpose coding agent performs best across contexts, or if better performance can be achieved through a multi-agent architecture. It seems reasonable that specialized agents like a testing agent, a quality assurance agent, or a code cleanup agent, could do an even better job at sub-tasks across the software development lifecycle.  
+最值得注意的是，目前尚不清楚单一的通用编码代理是否在所有场景下都能发挥最佳性能，或者多代理架构是否能带来更佳的性能。像测试代理、质量保证代理或代码清理代理这样的专用代理，在软件开发生命周期的各个子任务中表现更出色，这似乎是合理的。
+
+Additionally, this demo is optimized for full-stack web app development. A future direction is to generalize these findings to other fields. It’s likely that some or all of these lessons can be applied to the types of long-running agentic tasks required in, for example, scientific research or financial modeling.  
+此外，此演示针对全栈 Web 应用开发进行了优化。未来的研究方向是将这些发现推广到其他领域。这些经验教训中的部分或全部很可能适用于科学研究或金融建模等需要长时间运行的智能体任务。
+
+### Acknowledgements 致谢
+
+Written by Justin Young. Special thanks to David Hershey, Prithvi Rajasakeran, Jeremy Hadfield, Naia Bouscal, Michael Tingley, Jesse Mu, Jake Eaton, Marius Buleandara, Maggie Vo, Pedram Navid, Nadine Yasser, and Alex Notov for their contributions.  
+本文由贾斯汀·杨撰写。特别感谢大卫·赫尔希、普里特维·拉贾萨克兰、杰里米·哈德菲尔德、奈娅·布斯卡尔、迈克尔·廷格利、杰西·穆、杰克·伊顿、马里乌斯·布莱安达拉、玛吉·沃、佩德拉姆·纳维德、纳丁·亚瑟和亚历克斯·诺托夫的贡献。
+
+This work reflects the collective efforts of several teams across Anthropic who made it possible for Claude to safely do long-horizon autonomous software engineering, especially the code RL & Claude Code teams. Interested candidates who would like to contribute are welcome to apply at [anthropic.com/careers](http://anthropic.com/careers).  
+这项工作体现了 Anthropic 公司多个团队的共同努力，使得 Claude 能够安全地进行长期自主软件工程，尤其要感谢代码强化学习（RL）团队和 Claude 代码团队。有兴趣参与的候选人欢迎访问 [anthropic.com/careers](http://anthropic.com/careers) 申请。
+
+### Footnotes 脚注
+
+1\. We refer to these as separate agents in this context only because they have different initial user prompts. The system prompt, set of tools, and overall agent harness was otherwise identical.  
+1\. 在此上下文中，我们之所以将它们称为不同的代理，仅仅是因为它们具有不同的初始用户提示。除此之外，系统提示、工具集和整个代理框架都是相同的。
+
+## Get the developer newsletter订阅开发者新闻简报
+
+适用于长期运行代理人的有效工具 \\ 人类学 --- Effective harnesses for long-running agents \\ Anthropic

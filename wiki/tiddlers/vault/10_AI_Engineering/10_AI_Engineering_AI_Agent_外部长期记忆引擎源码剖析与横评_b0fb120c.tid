@@ -1,0 +1,177 @@
+caption: AI Agent 外部长期记忆引擎源码剖析与生态横评（2026-12 实证）
+created: 20261205102651000
+domain: ai-engineering
+evidence-grade: A
+kind: comparison
+modified: 20261205102651000
+review-after: 2027-06-05
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering
+title: AI_Agent_外部长期记忆引擎源码剖析与横评
+type: text/markdown
+valid-as-of: 2026-12-05
+vault-path: 10_AI_Engineering/AI_Agent_外部长期记忆引擎源码剖析与横评.md
+vault-zone: 10_AI_Engineering
+
+# AI Agent 外部长期记忆引擎源码剖析与生态横评（2026-12 实证）
+
+> [!IMPORTANT]
+> **核心工程定论**：本档对 `2026-12-05` 主流外部长期记忆引擎（`Hindsight`、`Hy-Memory 2.0`、`OpenViking`、`Honcho`、`Mem0`、`MemOS`、`MemSearch`、`Mnemis`、`OpenAI Dreaming`）执行源码级机制拆解与一手核验。**结论与本机 [[Agent_记忆架构与本地RAG演进蓝图]] 完全互证**：外部记忆服务普遍解决了长程事实检索与跨会话画像问题，但在 `Agent Memory Atlas` 7 项安全治理指标（拒斥墓碑、信任态分层、双时态、作用域强制、变更审计、人工审核、负向评测）上最高仅 `3/7`，且存在 LLM 抽取漂移、不可撤回错误信念污染、多租户越权及常驻资源开销。**Markdown/版本化文件作为单一正本（Source of Truth）+ 独立可重建索引 + 人工门控技能演化**，仍是个人多 Harness 环境的最高确定性方案。
+
+---
+
+## 一、2026-12 主流 Agent 长期记忆系统全景矩阵
+
+下表全部仓库星标、协议与最新版本均于 `2026-12-05` 实盘查询 GitHub API，治理评分取自 [Agent Memory Atlas](https://neoneye.github.io/agent-memory-atlas/) 源码级审计报告。
+
+| 系统与仓库 | 协议与实盘版本（2026-12） | Atlas 评分 | 核心范式与主要治理短板 |
+| :--- | :--- | :--- | :--- |
+| **Hindsight** (`hindsightai/hindsight`) | `MIT` · `v1.3.1` · `65,045★` | `3/7` | PG+pgvector 四路检索与反思；无拒斥墓碑/信任态，拒绝服务端单条永久删除 |
+| **Hy-Memory 2.0** (`Tencent-Hunyuan/Hy-Memory`) | `Apache-2.0` · `2.0.17` / `MemHub 1.0.8` · `2,066★` | `2/7` | 八层聊天+工作/编程记忆+30B-A3B 专用写手；存在删除复活旧值、未验 UUID 与越权漏洞 |
+| **OpenViking** (`volcengine/OpenViking`) | `AGPL-3.0` · `v0.3.22+` · `43,220★` | `1/7` | `viking://` 虚拟文件系统 L0/L1/L2 渐进披露；重服务表面、7 天热衰减、无墓碑与确认态 |
+| **Honcho** (`plastic-labs/honcho`) | `AGPL-3.0` · `v3.8.0` · `8,392★` | `2/7` | FastAPI+PG 多参与者辩证推理与动态 `peer card`；异步推导缺硬验证门控 |
+| **Mem0** (`mem0ai/mem0`) | `Apache-2.0` · `ts-v3.3.1` · `70,077★` | `2/7` | 事实抽取 + V3 仅追加去重（V2 为 CRUD）；开源版多项时序/衰减特性仅云平台可用 |
+| **MemOS** (`MemTensor/MemOS`) | `Apache-2.0` · `v2.0.36` · `12,580★` | `1/7` | `GeneralMemCube` 统一文本/偏好/KV 缓存/LoRA 参数记忆；架构过宽、模块成熟度不均 |
+| **MemSearch** (`zilliztech/memsearch`) | `MIT` · `v0.4.27` · `3,002★` | `0/7` | Markdown 正本 + 可重建 Milvus 影索引 + Git 版本化惰性 Skill 候选（须人工安装） |
+| **Mnemis** (`microsoft/Mnemis`) | `MIT` · 论文参考实现 · `108★` | 未收录 | Base Graph（System-1 相似）+ Hierarchical Graph（System-2 全局选择）；偏学术原型 |
+| **OpenAI Dreaming**（闭源产品） | 闭源 · `2026-06-04` 升级 | 未收录 | 消费级后台睡眠整合画像 + 可视化 Memory Summary 人工纠错/驳回；仅限 ChatGPT 生态 |
+
+> [!WARNING]
+> **评测榜单不可直接横比铁律**：`LongMemEval`、`LoCoMo`、`PersonaMem-v2` 与 `MemoryArena` 在不同论文/厂商报告中使用了完全不同的裁判模型、底座模型、子集比例（如 `Hy-Memory-30B-A3B` 采用固定 `20%` 子采样）与 Token 预算。同时，**短窗召回榜单无法衡量数月跨度下的信念一致性与错误记忆污染成本**——系统可在单次召回榜夺冠，却因一条无法撤回的坏结论在生产中持续输出幻觉。
+
+---
+
+## 二、Hindsight 深度源码剖析与生产实证（`v0.8 → v1.3.1`）
+
+原仓库 `vectorize-io/hindsight` 已永久迁移至 **`hindsightai/hindsight`**（官网 `hindsight.ai/oss`，截至 `2026-12-05` 已达 `65,045` 星，最新版本 `v1.3.1`）。其工程实现完整度在开源记忆服务中处于第一梯队，但论文模型与源码现实、宣传口径与运维边界之间存在显著落差。
+
+### 1. 论文理论（`arXiv:2512.12818`）与源码实现的关键漂移
+
+论文 *Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects*（`2025-12-14`，作者来自 Vectorize.io、The Washington Post 与 Virginia Tech）将系统形式化为底层 **TEMPR**（`Retain` / `Recall`）与顶层 **CARA**（`Reflect`，含性格倾向参数 `S/L/E/β`）及四张逻辑网络（`World` / `Experience` / `Opinion` / `Observation`）。对照实盘源码与迭代记录，存在五处关键漂移与核验纠偏：
+
+| 对比维度 | 论文设计（`2025-12`） | 开源代码实盘（`v0.8 → v1.3.1`） | 工程与核验注记 |
+| :--- | :--- | :--- | :--- |
+| **记忆网络演进** | 四网：`World / Experience / Opinion / Observation` | `v0.8` 仅 3 类 `fact_type`；`v0.10+` 演进为 `World / Experience / Observations / Mental Models` + `Knowledge Pages` | **勘误**：部分中文源码剖析将 `world` 误读为 `experience` 英译版；实际 `fact_extraction.py` 明确定义 `world` 为客观外部事实、`experience` 为第一人称交互经历 |
+| **时序边权重衰减** | 指数衰减 `exp(−Δt / σ)` | 默认 24 小时窗口线性衰减 `max(0.3, 1.0 − Δt_hours / 24)`，每节点最多 10 邻居 | 降低长程密集建边膨胀，但跨天因果仍高度依赖 LLM 抽出的 `causal` 边 |
+| **时间查询解析** | `Flan-T5` 语义解析 | 默认 `DateparserQueryAnalyzer`（多语正则拦截 90%+ 表达 + `dateparser` 兜底），可选 `flan-t5-small` (80M) | 首次调用未预热会触发 ~305ms 冷启动；启动期预热 `search_dates("today")` 后读延迟可降至 `135–270ms` |
+| **基准复现口径** | 论文报告 `OSS-20B` LongMemEval-S `39.0% → 83.6%`，`Gemini-3 Pro` `91.4%`，LoCoMo `89.61%` | 后续自报 LongMemEval `94.6%`，并发布 3 个专用小模型 `hs-decide-1-flash` / `hs-embed-1` / `hs-rerank-1` | **口径澄清**：README 称由 Virginia Tech 与《华盛顿邮报》“独立复现”，但二机构成员实为 `arXiv:2512.12818` 论文共同作者 |
+| **多跳推理与安全边界** | 激活扩散随跳数衰减（LoCoMo Multi-Hop 显著低于 Open-Domain） | 开源版提供 `Memory Defense`（每 bank 可选 45 条正则密钥/PII 脱敏，默认关闭）；企业版提供常开防注入策略 | `v1.3.0` 增加每 bank MCP 指令；`v1.3.1` 增加按 Obsidian frontmatter tag 过滤 retain |
+
+### 2. PostgreSQL 单库数据架构与高性能读路径范式
+
+基于 `PostgreSQL + pgvector`（同时经 `SQLDialect` 抽象支持 `Oracle AI Database 23ai`），Hindsight 在单关系库内实现了零 LLM 的 `150–250ms` 四通道混合召回，以下五项底层工程模式具有跨项目通用复用价值：
+
+- **记录即 Document 派生树**：以 `documents → chunks (SHA256 content_hash, ON DELETE CASCADE) → memory_units (24 列, ON DELETE CASCADE)` 为骨架，外挂 `unit_entities`、`memory_links`、`entity_cooccurrences` 与独立历史表 `observation_history`（解决早期将观测演化历史存入单列 `JSONB` 撞破 PostgreSQL `256 MB` 列上限卡死事故）。生产库边密度实测约 `13×` 节点数，其中 `temporal` 边占比超 `80%`、`semantic` 约 `15%`、`caused_by` 低于 `1%`。
+- **读路径不用 LLM Text2SQL**：完全依靠参数化 `SQLDialect` 模板组装语义、BM25（支持 `native tsvector`、`VectorChord vchord`、`PGroonga`、`ParadeDB pg_search` 四后端）、图谱三路 CTE（`entity/semantic/causal`，10s 超时降级）与时序区间查询。
+- **避免 HNSW 退化全表扫的 SQL 铁律**：严禁使用 `ROW_NUMBER() OVER (PARTITION BY fact_type)` 窗口函数或把向量字面量嵌入子查询（会生成 `InitPlan` 迫使规划器放弃 HNSW 退化 Bitmap Scan + 全量 Sort）；必须按 `(bank_id, fact_type)` 建立**部分 HNSW 索引**，以 `UNION ALL` 分类型子查询 + 参数化 `$1::vector` + `5×` 过召回 + `ef_search=200` 触发索引扫描。
+- **防融合偏斜与去重失效**：通过 `cap_per_source()` 防止语义通道 500 条淹没图谱通道；RRF（`k=60`）用于常规召回，但针对合并去重时“极相似孪生记忆只在语义通道排第 1 却被 RRF 拉低”的盲区，单独采用轮转融合 **`interleave_fusion`**；精排结合 Cross-Encoder（或纯 `rrf` 透传）、时近度（`±10%`）、时序匹配（`±10%`）与支持度 `proof_count`（`±5%`），最后按 `max_tokens` 贪心装箱。
+- **流式写路径与图谱最终一致自愈**：写路径（`retain_batch`）通过文档/分块双层 `content_hash` 实现 Delta Retain（仅适合逐条追加，整篇大改因切块漂移难以提速），对超大文档使用双协程流式 mini-batch 与 `chunk_index_offset` 避免 OOM 与块号碰撞（Issue `#1888`）。删除粒度收敛为 `document / fact_type / bank`，`delete_document` 严格按五步执行：① 捕获 `unit_ids` → ② 级联前仅将 `temporal/semantic` 入边邻居写入补边队列（排除 `entity` 边）→ ③ 外键 CASCADE 删除 → ④ 事后清扫并发合并残留的孤儿 observation → ⑤ 事务外异步重合并与 `_relink_batch` 图谱自愈。
+
+### 3. 单条撤回争议（Issue `#3509`）、运维深坑与 Coding Agent 实操边界
+
+- **不可撤回的错误信念风险与 `#3509` 终局**：早期 `v0.8` 时期 `DELETE /memories/{id}` 返回 `HTTP 405`，`2026-08` 用户提交 Issue `#3509` 报告错误留存事实在 `recall` 与 `reflect` 中被永久当真话放大。经 `2026-12-05` 一手查验：`v0.10.3+` 已通过 `PATCH /v1/default/banks/{bank_id}/memories/{memory_id}` 支持将 `state` 设为 `invalidated` 的**可逆软失效**（排除出召回与合并、保留审计记录），但维护者于 `2026-10-14` 明确以 **`not planned on hindsight side`** 关闭 `#3509`，拒绝提供服务端永久按条删除或自动过期机制，仍将清理责任推给客户端。
+- **重型基础设施定位与实盘踩坑清单**：
+  1. **真实 API 体量**：并非轻量三接口插件，`v0.10.2` OpenAPI 已暴露 **77 条路径 / 99 个操作**（含 `mental-models`、`directives`、`knowledge-base`、`dry-run-extract`、多租户导出/克隆）；NAS Docker 自托管空载即占 `~940 MB` 内存，且内嵌 `pg0` 强制单 Worker 并需命名卷持久化 `/home/hindsight/.pg0` 防重启清空。
+  2. **Python 依赖劫持与非本地优先默认值**：直接 `pip install hindsight-api` 易将环境 `transformers` 升至 `5.x` 冲毁现有 `torch/sentence-transformers`（必须隔离虚拟环境）；`EMBEDDINGS=none` 非法、`onnx` 仍需连 HuggingFace、无可用 LLM 时仅打 Warning 静默空转；最小无本地重排组合为 `EMBEDDINGS=openai` + `RERANKER=rrf`；另需警惕 `/health` 返回 `200` 但 LLM Key 失效的假健康状态，以及切换同维异空间向量模型（如 `bge-large-zh → bge-m3`）后余弦空间正交必须全量 re-embed 与重建 HNSW。
+  3. **中文漂移与 Coding Agent 双模型解耦**：社区团队试点实测小模型会将中文对话抽成英文摘要导致口径失真；通过 `@vectorize-io/hindsight-coding-agents` 接入 Pi/Claude Code/Codex CLI 时，Daemon 默认端口为 **`127.0.0.1:9077`**（区别于 Docker `8888`），且 Coding Agent 对话模型与 `~/.hindsight/profiles/coding-agent.env` 的后台抽取模型完全解耦，后者鉴权失败会导致 bank 静默为空；生产建议将 `autoInject` 由重型 `reflect` 改为低预算 `recall`（`types: ["observation"]`、`budget: "low"`、`max_tokens: 2000`、`injectTimeoutMs: 2000`）。
+
+---
+
+## 三、腾讯混元 Hy-Memory 2.0 与专用记忆写手（`Hy-Memory-30B-A3B`）剖析
+
+`Tencent-Hunyuan/Hy-Memory`（`2026-10-16` 开源 2.0，截至 `2026-12-05` 更新至 `hy-memory==2.0.17` / `MemHub v1.0.8`，`2,066★`）首次将「记忆框架 + 专用记忆写入模型 + 桌面采集应用」三层打包开源。经核验根仓 `LICENSE`、`pyproject.toml` 与 HuggingFace 模型卡，**代码与模型权重统一采用 `Apache-2.0` 协议**（顶部腾讯声明不附加额外限制；此前社区传闻的 MIT/Apache 混杂属 PyPI 早期元数据失配）。
+
+### 1. 三场景架构与零 LLM 代码演进链（Diff Chain）
+
+- **Chat 场景（DCPM 双系统，`arXiv:2606.09483`，EMNLP 2026）**：仓库定义为 `L0–L7`（其中 `L4 IDENTITY`、`L5 KNOWLEDGE` 标注保留，故官网/文档在“6/7/8 层”口径间存在混用）。白班 `System 1` 将事实变更串成双向 `supersedes` 演化链；夜班 `System 2`（`ultra` 模式 `client.evolve()`）归纳 `L6 SCHEMA` 心智模型与带有效期的 `L7 INTENTION` 前瞻意图（论文报告开启 System 2 在 `PersonaMem-v2` 上最高提升 `+5.20`，在片段直接召回上提升最小）。
+- **Working 与 Coding 场景（`pro`/`ultra` 生效）**：从工具轨迹沉淀双层结构——每次会话必产 1 条 `WorkingFact`（覆盖旧事实时标 `superseded` 并维护 `fact_chain_summary`）与 0–N 条过阈值的 `Experience`（含 `search_keys`、`solution`、`boundary_envs`、`confidence`），两者双向引用。
+- **零 LLM 版本演进链（`hy_memory/coding/chain_store.py`）**：最具工程启发性的设计——不调用 LLM，确定性采集 Git diff 或工具轨迹 `path/old/new`，按 `(branch, file, function)` 建链，定位为**装饰器而非检索器**：先由向量+BM25 召回事实，再于其下挂载真实历次代码变更与用户原话（`chain_block` 默认关闭，需开启 `MEMORY_CODING_CHAIN_BLOCK_ENABLED`）。
+
+### 2. 专用写入模型 `Hy-Memory-30B-A3B` 训练剖析与本机显存核查
+
+论文 `arXiv:2610.22196`（`2026-10-15`）提出训练独立记忆写手替代昂贵通用旗舰模型，经两阶段在真实部署 Harness 内端到端训练（`128×H20`）：
+
+1. **Stage 1（Memory OPD，在策略蒸馏）**：学生模型沿自身写出的记忆状态链续写，由冻结的旗舰教师模型（`Hy3`）提供逐 Token 监督，解决离策略分布偏移。
+2. **Stage 2（Attributed Memory RL，归因分块 GRPO）**：按约 10 轮/Chunk、最多 5 Chunks/Window 切分，每个窗口展开 8 条 rollout 并保留最高总分记忆库跨窗口传递；奖励由四部分构成——**正向事实探针（`164,576` 条，经五类区分测试自 `478k` 过滤）**、**防编造陷阱题（`8,599` 条）**、**存储增长惩罚**与**跨 Chunk 结果归因（`60,800` 题，禁前窗冒领）**。
+3. **跨 Harness 评测口径与 4 类静默训练失败**：在**固定 `20%` 子采样**的 4 框架 × 6 指标矩阵上，`Hy-Memory-30B-A3B` 宏均分 **`55.49`**（Mem0 `54.02` / Hy-Memory `60.55` / MemOS `50.51` / 留出集 EverMemOS `56.89`），微弱领先 `Claude Opus 5`（`54.62`）与 `DeepSeek V4.1 Flash`（`53.64`），较基座 `Hy3-A3B Base`（`47.66`）提升 `+7.83pp`；但领先主要来自留出集 `EverMemOS`（`+2.85pp`），在自家 `Hy-Memory` 与 `MemOS` 上与 Opus 5 几乎持平（`+0.02pp` / `+0.01pp`），且论文缺少受控消融与多 seed 重复。其总结的 **4 类静默 RL 故障**（跨窗持久化假阳性、教师字段缺失致梯度归零、默认分页截断全文、多沙箱轨迹 ID 串台）属高复用工程避坑清单。
+4. **本机 `RX 9060 XT 16GB` 显存适配判决**：`30B-A3B` 虽仅激活 3B 计算量，但必须驻留全部 30B 专家权重——经 HuggingFace 实查，BF16 占 `60.13 GB`、FP8 占 `30.58 GB`、GGUF `Q4_K_M` 仍达 **`18.24 GB`**（超出 16GB 显存）、`Q3_K_M` 占 `14.45 GB`（几无 KV Cache 余量），仅极端专家低比特混合量化 `Q8_0-expsIQ2_XXS`（`9.14 GB`）或 `expsIQ1_M`（`8.03 GB`）可塞入单卡，实盘性价比极差。
+
+### 3. `Agent Memory Atlas` 源码审计缺陷与企业多租户红线
+
+`Agent Memory Atlas`（`2026-11-03`，审阅 commit `d2e9cdaf`，评分 `2/7`）与第三方客服场景风控审读共同暴露出 `Hy-Memory 2.0` 的五项高危工程缺陷（截至 `2026-11-21` `v1.0.8` 公开提交记录未见针对以下安全边界的修复记录）：
+
+1. **删除纠错反而复活旧值**：删除替代链头节点时，`_repair_evolution_chain_on_delete`（`hy_memory/client.py:2584-2672`）将前驱旧记录恢复为 `active` 且 `is_latest`——删除「用户喝茶」会让已被淘汰的「用户喝咖啡」复活。
+2. **聊天写手盲信 LLM 输出的 UUID**：聊天对账路径未校验模型返回的 `memory_id` 是否属于候选集（`reconciler.py:1456-1530`），存在误覆盖/幽灵替代风险（编程路径已做白名单校验）。
+3. **多租户作用域失守与身份越权**：HTTP 服务端无鉴权放行任意来源；OpenClaw 插件工具允许模型传入 `userId` 覆盖配置用户（`plugins/openclaw/tools/memory-search.ts:17-31`）；MemHub 召回虽校验了授权范围却在检索时搜索 `local` 全部记忆。在真实企业/客服接入中，**绝不能把 SDK 的 `user_id`/`user_ids` 参数当成鉴权边界，更严禁允许自然语言或 LLM 扩展 `user_ids` 集合**；须强制将「历史记录 / 当前有效状态 / 允许执行的业务动作」三对象解耦，并过 4 组确定性验收门禁（同客换会话、跨租户同号碰撞、政策变更、权限撤销——任何跨租户检索命中即使被 reader 拒答亦判作用域失败）。
+4. **经验投毒缺口与评测脚本缺位**：框架止步于 `Trace → Fact → Experience`，缺乏类似本机 `OSB skill-proposals` 的隐藏集评测与人工审批门控，偶然绕过易沉淀为误导性经验；此外仓库尚未提交模型卡所称的 `LoCoMo/LongMemEval/PersonaMem-v2` 完整评测工具链。
+
+---
+
+## 四、文件系统上下文、Markdown 影索引、多框架横评与检索范式回归
+
+### 1. `OpenViking`（字节火山引擎，`v0.3.22+`）演进与边界核验
+
+- **架构增量与内部核心算法**：仓库包含 Python 管线 + Rust `crates/ragfs`/`ov_cli`（底层虚拟文件系统）+ C++ 向量索引引擎；核心以 `viking://` 统一承载 Memory / Resource / Skill，并按单条目 **`L0`（`.abstract.md` ~100 tokens）/`L1`（`.overview.md` ~2k tokens）/`L2`（完整正文）** 渐进加载。源码级三大机制包括：① **自底向上增量 DAG（`SemanticDagExecutor`）**：先对叶子文件生成摘要（超 100 行代码先经 AST 抽骨架再总结），单次 LLM 调用同时产出目录 `L1` 与自动截取的 `L0`，文件/目录哈希未变则复用旧摘要；② **优先队列并行目录递归检索（`HierarchicalRetriever`）**：全局先扫 top-10 目录，用最大堆每轮并行展开 4 个高分目录，按 `final_score = α × child_score + (1 − α) × parent_score` 传播父目录信誉，配三重收敛停机（连续 3 轮 top-k 不变 / 结果池停滞 / `visited` 去重）、类 Hacker News 热度衰减（频率 Sigmoid × 7 天半衰期）与 `THINKING` 模式逐轮精排（故障回退向量分）；③ **`ExtractLoop` ReAct 自迭代**：会话提交后最多 3 轮 ReAct 调用 `read` 核对现有记忆，输出 `upsert`（`patch`/`replace`/`immutable`）/`delete`/`link` 操作并自动触发上层 `L0/L1` 重建，配合 10/11 类记忆目录树及内置运行时 **`VikingBot`**（7 工具、三沙箱模式与 `account → user → agent` 三级多租户隔离）。工程代价在于大规模摄入期每文件/每目录均需 LLM 摘要导致 Token 与延迟开销高，且 L0/L1 质量强依赖模型能力。
+- **基准与宣传去水**：官方 `v0.3.22` README 报告三款 Agent 接入 OpenViking 后 LoCoMo 准确率由 `24–57%` 升至 `80–83%`、输入 Token 降低 `34.3–91.0%`，`tau2-bench` 经验记忆带来 `+6.87pp`（retail）与 `+11.87pp`（airline）提升；但 `Agent Memory Atlas` 核查指出仓库仅提交评测运行器而**未提交支撑头条数字的原始结果产物**。此外，官方狼人杀 Demo 胜率图实际仅统计 **`N = 11` 局**（2/3 号有记忆玩家与 5 号无记忆玩家终局胜率同约 `55%`），仅具定性展示意义。**本机仍维持原 ADR：仅限多群友社交 Bot 或共享多租户中台按需使用，不替换 `deja + OSB`。**
+
+### 2. 轻量对照：`MemSearch`、`Honcho`、`Mem0`、`MemOS`、`Mnemis` 与 `OpenAI Dreaming`
+
+- **`MemSearch`（`zilliztech/memsearch` `v0.4.27`，`MIT`）**：由向量库厂商 Zilliz 打造，却确立了两项极具含金量的反锁定原则——① **Markdown 文件是唯一正本（Source of Truth）**，Milvus 仅作可随时删毁重建的「影索引（Shadow Index）」；② 从重复工作流蒸馏出的技能候选存入独立 Git 仓库 `.memsearch/skill-candidates/`，**默认关闭且全程保持惰性（Inert）**，绝不自动写入 Agent 技能目录，须由人类 diff 审查后安装。该哲学与本机 `obsidian-vault + qmd-kb + OSB skill-proposals` 高度一致。
+- **`Honcho`（`plastic-labs/honcho` `v3.8.0`，`AGPL-3.0`）与事实/画像双轨论**：将客观事实记忆（`Hindsight`）与主观人格画像（`Honcho` `workspace → peers → sessions → conclusions` 辩证推理 + `dream` 生成 `peer card`）物理分离。实盘复用 PG+vLLM 自托管空闲仅占 `~435 MiB` 内存 / `<2%` CPU，API 延迟 `11–13ms`。*排障注记*：其基于 Cloudflare Workers 的 MCP 服务经 `wrangler dev` 启动时**不继承 Shell `export` 环境变量**，必须写入 `mcp/.dev.vars`，否则静默回退云端 `api.honcho.dev` 报 `401`。单用户单 Agent 场景严禁过度设计引入第二套数据库，仅多 Agent 共享隔离画像或多用户产品才需考虑。
+- **`Mem0`（`arXiv:2504.19413`）与 `MemOS`（`v2.0.36`）**：`Mem0` 论文在 LoCoMo 上以 `176` tokens（对比全上下文 `26,031` tokens，p95 延迟 `1.44s vs 17.12s`）取得 `66.88`（`Mem0g` `68.44`，Temporal `58.13` vs OpenAI `21.71`，Full-context `72.90 ± 0.19%`）；但 `Agent Memory Atlas` 指出其 OSS 最新 V3 写路径已简化为单次 LLM 仅追加哈希去重，且 README 中的多项时序/衰减操作在开源代码内直接抛出平台专属错误。`MemOS` 通过 `GeneralMemCube` 试图打通文本、偏好、KV/前缀缓存（Activation）与 LoRA 参数记忆，视野最广但实现成熟度不均，选型须逐模块实测。
+- **`Microsoft Mnemis` 与 `OpenAI Dreaming`**：`Mnemis`（`MIT`）以 Base Graph + Hierarchical Graph 双路实现 System-2 全局遍历（论文用 `GPT-4.1-mini` 报告 LoCoMo `93.9` / LongMemEval-S `91.6`）；`OpenAI Dreaming`（`2026-06-04` 升级）展示消费级产品的收敛方向——后台异步整合长期画像，并强制提供面向人类的可读摘要与驳回纠错界面。
+
+### 3. `Hermes Agent` 外部记忆四层分工与单插件铁律
+
+`NousResearch/hermes-agent`（`v0.23.6`，`268K★`）的记忆设计代表了通用个人 Agent 宿主的最佳实践范式：
+
+1. **四层职责切分（外挂是增强而非替代）**：`USER.md`（用户画像）+ `MEMORY.md`（常驻稳定规则，体积受控防膨胀）+ **External Memory Provider**（海量跨会话事实与实体关系）+ **Session Search**（原始会话档案）。
+2. **互斥单插件铁律**：任何时刻仅激活**单个**外部记忆 Provider，彻底规避工具 Schema 膨胀、双重自动写入竞争与召回冲突。
+3. **四类后端选型梯度**：本地零运维起步选 `Holographic`（SQLite + FTS5 + 信任分）；重图谱/反思选 `Hindsight`（支持 Cloud / Local Embedded / Local External 三模式）；团队可读知识树选 `ByteRover`；多租户文件系统选 `OpenViking`。须注意区分「开源项目」与「宿主内置 Provider 默认端点」（例如部分宿主内置 `mem0` 默认走云端 API Key 而非本地实例）。
+
+---
+
+## 五、检索范式回归：`Grep / LSP / AST` vs 向量 `RAG` vs `SAG` 动态超边
+
+### 1. 为什么 Coding Agent 回归确定性工具（`ripgrep` / `LSP` / `AST`）？
+
+扁平向量切片 RAG 在代码库与动态工作区中存在五大结构性失配，驱动现代 Agent 回归确定性工具作「坐标发射器」：
+
+| 维度 | 确定性检索（`ripgrep` / `LSP` / `AST`） | 扁平向量切片 RAG | 适用边界裁决 |
+| :--- | :--- | :--- | :--- |
+| **匹配语义** | 精确符号、错误码、配置键、接口路径的物理事实 | 自然语言模糊意图与跨语种概念联想 | 强符号逻辑环境优先 `rg`/`LSP`；跨语种概念库优先混合检索（如本机 `qmd-kb`） |
+| **动态写入一致性** | 零副本、无状态，与磁盘最新改动 `100%` 同步 | 频繁改文件/切分支导致索引滞后或重切抖动 | 高频读写工作区禁止强依赖异步向量索引 |
+| **上下文拓扑完整性** | 返回 `file:line` 坐标，由长窗口整文件/整函数读入 | 机械切块腰斩类定义与调用栈，补丁链增延迟 | 长窗口低成本化下「坐标发射 + 整块精读」完胜碎块拼接 |
+| **Agent 探索闭环** | 命中数（`3,000 → 收窄` / `0 → 换词`）提供可观测反馈 | 向量距离对模型是不可解释单向黑盒 | 遵循「确定性底层工具约束概率性 LLM 核心」架构铁律 |
+
+> 需规避极端论断：纯 Grep 在大型代码库存在同名对象碰撞盲区，且 Embedding 模型演进并未停滞（如本机落地的 `Qwen3-Embedding-0.6B` 与 `BGE-M3` 仍在跨语言文档检索中不可替代）；最佳组合是**代码区 `rg + LSP + AST`、文档热区 `BM25 + 向量 + Reranker`（`qmd-kb`）**。
+
+### 2. 「结构找回」双路径与生产记忆治理七原则
+
+- **结构找回双路线**：扁平切片摧毁了知识结构。除 `OpenViking` 用目录树找回**层次组织结构**外，**`SAG`**（*SQL-Retrieval Augmented Generation with Query-Time Dynamic Hyperedges*，`arXiv:2606.15971`，开源 `Zleap-AI/SAG`）提出**轻量离线 + 在线关系代数建图**：离线仅抽取 `Chunk → Event`（保完整语境）与 `Chunk → Entities`（索引钩子），在线经标准关系库（SQLite / PostgreSQL）`SQL JOIN` 动态实例化共享实体的局部超边，无需重型图库即可支持多跳推理与高并发增量写（缺陷为口语模糊查询的在线实体抽取脆弱及大表 JOIN 尾延迟）。
+- **生产级长期记忆治理七原则**（综合 `DeepSeek Harness` 三插件架构实证与四分离控制面设计）：
+  1. **四对象严格分离**：区分 `Memory`（原始经历）、`Knowledge`（可检验复用对象）、`Learning`（实验假设）与 `Capability`（相对基线的实测提升）；任何 `reflect` / 自动总结仅是待验假设，严禁直接升格为权威规则。
+  2. **三层一致性验收**：明确区分「修改/删除源文件 ≠ 搜索索引已同步 ≠ 当前会话已注入片段已刷新」，避免幽灵上下文残留。
+  3. **召回记忆按不可信输入处理**：记忆库天然构成二次 **Prompt Injection** 与过期指令投毒面，宿主 Agent 必须结合当前真实代码/分支/工具结果复核，绝不盲从记忆做终局决策。
+  4. **强制溯源与显式撤回**：每条记忆绑定来源、仓库/分支、时间与验证状态，并配备可穿透索引与缓存的硬删/墓碑失效机制。
+  5. **捕获前敏感数据拦截**：在写入记忆库与入 Git 前置脱敏（严禁将明文 API Key / AccessKey 写入对话长记忆）。
+  6. **优雅降级与上下文预算排序**：记忆层故障不得阻塞主任务；注入按「相关性 × 可信度 × 新鲜度 × 项目边界」截断。
+  7. **禁止并行挂载多套自动写入记忆插件**：防止重复捕获、互相覆盖与权限边界失控。
+
+### 3. Karpathy LLM Wiki 知识预编译、`Graphify` 与企业受控 Schema 边界
+
+`2026` 年兴起的 **Karpathy LLM Wiki** 范式（`Raw Sources` 只读原档 + `Wiki` 编译层 + `Schema` 约束宪章，搭配 `Ingest / Query / Lint` 三操作）与衍生生态（如 `AgriciDaniel/claude-obsidian` `16,960★` MIT、科研全生命周期系统 `AutoSci` `arXiv:2605.31468`）本质并非替代 RAG，而是**补齐传统 RAG 缺失的「知识预编译层」**——将每次提问临时拼凑的线性开销前置为一次编译、多次复用的近似常数查询成本。但实盘落地面临明确的规模、工具与企业级边界：
+
+| 方案与定位 | 实测优势场景 | 硬性短板与误区警示 | 工程裁决 |
+| :--- | :--- | :--- | :--- |
+| **原版 LLM Wiki**（如本库 `00–40` 热区） | 个人与小中规模库（编译后 `≤ 20k–100k` tokens）；跨文档综合分析与复利沉淀 | 超 50 源自动摄入存在**摄入顺序偏见**（先入为主锚定后续判断）；自主摄入构成间接 Prompt Injection 攻击面；并发写易坏文件（须 Git 快照或块级锁） | 个人知识库首选；超百万 Token 语料须降维为「高频复杂问题预编译综合页」叠加检索层 |
+| **`Graphify`**（`safishamsi/graphify`，`Apache-2.0`，`157,211★`） | 代码库摸底（本地确定性 AST 提取核心节点与社区，无向量库） | 官方 `71.5×` 系省 Token 导航倍数而非准确率提升；未控输入范围时测试/CSS 会生成数千噪声节点；无业务 Schema 兜底时无法直接承担合同等强语义关系 | 定位为受控范围的代码库结构摸底工具，不可神化为企业文档自动图谱 |
+| **受控 Schema 混合方案**（SQLite 关系表 + 向量原文索引 + 高频综合页） | 企业合同/合规库（30 份合成合同 24 核心题实测：基础父子 RAG `25%` vs 受控 Schema `100%`） | 需前置定义业务实体、关系与风险事件表并维护条款级原文引用及权限过滤 | **工程铁律**：能用结构化字段与关系表确定的筛选、统计与主补关系，绝不交给向量召回或 LLM 临时猜 |
+
+---
+
+## 六、本批剪藏主要事实勘误与排雷汇总（2026-12-05）
+
+- **排除两篇高危低质剪藏**：`2026年OpenClaw长记忆 Token省91%...` 属重度阿里云返佣 AI 幻觉软文（捏造假仓库 `github.com/OpenViking/OpenViking`、在 Alibaba Cloud Linux 3 写 `apt`、示范 `chmod 777` 及把明文 OSS `AccessKey` 存入 Agent 记忆）；`GitHub每日热评｜字节火山 OpenViking 深度评测` 属标题党（正文仅复盘静态扫描器只解析出 `3/2970` 个 JS 文件的故障）。
+- **隔离撞名与文不对题剪藏**：`强化学习Hindsight Relabeling的三层境界` 为 `2020` 年多任务强化学习 `HER/GHRL/HIPI` 笔记，与记忆引擎无关；`Hermes + mem0 和 Hermes + MemOS` 知乎拼接剪藏全文**零 MemOS 内容**，且第三答抄错 `arXiv:2504.19413` Full-context 子分并混入 AI 示意伪代码。
+- **纠正高分剪藏中的隐藏失实**：修正 `含光` 源码剖析中「`world` = 中文 `experience` 英译版」及 `env.list` 实配 `rrf` 却声称跑 MiniLM 重排两处自相矛盾；修正 `Hindsight` 将论文共同作者（Virginia Tech / Washington Post）表述为无关第三方复现的宣传口径；修正 `OpenAI Dreaming` 发布日为 `2026-06-04`（非 `06-06`）。

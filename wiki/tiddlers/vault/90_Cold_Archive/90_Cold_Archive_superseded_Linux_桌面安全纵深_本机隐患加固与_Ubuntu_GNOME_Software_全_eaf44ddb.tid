@@ -1,0 +1,384 @@
+caption: Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）
+created: 20261202072544000
+modified: 20261202072544000
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded linux ubuntu bazzite gnome-software discover flatpak snap fwupd packagekit appimage kde gnome security supply-chain bubblewrap apparmor
+title: Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）
+type: text/markdown
+vault-path: 90_Cold_Archive/superseded/Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）.md
+vault-zone: 90_Cold_Archive
+
+# Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）
+
+> [!IMPORTANT]
+> **零猜测实证续篇说明**：本文汇总 `2026-11-14 ~ 2026-11-15` 第 22–28 轮深度对话的全部一手资料核实结论，涵盖 **Ubuntu 下 `GNOME Software` 对比 `KDE Discover` 与四合一全量升级接管**、**桌面环境与跨发行版沙盒安全源码对决**，以及 **本机 `Bazzite 45` 五大底层隐患与供应链/`AppImage` 隔离实操**。
+>
+> 前序发行版宏观决选、`dmemcg` 显存隔离、长挂机调优与基础防毒架构见主篇：[[2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）]]。
+
+---
+
+## 第一篇：Ubuntu 安装 `GNOME Software` 源码横评、摩擦消解与四合一全量升级接管实战
+
+### 1.1 `GNOME Software` vs `KDE Discover`：智能无人值守与安全性对比
+
+直接核查 GNOME Software 上游源码（`gs-update-monitor.c`）与 KDE Discover 上游源码（`UnattendedUpdates.cpp`、`DiscoverNotifier.cpp`）及 Ubuntu `26.04`（`resolute`）软件仓库配置，两者在后台自动化与安全把关上的设计差距非常显著：
+
+| 机制维度 | `GNOME Software`（`gs-update-monitor.c`） | `KDE Discover`（`UnattendedUpdates.cpp`） |
+| :--- | :--- | :--- |
+| **开箱默认状态** | **默认开启**（`download-updates = true`），后台服务跑起即生效 | **默认关闭**（`UseUnattendedUpdates = false`），需去「系统设置 → 软件更新」手动开启 |
+| **环境感知与防打扰** | **三重感知**：自动识别 **计费网络（Metered）**、**省电模式** 与 **游戏模式（`GameMode`）**——打游戏或省电时自动挂起更新，不抢带宽与磁盘 I/O | 识别计费网络与认证门户，但**不感知 `GameMode`**；依赖 `KIdleTime` **键鼠空闲满 `1min`** 即拉起 `plasma-discover --headless-update`（全屏观影或起身离开时易突然跑满后台 I/O） |
+| **热更新与离线更新分流** | **自动分流**：Flatpak/Snap/支持热刷写的固件标为 `UPDATABLE_LIVE` 在后台**静默热安装**；系统底层包仅预下载，留到关机/重启走纯净离线更新 | 拉起无头进程刷全量后端；在 Ubuntu/Kubuntu 默认 Polkit 规则下，后台触及系统源时可能弹出鉴权密码框打断“无人值守” |
+| **防供应链权限膨胀熔断** | 源码内置 **`GS_APP_QUIRK_NEW_PERMISSIONS` 熔断**：若 Flatpak 更新包**偷偷新增了沙盒权限**（如新版本索要 `--filesystem=host`），**自动拦截静默更新**并等待用户人工批准 | 无同等级的权限膨胀自动熔断拦截逻辑 |
+| **安全审查与响应手感** | 每个应用详情页提供红/黄/绿 **「安全性（Safety）」评级磁贴**（将沙盒/X11/审查状态翻译为人话）与 Flathub 开发者认证蓝标；GTK4 / Libadwaita 界面轻快 | 仅平铺展示原始权限项，不主动亮红黄牌警告；集成系统包/Flatpak/Snap/`fwupd`/`KNewStuff` 全部源，冷启动常转圈刷元数据卡顿 10～20 秒 |
+
+> [!NOTE]
+> **Bazzite 实机生态佐证**：当前正在运行的 **Bazzite 45 Kinoite (KDE)** 也因嫌 `plasma-discover` 笨重且多源耦合慢，在系统镜像层面直接移除了 Discover，改为预装纯 Flathub 高速商店 **`Bazaar`** 搭配后台 `uupd.timer` 命令行定时更新。
+
+---
+
+### 1.2 为什么在 Ubuntu 上装 `GNOME Software` 会有系统摩擦？如何实现「路线 A：纯 Flatpak 零摩擦」？
+
+核心原因在于 **Fedora 与 Ubuntu 对 `GNOME Software` 的生态定位完全相反**（依据 Ubuntu `26.04 resolute` 官方包元数据 `gnome-software 50.0-1` 与 Debian/Ubuntu `debian/control` 规则）：
+
+| 维度 | Fedora（Workstation / Silverblue） | Ubuntu 26.04 LTS（`resolute`） |
+| :--- | :--- | :--- |
+| **系统地位与维护源** | **唯一官方总管**（Red Hat 桌面核心团队主维护，全链路围绕它构建） | **社区旁支外挂**（已移出 `main` 源，降级至 **`universe`** 社区维护源；官方亲儿子是 Flutter 版 `App Center` / `snap-store`） |
+| **底层系统包后端** | Workstation 已迁移至原生高速 **`dnf5daemon-server`（`libdnf5`）**；Silverblue 对接 `rpm-ostree` + `Flatpak` | 仍依赖老旧的 **`PackageKit`（`aptcc`）** 翻译层间接驱动 `APT`（Ubuntu 26.04 版本为 `1.3.4-3ubuntu1`） |
+| **更新生态竞争关系** | 系统更新、Flatpak、`fwupd` 固件、跨大版本升级全部一家独管 | 与系统原生的 `unattended-upgrades`、`Software Updater`、`App Center`、`firmware-updater` 形成**“一屋多主”** |
+
+#### 默认安装 `sudo apt install gnome-software gnome-software-plugin-flatpak` 会踩中 4 个典型摩擦
+
+1. **Ubuntu「灰度更新（Phased Updates）」导致的幽灵更新死循环（Launchpad `#1988819`）**：APT 终端依据 `/etc/machine-id` 跳过尚未推送到本机的分批更新包（`kept back`），但 `PackageKit` 对此长期水土不服，导致商店反复提示更新却安装失败或循环残留。
+2. **后台争抢 `dpkg` 锁**：`apt-daily.timer` / `unattended-upgrades` 与 `packagekitd` 同时竞争 `/var/lib/dpkg/lock-frontend`，导致报错或阻塞终端 `sudo apt`。
+3. **APT「假 DEB 转 Snap 空壳包」状态错乱**：`firefox`、`chromium-browser`、`thunderbird` 在 APT 里是触发 `snap install` 的过渡脚本包，通过 DEB 插件点击安装极易进度条卡死。
+4. **双商店图标与全局搜索重影**：应用列表同时存在 `App Center` 与 `Software`，按 `Super` 搜软件出现双倍结果（且常驻后台 `gnome-software --gapplication-service` 约占 `150 MB ~ 400 MB` 内存）。
+
+#### 路线 A：只需 Flatpak 商店与智能热更新（`debian/control` 隐藏解耦装法）
+
+核查 Ubuntu 26.04 `gnome-software (50.0-1)` 的 **`debian/control` 第 52 与 121 行**，打包维护者保留了一层虚拟包解耦机制：
+
+* 主包硬依赖写的是 `gnome-software-plugin-deb (= 50.0-1) | gnome-software-plugin (= 50.0-1)`；
+* 而 **`gnome-software-plugin-flatpak` 自身提供了 `Provides: gnome-software-plugin`**；
+* `.deb` 插件与 `packagekit` 仅存在于 `Recommends`（推荐依赖）中。
+
+因此，在 **Ubuntu 26.04 GNOME 桌面** 上仅需追加 **`--no-install-recommends`**，即可零摩擦把系统补丁留给原厂 `unattended-upgrades`、让 `GNOME Software` 专注接管 Flathub：
+
+```bash
+sudo apt install --no-install-recommends gnome-software gnome-software-plugin-flatpak
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
+随后进入 **「GNOME 设置 → 搜索（Search）」** 关闭默认 `App Center` 的全局搜索开关即可彻底消除重影。*(注：若使用 **Kubuntu 26.04 KDE**，不建议跨桌面强装 GTK4 的 `gnome-software`，保留 Discover 浏览并通过轻量 `systemd --user` 定时执行 `flatpak update -y --noninteractive` 更干净。)*
+
+---
+
+### 1.3 路线 B：`GNOME Software` 四合一全量升级大一统方案（DEB + Flatpak + Snap + `fwupd` 固件）
+
+如果你希望像在 Fedora Workstation 一样，在 Ubuntu 24.04 / 26.04 上让 **`GNOME Software` 单一界面接管全部 4 类更新**，源码层面完全支持，其分流与接管拓扑如下：
+
+```mermaid
+flowchart LR
+    GS["GNOME Software (50.0-1) + GsUpdateMonitor"] --> PKG["DEB 系统包 (PackageKit 1.3.4-3ubuntu1)"]
+    GS --> FLAT["Flatpak 应用与 Runtime (libgs_plugin_flatpak)"]
+    GS --> SNAP["Snap 应用 (libgs_plugin_snap -> snapd API)"]
+    GS --> FW["硬件与 BIOS 固件 (libgs_plugin_fwupd -> fwupd)"]
+    PKG --> OFF["systemd 离线重启更新 + Plymouth 进度条"]
+    FLAT --> LIVE["后台静默热更新 + 权限膨胀自动熔断"]
+    SNAP --> HOLD["snapd --hold=forever 冻结自刷 + 仅放行定向刷新"]
+    FW --> MIX["热刷外设固件即时完成 / UEFI 胶囊进重启离线刷写"]
+```
+
+要让这套机制在 Ubuntu 上**真正生效而不静默失灵或互相抢锁**，必须拆掉 Ubuntu 打包源码（`debian/rules`）埋下的 **2 处阉割** 并请退原生竞争服务，严格执行以下 **5 步配置**：
+
+#### 第 1 步：显式点名装齐 4 个后端插件（绕开 `debian/rules` 的 `fwupd` 阉割）
+
+核查 `salsa.debian.org/gnome-team/gnome-software` 的 **`debian/rules` 第 184–190 行**：
+
+```makefile
+# Ubuntu doesn't need the fwupd plugin
+ifeq ($(shell dpkg-vendor --query vendor),Ubuntu)
+    dh_gencontrol -- -Vplugin:Recommends='gnome-software-plugin-deb'
+else
+    dh_gencontrol -- -Vplugin:Recommends='gnome-software-plugin-fwupd [linux-any], gnome-software-plugin-deb'
+endif
+```
+
+Debian 默认推荐安装的 `gnome-software-plugin-fwupd` **在构建 Ubuntu 包时被硬编码剔除**，因此必须手动显式装齐全部 4 个插件：
+
+```bash
+sudo apt update
+sudo apt install gnome-software \
+  gnome-software-plugin-deb \
+  gnome-software-plugin-flatpak \
+  gnome-software-plugin-snap \
+  gnome-software-plugin-fwupd
+
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
+#### 第 2 步：补回被 Ubuntu 删除的登录自启（治好“重启后后台监控彻底停摆”）
+
+核查 **`debian/rules` 第 170–173 行**、Ubuntu `resolute` `gnome-software` 文件清单与上游 **`src/gnome-software.service.in`**：
+
+1. 打包规则直接写了 `# Ubuntu doesn't need the autostart file` 并执行 `rm -rf debian/gnome-software/etc/xdg/autostart`；
+2. `/usr/lib/systemd/user/gnome-software.service` 属于 `Type=dbus`（`BusName=org.gnome.Software`），**没有任何 `[Install]` 段落**。
+3. **直接后果**：每次重启进桌面后，只要你不主动打开商店窗口或触发搜索，`gnome-software --gapplication-service` **根本不会在后台启动**，`GsUpdateMonitor` 无人值守更新完全不工作。
+
+**修复方法**：在用户级自启目录补回服务拉起项，并在 GNOME Software 右上角菜单 **首选项（Preferences）** 中开启 **自动更新（Automatic Updates）**：
+
+```bash
+mkdir -p ~/.config/autostart
+cat << 'EOF' > ~/.config/autostart/org.gnome.Software.desktop
+[Desktop Entry]
+Type=Application
+Name=GNOME Software Background Service
+Exec=/usr/bin/gnome-software --gapplication-service
+OnlyShowIn=GNOME;ubuntu;KDE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+EOF
+```
+
+#### 第 3 步：请退原生竞争前端与 APT 后台定时抢锁（保护 `ubuntu-desktop` 元包！）
+
+1. **卸载重复的官方 Snap 图形前端**（消除双商店与 `fwupd` 双通知）：
+
+   ```bash
+   sudo snap remove --purge snap-store firmware-updater
+   ```
+
+2. **停用 APT 后台定时抢锁服务**（把 APT 更新调度唯一交给 `PackageKit`）：
+
+   ```bash
+   sudo systemctl disable --now apt-daily.timer apt-daily-upgrade.timer unattended-upgrades.service
+   ```
+
+   同时覆写 `/etc/apt/apt.conf.d/20auto-upgrades`：
+
+   ```bash
+   cat << 'EOF' | sudo tee /etc/apt/apt.conf.d/20auto-upgrades
+   APT::Periodic::Update-Package-Lists "0";
+   APT::Periodic::Unattended-Upgrade "0";
+   EOF
+   ```
+
+3. **无损屏蔽 `update-notifier` 弹窗**：
+   > [!WARNING]
+   > **严禁 `sudo apt purge update-notifier`！**
+   > 经核查 Ubuntu 26.04 `ubuntu-desktop` 元包依赖表，`update-manager` 与 `update-notifier` 是 `ubuntu-desktop` 的硬依赖（`Depends`）。强行卸载会连带移除 `ubuntu-desktop` 元包，为日后跨版本升级埋雷。
+
+   正确做法是在当前用户目录屏蔽其自启：
+
+   ```bash
+   cp /etc/xdg/autostart/update-notifier.desktop ~/.config/autostart/
+   echo "Hidden=true" >> ~/.config/autostart/update-notifier.desktop
+   ```
+
+#### 第 4 步：一行配置破除 APT「灰度更新（Phased Updates）」死循环
+
+Ubuntu Foundations 官方文档确认，APT `2.1.16+` 对所有调用 `libapt` 的工具（含 `PackageKit`）按 `/etc/machine-id` 实施分批灰度扣留。若完全由 `PackageKit` 接管，写入以下配置让其与 `apt` 一致并立即拉取全部更新（代价是放弃官方灰度观察窗口）：
+
+```bash
+echo 'APT::Get::Always-Include-Phased-Updates "true";' | sudo tee /etc/apt/apt.conf.d/99-phased-updates
+```
+
+#### 第 5 步：用 `--hold=forever` 让 `snapd` 听命于单点调度
+
+核查上游 `plugins/snap/gs-plugin-snap.c`（**第 970–986、2586–2611 行**）：
+
+* `gs-plugin-snap` 通过 `snapd_client_find_refreshable_finish()` 检出可升级 Snap 并标为 `GS_APP_STATE_UPDATABLE_LIVE`，更新时逐一调用**定向刷新请求** `snapd_client_refresh_async()`（源码第 2586 行注释明确：`snapd` 不支持仅预下载后应用，`GS_PLUGIN_UPDATE_APPS_FLAGS_NO_APPLY` 为空操作）。
+* 但 `snapd` 默认每天还会在后台自主轮询刷新 **4 次**。根据 Snapcraft 官方文档（*Manage updates*，`snapd 2.58+`），执行**不带包名**的全局冻结命令：
+
+```bash
+sudo snap refresh --hold=forever
+```
+
+* **精确机制**：文档明确写明，不指定具体 Snap 名称时，`--hold=forever` **仅拦截 `snapd` 的后台定时自动刷新（auto-refreshes）**，而**放行来自 `GNOME Software` 或手动的显式/定向刷新**，从而真正实现 4 类更新归于一处调度。
+
+#### 接管后的 3 条硬边界与终端排障工具换代
+
+1. **跨大版本升级**：`debian/rules` 第 160 行剔除了 `libgs_plugin_fedora*`，Ubuntu 无发行版大版本升级插件，每两年升级大版本（如 `26.04 -> 28.04`）仍需运行 `sudo do-release-upgrade`（或 `update-manager -c`）。
+2. **专有驱动与 Livepatch**：NVIDIA 专有驱动、Broadcom 无线固件与 Ubuntu Pro / Livepatch 仍归 **「软件和更新」（`software-properties-gtk`）** 管理，不可卸载。
+3. **避开空壳过渡 `.deb`**：搜索 `firefox`、`chromium-browser`、`thunderbird` 时，检查详情页右上角 **「来源（Source）」下拉框**，直接选 **Flathub** 或 **Snap Store**，勿选过渡 `.deb`。
+4. **终端调试改用 `pkgcli`**：核查 Ubuntu 26.04 `packagekit (1.3.4-3ubuntu1)` 官方 Changelog，旧版命令行排障工具 `pkcon` / `packagekit-tools` 已正式移除，排查 PackageKit 事务请使用内置新工具 **`pkgcli`**。
+
+---
+
+## 第二篇：桌面环境与跨发行版沙盒安全架构源码对决
+
+### 2.1 `GNOME (50 / 51)` vs `KDE Plasma (6.6 / 6.8)` 桌面安全差异全览
+
+从底层设计哲学来看：**GNOME 走“默认零信任严格设防路线”**，**KDE 走“功能自由度优先、风险开关交予用户路线”**。结合本机 `Bazzite 45 KDE`（Plasma `6.8.2`）实测与上游源码核查：
+
+| 安全维度 | **GNOME (50 / 51)** | **KDE Plasma (6.6 / 6.8)** |
+| :--- | :--- | :--- |
+| **后台进程窃听剪贴板** | **免疫**：`Mutter` 出于安全红线拒绝实现 `wlr-data-control` / `ext-data-control-v1`，仅前台聚焦窗口可读剪贴板 | **高危暴露**：实测 `wayland-info` 显示 KWin 开启了 `ext_data_control_manager_v1`；虽用 `wp_security_context_v1` 拦住 Flatpak，但**宿主机裸跑脚本或 AppImage 可全程静默监听 `Ctrl+C`** |
+| **剪贴板历史落盘** | **不落盘**：仅存内存，重启清空 | **默认明文落盘**：实查本机 `~/.local/share/klipper/history3.sqlite`（及 `-wal` 日志）已累积 **`4.1 MB` 明文历史** |
+| **零点击缩略图与后台索引沙盒** | **Rust + 双重沙盒**：GNOME 48–51 图像解码全面迁移至 Rust **`Glycin`**（每次解码独立拉起 **`bwrap --unshare-all` + `seccomp`**）；`localsearch-extract` 内置 **`seccomp-bpf` 白名单**（违规触发 `SIGSYS` 强杀） | **无内置沙盒**：实查本机 `kde-baloo.service`（`baloo_file`）与 Dolphin `kioworker thumbnail.so` **无 `bwrap` 或 `seccomp` 隔离**，直接以完整用户权限解析下载的恶意图片/PDF |
+| **插件/主题供应链审计** | **`extensions.gnome.org` 强制逐行人工审计代码**（上架与每次更新均审），锁屏自动禁用第三方扩展 | **KDE `KNewStuff` 商店免审上传**：全局主题可内置 QML/Bash 脚本，2024 年曾发生恶意全局主题执行 `rm -rf` 删空家目录事故 |
+| **`Xwayland` 旧 X11 应用按键防监听** | 无对应细粒度图形开关 | **反超**：系统设置 → 安全与隐私 → 应用权限 → 旧版 X11 应用支持，可按档位拦截后台监听 |
+| **锁屏崩溃容错（Fail-Closed）** | `gnome-shell` 单进程，锁屏崩则整个 Wayland 会话销毁回退登录屏（长挂任务丢失） | **反超**：`kscreenlocker_greet` 与 `kwin_wayland` 进程分离，崩溃仅锁死黑底红字页，切 TTY 执行 `loginctl unlock-session` 可无损救回运行数周的后台任务 |
+| **钥匙串隔离与登录器** | **打平**：`GNOME Keyring`/`oo7` 与 `KWallet` (`ksecretd`) 同样在解锁后对宿主机本地脚本缺乏调用方隔离；对 Flatpak 均支持按应用隔离的 `org.freedesktop.portal.Secret`；Rootless `GDM` 与本机全新 Rootless Wayland `plasma-login-manager-6.8.2` 已平权 *(若选保守的 `Kubuntu 26.04 LTS` 需留意是否仍留用老 `SDDM`)* | 同左 |
+
+> [!TIP]
+> **保留 `Bazzite 45 KDE` 的 30 秒必做三大封堵动作**：
+>
+> 1. 右键托盘剪贴板图标 → **配置剪贴板** → 取消勾选 **“跨桌面会话保存历史记录”** 并清空旧 `history3.sqlite`；
+> 2. **绝不**在系统设置“获取新全局主题”内安装来历不明的第三方主题脚本包；
+> 3. 不用桌面全文搜索时执行 `balooctl6 disable` 关闭无沙盒索引进程。
+
+---
+
+### 2.2 `Bazzite 45` vs `Ubuntu 26.04.1 LTS`：Flatpak 与 AppImage 安全实证对比
+
+实机检测 `Bazzite 45.20261105`（`ps -eo pid,label,comm,args`、`sysctl`、`findmnt`）并对照 Ubuntu `26.04`（`resolute`）`AppArmor` 配置与官方文档，彻底破除“SELinux 默认隔离桌面软件”的迷思：
+
+1. **先破最大误区：Bazzite 的 SELinux 默认不隔离 Flatpak 与 AppImage**
+   尽管系统处于 `SELinux Enforcing`，但整个桌面会话、已运行的 Flatpak（`/usr/bin/bwrap`、`epiphany`、`fcitx5`）及 AppImage（`deepseek_harness`、`goose`）的标签**全部为 `unconfined_t`（非受限域）**；预装的 `flatpak-selinux` 策略仅将系统安装助手 `/usr/libexec/flatpak-system-helper` 标记为 `flatpak_helper_exec_t`，唯有 `podman` 容器才会切入 `container_t` MCS 隔离域。
+2. **Flatpak 双轨取舍**：
+   * **Ubuntu 26.04（防内核提权略胜，但自动补丁链断裂）**：默认开启 `kernel.apparmor_restrict_unprivileged_userns = 1`，通过 `/etc/apparmor.d/bwrap-userns-restrict` 将沙盒内子进程叠入 `&bwrap//&unpriv_bwrap` 并 **`audit deny capability`** 剥夺容器内 Capability，阻断利用 `nf_tables` 等内核漏洞提权；**但自 23.04 起默认不装 Flatpak，且 `unattended-upgrades` 完全不管 Flatpak**，未配置自动更新极易长期带 CVE 漏洞运行。
+   * **Bazzite 45（最新运行时 + 全自动闭环胜出）**：预装 `Flatpak 1.18.4` + `bubblewrap 0.13.1`（对比 Ubuntu `0.11.1-1ubuntu0.3`），允许浏览器嵌套沙盒满血运行；且 `uupd.service`（`uupd.timer`）每日全自动静默更新全部 Flatpak 与共享 Runtime。
+3. **AppImage（无外部沙盒）的三项反直觉底层真相**：
+   * **横向进程内存防窥（`kernel.yama.ptrace_scope`）**：Ubuntu 默认严格设为 **`1`**（禁止同用户非父子进程互相 `ptrace` 窃取内存）；而实查 Bazzite `/usr/lib/sysctl.d/10-default-yama-scope.conf` 第 34 行，为兼容调试器与 Wine 游戏修改器默认设成了 **`0`**（`deny_ptrace = off`、`selinuxuser_execstack = on`），裸跑恶意 AppImage 可直接附加读取终端/密码库等其他进程内存。
+   * **内核 `userns` 提权面 vs Electron 内部渲染沙盒**：Ubuntu 默认拦截未知 AppImage 创建 `userns`（防住约 40% 依赖 `userns` 的内核提权，但 Canonical 文档亦指出宿主机宽泛放行的 `/bin/busybox`、`nautilus` 等可成绕过跳板，除非停用这些放行并设 `kernel.apparmor_restrict_unprivileged_unconfined = 1`），且因挂载点 `/tmp/.mount_XXXX` 随机导致用户极易被教程误导加上 `--no-sandbox`；**本机实测同时揭露一个打包连带坑**：许多作者为了适配 Ubuntu 而直接写死 `AppRun`——例如本机 `deepseek_harness.appimage` 内部 `AppRun` 第 92 行硬编码了 `exec "$BIN" --no-sandbox`（桌面文件第 7 行亦然），`goose.appimage_1_58_1-vulkan.appimage` `AppRun` 第 14 行则默认添加 `--no-sandbox`，**除非显式注入 `GOOSE_SANDBOX=1` 才能启用内核沙盒**！
+   * **FUSE 与失守后底座防御**：Bazzite 同时携带 SUID root 位的 `/usr/bin/fusermount` 与 `fusermount3`（Ubuntu 仅 `fusermount3`，兼容包 `libfuse2t64` 仅含动态库 `libfuse.so.2.9.9`）；但一旦被提权拿到 root，Bazzite 的 `/` 与 `/usr` 以 **`composefs` 只读模式（`ro`）** 挂载且支持 OSTree 一键回滚，远胜传统可写 `ext4`。
+
+| 安全维度 | **Bazzite 45（Kinoite 实机）** | **Ubuntu 26.04.1 LTS** | 胜出方 |
+| :--- | :--- | :--- | :---: |
+| **Flatpak 沙盒内核提权拦截** | 纯 `bwrap 0.13.1` + `seccomp`（SELinux 为 `unconfined_t`） | `bwrap` + AppArmor `unpriv_bwrap` 剥夺子进程内核 Capability | **Ubuntu** |
+| **Flatpak 自动安全补丁闭环** | **预装 + `uupd.timer` 每日自动更新**，组件最新 (`1.18.4`) | **默认未装**，`unattended-upgrades` **不更新 Flatpak** | **Bazzite** |
+| **AppImage 防恶意程序 `userns` 提权** | 默认放开非特权 `userns` | 默认 `apparmor_restrict_unprivileged_userns = 1` 拦截 | **Ubuntu** |
+| **AppImage 防同用户进程 `ptrace` 内存窃取** | 默认 `ptrace_scope = 0`（可跨进程 `PTRACE_ATTACH`） | 默认 **`ptrace_scope = 1`**（禁止非父子进程附加） | **Ubuntu**（默认） |
+| **AppImage 内部 Electron 渲染沙盒** | 原生支持开启（须防打包脚本硬编码关闭） | 默认崩溃，易诱导加 `--no-sandbox` 裸跑渲染层 | **Bazzite** |
+| **Root 失守后系统核心文件防篡改** | **`composefs` 只读 `/` 与 `/usr`**，可回滚 | 传统可写 `ext4`，root 可永久植入系统后门 | **Bazzite** |
+
+> [!TIP]
+> **Bazzite 45「取长补短」立刻补齐 `ptrace` 与 `Goose` 沙盒**（日常 Steam/Proton 不受影响，仅用内存修改器时临时调回 `0`）：
+>
+> ```bash
+> echo "kernel.yama.ptrace_scope = 1" | sudo tee /etc/sysctl.d/99-ptrace-hardening.conf
+> sudo sysctl --system
+> ```
+>
+> 并在 `~/.local/share/applications/goose.appimage_1_58_1-vulkan.desktop` 第 7 行的 `Exec=env DESKTOPINTEGRATION=1 ...` 中加上 `GOOSE_SANDBOX=1`；同时留意内置的 `Gear Lever` 管理器拥有 `filesystems=host` 与 `org.freedesktop.Flatpak=talk` 全权，仅用来管理确认过来源和哈希的应用。
+
+---
+
+## 第三篇：本机 Bazzite 45 五大隐蔽安全体检与供应链 / `AppImage` 防毒实战
+
+### 3.1 本机实机深度体检发现的 5 条高危盲区与止血措施（`2026-11-14`）
+
+1. **【断联预警】`Syncthing` 自 `2026-11-07` 重装后未安装也未运行**
+   * `/etc/fstab` 显示系统重装于 `2026-11-07`，`~/Documents/syncthing/.stfolder/syncthing-folder-cdaad1.txt` 仍在，但进程表、Homebrew、Flatpak、`systemd --user` 均无 `syncthing`，**全部 3,580+ 篇 Obsidian 笔记当前只躺在 `sda3` 单盘**。
+   * 按旧笔记 [[Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记]] 恢复同步后，**务必在 Syncthing 文件夹设置开启 `Staggered File Versioning`（阶梯式历史版本）**，防止“双向同步”在遇到误删或勒索加密时 10 秒内毁灭全部设备副本。
+
+2. **【高危网络敞口】`FedoraWorkstation` 防火墙默认全开 `1025–65535` 端口，且 `cli-proxy-api` 正无密码对局域网裸奔**
+   * 实查 `/usr/lib/firewalld/zones/FedoraWorkstation.xml` 第 24–25 行默认放行了 `1025-65535` 全量 TCP/UDP（外加 `22/ssh`）；而 `ss -tulpn` 与 `~/cliproxyapi/config.yaml` 显示 `cli-proxy-api`（PID `2628`）监听在 **`*:8317`** 且 **`api-keys` 为空**，同局域网任何设备可直接盗用 AI 额度。
+   * **止血**：在 `config.yaml` 中加入 `host: "127.0.0.1"` 并填写 `api-keys`，执行 `systemctl --user restart cliproxyapi`；再收紧防火墙：
+
+     ```bash
+     sudo firewall-cmd --set-default-zone=public
+     sudo firewall-cmd --permanent --zone=public --add-service=kdeconnect && sudo firewall-cmd --reload
+     ```
+
+3. **【存储引导雷与静默坏块盲区】`/etc/fstab` 缺 `nofail` 与单盘 Btrfs 不能自愈**
+   * `/etc/fstab` 第 52–55 行中，傲腾 Swap（`nvme1n1p1`）与 1TB 游戏盘（`/run/media/l7943416/game`）**缺少 `nofail` 参数**。若日后拆盘或老傲腾冷启偶发掉盘，系统会卡死在 `emergency.target`，且因发行版默认锁定 `root` 而报 `Cannot open access to console, the root account is locked`。两行均补上 `,nofail` 即可免疫。
+   * `/run/media/l7943416/game` 为 `Metadata, DUP` + **`Data, single`（单副本）**，且 `btrfs scrub status` 为 **`no stats available`（0 次巡检）**。单盘 `Data, single` 在闪存静默比特翻转时**只能通过校验和发现并拒读报错，无法自我修复**，需每隔 1～2 个月运行一次 `sudo btrfs scrub start /run/media/l7943416/game`。
+
+4. **【主板固件盲区】RX 9060 XT 已满血，但华擎 `B550M` BIOS 还停在 `P2.80`（`2023-05-05`）**
+   * 显卡确认跑满 **PCIe 4.0 x16（`32.0 GT/s`）+ 16GB Resizable BAR**；内核日志 `ccp: unable to access the device` 属于消费级非 PRO 锐龙正常现象。
+   * 但 OS 级 `amd-ucode` / `linux-firmware` 无法修补主板闪存中的 **PSP 与 Ring -2（SMM 系统管理模式）**。华擎 `B550M Phantom Gaming 4` 后续已更新至 **`v4.00`（`2026-09-15`，`AGESA 1.2.0.12`）**，主要修补两大关键隐患：
+     1. **`Sinkclose`（`CVE-2023-31315` / `AMD-SB-7014`）**：防内核攻破后绕过 SMM Lock 刷入格盘都清不掉的固件木马；
+     2. **微软 `UEFI CA 2011` 根证书于 2026 年 6 月集中到期**：`v3.90` 起才写入新 **`Microsoft UEFI CA 2023`** 信任库，避免未来开 Secure Boot 拒载新签名引导器。
+
+5. **【Flatpak 假沙盒与浏览器 Cookie 全裸】**
+   * 审计本机 36 款 Flatpak：处理外来高危文件的 **`PeaZip`、`Okular`、`Calibre`、`qBittorrent`** 拥有 **`filesystems=host`**；支持第三方插件的 **`Obsidian`** 拥有 `filesystems=home` + 联网 + **`sockets=ssh-auth`**。建议在 `Flatseal` 中为压缩/PDF 类只保留 `xdg-download`，并关闭 `Obsidian` 的 `ssh-auth`。
+   * Flatpak 版 `Brave` / `Chrome` 开启 `org.freedesktop.secrets=talk` 依赖宿主机共享钥匙串存主密钥，导致宿主机无沙盒的 `AppImage` / `npm` / `uv` 脚本无需弹窗即可借 D-Bus 拿走主密钥并解密浏览器登录态 Cookie（绕过 2FA）。高敏账号切勿在跑野生脚本的同一账户勾选长久免密保持登录。
+
+---
+
+### 3.2 `npm` / `uv` / `AppImage` 三层零打扰隔离实战配置（针对本机已测版本）
+
+#### 第一层：锁定 `npm` 与 `uv` 生命周期脚本 + 3 天发布冷静期
+
+实机检查本机 `npm 11.20.0`、`uv 0.13.7`（注：`bun 1.4.4` 默认已禁用三方生命周期脚本）：
+
+1. 创建 **`~/.npmrc`**（若以后装 `pnpm`，对应冷却参数为 `minimumReleaseAge=4320`，单位分钟）：
+
+   ```ini
+   ignore-scripts=true
+   min-release-age=3
+   ```
+
+2. 创建 **`~/.config/uv/uv.toml`**（临时放行某信任新包可传 `--exclude-newer-package 包名=false`）：
+
+   ```toml
+   exclude-newer = "3 days"
+
+   [pip]
+   only-binary = [":all:"]
+   ```
+
+#### 第二层：试跑陌生 Python/Node 项目与野生 MCP——用 `podman`，勿盲信 `Distrobox`
+
+实查本机 `/usr/bin/distrobox-create` 第 905–910 行源码，它硬编码了 `--volume /run/user/${container_user_uid}:/run/user/${container_user_uid}`——**`Distrobox` 默认将你的宿主机 D-Bus 钥匙串通道与 SSH 私钥代理透传进容器，完全不防窃密木马！**
+
+试跑未审计的开源项目或 MCP 时，改用本机 Rootless **`podman 6.1.3`** 仅挂载当前项目目录：
+
+```bash
+# 安全试跑陌生 Python 项目（容器内不存在 ~/.ssh、浏览器目录及 KWallet D-Bus）
+podman run --rm -it -v "$PWD:/work:Z" -w /work ghcr.io/astral-sh/uv:python3.12-bookworm-slim uv run main.py
+
+# 安全试跑陌生 Node 项目
+podman run --rm -it -v "$PWD:/work:Z" -w /work node:22-slim sh -c "npm install --ignore-scripts && node index.js"
+```
+
+#### 第三层：通用野生 `AppImage` `bwrap` 隔离启动器（适配 Bazzite `/home -> var/home`）
+
+保存以下脚本到 **`~/.local/bin/safe-appimage`** 并执行 `chmod +x ~/.local/bin/safe-appimage`。它在满血保留 `RX 9060 XT` 渲染（`/dev/dri`）、Wayland 画面与 PipeWire 声音的前提下，通过 `APPIMAGE_EXTRACT_AND_RUN=1` 绕开容器内无 FUSE 问题，把真实家目录、`$DBUS_SESSION_BUS_ADDRESS` 与 `$SSH_AUTH_SOCK` 物理抹除，配置独立持久化在 `~/AppImages/.sandbox/<软件名>/`：
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+APP="$(readlink -f "$1")"; shift
+NAME="$(basename "$APP" .appimage)"
+BOX="$HOME/AppImages/.sandbox/$NAME"
+REAL_HOME="$(readlink -f "$HOME")"
+mkdir -p "$BOX"
+
+exec bwrap \
+  --ro-bind /usr /usr \
+  --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+  --symlink usr/bin /bin --symlink usr/sbin /sbin \
+  --ro-bind /etc/resolv.conf /etc/resolv.conf \
+  --ro-bind /etc/ssl /etc/ssl --ro-bind /etc/pki /etc/pki --ro-bind /etc/fonts /etc/fonts \
+  --proc /proc --dev /dev --dev-bind /dev/dri /dev/dri \
+  --tmpfs /tmp --tmpfs /var \
+  --symlink var/home /home \
+  --bind "$BOX" "$REAL_HOME" \
+  --ro-bind "$APP" /tmp/target.AppImage \
+  --tmpfs /run --dir "$XDG_RUNTIME_DIR" \
+  --ro-bind-try "$XDG_RUNTIME_DIR/${WAYLAND_DISPLAY:-wayland-0}" "$XDG_RUNTIME_DIR/${WAYLAND_DISPLAY:-wayland-0}" \
+  --ro-bind-try "$XDG_RUNTIME_DIR/pipewire-0" "$XDG_RUNTIME_DIR/pipewire-0" \
+  --unsetenv DBUS_SESSION_BUS_ADDRESS --unsetenv SSH_AUTH_SOCK \
+  --setenv HOME "$HOME" --setenv APPIMAGE_EXTRACT_AND_RUN 1 \
+  --die-with-parent \
+  /tmp/target.AppImage "$@"
+```
+
+> [!NOTE]
+> **附：断掉 Flatpak 之间互读浏览器钥匙串的后路**
+> 本机 `/usr/share/xdg-desktop-portal/portals/kwallet.portal` 已支持按应用分配独立密钥的 `org.freedesktop.impl.portal.Secret`。在 `Flatseal` 中选中 `Brave` / `Chrome`，删掉 **Session Bus → Talks** 下的 `org.freedesktop.secrets`、`org.kde.kwalletd5`、`org.kde.kwalletd6`，浏览器会自动切换为互相隔离的独立 Portal 密钥 `v12` *(注：切换后原先已保存登录的站点需重新登录一次)*。
+
+---
+
+## 关联知识库延伸阅读
+
+* [[2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）]]
+* [[2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]]
+* [[本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案]]
+* [[2026 AMD 游戏 Linux 发行版研究（Bazzite、Fedora KDE、CachyOS、Nobara、PikaOS）]]
+* [[Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）]]
+* [[Arch Linux 近期社区发展、核心议题与技术路线深度调研（2024-2026）]]
+* [[Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记]]
+* [[Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案]]

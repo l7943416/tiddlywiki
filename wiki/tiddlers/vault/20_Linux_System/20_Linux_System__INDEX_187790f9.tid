@@ -1,0 +1,32 @@
+caption: 20_Linux_System 分区索引
+created: 20261207005020000
+domain: linux-system
+kind: index
+modified: 20261207005020000
+status: active
+tags: obsidian-vault 热区主档 20_Linux_System
+title: 20_Linux_System/_INDEX
+type: text/markdown
+valid-as-of: 2026-12-07
+vault-path: 20_Linux_System/_INDEX.md
+vault-zone: 20_Linux_System
+
+# `20_Linux_System` · Linux 系统工程、Ubuntu 基线与桌面生态
+
+返回总目录：[[_MASTER_INDEX]]
+
+## 本机现行权威基线与桌面工程横评
+
+- [[Ubuntu_2604_本机实盘基线与排障总纲]] — **本机唯一权威运维主档**：`5800X3D + RX 9060 XT` 四盘拓扑、`Ubuntu 26.04.1 (GNOME 50.1 / GDM3 / gnome-keyring 50.0-1)`、`Fcitx5` Wayland 自然码双拼、`S3` 睡眠显存防 OOM 钩子、`Timeshift`、`gh-apt` 与五通道包管理
+- [[Linux_Steam创意工坊投毒加固方案]] — **本机实盘安全加固手册**：`UFW`、`20-apparmor.conf` `userns=1` 恢复、`store` 盘按需挂载、`@home` 只读 Btrfs 快照、零 `seccomp` 损耗分级隔离（`sniper` `PRESSURE_VESSEL_SHARE_HOME=0` 与单层纯 `bwrap` 断网硬沙箱）及跨发行版补丁
+- [[Linux_桌面环境与发行版工程横评_2026]] — `GNOME 50 vs KDE Plasma 6.6` 11 维底层协议对比及 `Ubuntu 26.04 vs Kubuntu 26.04` 七维中立工程裁决
+- [[PopOS_与_COSMIC_生态追踪]] — `r/pop_os` 近 3 月 665 帖实证与 Steam/ProtonDB 市场份额结构性变迁
+- [[Syncthing_自动启动配置参考]] — `systemd --user` 自动启动参考规范
+
+## 发行版与底层机制专题参考（非本机当前配置基线）
+
+- [[2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]]
+- [[2026 Linux 长睡眠免重启发行版、Ubuntu Livepatch 与 Snap-Flatpak-DEB（Firefox vs Brave）深度研究全案]]
+- [[2026 AMD 游戏 Linux 发行版研究（Bazzite、Fedora KDE、CachyOS、Nobara、PikaOS）]]
+- [[Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）]]
+- [[Arch Linux 近期社区发展、核心议题与技术路线深度调研（2024-2026）]]

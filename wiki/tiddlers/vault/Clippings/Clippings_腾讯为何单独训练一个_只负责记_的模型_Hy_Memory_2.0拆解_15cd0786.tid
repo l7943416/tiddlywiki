@@ -1,0 +1,163 @@
+caption: 腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解
+created: 20261205074821000
+modified: 20261205074821000
+source-url: https://zhuanlan.zhihu.com/p/2094551000325567093
+tags: obsidian-vault 温区参考 Clippings clippings
+title: 腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解
+type: text/markdown
+vault-path: Clippings/腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解.md
+vault-zone: Clippings
+
+5 人赞同了该文章
+
+AI 该记住什么，值得单独训练一个模型吗？ [腾讯混元](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83&zhida_source=entity) 这次给出的答案是：把交互写成长期记忆，可以作为一项独立能力来训练和评测。
+
+2026 年 10 月 16 日发布的 Hy Memory 2.0，同时交出了记忆框架、专用写手和本地应用。模型 Hy-Memory-30B-A3B 负责从交互里留下有用信息，处理表达和更新。官方的“beats Opus 5”，比较的也正是这项能力。
+
+我的判断是， **这次开源值得关注的地方，在于写入质量有了单独优化的位置。** 一个偏好没有被存下来，后续检索无从补救；客套话、临时要求和过期信息都被留下，检索又容易受干扰。这个取舍，决定了记忆库以后能提供什么证据。
+
+## 框架、写手、应用，三件套分别解决什么
+
+**Hy Memory 是框架。** Python 包为 `hy-memory==2.0.1`，官方称其为面向自演化 LLM Agent 的“双系统认知记忆引擎与 Python SDK”。它组织存储、写入和检索，给不同任务安排不同的记忆流程。
+
+**Hy-Memory-30B-A3B 是写手。** 它采用 MoE 架构，总参数约 30B，每次前向激活约 3B，也就是每次计算调用部分参数。它可以替换 Mem0、 [MemOS](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=MemOS&zhida_source=entity) 、Hy-Memory 等系统中承担记忆写入的通用 LLM 调用。框架负责安排流程，模型负责挑选、表述和更新信息。
+
+激活参数约占总量十分之一，只能说明模型的计算形态。要装载多少权重、实际占多少显存、服务成本如何，还得单独测量。
+
+**MemHub 是应用。** 这是本地优先的桌面与 [CLI](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=CLI&zhida_source=entity) 产品，旧名 One Memory。它把 Claude Code、Cursor、Codex、OpenCode、Qwen Code 等十余款应用里经用户授权的对话与编程轨迹汇入同一份记忆，让不同应用在独立授权后复用。
+
+来源读取、模型处理、应用读取记忆分别授权。官方列出的采集边界是：不包含屏幕、Accessibility / AXTree、OCR、键鼠、剪贴板或后台录音采集。源码版本为 v1.0.0，`memhub-cli` 是规划中的 npm 入口，素材取证时公共 registry 尚未收录，采用前需核对正式发行状态。
+
+讨论版本时还要留意几组区别。2026 年 10 月的 2.0 与 5 月开始发布的 1.0 有版本差别，旧版 OpenClaw 插件、六层框架等描述不能直接套用。DCPM 是“双过程认知记忆”论文的方法名，对应 arXiv:2606.09483，已被 EMNLP 2026 接收。Mem0、MemOS 是第三方框架； [EverMemOS](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=EverMemOS&zhida_source=entity) 是本次训练之外留出的评测框架。
+
+## 从哪条管线写入，决定记忆怎样保存
+
+Hy Memory 按 chat、working、coding 三类场景组织记忆。开发者先要弄清输入进入哪条管线，以及当前使用哪种模式。
+
+省略 `scene` 时，无工具调用轨迹的输入直接进入 chat，这一步分类不调用 LLM；带轨迹的输入由模型分类到 chat、working 或 coding。显式指定 `scene` 可以跳过分类。working / coding 的写入要求提供 tool-call trace，也就是工具调用及返回结果的记录，并且只在 pro / ultra 模式生效。
+
+```
+未指定 scene：
+无工具调用轨迹 → 直接进入 chat
+有工具调用轨迹 → 模型分类到 chat / working / coding
+显式指定 scene → 跳过分类
+working / coding → 要求工具轨迹及 pro / ultra 模式
+lite → 忽略场景与层级，只存原始记忆
+```
+
+**chat 保存分层的个人记忆。** 原始对话逐步形成事实、摘要、意图等记录。仓库列出 L0 至 L7，其中 L4、L5 标为 Reserved；PyPI 文案仍写“7 层”和部分尚未实现的层级，论文介绍则称 8 层。采用时需要把命名、实现状态和版本一起核对。
+
+这里的“零 LLM”有明确范围：无工具输入的自动分类可以零调用，lite 写入也不调用 LLM。pro / ultra 的 chat 仍包含模型提取与信息更新，不能把整条 chat 管线都理解成零调用。
+
+![[腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解/e5e55de80feca1d1e51b267219fff579_MD5.jpg]]
+
+官方架构图：chat 的“7-layer”沿用图中文字，层级口径差异见正文；蓝色写入含模型提取，橙色链仅用于 coding。
+
+**working 保存事实与经验两层。** 事实层每会话恰好 1 条，记录这次任务做了什么；经验层每会话 0 至 N 条，保留通过价值门槛的可复用方法。一次任务可以留下事实，但没有值得长期保存的经验。
+
+**coding 在双层记忆上增加版本演化链。** 事实提取侧重文件、函数、分支等坐标，diff 链把真实代码改动存下来。摘要省略的版本细节，尤其是后来被撤回的改动，可以通过链保留。
+
+记录 diff 不调用 LLM。检索先找到事实，版本链再附上相关修订，所以官方把它称为“装饰器”。它补足检索结果的版本细节，不单独决定要检索哪些事实。
+
+专用写手接入需要模型提取、协调和更新记忆的位置；这些调用分布在相应场景中。未部署专用写手时，仍可使用通用 LLM。
+
+## 专门训练写手，难点在奖励如何分配
+
+长期记忆经过 writer 写入、retriever 检索、reader 作答三步。写手既要避免遗漏，也要控制存储噪声，还要处理新旧信息的冲突。
+
+通用 LLM 配合框架提示词可以完成这些工作。论文希望进一步降低反复调用大模型的服务负担，并让同一个写手适配多个框架的协议。跨框架训练的意义，是让能力更多保留在模型中；实际迁移范围仍受已接入协议和评测覆盖限制。
+
+训练时还有一个更具体的问题： **最终答对一道题，应该奖励哪一次写入？**
+
+如果整条轨迹只有一个总分，没有贡献证据的步骤也可能分到奖励。一次正确写入，还可能跟着后续检索或作答错误一起受罚。研究中把这个问题叫 credit assignment，即奖励归因。
+
+把写手单独训练，可以固定检索、答题等组件，减少同时变化的因素。接下来还要进一步区分：一段输入产生的写入，到底贡献了多少有效记忆。这正是两阶段训练围绕的问题。
+
+## 两阶段训练：沿自己的状态学习，按 chunk 计算奖励
+
+第一阶段是 OPD，Memory On-Policy Distillation。学生沿自己生成的记忆状态继续写入，冻结的 Hy3 旗舰老师在这些状态上提供逐 token 监督。
+
+第二阶段进入强化学习。每个 window 从同一个初始记忆库出发，生成 8 条 rollout，也就是 8 条写入轨迹。检索、答题和裁判组件保持固定，用后续问题检查记忆是否能被找到，以及是否能支持正确回答。
+
+![[腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解/4958f3ae39bfd43c3098262d852b1579_MD5.jpg]]
+
+技术报告 Figure 1：左侧为 OPD；右侧在同一 chunk 位置比较轨迹，并将选中的最终记忆库带入下一窗口。
+
+奖励被细分到 chunk，即一段输入对应的写入单元。主要信号有四类。
+
+1. **探针** 检查具体事实有没有正确留下，让长轨迹中的写入获得更密集的反馈。
+2. **traps** 放入不该记住的内容，检验写手能否舍弃。
+3. **增长惩罚** 约束记忆库膨胀，限制“全部存下”的策略。
+4. **gold-fact 归因** 根据答题涉及的标准事实，把收益分配给提供证据的 chunk。
+
+更新采用 chunk 级 GRPO：同一位置的写入放在一组比较，逐段计算优势。这样，某条轨迹在第二段写得好，可以在这一段获得相应奖励，不必等整条轨迹的平均表现替它作决定。
+
+窗口结束时，再把各段得分加起来，选出一份最终记忆库，带到下个窗口。逐段计算训练信号与选择下一窗口的起始库，是两个不同步骤。
+
+报告记录了 164,576 条正向探针、8,599 个 traps，训练使用 128 张 H20。按素材中的“16 万”粗算，约每 19 条探针对应 1 个 trap；这是总量比例，不代表固定插入间隔。
+
+这个设计也有尚未证实的部分。按证据关联分配奖励，不能证明某次写入导致了答案正确。报告没有提供 chunk 级与窗口级 GRPO、加入 traps 前后、增长惩罚等完整消融。冻结裁判能控制变量，裁判本身的偏差仍需人工一致性与敏感性检查。
+
+## 55.49 对 54.62，能支持多强的结论
+
+“beats Opus 5”的范围，是这套固定设置下的记忆写手评测。比较只替换 writer，其他组件保持固定，各个写手从空库开始积累记忆。
+
+![[腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解/83f8686465ae74757ec9c9f3b528012d_MD5.jpg]]
+
+技术报告 Figure 3：固定 20% 子采样，六指标与四框架两级等权；纵轴带断轴，差值请以数字为准。
+
+| 口径项 | 设置 |
+| --- | --- |
+| 变化项 | 只替换 writer，其余组件与配置保持固定 |
+| 记忆库起点 | 空库 |
+| 主矩阵采样 | 固定 20% 子采样 |
+| 框架内聚合 | [LoCoMo](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=LoCoMo&zhida_source=entity) 、LongMemEval、PersonaMem-v2、Travel SPS、Shopping PS、 [CMB](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=CMB&zhida_source=entity) 六指标等权 |
+| 框架间聚合 | Mem0、Hy-Memory、MemOS、EverMemOS 四框架等权 |
+
+**总平均为 55.49%，Opus 5 为 54.62%，差 0.87 个百分点。** 这个结果描述的是写入任务，不足以推导两个模型的通用能力高低。
+
+分框架看，技术报告列出的差值更有判断价值：EverMemOS 领先 2.86 个百分点，Mem0 领先 0.60；Hy-Memory 与 MemOS 分别只领先 0.02、0.01。公开表格做过四舍五入，直接用展示数字相减，可能与报告差值略有不同。
+
+后两项被作者视为这一采样口径下的持平。图的纵轴带断轴，视觉上的柱高差也不能代替数值。模型在四框架汇总分均排名第一，并不意味着每一个细分指标都领先。
+
+EverMemOS 没有参与训练，它提供了跨框架迁移的支持证据。一个留出框架无法覆盖所有记忆系统，也不足以单独证明模型没有过拟合。固定子样本和缺少重复训练种子的结果，还限制了结论强度。
+
+对产品选型，更可复用的是比较方法：同一框架里只换写手，观察遗漏、误存和更新质量，再看后续回答是否改善。论文成绩值得进入候选名单，业务收益需要用自己的数据确认。
+
+## 四种静默失败，为什么值得抄进检查单
+
+技术报告中的工程记录，比单个总分更容易迁移到其他训练项目。四种故障都可能让流程继续运行，却使训练信号失真。
+
+**第一种，记忆库没有真正跨窗口持久化，奖励却仍非零。** 磁盘上出现文件不代表状态传递正确。检查时需要重新打开 checkpoint，确认一条已知记录能够读回。
+
+**第二种，老师请求返回成功，OPD 梯度却恒为零。** 接口成功掩盖了监督字段缺失。必要字段应缺失即报错，老师 token 的覆盖率也需要单独监控。
+
+**第三种，读取全文被默认分页截断。** 调用方以为拿到了全部记忆，实际只有默认上限内的一部分。返回数量、分页状态与 token 计数需要对应检查。
+
+**第四种，多个沙箱共用了轨迹身份。** 请求正常完成，分数却附到了另一条 rollout。需要核对每个请求的 bank 与 trajectory，确认结果属于正确的记忆库和轨迹。
+
+论文给出的原则适合直接沿用：坏策略应得到低奖励，平台故障应单独处理。先把这两类结果分开，才能判断模型到底学到了什么。
+
+## 上手之前，先确定要采用哪一部分
+
+想试框架，可以安装 `pip install hy-memory==2.0.1`。想使用专用写手，还需要另外部署约 30B 权重，官方模型页给了 [vLLM](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=vLLM&zhida_source=entity) 路径。约 3B 激活参数不代表只需装载 3B 权重，框架能安装和模型能运行是两道资源要求。
+
+想采用 MemHub，则要核对源码 v1.0.0、正式制品与授权边界。发行目标包括 Linux x64 / arm64 和 macOS arm64 / x64，暂不支持 Windows；正式支持还要求制品出现在 [GitHub Release](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=1&q=GitHub+Release&zhida_source=entity) 与发行清单中，并通过公开验证。
+
+许可也需要按组件确认。仓库总说明写 Apache-2.0，PyPI 则明确区分 SDK 的 MIT 与 MemHub 的 [Apache-2.0](https://zhida.zhihu.com/search?content_id=285590540&content_type=Article&match_order=2&q=Apache-2.0&zhida_source=entity) 。采用时要逐项读取实际版本的许可证与第三方声明，仅凭项目首页的一行标签做决定还不够。
+
+采用时，可以先在已有业务框架里保留检索与答题设置，只替换写手，测试那些反复遗漏的偏好、应该舍弃的临时信息，以及新证据能否正确更新旧记忆。能在这些具体样本上改善后续回答，专门部署一个写手才有采用依据。
+
+## 参考与延伸阅读
+
+- [Hy Memory 2.0 开源仓库](https://github.com/Tencent-Hunyuan/Hy-Memory)
+- [Hy-Memory-30B-A3B 模型页](https://huggingface.co/tencent/Hy-Memory-30B-A3B)
+- [Hy-Memory-30B-A3B 技术报告](https://arxiv.org/abs/2610.22196)
+- [MemHub 官方说明](https://github.com/Tencent-Hunyuan/Hy-Memory/tree/main/memhub)
+- [hy-memory 包与组件许可说明](https://pypi.org/project/hy-memory/)
+- [DCPM · 双过程认知记忆论文](https://arxiv.org/abs/2606.09483)
+- [微信公众号版本 · Hy Memory 2.0 三件套拆解](https://mp.weixin.qq.com/s/0wIiuEU2pgOfq1V0Ibk_3g)
+
+发布于 2026-10-16 22:32・北京・信息来源于 官方网站・包含 AI 辅助创作 作者对内容负责
+
+赞同 5

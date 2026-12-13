@@ -1,0 +1,80 @@
+author: Inkeep
+caption: Quickstart · OpenKnowledge Docs
+created: 20261125144651000
+modified: 20261125144651000
+source-url: https://openknowledge.ai/docs/get-started/quickstart
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge
+title: openknowledge-docs-quickstart
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-docs-quickstart.md
+vault-zone: 80_Inbox_Sources
+
+Set up a knowledge base with OpenKnowledge in less than five minutes.
+
+## Desktop app
+
+### Install the desktop app (macOS, Windows, Linux)
+
+Download the installer for your platform. On a Mac, the desktop app needs macOS 13 (Ventura) or later:
+
+- [macOS (Apple Silicon)](https://github.com/inkeep/open-knowledge/releases/latest/download/OpenKnowledge-arm64.dmg)
+- [Windows (x64)](https://github.com/inkeep/open-knowledge/releases/latest/download/OpenKnowledge-Setup-x64.exe)
+- [Windows (Arm64)](https://github.com/inkeep/open-knowledge/releases/latest/download/OpenKnowledge-Setup-arm64.exe)
+- [Linux .deb (x64)](https://github.com/inkeep/open-knowledge/releases/latest/download/OpenKnowledge-amd64.deb)
+- [Linux .deb (Arm64)](https://github.com/inkeep/open-knowledge/releases/latest/download/OpenKnowledge-arm64.deb)
+- [Linux .rpm (x64)](https://github.com/inkeep/open-knowledge/releases/latest/download/OpenKnowledge-x86_64.rpm)
+- [Linux .rpm (Arm64)](https://github.com/inkeep/open-knowledge/releases/latest/download/OpenKnowledge-aarch64.rpm)
+- [Run in your browser (npm)](https://openknowledge.ai/docs/reference/cli)
+- [All builds and checksums](https://openknowledge.ai/download)
+
+- **Opening the app on Linux**: Open OpenKnowledge from your desktop's app menu, or run `openknowledge` in a terminal (`openknowledge-beta` for Beta). `open-knowledge` and `ok` (`open-knowledge-beta` and `ok-beta` for Beta) are the command-line tools. Run with no arguments in a desktop terminal, they open the app too; over SSH or without a display, they run `ok start` in the current folder instead.
+- **Arch Linux (community package)**: Arch users can install [`openknowledge-bin`](https://aur.archlinux.org/packages/openknowledge-bin) from the AUR, for example with `yay -S openknowledge-bin`. It repackages the stable `.deb` and updates through pacman instead of in the app.
+- **Verify Git is installed**: OpenKnowledge uses Git for timeline and recovery.
+
+### Create a new project
+
+- Open the OpenKnowledge app. On first launch, a setup dialog offers to connect your AI tools to OpenKnowledge and to add the `ok` command to your terminal. Every option starts unchecked: tick the ones you want, then click **Finish setup**. If you skip it, re-open it later from **File → Set up OpenKnowledge integrations…**.
+- Choose **Create new project** — or pick a starter pack from the **or use a starter pack** line beneath the cards (for example **Knowledge base**) to scaffold ready-made folders and templates up front and skip the Initialize step below.
+
+### Initialize a knowledge base
+
+From your newly created project, select **Knowledge base** from the landing page, leave **Project root** selected, and click **Initialize**.
+
+### Open the knowledge base in your AI agent
+
+With no documents open, you will see a screen with an input box and a button labeled **Ask** followed by an agent's name. When an in-app agent is available, that is the default, so the conversation stays inside OpenKnowledge; on a machine where none is set up yet the button falls back to a Terminal CLI, and then to an external app. Use the chevron beside the button to pick a different agent instead — another in-app agent, a Terminal CLI, or an external app such as Claude, Codex, or Cursor — and the pick is remembered next time.
+
+### Watch your agent work
+
+An in-app agent works in OpenKnowledge's Agents panel, which opens beside the editor. If you handed the project to an external app instead — Cursor, Codex, or Claude Desktop — that agent opens the OpenKnowledge editor in an embedded window. Click on the agent icon on the right of the header to see the agent's [activity](https://openknowledge.ai/docs/features/agent-activity) across files in the knowledge base.
+
+### Explore the knowledge base
+
+The editor's sidebar shows every doc in your knowledge base. Each doc has:
+
+- A WYSIWYG body and a source-mode toggle
+- A frontmatter panel for properties
+
+When viewing a document, check out the right side pane for:
+
+- An outline of the document's structure
+- A list of incoming and outgoing links to other docs
+- A graph view of the document's links in the knowledge base
+- A [timeline](https://openknowledge.ai/docs/features/timeline-and-recovery) of recent edits with per-burst diffs and selective rollback
+
+## Web app
+
+The same editor, served locally and accessible in your browser — for any platform the desktop app doesn't cover (an Intel Mac, a server) or when you just prefer the terminal. Requires **Node.js 24+** and **`git`**.
+
+```bash
+# Install the CLI globally
+npm install -g @inkeep/open-knowledge
+
+# Create (or enter) a project folder, then initialize a knowledge base.
+# `ok init` scaffolds .ok/ and wires up Claude Code, Claude Desktop, Cursor, Codex, OpenCode, OpenClaw, Pi, Antigravity, LM Studio, and Hermes.
+mkdir my-knowledge-base && cd my-knowledge-base
+ok init
+
+# Serve the editor and open it in your browser.
+ok start
+```

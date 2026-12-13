@@ -1,0 +1,39 @@
+caption: 10_AI_Engineering 分区索引
+created: 20261208145728000
+domain: ai-engineering
+kind: index
+modified: 20261208145728000
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering
+title: 10_AI_Engineering/_INDEX
+type: text/markdown
+valid-as-of: 2026-12-08
+vault-path: 10_AI_Engineering/_INDEX.md
+vault-zone: 10_AI_Engineering
+
+# `10_AI_Engineering` · AI 工程、智能体架构与大语言模型
+
+返回总目录：[[_MASTER_INDEX]]
+
+## 核心架构与一手实证主档
+
+- [[AI_Agent_工程设计模式与长周期Harness实践指南]] — Anthropic 五大工作流模式、ACI 工具契约、长周期双阶段 Harness、`Claude Agent SDK` 四层矩阵与 `/insights` 遥测复盘
+- [[提示词工程与高阶推理框架体系指南]] — 三类模型底座、20+ 框架去重、样例驱动与先计划审批流、CoT/SC/ToT/Step-Back/DoT 谱系及 `2024 → 2026` 八大范式纠错
+- [[AI_Agent_工作台与ACP生态全景对比]] — 本机 `Antigravity + Codex CLI` 双核基线、`~/.local/opt` 独立运行时、`OpenHuman`/`OpenChamber`/`OpenWork`、`OpenCode 2.4.3` 多代理与 `ToS` 合规矩阵
+- [[OpenKnowledge_架构原理与本地优先知识库横评]] — `inkeep/open-knowledge` 双向无损 CRDT 架构、19 个 MCP 工具、本机 `ok v0.89.18` 实证及与 `Obsidian` / `Logseq` / `思源笔记` / `SilverBullet` / `Anytype` 六大横评
+- [[Agent_记忆架构与本地RAG演进蓝图]] — 四层记忆分离、`deja + OSB` 对比外部记忆引擎最新实证、已上线 `qmd-kb`、代码 `Grep/LSP` vs `RAG/SAG` 边界与 `Gemini Notebook` 话题沙盒
+- [[AI_Agent_外部长期记忆引擎源码剖析与横评]] — `Hindsight v1.3.1`（PG 源码/Issue `#3509`/实操排障）、`Hy-Memory 2.0`（30B-A3B 写手/GGUF 显存/Atlas 5 漏洞）、`OpenViking`/`Honcho`/`MemSearch`/`Mem0`/`MemOS`/`Mnemis`/`Dreaming` 横评与 `Grep vs RAG vs SAG` 范式回归
+- [[LLM_多语言能力折损与上下文腐烂机制]] — BPE 分词膨胀、非英文双重 `Context Rot`、多语言基准与非对称语言控制准则
+
+## 工具链手册与技能生态
+
+- [[Google_Antigravity_完整用户手册]] — `Antigravity 2.0`、`agy CLI`、MCP、Skills/Rules/Hooks 完整手册
+- [[OpenKnowledge_完整用户手册]] — `ok v0.89.21` 源码级 12 章全功能手册：CRDT/Shadow Git、编辑器与 17 组件、9 套工作流、Skills Studio、Ollama 混合 RAG、19 个 MCP 工具、`agy acp` 接入、Remote Control 与 22 CLI 排障
+- [[Claude_Skills_深度研究报告]] — `Claude Skills` / `agentskills.io` 渐进披露协议、安全边界、`2026-12` 一手规范勘误与长期壁垒研判
+- [[Awesome_Claude_Skills_生态与十佳案例全集]] — 社区技能全景与十佳案例拆解
+- [[OpenCode_SKILL.md_深度研究报告]] — `OpenCode` 技能加载机制研究
+- [[OpenCode_中文用户手册]] — `OpenCode` 基础使用参考
+- [[Google_Gemini_CLI_深度技术架构与实战指南]] — `Gemini CLI` 架构与实战指南
+- [[代码现状_2026年生产级AI模型评估]] — 2026 生产级编码模型基线、三轴 Scaling Laws、RLVR 后训练与开源权重勘误增补
+- [[Gemini_防偷懒提示词实践笔记]] — 长文本输出提示词工程笔记
+- [[Nano_Banana_影像模型玩法盘点]] — 图像生成与编辑十种典型用法

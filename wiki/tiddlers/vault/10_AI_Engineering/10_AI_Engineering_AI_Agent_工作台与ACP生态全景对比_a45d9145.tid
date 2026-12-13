@@ -1,0 +1,124 @@
+caption: AI Agent 工作台、OpenCode 2.x 与 Google Antigravity ACP 生态全景对比
+created: 20261208145728000
+domain: ai-engineering
+evidence-grade: A
+kind: comparison
+modified: 20261208145728000
+review-after: 2027-06-08
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering
+title: AI_Agent_工作台与ACP生态全景对比
+type: text/markdown
+valid-as-of: 2026-12-08
+vault-path: 10_AI_Engineering/AI_Agent_工作台与ACP生态全景对比.md
+vault-zone: 10_AI_Engineering
+
+# AI Agent 工作台、OpenCode 2.x 与 Google Antigravity ACP 生态全景对比
+
+> [!IMPORTANT]
+> **名称消歧与排雷定论**：GitHub 与公开软件生态中不存在名为 `Openchammer` 的软件，真实活跃仓库为 `openchamber/openchamber`；`openwork` 主流活跃仓库为 `different-ai/openwork`（需与已停更归档的 `langchain-ai/openwork` 区分）；`OpenHuman` 对应 `tinyhumansai/openhuman`（绝非阿里巴巴 `ModelStudio`）。
+
+---
+
+## 一、OpenHuman、OpenChamber 与 OpenWork 核心架构对比
+
+三款跨平台桌面软件均支持多模型 BYOK、本地 Ollama、MCP 与 Skills，但底层引擎、许可边界与目标场景截然不同：
+
+| 对比维度 | OpenHuman (`v0.64.15`) | OpenChamber (`v2.8.0`) | OpenWork (`v0.18.72`) |
+| :--- | :--- | :--- | :--- |
+| **仓库与协议** | `tinyhumansai/openhuman` · `GPL-3.0` | `openchamber/openchamber` · `MIT` | `different-ai/openwork` · `MIT + EE` |
+| **底层 Agent 引擎** | 自研 Rust 单进程内核 (`openhuman-core`) | `OpenCode 2.x` (`opencode serve`) | `OpenCode`（含 v1/v2 蓝绿双池） |
+| **内置记忆与开销** | 内置加密图谱 `tinymemory` · 峰值 ≈ `68 MB` | 无内置向量库 · Electron + Node ≥ `24.14` | 无内置向量库 · Electron + 本地 Server |
+| **核心差异化定位** | 个人第二大脑 + 14 聊天通道 + 高并发嵌入库 | 多 Worktree 竞赛融合 + 手机加密直连研发台 | 非程序员办公 Cowork + 团队治理控制面 |
+
+### 1. 各自的技术护城河与工程边界
+- **OpenHuman**：内置 RLM（递归语言模型）句柄化压缩，SWE-bench 实测降低约 `2.6×` Token 消耗；Jev 微模型在 `1,215+` 工具中检索 Top 命中率达 `86.8%`；打通 119 个 OAuth 应用与 14 个 IM 通道，可通过 `openhuman-embed` 在低配 VPS 上并发数百实例。受限于 `GPL-3.0-only` 强传染协议且仍处 Early beta。
+- **OpenChamber**：强绑定 `OpenCode ≥ 2.0.20`。`v2.8.0` 支持 Multi-run 多模型各自独立 Git Worktree 并发竞赛与 Fusion 融合、Leads 主管会话自动拆解派单、Changes Walkthrough 逻辑导览式 Diff 审查、网页 DOM 点选联调，以及手机扫码通过端到端加密 Private Relay 操作远程 `libghostty-vt` 终端。其移动端为纯薄客户端，且默认仅将提示词写入单会话目录小写 `agent.md` 而非全局 `~/.config/opencode/AGENTS.md`。
+- **OpenWork**：面向文档、表格、演示文稿、邮件与日历处理，支持一键导入带脚本模板的 ZIP 技能包；`OpenWork Den` 提供企业 AI Gateway 与权限下发，`OpenWork Connect` 可反向暴露远程 MCP 网关供 Claude Code、Codex、Cursor 复用团队 OAuth 连接器。注意仓库 `ee/` 目录采用商业源码可用协议（5 人以下团队免费，发布满 2 年转 `MIT`）。
+
+---
+
+## 二、OpenCode 2.x 底层引擎生态矩阵
+
+`OpenCode 2.0`（本机实盘 `2026-12-03` 运行 **`v2.4.3`**）重写了服务端契约（包名由 `@opencode-ai/sdk` `1.x` 迁移至 `@opencode/client` / `@opencode/sdk` `2.x`）、引入 `opencode service` / `opencode serve` 共享后台服务、`opencode acp`、`opencode machine`/`pair` 与 `@opencode/plugin` V2 插件接口，导致早期 `1.x` 旧壳（如 `CloudCLI` `@opencode-ai/sdk@^1.19.5`、`portal`、`oc-web`）无法直连 V2。已核验原生适配 `2.x` 的代表项目如下：
+
+| 生态分层 | 代表项目与仓库 | 接入机制与协议 | 核心工程特征与避坑点 |
+| :--- | :--- | :--- | :--- |
+| **官方套件** | `OpenCode Desktop` / `Mobile` | 同仓演进 · `MIT` | 零时差接管 `opencode service`，桌面文件面板只读不写回 |
+| **第三方富工作台** | `CodeNomad` (`NeuralNomadsAI/CodeNomad`) | `@opencode/client@2.3.2` · `MIT` | 主打 Missions 双模型盲测；启动会向全局 `plugins/` 静默注入 4 个 `.ts` 引发 `effect` 缺包告警 |
+| **轻量与自托管壳** | `CodeWalk 2.0` / `OpenCode Manager` / `OpenCodeUI` / `LoopTroop` | `@opencode/client@^2.0+` | `CodeWalk 2.0` 为 Flutter 原生极速端；`LoopTroop` 主打多模型议会 + Worktree 自治循环 |
+| **Serverless 与 IM** | `Cloudflare Agents SDK` / `Kimaki` / `opencode.nvim` | `@opencode/sdk/workerd` / `@opencode/cli` | `OpenCodeHarness` 在 Durable Objects 边缘节点内无容器运行并休眠；`Kimaki` 将仓库映射为 Discord 频道 |
+| **多引擎编排台** | `Orca` / `Paseo` / `AionUi` / `Open Walnut` | V2 状态插件 / `opencode acp` | 同一界面并行编排 `OpenCode 2.x`、Claude Code、Codex 与 `agy` |
+| **内核级增强插件** | `oh-my-opencode-slim` / `plannotator` / `crit` | `"opencode": ">=2.3.0"` V2 插件 | 提供分工子代理分屏（需搭配后台 `service` 或 `--server`），或在改代码前拦截计划弹出本地浏览器划线批注 |
+
+### 1. 多代理分工插件与 `OpenCode 2.4.3` 实操补充（剪藏去重与 `1.x` 纠偏）
+- **可复用多代理角色路由思想**（源自 `Clippings/OpenCode + Oh-My-OpenCode...`）：将主控拆解代理（`Sisyphus`）与专职异构模型解耦——强推理模型充当架构/深调专家（`Oracle`）、低价快模型并行扫库（`Explore`）、文档/源码检索代理（`Librarian`），并通过 `modelConcurrency` 对昂贵模型单独限流、以带最大迭代上限的 `/ralph-loop` 驱动闭环验收。原版 `oh-my-opencode` 因功能膨胀被社区批评过于臃肿，`OpenCode 2.x` 生态优先关注精简分支 `alvinunreal/oh-my-opencode-slim`（注意 `--standalone` 模式无法承载多窗格分屏，须连接共享后台 `service` 或 `--server`）。
+- **过期 `1.x` 假设与合规排雷**：`Clippings/OpenCode 速查表 - 文档共建.md`（`2026-03`）中的 `opencode upgrade v0.1.48`、旧 npm 包名 `opencode-ai` 及 `OPENCODE_EXPERIMENTAL_PLAN_MODE` 均停留在 `1.x` 契约；本机 `v2.4.3` 实测子命令集已演进为 `service`、`serve`、`acp`、`stats`、`session`、`mcp`、`plugin`、`models`、`machine`、`pair`、`run --server`（用于复用常驻服务避免 MCP 冷启动）及密钥引用 `{env:VAR}` / `{file:...}`。另须严厉剔除旧剪藏配置中的 `google/antigravity-*` OAuth 反代模型写法，避免触碰第五节所述封号红线。
+
+---
+
+## 三、Google Antigravity (`agy`) 底层引擎生态与白名单机制
+
+真正以 `agy`（本机 `v1.5.16`）作为**底层 Agent 引擎**（由 `agy` 自身掌管推理循环、工具执行、沙箱权限与会话持久化）仅有 3 条正统通道：`agy acp`（ACP v1 `stdio` JSON-RPC）、官方 Python SDK（`google-antigravity/antigravity-sdk-python`）与 Headless CLI（`agy --print`）。诸如 `CLIProxyAPI`、`Antigravity-Manager`、`opencode-antigravity-auth` 等仅提取 OAuth Token 充当 API 反代池的项目并非运行 `agy` 引擎。
+
+| 宿主类别 | 代表软件与仓库 | 调用通道 | 模型可见性与核心特征 |
+| :--- | :--- | :--- | :--- |
+| **官方认证主流 IDE** | `Zed`、`JetBrains IDEs / Air`、`Android Studio`、`Xcode` | 原生 `agy acp` | **官方全模型白名单**（同时开放 Gemini 与账号内第三方模型） |
+| **社区编辑器插件** | `VS Code` (`vscode-acp`)、`Neovim` (`CodeCompanion.nvim`)、`Obsidian` (`obsidian-agent-client`) | 社区 ACP 插件 | **仅开放 Gemini 系列模型**（第三方模型不可见） |
+| **多智能体工作台** | `Orca`、`AionUi`、`Paseo`、`DeepChat`、`Olympus Coder`、`Threadlines`、`Vibex` | 子进程 `agy acp` | 保留 `agy` 原生工具链与权限卡片，支持跨引擎同线程接力或 Worktree 并发 |
+| **跨框架桥接器** | `opencode-antigravity-acp`、`dsh-antigravity-acp`、`pi-antigravity-acp-provider`、`lucid` | `Pure ACP` 桥接 | 屏蔽外层宿主工具，由底层 `agy acp` 直接读写与执行 |
+| **移动端与 IM 网关** | `ccpocket`、`Mobaide`、`wechat-acp`、`Switch`、`Lark ACP` | WebSocket / IM 卡片 | 免公网 IP 扫码远程控制与移动端 Allow/Deny 审批 |
+| **子代理幕僚与 SDK** | `agy-staff`、`hcom`、`claw-orchestrator`、`antigravity-sdk-python` | CLI 委派 / 原生轮子 | 多终端防编辑冲突协同或 Python 异步流水线受控调用 |
+
+---
+
+## 四、支持本地直接编辑文档的类 Zed 工作台梯队（Linux 实况）
+
+大多数纯智能体宿主壳（如 `OpenCode Desktop`、`Goose Desktop`、`AionUi`）的文件面板仅为只读预览器。支持「左侧直接手改保存本地源码或富文档 + 右侧多引擎协同」的 Linux 可用工作台分为三梯队：
+
+| 梯队定位 | 代表软件与协议 | 编辑器内核与 Linux 形态 | 协同引擎支持与差异化能力 |
+| :--- | :--- | :--- | :--- |
+| **代码与文本 ADE** | `Zed`、`Volt` (`MIT`)、`oxi` (`MIT`)、`anycode` (`Apache-2.0`) | GPUI / VS Code 重制 / Rust `egui` / Tauri `.deb` | 原生挂载 `agy acp`、OpenCode、Claude、Codex；`Volt` 支持逐块 Keep/Undo 与 Git 自动检查点 |
+| **知识库与 Markdown** | `OpenKnowledge` (`v0.89.15`)、`NeverWrite` (`Apache-2.0`)、`Obsidian + ACP` | Hocuspocus CRDT 所见即所得 / 本地多模态审阅 | 本地普通 `.md` 存储，`OpenKnowledge` 提供 `.deb` 与 19 个 MCP 工具，`NeverWrite` 带行内修订追踪 |
+| **严肃学术排版** | `Oleafly` (`AGPL-3.0`) | Tauri + 内置 Tectonic 引擎 | 左侧 LaTeX / Typst / Markdown 双模式实时编译 PDF，右侧 `agy acp` / Claude 自动修编译报错 |
+
+*(注：`OpenChamber` 内置可写 CodeMirror 6、`OpenWork` 内置 Lexical + CodeMirror，但二者底层均绑定 OpenCode 内核；`necoder` 虽采用 Rust GPU 直绘但截至 `2026-11` 暂未发布 Linux 安装包。)*
+
+---
+
+## 五、Google Antigravity 服务条款（ToS）合规边界审计
+
+依据 [Google Antigravity 附加服务条款](https://antigravity.google/terms) 第 4/6/7 条、[官方 FAQ](https://antigravity.google/docs/faq)、[ACP 文档](https://antigravity.google/docs/ide/extensions/acp) 及 Google AI 开发者论坛官方人员 `@pradeepkuppala` 回复（首次违规可申诉解封，二次违规永久封号）：在**个人消费者账号（`oauth-personal` 免费档或 Google AI Pro/Ultra 个人订阅）**下，核心红线是**严禁使用第三方编码 Agent 或外层自动化 Harness 封装（Wrapping）`agy`（含 `agy acp` 与 `agy -p`）消耗个人配额**。
+
+| 本机调用路径 | 底层机制拆解 | 个人 OAuth 合规判定 | 合规原因与整改准则 |
+| :--- | :--- | :--- | :--- |
+| **OpenKnowledge 内置终端** | `OK_DESKTOP_TERMINAL=1` 拉起 `agy --prompt-interactive` + 标准 MCP | **合规（安全）** | 源码未对 `antigravity` 开内置 ACP 托管，人类在终端直连主 Agent |
+| **独立终端 / Zed / Orca PTY** | 人类交互式运行 `agy` 或 Zed 原生 External Agent `agy acp` | **合规（官方支持）** | 官方 ACP 白名单认证，`agy` 完整掌管系统提示词与会话控制权 |
+| **Hermes `acp://agy` 网关** | 外层第三方 Agent 注入独立提示词与后台循环调用 `agy acp` | **高封号风险** | 撞击 ToS 第 6 条；须在 `~/.hermes/config.yaml` 改配按量计费 `GEMINI_API_KEY` |
+| **Code Mate / 外部 Agent 调 `agy -p`** | 第三方编码 Agent 自动循环子进程调用 `agy -p --output-format json` | **中高违规风险** | FAQ 明确限定 `agy -p` 仅限用户直接脚本与 CI，禁止被第三方 Agent 封装 |
+
+> [!NOTE]
+> **Antigravity 全局技能挂载纠偏（运行态实证）**：`OpenKnowledge v0.89.15+` 执行 `ok init` 时不会自动生成 `agy` 技能目录，且经运行态实测确认 **`Antigravity 2.0 / CLI` 不会展开 `~/.gemini/config/skills.json` 中的路径清单**——所有全局自定义技能（统一源码仓位于 `~/.agents/skills/<slug>/`）**必须在 `~/.gemini/config/skills/<slug>` 与 `~/.codex/skills/<slug>` 下建立一级目录软链接**方可被宿主实时发现加载。
+
+---
+
+## 六、本机双核 AI 工程架构、工具链底座与跨端协同基线（`2026-11-29` 实盘）
+
+基于近半月跨客户端真实会话审计，本机（`l7943416-home`）收敛为**「原生 `Antigravity` + `Codex CLI` 双核主力，其余客户端按需辅助、停用高风险桥接」**的标准化拓扑：
+
+| 组件与角色定位 | 核心配置与运行入口 | MCP 与记忆挂载策略 | 运维红线与合规约束 |
+| :--- | :--- | :--- | :--- |
+| **`Antigravity`（主力双形态）** | `~/.gemini/GEMINI.md` · `~/.gemini/config/mcp_config.json` (`0600`) | 精简常驻核心 MCP（`deja`、`OSB`、`github`、`brave-search`、`mcp-reddit`、`browse`、`rimsage`、`steamdb-mcp`、`context7`、`open-knowledge`） | 终端命令强制 `WaitMsBeforeAsync=10000` 与会话隔离文件 `/tmp/ag_output_<id>.txt`；闲置重型 MCP 按需启用 |
+| **`Codex CLI`（主力终端引擎）** | `~/.codex/config.toml` (`0600`, `gpt-6.2-sol`) · `~/.codex/AGENTS.md` | 已对齐挂载 `deja`、`open-second-brain`、`brave-search`、`mcp-reddit` | 共享 `AGENTS.md` 单源规则；查询领域 Wiki 强制传 `global=true` |
+| **`Goose`（原生 `.deb` `1.61.1`）** | `~/.config/goose/config.yaml` (`active_provider: codex-acp`) | 共享 `~/.config/goose/AGENTS.md`（由 `OSB` 定时与钩子原子回写） | 已卸载残留 Flatpak 版并暂停失效 `pi-acp` 定时任务；严禁使用 `goose-agy` 循环封装 `agy -p` 消耗个人配额 |
+| **`Claude Code` / `OpenCode`** | `~/.claude/CLAUDE.md`（软链 `standing-rules.md`）· `~/.config/opencode/` | `Claude` 接入 `deja`；`OpenCode`（`v2.4.3`）接入 `browse` + `AGENTS.md` | 缺省 `OSB` MCP 时统一回退 CLI：`o2b tool-call brain_search --tool-arg global=true --tool-arg query="..."` |
+
+- **宿主机独立运行时底座（脱钩第三方缓存）**：`~/.local/bin/{node,npm,npx}` 与 `~/.local/bin/{uv,uvx}` 统一软链至宿主机独立固化的 `~/.local/opt/node`（`v26.13.0`）与 `~/.local/opt/uv`（`v0.13.7`），彻底消除以往寄生于 `~/.config/goose/mcp-hermit/cache/` 导致的单点断链风险。
+- **僵尸守护进程与卸载遗产清零**：已停用闲置的 `hermes-gateway.service`，全端清除已卸载 `Orca` 的遗留 `PreToolUse`/`PostToolUse` 钩子（消除误拉起 GNOME 屏幕阅读器 `/usr/bin/orca` 的隐患），并清理已停用的 `antigravity-acp` 与 `openchamber` 镜像残留。
+
+---
+
+## 七、延伸专题调研
+
+- [[OpenKnowledge_架构原理与本地优先知识库横评]] — 深入拆解 `inkeep/open-knowledge` 的双向无损 CRDT 架构、19 个 MCP 工具、八大场景工作流、三层配置体系、本机 `ok v0.89.16` 实证及与 Obsidian / Logseq / 思源笔记 / SilverBullet 的横向对比。
+- [[OpenKnowledge_完整用户手册]] — 基于 `ok v0.89.21` 源码核验的 12 章全功能实操手册，涵盖双观察者 CRDT、编辑器快捷键与 17 组件、9 套工作流、Skills Studio、Ollama 混合 RAG、全部 19 个 MCP 工具、`agy acp` 深度接入、Remote Control 远程反代与 22 个 CLI 排障速查。

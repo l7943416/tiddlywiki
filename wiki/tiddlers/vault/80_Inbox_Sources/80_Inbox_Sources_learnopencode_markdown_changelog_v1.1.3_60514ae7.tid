@@ -1,0 +1,152 @@
+created: 20260125104732000
+modified: 20260125104732000
+tags: obsidian-vault 温区参考 80_Inbox_Sources learnopencode_markdown
+title: v1.1.3
+type: text/markdown
+vault-path: 80_Inbox_Sources/learnopencode_markdown/changelog/v1.1.3.md
+vault-zone: 80_Inbox_Sources
+
+# v1.1.3：Bedrock 增强 + 桌面版 CLI 安装 ​
+
+# v1.1.3：Bedrock 增强 + 桌面版 CLI 安装 ​
+
+**发布日期**：2026年1月5日
+
+## 一句话总结 ​
+
+这次更新增强了 **Amazon Bedrock 支持**，桌面版可以**一键安装 CLI**，还修复了多个稳定性问题。
+
+## 新功能：Bedrock 配置增强 ​
+
+### 这次更新了什么？ ​
+
+Amazon Bedrock 用户现在有更多配置选项：
+
+- 支持 **jp. 前缀**的跨区域推理配置
+- 更清晰的**认证优先级**
+- 更灵活的配置方式
+
+### 认证优先级 ​
+
+1. 配置文件中的 API Key
+2. 环境变量
+3. AWS CLI 配置
+4. IAM 角色
+
+👉 **相关教程**：[模型提供商](/appendix/providers.html)
+
+## 桌面版：一键安装 CLI ​
+
+### 这次更新了什么？ ​
+
+桌面版现在可以**一键安装命令行工具**，不用单独下载安装了。
+
+### 如何使用？ ​
+
+1. 打开桌面版设置
+2. 找到「安装 CLI」选项
+3. 点击安装
+
+安装后就可以在终端使用 `opencode` 命令了。
+
+## 改进：权限配置顺序保留 ​
+
+### 之前的问题 ​
+
+在配置权限规则时，规则的顺序可能会被打乱，导致优先级不符合预期。
+
+### 现在的情况 ​
+
+现在会**保留你定义的顺序**，第一条规则优先级最高。
+
+## 改进：自定义命令支持图片 ​
+
+### 之前的问题 ​
+
+使用自定义命令（Custom Commands）时，无法传递图片参数。
+
+### 现在的情况 ​
+
+现在可以在自定义命令中使用图片了，比如截图分析、图片处理等场景。
+
+## 改进：Tab 展开目录 ​
+
+### 之前的问题 ​
+
+在文件自动补全中，按 Tab 和 Enter 的行为不够直观。
+
+### 现在的情况 ​
+
+- **Tab**：展开目录，查看子文件
+- **Enter**：选中当前项
+
+更符合直觉的操作方式。
+
+## 桌面版改进 ​
+
+| 改进 | 说明 |
+| --- | --- |
+| 图片附件存储 | 图片现在会正确保存 |
+| 底部内边距修复 | 内容不再被遮挡 |
+| 终端稳定性 | 修复了终端闪烁问题 |
+| 事件批处理 | 提升整体性能 |
+| 输入框不再遮挡内容 | 长对话时滚动更顺畅 |
+| Worktree 导航修复 | 选择 worktree 后正确跳转 |
+| IME 输入修复 | 中文输入法不再误触发提交 |
+| 项目折叠高亮 | 折叠的活动项目会高亮显示 |
+
+## 要不要升级？ ​
+
+| 情况 | 建议 |
+| --- | --- |
+| 使用 Amazon Bedrock | ✅ 升级 |
+| 使用桌面版 | ✅ 升级 |
+| 使用中文输入法 | ✅ 升级，修复了 IME 问题 |
+| 用得好好的 | 可以等下次 |
+
+**升级命令**：
+
+```
+opencode upgrade
+```
+
+## 技术细节（可跳过） ​
+
+### Core（核心） ​
+
+- 修复终端长时间运行进程
+- 保留权限配置键顺序，维持用户定义的优先级
+- 自定义命令支持传递图片（@melihmucuk）
+- 支持 Amazon Bedrock 跨区域推理的 jp. 前缀（@ikeda-tomoya-swx）
+- Bedrock 配置选项和认证优先级（@wnkz）
+- Transform agent 改进和优化
+- 过滤空消息和 reasoning 以兼容 Anthropic API
+
+### TUI（终端界面） ​
+
+- Tab 展开目录，Enter 选中（@yuguorui）
+- 更新 GitHub Actions 示例使用 actions/checkout@v6（@joshuadavidthomas）
+- 修复 Lucent Orange 主题斜杠命令背景透明度（@roerohan）
+- 文档添加 MCP 命令说明（@cravenceiling）
+- 添加系统主题解析和事件处理
+- 改进操作中断时的体验
+
+### Desktop（桌面版） ​
+
+- 存储图片附件
+- 修复底部内边距
+- 修复终端闪烁问题
+- 事件批处理提升性能
+- 修复输入框遮挡内容
+- Worktree 选择后正确导航
+- 避免 IME 输入时误提交（@MogamiTsuchikawa）
+- 折叠的活动项目高亮显示（@albingroen）
+- 修复项目折叠/展开时的闪烁和导航问题（@albingroen）
+- 添加 CLI 安装功能（@dbpolito）
+- 修复项目编辑对话框中的图片拖拽（@albingroen）
+
+### 社区贡献 ​
+
+感谢 10 位社区贡献者！
+
+[← 返回更新日志](/changelog/index.html)

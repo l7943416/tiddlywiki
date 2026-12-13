@@ -1,0 +1,135 @@
+caption: AI Agent 工程设计模式、工具契约与长周期 Harness 实践指南
+created: 20261205102651000
+domain: ai-engineering
+evidence-grade: A
+kind: canonical-guide
+modified: 20261205102651000
+review-after: 2027-06-03
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering
+title: AI_Agent_工程设计模式与长周期Harness实践指南
+type: text/markdown
+valid-as-of: 2026-12-03
+vault-path: 10_AI_Engineering/AI_Agent_工程设计模式与长周期Harness实践指南.md
+vault-zone: 10_AI_Engineering
+
+# AI Agent 工程设计模式、工具契约与长周期 Harness 实践指南
+
+> [!IMPORTANT]
+> **编纂原则与实证边界**：本主档基于 Anthropic 三大工程核心文献、Claude Agent SDK 官方文档、Claude Code 团队内部实践、`/insights` 遥测流水线机制及社区多代理 Hooks 实践蒸馏编纂，并已对齐 `2026-12-03` 现行一手文档。核心工程结论可归结为一句话：**优先用最简可组合工作流解决问题，将工程精力从堆叠复杂框架转向打磨工具接口（ACI）、外部状态交接底座（Harness）与可复现评测集（Eval）**。
+
+---
+
+## 一、核心二分法与五种可组合工作流模式
+
+构建智能体系统（Agentic Systems）时，必须先区分**工作流（Workflows）**与**智能体（Agents）**：前者通过预定义代码路径编排模型与工具，以确定性换取低成本和可审计性；后者由模型在循环中依据环境真实反馈（工具输出、测试结果）动态决定后续步骤，适用于步数不可预测的开放式任务。
+
+### 1. 基础构件与反复杂化原则
+- **Augmented LLM（增强型大语言模型）**：一切系统的最小构件，即基础模型叠加检索（Retrieval）、工具（Tools）与记忆（Memory），并通过 MCP 等开放协议标准化接入。
+- **反过度封装原则**：优先优化单次模型调用加检索与上下文示例；仅在可量化提升效果时再引入多步编排。通用编排框架（如 `Claude Agent SDK`、AWS `Strands Agents SDK`、`Rivet`、`Vellum`）能加速原型验证，但过度抽象会掩盖真实提示词与响应、抬高排障成本并诱发过度设计——**建议原型期直调底层 API，进入生产前果断削减冗余抽象层**。
+
+### 2. 五种可组合工作流模式选型矩阵
+
+| 工作流模式 | 核心编排机制 | 典型适用场景 | 成本与边界注意 |
+| :--- | :--- | :--- | :--- |
+| **Prompt Chaining（提示链）** | 固定顺序拆解子任务，步骤间插入程序化检查门控（Gate） | 先拟大纲校验合规再写正文；初稿生成后定向翻译 | 以延迟换准确率，需警惕上游错误沿链路级联放大 |
+| **Routing（路由分发）** | 先对输入做意图或难度分类，再路由至专属提示词、工具或模型 | 客服工单分流；简单查询路由至轻量模型、疑难任务交由旗舰模型 | 路由分类器本身须经过留出集校准，避免错分导致体验断崖 |
+| **Parallelization（并行化）** | 分 **Sectioning（分段并行）** 与 **Voting（多路投票）** 两类 | 并行执行安全护栏与主回复；多视角代码漏洞审计或内容风控投票 | 显著提升吞吐或检出率，投票模式按路数线性放大 Token 成本 |
+| **Orchestrator-Workers** | 中央协调模型动态拆解**无法预先穷举**的子任务，交由子工作器执行并汇总 | 跨多文件复杂代码重构；多信源开放式深度情报调研 | 区别于子任务固定的并行模式，须设置最大子任务数防失控 |
+| **Evaluator-Optimizer** | 生成模型与评审模型循环迭代，持续吸收明确反馈直至达标 | 文学翻译润色；多轮深度检索查漏补缺 | 仅适用于**存在客观评判标准且评审反馈确能带来增量收益**的任务 |
+
+### 3. 自主 Agent 的落地边界与三项设计原则
+自主 Agent 本质是「工具循环 + 环境真实反馈 + 人工检查点 + 硬终止条件（如最大迭代步数）」。由于存在错误累积与账单失控风险，必须在隔离沙箱中充分压测。已获大规模生产验证的两大高价值场景为**客户支持**（部分团队已跑通按成功解决计费）与**编码智能体**（可依靠编译与自动化测试提供客观真值，但系统级架构对齐仍须人工代码审查）。
+
+设计自主系统须坚守三项铁律：
+1. **简洁（Simplicity）**：能用确定性工作流或单步循环解决的，绝不强行上多代理群聊。
+2. **透明（Transparency）**：显式呈现模型规划步骤与工具调用轨迹，便于人工介入。
+3. **精雕 ACI（Agent-Computer Interface）**：向 Agent 工具接口投入与人类 UI（HCI）同等的设计与测试精力。Anthropic 在构建 SWE-bench 编码代理时，**打磨工具定义耗费的时间超过整体 System Prompt**。
+
+---
+
+## 二、工具契约工程（ACI）：为非确定性智能体设计接口
+
+传统软件函数是「确定性系统 ↔ 确定性系统」的契约，而 Agent 工具是「确定性系统 ↔ 非确定性模型」的契约。计算机内存廉价但模型上下文稀缺，**切忌把既有 REST API 机械 1:1 封装成工具**。
+
+### 1. 五条高质量工具设计原则
+1. **合并高频工作流（少而精）**：优先封装贴近任务目标的高层复合工具。用 `search_contacts` / `message_contact` 替代全量拉取的 `list_contacts`；用 `schedule_event` 合并查人、查空闲与建日程；用 `search_logs` 替代倾倒全量的 `read_logs`；用 `get_customer_context` 替代三次孤立查询。
+2. **防错设计（Poka-yoke）与格式贴近自然文本**：减少模型必须承担的格式负担（如 diff 行号预计算、JSON 字符串内嵌代码的多重换行与引号转义）。Anthropic 实测发现，编码代理离开根目录后频繁写错相对路径，**将文件工具参数改为强制绝对路径后该类错误归零**。
+3. **合理划分命名空间（Namespacing）**：按服务（`asana_search`、`jira_search`）与资源（`asana_projects_search`）分层。前缀与后缀命名空间对不同模型的命中率影响显著，应通过评测实测确定。
+4. **返回高信号语义字段与双档响应**：用 `name`、`image_url`、`file_type` 或 0-indexed 序号替换晦涩的 `uuid`、`256px_image_url` 与 `mime_type`，显著降低模型幻觉。为检索工具暴露 `response_format` 枚举（`detailed` 与 `concise`），**Anthropic 实测可将单次工具返回由 `206 tokens` 压缩至 `72 tokens`（降幅约 65%）**。
+5. **Token 截断护栏、可行动报错与 MCP 注解**：组合分页、范围筛选与硬截断保护上下文（**Claude Code 默认将单次工具响应截断上限设为 `25,000 tokens`**）。截断提示与参数报错必须直接告诉模型如何改写参数，而非抛出晦涩错误码或堆栈；参数名须消歧（如 `user_id` 而非 `user`）；MCP Server 应使用规范中的 **Tool Annotations** 显式声明只读、开放网络访问或破坏性变更。
+
+### 2. Agent 驱动的「原型 → 评测 → 日志反哺」闭环
+- **快速原型**：将上游 SDK 或规范的 `llms.txt` 喂给编码代理生成工具原型，封装为本地 MCP Server 接入实测。
+- **真实复合评测**：构建需连续调用数次至数十次工具的真实任务评测集，避免玩具沙箱和因标点差异误杀的脆弱断言，也不应锁死唯一工具路径；除准确率外同步记录单次与总耗时、工具调用次数、Token 消耗及错误类型，并保留 **Held-out 留出集** 防止过拟合。
+- **审阅原始工具日志排障**：模型的文字自述常掩盖真实失败原因，必须直接审阅原始工具入参与返回记录。例如 Claude 联网搜索工具早期会自动在查询末尾多余追加年份导致结果偏移，正是通过检查原始调用记录并微调工具描述才根治。Anthropic 内部评测表明，让编码代理吞入原始评测日志批量重构的工具，在留出集上稳定超过人类专家初版。
+
+---
+
+## 三、长周期代理底座（Long-Running Harness）工程规范
+
+当任务跨越数小时甚至数天、必须跨越多个上下文窗口接力执行时，即便在旗舰模型上启用自动上下文压缩（Compaction），仅靠高层目标指令依然会失败——压缩摘要无法可靠传递无歧义的跨班交接契约。此时必须建立外部文件系统驱动的**双阶段交接底座（Initializer + Worker Harness）**。
+
+> [!NOTE]
+> **共享基座细节**：在 Anthropic 的 `autonomous-coding` 参考实现中，首会话的 Initializer Agent 与后续轮班的 Coding Agent **共用完全相同的 System Prompt、工具集与运行时底座，仅首条用户提示词不同**。
+
+### 1. 四类长周期失效模式与外部状态对策
+
+| 常见长周期失效模式 | Initializer Agent（首会话）基建 | Worker / Coding Agent（后续各班）纪律 | 关键工程约束 |
+| :--- | :--- | :--- | :--- |
+| **试图一次做完致烂尾，或过早宣布完工** | 将需求展开为结构化 `feature_list.json`（如 200+ 项端到端用例），初始全标 `passes: false` | 启动读清单，**单班仅攻克 1 项最高优先级未完成功能**；严禁删除或篡改测试条款 | 实测模型读写 **JSON** 状态文件的误改率显著低于 Markdown |
+| **遗留半成品与未记录进度，下一班被迫盲猜** | 执行首次 `git commit` 并建立 `claude-progress.txt` | 启动先执行 `pwd`、读进度文件与 `git log --oneline -20`；交班前写清晰 `git commit` 与进度日志 | 强制要求每班收尾保持「可合并至 `main` 的干净可运行态」 |
+| **仅跑单元测试或 `curl` 误判功能完成** | 在功能清单中定义端到端真实用户验收步骤 | 强制调用浏览器自动化工具（如 Playwright / Puppeteer MCP）实操点击与截图验收 | 警惕工具盲区：部分浏览器 MCP 无法捕获原生 `alert` 弹窗，需改用 DOM 模态框 |
+| **每班耗费大量 Token 摸索环境启动与测试** | 编写 `init.sh`（一键启动服务与核心冒烟检查） | 接班即执行 `init.sh`，在开发新功能**之前**先跑基础冒烟，优先修复上一班残留故障 | 将确定性启动逻辑沉淀为脚本，而非塞进提示词重复推理 |
+
+### 2. 长程循环与多代理反模式警示
+- **结构化自循环（如 `/ralph-loop`）**：在具备客观验收条件（测试通过、构建零报错、验收标记命中）的场景下，可通过最大迭代上限（如 `max_iterations`）驱动自治循环，但必须配硬超时与预算上限。
+- **警惕「重型大杂烩框架 + 强制写放大」反模式**：以社区方案 `Prorise-cool/Claude-Code-Multi-Agent`（详见原始剪藏）为例，其利用 `uv run` 隔离 Python Hooks、以退出码控制流（`0` 放行 / `2` 拦截）并主张用结构化项目文档替代杂乱 Memory MCP 具有一定参考价值；但其**强制绑定克隆目录、在每次 `PostToolUse` 改码后强推更新三份文档、同步阻塞调用本地 Ollama 且一次性挂载 300+ Skills** 的做法会引发严重的写放大、延迟毛刺与路由稀释，违背「简洁上下文 + 确定性最小验证」原则，生产环境不应照搬。
+
+---
+
+## 四、Anthropic 产品矩阵、Claude Agent SDK 与 `2026-12` 合规红线
+
+截至 `2026-12-03`，Anthropic 已形成四层清晰区分的代理产品矩阵，选型须严格匹配运行载体与合规条款：
+
+| 产品形态 | 运行载体与核心入口 | 适用定位 | 关键认证与合规边界 |
+| :--- | :--- | :--- | :--- |
+| **Claude Code CLI** | 终端交互式或无头模式（`claude -p --output-format json`） | 开发者本地编码、脚本批处理与单机自动化 | 个人订阅仅限官方终端/直接用户交互，严禁外部代理长期封装 |
+| **Claude Agent SDK** | Python (`claude_agent_sdk`) / TS (`@anthropic-ai/claude-agent-sdk`) `query()` | 将 Claude Code 同款工具循环、MCP、Hooks 与会话能力嵌入自有应用 | **强制使用 API Key 或云厂商鉴权**（Bedrock / Vertex / Foundry） |
+| **Anthropic Client SDK** | 直接调用 Messages API + Beta Tool Runner | 需要极简控制循环、精细定制上下文或零本地 CLI 依赖的服务 | 纯 API 按量计费，无本地默认文件工具 |
+| **Managed Agents** | Anthropic 托管或自托管沙箱（REST API / `ant` CLI） | 企业级多租户隔离运行、长时后台任务与统一审计 | 托管控制面负责容器隔离与生命周期治理 |
+
+- **Agent SDK 核心权限模型**：`allowed_tools` 按只读（`Read, Glob, Grep`）、读写（加 `Edit`）与全自动（加 `Bash`）分层；`permission_mode` 分为 `acceptEdits`（自动放行文件编辑）、`bypassPermissions`（全放行，仅限受控 CI 沙箱）与 `default`（配合 `canUseTool` 回调实现细粒度审批）。
+- **跨厂商同构的 ToS 合规红线（`2026-12` 实证）**：Anthropic 官方文档明确**禁止第三方开发者在基于 Claude Agent SDK 构建的产品中提供或复用 `claude.ai` 消费者登录态与订阅限额**；这一条款与 [[AI_Agent_工作台与ACP生态全景对比]] 第五节审计的 Google Antigravity 个人 OAuth 禁止被第三方代理循环封装红线完全一致。任何面向他人或由外层代理循环驱动的系统，必须走正规 API Key 计费通道。
+
+---
+
+## 五、高效编码代理日常运维与 `/insights` 行为遥测复盘
+
+综合 Claude Code 团队实战经验与 `/insights` 内部管道拆解，个人与团队在日常使用编码代理（Claude Code / Codex / OpenCode / Antigravity）时可沉淀以下高复利工程实践：
+
+### 1. 高杠杆工作流实践与克制边界
+1. **并行隔离与认知成本权衡**：使用 `git worktrees`（或独立克隆目录）并行推进多个清晰独立任务，避免文件冲突；但须克制「同时并发 5 个复杂架构任务」的诱惑，高昂的人脑线程切换成本往往抵消并行收益。
+2. **Plan Mode 先对齐再落盘**：复杂修改前先在只读规划模式对齐方案，发现跑偏立即退回规划态；高风险变更可开启独立会话以评审者视角交叉审查计划。
+3. **克制维护规则文件（`CLAUDE.md` / `AGENTS.md`）**：每次出现可复用纠错时将规则写回项目记忆文件，但必须严格控体积——**Claude Code 官方自身仓库的 `CLAUDE.md` 仅约 `2.5k tokens`**（聚焦高频命令、代码规范、错误处理与 PR 准则）。严禁堆砌模型已熟知的通用教科书常识，也**不要用无筛选的会话结束 Hook 自动往规则文件倾倒噪声笔记**。
+4. **高频动作 Skill 化与推倒重来法则**：凡日均重复 `≥ 2` 次的确定性流程（如提交 PR、代码债扫描、数据 CLI 封装）即沉淀为受 Git 管控的 Skill。当修补进入死胡同时，**果断 `git` 回滚并新开干净会话要求基于已获认知重写优雅方案**，而非在被错误历史污染的长上下文中继续打补丁。
+5. **信任闭环与安全护栏**：排查 Bug 时优先直接提供可复现日志、CI 报错或最小复现命令；可通过 `PermissionRequest` 等 Hook 将高危审批或审计逻辑模块化，但常规主循环仍应保持轻量。
+
+### 2. `/insights` 会话遥测与工作流自进化管道
+Claude Code 内置的 `/insights` 命令提供了一套值得复用的**本地行为审计范式**（读取近 30 天本地项目会话日志，特征缓存于 `~/.claude/usage-data/facets/` 并生成交互式 `report.html`）：
+- **确定性预过滤**：剔除子代理会话、用户消息 `< 2` 条或时长 `< 1` 分钟的短会话，确定性统计 Token、工具频次、语言分布、用户打断次数与 Git 提交情况；超过 `30,000` 字符的长会话按 `25,000` 字符分块压缩摘要。
+- **增量结构化特征提取**：用轻量模型（如 Haiku）每次增量分析最多 `50` 个未缓存会话，输出严格 JSON，量化 `goal_categories`、满意度与 **`12` 类卡点指标（`friction_counts`）**（涵盖 `misunderstood_request`、`wrong_approach`、`buggy_code`、`wrong_file_or_location`、`excessive_changes`、`tool_failed` 等）。
+- **重复指令自动升维为规则**：聚合分析将**在 `≥ 2` 个独立会话中反复出现的人类纠偏指令**自动提炼为 `CLAUDE.md` 增补提案，并针对性推荐 MCP、Skills、Hooks 或无头模式。在本机多客户端生态中，这一思想已由 `deja friction` + `Open Second Brain`（`brain_feedback` / `skill-proposals` 人工门控）跨 6 个客户端统一承接，详见 [[Agent_记忆架构与本地RAG演进蓝图]]。
+
+---
+
+## 六、溯源剪藏清单（原始文件只读归档）
+
+本常青主档综合蒸馏并核验以下原始剪藏（均保留原位只读存档于 `Clippings/`）：
+- `Clippings/Building Effective AI Agents.md`
+- `Clippings/Effective harnesses for long-running agents.md`
+- `Clippings/Writing effective tools for AI agents—using AI agents.md`
+- `Clippings/Quickstart.md`（Claude Agent SDK 快速上手）
+- `Clippings/Claude Code 团队的 10 个内部技巧，但你不一定都要学.md`
+- `Clippings/深度解析：Claude Code insights 命令的运作机制.md`
+- `Clippings/【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优.md`（仅作 Hooks 机制剖析与过度封装反模式对照）

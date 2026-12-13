@@ -1,0 +1,243 @@
+created: 20261124151955000
+modified: 20261124151955000
+tags: obsidian-vault 温区参考 80_Inbox_Sources learnopencode_markdown
+title: 12a-plugins-basics
+type: text/markdown
+vault-path: 80_Inbox_Sources/learnopencode_markdown/5-advanced/12a-plugins-basics.md
+vault-zone: 80_Inbox_Sources
+
+# 插件基础 ​
+
+# 插件基础 ​
+
+> 💡 一句话总结：插件让你通过钩子机制扩展 OpenCode 的功能。
+
+## 📝 课程笔记 ​
+
+本课核心知识点整理：
+
+![5.12a 插件基础学霸笔记](../images/5-advanced/plugins-basics-notes.mini.jpeg)
+
+## 学完你能做什么 ​
+
+- 安装和配置插件
+- 创建简单的本地插件
+- 理解插件加载机制
+
+## 什么是插件 ​
+
+插件是 JavaScript/TypeScript 模块，通过钩子机制扩展 OpenCode。你可以：
+
+- 添加新功能（如自定义工具、通知）
+- 集成外部服务（如时间追踪、监控）
+- 修改默认行为（如拦截文件读取、修改 LLM 参数）
+
+社区插件示例请查看 [生态系统](/appendix/ecosystem.html)。
+
+## 使用插件 ​
+
+有两种方式加载插件：
+
+### 从本地文件加载 ​
+
+将 JavaScript 或 TypeScript 文件放在插件目录中：
+
+| 目录 | 作用域 |
+| --- | --- |
+| .opencode/plugin/ | 项目级插件 |
+| ~/.config/opencode/plugin/ | 全局插件 |
+
+这些目录中的 `.js` 和 `.ts` 文件会在启动时自动加载。
+
+### 从 npm 加载 ​
+
+在配置文件中指定 npm 包：
+
+```
+// opencode.json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "opencode-helicone-session",
+    "opencode-wakatime",
+    "@my-org/custom-plugin"
+  ]
+}
+```
+
+支持普通包和作用域包（`@scope/package`）。
+
+## 插件安装机制 ​
+
+### npm 插件 ​
+
+启动时使用 Bun 自动安装。包及其依赖缓存在：
+
+```
+~/.cache/opencode/node_modules/
+```
+
+### 本地插件 ​
+
+直接从插件目录加载。要使用外部 npm 包，需在配置目录创建 `package.json`：
+
+```
+// .opencode/package.json
+{
+  "dependencies": {
+    "shescape": "^2.1.0"
+  }
+}
+```
+
+OpenCode 启动时会运行 `bun install` 安装这些依赖。
+
+### 内置插件 ​
+
+OpenCode 自带两个内置插件（可通过 `OPENCODE_DISABLE_DEFAULT_PLUGINS=1` 禁用）：
+
+| 插件 | 功能 |
+| --- | --- |
+| opencode-copilot-auth | GitHub Copilot 认证 |
+| opencode-anthropic-auth | Anthropic 认证 |
+
+## 加载顺序 ​
+
+插件从所有来源加载，钩子按以下顺序执行：
+
+1. 全局配置（`~/.config/opencode/opencode.json`）
+2. 项目配置（`opencode.json`）
+3. 全局插件目录（`~/.config/opencode/plugin/`）
+4. 项目插件目录（`.opencode/plugin/`）
+
+**去重规则**：
+
+- 同名同版本的 npm 包只加载一次
+- 本地插件和同名 npm 插件会分别加载
+- 同一模块导出的相同函数只初始化一次（防止 `export default` 和命名导出重复）
+
+## 创建插件 ​
+
+插件是一个导出插件函数的模块。每个函数接收上下文对象并返回钩子对象。
+
+### 基本结构 ​
+
+```
+// .opencode/plugin/example.js
+export const MyPlugin = async ({ project, client, $, directory, worktree, serverUrl }) => {
+  console.log("Plugin initialized!")
+
+  return {
+    // 钩子实现
+  }
+}
+```
+
+### 插件上下文参数 ​
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| project | Project | 当前项目信息 |
+| directory | string | 当前工作目录 |
+| worktree | string | Git 工作树路径 |
+| client | OpencodeClient | OpenCode SDK 客户端，用于与 AI 交互 |
+| $ | BunShell | Bun 的 shell API，用于执行命令 |
+| serverUrl | URL | OpenCode 服务器 URL（如 <http://localhost:4096）> |
+
+### TypeScript 支持 ​
+
+使用 TypeScript 时，可以从插件包导入类型：
+
+```
+// .opencode/plugin/my-plugin.ts
+import type { Plugin } from "@opencode-ai/plugin"
+
+export const MyPlugin: Plugin = async ({ project, client, $, directory, worktree, serverUrl }) => {
+  return {
+    // 类型安全的钩子实现
+  }
+}
+```
+
+插件包会在启动时自动安装到 `.opencode/node_modules/`。
+
+## 简单示例 ​
+
+### 发送通知 ​
+
+当会话完成时发送系统通知：
+
+```
+// .opencode/plugin/notification.js
+export const NotificationPlugin = async ({ $ }) => {
+  return {
+    event: async ({ event }) => {
+      if (event.type === "session.idle") {
+        await $`osascript -e 'display notification "Session completed!" with title "OpenCode"'`
+      }
+    },
+  }
+}
+```
+
+> 如果你使用 OpenCode 桌面应用，它可以在响应就绪或会话出错时自动发送系统通知。
+
+### .env 文件保护 ​
+
+阻止 OpenCode 读取 `.env` 文件：
+
+```
+// .opencode/plugin/env-protection.js
+export const EnvProtection = async () => {
+  return {
+    "tool.execute.before": async (input, output) => {
+      if (input.tool === "read" && output.args.filePath.includes(".env")) {
+        throw new Error("Do not read .env files")
+      }
+    },
+  }
+}
+```
+
+### 日志记录 ​
+
+使用 `client.app.log()` 替代 `console.log` 进行结构化日志记录：
+
+```
+// .opencode/plugin/my-plugin.ts
+export const MyPlugin = async ({ client }) => {
+  await client.app.log({
+    service: "my-plugin",
+    level: "info",
+    message: "Plugin initialized",
+    extra: { foo: "bar" },
+  })
+
+  return {}
+}
+```
+
+日志级别：`debug`、`info`、`warn`、`error`。
+
+## 踩坑提醒 ​
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 插件未加载 | 文件扩展名错误 | 确保是 .js 或 .ts 文件 |
+| 依赖找不到 | 未配置 package.json | 在 .opencode/ 目录添加 package.json |
+| TypeScript 类型错误 | 插件包未安装 | OpenCode 启动后会自动安装，或手动运行 bun add @opencode-ai/plugin |
+| 插件重复执行 | 同时使用 npm 和本地插件 | 检查配置文件和插件目录是否有重复 |
+| 环境变量未生效 | 本地插件无法访问外部包 | 在 .opencode/package.json 中声明依赖 |
+
+## 本课小结 ​
+
+你学会了：
+
+1. 两种加载插件的方式（本地文件 / npm 包）
+2. 插件的加载顺序和去重机制
+3. 创建简单插件的基本结构
+4. 使用 `event` 和 `tool.execute.before` 钩子
+
+## 下一步 ​
+
+→ [5.12b 插件进阶](/5-advanced/12b-plugins-advanced.html) - 学习所有钩子类型和高级用法

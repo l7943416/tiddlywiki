@@ -1,0 +1,598 @@
+caption: OpenKnowledge 源码级全功能完全使用手册
+created: 20261208145728000
+domain: ai-engineering
+evidence-grade: A
+kind: guide
+modified: 20261208145728000
+review-after: 2027-06-08
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering
+title: OpenKnowledge_完整用户手册
+type: text/markdown
+valid-as-of: 2026-12-08
+vault-path: 10_AI_Engineering/OpenKnowledge_完整用户手册.md
+vault-zone: 10_AI_Engineering
+
+# OpenKnowledge 源码级全功能完全使用手册
+
+**适用版本与基准**：`ok v0.89.21`｜**源码基准日期**：`2026-12-08`｜**仓库**：[`inkeep/open-knowledge`](https://github.com/inkeep/open-knowledge)（`GPL-3.0-or-later`）
+
+> [!NOTE]
+> **知识库关联导览**：本手册聚焦 `ok v0.89.21` 源码级全功能操作与部署细则。如需查阅 `OpenKnowledge` 与 `Obsidian` / `Logseq` / `思源笔记` / `SilverBullet` / `Anytype` 的六大竞品选型横评，见 [[OpenKnowledge_架构原理与本地优先知识库横评]]；如需查阅 Google Antigravity (`agy`) 服务条款红线与全生态 ACP 对比，见 [[AI_Agent_工作台与ACP生态全景对比]] 与 [[Google_Antigravity_完整用户手册]]。
+
+---
+
+## 第一章：产品定位与源码级核心架构
+
+OpenKnowledge 是一款本地优先（Local-First）的 Markdown 知识库集成开发环境，核心设计理念是让人类作者、AI 代理与外部编辑器/Git 工作流在同一个纯文本 `.md` / `.mdx` 目录上并发协作而不互相覆盖。
+
+### 1.1 四大核心底座（核验自源码）
+1. **纯文件系统即数据库（File System as Database）**：直接原位读写普通 `.md` / `.mdx` 文件，不构建专有笔记库。派生运行态存于 `.ok/` 与影子 Git 仓库；随时可通过 `ok deinit` 完整撤出且正文零改动。
+2. **服务端双观察者 CRDT（`packages/server/src/server-observers.ts`）**：Hocuspocus 内存中的每个 `Y.Doc` 同时维护 `Y.XmlFragment`（TipTap/ProseMirror 富文本树）与 `Y.Text`（含 YAML frontmatter 的原始 Markdown 文本）。所有跨 CRDT 同步均由服务端 `setupServerObservers()` 托管，采用无墙钟防抖的 `afterAllTransactions` per-drain 调度，并以 `OBSERVER_SYNC_ORIGIN` 阻断回环。
+   - **ProseMirror → Markdown 无损局部拼接（`map-driven-splice.ts`）**：`computeMapDrivenBodySplice` 将旧/新正文解析为 Editor MDAST 并做首尾结构相等匹配（支持深入 `blockquote` / `list` / `listItem` 容器缩窄范围），仅替换发生变更的最小字节区间 `[spliceStart, spliceEnd]`，其余未编辑的 Markdown 块、缩进与 CRLF/LF 换行保持逐字节无损。
+   - **三道防丢/防重与熔断安全网**：包含针对 `jsxComponent` / 表格的 **Producer Guard**、跨并发写入的 **Race Duplication Guard**（`findRaceDuplicatedSpans`）、**Apply-Loss Detector**，以及基于 8 轮 FNV-1a 摘要环的 **Fixed-Point Oscillation Backstop** 振荡熔断与 **Derive-Timing Defer Guard**（`MAX_DERIVE_TIMING_DEFERS = 8`）。
+3. **三方磁盘协调器（`packages/server/src/reconciliation.ts`）**：每次感知外部修改或落盘前，以块级 LCS（上限 `MAX_LCS_CELLS = 4_000_000`，感知围栏代码块内空行）对磁盘版、基线版与内存版执行 `reconcile()` 与四重合并后置校验（`verifyMergeOutput`），绝不静默覆盖。
+4. **Shadow Git 影子仓库（`packages/core/src/shadow-repo-layout.ts`）**：独立裸仓改非 bare 模式存于 `.git/ok/`（嵌套子目录存于 `.git/ok-<slug>`，linked worktree 存于各自 gitdir，非 Git 目录建于 `<projectRoot>/.git/ok`），按分支与写入者（`refs/wip/<branch>/<writerId>`）记录细粒度归因，并在 `refs/checkpoints/<branch>/<commitSha>` 保存还原点与自动救援快照，永不推送至远端。
+
+```mermaid
+flowchart TD
+    H["人类作者 (WYSIWYG / CodeMirror)"] -->|"Yjs CRDT 房间"| S["服务端双观察者 (Y.XmlFragment ↔ Y.Text)"]
+    A["AI 代理 (19 个 MCP 工具 / ACP)"] -->|"Hocuspocus API / SSE"| S
+    E["外部编辑器与 Git 同步"] -->|"File Watcher + reconcile() 三方合并"| D["本地纯文本 (*.md / *.mdx)"]
+    S -->|"map-driven-splice 局部拼接写回"| D
+    S -->|"refs/wip 与 refs/checkpoints 归因"| G["Shadow Git 仓库 (.git/ok/)"]
+    S -->|"Orama + 局部向量 RRF"| R["混合检索与 19 工具 MCP (/mcp)"]
+```
+
+---
+
+## 第二章：安装、启动与存量库无损迁移
+
+### 2.1 前置依赖
+- **必需依赖 `git`**：时间线、恢复与同步均依赖 `git` 二进制，验证 `git --version`。
+- **Web/CLI 模式必需 `Node.js ≥ 24`**：验证 `node --version`。
+
+### 2.2 桌面端安装与启动
+从 [openknowledge.ai/download](https://openknowledge.ai/download) 或 [GitHub Releases](https://github.com/inkeep/open-knowledge/releases/latest) 获取安装包：
+- **macOS 13+（Apple Silicon）**：打开 `.dmg` 拖入 Applications。
+- **Windows 10+（x64 / Arm64）**：用户级安装器，无需管理员权限。
+- **Linux（x64 / arm64）**：安装 `.deb`（Debian/Ubuntu）或 `.rpm`（Fedora/RHEL，主程序位于 `/opt/OpenKnowledge/`，Ubuntu 24.04+ 附带 AppArmor 配置）；Arch 社区维护有 AUR 包 `openknowledge-bin`。
+- **Linux 启动方式**：从桌面应用菜单启动，或在终端执行 `openknowledge`（Beta 为 `openknowledge-beta`）；无参数运行 `ok` 在桌面环境拉起桌面端，在无显示/SSH 环境自动回退为当前目录运行 `ok start`。
+
+### 2.3 CLI + 本地 Web 端（适合服务器、Intel Mac 或 SSH）
+
+```bash
+# 全局安装 CLI（本机已核验版本为 0.89.21）
+npm install -g @inkeep/open-knowledge
+
+# 新建并初始化项目（默认自动为已检测到的 AI 编辑器写入 MCP 配置）
+mkdir my-kb && cd my-kb
+ok init
+
+# 启动一体化本地服务（默认仅监听 127.0.0.1，空闲 30 分钟自动关闭）
+ok start
+```
+
+### 2.4 单文件零侵入快速预览
+在不初始化 `.ok/` 的任意仓库或桌面目录中，直接编辑或阅览单个 Markdown 文件：
+
+```bash
+ok notes.md
+# 文件名与子命令（如 start、open）重名时使用 open：
+ok open ./start.md
+```
+
+### 2.5 初始化关键选项与避坑
+- **`ok init` 禁止目标**：拒绝在家目录（`$HOME`）或文件系统根目录 `/` 初始化（退出码 `64`）。
+- **向上查找父项目机制**：在已有 `.ok/` 项目的子目录内运行 `ok init` 时，CLI 会向上定位并刷新父项目，不会创建嵌套子项目。新建独立知识库必须选在现有 `.ok` 目录树之外。
+- **团队共享 vs 本机私有**：新项目默认本地私有（写入 `.git/info/exclude`）；`ok init --shared` 将 `.ok/config.yml` 等共享配置纳入 Git，`ok init --local-only` 保持仅本机可见；后续可用 `ok config-sharing share/unshare/status` 切换。
+
+### 2.6 无损接入 Obsidian Vault 与 Notion 迁移
+1. **Obsidian Vault 原位接入**：桌面端点击 **Open folder on disk** 选中 Vault 目录，或终端进入 Vault 运行 `ok init && ok start`。OpenKnowledge **不搬移也不重写原笔记**，并自动忽略 `.obsidian/`；退出可用 `ok deinit` 彻底清理。
+   - **字节级保留语法**：`[[Wiki 双链]]`、YAML Frontmatter、`#tag`、15 种 Callout、`==高亮==`、`%%注释%%`、KaTeX 公式、Mermaid、脚注 `[^1]`、图片及 PDF `#page=N` 内嵌。
+   - **5 项行为差异**：① `![[另一篇笔记]]` 渲染为可点击链接而非整篇内联展开；② 不识别 `^block-id` 块引用（仅标题锚点有效）；③ 不运行 `.obsidian/` 社区插件（Dataview 保留为纯文本）；④ `.canvas` / `.base` 以只读文本打开但仍参与索引与链接；⑤ 附件默认存 `./{{filename}}.assets/`，可在 **Settings → This project → Preferences → Attachments** 改为 `/` 对齐 Obsidian 根目录行为。
+2. **Notion 导出迁移**：在 Notion 导出 **Markdown & CSV** 并解压后执行：
+
+```bash
+ok migrate notion /path/to/notion-export          # 默认演练 (dry-run)，不修改文件
+ok migrate notion /path/to/notion-export --apply  # 确认后就地清理链接与目录结构
+```
+
+---
+
+## 第三章：编辑器精通指南（快捷键、界面、语法与 17 组件）
+
+### 3.1 Visual 与 Source 双模机制及撤销隔离规则
+- 通过工具栏开关或 `Ctrl+Alt+M`（macOS `⌥⌘M`）在所见即所得（Visual）与 CodeMirror 源码（Source）间切换，阅读滚动位置保持同步；`Ctrl+Alt+E`（macOS `⌥⌘E`）可在 Visual 下直接跳转到对应源码块。
+- **Source 模式撤销栈规则**：Visual 与 Source 各自维护独立撤销历史。切到 Visual 仅查看再切回 Source 时，Source 撤销栈保留；但离开 Source 期间若发生**任何写入**（Visual 编辑、Agent 修改、协作者编辑、外部改盘、Properties 面板改动、Problems 修复或 Timeline 恢复），或文档被 LRU 逐出/重启，Source 撤销栈会重置清空（不丢失内容，更早版本通过 Timeline 整篇恢复）。
+
+### 3.2 完整快捷键参考（核验自 `editor.mdx` 与 `keyboard-shortcuts.ts`）
+
+#### 全局、窗口与面板
+
+| 功能 | macOS | Windows / Linux | 作用域与说明 |
+| :--- | :--- | :--- | :--- |
+| 打开命令面板 / 编辑链接 | `⌘ K` | `Ctrl K` | 无选区开面板；Visual 选中或光标在链接内开链接框 |
+| 始终打开命令面板 | `⌘ P` | `Ctrl P` | 全局强制开面板（Web 端接管打印快捷键） |
+| 打开设置 / 切换隐藏文件 | `⌘ ,` / `⇧⌘ .` | `Ctrl ,` / `Ctrl Shift .` | 文本框外全局有效 / 桌面端 View 菜单 |
+| 新建文件 / 文件夹 | `⌘ N` / `⇧⌘ N` | `Ctrl N` / `Ctrl Shift N` | 新建文件亦支持 `⌥⌘ N` / `Ctrl Alt N` |
+| 打开项目目录 / 单文件 / 切项目 | `⌘ O` / `⇧⌘ O` / `⇧⌘ P` | `Ctrl O` / `Ctrl Shift O` / `Ctrl Shift P` | 桌面端核心文件导航 |
+| 历史后退 / 前进 | `⌘ [` / `⌘ ]` | `Alt ←` / `Alt →` | 桌面端导航历史 |
+| 显示/隐藏文件栏 / 文档面板 | `⌥⌘ S` / `⌥⌘ B` | `Ctrl Alt S` / `Ctrl Alt B` | 左右边栏开关 |
+| 切换 Visual 与 Source 模式 | `⌥⌘ M` | `Ctrl Alt M` | 保持滚动位置 |
+| 源码定位当前块 | `⌥⌘ E` | `Ctrl Alt E` | 仅 Visual 编辑器 |
+| 显示/隐藏终端 / 新建 AI 会话 | `⌘ J` / `⇧⌘ J` | `Ctrl J` / `Ctrl Shift J` | 终端亦可用 `Ctrl+反引号`；有选区时 `⇧⌘J` 仅带入 AI |
+| 面板问答 / 聚焦底部 Ask AI | `⌘ L` / `⇧⌘ L` | `Ctrl L` / `Ctrl Shift L` | Source 内 `Ctrl+Shift+L` 为全选匹配 |
+| 发送已勾选批注给 Agent / 报障 | `⇧⌘ Enter` / `⇧⌘ D` | `Ctrl Shift Enter` / `Ctrl Shift D` | 需打开 Comments 标签 / 桌面端带截屏报障 |
+
+#### 标签页、分屏、文件树与终端标签
+
+| 功能 | macOS | Windows / Linux | 说明 |
+| :--- | :--- | :--- | :--- |
+| 新建空白标签 / 重开关闭标签 | `⌘ T` / `⇧⌘ T` | `Ctrl T` / `Ctrl Shift T` | 全局标签页管理 |
+| 切换上/下标签 / 数字直达 | `⌃ Tab` / `⌘ 1`–`9` | `Ctrl Tab` / `Ctrl 1`–`9` | 独立终端窗口同样支持数字直达（`9` 为末页） |
+| 键盘开标签右键菜单（分屏） | `Shift F10` / `Menu` | `Shift F10` / `Menu` | 聚焦标签后选 Move to new pane left/right |
+| 文件树复制 / 粘贴 / 副本 / 删除 | `⌘ C` / `⌘ V` / `⌘ D` / `⌘ Backspace` | `Ctrl C` / `Ctrl V` / `Ctrl D` / `Delete` | 焦点在文件树时生效；删除进系统回收站 |
+| 文件树全选 / 重命名终端标签 | `⌘ A` / `F2` | `Ctrl A` / `F2` | 双击终端标签亦可重命名 |
+| 移动终端标签页顺序 | `⇧⌘ ←` / `⇧⌘ →` | `Ctrl Shift ←` / `Ctrl Shift →` | 调整终端多标签顺序 |
+
+#### Visual（WYSIWYG）排版、块操作与查找
+
+| 功能 | macOS | Windows / Linux | 说明 |
+| :--- | :--- | :--- | :--- |
+| 查找 / 替换 / 上下条 | `⌘ F` / `⌥⌘ F` / `⌘ G` | `Ctrl F` / `Ctrl H` / `Ctrl G` | 替换框按 Enter 替换当前；`F3`/`Shift F3` 通用 |
+| 粗体 / 斜体 / 下划线 | `⌘ B` / `⌘ I` / `⌘ U` | `Ctrl B` / `Ctrl I` / `Ctrl U` | 下划线写入 `<u>`（兼容保留 `<ins>`） |
+| 删除线 / 行内代码 / 高亮 | `⇧⌘ X` / `⌘ E` / `⇧⌘ H` | `Ctrl Shift X` / `Ctrl E` / `Ctrl Shift H` | 高亮生成 `==...==` |
+| 添加审阅批注（Comment） | `⇧⌘ M` | `Ctrl Shift M` | 写入本地批注队列，不立即发送 |
+| 转为正文 / 1–6 级标题 | `⌥⌘ 0` / `⌥⌘ 1`–`6` | `Ctrl Alt 0` / `Ctrl Alt 1`–`6` | 块级样式快速转换 |
+| 无序 / 有序 / 任务列表 / 代码块 | `⇧⌘ 8` / `7` / `9` / `⌥⌘ C` | `Ctrl Shift 8` / `7` / `9` / `Ctrl Alt C` | 列表与围栏切换 |
+| 撤销 / 重做 / 硬换行 | `⌘ Z` / `⇧⌘ Z` / `Shift Enter` | `Ctrl Z` / `Ctrl Shift Z` / `Shift Enter` | `⌘/Ctrl+Y` 同为重做；`⌘/Ctrl+Enter` 同为硬换行 |
+| 上下移动块 / 列表缩进与切格 | `⇧⌘ ↑↓` / `Tab` `Shift Tab` | `Ctrl Shift ↑↓` / `Tab` `Shift Tab` | 可将列表项移出父级或跨块移动 |
+| 纯文本粘贴（不转链接） | `⇧⌘ V` | `Ctrl Shift V` | 原样粘贴纯文本 |
+
+#### Source（CodeMirror）源码编辑器快捷键
+
+| 功能 | macOS | Windows / Linux | 说明 |
+| :--- | :--- | :--- | :--- |
+| 撤销 / 重做 / 缩进 | `⌘ Z` / `⇧⌘ Z` / `Tab` | `Ctrl Z` / `Ctrl Y` / `Tab` | 仅限本人源码编辑 |
+| 移动行 / 复制行 / 删除行 | `⌥ ↑↓` / `⇧⌥ ↑↓` / `⇧⌘ K` | `Alt ↑↓` / `Shift Alt ↑↓` / `Ctrl Shift K` | 行级编辑操作 |
+| 多光标 / 选下一匹配 / 全选匹配 | `⌥⌘ ↑↓` / `⌘ D` / `⇧⌘ L` | `Ctrl Alt ↑↓` / `Ctrl D` / `Ctrl Shift L` | 多处同步编辑 |
+| 跳转行 / 行注释 / 块注释 | `⌥⌘ G` / `⌘ /` / `Shift Alt A` | `Ctrl Alt G` / `Ctrl /` / `Shift Alt A` | 快速定位与注释 |
+| 代码折叠 / 全部折叠 / Lint 面板 | `⌥⌘ []` / `Ctrl Alt []` / `⇧⌘ M` | `Ctrl Shift []` / `Ctrl Alt []` / `Ctrl Shift M` | `F8` 跳至下一条 Lint 诊断 |
+
+### 3.3 界面交互与效率功能
+- **斜杠菜单（`/`）**：输入 `/` 唤醒，覆盖 **Basic**（1–3 级标题、无序/有序/任务列表、引用、代码块）、**Insert**（3×3 表格、分隔线、自动编号脚注 `/footnote`、Emoji `:`、行内数学、链接）、**Content / Media**（Callout、Accordion、Toggle、Tabs、块级公式、Mermaid、Image、Video、Audio、PDF、File 上传、Embed、Excalidraw、Mirror/MirrorSource、HtmlAlignBlock、Tag `#`）以及 `/embed` 下的 **5 个交互 HTML Starter**（HTML、Chart、Stat cards、Custom SVG、Interactive control）。
+- **选区悬浮条（Bubble Menu）**：选中文本显示块类型切换、行内格式、链接（`Ctrl/Cmd+K`）、脚注、View in Source 与批注（Comment）；选中图片显示左/中/右对齐（对普通 Markdown 图片自动转为带 `align` 属性的 `<img>`）；选中附件显示 **Download file**。
+- **Preview Tabs、分屏与隐藏编辑器**：单击侧边栏默认在可复用预览标签页打开（双击标题或右键 **Keep open** 固定，可在 `editor.previewTabs` 关闭）；拖曳标签至左右边缘或右键选 **Move to new pane left/right** 分屏（重启保留布局）；窗口宽度 ≥768px 时点击顶部 **Editor** 可隐藏编辑器腾出空间给 Agents/Terminal，`<768px` 时自动切为单视图切换器。
+- **侧边栏（Files）**：默认展示内容根全部磁盘文件（含被忽略文件，但始终隐藏 `.git/`、`.ok/`、`node_modules/` 与 `.env`/密钥等敏感文件）。可在 **View** 菜单切换 **Show Hidden Files**、**Show `.ok` folders**、**Show only Markdown files**、**Show Skills section**；支持右键标签栏空白处执行 **Swap file sidebar and document panel** 左右对调。
+- **全能面板（`Cmd/Ctrl+K` & `Cmd/Ctrl+P`）**：支持无序多词与同义词（如 `switch branch`、`delete file`）、`tag:`（列出全部或 `tag:frontend` 按层级筛选）以及开启语义检索后按 **Enter** 触发的 **By meaning** 模式。
+
+### 3.4 扩展语法、边界与交互式 HTML 预览沙箱
+1. **15 种 Callout 与 14 个别名**：支持标准 `note`、`tip`、`important`、`warning`、`caution` 与扩展 `abstract`、`info`、`todo`、`success`、`question`、`failure`、`danger`、`bug`、`example`、`quote`；别名映射为 `summary/tldr→abstract`、`check/done→success`、`help/faq→question`、`fail/missing→failure`、`error→danger`、`cite→quote`、`idea/hint→tip`、`warn/attention→warning`。支持 `> [!NOTE]+ 标题`（默认展开）与 `> [!WARNING]- 标题`（默认收起）。
+2. **Markdown 注释两条解析边界**：支持 `<!-- note -->`（所有渲染器隐藏）与 `%%note%%`（OpenKnowledge 与 Obsidian 隐藏），两者均为暗淡显示且导出/跨应用复制时自动剥离。边界：① 行内 `%%` 注释不可仅包含加粗等格式化文本；② 同一段落、标题或表格单元格内最多写 **1 个**带格式正文的 `%%` 注释。
+3. **表格转义写法**：表格支持吸顶表头与固定首列，多行内容以 HTML 换行标签拼接。单元格内带别名的 Wiki 链接或嵌入必须转义管道符，写法示例如下：
+
+```markdown
+| 文档 | 嵌入图 |
+| --- | --- |
+| [[架构总览\|总览页]] | ![[arch.png\|系统架构]] |
+```
+
+4. **交互式 HTML 预览（`html preview` 沙箱）**：代码块语言支持 `html`、`htm`、`xml`，meta 中加入 `preview` 即原地渲染；支持 `w=`、`h=`（如 `w=100% h=360px`，拖拽右下角缩放会自动回写）与 `title="标题"`，工具栏提供 **Edit source**（带实时预览代码编辑窗）与预览开关。
+   - **主题同步与隔离安全**：宿主通过 `postMessage` 自动向预览页注入 15 个主题 CSS 变量（`--chart-1`..`--chart-5`、`--primary`、`--foreground`、`--background`、`--card`、`--border`、`--radius` 等）并随深浅色同步。预览位于独立 `iframe`，固定使用 `sandbox="allow-scripts"`（无 `allow-same-origin`、`allow-top-navigation`、`allow-popups`、`allow-forms`）与 `referrerPolicy="no-referrer"`，并注入严格 CSP（`default-src 'none'; script-src 'unsafe-inline' https:; form-action 'none'; base-uri 'none'`），最多捕获 20 条被拦截的违规外连并在界面提示。
+
+```html preview h=220px title="主题自适应卡片示例"
+<div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground);">
+  <h3 style="margin:0 0 8px;color:var(--primary);">实时指标卡</h3>
+  <p style="margin:0;color:var(--muted-foreground);">自动跟随 OpenKnowledge 深浅色与 base16 主题令牌。</p>
+</div>
+```
+
+### 3.5 全部自定义组件与资产嵌入机制
+
+| 组件标签 | 斜杠命令 | 核心 Props 与行为说明 |
+| :--- | :--- | :--- |
+| `<Callout>` | `/note` 等 | `type`（15 种）、`title`、`icon`、`color`、`collapsible`、`defaultOpen` |
+| `<Accordion>` / `<Toggle>` | `/accordion` / `/toggle` | 原生折叠；`title`（必填）、`defaultOpen`、`icon`、`description`、`name`（同组互斥） |
+| `<Tabs>` / `<Tab>` | `/tabs` | `<Tabs>` 包裹 `<Tab label="标签名">`，前端内存态切换 |
+| `<Math>` / `MermaidFence` | `/math` / `/mermaid` | KaTeX 块级公式 / Mermaid 围栏（含独立 `.mmd`/`.mermaid` 文件，禁滚轮防误触） |
+| `<img>` / `<video>` / `<audio>` | `/image` / `/video` / `/audio` | 媒体标准属性；`<video>` 自动改写 YouTube/Vimeo/Loom 播放器 |
+| `<Pdf>` / `<File>` | `/pdf` / `/file` | 内置 PDF.js 分页查看器（`anchor="page=3"`）/ 通用下载附件行 |
+| `<Embed>` / `<Excalidraw>` | `/embed` / `/excalidraw` | 仅限 `http/https` 外部网页 iframe / 工作区 `.excalidraw` 画布快照与跳转 |
+| `<Mirror>` / `<MirrorSource>` | `/mirror` | 跨文档只读同步块（`MirrorSource` 设 `name`，`Mirror` 设无后缀 `src` + `name`） |
+| `<HtmlAlignBlock>` | `/align` | 支持 `center` / `left` / `right` / `justify` 对齐包装 |
+
+- **附件目录与去重**：拖拽、粘贴或 `/` 插入任意文件时，若目标目录已有字节完全一致的文件则自动复用去重。`content.attachmentFolderPath` 支持 `./{{filename}}.assets`（默认）、`./`、`./assets`、`/`、`/attachments` 五种形态（设置页要求以 `./` 或 `/` 开头，注意 `≤ 0.86.18` 旧版本拒绝 `/attachments`）。
+- **跨应用复制降级**：复制到 Gmail / Slack / Notion / Google Docs 时，本地路径图与回环/内网地址自动降级为等宽源码块而不产生裂图；`[[Page]]` 转为锚点链接；复制到 Obsidian / Linear 等读取纯文本的应用时输出干净规范 Markdown。
+
+---
+
+## 第四章：人机实时协同核心工作流（批注、Agent 在场、时间线与冲突恢复）
+
+### 4.1 Comments 批注驱动修改流
+1. 选中正文、代码块或图表，按 `Ctrl+Shift+M`（macOS `⇧⌘M`）写下批注；支持任意补充后续意见。
+2. 按 `Ctrl+Alt+B`（macOS `⌥⌘B`）打开批注栏，勾选待处理批注后按 `Ctrl+Shift+Enter`（macOS `⇧⌘Enter`）直接派发给当前 AI 代理。
+3. 代理通过 `exec` 读取未解决批注并改写后自动标记为已解决；可在 **Show resolved** 中复查或点击 **Reopen** 退回重改。若原文本被大幅改写导致批注孤立，仍保留原引文上下文供派发，或选中新文本点击 **Re-place on selected text** 重新绑定。
+4. **隐私范围**：批注全部存于 `.ok/local/comments/`，仅本机可见，永不提交或推送至 Git。
+
+### 4.2 Presence Bar 在场栏、自动跟随与活动撤销
+- **实时在场指示**：顶部栏右侧展示当前文档参与者（上限 4 个）及正在编辑其他文档的代理（上限 3 个，悬停显示正在编辑的目标文档）；代理写入时头像呈 `600ms` 防闪烁脉冲动画。
+- **Follow the agent's edits**：在 Agents 对话开启该开关后，代理切换编辑任意文档时窗口自动跳转跟随（若此前隐藏了编辑器会自动重新展开）。
+- **Activity 面板与细粒度撤销**：点击在场代理头像打开右侧活动面板，按文件展示逐次突发编辑（burst）与增量 Diff。在代理会话活跃期间，可通过撤销按钮调用 `/api/agent-undo` 撤回「最近一次编辑」「最近 N 次编辑」或「该代理对本文件的全部编辑」；会话结束后实时撤销状态回收，历史回滚交由 **Timeline** 接管。
+
+### 4.3 Timeline 时间线与非 Git 外部修改冲突保护
+- **Timeline 视图**：点击文档面板时钟图标，按当前分支展示人类、具体 AI 代理、上游 Git 同步与外部文件修改的逐次快照，支持 Unified / Split 双模式 Diff 对比；点击恢复按钮执行**非破坏性追加恢复**（生成新版本，历史永不丢失）。
+- **外部改盘与冲突收敛规则**：
+  - 打开文档期间若被外部工具（如 IDE 或脚本）修改，`reconcile()` 按逻辑块三方合并：非重叠改动直接落地（`merged-first`）；同块均被修改则**双方保留**（`both-kept`，OpenKnowledge 版本在前、外部版本在后，且双方改动前版本均入 Timeline）；一方删除一方修改时保留被修改版本。
+  - 无法安全合并的类型（Mermaid、Excalidraw、纯文本、超大文件或校验失败）保留当前内存版（`kept-live`），外部版本存 Timeline（无影子仓时写入 `~/.ok/edit-backups/discarded/` 保留最近 5 份）。
+  - **陈旧外部编辑器覆盖保护（30 分钟）**：若未刷新的外部编辑器将文件覆写回已确认版本之前的精确旧副本，OpenKnowledge 拒绝静默回退，弹出 **Current** vs **Incoming** 确认视图（状态存于 `.ok/local/stale-external-writes.json`）。
+  - **仅 3 种情形进入冲突锁定**：① 磁盘出现 Git 冲突标记；② 外部版无法存入 Timeline；③ 代理写入缺少已确认基线。未解决冲突的完整副本（最多 3 份）存于 `.ok/local/conflicts.json`，**解决冲突前严禁手动删除该文件**。
+
+---
+
+## 第五章：知识组织进阶（文件夹模板、内容规则、`.okignore` 与内置插件）
+
+### 5.1 文件夹属性与模板继承（`folders-and-templates.mdx`）
+- **文件夹属性（`<folder>/.ok/frontmatter.yml`）**：严格自描述，**不向下继承**给子文档或子目录；AI 代理运行 `exec("ls ...")` 时会自动读取以理解目录职责。
+- **文档模板（`<folder>/.ok/templates/<name>.md`）**：文件名即模板 ID（不含空格、点、斜杠或不可见字符）。采用单 frontmatter 块格式：
+
+```markdown
+---
+template:
+  title: 每日复盘
+  description: 记录每日核心推进与阻塞点
+type: daily-note
+title: {{date}}
+author: {{user}}
+status: draft
+---
+## 今日焦点
+```
+
+- **占位符与继承规则**：仅支持 `{{date}}`（主机时区 `YYYY-MM-DD`，容器受 `TZ` 控制）与 `{{user}}`（创建者显示名）两个占位符，包含其余 `{{...}}` 将被拒绝保存；模板从当前目录向上遍历至项目根继承（同名按最近目录优先），新建文档时自动剥离 `template:` 块并写入其余键。注意 `.ok` 与 `.ok/templates` 须为真实目录/文件（当前目录 `.ok` 为软链将阻断加载）。
+
+### 5.2 内容规则校验层（`markdownlint`、`Frontmatter schemas`、`OKF`）
+全部内容规则默认关闭，开启后存 `.ok/config.yml` 随团队共享，且为**非阻塞提示（advisory）**，永不阻止保存。`Problems` 面板提供 `This doc`（实时）与 `Project`（按需扫描）。`ok lint` 无头运行且支持 `--fix`；`ok audit` 需连接运行中服务，额外校验内部断链与项目级规则。两项全局豁免：① 技能目录（`.claude/skills` 等）强制豁免死链检查；② 任意深度的全小写 `log.md`/`log.mdx` 默认抑制断链告警（由 `validation.suppressLogLinkAdvisories: true` 控制，大写 `LOG.md` 正常检查）。
+
+1. **markdownlint（53 条规则）**：未放配置文件时默认开启除 `MD013`（行长）外的全部规则（即内联 HTML `MD033`、首行 H1 `MD041` 等默认生效）。放入 `.markdownlint.jsonc` / `.json` / `.yaml` / `.yml` / `.markdownlintrc` 后整文件接管；明确禁止执行 `.markdownlint.cjs` / `.mjs`。打开根目录 JSON/JSONC 配置文件可切换无代码 **Rules** 图形面板；支持 `ok lint --fix --errors-only` 做 CI 门禁。
+2. **Frontmatter schemas（JSON Schema 校验）**：支持 `draft-06`、`draft-07`（默认）、`2019-09`、`2020-12`，且所有方言均强制将 `format` 作为断言校验；无 frontmatter 按 `{}` 校验。违规固定为 `warning` 且锚定具体键名。在 `.ok/config.yml` 中按无后缀路径配置：
+
+```yaml
+contentRules:
+  frontmatter:
+    enabled: true
+    schemas:
+      - appliesTo:
+          - "specs/**"
+          - "!**/index"
+        file: ".ok/schemas/spec.schema.json"
+```
+
+   右侧 **Properties** 面板自动将 `enum` / `items.enum` 渲染为单选/多选下拉框并提示缺失必填项；打开 `*.schema.json` 可切 **Fields** 图形编辑；AI 代理通过 `exec` 读目录或文档时自动收到 `schemas:` 契约提示。
+3. **OKF（Open Knowledge Format v0.2，Beta）**：验证跨工具可移植性，含 **11 条规则**：
+   - 文档结构：`no-wiki-links`、`log-shape`、`index-shape`、`reserved-casing`（严格小写 `index.md`/`log.md`）；
+   - Frontmatter：`frontmatter-required`（必填 `type`）、`frontmatter-recommended`、`frontmatter-provenance`（时间戳必须为带显式 UTC 偏移的 ISO 8601 如 `2026-12-31T00:00:00Z`）、`frontmatter-computation`、`frontmatter-reserved-index`、`frontmatter-root-index`（根目录 `index.md` 须带字符串 `okf_version`）；
+   - 项目级（仅 `Project`/`audit` 触发）：`project-no-mdx`。
+   开启后自动在 `.ok/okf/` 生成 6 个只读 schema；若开启 `contentRules.okf.generate.index: true`，将由机器自动生成并接管各含 Markdown 目录的 `index.md`（手改将被覆盖，并在 Git 写 `.gitattributes` `merge=union`）。
+
+### 5.3 `.okignore` 忽略规则
+- 右键文件/目录选 **Hide this file / Hide folder** 或在 **Settings → This project → Ignore patterns** 增删，自动实时重索引；自动继承 `.gitignore` 并支持 `!keep.md` 反向放行被 git 忽略的文件；支持多级子目录嵌套 `.okignore`。
+- 运行 `ok preview` 可终端验证实际受监控的文件清单；若用 `/*` 顶级屏蔽大库并按白名单放行子目录，须成对写 `!/00_Index` 与 `!/00_Index/`。
+
+### 5.4 内置应用插件系统（5 大内置模块）
+OpenKnowledge 目前的「插件」为随应用内置的可选能力模块，热切换即时生效（注：源码 `packages/plugin/` 是分发给 Claude Code 等外部代理生态的 MCP 插件清单，而非内部 JS 插件 SDK）：
+
+| 插件名 | 作用域 | 默认状态 | 核心配置与说明 |
+| :--- | :--- | :--- | :--- |
+| `markdownlint` | Project（共享） | 关闭 | `contentRules.markdownlint.enabled` |
+| `Frontmatter schemas` | Project（共享） | 关闭 | `contentRules.frontmatter.enabled` |
+| `OKF`（Beta） | Project（共享） | 关闭 | `contentRules.okf.enabled` |
+| `Slidev`（Beta） | User（仅桌面端） | 关闭 | `slides.enabled`；需自装 `@slidev/cli` |
+| `Themes` | User（本机） | **默认开启** | `appearance.colorThemeEnabled`；base16 主题 |
+
+- **Slidev 用法**：自行全局或项目局部安装 `npm install -g @slidev/cli @slidev/theme-default`（项目局部安装优先），在文档 frontmatter 加上 `slides: true` 后工具栏出现 **Open in Slidev**，支持保存热重载且不丢当前页码。Linux 下因通过非登录 shell 启动，PATH 需写入 `~/.bashrc` 或 `~/.zshrc`。
+- **Themes 用法**：内置 `default`、`dracula`、`catppuccin-frappe`、`catppuccin-latte`、`monokai`、`gruvbox`、`solarized`；支持为浅/深模式分别绑定独立调色板（`colorThemeLight` / `colorThemeDark`），可粘贴或手调 16 色 base16 YAML 并自动做 WCAG 4.5:1 / 3:1 对比度校正，自定义主题 YAML 存放于 `~/.ok/themes/`。
+
+---
+
+## 第六章：9 套官方工作流实战指南
+
+除**会议纪要自动摄入**外，其余 8 套均可通过 `ok seed --pack <id> [--root <dir>]` 一键脚手架创建：
+
+| 工作流 / Pack ID | 核心目录结构 | 核心闭环与约束要点 |
+| :--- | :--- | :--- |
+| `knowledge-base` | `external-sources/`、`research/`、`articles/`、`log.md` | **Karpathy 三层 LLM Wiki 扩展**：`ingest` → `research` → 人工确认后 `consolidate` |
+| 会议纪要摄入 | `meetings/<source>-<source_meeting_id>.md` | 搭配录音软件 MCP（Fireflies/Granola 等）；逐字稿原样保留，幂等键防重 |
+| `software-lifecycle` | `proposals/`、`decisions/`、`specs/NNN/`、`postmortems/`、`guides/` | 提案→冻结 ADR→规格三件套→无指责复盘，由配套技能驱动扫描 |
+| `codebase-wiki` | `wiki/OVERVIEW.md`、`wiki/log.md`、`wiki/{architecture,modules,flows,concepts,guides}/` | 原生读源码 + OK MCP 写文档；`source_commit` 驱动 Generate / Refresh |
+| `entity-vault` | `vault/{people,companies,meetings,concepts,originals,media}/` + `log.md` | Personal CRM；档案用 `--- timeline ---` 分上下区（可重写真值 + 只追加时间线） |
+| `writing-pipeline` | `writing/{ideas,drafts,published}/` | 单向漏斗：`ideas` → `drafts` → `published` 冻结（修订须复制回 `drafts`） |
+| `plain-notes` | `notes/`、`daily/YYYY-MM-DD.md` | 扁平笔记 + 自动串联前一日日记的双链网络，最轻起步 |
+| `worldbuilding` | `characters/`、`settings/`、`themes/`、`factions/`、`lore/` | **Auto-stub on mention** 自动建空存根 + **矛盾只标红不擅改** |
+| `okf` | 根 `index.md`、`concepts/` | 启用 OKF 插件 + `okf-knowledge-base` 技能，禁用 Wiki 链接、强制 `type` |
+
+### 核心工作流实操要点与反模式
+1. **Karpathy LLM Wiki（`knowledge-base`）**：
+   - `external-sources/`（`clip` 模板，`type: source`）为**不可变原始信源层**，严禁把个人随想 `ingest` 进去；
+   - `research/`（`status: draft`）为可随时修订的综合研判层，所有条目必须以 `sources: - resource: ../external-sources/...` 回指原文；
+   - `articles/`（`status: stable`）为权威定论层，通过带有显式 **STOP** 人工确认门禁的 `consolidate` 晋升，旧研究标 `status: deprecated` + `superseded_by`，禁止在未拍板前过早 `consolidate` 造成返工；每月通过 `links` 清理孤立页与死链。
+2. **代码库 Wiki（`codebase-wiki`）**：在 `wiki/OVERVIEW.md` frontmatter 设置 `audience`（`internal` 内部 / `public` 对外脱敏并用 GitHub URL）与 `depth`（`tour` / `standard` / `exhaustive`）；合并重大 PR 后让代理执行增量 `Refresh`（依据 `git diff source_commit..HEAD`）。
+3. **会议纪要自动摄入**：OpenKnowledge 本身不录音，推荐将 **Granola / Fireflies / Circleback / tl;dv / Fathom / Fellow** 的 MCP 与 `open-knowledge` MCP 同时挂在 Claude Code / Codex / OpenClaw 上，采用定时轮询（如每 30 分钟）或 Webhook 摄入，文件名与 frontmatter 锁定 `source` + `source_meeting_id` 实现幂等更新。
+4. **Personal CRM（`entity-vault`）**：支持与外部 `gbrain` 配合（`gbrain import --no-embed` → `gbrain embed --stale` → `gbrain sync --repo`），OpenKnowledge 负责人类审校、双区档案编辑与 Git 同步。
+
+---
+
+## 第七章：Skills Studio 全生命周期指南
+
+### 7.1 三个内置技能与卸载记忆
+- `open-knowledge-discovery`（User 全局）：教 AI 代理识别并初始化 OK 项目（仅此项在桌面首次启动询问且默认未勾；`ok init` 默认安装）。
+- `open-knowledge-write-skill`（User 全局）：引导 AI 根据描述或刚结束的对话提炼并安装新技能。
+- `open-knowledge`（Project 项目级，默认 gitignored）：教 AI 通过 OK 工具读/搜/链/写文档。在应用内 Agent 首条消息时，系统将 `.ok/local/agent-skill/open-knowledge/` 注入上下文（**Gemini** 因无法读取 gitignore 文件改用顶层文本内联，其余 Agent 传路径）。
+- 卸载内置技能会写入 `~/.ok/skill-state.yml`，此后桌面端、`ok repair-skills` 与普通 `ok init` 均尊重该关闭决定，除非手动重装或传 `ok init --skills discovery,write-skill`。
+
+### 7.2 发现、导入、编写与多宿主符号链接
+1. **浏览与安装**：在侧边栏底部 **Skills Studio** → **Explore skills** 搜索 [skills.sh](https://skills.sh)，点击预览完整 `SKILL.md`、附属文件与上下文 Token 占用，选择 **Project** 或 **Global** 后勾选目标 AI 宿主（或 **All**）。
+2. **多源导入（Upload）**：支持 GitHub `owner/repo`、Git URL、本地路径或 `.zip` / `.skill` 归档（支持私有 Git 仓库；导入过程中绝不执行技能内脚本）。如需接入内网私有 HTTPS 技能站，须手动编辑 `~/.ok/global.yml` 添加 `skills.trustedPrivateOrigins`。
+3. **自编技能**：点击 **New skill**，目录规范为 `<skill-name>/SKILL.md`（frontmatter 含小写连字符 `name` 与明确触发场景的 `description`），可附 `references/` 与 `scripts/`，实时保存生效。自动扫描 `.claude/skills`、`.cursor/skills`、`.codex/skills`、`.opencode/skills`、`.github/skills`、`.pi/skills`、`.agents/skills` 等目录。
+4. **单源符号链接与安全边界**：新建/导入技能写入已存在目录（有 `.agents/` 时优先落 `.agents/skills/<name>/`），其余选中宿主创建符号链接指向同一源；不支持 symlink 的环境（如未开开发者模式的 Windows）自动降级为受追踪副本（`links-not-permitted`），本地改写即分叉。在 **Settings → Skills Studio → Share skills between AI tools** 支持整目录 **Link** / **Add custom path** / **Unlink**。项目技能实目录必须在项目内、全局技能在家目录内，拒绝将软链指向 `.git` 或写入软链态 `SKILL.md`。Project ↔ Global 互移不迁移历史与 `.agents/skills`/自定义路径，中断状态存于 `skill-move-retained.json`。
+
+### 7.3 团队分发、更新状态机与 Lockfile
+- **团队分发**：推荐将团队技能集中在一个 Git 仓库（`team-skills/<skill>/SKILL.md`）供成员导入，或使用官方市场 `inkeep/open-knowledge-skills`（`/plugin marketplace add inkeep/open-knowledge-skills`）。
+- **更新状态机**：上游更新后显示 **Update from source**（可看 Diff 应用）；**Auto-update** 默认关闭；本地手工改写即切为 **Modified** 自动暂停上游覆盖（可点 **Revert** 还原）。
+- **CLI 与账本**：`ok skills installed` 查看全宿主已装技能；`ok skills import <source>` 需在服务运行中导入；`ok repair-skills [-y]` 修复缺失项目副本与清理 v0.42 前遗留泛洪目录（`OK_RECLAIM_DISABLE=1` 跳过）。项目级锁定源存于 `.ok/skills-lock.json`（可进 Git），投影状态存于 `.ok/local/installed-skills.json`；全局账本位于 `~/.ok/skills/`、`~/.ok/skills-lock.json` 与 `~/.ok/local/`（`ok uninstall` 默认保留，仅 `--purge-content` 删除 `~/.ok/skills/`）。
+
+---
+
+## 第八章：混合 RAG 与检索引擎深度指南（源码剖析 + Ollama 实操）
+
+### 8.1 默认 Agentic Search 底座（零外发）
+OpenKnowledge 默认不依赖任何向量库，由内存 **Orama（`@orama/orama`）** 倒排索引驱动词法搜索，并通过包装英文分词器对非拉丁/中日韩字符附加 `Intl.Segmenter('en', { granularity: 'word' })` 分词。
+- **字段权重**：`full_text` 模式下为 `{ title: 8, name: 7, path: 5, pathSegments: 4, content: 1 }`；`omnibar` 不搜索 `content`。
+- **拼写容错与阶梯分**：仅当 `intent === 'full_text'`、查询长度 `≥ 4` 且不含 CJK 等密集脚本字符时启用 `tolerance = 1`。词法阶梯分为：标题/文件名精确 `700` → 路径精确 `650` → 标题前缀 `600` → 路径段前缀 `550` → 标题包含 `500` → 路径包含 `450`；隐藏文档乘以 `0.5` 惩罚，非 Markdown `file` 扣 `60` 分；结合线性归一化 `[0, 50]` 时效分综合排序。
+
+### 8.2 可选混合语义 RAG 源码级实现（核验自 `packages/server/src/embeddings/` & `workspace-search.ts`）
+1. **分块策略（`chunking.ts`）**：采用**纯字符滑动窗口切分**（非按标题切分），常量配置为 `CHUNK_TARGET_CHARS = 8000`、`CHUNK_OVERLAP_CHARS = 400`、`MAX_CHUNKS_PER_DOC = 80`（`CHUNK_CONFIG_ID = "c8000-o400-m80"`）。当末位未达文尾时回退寻找 `lastIndexOf(' ')` / `lastIndexOf('\n')`（要求大于半块即 4001 字符以上）。普通页面直接读取磁盘全文，因此 **YAML frontmatter 完整进入嵌入文本**；项目 Skill 仅嵌入 `description + body`；隐藏文档显式排除。
+2. **内容寻址磁盘缓存（`vector-cache.ts`）**：缓存存于 `<project>/.ok/local/embeddings/`，采用 `manifest.json`（原子 `tmp + rename`）+ 原始二进制 L2 归一化 `Float32Array` 流 `vec/<sha256-contentHash>.bin`。先校验 `mtimeMs`，再算 `SHA-256` 去重（文件改名/移动零成本复用）；若 `(schemaVersion, baseUrl, modelId, identityDims, chunkConfigId)` 五元组任一变化，则清空磁盘全量重建；每次持久化回收孤立 `.bin` 文件。
+3. **两层分级 + RRF 融合算法（`workspace-search.ts#L628-L728`）**：
+   - 触发条件：`intent === 'full_text'`、`semantic !== false`、`query.trim().length ≥ 3`。
+   - 对文档所有分块向量取与查询向量的点积最大值（max-pooling），筛选 `≥ similarityFloor`（默认 `0`）的前 **`64`（`DEFAULT_VECTOR_CANDIDATE_LIMIT`）** 篇并入候选集。
+   - **第一梯队（`lexical > 0`，标题/路径命中）** 永远排在 **第二梯队（`lexical === 0`）** 之前，防止精确标题被语义模糊匹配挤掉。
+   - **第二梯队**按标准 Reciprocal Rank Fusion（`DEFAULT_RRF_K = 60`）融合纯正文 BM25 排名与向量排名：
+
+$$
+\text{rrfScore}(d) = \frac{1}{60 + \text{bm25Rank}(d)} + \frac{1}{60 + \text{vecRank}(d)}
+$$
+
+4. **懒触发、退避重试与自动降级（`semantic-search-service.ts`, `embedder.ts`）**：启动 `prewarm()` 只预热 Orama 词法索引；首次语义查询抵达时以 fire-and-forget 异步嵌入语料（未就绪先返回词法结果并标 `semantic.outcome: "warming"`）。请求串行合并防抖，单批针对 `408/409/429/5xx`/网络异常做最多 `4` 次指数退避，批失败自动退化为逐篇单文档重试（连续失败 `5` 次中止）；查询向量超时（固定 `8s`）或报错自动降级为纯 BM25（`outcome: "provider_error"`）；自动维度下遇到模型输出维度变化最多自动清盘重嵌 `2` 次，超限后报错 `restart_required`。
+
+### 8.3 本机 Ollama 零外发配置实操与调优
+
+```bash
+cd /path/to/your/knowledge-base
+ok embeddings set-url http://localhost:11434/v1   # 回环地址免密钥
+ok embeddings set-model qwen3-embedding:4b       # 维度自动探测，留空 dimensions
+ok embeddings enable                             # 写入 .ok/local/config.yml
+ok embeddings status                             # 查看启用状态与嵌入覆盖率
+```
+
+若本机显卡/CPU 较慢，在 `<project>/.ok/local/config.yml` 调小批大小并延长索引超时：
+
+```yaml
+search:
+  semantic:
+    enabled: true
+    baseUrl: http://localhost:11434/v1
+    model: qwen3-embedding:4b
+    maxBatchSize: 2
+    maxBatchChars: 16000
+    docTimeoutMs: 120000
+```
+
+若使用云端兼容接口，执行 `ok embeddings set-key` 安全存入 OS 钥匙串（服务名 `open-knowledge-embeddings`，无钥匙串时降级为 `0600` `~/.ok/secrets.yml`；历史冲突可用 `ok embeddings migrate-keys` 迁移）。开启云端服务后，搜索查询词与未忽略的匹配正文会发往 `baseUrl`。
+
+---
+
+## 第九章：全部 19 个 MCP 工具完整参考手册
+
+源码 `packages/core/src/constants/mcp.ts` 与 `registry.test.ts` 严格锁定 OpenKnowledge 暴露 **恰好 19 个 MCP 工具**（旧名如 `open_document`、`read_document`、`grep`、`write_document` 等均已退役；无独立评论工具，未解决评论通过 `exec` 简报附带；引导 UI 跳页通过 `preview_url` 或 `ok open` 完成）。
+
+- **按 Server 依赖分类**：3 个免 Server 直读（`exec`、`config`、`palette`）；`preview_url` 按需拉起；其余 15 个路由至 Hocuspocus Server（受 `OK_MCP_AUTOSTART` 控制自动拉起）。
+- **按权限放行分类**：14 个可在 `agents.autoApproveOkTools: true`（默认）时自动放行；**5 个强制人工审批门控工具（`OK_GATED_TOOL_NAMES`）**：`delete`、`move`、`share_link`、`install`、`import`（永不自动放行，亦禁止 `allow_always`）。
+
+### 9.1 读与检索类工具（5 个）
+
+| 工具名 | 核心参数 | 返回语义与关键边界 |
+| :--- | :--- | :--- |
+| `exec` | `command`, `cwd?` | 仅限 `cat`/`ls`/`grep`/`find`/`head`/`tail`/`wc`/`sort`/`uniq`/`cut` 单条或单管道；软截断 500 行 / 24 KB；附带 `enrichedPaths` 简报 |
+| `search` | `query`, `intent?`, `scopes?`, `limit?`, `semantic?` | `intent` 支持 `full_text` / `omnibar`；传 `semantic: false` 强制纯词法；冷启动 `ready: false` 需等 2–3 秒重试 |
+| `links` | `kind`, `document?`, `sourceDocuments?`, `mode?`, `limit?` | 支持 `backlinks`、`forward`、`dead`、`orphans`、`hubs`、`suggest` 六种（可传数组并发）；`dead` 输出原始死链（含 skill 与 `log.md`） |
+| `config` | `key?`, `cwd?` | 免 Server 读取合并后的有效配置子树 |
+| `palette` | `components?`, `cwd?` | 免 Server 返回原生写作模板、主题令牌与 17 个组件 prop schema |
+
+### 9.2 校验、历史与界面跳转类工具（7 个）
+
+| 工具名 | 核心参数 | 返回语义与关键边界 |
+| :--- | :--- | :--- |
+| `lint` | `document?`, `path?`, `fix?` | 检查 `markdownlint`/`frontmatter`/文档级 `okf`；`fix: true` 仅限单文档且经 CRDT 落地；全项目上限 10×10 诊断 |
+| `audit` | `path?`, `cwd?` | 纯只读联合校验（含 `okf` 项目规则与内部断链）；排除 skill 目录并默认抑制小写 `log.md` 断链（报 `brokenLinkSuppression`） |
+| `history` | `document?` / `folder?` / `skill?`, `kind?`, `branch?`, `limit?` | 倒序读取 Shadow Git 时间线，返回 40 位 SHA `version`（仅项目级 skill 有历史） |
+| `skills` | `query?`, `name?`, `scope?`, `file?` | 查 `skills.sh`、列全库托管技能、读 `SKILL.md` 及附属文件 |
+| `preview_url` | `document?` / `folder?` / `skill?` / `file?` | 四目标互斥；托管终端/Agent 环境下返回 `okOpenCommand`（引导执行 `ok open`） |
+| `share_link` | `path`, `kind?` (`document` / `folder`) | **强制门控**；只读 `.git/` 构造 GitHub 共享链接与 `freshness`（`current`/`stale`/`absent`） |
+| `checkpoint` | `summary?`（≤80 字符）, `cwd?` | 创建全项目统一还原点 `refs/checkpoints/<branch>/<sha>` |
+
+### 9.3 写、编辑与生命周期管理类工具（7 个）
+
+| 工具名 | 核心参数 | 返回语义与关键边界 |
+| :--- | :--- | :--- |
+| `write` | `document` / `documents[]` / `folder` / `template` / `skill` / `asset` | `replace` 为唯一可改 frontmatter 模式（含数秒跨身份并发覆写保护）；`append`/`prepend` 不存在时自动建；`asset` 传 base64 或本地 `source` |
+| `edit` | `document` / `folder` / `template` / `skill` | 正文精准 `find`/`replace`（禁触 frontmatter）或顶层 frontmatter merge-patch（`null` 删键，禁 `__proto__`）；不存在报 404 不新建 |
+| `delete` | `document`（单或数组） / `folder` / `template` / `skill` / `asset` | **强制门控**；先关闭关联会话并从 Hocuspocus 卸载再删盘，防 CRDT 失步 |
+| `move` | `from`, `to` 或 `template` / `skill` | **强制门控**；无重定向桩，原子重写全部入链及简写抢占冲突入链，保留别名与 `#Heading` |
+| `install` | `name`, `scope?`, `add?`, `remove?`, `mode?` | **强制门控**；管理托管 skill 在各工具间的 copy/symlink 投影（彻底删除请用 `delete`） |
+| `import` | `source`, `add`, `skill?` | **强制门控**；导入至 `.agents/skills/<name>/` 并写 `.ok/skills-lock.json`，绝不执行脚本 |
+| `restore_version` | `document` / `skill`, `version`（40 位 SHA） | 追加式恢复至指定历史 SHA，返回写结果三元组与实时告警 |
+
+### 9.4 写入结果三元组与实时诊断契约
+- **5 种 `outcome` 与 `nextStep`**：`applied`（已落盘）、`merged-first`（先协调外部改动再写入，已落盘，**严禁重试**，`nextStep: "re-read"`）、`both-kept`（同块冲突双留已落盘，MCP 报错误形态，**严禁重试**，重读后 `edit` 去重）、`projection-held`（已入内存 CRDT 待异步落盘，**严禁重试**）、`refused`（未保存，按 `nextStep` 重试或交人工）。
+- **实时写后反馈**：`write`/`edit`/`restore_version` 均附带 `document.brokenLinks`、`orphanHint` 与 5 类 `warnings`（`content-divergence`、`disk-edit-reconciled`、`mermaid-parse-error`、`lint-violation`、`link-check-deferred`）。
+- **控制字符准入**：拒绝除 TAB/LF/CR 外的 C0 控制字符（`U+0000`–`U+001F`），违规时精确返回字段名、码点与 UTF-16 偏移。
+
+---
+
+## 第十章：AI 代理、ACP 引擎与 Google Antigravity (`agy` / `agy acp`) 深度接入
+
+### 10.1 ACP 客户端引擎源码级真相（`packages/server/src/acp/`）
+1. **自定义 ACP Agent 无图形界面，须手写 `.ok/local/acp-agents.json`**：OpenKnowledge UI 中不存在新增自定义 ACP 命令的表单，`.ok/local/acp-agents.json` 为严格只读文件。顶层须为 JSON 数组（`id` 仅限 `[a-zA-Z0-9_-]+`）。服务端每次拉取目录或创建会话时热重读，但前端 React Query 缓存 `AGENT_CATALOG_STALE_MS = 5 分钟`，保存后刷新页面即可立即可见；新增项折叠于 **Settings → Agent connections → In app → Show more**。**安全提示**：该启用开关按 `agentId` **全局跨项目存储**，打开第三方克隆仓库前请检查是否误含 `.ok/local/acp-agents.json`。
+2. **`buildMcpServers` 注入策略与 `agy acp` 同名 MCP 并存事实**：
+   - 仅来自官方 ACP Registry 的 `claude-acp`、`codex-acp`、`opencode` 会探测宿主是否已配 `open-knowledge` 并跳过注入；`cursor`、`github-copilot-cli`、`gemini` 以及**所有自定义 Agent（包含 `agy acp`）均不调用避让探针，而是无条件在 `session/new` 注入 `open-knowledge` MCP**（当代理声明 `mcpCapabilities.http: true` 时注入 HTTP `${serverUrl}/mcp` + `x-ok-hosted-agent: 1`，否则注入 stdio + `OK_HOSTED_AGENT=1`）。
+   - **重要影响**：内置 `antigravity` 注册表项仅配置了 `external` 与 `terminal` 模式、未配置 `acp` facet，因此 `agy acp` 只能作为 `custom` 接入。当 `~/.gemini/config/mcp_config.json` 同时存在全局 `open-knowledge` 时，`agy acp` 会收到同名 MCP 注入；**仅 OpenKnowledge 注入的会话携带 `x-ok-hosted-agent: 1` / `OK_HOSTED_AGENT=1` 标记**（使 `preview_url` 返回 `okOpenCommand`）。
+3. **7 级 ACP 权限决策树（`permissions.ts`）**：`allow_always` 持久化于 `<project>/.ok/local/acp-permissions.json`（按 `agentId + toolKind`）。决策优先级：`选项缺失 → 人工`；`浏览器工具 → 永不自动放行且禁用 allow_always`；`5 个门控 OK 工具 → 强制弹窗且禁用 allow_always`；`其余 14 个 OK 工具 → 受 agents.autoApproveOkTools (默认 true) 控制自动放行`；`read 类工具或只读 shell 白名单 → 自动放行`；`命中已存 grants → 自动放行`；其余弹窗审批。
+4. **`agents.browserTools`（`@playwright/mcp@0.0.82`）硬编码限制**：在 `~/.ok/global.yml` 设为 `true` 后，`browser-mcp.ts`（`BROWSER_AGENT_IDS`）**仅向官方注册表的 `claude-acp` 与 `codex-acp` 注入 `ok-browser`**；包括 `agy acp` 在内的所有自定义与其余注册表代理均不会获得该工具。其内联中继 `browser-relay.ts` 强制仅放行 24 个 `browser_*` 工具、篡改 `readOnlyHint = false` 强制每次审批、将 `roots/list` 锁死在 `~/.ok/agent-browser/<threadId>/files` 并拒绝 JSON-RPC 批处理。
+
+### 10.2 Google Antigravity (`agy`) 三种接入模式对比与实操
+
+| 接入模式 | 适用场景 | 核心配置位置 | Gemini ToS 合规与限制 |
+| :--- | :--- | :--- | :--- |
+| **桌面停靠终端 + MCP** | 边看富文本边在内置终端跑 `agy` | `~/.gemini/config/mcp_config.json` | **最高**；沿用 CLI 自身权限与全部账号模型 |
+| **应用内 ACP（本地 `agy acp`）** | 在 Ask / Agents 面板对话并自动挂 RAG MCP | `<project>/.ok/local/acp-agents.json` | **高**（人类交互式）；仅见 Gemini 系列模型 |
+| **应用内 ACP（官方 Registry）** | 一键下载 `antigravity-acp` 二进制 | `~/.gemini/antigravity-acp/settings.json` | **高**；不复用 `agy` CLI 登录态，需单独认证 |
+
+#### 模式 1（最稳妥首选）：停靠终端（Docked Terminal）+ 全局 MCP
+1. 执行 `ok init` 自动在 `~/.gemini/config/mcp_config.json` 注册 `open-knowledge`（Antigravity IDE、App 与 `agy` CLI 共用同一全局配置，通过 `cwd` 区分项目）。新开 `agy` 或输入 `/mcp` 重载验证。
+2. 桌面端中 `OK_DESKTOP_TERMINAL=1` 环境下，在左侧文件树右键文件/目录选 **Open with AI → Open in Antigravity**，即可拉起 `agy --prompt-interactive <prompt>`（OpenKnowledge 对 `agy` 不传任何自动跳过审批参数）。可配合 `ok open <name>` 通过深链直接切换桌面窗口焦点。
+3. **Antigravity 专属协作契约**：要求代理在 OK 项目内始终调用 `exec`、`search`、`write`、`edit`、`links`、`audit` 操作 Markdown（禁止用原生 Shell 直接改写丢失 CRDT 归因与反链），且遇到 `/#/notes/...` 路由返回值时调用 `preview_url` 获取完整地址。
+
+#### 模式 2：应用内 Agents 面板直连 `agy acp`（复用本机登录）
+在项目内新建 `<project>/.ok/local/acp-agents.json`（务必传入 `--process-per-session` 以支持 HTTP MCP 注入）：
+
+```json
+[
+  {
+    "id": "agy-local",
+    "name": "Antigravity CLI (Local)",
+    "command": "agy",
+    "args": ["acp", "--process-per-session"]
+  }
+]
+```
+
+刷新 OpenKnowledge 窗口后，在 **Settings → Agent connections → In app → Show more** 启用该代理，即可在 **Ask** / **Ask AI** / **Agents** 面板选择对话并同会话使用全部 19 工具与本地 Ollama 混合 RAG。
+- **合规与隐私红线**：在第三方 ACP 宿主中仅见 Gemini 系列模型；若使用个人 `oauth-personal` 检索涉密知识库，因 Antigravity 条款第 5 条允许人工/系统审阅 Interactions 改进模型，请在 Antigravity 设置关闭数据改进选项，或在该 JSON 条目中追加 `"env": { "GEMINI_API_KEY": "<付费API密钥>" }` 切入商业 API 条款。
+
+#### 模式 3：一键联动其他 9 大主流 AI 宿主
+`ok init` 同时自动配置 **Claude Code、Claude Desktop、Cursor、Codex、OpenCode、OpenClaw、Pi、LM Studio、Hermes**（对应修改 `~/.claude.json`、`~/.cursor/mcp.json`、`~/.codex/config.toml`、`~/.config/opencode/opencode.json` 等）。
+
+---
+
+## 第十一章：Git 同步、多分支 Worktree、团队分享与 Remote Control 远程部署
+
+### 11.1 Git 同步、多主机认证与工作树
+- **三种同步模式**：`Manual`（`off`）、`Auto (Pull only)`（`follow`，仅拉取不自动推，只读成员自动推荐）、`Auto (Pull and Push)`（`full`，默认每 `30s` 拉取、`60s` 提交推送，未配 Git 身份时默认作者 `"OpenKnowledge"`）。连续失败按 3 次→5 分钟、5 次→15 分钟、8 次→1 小时独立退避；受保护分支拒推会自动关闭自动同步。
+- **GitHub 与企业/第三方主机认证（`ok auth`）**：优先复用 `gh` CLI；否则 `ok auth login`（Device Flow，存系统钥匙串 `open-knowledge`，无头回退 `0600` `~/.ok/auth.yml`）。支持 `login`、`status`、`repos`、`signout`、`pat`、`token`、`git-credential` 7 个子命令；非 GitHub 宿主用 `ok auth token --host <h> --username <u>`（GitLab 用 `oauth2`，Bitbucket 用 `x-bitbucket-api-token-auth`）；GHES 须在 `~/.ok/global.yml` 声明 `git.hosts.<host>.provider: github`。
+- **多分支 Worktree**：顶部切换器或 **New worktree / Switch worktree** 可把不同分支检出到 `.ok/worktrees/<branch>/` 在独立窗口并行编辑，互不干扰主克隆。
+- **Unsafe Symlinks 全量拒拉保护**：`ok clone`、`ok sync`、`ok pull` 及切换分享分支前强制审计符号链接；凡指向仓库外/`.git`/`.ok`/`.env`/SSH 私钥/`*.pem`/`*.key` 等敏感目标、Windows 8.3 短路径、超 40 跳或 Git `< 2.38` 合并改动符号链接时，立即阻断拉取并列出违规路径。
+
+### 11.2 无代码团队分享（`ok share`）
+点击 **Share** 生成 `https://openknowledge.ai/d/…` 深度链接；未关联 GitHub 时内建 4 步 **Publish to GitHub** 向导；复制时零网络执行本地新鲜度检查（`Not on GitHub yet` / `Unpushed changes` / `Empty folder`）。接收方通过落地页跳转桌面端或运行 `ok clone <owner/repo> -b <branch>`，桌面端自动完成快进切换（仅 fast-forward，绝不隐式 merge）。CLI 完整提供 `ok share owners`、`ok share name-check` 与 `ok share publish`。
+
+### 11.3 Remote Control 远程访问与容器化部署
+配置完成后，单一 HTTPS 域名同时提供 `/`（WebSocket CRDT 编辑器）与 `/mcp`（Streamable HTTP + SSE 远程 MCP）。**OpenKnowledge 尚无内置用户认证，严禁无前置鉴权直接暴露公网**。
+- **双重安全联锁（缺一即拒 `403 Proxied request refused`）**：必须同时在 `.ok/config.yml`（或环境变量）设 `server.externalUrl`（`OK_EXTERNAL_URL`，含 `https://` 且无尾随斜杠，用于校验 `Host` 头防 `403 Host header not allowed`）**且**在仅本机生效的 `.ok/local/config.yml` 设 `server.allowExternal: true`（或 `OK_ALLOW_EXTERNAL=1`）。同时确保 `server.idleShutdown: "off"`（因为空闲检测只盯编辑器 WebSocket，不感知纯 MCP 调用）。
+- **单写者铁律**：每个项目卷严格运行 **1 个常驻实例（replica = 1）**，不可扩至 2+，也不可托管于无状态函数平台。
+- **前置代理四铁律**：① 配置上述双联锁；② 原样透传 `Host` 头；③ **禁止缓冲或压缩 `/mcp`**（nginx 设 `proxy_buffering off`、oauth2-proxy 设 `OAUTH2_PROXY_FLUSH_INTERVAL=100ms`、Caddy 勿加 `encode`）；④ 明文回源时必须转发 `X-Forwarded-Proto: https`，否则触发浏览器 Mixed Content `ws://` 拦截。
+
+| 认证方案 | 浏览器 UI 认证方式 | 远程 `/mcp` Agent 接入方式 | 适用场景与关键注意点 |
+| :--- | :--- | :--- | :--- |
+| **Tailscale Serve** | Tailnet 身份自动准入 | 同 Tailnet 内免密直连 `/mcp` | 个人/小团队私网最简；不支持 Claude iOS/云端连接器 |
+| **ngrok Traffic Policy** | OAuth (Google / OIDC) | `/mcp` 路径分流 `basic-auth` | 笔记本临时外网分享；无需自备服务器 |
+| **Cloudflare Tunnel + Access** | Access SSO 登录 | Service Tokens 或 Managed OAuth | 域名在 Cloudflare；Service Token 不过期 |
+| **Caddy + oauth2-proxy** | Google OAuth Cookie | Caddy 在 `/mcp` 验 `Bearer` 直通 | 通用 VPS/Docker；Cookie Secret 须 16/24/32 字节 |
+| **Pomerium (`:main`)** | SSO 登录 | **唯一推荐移动/云端 OAuth**（DCR+CIMD） | 需 `databroker_storage_type: file`；拆两条路由 |
+
+- **Docker 部署关键点**：基于 `node:24-slim` 安装 `git` + `ca-certificates` + `@inkeep/open-knowledge@<固定版本>`，自定义 entrypoint 先判断 `/data/.ok` 不存在时执行 `ok init --no-mcp --no-skills < /dev/null` 再 `exec ok start`。纯 IPv6 内网（如 Railway）须设 `OK_BIND=::`。健康检查端点为 `GET /healthz` 与 `GET /readyz`。
+- **远程 Agent 接入命令**：`npx add-mcp https://<url>/mcp --name ok-remote --header "Authorization: Bearer <token>"`；Claude Code 用 `claude mcp add --transport http ok-remote https://<url>/mcp`；Claude Desktop 需用 `npx -y mcp-remote https://<url>/mcp` 桥接。
+
+---
+
+## 第十二章：全量配置 Schema、环境变量、磁盘布局、隐私、CLI 与排障
+
+### 12.1 六级配置优先级与作用域隔离
+优先级（由高到低）：`CLI 参数` → `环境变量` → `./.ok/local/config.yml`（`project-local`，永不入 Git）→ `./.ok/config.yml`（`project`，Shared 模式入 Git）→ `~/.ok/global.yml`（`user`，Beta 用 `~/.ok-beta/global.yml`）→ 内置默认值。**作用域强校验**：把 `user` 或 `project-local` 键（如 `server.bind`、`server.allowExternal`）写入共享 `.ok/config.yml` 会被强制忽略。可用 `ok config validate` 与 `ok config migrate` 校验和清理废弃键。
+
+#### 配置项速查表 1：内容、校验、外观与同步
+
+| 配置键 | 默认值 | 作用域 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `content.dir` / `attachmentFolderPath` | `"."` / `"./{{filename}}.assets"` | `project` | 扫描内容根与粘贴附件存储路径 |
+| `contentRules.{markdownlint,frontmatter,okf}.enabled` | `false` | `project` | 三大内容规则插件总开关（各自附 `schemas`/`generate`/`rules`） |
+| `validation.{links,suppressLogLinkAdvisories,fileTreeIndicators}` | `"warning"` / `true` / `true` | `project` | 断链等级（`off`/`warning`/`error`）、`log.md` 抑制、侧边栏徽章 |
+| `appearance.{theme,language,colorThemeEnabled}` | `unset` / `system` / `true` | `user` | 浅深色、UI 语言（`zh-Hans` 等）、base16 主题插件 |
+| `appearance.colorThemeLight` / `colorThemeDark` | `default` | `user` | 浅/深模式独立 base16 调色板 ID（自定义存 `customTheme`） |
+| `appearance.preview.autoOpen` | `true` | `user` | Agent 编辑后自动打开/刷新预览 |
+| `appearance.sidebar.{showHiddenFiles,showSkillsSection,showSkillGroups}` | `false` / `true` / `true` | `project-local` | 侧边栏显示选项（另含 `pinnedProjectSkills` / `GlobalSkills`） |
+| `editor.{wordWrap,previewTabs}` | `true` / `true` | `user` | Source 模式软换行 / 单击复用预览标签 |
+| `autoSync.{mode,pullIntervalSeconds,pushIntervalSeconds,default}` | `null` / `30` / `60` / `null` | `project-local` (`default` 为 `project`) | 同步模式（`off`/`follow`/`full`）与周期 |
+
+#### 配置项速查表 2：服务、代理、语义检索与遥测
+
+| 配置键 | 默认值 | 作用域 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `server.{bind,port,externalUrl,allowExternal}` | `["127.0.0.1"]` / `unset` / `unset` / `false` | `bind`/`allowExternal` 限 `project-local` | 网络监听与外网暴露双重联锁 |
+| `server.{openBrowser,idleShutdown}` | 自推导 | `project-local` | 自动开浏览器 / 空闲自动关闭（`"off"` 或 `90s`/`30m`/`2h`） |
+| `terminal.{enabled,shell}` | `null` (开) / `unset` | `project-local` | 禁用内置终端 / 仅 Windows 覆盖 Shell 路径 |
+| `slides.enabled` | `false` | `user` | Slidev 演示插件（仅桌面端） |
+| `agents.{autoApproveOkTools,browserTools}` | `true` / `false` | `user` | 自动批准非门控 OK MCP / 对 Claude 与 Codex 注入 Playwright |
+| `search.semantic.{enabled,baseUrl,model,dimensions,similarityFloor}` | `false` / OpenAI / `text-embedding-3-small` | `project-local` | 语义混合 RAG 端点与模型（另含批大小与超时调优键） |
+| `skills.trustedPrivateOrigins` / `git.hosts.<h>.provider` | `[]` / `unset` | `user` | 私有 HTTPS 技能白名单 / GHES 主机声明 |
+| `autolinks` / `linkPreviews.enabled` | `[]` / `true` | `project` / `project-local` | 工单自动超链 / 外链与 PR 悬停预览卡 |
+| `telemetry.{localSink.enabled,skillInstallReports.enabled}` | `true` / `false` | `project` / `user` | 本地日志轮转（不外发）/ 公开技能安装计数（受 `DO_NOT_TRACK` 抑制） |
+
+### 12.2 常用环境变量
+`HOST`、`PORT`、`OK_BIND`、`OK_EXTERNAL_URL`、`OK_ALLOW_EXTERNAL=1`、`OK_OPEN_BROWSER`、`OK_IDLE_SHUTDOWN`、`TZ`、`OK_MCP_AUTOSTART=0`、`OK_FORCE_BROWSER=1`、`OK_FORCE_DESKTOP=1`、`OK_LANG`、`OK_CHANNEL`、`OK_EMBEDDINGS_API_KEY`（仅作用于默认 OpenAI 端点）、`OK_LOG_LEVEL`、`OK_DISABLE_LOCAL_SINK=1`、`OTEL_SDK_DISABLED=false`、`DO_NOT_TRACK=1`、`OK_RECLAIM_DISABLE=1`、`OK_SHOWALL_MAX_ENTRIES`（默认 `50000`）。
+
+### 12.3 完整磁盘布局与隐私矩阵
+- **项目内（`<project>/`）**：
+  - 共享配置：`.ok/{config.yml,.gitignore,skills-lock.json}`、`.okignore`、`<folder>/.ok/{frontmatter.yml,templates/*.md}`、`.ok/schemas/*.schema.json`、各编辑器项目配置（`.mcp.json` 等）。
+  - 本机私有（`.ok/local/`，永不入 Git）：`config.yml`、`server.lock`、`principal.json`、`sync-state.json`、`conflicts.json`（含未决冲突副本，解决前勿删）、`stale-external-writes.json`、`acp-agents.json`、`acp-permissions.json`、`cache/<branch>/backlinks.json`、`embeddings/`（`manifest.json` + `vec/*.bin`）、`comments/`、`diagnostics/`。
+  - Shadow Git：`.git/ok/`（或 `.git/ok-<slug>/`），永不推送。
+- **用户主目录（`~/.ok/`，Beta 用 `~/.ok-beta/`）**：
+  - **跨渠道共享关键文件（任何卸载默认保留，运行时严禁删除）**：`~/.ok/machine-id`、`~/.ok/local/server-authority.sqlite`（+ `-journal` + `-leases/`，防并发写锁表，必须置于支持文件锁的本地文件系统）、`~/.ok/skills/` 与 `~/.ok/skills-lock.json`。
+  - **按渠道隔离**：`global.yml`、`themes/`、`logs/`（自动清理 7 天以上非活跃项目日志）、`edit-backups/discarded/`、`agent-browser/<chat>/`、`bug-reports/`、`skill-state.yml`、`auth.yml` / `secrets.yml`（OS 钥匙串不可用时 `0600` 回退；正常走系统凭据库服务名 `open-knowledge` 与 `open-knowledge-embeddings`）。
+- **11 类潜在网络出站行为**（默认不发送任何笔记正文）：① 桌面自动更新检查（`openknowledge.ai/updates`）；② 首次启动分享兑换检查（`openknowledge.ai/continue`）；③ 外链悬停预览（`linkPreviews.enabled`）；④ 语义搜索 Embeddings（仅开启且配有效端点时发查询词与未忽略匹配分块）；⑤ GitHub 同步/分享；⑥ `ok diagnose bundle`（纯本地生成，仅手动寄送时出站）；⑦ 应用内 Bug 报告（点 Send 上传）；⑧ 反馈表；⑨ 公开技能计数（默认关）；⑩ `npx`/`uvx` 拉取；⑪ ACP 注册表二进制下载。
+
+### 12.4 全量 22 个 CLI 命令速查
+
+| 命令 | 关键参数 / 子命令 | 核心功能 |
+| :--- | :--- | :--- |
+| `ok` / `ok start` | `-p/--port`, `--bind`, `--external-url`, `--idle-shutdown`, `--no-open-browser`, `--only server` | 拉起桌面端或单端口 Web+MCP+CRDT 服务（`ok ui` 已移除） |
+| `ok init` | `--content-dir`, `--scope`, `--no-mcp`, `--no-skills`, `--skills`, `--shared` / `--local-only` | 建 `.ok/` 并无损写入各编辑器 MCP 与技能 |
+| `ok open <target>` / `ok seed` | `--project <dir>` / `--list-packs`, `--pack <id>`, `--root <dir>`, `--dry-run` | 唤起桌面端跳转目标或单文件预览 / 套用 8 套工作流模板 |
+| `ok lint` / `ok audit` | `--fix` (`lint`), `--json`, `--errors-only` | 无头内容规则检查与修复 / 连服务做含断链的联合审计 |
+| `ok preview` / `ok migrate notion` | `--apply` (`migrate`) | 只读核验受监控文档范围 / 清理 Notion 导出目录 |
+| `ok clone` / `ok sync` / `ok pull` / `ok push` | `-b <branch>`, `--json` | 含安全符号链接审计的 Git 克隆与同步（优先经运行中服务） |
+| `ok status` / `ok ps` / `ok stop` / `ok clean` | `ok stop [port / path / pid / all] [--force]` | 本地服务生命周期管理（`stop` 校验 `processStart` 防误杀）与清锁 |
+| `ok auth` | `login`, `status`, `repos`, `signout`, `pat`, `token`, `git-credential` (`--host`) | GitHub 与 GitLab/Gitea/Bitbucket/GHES 多宿主凭据管理 |
+| `ok share` / `ok config-sharing` | `owners`, `name-check`, `publish` / `share`, `unshare`, `status` | 无代码 GitHub 分享发布 / 切换 `.ok/` 团队共享与仅本机模式 |
+| `ok config` | `validate`, `migrate [--scope ...] [--dry-run]` | 校验配置合并结果与清理过时配置键 |
+| `ok skills` / `ok repair-skills` | `installed`, `import <source> [--skill] [--scope]` / `-y` | 跨宿主列技能、导入受管技能、修复缺失副本与旧版泛洪目录 |
+| `ok embeddings` | `enable`, `disable`, `set-key`, `clear-key`, `set-url`, `set-model`, `list`, `migrate-keys`, `status` | 管理本地/云端混合 RAG 开关、钥匙串密钥与索引覆盖率 |
+| `ok diagnose` / `ok bug-report` | `process`, `health`, `bundle [--redact / --no-redact]` / `--no-reveal` | 进程剖析、健康检查、导出完整脱敏诊断 zip 或标准报障包 |
+| `ok deinit` / `ok uninstall` / `ok mcp` | `--yes`, `--all-projects`, `--purge-content`, `--dry-run` | 撤出单项目 `.ok/` / 清理渠道全局痕迹 / 启动 stdio MCP 桥 |
+
+### 12.5 高频深度排障速查（12 项）
+
+| 报错或异常现象 | 根因定位 | 精准解决方法 |
+| :--- | :--- | :--- |
+| AI 写入报错 `Hocuspocus server is not running` | 桌面端未开且 `ok start` 未运行（或禁用了自动拉起） | 启动桌面端或在项目目录运行 `ok start` |
+| `ok init` 跳过 Antigravity 或新建在父项目 | 未运行过 `agy` 缺 `~/.gemini/`；或在子目录触发向上查找 | 先跑一次 `agy`；独立新库须在已有 `.ok` 树外执行 `ok init` |
+| 桌面端无 Open in Antigravity 或 `/mcp` 无工具 | `agy` 不在 `PATH`（Linux 须写 `~/.bashrc`）；未重载配置 | 检查 `which agy`，重启 `agy` 或执行 `/mcp` 重载 |
+| 编辑 `.ok/local/acp-agents.json` 后界面不显示 | 前端 `useAgentCatalogQuery` 有 5 分钟缓存且新项折叠 | 刷新页面，并在 **Agent connections → In app → Show more** 开启 |
+| `agy acp` 收不到外部 HTTP MCP 或报未授权 | 缺少 `--process-per-session`；或选了 Registry 版未登录 | `args` 必写 `["acp", "--process-per-session"]`；优先用本地 `agy` |
+| 开启 `agents.browserTools` 但 `agy acp` 无浏览器 | 源码 `BROWSER_AGENT_IDS` 仅向 `claude-acp` 与 `codex-acp` 注入 | 属硬编码限制；需用浏览器工具时改用 Claude Code 或 Codex |
+| Ollama 语义检索频繁超时或无法连接 | 批大小过大超时（默认 30s）；或未用 `http://localhost` 触发拒绝 | 设 `maxBatchSize: 2` 与 `docTimeoutMs: 120000`；非回环禁明文 HTTP |
+| 钥匙串密钥冲突或读取挂起 | 旧版 YAML 与系统钥匙串值不一致或凭证弹窗未确认 | 解锁系统钥匙串并运行 `ok embeddings migrate-keys` 或 `clear-key` |
+| 反代后报 `403 Proxied request refused` / `Host` 错 | 缺少双联锁（`externalUrl` + 本机 `allowExternal`）或未透传 `Host` | 在 `.ok/local/config.yml` 开 `allowExternal: true` 并原样透传 `Host` |
+| 远程编辑页报 Mixed Content `ws://` 连接失败 | TLS 终止反代走 HTTP 回源时未传递 `X-Forwarded-Proto: https` | 在反代补充 `X-Forwarded-Proto: https` 并关闭 `/mcp` 缓冲与压缩 |
+| Git 拉取/克隆被安全拦截或提示陈旧外部覆写 | 仓库含不安全符号链接；或未刷新外部编辑器保存了旧版本 | 清理越界软链；在 Current/Incoming Diff 确认保留受保护版本 |
+| 进程崩溃锁死或服务无法停止 | 残留锁文件或跨渠道 `stop` 拒绝 | 运行 `ok clean` 清理坏锁；排查底层异常导出 `ok diagnose bundle` |

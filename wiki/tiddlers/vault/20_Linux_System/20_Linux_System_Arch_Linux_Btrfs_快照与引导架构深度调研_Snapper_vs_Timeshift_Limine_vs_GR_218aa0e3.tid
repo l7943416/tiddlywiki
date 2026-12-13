@@ -1,0 +1,308 @@
+caption: Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）
+created: 20261202072544000
+domain: linux-system
+evidence-grade: A
+kind: reference
+modified: 20261202072544000
+status: active
+tags: obsidian-vault 热区主档 20_Linux_System linux archlinux endeavouros cachyos btrfs snapper timeshift limine grub dracut mkinitcpio
+title: Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 20_Linux_System/Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）.md
+vault-zone: 20_Linux_System
+
+# Arch Linux Btrfs 快照与引导架构深度调研
+
+## 一、 一句话结论与黄金组合选型
+
+在 Arch Linux（及 EndeavourOS、CachyOS 等衍生版）上构建 Btrfs 快照与防滚挂回滚体系，本质上需要依次决定三个组件：**快照引擎（Snapper vs Timeshift）** → **引导器与快照同步器（Limine vs GRUB）** → **Initramfs 生成器（mkinitcpio vs Dracut）**。
+
+- **快照引擎首选 `Snapper`**：相比 Timeshift 硬编码子卷名称且默认生成可写快照，Snapper 支持多子卷独立策略、默认生成**只读不可变快照 (`ro=true`)**、支持 `btrfs send/receive` 增量外置备份，并通过 `snap-pac` 实现 Pacman 事务前后的 `pre/post` 成对快照对比。
+- **引导器与快照联动有两条成熟黄金路线**（以 **ESP 分区大小** 与 **软件源偏好** 为分界线）：
+
+| 路线 | 黄金组件搭配 | 适用场景与核心优势 | 硬性前提 / 代价 |
+| :--- | :--- | :--- | :--- |
+| **路线 A：现代全链路闭环派**（用户体验天花板） | **Limine** + **Snapper** + `snap-pac` + **`limine-snapper-sync`** + `limine-mkinitcpio-hook`（或 `limine-dracut-support`） | 开机极速、纯文本配置直观、天然兼容 LUKS2 全盘加密（Plymouth 图形高速解密）；从“引导进快照 → 桌面通知弹窗 → 子卷连同 ESP 内核一键回滚 → 自动清理 `db.lck` → 旧系统转存 `Backup` 引导项”全链路闭环。 | 1. **FAT32 ESP (`/boot`) 分区需 ≥ 2GB（推荐 4GB）**；2. 核心同步包位于 AUR（或 CachyOS / Chaotic-AUR 源），跨分区维护 `snapshots.json` 状态清单。 |
+| **路线 B：经典原生 CoW 基石派**（纯官方源 / 小 ESP 首选） | **GRUB** + **Snapper** + `snap-pac` + **`grub-btrfs`** + **`btrfs-assistant`** + `mkinitcpio` | **全员位于 Arch 官方仓库**，零 AUR 编译负担；将 `/boot` 放在 Btrfs `@` 子卷内，每个快照 100% 自包含专属内核，零额外 ESP 空间占用、零外部 JSON 状态，Live USB 下两行命令即可兜底救砖。 | 1. **必须将 ESP 挂在 `/efi`，让 `/boot` 留在 Btrfs `@` 内**（否则无法回滚内核）；2. `grub-btrfs` 只管引导不管回滚，需配合 `btrfs-assistant` 手动恢复；`grub-btrfs-overlayfs` 仅支持 `udev` 钩子。 |
+
+---
+
+## 二、 快照引擎对比：Snapper vs Timeshift
+
+### 1. 全维度对比矩阵
+
+| 维度 | Snapper（配合 Arch 生态工具） | Timeshift（Btrfs 模式） |
+| :--- | :--- | :--- |
+| **设计定位与起源** | SUSE / openSUSE 开发的企业级模块化快照守护进程（`snapperd` + D-Bus + CLI） | Linux Mint 维护的桌面级“系统还原向导”（GTK GUI + CLI） |
+| **子卷命名约束** | **无限制**（`@`、`@root`、`rootfs` 等任意命名均可） | **硬编码强约束**：根子卷必须叫 `@`（可选 `@home`），否则直接报错拒绝工作 |
+| **管理粒度** | **多配置隔离**：可独立配置 `/`、`/home` 或任意自定义子卷的快照与清理策略 | **绑定系统盘**：仅管理 `@`（及可选绑定的 `@home`），无法为其他子卷单独制定策略 |
+| **快照读写属性** | **默认只读 (`ro=true`)**，防止历史快照被进程或误操作篡改 | **默认可写 (`ro=false`)**，存在被 root 进程误改的风险 |
+| **`btrfs send` 异地备份** | **原生支持**（只读快照可直接配合 `snap-sync` / `btrbk` 增量流式备份至外置硬盘或 NAS） | **不支持**（Linux 内核 `btrfs send` 强制要求源快照为只读，可写快照无法直接导出） |
+| **Pacman 事务集成** | **`snap-pac`**（官方源）：每次操作自动生成 **`pre` + `post` 成对快照**，支持 `snapper status/diff` 对比文件级差异 | **`timeshift-autosnap`**（AUR）：仅在事务**前**打单个快照，无事务前后差异对比能力 |
+| **GUI 管理工具** | **`btrfs-assistant`**（功能极强）或 `snapper-gui` | 自带原生 GTK 图形界面 |
+
+### 2. 子卷布局 (Subvolume Layout) 与 `/etc/fstab` 铁律
+
+```mermaid
+flowchart TD
+    subgraph Timeshift["Timeshift 顶层结构 (subvolid=5)"]
+        T5["Btrfs Top-Level (ID=5)"] --> T_root["@ (挂载于 /)"]
+        T5 --> T_home["@home (挂载于 /home)"]
+        T5 --> T_snap["timeshift-btrfs/snapshots/<时间戳>/@ (RW 快照)"]
+    end
+
+    subgraph Snapper["Arch + Snapper 推荐扁平结构 (subvolid=5)"]
+        S5["Btrfs Top-Level (ID=5)"] --> S_root["@ (挂载于 /)"]
+        S5 --> S_home["@home (挂载于 /home)"]
+        S5 --> S_snap["@.snapshots (挂载于 /.snapshots)"]
+        S_snap --> S_num["42/snapshot (RO 快照)<br/>42/info.xml (元数据)"]
+    end
+```
+
+- **Arch 下 `.snapshots` 的扁平化解耦原则**：
+  默认执行 `snapper -c root create-config /` 会在 `@` 内部创建嵌套子卷 `/.snapshots`。一旦采用替换 `@` 的方式回滚，旧快照会被困在旧 `@` 内部。因此 Arch 最佳实践（也是 `archinstall` 默认布局）是在 Btrfs 顶层（`subvolid=5`）创建独立的 **`@.snapshots`** 子卷并挂载到 `/.snapshots`，实现根子卷 `@` 与快照仓库 `@.snapshots` 彻底解耦。
+- **`/etc/fstab` 去 `subvolid` 铁律**：
+  > [!IMPORTANT]
+  > 无论使用哪种工具，检查 `/etc/fstab` 中挂载 `/` 和 `/home` 的参数：**必须只保留 `subvol=/@`，绝对不能包含 `subvolid=xxx`**。因为每次通过替换子卷回滚后，新生成的 `@` 子卷其数字 `subvolid` 都会改变，写死 `subvolid` 会导致回滚后无法开机。
+
+### 3. 回滚底层机制的流派分野
+
+- **Timeshift 回滚**：将当前 `@` 移走，对目标可写快照再打一份可写快照命名为 `@`。
+- **Snapper 原生回滚（openSUSE 流派，`snapper rollback`）**：要求 `/etc/fstab` 不写 `subvol=/@`，完全依赖 `btrfs subvolume set-default` 动态修改默认子卷 ID。在标准 Arch 布局下直接敲 `snapper rollback` 会报错 `Cannot detect ambit since default subvolume is unknown`。
+- **Snapper Arch 社区主流回滚（替换流派，`btrfs-assistant` / `limine-snapper-restore` / `snapper-rollback`）**：保持 `/etc/fstab` 的 `subvol=/@` 不变，回滚时将损坏的 `@` 重命名移走，从只读快照 `/.snapshots/<N>/snapshot` 创建一份新的可写快照命名为 `@`。
+
+---
+
+## 三、 引导器与快照联动对比：Limine vs GRUB（配合 Snapper）
+
+### 1. 致命架构矛盾：`/boot` 在哪里？（Kernel Mismatch 问题）
+
+在 Arch Linux 上滚挂往往发生在 `pacman -Syu` 升级内核之后。
+
+- 如果你的 `/boot` 是独立的 **FAT32 (ESP) 分区**，Btrfs 快照只记录了根分区 `@` 里的旧版内核模块（`/usr/lib/modules/<旧版本>`），而无法快照 FAT32 分区上的 `/boot/vmlinuz-linux`（已被覆盖为新内核）。
+- 一旦单纯回滚了 Btrfs 的 `@` 子卷，重启后 **FAT32 上的新内核找不到 Btrfs 里的旧模块**，连显卡和文件系统驱动都加载不了，直接掉进 Emergency Shell。
+
+**GRUB 与 Limine 对此给出了截然不同的破局架构：**
+
+```mermaid
+flowchart LR
+    subgraph GRUB_Flow["GRUB + grub-btrfs 架构（/boot 必须在 Btrfs @ 内）"]
+        G_ESP["FAT32 ESP (/efi, ~300MB)<br/>仅存放 grubx64.efi"] -->|"加载 btrfs.mod 驱动"| G_BTRFS["Btrfs 分区"]
+        G_BTRFS --> G_Root["@ 子卷 (/boot/vmlinuz-linux)"]
+        G_BTRFS --> G_Snap["@.snapshots/42/snapshot<br/>(自带匹配的 /boot/vmlinuz-linux)"]
+    end
+
+    subgraph Limine_Flow["Limine + limine-snapper-sync 架构（/boot 即 FAT32 ESP）"]
+        L_ESP["FAT32 ESP (/boot, 推荐 4GB)<br/>limine_x64.efi + limine.conf<br/>+ xxHash 去重后的历史快照内核仓库"] -->|"cmdline: rootflags=subvol=..."| L_BTRFS["Btrfs 分区"]
+        L_BTRFS --> L_Root["@ 子卷 (不含 /boot)"]
+        L_BTRFS --> L_Snap["@.snapshots/42/snapshot (不含 /boot)"]
+    end
+```
+
+### 2. 工程可靠性四维深度评估（稳定性、架构、配置、救砖）
+
+| 评估维度 | `GRUB + grub-btrfs` + `btrfs-assistant` | `Limine + limine-snapper-sync` + `limine-mkinitcpio-hook` |
+| :--- | :--- | :--- |
+| **1. 架构简单度**（存在架构悖论） | **引导器极重，但快照链路极简**：GRUB 自身包含庞大代码与 `btrfs.mod` 驱动；但因为 `/boot` 在 Btrfs `@` 内，每个快照**天然自包含内核**，无需复制任何内核文件、无需维护外部 JSON 索引，100% 靠 Btrfs 原生 CoW 闭环。 | **引导器极简，但同步层较重**：Limine 自身极简极快（只读 FAT32）；但为了支持快照，需由 `limine-snapper-sync` 在 FAT32 上维护一套基于哈希去重的“影子内核仓库”和 `snapshots.json` 跨分区状态清单。 |
+| **2. 稳定性** | **软件源与文件系统稳定性更高**：所有软件包均在 **Arch 官方仓库 (`core`/`extra`)**；内核保存在自带日志与校验的 Btrfs 上，抗掉电损坏能力强。*短板*：在 Btrfs 上无法写 `grubenv`（报 `sparse file not allowed`）；LUKS2 预启动软解极慢。 | **硬件固件与加密稳定性更高**：对微星（MSI）等怪异 UEFI 主板兼容性极好；完全不挑 Btrfs 新特性或 LUKS2 (`argon2id`) 加密参数。*短板*：核心同步包位于 **AUR**（依赖 Zesko 个人维护与 GraalVM 编译）；FAT32 无日志，高度依赖工具自身的 `.old` 与双盘备份自愈机制。 |
+| **3. 配置难易度** | **较繁琐且割裂**：需分别配置 `/etc/default/grub`、`mkinitcpio.conf`、`grub-btrfsd`，还要另配回滚工具；生成的 `grub.cfg` 不可直读。 | **极直观且一站式统一**：仅需维护 `/etc/default/limine` 与纯文本树状结构的 `/boot/limine.conf`，引导同步与一键回滚（`limine-snapper-restore`）开箱自带。 |
+| **4. 排错与救砖** | **极端 Live USB 手动救砖更容易**：因为每个快照自包含 `/boot`，在 Live USB 下只需 `mv /mnt/@ /mnt/@.bad && btrfs subvolume snapshot /mnt/@.snapshots/42/snapshot /mnt/@` 两行命令即可连同内核 100% 恢复。*短板*：从快照进桌面后无提示，回滚不自动删 `pacman` 的 `db.lck`。 | **日常滚挂自救体验无敌**：进快照桌面右上角自动弹窗提醒，点击 `Restore now`（或敲 `limine-snapper-restore`）即可全自动完成**替换 `@` + 还原 ESP 匹配内核 + 删 `db.lck` + 将坏系统转存为 `Backup` 启动项**，且自带 `limine-snapper-info` 完整性诊断。 |
+
+---
+
+## 四、 实战指南：`Snapper + Limine + limine-snapper-sync` 完整部署
+
+### 1. 前置检查
+
+1. **ESP (`/boot`) 分区**：FAT32 格式，挂载于 `/boot`（或 `/efi`），容量建议 **4 GiB 以上**。
+2. **`/etc/fstab` 检查**：确认 `/` 挂载参数包含 `subvol=/@`，且**已删除 `subvolid=xxx`**。
+3. **Snapper 初始化**：已配置 `root`（`sudo snapper -c root create-config /`），且 `/.snapshots` 已挂载到独立的 `@.snapshots` 子卷。
+
+### 2. 安装软件包（按 `mkinitcpio` 或 `dracut` 二选一）
+
+```bash
+# 安装官方源基础组件（xxhash 与 b3sum 用于极速去重计算，libnotify 用于快照桌面弹窗）
+sudo pacman -S limine snapper snap-pac btrfs-progs inotify-tools xxhash b3sum libnotify
+
+# 【选项 A】如果你使用 mkinitcpio（Arch 默认）：
+paru -S limine-mkinitcpio-hook limine-snapper-sync
+
+# 【选项 B】如果你使用 dracut（EndeavourOS 默认）：
+paru -S limine-dracut-support limine-snapper-sync
+```
+
+### 3. 配置 Initramfs（启用 OverlayFS 与可重现构建）
+
+- **若使用 `mkinitcpio`**：编辑 `/etc/mkinitcpio.conf`
+  1. 在 `HOOKS=(...)` 的 `filesystems` 后面加入 **`btrfs-overlayfs`**（若使用 `systemd` 钩子则加 **`sd-btrfs-overlayfs`**）：
+
+     ```ini
+     HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems btrfs-overlayfs fsck)
+     ```
+
+  2. 确保启用 `zstd` 压缩以保证可重现构建（Reproducible Builds，确保相同模块生成相同哈希以触发去重）：
+
+     ```ini
+     COMPRESSION="zstd"
+     ```
+
+- **若使用 `dracut`**：`limine-dracut-support` 已自动注入 OverlayFS 模块，无需手改 `HOOKS`，只需新建 `/etc/dracut.conf.d/limine.conf` 开启可重现构建与 `hostonly`：
+
+  ```ini
+  reproducible="yes"
+  compress="zstd"
+  hostonly="yes"
+  ```
+
+### 4. 配置 `/etc/default/limine`
+
+创建或编辑 `/etc/default/limine`（同时统管 `limine-entry-tool` 与 `limine-snapper-sync`）：
+
+```ini
+# 1. ESP 挂载路径（/boot 或 /efi）
+ESP_PATH="/boot"
+
+# 2. 内核启动参数（替换为你的 Btrfs 分区 UUID：blkid -s UUID -o value /dev/nvme0n1p2）
+KERNEL_CMDLINE[default]+="quiet rw root=UUID=<你的-BTRFS-UUID> rootflags=subvol=/@"
+
+# 3. Btrfs 子卷路径与回滚策略（Arch 标准子卷布局用 replace 瞬间完成原子替换）
+ROOT_SUBVOLUME_PATH="/@"
+ROOT_SNAPSHOTS_PATH="/@.snapshots"
+RESTORE_METHOD=replace
+
+# 4. ESP 空间阈值与去重设置（排除庞大的 fallback 镜像进快照）
+LIMIT_USAGE_PERCENT=85
+MAX_SNAPSHOT_ENTRIES=auto
+EXCLUDE_SNAPSHOT_ENTRIES="*fallback, Windows*, windows*"
+# 若用 dracut 可额外加上 DRACUT_FALLBACK=no 彻底关闭 fallback 生成
+HASH_FUNCTION=xxhash
+SNAPSHOT_FORMAT_CHOICE=2
+
+# 5. 桌面点击“Restore now”弹窗时调用的终端模拟器（KDE 填 konsole / GNOME 填 kgx / Hyprland 填 kitty）
+TERMINAL=konsole
+TERMINAL_ARG="-e"
+```
+
+### 5. 初始化部署与启用服务
+
+```bash
+# 1. 部署 Limine 到 ESP 并注册 Fallback 引导路径（防主板 BIOS 更新丢引导）
+sudo limine-install --fallback
+
+# 2. 生成所有内核镜像并创建含 //Snapshots 锚点的 /boot/limine.conf
+sudo limine-update
+
+# 3. 启动并开机自启快照实时同步服务
+sudo systemctl enable --now limine-snapper-sync.service
+
+# 4. 创建首个测试快照并验证状态
+sudo snapper -c root create -d "Initial Limine Snapshot"
+limine-snapper-info
+```
+
+### 6. 日常维护与救砖 5 大核心命令
+
+| 命令 | 用途说明 |
+| :--- | :--- |
+| **`limine-snapper-list`** | 列出当前 Limine 引导菜单中所有可引导的快照、ID、时间与对应内核版本。 |
+| **`limine-snapper-info`** | **健康检查**：查看可引导快照总数、ESP 空间占用率、校验所有内核与 initramfs 哈希完整性，清理孤立文件。 |
+| **`limine-snapper-restore`** | **一键回滚**：既可在从快照启动后点击桌面右上角弹窗触发，也可随时在终端/TTY 运行。自动完成：替换 `@` 子卷 + 还原 ESP 匹配内核 + 清理 `/var/lib/pacman/db.lck` + 将旧系统转存为 Limine 的 `Backup` 引导项。 |
+| **`limine-snapper-sync`** | 手动强制将当前 Snapper 快照列表与 `/boot/limine.conf` 同步一次。 |
+| **`limine-snapper-remove 10..20`** | 当 ESP 分区空间不足时，仅从 Limine 菜单和 ESP 中移除编号 10 到 20 的快照内核副本（不删除 Btrfs 内的快照数据）。 |
+
+---
+
+## 五、 Initramfs 生成器对比与 EndeavourOS 迁移指南
+
+### 1. `mkinitcpio` vs `dracut` 优劣速查
+
+| 维度 | `mkinitcpio`（Arch 官方默认） | `dracut`（EndeavourOS / Fedora 默认） |
+| :--- | :--- | :--- |
+| **核心机制** | **显式声明、顺序强敏感**：严格按 `HOOKS=(...)` 编写顺序打包，完全透明 | **自动拓扑探测**：自动扫描当前挂载、加密、休眠分区并组装模块，省心但略黑盒 |
+| **速度与体积** | **极快**（2～5 秒），镜像体积最紧凑（15～35MB） | **偏慢**（6～12 秒），不加 `hostonly="yes"` 时镜像极其庞大（150MB+） |
+| **架构割裂问题** | 存在 `udev`（BusyBox）与 `systemd` 两套钩子体系割裂（如 TPM2 解锁要求 `systemd`，但原版 `grub-btrfs-overlayfs` 仅支持 `udev`） | 原生纯 `systemd` 架构，TPM2/FIDO2 自动解锁、Plymouth 动画、Swap 休眠与 `limine-dracut-support` 天然无缝兼容 |
+| **Arch 官方源集成** | 官方包自带 Pacman 自动更新钩子，开箱即用 | 官方 `extra/dracut` **不带 Pacman 钩子**，必须配合 `limine-dracut-support` 或 `dracut-hook` 使用 |
+
+### 2. EndeavourOS 从 `dracut` 切换到 `mkinitcpio` 完整防变砖步骤
+
+#### 第一步：检查当前引导器与加密状态
+
+```bash
+pacman -Qq | grep -E "dracut|linux"
+lsblk -f
+```
+
+#### 第二步：按引导器类型卸载 Dracut 并安装 `mkinitcpio`
+
+- **场景 A：使用 Limine（配合 `limine-snapper-sync`）**
+
+  ```bash
+  sudo pacman -Rdd dracut limine-dracut-support eos-dracut kernel-install-for-dracut 2>/dev/null
+  sudo pacman -S mkinitcpio
+  paru -S limine-mkinitcpio-hook
+  ```
+
+- **场景 B：使用 GRUB**
+
+  ```bash
+  sudo pacman -Rdd eos-dracut dracut
+  sudo pacman -S mkinitcpio
+  ```
+
+- **场景 C：使用 EndeavourOS 默认的 `systemd-boot`（ESP 挂载在 `/efi`）**
+
+  ```bash
+  # 必须同时安装 AUR 的 kernel-install-mkinitcpio 桥接包，否则 mkinitcpio 不会把内核写进 /efi
+  paru -S mkinitcpio kernel-install-mkinitcpio
+  ```
+
+#### 第三步：配置 `/etc/mkinitcpio.conf`
+
+编辑 `/etc/mkinitcpio.conf`，确保开启 `COMPRESSION="zstd"`，并根据是否开启 LUKS 加密/休眠配置 `HOOKS`：
+
+```ini
+# 标准未加密 Btrfs + Limine 快照引导：
+HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems btrfs-overlayfs fsck)
+
+# 若开启了 LUKS 加密与 Swap 休眠，必须在 filesystems 前加上 encrypt 和 resume：
+# HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block encrypt resume filesystems btrfs-overlayfs fsck)
+
+COMPRESSION="zstd"
+```
+
+#### 第四步：重新安装内核包以生成 `.preset` 与 `vmlinuz`（最关键防变砖步！）
+>
+> [!CAUTION]
+> **切勿只执行 `sudo mkinitcpio -P` 就直接重启！**
+> 在原先使用 `dracut` 的系统上，`/etc/mkinitcpio.d/` 下没有任何 `.preset` 文件，且 `/boot/vmlinuz-linux` 可能不存在。必须重装一次内核包以触发 Pacman 钩子生成 `.preset` 与内核镜像：
+
+```bash
+# 重装你当前使用的所有内核包（如 linux、linux-lts、linux-zen）
+sudo pacman -S linux
+```
+
+#### 第五步：刷新引导配置并清理残留
+
+- **Limine 用户**：
+
+  ```bash
+  sudo limine-update
+  sudo snapper -c root create -d "Migrated from dracut to mkinitcpio"
+  sudo limine-snapper-sync
+  limine-snapper-info
+  ```
+
+- **GRUB 用户**：
+
+  ```bash
+  sudo grub-mkconfig -o /boot/grub/grub.cfg
+  ```
+
+- **systemd-boot 用户**：
+
+  ```bash
+  sudo reinstall-kernels
+  ```
+
+确认输出无报错后，即可清理 `/etc/dracut.conf.d/` 并安全重启。

@@ -1,0 +1,418 @@
+caption: Linux 防范 Steam 创意工坊投毒纵深加固方案（本机实盘版与通用指南）
+created: 20261207004955000
+domain: linux-system
+evidence-grade: A
+kind: runbook
+modified: 20261207004955000
+review-after: 2027-06-07
+status: active
+tags: obsidian-vault 热区主档 20_Linux_System
+title: Linux_Steam创意工坊投毒加固方案
+type: text/markdown
+valid-as-of: 2026-12-07
+vault-path: 20_Linux_System/Linux_Steam创意工坊投毒加固方案.md
+vault-zone: 20_Linux_System
+
+# Linux 防范 Steam 创意工坊投毒纵深加固方案
+
+> [!IMPORTANT]
+> **适用范围与基线对齐**：本方案针对 2025–2026 年爆发的 Steam 创意工坊恶意 Mod 投毒链（`.NET`/C# `.dll`、Java `.jar`、脚本、Proton `Z:` 跨盘窃密及工坊蠕虫）设计。全部路径、AppArmor 策略与容器命令均已在现役主机 **`Ubuntu 26.04.1 LTS`（GNOME 50.1 / `Kernel 7.0` / 原生 `.deb` `steam-launcher` / Btrfs `@`+`@home`）** 上经只读/沙箱实机核验，同时在文末附 `Fedora 45`、`Bazzite 45` 与通用 Linux 发行版适配补丁。
+>
+> **本机严守红线**（对齐 [[Ubuntu_2604_本机实盘基线与排障总纲]]）：严禁改用 Snap 版 Steam；不在本机引入 Snapper 破坏现有 `Timeshift` Btrfs 架构；严禁开启 GDM3 自动登录；对 `RimWorld` / `Stellaris` 等模拟游戏不引入 Flatpak `seccomp` CPU 损耗。
+
+---
+
+## 一、威胁模型与本机实盘缺口审计（`2026-12-07`）
+
+### 1. 为什么传统“杀毒软件”或“只读 `/usr`”防不住创意工坊投毒？
+
+1. **主要风险不是“毁系统”，而是“同用户态静默窃密”**：现代恶意 Mod（如 RimWorld Harmony C# `.dll`、跨平台脚本或 Proton 载荷）在游戏进程内以你的普通用户 UID 运行，不需要 `root` 权限即可读取 `~/.ssh`、`~/.gnupg`、浏览器登录态、AI API 密钥以及挂载中的备份盘并经 HTTPS 外传。
+2. **`ClamAV` 等本地静态特征扫描漏报极高**：工坊投毒多为首次出现的定制小众加载器或动态下载载荷，本地特征库严重滞后，且缺乏实时行为拦截。
+3. **只读 `/usr`（不可变发行版默认状态）默认不隔离 `$HOME`**：例如 `Bazzite` 内置的是非沙箱原生 RPM 版 Steam，且默认自动读写挂载次级内盘；只要游戏进程本身未被运行时隔离，换发行版并不能阻止数据外泄。
+
+### 2. 本机实盘安全缺口对照（只读探针核验）
+
+| 审计项 | 本机当前实盘状态（`2026-12-07`） | 风险等级 | 目标加固态 |
+| :--- | :--- | :--- | :--- |
+| **入站防火墙 (`UFW`)** | 服务已激活但 `/etc/ufw/ufw.conf` 为 `ENABLED=no` | 中高 | 开启 `UFW`（默认拒绝入站、放行出站） |
+| **非特权 UserNS 限制** | `/etc/sysctl.d/20-apparmor.conf` 残留 Live-ISO `= 0` | 高 | 恢复 `= 1`（同步为所需 AppImage 建白名单） |
+| **3TB 备份盘权限与挂载** | `/media/l7943416/store` 权限 `777` 且开机自动读写挂载 | **极高** | 收紧权限至 `700` + 改为按需手动挂载 |
+| **SSH 密钥目录权限** | `~/.ssh` 目录权限为 `755`（同机其他用户可读目录） | 中 | 收紧至 `700`（私钥 `600`） |
+| **游戏运行时 `$HOME` 隔离** | 原生 `.deb` Steam 游戏默认直通完整 `$HOME` 与外盘 | **极高** | 分级启用 `sniper` 假家目录或纯 `bwrap` 硬沙箱 |
+| **`@home` 防勒索只读快照** | `Timeshift` 仅保 `@`，未为 `@home` 建只读快照 | 高 | 增设 root 持有的每日只读 Btrfs `@home` 快照 |
+
+*(注：本机已核验 `kernel.yama.ptrace_scope = 1`、`~/.gnupg` 权限 `700`、`/etc/apparmor.d/steam` 与 `/etc/apparmor.d/bwrap-userns-restrict` 均已就绪，无需额外修复。)*
+
+---
+
+## 二、五层纵深防御架构（零模拟游戏 CPU 损耗）
+
+| 防御层级 | 核心手段 | 防御目标 | CPU / 体验开销 |
+| :--- | :--- | :--- | :--- |
+| **L1 宿主机内核与网络基线** | `UFW` + `AppArmor userns=1` + `ptrace=1` + 目录权限收口 | 阻断本地内核提权面与局域网横向探测 | `0%` |
+| **L2 冷存储与只读快照边界** | 备份盘按需挂载 + root 持有 `@home` 只读 Btrfs 快照 | 防止勒索加密、误删与跨盘拖库 | `0%` |
+| **L3 游戏运行时分级硬隔离** | 路线 A：`sniper` 假家目录；路线 B：单层 `bwrap` 断网硬沙箱 | **核心防线**：彻底藏住 `$HOME`/`store`/`D-Bus` 并断网 | **`≈ 0%`（无 Flatpak `seccomp` 税）** |
+| **L4 工坊订阅与静态体检** | 本地冻结高危 Mod 副本 + 轻量二进制/脚本巡检 | 拦截工坊作者被盗号后的静默热更投毒 | 极低（按需执行） |
+| **L5 凭据最小暴露与应急** | 敏感凭证远离明文环境变量 + 5 分钟黄金止损 SOP | 即使最坏情况中招也将损失压至单次沙箱 | 无 |
+
+---
+
+## 三、分阶段实操落地手册
+
+建议按 **阶段 1 → 阶段 2 → 阶段 3 → 阶段 4** 依次实施；每阶段均独立可验证、可回滚。
+
+---
+
+### 阶段 1：宿主机网络、权限与 AppArmor 基线收口
+
+#### 1.1 启用 `UFW` 入站防火墙
+
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+# 若本机 Syncthing 需局域网发现/同步，仅对内网段按需放行（取消注释后按实际网段调整）：
+# sudo ufw allow from 192.168.0.0/16 to any port 22000 proto tcp comment 'Syncthing LAN'
+# sudo ufw allow from 192.168.0.0/16 to any port 21027 proto udp comment 'Syncthing discovery'
+sudo ufw enable
+sudo ufw status verbose
+```
+
+#### 1.2 收紧敏感目录权限
+
+```bash
+chmod 700 "$HOME/.ssh"
+find "$HOME/.ssh" -maxdepth 1 -type f ! -name '*.pub' ! -name 'known_hosts*' ! -name 'config' -exec chmod 600 {} +
+chmod 700 /media/l7943416/store
+```
+
+#### 1.3 修复 Live-ISO 遗留 `20-apparmor.conf`（恢复 `userns = 1` 并防 AppImage 闪退）
+
+Ubuntu 26.04 安装器遗留的 `/etc/sysctl.d/20-apparmor.conf` 将 `kernel.apparmor_restrict_unprivileged_userns` 设为 `0`（Ubuntu Launchpad Bug `2172113`），关闭了内核针对非特权 User Namespace 提权漏洞的关键防线。
+
+- **已核验不受影响的组件**：本机 `/etc/apparmor.d/` 已预置 `steam`、`bwrap-userns-restrict`、`flatpak`、`brave`、`chrome` 与 `openknowledge-userns`，恢复 `= 1` 后原生 `.deb` Steam、`pressure-vessel`、`bwrap` 与全部 Flatpak 均正常工作。
+- **唯一可能受影响的资产**：`~/AppImages/` 下基于 Electron / QtWebEngine 的自解压应用（本机现有 `affine`、`aionui`、`anythingllm`、`cherry_studio`、`decomp_buddy`、`deepseek_harness`、`irony_mod_manager`、`openwork`、`rimsort`、`surfsense`、`suwayomiserver` 共 11 款）。
+
+**无痛开启步骤（先临时测试再固化）**：
+
+```bash
+# 1. 先仅在内存中生效，逐一打开常用 AppImage 验证是否报 SUID sandbox / userns 错
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
+
+# 2. 若某款 AppImage 启动报 sandbox/userns 错，查看内核拒审日志确认真实路径：
+sudo dmesg -T | grep -i 'apparmor.*DENIED.*userns' | tail -n 20
+```
+
+如确有固定路径程序需要放行 `userns`，参照本机已生效的 `/etc/apparmor.d/openknowledge-userns` 为其创建最小范围放行档案（仅授 `userns`，绝不退回全局 `= 0`）：
+
+```bash
+# 示例：为 ~/AppImages 下的特定固定挂载/提取目标创建白名单（按 dmesg 实际路径替换）
+sudo tee /etc/apparmor.d/local-appimage-userns >/dev/null <<'EOF'
+abi <abi/4.0>,
+include <tunables/global>
+
+profile local-appimage-userns /tmp/.mount_*/{*,**/*} flags=(unconfined) {
+  userns,
+}
+EOF
+# 注：上述通配仅在确实有大量 AppImage 依赖 Chromium 内置沙箱时作为兜底；
+# 更安全做法是对不需要多进程沙箱的 Electron AppImage 仅定向写其应用名前缀（如 /tmp/.mount_Cherry*/**）。
+sudo apparmor_parser -r /etc/apparmor.d/local-appimage-userns
+```
+
+测试确认常用应用无异常后，永久修复 `/etc/sysctl.d/20-apparmor.conf`：
+
+```bash
+sudo sed -i 's/^kernel\.apparmor_restrict_unprivileged_userns = 0$/kernel.apparmor_restrict_unprivileged_userns = 1/' /etc/sysctl.d/20-apparmor.conf
+sudo sysctl --system | grep -E 'apparmor_restrict|ptrace_scope'
+```
+
+- **紧急回滚**：若某应用临时被拦，随时执行 `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0` 即可秒恢复排查。
+
+---
+
+### 阶段 2：备份盘挂载隔离与 `@home` 只读 Btrfs 快照
+
+#### 2.1 将 3TB 备份盘 `/media/l7943416/store` 改为按需挂载
+
+日常游戏时，`/media/l7943416/store` 处于未挂载状态，任何绕过沙箱或宿主机上的恶意程序都无法接触冷数据（需用 `~/switch` ROM 或归档数据时手动挂载，用完卸载）。
+
+1. 编辑 `/etc/fstab`，将 `store` 所在行的挂载选项由 `defaults,nofail` 调整为 `defaults,noauto,nofail,nosuid,nodev`（保留原有 `UUID=` 不变）：
+   ```text
+   UUID=<STORE_EXT4_UUID>  /media/l7943416/store  ext4  defaults,noauto,nofail,nosuid,nodev  0  2
+   ```
+2. 刷新挂载配置并验证日常按需启停：
+   ```bash
+   sudo systemctl daemon-reload
+   sudo umount /media/l7943416/store          # 游戏前卸载
+   # 需要使用冷数据或 Switch ROM 时再挂载：
+   sudo mount /media/l7943416/store
+   ```
+
+*(注意：由于 `~/switch` 软链指向 `/media/l7943416/store`，运行 `Ryujinx` / `Eden` 前记得先挂载 `store`，见 [[Linux_Proton与Switch模拟器实机配置]]。)*
+
+#### 2.2 为 `@home` 建立 root 持有的每日只读 Btrfs 快照（零冲突兼容 `Timeshift`）
+
+现有 `Timeshift` 仅管理 `@` 系统子卷且配置了 `include_btrfs_home_for_backup="false"`（不回滚 `@home` 防止误滚用户数据）。为防止恶意 Mod 勒索加密或删毁文档/存档，可利用原生 `btrfs` 命令在根 Btrfs 顶层（`subvolid=5`）建立**仅 root 可写删、带 `-r` 只读属性**的 `@home` 每日滚动快照（保留最近 7 天，占用增量空间极小）。
+
+1. 编写极简快照脚本 `/usr/local/sbin/btrfs-home-ro-snapshot`：
+
+```bash
+sudo tee /usr/local/sbin/btrfs-home-ro-snapshot >/dev/null <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+
+BTRFS_DEV=$(findmnt -n -o SOURCE /home | sed 's/\[.*\]$//')
+MNT="/run/btrfs-top-home-snap"
+SNAP_DIR="$MNT/@home-snapshots"
+KEEP=7
+STAMP=$(date +%Y-%m-%d_%H%M%S)
+
+cleanup() {
+    mountpoint -q "$MNT" && umount "$MNT" || true
+    rmdir "$MNT" 2>/dev/null || true
+}
+trap cleanup EXIT
+
+mkdir -p "$MNT"
+mount -t btrfs -o subvolid=5 "$BTRFS_DEV" "$MNT"
+mkdir -p "$SNAP_DIR"
+chmod 700 "$SNAP_DIR"
+
+# 创建 root 持有的只读快照（非 root 进程包括任何恶意 Mod 均不可修改或删除）
+btrfs subvolume snapshot -r "$MNT/@home" "$SNAP_DIR/home-$STAMP"
+
+# 滚动清理超出保留份数的最旧只读快照
+mapfile -t SNAPS < <(ls -1d "$SNAP_DIR"/home-* 2>/dev/null | sort)
+TOTAL=${#SNAPS[@]}
+if (( TOTAL > KEEP )); then
+    DEL=$(( TOTAL - KEEP ))
+    for (( i=0; i<DEL; i++ )); do
+        btrfs subvolume delete "${SNAPS[$i]}"
+    done
+fi
+EOF
+sudo chmod 700 /usr/local/sbin/btrfs-home-ro-snapshot
+```
+
+2. 配置每日定时任务（`systemd` service + timer）：
+
+```bash
+sudo tee /etc/systemd/system/btrfs-home-ro-snapshot.service >/dev/null <<'EOF'
+[Unit]
+Description=Create daily read-only Btrfs snapshot of @home
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/btrfs-home-ro-snapshot
+EOF
+
+sudo tee /etc/systemd/system/btrfs-home-ro-snapshot.timer >/dev/null <<'EOF'
+[Unit]
+Description=Daily read-only Btrfs @home snapshot timer
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now btrfs-home-ro-snapshot.timer
+# 立即手动演练一次并检查日志：
+sudo systemctl start btrfs-home-ro-snapshot.service
+journalctl -u btrfs-home-ro-snapshot.service -n 20 --no-pager
+```
+
+- **恢复单文件方法**：临时挂载顶层卷 `sudo mount -t btrfs -o subvolid=5,ro $(findmnt -n -o SOURCE /home | sed 's/\[.*\]$//') /mnt`，直接从 `/mnt/@home-snapshots/home-<时间戳>/l7943416/...` 拷回被损坏文件，完毕 `sudo umount /mnt`。
+
+---
+
+### 阶段 3：Steam 游戏运行时零损耗硬隔离（核心防窃密层）
+
+根据游戏是否需要 Proton、联机与 Steamworks 本地 IPC，提供**两套经本机实测验证的零 `seccomp` 损耗方案**。
+
+#### 路线 A（标准隔离档）：`Steam Linux Runtime 3.0 (sniper)` + `PRESSURE_VESSEL_SHARE_HOME=0`
+
+**适用对象**：全部 Proton 游戏（含创意工坊 Mod 的 Windows 游戏，如《觅长生》《鬼谷八荒》《骑马与砍杀 2》等）、以及需要 Steam 联机/创意工坊同步接口的原生 Linux 游戏。
+
+**实机验证结果（`2026-12-07` 本机 `SteamLinuxRuntime_sniper` 实测）**：
+- `ls ~/.ssh` → `No such file or directory`（容器内将空目录 `~/.var/app/com.steampowered.App<AppID>` 挂载为假 `$HOME`，真实家目录全部隐私与密钥 100% 不可见）；
+- `ls /media/l7943416/store` → `No such file or directory`（`/media` 默认不整体挂载，仅由 Steam 透传当前游戏目录，3TB 备份盘 100% 不可见）；
+- Proton 游戏内的 Windows `Z:` 盘映射到容器根目录，因此 **`Z:\home\l7943416` 也只能看到假家目录，彻底斩断 Proton 越权读真实 `$HOME` 的通路**；
+- 相比 Flatpak Steam，**无额外 BPF `seccomp` 系统调用损耗**。
+
+**配置步骤**：
+1. **Proton 游戏**：右键游戏 → 属性 → 通用 → 启动选项填写：
+   ```text
+   PRESSURE_VESSEL_SHARE_HOME=0 %command%
+   ```
+   *(若原有启动参数如 `PROTON_USE_WINED3D=1` 或 `WINEDLLOVERRIDES=...`，直接追加在 `PRESSURE_VESSEL_SHARE_HOME=0` 之后即可。)*
+2. **原生 Linux 游戏（如 `RimWorld`、`Stellaris`）**：
+   - **必做前提**：右键游戏 → 属性 → 兼容性 → 勾选「强制使用特定 Steam Play 兼容性工具」→ 选择 **`Steam Linux Runtime 3.0 (sniper)`**（不勾选则原生游戏直接裸跑在宿主机，**不会读取 `PRESSURE_VESSEL_*` 变量**！）；
+   - 启动选项填写 `PRESSURE_VESSEL_SHARE_HOME=0 %command%`。
+3. **已有本地存档迁移**：首次启用该选项后，游戏会把配置文件与本地存档写入 `~/.var/app/com.steampowered.App<AppID>/`。若某游戏未走 Steam 云存档，将原配置目录（例如 RimWorld 的 `~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios`）复制进对应 `~/.var/app/com.steampowered.App294100/.config/unity3d/Ludeon Studios/` 即可无缝衔接。
+
+> [!WARNING]
+> **实机踩坑两条红线（已验证会报错或留隐患）**：
+> 1. **严禁对 `sniper` 附加 `PRESSURE_VESSEL_SHARE_PID=0`**（本机实测触发 Valve 警告 `Unsharing process ID namespace. This is not expected to work`）；
+> 2. **严禁在外层再用 `bwrap --unshare-net` 套 `sniper`**（本机实测因 `/etc/apparmor.d/bwrap-userns-restrict` 将子进程降权至 `unpriv_bwrap`，内层 `pressure-vessel` 创建嵌套 UserNS 会直接报错退出代码 `1`）。
+> 3. **已知残余暴露面**：路线 A 会透传宿主机 `/run/user/1000/bus`（`D-Bus`）与 `/tmp`，并允许正常联网。对装载数百个第三方 C# `.dll` Mod 的纯单机高危游戏，建议升级使用下方**路线 B**。
+
+---
+
+#### 路线 B（极严断网硬沙箱档）：单层纯 `bwrap` 包装器（针对 `RimWorld 1.7` / 单机 `Stellaris`）
+
+**适用对象**：原生 Linux 重度第三方 Mod 单机游戏（尤其是 `RimWorld 1.7` 这类加载大量第三方 C# `.dll` 的高危单机模拟游戏）。不启用 `sniper` 嵌套，直接由单层 `/usr/bin/bwrap` 接管。
+
+**实机验证结果（`2026-12-07` 本机实测全部通过）**：
+- `SSH_HIDDEN=OK`：真实 `$HOME` 完全隐藏，仅挂载独立假家目录 `~/.local/share/steam-sandboxes/<app_tag>`；
+- `STORE_HIDDEN=OK`：`/media/l7943416/store` 彻底不可见；
+- `WORKSHOP_RO=OK`：游戏本体与工坊 Mod 目录以**只读（`--ro-bind`）**方式挂载，杜绝恶意 Mod 感染同盘其他 Mod 或篡改游戏可执行文件；
+- `DBUS_HIDDEN=OK`：阻断 `/run/user/1000/bus`，**彻底切断 `gnome-keyring` / `org.freedesktop.secrets` 凭据读取通道**；
+- `ROUTE_LINES=1`（默认开启 `--unshare-net`）：容器内仅有回环口 `lo`，**零外部路由、物理断网，恶意 Mod 连 1 字节数据都发不出去**；
+- `PROC_COUNT=4`、`TMP_COUNT=1`：独立 `/proc` 与独立 `/tmp`（仅按需透传 `.X11-unix`）；
+- **零 `seccomp` CPU 损耗**，完全兼容 `kernel.apparmor_restrict_unprivileged_userns = 1`。
+
+**部署脚本 `~/.local/bin/steam-bwrap-guard`**：
+
+```bash
+mkdir -p "$HOME/.local/bin" "$HOME/.local/share/steam-sandboxes"
+cat > "$HOME/.local/bin/steam-bwrap-guard" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 用法：
+#   单机断网（默认）：steam-bwrap-guard <app_id> <game_dir> [--] %command%
+#   需联机时放行网络：steam-bwrap-guard --online <app_id> <game_dir> [--] %command%
+ALLOW_NET=0
+if [[ "${1:-}" == "--online" ]]; then
+    ALLOW_NET=1
+    shift
+fi
+
+APP_ID="${1:?missing APP_ID (e.g. 294100)}"
+GAME_DIR="${2:?missing GAME_DIR}"
+shift 2
+[[ "${1:-}" == "--" ]] && shift
+
+UID_NUM="$(id -u)"
+SANDBOX_HOME="$HOME/.local/share/steam-sandboxes/app_${APP_ID}"
+WORKSHOP_DIR="/media/l7943416/game/SteamLibrary/steamapps/workshop/content/${APP_ID}"
+mkdir -p "$SANDBOX_HOME"
+
+ARGS=(
+    --dev-bind / /
+    --proc /proc
+    --tmpfs /tmp
+    --ro-bind-try /tmp/.X11-unix /tmp/.X11-unix
+    --tmpfs "$HOME"
+    --bind "$SANDBOX_HOME" "$HOME"
+    --tmpfs /media
+    --ro-bind "$GAME_DIR" "$GAME_DIR"
+    --tmpfs "/run/user/${UID_NUM}"
+    --ro-bind-try "/run/user/${UID_NUM}/wayland-0" "/run/user/${UID_NUM}/wayland-0"
+    --ro-bind-try "/run/user/${UID_NUM}/pipewire-0" "/run/user/${UID_NUM}/pipewire-0"
+    --ro-bind-try "/run/user/${UID_NUM}/pulse" "/run/user/${UID_NUM}/pulse"
+    --unshare-pid
+    --die-with-parent
+)
+
+[[ -d "$WORKSHOP_DIR" ]] && ARGS+=(--ro-bind "$WORKSHOP_DIR" "$WORKSHOP_DIR")
+# 若游戏需要从 Steam 客户端目录读取运行期只读元信息，可按需取消下行注释（仍不含真实 $HOME 隐私）：
+# [[ -d "$HOME/.steam" ]] && ARGS+=(--ro-bind "$HOME/.steam" "$HOME/.steam")
+(( ALLOW_NET == 0 )) && ARGS+=(--unshare-net)
+
+exec /usr/bin/bwrap "${ARGS[@]}" -- "$@"
+EOF
+chmod +x "$HOME/.local/bin/steam-bwrap-guard"
+```
+
+**`RimWorld 1.7`（AppID `294100`）接入示例**：
+1. 游戏属性 → 兼容性：**不要勾选** Steam Linux Runtime（避免与 `bwrap` 嵌套）；
+2. 将已有配置/存档复制到沙箱目录（一次性）：
+   ```bash
+   mkdir -p "$HOME/.local/share/steam-sandboxes/app_294100/.config/unity3d/Ludeon Studios"
+   cp -a "$HOME/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios" \
+     "$HOME/.local/share/steam-sandboxes/app_294100/.config/unity3d/Ludeon Studios/"
+   ```
+3. Steam 启动选项填写：
+   ```text
+   ~/.local/bin/steam-bwrap-guard 294100 /media/l7943416/game/SteamLibrary/steamapps/common/RimWorld -- %command%
+   ```
+4. **兼容取舍提示**：启用 `--unshare-net` 与隐藏 `.steam` 后，强依赖 Steamworks DRM 校验、Steam 联机大厅或实时成就上报的个别游戏可能会拒绝启动或切至离线模式；遇到此类游戏，加 `--online` 参数或改回**路线 A**（`sniper` + `PRESSURE_VESSEL_SHARE_HOME=0`）即可。
+
+---
+
+### 阶段 4：工坊 Mod 订阅卫生、离线巡检与应急响应
+
+#### 4.1 订阅与热更防御习惯（治本层）
+1. **高危大 Mod 列表实行“本地静态冻结”**：对 `RimWorld`（846 Mod）等允许从本地 `Mods/` 目录加载的游戏，用 `RimSort` 导出已验净的 Mod 副本到本地冻结目录并取消高危/冷门 Mod 的工坊自动订阅，避免作者账号被盗后 Steam 在后台静默拉取投毒更新。
+2. **订阅前四核**：避开无历史贡献的新号搬运版（2026 年 RimWorld 投毒主力即假冒热门 Mod 重传）；警惕“纯汉化/纯贴图 Mod”却携带 `.dll` / `.exe` / `.sh` 文件；警惕多年停更老 Mod 突然推送不明原因更新。
+
+#### 4.2 轻量离线静态巡检（替代常驻 `ClamAV`）
+
+在新增或更新一批工坊 Mod 后，可用以下无依赖只读命令在数秒内揪出异常二进制与高危外连/内存加载特征：
+
+```bash
+# 1. 查找最近 7 天内新增或修改的所有 .dll / .exe / .so / .sh / .py 文件
+find /media/l7943416/game/SteamLibrary/steamapps/workshop/content -mtime -7 \
+  -type f \( -iname '*.dll' -o -iname '*.exe' -o -iname '*.so' -o -iname '*.sh' -o -iname '*.py' -o -iname '*.bat' -o -iname '*.ps1' \) \
+  -printf '%TY-%Tm-%Td %TH:%TM  %s  %p\n' | sort -r
+
+# 2. 对最近 7 天改动的工坊目录扫描明显可疑的外连/反编译逃逸/命令执行关键字（仅作线索初筛）
+rg -a -n -i '(powershell|cmd\.exe|/bin/sh|curl\s+http|wget\s+http|discord\.com/api/webhooks|api\.telegram\.org|VirtualAlloc|ManualPeLoader|FromBase64String.*Invoke)' \
+  /media/l7943416/game/SteamLibrary/steamapps/workshop/content/294100 2>/dev/null | head -n 50
+```
+
+#### 4.3 疑似中招后的 5 分钟黄金止损 SOP
+1. **物理断网（第 0 秒）**：拔网线或 `nmcli networking off`，阻断后续窃密与 C2 回连。
+2. **排查波及边界**：检查该游戏运行在路线 A（`sniper`）、路线 B（`bwrap`）还是裸奔状态；查看 `~/.config/autostart/`、`~/.bashrc`、`~/.profile`、`systemctl --user list-unit-files --state=enabled` 与 `crontab -l` 排查持久化残留。
+3. **异机止损（最关键）**：若游戏处于未隔离裸奔状态，**立刻用另一台未受感染设备（如手机）**修改 Steam、邮箱、GitHub、云服务与 AI API 密钥，并强制踢出全部已登录浏览器会话（Session Cookie 窃取可绕过旧密码）。
+4. **清除与恢复**：卸载恶意 Mod，直接 `rm -rf` 对应游戏的独立沙箱家目录（`~/.var/app/com.steampowered.App*` 或 `~/.local/share/steam-sandboxes/app_*`）；若有文件被篡改破坏，从 root 只读 `@home` 快照定向恢复。
+
+---
+
+## 四、其他主流 Linux 发行版适配补丁
+
+若未来迁移至其他发行版或跨设备部署，须额外补齐各发行版特有的出厂暗坑：
+
+| 发行版 | 必须第一时间修补的出厂安全暗坑 | 对应修复动作 |
+| :--- | :--- | :--- |
+| **`Fedora 45`（Workstation / KDE / Silverblue）** | ① `FedoraWorkstation` 防火墙默认开放 `1025–65535` 端口；② `elfutils` 弱依赖 `yama-ptrace-enable` 将 `ptrace_scope` 设为 `0` | ① `sudo firewall-cmd --set-default-zone=drop`（或 `public`）；② 卸载 `yama-ptrace-enable` 或写 `/etc/sysctl.d/99-ptrace.conf` 设 `kernel.yama.ptrace_scope = 1` |
+| **`Bazzite 45`** | 除上述 Fedora 两条外，① 内置非沙箱原生 RPM `steam`；② 默认开启 `ublue-os-media-automount.service` 自动读写挂载全部内置次盘 | 禁用次盘自动挂载（`sudo systemctl disable --now ublue-os-media-automount.service`），高危游戏同样走本方案路线 A 或路线 B |
+| **任何使用 Flathub Flatpak Steam 的发行版** | Flathub `com.valvesoftware.Steam` 默认暴露 `/media`、`/run/media`、`/mnt` 读写及 `xdg-pictures:ro` | 执行 `flatpak override --user com.valvesoftware.Steam --nofilesystem=/media --nofilesystem=/run/media --nofilesystem=/mnt --nofilesystem=xdg-pictures --nofilesystem=xdg-music`，仅用 `--filesystem=/path/to/SteamLibrary` 精准放行游戏盘 |
+
+---
+
+## 五、端到端一键验收清单
+
+全部加固步骤完成后，执行以下只读命令核验最终基线：
+
+```bash
+echo "1. UFW:" && sudo ufw status | head -n 3
+echo "2. Sysctl:" && sysctl kernel.apparmor_restrict_unprivileged_userns kernel.yama.ptrace_scope
+echo "3. Perms:" && stat -c '%a %U:%G %n' "$HOME/.ssh" "$HOME/.gnupg" /media/l7943416/store
+echo "4. Store mount:" && findmnt /media/l7943416/store || echo "store 已安全卸载"
+echo "5. Home RO snapshot timer:" && systemctl is-enabled btrfs-home-ro-snapshot.timer && systemctl is-active btrfs-home-ro-snapshot.timer
+```
+
+**预期合格标准**：
+- `UFW` 为 `active` 且入站默认 `deny`；
+- `kernel.apparmor_restrict_unprivileged_userns = 1` 且 `kernel.yama.ptrace_scope = 1`；
+- `~/.ssh`、`~/.gnupg` 与 `/media/l7943416/store` 均为 `700`；
+- 游戏期间 `/media/l7943416/store` 处于卸载状态；
+- `btrfs-home-ro-snapshot.timer` 为 `enabled` 且 `active`；
+- 高危游戏已按路线 A 或路线 B 接入，且可在沙箱内确认无法读取 `~/.ssh` 与 `/media/l7943416/store`。
+
+---
+
+## 关联主档
+
+- [[Ubuntu_2604_本机实盘基线与排障总纲]]
+- [[RimWorld_本机实盘与Mod排障基线]]
+- [[Linux_Proton与Switch模拟器实机配置]]
+- [[2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]]

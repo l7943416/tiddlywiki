@@ -1,0 +1,61 @@
+caption: obsidian和Git连用实现版本控制（obsidian Git插件介绍） by 软通达 - Obsidian中文教程 - Obsidian Publish
+created: 20261125002652000
+modified: 20261125002652000
+source-url: https://publish.obsidian.md/chinesehelp/01+2021%E6%96%B0%E6%95%99%E7%A8%8B/obsidian%E5%92%8CGit%E8%BF%9E%E7%94%A8%E5%AE%9E%E7%8E%B0%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%EF%BC%88obsidian+Git%E6%8F%92%E4%BB%B6%E4%BB%8B%E7%BB%8D%EF%BC%89+by+%E8%BD%AF%E9%80%9A%E8%BE%BE
+tags: obsidian-vault 温区参考 Obsidian clippings
+title: obsidian和Git连用实现版本控制（obsidian Git插件介绍） by 软通达 - Obsidian中文教程 - Obsidian Publish
+type: text/markdown
+vault-path: Obsidian/obsidian和Git连用实现版本控制（obsidian Git插件介绍） by 软通达 - Obsidian中文教程 - Obsidian Publish.md
+vault-zone: Obsidian
+
+```yaml
+title: 
+uid: 202107282217
+aliases: []
+tags: []
+from: 
+```
+
+## 摘要
+
+本文介绍了Git软件和其教程，详细说明了如何使用obsidian Git插件完成obsidian和git连用。
+
+通俗来讲，Git是一种版本控制软件。我们需要了解Git和Github类网站（如Github、Gitee等）的区别：
+
+- Git是一款本地运行的软件，如QQ。Github或Gitee是一个在线网站，如腾讯网。
+- 运行Git后有形成一系列版本文件，你可以将其提交到Github或Gitee等网站（类似于仓库）。
+
+如果你需要更加明确这概念可以前往：
+
+- 菜鸟网： [https://www.runoob.com/git/git-tutorial.html](https://www.runoob.com/git/git-tutorial.html)
+- 廖雪峰： [https://www.liaoxuefeng.com/wiki/896043488029600/](https://www.liaoxuefeng.com/wiki/896043488029600/)
+- rogerdudler的简易教程： [http://rogerdudler.github.io/git-guide/index.zh.html](http://rogerdudler.github.io/git-guide/index.zh.html)
+
+本文不对git做更多的知识普及，主要集中在git和obsidian的连用，默认读者已经能熟练使用git。根据我学习的经验，选择上述任一学习资料，通过1-2小时学习即可入门。
+
+## 实际操作
+
+为了演示方便，我新建了一个ob库，名称为“git测试”。
+
+## 在库文件内建立Git同步文件夹
+
+## 安装Obsidian Git插件
+
+更多关于该插件的信息可以前往作者的github页面了解（[https://github.com/denolehov/obsidian-git](https://github.com/denolehov/obsidian-git) ）。  
+需要注意的是，该插件默认你已经安装了git，且ob库中已有git软件所产生的“.git”的文件夹（This plugin assumes you have existing git repository initialized locally and credentials are setup.）。所以上述的步骤顺序不要颠倒。
+
+## Obsidian Git插件的效果
+
+在文档中我先输入了第一行文字“落山鸡在测试Obsidian Git插件的效果，这是第一行。 ”。等待1分钟后，我再输入第二行文字“obsidian的QQ交流群：774176839”。出现了以下效果。  
+\![[../_resources/obsidian和Git连用实现版本控制（obsidian Git插件介绍） by 软通达 - Obsidian中文教程 - Obsidian Publish/2d0f1a3898f75fb47ad22eac5f69dd4d_MD5.png]]
+
+在Sourcetree中可以看到有两个备份，选择最新的版本，在右下角处可以看到版本控制的信息。  
+\![[../_resources/obsidian和Git连用实现版本控制（obsidian Git插件介绍） by 软通达 - Obsidian中文教程 - Obsidian Publish/f8c5ac5f213bf5e1508a98d5da202bf8_MD5.png]]
+
+## 本文还有待改进的地方
+
+本人对git和github的使用不是很熟悉，如果读者对上述流程有所改进建议，还请留言。本文可能还欠缺的方面有：
+
+- 如何将本地的文件传输到github上。我认为你学习完菜鸟网或者廖雪峰的课程后，应该已经有能力完成。
+- 没有演示版本回滚、怎么追踪版本，没有体现版本控制的精髓。理由同上。
+- 没有使用Git自身软件。我本人也不太擅长使用Git的Bash或GUI界面，所以借助了SourceTree这款免费的、网上教程很多的Git可视化软件。大家有什么好用的、免费的Git可视化软件也请推荐一下，我的SourceTree在Win10上有时很卡，之前尝试了GitKraken，很好用，但收费了。

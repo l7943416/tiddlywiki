@@ -1,0 +1,101 @@
+caption: 领域知识库总目录（Master Map of Content）
+created: 20261213031450000
+domain: meta-governance
+evidence-grade: A
+kind: index
+modified: 20261213031450000
+status: active
+tags: obsidian-vault 热区主档 00_Index
+title: _MASTER_INDEX
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 00_Index/_MASTER_INDEX.md
+vault-zone: 00_Index
+
+# 领域知识库总目录（Master Map of Content）
+
+> [!NOTE]
+> **导航说明**：本页为 `obsidian-vault` 四大常青领域热分区的全局结构地图（PageIndex 零向量精确寻址入口）。治理规则见 [[_VAULT_SCHEMA]]，历史合并与入库溯源见 [[_CHANGELOG]]，剪藏全量蒸馏状态账本见 `00_Index/_CLIPPINGS_LEDGER.json`。如需在 Obsidian 中一键浏览包含剪藏、书库与文学冷区在内的全库 100% 资产，请打开根目录 `_INDEX.md`。
+
+---
+
+## 一、`10_AI_Engineering` · AI 工程、智能体架构与大语言模型（[[分区目录|10_AI_Engineering/_INDEX]]）
+
+| 常青主档链接 | 类型与等级 | 核验日期 | 一句话核心内容摘要 |
+| :--- | :--- | :--- | :--- |
+| [[AI_Agent_工程设计模式与长周期Harness实践指南]] | 指南 · A | `2026-12-03` | Anthropic 五大工作流、ACI 工具契约、长周期双阶段 Harness、`Claude Agent SDK` 四层矩阵与 `/insights` 遥测复盘 |
+| [[提示词工程与高阶推理框架体系指南]] | 指南 · A | `2026-12-03` | 三类模型底座、20+ 框架去重、样例驱动与先计划审批流、CoT/SC/ToT/Step-Back/DoT 谱系及 `2024 → 2026` 八大范式纠错 |
+| [[AI_Agent_工作台与ACP生态全景对比]] | 横评 · A | `2026-12-08` | 本机 `Antigravity + Codex` 双核基线、`~/.local/opt` 底座、`OpenHuman`/`OpenChamber`/`OpenWork`、`OpenCode 2.4.3` 多代理与 `ToS` 矩阵 |
+| [[OpenKnowledge_架构原理与本地优先知识库横评]] | 横评 · A | `2026-12-08` | `inkeep/open-knowledge` 双向无损 CRDT、19 MCP 工具、本机 `ok v0.89.18` 实证及与 `Obsidian`/`思源`/`Logseq`/`SilverBullet`/`Anytype` 六大横评 |
+| [[Agent_记忆架构与本地RAG演进蓝图]] | 架构 · A | `2026-12-05` | 四层记忆解耦、`deja + OSB` 对比外部引擎实证、已上线 `qmd-kb`、`Grep/LSP` vs `RAG/SAG` 边界与 `Gemini Notebook` |
+| [[AI_Agent_外部长期记忆引擎源码剖析与横评]] | 横评 · A | `2026-12-05` | `Hindsight v1.3.1` 源码、`Hy-Memory 2.0/30B-A3B` 与 Atlas 审计、`OpenViking`/`Honcho`/`MemSearch`/`Mem0`/`MemOS`/`Mnemis` 与 `SAG` 横评 |
+| [[LLM_多语言能力折损与上下文腐烂机制]] | 实证 · A | `2026-11-24` | 破除汉字省 Token 迷思、非英文双重 `Context Rot`、`MMLU-ProX`/`MultiNRC`/`OneRuler` 基准与非对称语言工程准则 |
+| [[Google_Antigravity_完整用户手册]] | 手册 · A | `2026-11-25` | `Antigravity 2.0`、`agy CLI v1.5.16`、IDE、Python SDK、MCP、Skills/Rules/Hooks 与多代理编排完整参考 |
+| [[OpenKnowledge_完整用户手册]] | 手册 · A | `2026-12-08` | `ok v0.89.21` 源码级 12 章全功能手册：双观察者 CRDT、快捷键/17 组件、9 工作流、Skills、Ollama 混合 RAG、19 MCP、`agy acp`、Remote Control 与 22 CLI |
+| [[Claude_Skills_深度研究报告]] | 架构 · A | `2026-12-03` | `Claude Skills` / `agentskills.io` 渐进披露协议、执行安全边界、`2026-12` 一手规范勘误与短期红利/长期壁垒研判 |
+| [[Awesome_Claude_Skills_生态与十佳案例全集]] | 综述 · B | `2026-11-25` | 社区技能生态全景与十佳代表性 `SKILL.md` 实战拆解（已合并基础版、扩展版与摘要） |
+| [[OpenCode_SKILL.md_深度研究报告]] | 调研 · B | `2026-11-25` | `OpenCode` 技能发现与加载机制早期深度剖析 |
+| [[OpenCode_中文用户手册]] | 手册 · B | `2026-11-25` | `OpenCode 1.0+` 基础命令与配置参考（`2.x` 破坏性变更见 [[AI_Agent_工作台与ACP生态全景对比]]） |
+| [[Google_Gemini_CLI_深度技术架构与实战指南]] | 指南 · B | `2026-11-25` | `Gemini CLI` 终端代理架构、工具循环与配置实践 |
+| [[代码现状_2026年生产级AI模型评估]] | 评估 · B | `2026-12-03` | 2026 生产级编码大模型能力基线、三轴 Scaling Laws、RLVR 后训练与 `gpt-oss` / `Mistral Large 3` 开源权重增补 |
+| [[Gemini_防偷懒提示词实践笔记]] | 笔记 · B | `2026-11-25` | 高推理模型长输出防截断与防偷懒提示词设计经验 |
+| [[Nano_Banana_影像模型玩法盘点]] | 盘点 · B | `2026-11-25` | `Nano Banana` 图像生成与编辑十类典型工作流 |
+
+---
+
+## 二、`20_Linux_System` · Linux 系统工程、Ubuntu 基线与桌面生态（[[分区目录|20_Linux_System/_INDEX]]）
+
+| 常青主档链接 | 类型与等级 | 核验日期 | 一句话核心内容摘要 |
+| :--- | :--- | :--- | :--- |
+| [[Ubuntu_2604_本机实盘基线与排障总纲]] | 运维 · A | `2026-12-02` | `5800X3D + RX 9060 XT` 四盘基线、`GNOME 50.1`/`GDM3`/`gnome-keyring`、`Fcitx5` Wayland、`S3` 防 OOM 钩子与五通道包管理 |
+| [[Linux_Steam创意工坊投毒加固方案]] | 运维 · A | `2026-12-07` | 针对 Steam 工坊投毒五层加固：`UFW`、`userns=1`、`store` 按需挂载、`@home` 只读 Btrfs 快照、`sniper`/`bwrap` 零损耗硬沙箱与跨发行版补丁 |
+| [[Linux_桌面环境与发行版工程横评_2026]] | 横评 · A | `2026-11-25` | `GNOME 50 vs KDE Plasma 6.6` 5+6 维底层协议对比及 `Ubuntu 26.04 vs Kubuntu 26.04` 无滤镜七维工程裁决 |
+| [[PopOS_与_COSMIC_生态追踪]] | 实证 · A | `2026-11-25` | `r/pop_os` 近 3 月 665 帖实证（拒收 LLM PR、`LUKS TRIM` 修复、`Epoch 1.7–1.11`）与 Steam/ProtonDB 份额变迁 |
+| [[2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]] | 横评 · A | `2026-11-20` | 主流商业与社区发行版无人值守更新架构、商业支持梯队与分层求新方法论 |
+| [[2026 Linux 长睡眠免重启发行版、Ubuntu Livepatch 与 Snap-Flatpak-DEB（Firefox vs Brave）深度研究全案]] | 调研 · A | `2026-11-15` | 长周期挂机睡眠唤醒、内核热补丁 `Livepatch` 与包格式浏览器性能安全对比 |
+| [[2026 AMD 游戏 Linux 发行版研究（Bazzite、Fedora KDE、CachyOS、Nobara、PikaOS）]] | 调研 · B | `2026-03-17` | 五大 AMD 游戏向 Linux 发行版内核调度与图形栈横向档案 |
+| [[Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）]] | 调研 · A | `2026-10-17` | Btrfs 子卷快照机制与现代 Linux 引导器/initramfs 工程对比参考 |
+| [[Arch Linux 近期社区发展、核心议题与技术路线深度调研（2024-2026）]] | 调研 · B | `2026-10-17` | `ALPM`/Rust 工具链演进与 `Arch` 社区治理路线参考 |
+| [[Syncthing_自动启动配置参考]] | 参考 · A | `2026-11-25` | Linux 下 `Syncthing` `systemd --user` 服务自启动官方规范译本 |
+
+---
+
+## 三、`30_Gaming_Lab` · 游戏深度机制、全收集考据与实机模拟（[[分区目录|30_Gaming_Lab/_INDEX]]）
+
+| 常青主档链接 | 类型与等级 | 核验日期 | 一句话核心内容摘要 |
+| :--- | :--- | :--- | :--- |
+| [[觅长生_正式版全攻略与全丹方图鉴]] | 百科 · A | `2026-11-25` | 三源无损合一：`v1.0.042` 千年时间轴、NPC 增寿 MOD 与 5 大寿元丹、128 丹方与 83 平替表、29 篇指南纠错及 Proton 11 Mod 配置 |
+| [[群星_4.6意志之力与游牧毒圣构筑主档]] | 攻略 · A | `2026-11-25` | `Stellaris 4.6` + `Willpower` 游牧毒圣五重士兵叠乘、三流派面板、方舟免费排毒 30 格巨球转定居、银心黑洞真结局与双红线 |
+| [[群星_4.6.1寻宝猎人游牧巨企生物虚拟龙构筑主档]] | 攻略 · A | `2026-12-07` | `Stellaris 4.6.1` 寻宝猎人 + 游牧巨企 + 生物舰船 + 虚拟飞升 + `巨兽之怒`：平等主义红线、黑针 7 选项、生物舰配装与分部/附庸防叛乱 |
+| [[Switch2_转译重编译生态与硬件矩阵]] | 实证 · A | `2026-11-25` | 证伪 Switch 2 模拟器存在传闻、32-bit Switch 1 静态重编译工具链及 `x86 PC vs Apple Silicon Mac` 模拟性能矩阵 |
+| [[Linux_Proton与Switch模拟器实机配置]] | 运维 · A | `2026-11-25` | `Proton 11` `/dev/ntsync`、《觅长生》/《鬼谷八荒》DLL 覆盖与 `ML v0.5.4` ABI、`Ryujinx`/`Eden` 六作存档软链与 `？？？` 固件修复 |
+| [[RimWorld_本机实盘与Mod排障基线]] | 运维 · A | `2026-11-29` | 本机 `1.6.4871` 全 `5` 部 DLC 对照、云存档与 `ModsConfig` 基线、Wayland/`rg` 排障、双端 `rimsage` 及 `1.7 Waylith` 定论 |
+
+---
+
+## 四、`40_Life_Analytics` · 生活制度精算与社会计量实证（[[分区目录|40_Life_Analytics/_INDEX]]）
+
+| 常青主档链接 | 类型与等级 | 核验日期 | 一句话核心内容摘要 |
+| :--- | :--- | :--- | :--- |
+| [[马来西亚_TNB_RP4智能电表与ToU分时电价指南]] | 指南 · A | `2026-11-25` | 西马 `TNB RP4` 峰谷时段、非高峰 `> 36.4%` 盈亏平衡公式、`1,500 kWh` / `800 kWh` / `< 28 天 SST` 四大计费悬崖 |
+| [[马来西亚_合法博彩百万奖金精算与投注策略指南]] | 指南 · A | `2026-12-07` | 万能/大马彩/多多全 `20` 款玩法 `C_1M`/`L_1M` 总榜、`mGold` 并发共享、四大份额杠杆对照、`+EV` 门槛、倾泻拥挤实证与分预算方案 |
+| [[马来西亚_博彩选号博弈与中奖地理计量实证]] | 实证 · A | `2026-11-25` | 41 年 `18,580` 期均匀性检验、大马彩 60 期有意识选号偏差、`DOSM 2026` 华裔人口 `R² = 96.94%` 回归与旺店马太闭环 |
+
+---
+
+## 五、全库扩展分区与冷归档地图（非默认技术检索区）
+
+> 为保障 `OpenKnowledge`（`.okignore` 白名单）与 `Open Second Brain`（`Brain/_brain.yaml`）零断链、零冷区噪声污染，下列温区与冷归档索引以路径标注；在 Obsidian 内可直接打开根目录 `_INDEX.md` 进行全库双链跳转。
+
+| 扩展分区与索引路径 | 温度定位 | 资产规模 | 收录内容概要 |
+| :--- | :--- | :--- | :--- |
+| `_INDEX.md` | 全库总入口 | 覆盖全部 `15` 个内容分区 | Obsidian 端全库双链总导航门户（热区 + 温区 + 书库 + 冷区 + 工程目录） |
+| `80_Inbox_Sources/_INDEX.md` | 温缓冲 | `151` 篇 `.md` + `2` 份 JSON | 外部待蒸馏文章、`external-sources/_INDEX.md`（16 份官方快照）、`learnopencode_markdown/` |
+| `Clippings/_INDEX.md` | 温剪藏 | `119` 篇 `.md`（已完成 LLM Wiki 蒸馏） | 全部 119 篇原位只读存档，已建状态账本 `00_Index/_CLIPPINGS_LEDGER.json` 与分诊映射 |
+| `book/_INDEX.md` | 电子书库 | `30` 份书刊/报告 + `14` 篇书摘 | 27 份深度研究 PDF、2 本 EPUB、1 份 DOCX 及 `book/ai-agent/_index.md` |
+| `Obsidian/_INDEX.md` | 工具参考 | `7` 篇 `.md` | Obsidian 常用社区插件与 Git 版本控制指南 |
+| `历史/_INDEX.md` | 历史冷区 | `139` 篇 `.md` + `3` 份电子书 | 《欧洲中世纪史：第 10 版》全书拆章、中世纪深度导论、《无骨者伊瓦尔》及剪藏史学交叉索引 |
+| `食谱/_INDEX.md` | 食谱冷区 | `47` 篇 `.md` | 巴沙鱼食谱（20 道）、烤箱煎鱼食谱（20 道）、电高压锅无水炖菜食谱及剪藏延伸索引 |
+| `笔记/_INDEX.md` | 创作冷区 | `112` 篇 `.md` + `2` 份 PDF | `严肃写作与短篇小说技法总纲`、`自创作/`、`深耕2021/` 写作班讲义与小说接龙、`彩云作品/` |
+| `文学/_INDEX.md` | 文学冷区 | `2,347` 篇作品 + `473` 作者档案 + `4` `.base` | `22` 部中外作品集、`15` 篇散篇评论、`文学/作者/_INDEX.md` 与 `文学/sinchew_文艺春秋/_INDEX.md`（1,954 篇） |
+| `90_Cold_Archive/_INDEX.md` | 冷墓碑 | `33` 份归档文件 | `superseded/`（15 份已淘汰旧稿墓碑）与 `inbox_unsorted/`（18 份未分类残片） |

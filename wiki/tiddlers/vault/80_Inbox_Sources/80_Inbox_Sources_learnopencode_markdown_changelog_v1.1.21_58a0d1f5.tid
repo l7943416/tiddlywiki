@@ -1,0 +1,112 @@
+created: 20260125104732000
+modified: 20260125104732000
+tags: obsidian-vault 温区参考 80_Inbox_Sources learnopencode_markdown
+title: v1.1.21
+type: text/markdown
+vault-path: 80_Inbox_Sources/learnopencode_markdown/changelog/v1.1.21.md
+vault-zone: 80_Inbox_Sources
+
+# v1.1.21：官方 Copilot 插件来了！ ​
+
+# v1.1.21：官方 Copilot 插件来了！ ​
+
+**发布日期**：2026年01月15日
+
+## 一句话总结 ​
+
+这次更新带来了官方的 GitHub Copilot 插件支持，并为 Windows 用户新增了 Chocolatey 和 Scoop 升级方式。
+
+## 新功能：官方 Copilot 插件 ​
+
+### 这次更新了什么？ ​
+
+OpenCode 现在内置了官方的 GitHub Copilot 插件支持，让你可以更顺滑地使用 Copilot 的能力。
+
+### Copilot 插件是什么？ ​
+
+GitHub Copilot 是一个强大的 AI 编程助手。通过这个官方插件，OpenCode 可以直接调用 Copilot 的能力来辅助你写代码，不需要复杂的配置。
+
+### 如何使用？ ​
+
+**快速体验**：
+
+1. 打开 OpenCode。
+2. 在设置或插件管理中查找 Copilot 相关配置（通常会自动检测或提示）。
+3. 如果遇到认证问题，现在的错误提示会引导你重新认证。
+
+## 新功能：Windows 包管理器升级支持 ​
+
+### 这次更新了什么？ ​
+
+Windows 用户现在可以使用 `choco` (Chocolatey) 或 `scoop` 来升级 OpenCode 了。
+
+### 是什么？ ​
+
+Chocolatey 和 Scoop 是 Windows 上常用的软件包管理工具，类似 macOS 的 Homebrew。
+
+### 如何使用？ ​
+
+如果你是通过这两个工具安装的 OpenCode，现在可以用标准命令升级：
+
+**Chocolatey**:
+
+```
+choco upgrade opencode
+```
+
+**Scoop**:
+
+```
+scoop update opencode
+```
+
+## 改进：TUI 问答体验 ​
+
+### 这次更新了什么？ ​
+
+改进了在终端界面（TUI）中回答问题时的交互体验。
+
+### 现在的效果 ​
+
+当 OpenCode 需要向你确认信息或提问时，界面的提示和操作流程会更加顺畅和直观。
+
+## 问题修复 ​
+
+### 修复计划路径权限 ​
+
+修复了 `plan` 模式下的路径权限问题，让规划功能的执行更加稳定。
+
+### 修复 GitLab 配置逻辑 ​
+
+调整了提供商配置中关于 GitLab 的逻辑，使用 GitLab 模型的用户体验会更好。
+
+## 要不要升级？ ​
+
+| 情况 | 建议 |
+| --- | --- |
+| GitHub Copilot 用户 | ✅ 强烈建议升级 |
+| Windows 用户 | ✅ 推荐升级 |
+| 其他用户 | 建议升级以获得更稳体验 |
+
+**升级命令**：
+
+```
+opencode upgrade
+```
+
+（或者使用上面提到的包管理器命令）
+
+## 技术细节（可跳过） ​
+
+- Core: Add error message to prompt users to reauthenticate with Copilot
+- Core: Official Copilot plugin
+- Core: Adjust LSP wording to better encourage users to fix issues
+- Core: Fix plan path permissions
+- Core: Add check in case provider doesn't exist in models list
+- Core: Adjust GitLab logic in provider configuration
+- Core: Add AWS Web Identity Token File support for Bedrock
+- Core: Add Chocolatey and Scoop to OpenCode upgrade methods
+- Core: Remove duplicate path import in session module
+- TUI: Improve question prompt UX in TUI
+
+[← 返回更新日志](/changelog/index.html)

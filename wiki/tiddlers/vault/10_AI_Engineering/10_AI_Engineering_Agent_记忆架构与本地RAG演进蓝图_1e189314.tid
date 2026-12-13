@@ -1,0 +1,94 @@
+caption: Agent 记忆架构、防重复犯错闭环与 RX 9060 XT 本地 RAG 演进蓝图
+created: 20261205102651000
+domain: ai-engineering
+evidence-grade: A
+kind: architecture
+modified: 20261205102651000
+review-after: 2027-06-05
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering
+title: Agent_记忆架构与本地RAG演进蓝图
+type: text/markdown
+valid-as-of: 2026-12-05
+vault-path: 10_AI_Engineering/Agent_记忆架构与本地RAG演进蓝图.md
+vault-zone: 10_AI_Engineering
+
+# Agent 记忆架构、防重复犯错闭环与 RX 9060 XT 本地 RAG 演进蓝图
+
+> [!IMPORTANT]
+> **架构定案（ADR）**：基于全机 6 大客户端 `1,585–1,755` 个真实会话审计与 [Agent Memory Atlas](https://neoneye.github.io/agent-memory-atlas/) 对 `853` 套记忆系统的源码级评估，本机**保留 `deja-vu v0.25.0 + Open Second Brain (OSB) v1.98.0` 双核认知记忆，不替换为 `OpenViking`、`Hindsight`、`Mem0` 或单一向量库**；同时将 `~/Documents/syncthing/obsidian-vault` 确立为**唯一领域知识库（Canonical Domain Wiki）**，通过冷热语料物理隔离与只读跨库检索（`obsidian-kb`）对外提供领域知识。
+
+---
+
+## 一、四层记忆与语料职责分离法则
+
+将情景历史、行为规则与 GB 级静态语料混入同一向量库会触发严重的上下文腐烂（Context Rot）与旧规则死灰复燃。本机采用四层严格解耦架构：
+
+| 架构层次 | 核心职责与存储对象 | 本机承载组件 | 严禁越界红线 |
+| :--- | :--- | :--- | :--- |
+| **L1 情景原始证据层** | 跨 6 客户端原始对话、报错原文、成功命令序列、文件演化归因 | `deja-vu v0.25.0` (`index.db`) | 零大模型改写保留原话；严禁将原始会话流水账倒灌进 Wiki |
+| **L2 认知与过程控制面** | 偏好规则、Wilson 置信度、`ret-*` 拒斥墓碑、ADR 决策、死路库、Skill 提案 | `Open Second Brain v1.98.0` | 不存放数万字领域长报告；覆写既有 `SKILL.md` 必须经人类 CLI 审批 |
+| **L3 领域编译知识库** | 经一手核验合并的 AI 工程、Linux 运维、游戏机制与生活精算常青专题 | `obsidian-vault`（热分区 `00–40`） | 严禁同主题建 `_v2`/`_扩展版` 分裂副本；废弃旧稿移入 `90_Cold_Archive/superseded/` |
+| **L4 异构文献与话题沙盒** | 论文库（Zotero 795 项）、书库（Calibre 1,168 本）及单议题深度讨论包 | `zotero-cli` / `calibredb` / `Topic Notebook` | 冷语料（`文学/` 2,374 篇、`reddit/` 571 篇）严禁进入默认每轮自动召回 |
+
+---
+
+## 二、为什么拒绝替换为外部记忆服务器？（Atlas 源码审计 + `2026-12` 实证复核）
+
+在 `Agent Memory Atlas` 源码审计体系（7 项安全治理指标：`Tombstone` 拒斥墓碑、`Trust state` 离散信任态、`Bi-temporal` 双时态、`Scope enforced` 作用域隔离、`Mutation audit` 变更审计、`Human review` 人工门控、`Negative evals` 负向评测）中，853 套系统里仅 86 套实现墓碑拦截、仅 12 套（如 `Verel`）拿满 `7/7`。结合 `2026-12-05` 对 `Hindsight v1.3.1`、`Hy-Memory 2.0`、`OpenViking v0.3.22+` 等新晋热门引擎的源码级深拆（完整横评与基准勘误见 [[AI_Agent_外部长期记忆引擎源码剖析与横评]]），本机候选方案实盘对比如下：
+
+| 对比维度 | `deja + OSB v1.98`（本机现行） | `Hindsight v1.3.1`（`65K★`） | `Hy-Memory 2.0.17` / `OpenViking v0.3.22+` |
+| :--- | :--- | :--- | :--- |
+| **Atlas 治理安全评分** | **OSB 6/7**（确认窗、墓碑、审批锁） | **3/7**（无确认分层、无拒斥墓碑） | **Hy-Memory 2/7** · **OpenViking 1/7** |
+| **错误记忆撤回与污染风险** | `ret-*` 墓碑永久阻断旧规则诈尸 | Issue `#3509` 证实错误事实持续污染；`PATCH invalidated` 仅软失效，官方拒做服务端单条硬删 | Hy-Memory 删除纠错会**复活被替代旧值**；OpenViking 写死 **7 天热衰减** |
+| **作用域与显存/资源硬伤** | **0 常驻守护进程 · 0 订阅配额消耗**；100% 兼容主目录无工作区会话 | 77 路径/99 操作重服务（空载 ~940MB + 常驻 `:9077`）；小模型存在中文抽取英文漂移 | Hy-Memory OpenClaw 工具可被 LLM 覆写 `userId`、30B-A3B `Q4_K_M` 达 `18.24GB` 超本机 16GB 显存；OpenViking 需常驻 `:1933` |
+| **低频硬核资产保真** | `pinned` 置顶 + 30 天半衰期 + `deja` 零改写原话检索 | LLM 拆碎改写易失精确 CLI 参数与原始口径 | 均依赖外部 LLM 写入，缺乏原话保真与隐藏集技能评审 |
+
+- **外部框架对本机架构的双向印证**：
+  - **`MemSearch`（`zilliztech/memsearch` `v0.4.27`）正向印证**：连向量库厂商也明确提出 **Markdown 是单一正本（Source of Truth）、向量库仅作可重建影索引、蒸馏技能在 Git 仓库中保持惰性直至人类安装**——与本机 `obsidian-vault + qmd-kb + OSB skill-proposals` 路线完全一致。
+  - **严格限定的按需外挂边界**：仅在未来搭建飞书/Telegram 多群友独立画像社交 Bot 或多 Agent 隔离人格画像服务时，可按需拉起 **`OpenViking`**（`<user_space>/peers/<peer_id>`）或更轻量的 **`Honcho`**（`v3.8.0`，AGPL-3.0，复用 PG 空闲约 `435 MiB` 内存，专注主观人格辩证推理），绝不替代日常 `deja + OSB` 钩子；且严格遵守**互斥单自动写入插件铁律**，禁止并行启用多个自动写入记忆后端。
+
+---
+
+## 三、四道防线：让 AI 不重复犯错并安全进化 Skills
+
+无门控允许 AI 直接自动改写 `SKILL.md`（如部分框架无验证直写）极易把单次侥幸绕过固化为全局错误指令。本机已打通四层安全进化闭环：
+
+1. **第 1 层：失败死路独立建库（`deja fix/friction` + OSB `brain_dead_ends`）**
+   - `deja friction` 自动揪出跨会话高频撞墙报错；已验证的错误路径写入 OSB `Brain/dead-ends/`，检索时与正向方案同屏预警，从根源阻断同一死路二次试错。
+2. **第 2 层：口头纠错晋升与墓碑封杀（OSB `dream` + `lessons`）**
+   - 纠错信号经 `brain_feedback` 入收件箱，累积 `≥ 2` 次独立结果印证晋升至 `active.md`；一旦环境迁移（如 `Bazzite → Kubuntu`、`Snapper → Timeshift`）标为 `outdated` 或 `reject`，立即立下 `ret-*` 墓碑永久拦截旧规则诈尸。
+3. **第 3 层：双轮基准测试门控改写 `SKILL.md`（OSB `skill-proposals`）**
+   - `config.yaml` 已绑定 `skills_dir: "~/.agents/skills"` 并由 `~/.gemini/config/skills.json` 全局自动发现。修改既有技能须经 `rewrite-plan` 与 `rewrite-score` 在开发轮和隐藏保留轮（held-out round）双双跑赢基线，且 `procedure-tools.ts` 硬编码 `refuseScoredRewriteAccept`——**MCP 接口严禁自动覆写旧技能，必须由人类在终端执行 `o2b brain skill-proposals accept <slug>` 落盘**。
+4. **第 4 层：对话内即时沉淀（`/learn` + `deep-research-distill` 技能）**
+   - 复杂排障或深度调研收口时，按 `R-E-D-S` 门控将通用技能修补进 `~/.agents/skills/`，将领域结论合并进 `obsidian-vault` 对应常青页。
+
+---
+
+## 四、本地语义底座与类 Gemini Notebook 话题沙盒演进路线
+
+### 1. 冷热隔离与本地 `RX 9060 XT 16GB` 语义升级实况（`2026-12-03` 更新）
+- **当前已落地双引擎底座**：
+  1. `obsidian-vault` 已通过 `Brain/_brain.yaml` 的 `vault.include_paths` 严格锁定 `00_Index` 至 `40_Life_Analytics` 五大热分区（彻底屏蔽 `文学/` 与冷区噪声），作为只读源 `obsidian-kb` 接入 OSB 跨库混合检索。
+  2. **零常驻本地神经检索引擎 `qmd-kb` 已实盘上线**：采用 `BM25 + Qwen3-Embedding-0.6B-Q8_0 + Qwen3-Reranker-0.6B` 组合，直接覆盖 `obsidian-vault` 热区与 PTGI 知识库集合；在跨语言（英查中）与中文概念检索上显著优于纯词法与 `hashing-ngram-v1`，并已配套 `qmd-search` 技能供跨 Harness 优先调用。
+- **多模态 RAG 与长文检索增量模式**（蒸馏自 `Clippings/一文读懂什么是RAG，如何搭建多模态RAG降低大模型幻觉.md` 与 `LongRAG` `arXiv:2410.18050`）：
+  1. **两条多模态路线**：路线一为统一多模态向量检索（早期 CLIP 已演进至 ColPali / VLM Embedding）；路线二为**「图表提取 → VLM 生成检索优化摘要建索 → 命中后回传原始高清图表送入 VLM 作答」**，在财报/论文含密集数值表格场景下精度显著高于纯文字 OCR。
+  2. **混合向量与双视角长文检索**：`BGE-M3`（`8192` token 上限）单模型同时输出稠密向量（Dense）与稀疏词法向量（Sparse），与本机 `qmd-kb` 混合检索理念一致；针对超长文档，可参考 `LongRAG`（`arXiv:2410.18050`）以「全局摘要脉络 + 细粒度片段」双视角缓解长上下文注意力衰减。
+  3. **后训练记忆前沿信号**（蒸馏自 Raschka & Lambert 2026-02 访谈）：云端为单用户实时微调权重在经济上不可行，高质量上下文工程仍是唯一现实解；下一代前沿正转向将**上下文压缩训练为模型原生动作（Compaction as an Action）**以及**递归语言模型（Recursive Language Models）**分治处理超长语料。
+  4. **代码区确定性检索 vs 文档区混合检索与结构找回（`2026-12-05` 增补）**：在代码库与高频改写的动态工作区，扁平切片 RAG 存在逻辑符号混淆、索引滞后、破坏类/函数拓扑与黑盒反馈四重结构失配，应以 **`ripgrep` / `LSP` / `AST` 作为零副本「坐标发射器」+ 长窗口整块精读**（用确定性工具约束概率性 LLM）；而在跨语言知识库与概念文档检索中，则继续发挥本机 `qmd-kb` 混合神经检索优势。对于需要多跳实体关联的结构化语料，可关注 **`SAG`**（`arXiv:2606.15971`，`Zleap-AI/SAG`）的「离线事件-实体建索 + 在线关系库 SQL JOIN 动态超边」免图库路线（详析见 [[AI_Agent_外部长期记忆引擎源码剖析与横评]]）。
+  5. **生产记忆安全与一致性底线（`2026-12-05` 增补）**：① 始终将召回记忆视为**不可信输入**（防御经记忆库植入的二次 Prompt Injection 与过期指令），必须结合当前真实文件/命令结果复核；② 严守「**改/删源文件 ≠ 搜索索引已同步 ≠ 当前会话上下文已刷新**」三层一致性验收；③ 严禁将明文密钥、凭据或个人敏感信息写入对话长记忆。
+- **情报采集与开源 RAG 平台边界注记**：
+  1. **外部情报工作流（`Agent-Reach + TrendRadar` 范式适配）**：吸收 `Panniantong/Agent-Reach` 的三项优秀架构设计——**编排与执行分离**（不自建爬虫代理，直接调用成熟社区 CLI）、**Channel + 有序 Backend 实测自愈路由**、以及**把 `doctor` 环境体检暴露为 MCP 工具**；但**严格否决原剪藏将情报直接写入 `Hindsight` 的做法**（参见第二节 ADR 冲突），本机统一路由为 `TrendRadar MCP / 内容抓取 → L3 obsidian-vault（经 R-E-D-S 蒸馏）或 L4 Topic Notebook`，且 Reddit 通道继续优先走本机专用 `mcp-reddit` 规避 Cookie 封号风险。
+  2. **团队级开源编排平台分界**：`Dify`、`FastGPT`、`MaxKB`、`AnythingLLM`、`RAGFlow` 面向企业 Web 应用编排与团队知识库部署，与本机单人多 Harness 轻量文件底座定位不同（注：`Clippings/AI知识库：FastGPT...` 原文为夹带严重技术幻觉的营销软文，已被过滤未采信）。
+  3. **关于 `Open Second Brain v2.0.0`（`2026-11-23` 发布）**：虽新增 Append-only 存储、`Topics` 与 `o2b dream queue` 本机 Agent 代工，但引入了破坏性 `dream owner` 门禁且需先验证本机 CLI 通过 `o2b dream agent check`，且本机计划于 `2026-12-30` 评估是否继续保留 OSB，在此之前保持现有稳定拓扑不贸然升级。
+
+### 2. 类 Gemini Notebook（原 NotebookLM）小知识库聚合讨论方案
+Google 已将原 `NotebookLM` 更名为 **`Gemini Notebook`**（`notebook.google.com`）并于 `2026-11` 推出企业级 **Gemini Notebook API**（个人免费/Pro 档暂未开放直连 API）。其标杆功能基线包括外部 `Discover` 来源探索、Studio 多模式音视频摘要（含中文摘要/深入/评论/辩论）、自动生成可回溯原引文的**学习卡（Flashcards）**与**测验（Quizzes）**，以及公开只读/仅对话（Chat-Only）分享模式；第三方插件 `zotero-gemini-notebook`（原 `zotero-notebooklm`）可桥接 Zotero，但机密资料仍不宜上传公有云（注：`Clippings/Gemini in Zotero，全文 AI，免费不限量！.md` 属 2024 年废弃 `makersuite` / `gemini-pro 1.0` 免费 60 RPM 过期软文，仅保留「单篇长论文整篇喂入优于机械切块 RAG」这一设计直觉）。
+
+全局 RAG 解决“大海捞针”，而单议题深度对质依赖**强封闭话题边界 + 三档上下文直塞（`Full` / `Digest` / `Off`）+ 强制引文溯源**：
+
+| 实现路径 | 核心载体与部署方式 | 适用场景与核心优劣 |
+| :--- | :--- | :--- |
+| **路径 A：AGY 原生话题包** | `~/Documents/notebooks/<slug>/`（`_MANIFEST.md` + `markitdown`/`webclaw`/`yt-dlp`） | `≤ 100k` Tokens 直接整篇加载防切片割裂，无缝调用 `duckdb` 与 `OpenKnowledge` 共编，讨论完蒸馏入 `obsidian-vault` |
+| **路径 B：本地开源独立 GUI** | `SurfSense`（Linux AppImage）或 `Open Notebook`（Docker + SurrealDB）或已装 `Cherry Studio` | `SurfSense` 免 Docker 原生支持中日英 OCR、思维导图、闪卡与播客；`Open Notebook` 还原单文档三档开关与 REST API |
+| **路径 C：云端与 Zotero 桥接** | 官方 `Gemini Notebook` / `jacob-bd/notebooklm-mcp-cli` / `zotero-gemini-notebook` | 借用官方多模态音视频摘要与互动学习卡，仅限非敏感公开资料与公开文献 |

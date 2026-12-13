@@ -1,0 +1,29 @@
+author: Obsidian Team
+caption: Obsidian — Official Overview, Sync, and CLI
+created: 20261125145105000
+modified: 20261125145105000
+source-url: https://obsidian.md
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text competitor obsidian
+title: obsidian-official-overview
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/obsidian-official-overview.md
+vault-zone: 80_Inbox_Sources
+
+Official overview of Obsidian's local-first Markdown vault architecture, Obsidian Sync pricing/capabilities, and Obsidian CLI.
+
+## Core Model (<https://obsidian.md>)
+
+- **Private local Markdown files**: stores notes privately on device as plain Markdown files in a local folder ("vault"), working offline with open file formats (`[[wiki-links]]`, Graph view, Canvas `.canvas`, Bases `.base`, and thousands of community plugins and themes).
+- **License**: free for personal and commercial use (closed-source proprietary application code over open local files).
+
+## Obsidian Sync and Shared Vaults (<https://obsidian.md/sync>)
+
+- **End-to-end encrypted sync & shared team vaults**: selective sync, version history, deleted file recovery, real-time shared vaults, and Headless Sync for server/agent automation.
+- **Official Pricing (billed annually)**:
+  - **Sync Standard**: `$4 USD` per user/month (1 synced vault, 1 GB storage, 5 MB max file size, 1 month version history).
+  - **Sync Plus**: `$8 USD` per user/month (10 synced vaults, 10 GB storage upgradable to 100 GB, 200 MB max file size, 12 month version history).
+
+## Obsidian CLI (<https://obsidian.md/cli>)
+
+- Built-in CLI (`obsidian` command + TUI autocomplete) enabled via **Settings → General → Command line interface** (`~/.local/bin/obsidian` on Linux).
+- **Requirement**: the Obsidian desktop GUI app **must be running** for `obsidian` CLI commands (`daily`, `search`, `read`, `create`, `tasks`, `tags`, `diff`, `unresolved`, `eval`) to execute.

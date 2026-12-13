@@ -1,0 +1,75 @@
+caption: 作者档案：邱向红
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 邱向红
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/邱向红.md
+vault-zone: 文学
+
+# 邱向红
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `10` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `10` 篇），主署名正文约 `13,870` 字
+- **副刊活跃年份**：`2023–2024`
+- **专栏 / 特辑**：`新秀个人特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-09-27` | [[霉|邱向红霉]] | 星洲日报·文艺春秋 | `3,442` |
+| `2024-02-27` | [[急症室夜行|邱向红急症室夜行]] | 星洲日报·文艺春秋 | `2,121` |
+| `2023-12-08` | [[感冒时适合谈恋爱|邱向红感冒时适合谈恋爱]] | 星洲日报·文艺春秋 | `240` |
+| `2023-10-31` | [[此处暂居|邱向红此处暂居]] | 星洲日报·文艺春秋 | `2,919` |
+| `2023-09-22` | [[诗作两首|新秀个人特辑邱向红诗作两首]] | 新秀个人特辑 | `634` |
+| `2023-09-22` | [[快问快答|新秀个人特辑邱向红快问快答]] | 新秀个人特辑 | `646` |
+| `2023-09-22` | [[人体素描|新秀个人特辑邱向红人体素描]] | 新秀个人特辑 | `3,222` |
+| `2023-09-01` | [[三行作文|邱向红三行作文]] | 星洲日报·文艺春秋 | `247` |
+| `2023-06-23` | [[是我|邱向红是我]] | 星洲日报·文艺春秋 | `171` |
+| `2023-04-14` | [[内向者自白|邱向红内向者自白]] | 星洲日报·文艺春秋 | `228` |

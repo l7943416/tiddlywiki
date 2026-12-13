@@ -1,0 +1,551 @@
+#!/usr/bin/env python3
+"""Convert obsidian-vault Markdown notes and hot-core images into TiddlyWiki 5 Node.js tiddlers."""
+
+from __future__ import annotations
+
+import hashlib
+import mimetypes
+import os
+import posixpath
+import re
+import shutil
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote, unquote
+
+import yaml
+
+VAULT_ROOT = Path("/home/l7943416/Documents/syncthing/obsidian-vault")
+TW_WIKI_DIR = Path("/home/l7943416/Projects/tiddlywiki/wiki")
+OUT_TIDDLERS_DIR = TW_WIKI_DIR / "tiddlers" / "vault"
+OUT_FILES_DIR = TW_WIKI_DIR / "files"
+
+HOT_DIRS = {
+    "00_Index",
+    "10_AI_Engineering",
+    "20_Linux_System",
+    "30_Gaming_Lab",
+    "40_Life_Analytics",
+}
+WARM_DIRS = {
+    "80_Inbox_Sources",
+    "Clippings",
+    "Obsidian",
+    "食谱",
+}
+COLD_DIRS = {
+    "文学",
+    "历史",
+    "笔记",
+    "book",
+    "90_Cold_Archive",
+    "reddit",
+}
+INCLUDE_DIRS = HOT_DIRS | WARM_DIRS | COLD_DIRS
+ROOT_INCLUDE_FILES = {"_INDEX.md"}
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+STRUCTURAL_STEMS = {"_INDEX", "_index", "index", "_目录", "README", "AGENT"}
+
+FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", re.DOTALL)
+FENCE_SPLIT_RE = re.compile(r"(```.*?```|~~~.*?~~~|`[^`\n]+`)", re.DOTALL)
+MD_IMG_RE = re.compile(r"!\[([^\]]*)\]\(([^)\n]+)\)")
+MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\n]+)\)")
+OB_IMG_EMBED_RE = re.compile(r"!\[\[([^\]\n]+)\]\]")
+OB_WIKILINK_RE = re.compile(r"(?<!!)\[\[([^\]\n]+)\]\]")
+
+SECRET_CHECK_PATS = [
+    ("PRIVATE_KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("GH_TOKEN", re.compile(r"\b(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b")),
+    ("AWS_KEY", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("GOOGLE_KEY", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
+    ("SLACK_TOK", re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{15,}\b")),
+]
+
+
+def tw_timestamp(ts: float) -> str:
+    dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+    return dt.strftime("%Y%m%d%H%M%S000")
+
+
+def clean_header_value(val: object) -> str:
+    s = str(val).replace("\r", " ").replace("\n", " ").strip()
+    return re.sub(r"\s+", " ", s)
+
+
+def format_tw_tag(tag: str) -> str:
+    t = clean_header_value(tag).replace("[[", "").replace("]]", "").strip()
+    if not t:
+        return ""
+    if any(c.isspace() for c in t) or "[" in t or "]" in t:
+        return f"[[{t}]]"
+    return t
+
+
+def format_tw_tags(tags: list[str]) -> str:
+    seen: set[str] = set()
+    out: list[str] = []
+    for raw in tags:
+        t = clean_header_value(raw).replace("[[", "").replace("]]", "").strip()
+        if not t or t in seen:
+            continue
+        seen.add(t)
+        formatted = format_tw_tag(t)
+        if formatted:
+            out.append(formatted)
+    return " ".join(out)
+
+
+def safe_disk_filename(rel_no_ext: str) -> str:
+    base = re.sub(r"[^\w\u4e00-\u9fff.-]+", "_", rel_no_ext).strip("_")
+    h = hashlib.sha1(rel_no_ext.encode("utf-8")).hexdigest()[:8]
+    if len(base.encode("utf-8")) > 120:
+        # Truncate safely by character count while preserving UTF-8 validity
+        chars = []
+        byte_len = 0
+        for ch in base:
+            clen = len(ch.encode("utf-8"))
+            if byte_len + clen > 100:
+                break
+            chars.append(ch)
+            byte_len += clen
+        base = "".join(chars).rstrip("_")
+    return f"{base}_{h}.tid"
+
+
+def parse_frontmatter(text: str) -> tuple[dict, str]:
+    m = FRONTMATTER_RE.match(text)
+    if not m:
+        return {}, text
+    raw_yaml = m.group(1)
+    body = text[m.end() :]
+    try:
+        parsed = yaml.safe_load(raw_yaml)
+        if not isinstance(parsed, dict):
+            return {}, text
+        return parsed, body
+    except Exception:
+        return {}, text
+
+
+def sanitize_body(text: str) -> str:
+    return text.replace("/home/l7943416", "~")
+
+
+def zone_tier_tag(top_dir: str) -> str:
+    if top_dir in HOT_DIRS:
+        return "热区主档"
+    if top_dir in WARM_DIRS:
+        return "温区参考"
+    if top_dir in COLD_DIRS:
+        return "冷区归档"
+    return "全库入口"
+
+
+def collect_markdown_files() -> list[tuple[str, str, Path]]:
+    items: list[tuple[str, str, Path]] = []
+    for fname in sorted(ROOT_INCLUDE_FILES):
+        p = VAULT_ROOT / fname
+        if p.is_file():
+            items.append((".", fname, p))
+
+    for top in sorted(INCLUDE_DIRS):
+        base = VAULT_ROOT / top
+        if not base.is_dir():
+            continue
+        for root, dirs, files in os.walk(base):
+            dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+            for f in sorted(files):
+                if not f.endswith(".md"):
+                    continue
+                full = Path(root) / f
+                rel = full.relative_to(VAULT_ROOT).as_posix()
+                items.append((top, rel, full))
+    return items
+
+
+def collect_hot_images() -> list[tuple[str, Path]]:
+    imgs: list[tuple[str, Path]] = []
+    for top in sorted(HOT_DIRS):
+        base = VAULT_ROOT / top
+        if not base.is_dir():
+            continue
+        for root, dirs, files in os.walk(base):
+            dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+            for f in sorted(files):
+                if Path(f).suffix.lower() in IMAGE_EXTS:
+                    full = Path(root) / f
+                    rel = full.relative_to(VAULT_ROOT).as_posix()
+                    imgs.append((rel, full))
+    return imgs
+
+
+def collect_existing_non_vault_titles() -> set[str]:
+    existing: set[str] = set()
+    tiddlers_root = TW_WIKI_DIR / "tiddlers"
+    if not tiddlers_root.is_dir():
+        return existing
+    for root, dirs, files in os.walk(tiddlers_root):
+        rel_root = Path(root).relative_to(tiddlers_root)
+        if rel_root.parts and rel_root.parts[0] == "vault":
+            dirs[:] = []
+            continue
+        for f in files:
+            if not f.endswith(".tid"):
+                continue
+            p = Path(root) / f
+            try:
+                for line in p.open(encoding="utf-8", errors="replace"):
+                    if line.startswith("title:"):
+                        existing.add(line.split(":", 1)[1].strip())
+                        break
+                    if line.strip() == "":
+                        break
+            except OSError:
+                continue
+    return existing
+
+
+def build_title_maps(
+    md_items: list[tuple[str, str, Path]],
+    reserved_titles: set[str],
+) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    stem_counts = Counter(Path(rel).stem for _, rel, _ in md_items)
+    rel_to_title: dict[str, str] = {}
+    unique_stem_to_title: dict[str, str] = {}
+    rel_no_ext_to_title: dict[str, str] = {}
+    used_titles: set[str] = set(reserved_titles)
+
+    for _, rel, _ in md_items:
+        p = Path(rel)
+        stem = p.stem
+        rel_no_ext = rel[:-3] if rel.endswith(".md") else rel
+        if rel == "_INDEX.md":
+            title = "Obsidian全库总目录"
+        elif (
+            stem_counts[stem] == 1
+            and stem not in STRUCTURAL_STEMS
+            and stem not in reserved_titles
+            and not stem.startswith("$:/")
+        ):
+            title = stem
+        else:
+            title = rel_no_ext
+
+        # Guarantee uniqueness and forbid system-prefix collision
+        if title.startswith("$:/"):
+            title = "vault/" + title.lstrip("$:/")
+        if title in used_titles:
+            title = rel_no_ext
+        idx = 2
+        base_title = title
+        while title in used_titles:
+            title = f"{base_title} ({idx})"
+            idx += 1
+
+        used_titles.add(title)
+        rel_to_title[rel] = title
+        rel_no_ext_to_title[rel_no_ext] = title
+        if stem_counts[stem] == 1 and stem not in STRUCTURAL_STEMS and stem not in reserved_titles:
+            unique_stem_to_title[stem] = title
+
+    return rel_to_title, rel_no_ext_to_title, unique_stem_to_title
+
+
+def resolve_relative_path(current_rel: str, target: str) -> str:
+    target_clean = unquote(target.split("#", 1)[0].split("?", 1)[0].strip())
+    if not target_clean:
+        return ""
+    cur_dir = posixpath.dirname(current_rel)
+    joined = posixpath.normpath(posixpath.join(cur_dir, target_clean))
+    return joined.lstrip("./")
+
+
+def rewrite_segment(
+    seg: str,
+    current_rel: str,
+    rel_to_title: dict[str, str],
+    all_titles: set[str],
+    rel_no_ext_to_title: dict[str, str],
+    unique_stem_to_title: dict[str, str],
+    hot_img_by_rel: set[str],
+    hot_img_by_name: dict[str, str],
+    stats: Counter,
+) -> str:
+    # 1. Rewrite Markdown images pointing to hot-core images
+    def repl_md_img(m: re.Match) -> str:
+        alt, raw_target = m.group(1), m.group(2).strip()
+        if raw_target.startswith(("http://", "https://", "data:", "files/")):
+            return m.group(0)
+        resolved = resolve_relative_path(current_rel, raw_target)
+        if resolved in hot_img_by_rel:
+            stats["images_rewritten"] += 1
+            encoded = quote(f"files/{resolved}", safe="/")
+            return f"![{alt}]({encoded})"
+        base = posixpath.basename(resolved)
+        if base in hot_img_by_name:
+            stats["images_rewritten"] += 1
+            encoded = quote(f"files/{hot_img_by_name[base]}", safe="/")
+            return f"![{alt}]({encoded})"
+        return m.group(0)
+
+    seg = MD_IMG_RE.sub(repl_md_img, seg)
+
+    # 2. Rewrite Obsidian ![[image.png]] embeds for hot-core images
+    def repl_ob_img(m: re.Match) -> str:
+        inner = m.group(1).strip()
+        target_part = inner.split("|", 1)[0].strip()
+        alt = inner.split("|", 1)[1].strip() if "|" in inner else target_part
+        resolved = resolve_relative_path(current_rel, target_part)
+        if resolved in hot_img_by_rel:
+            stats["images_rewritten"] += 1
+            encoded = quote(f"files/{resolved}", safe="/")
+            return f"![{alt}]({encoded})"
+        base = posixpath.basename(target_part)
+        if base in hot_img_by_name:
+            stats["images_rewritten"] += 1
+            encoded = quote(f"files/{hot_img_by_name[base]}", safe="/")
+            return f"![{alt}]({encoded})"
+        return m.group(0)
+
+    seg = OB_IMG_EMBED_RE.sub(repl_ob_img, seg)
+
+    # 3. Rewrite relative Markdown links [label](target.md) -> [[label|TiddlerTitle]]
+    def repl_md_link(m: re.Match) -> str:
+        label, raw_target = m.group(1), m.group(2).strip()
+        if raw_target.startswith(("http://", "https://", "mailto:", "#", "file://")):
+            return m.group(0)
+        resolved = resolve_relative_path(current_rel, raw_target)
+        target_title = rel_to_title.get(resolved)
+        if not target_title and not resolved.endswith(".md"):
+            target_title = rel_to_title.get(resolved + ".md")
+        if not target_title:
+            target_title = rel_no_ext_to_title.get(resolved)
+        if target_title:
+            stats["md_links_rewritten"] += 1
+            safe_label = label.replace("|", " ").replace("]", "").strip()
+            if not safe_label or safe_label == target_title:
+                return f"[[{target_title}]]"
+            return f"[[{safe_label}|{target_title}]]"
+        return m.group(0)
+
+    seg = MD_LINK_RE.sub(repl_md_link, seg)
+
+    # 4. Rewrite Obsidian [[Target|Alias]] -> TW5 [[Alias|ResolvedTitle]] (flipped alias order!)
+    def repl_ob_wiki(m: re.Match) -> str:
+        inner = m.group(1).strip()
+        if not inner:
+            return m.group(0)
+        if "|" in inner:
+            raw_target, alias = inner.split("|", 1)
+            raw_target = raw_target.strip()
+            alias = alias.strip()
+            # If this already looks like a TiddlyWiki link we just emitted (alias is a known title), keep it!
+            if alias in all_titles and raw_target not in unique_stem_to_title and raw_target not in rel_no_ext_to_title:
+                return m.group(0)
+        else:
+            raw_target, alias = inner, ""
+
+        target_no_hash = raw_target.split("#", 1)[0].strip()
+        if not target_no_hash:
+            return m.group(0)
+
+        resolved_title = (
+            rel_no_ext_to_title.get(target_no_hash)
+            or rel_to_title.get(target_no_hash)
+            or rel_to_title.get(target_no_hash + ".md")
+            or unique_stem_to_title.get(target_no_hash)
+        )
+        if not resolved_title:
+            rel_try = resolve_relative_path(current_rel, target_no_hash)
+            resolved_title = rel_no_ext_to_title.get(rel_try) or rel_to_title.get(rel_try + ".md")
+
+        if resolved_title:
+            if alias:
+                stats["wikilinks_flipped"] += 1
+                if alias == resolved_title:
+                    return f"[[{resolved_title}]]"
+                return f"[[{alias}|{resolved_title}]]"
+            if resolved_title != raw_target:
+                stats["wikilinks_resolved"] += 1
+                return f"[[{raw_target}|{resolved_title}]]"
+        return m.group(0)
+
+    seg = OB_WIKILINK_RE.sub(repl_ob_wiki, seg)
+    return seg
+
+
+def rewrite_markdown_body(
+    body: str,
+    current_rel: str,
+    rel_to_title: dict[str, str],
+    all_titles: set[str],
+    rel_no_ext_to_title: dict[str, str],
+    unique_stem_to_title: dict[str, str],
+    hot_img_by_rel: set[str],
+    hot_img_by_name: dict[str, str],
+    stats: Counter,
+) -> str:
+    parts = FENCE_SPLIT_RE.split(body)
+    for i in range(0, len(parts), 2):
+        parts[i] = rewrite_segment(
+            parts[i],
+            current_rel,
+            rel_to_title,
+            all_titles,
+            rel_no_ext_to_title,
+            unique_stem_to_title,
+            hot_img_by_rel,
+            hot_img_by_name,
+            stats,
+        )
+    return "".join(parts)
+
+
+def write_tid_file(path: Path, headers: dict[str, str], body: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = []
+    for k in sorted(headers.keys()):
+        v = clean_header_value(headers[k])
+        if v:
+            lines.append(f"{k}: {v}")
+    content = "\n".join(lines) + "\n\n" + body.lstrip("\r\n")
+    path.write_text(content, encoding="utf-8")
+
+
+def main() -> None:
+    # Clean previous generated outputs
+    if OUT_TIDDLERS_DIR.exists():
+        shutil.rmtree(OUT_TIDDLERS_DIR)
+    if OUT_FILES_DIR.exists():
+        shutil.rmtree(OUT_FILES_DIR)
+    OUT_TIDDLERS_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_FILES_DIR.mkdir(parents=True, exist_ok=True)
+
+    md_items = collect_markdown_files()
+    hot_imgs = collect_hot_images()
+    reserved_titles = collect_existing_non_vault_titles()
+    rel_to_title, rel_no_ext_to_title, unique_stem_to_title = build_title_maps(md_items, reserved_titles)
+    all_titles = set(rel_to_title.values())
+
+    # Copy hot-core images and create _canonical_uri image tiddlers
+    hot_img_by_rel: set[str] = set()
+    hot_img_by_name: dict[str, str] = {}
+    for rel, src in hot_imgs:
+        dst = OUT_FILES_DIR / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        hot_img_by_rel.add(rel)
+        hot_img_by_name[src.name] = rel
+
+        mime, _ = mimetypes.guess_type(src.name)
+        mime = mime or "application/octet-stream"
+        uri = quote(f"files/{rel}", safe="/")
+        img_title = f"assets/{rel}"
+        img_tid = OUT_TIDDLERS_DIR / "assets" / safe_disk_filename(rel)
+        write_tid_file(
+            img_tid,
+            {
+                "_canonical_uri": uri,
+                "tags": format_tw_tags(["热区图片", "obsidian-vault"]),
+                "title": img_title,
+                "type": mime,
+                "vault-path": rel,
+                "vault-zone": rel.split("/", 1)[0],
+            },
+            "",
+        )
+
+    stats: Counter = Counter()
+    zone_counts: Counter = Counter()
+    secret_alerts: list[tuple[str, str]] = []
+
+    for top, rel, full_path in md_items:
+        raw_text = full_path.read_text(encoding="utf-8", errors="replace")
+        for sname, spat in SECRET_CHECK_PATS:
+            if spat.search(raw_text):
+                secret_alerts.append((sname, rel))
+
+        fm, body = parse_frontmatter(raw_text)
+        body = sanitize_body(body)
+        body = rewrite_markdown_body(
+            body,
+            rel,
+            rel_to_title,
+            all_titles,
+            rel_no_ext_to_title,
+            unique_stem_to_title,
+            hot_img_by_rel,
+            hot_img_by_name,
+            stats,
+        )
+
+        title = rel_to_title[rel]
+        stat = full_path.stat()
+        mtime_tw = tw_timestamp(stat.st_mtime)
+
+        tags: list[str] = ["obsidian-vault", zone_tier_tag(top)]
+        if top != ".":
+            tags.append(top)
+        parts = rel.split("/")
+        if len(parts) >= 3:
+            tags.append(parts[1])
+
+        fm_tags = fm.get("tags")
+        if isinstance(fm_tags, list):
+            tags.extend(str(t) for t in fm_tags if t is not None)
+        elif isinstance(fm_tags, str):
+            tags.extend(re.split(r"[,，\s]+", fm_tags))
+
+        headers: dict[str, str] = {
+            "created": mtime_tw,
+            "modified": mtime_tw,
+            "tags": format_tw_tags(tags),
+            "title": title,
+            "type": "text/markdown",
+            "vault-path": rel,
+            "vault-zone": "root" if top == "." else top,
+        }
+
+        # Preserve safe structured YAML frontmatter metadata as TiddlyWiki fields
+        field_map = {
+            "title": "caption",
+            "domain": "domain",
+            "kind": "kind",
+            "status": "status",
+            "evidence_grade": "evidence-grade",
+            "valid_as_of": "valid-as-of",
+            "review_after": "review-after",
+            "source_url": "source-url",
+            "source": "source-url",
+            "author": "author",
+        }
+        for fk, tk in field_map.items():
+            val = fm.get(fk)
+            if val is not None and not isinstance(val, (dict, list)):
+                cleaned = sanitize_body(clean_header_value(val))
+                if cleaned and tk not in headers:
+                    headers[tk] = cleaned
+
+        zone_dir = "root" if top == "." else top
+        out_path = OUT_TIDDLERS_DIR / zone_dir / safe_disk_filename(rel[:-3] if rel.endswith(".md") else rel)
+        write_tid_file(out_path, headers, body)
+        stats["notes_imported"] += 1
+        zone_counts[zone_dir] += 1
+
+    if secret_alerts:
+        raise SystemExit(f"ABORTED: Secret pattern detected in {secret_alerts}")
+
+    print(f"Imported notes: {stats['notes_imported']}")
+    print(f"Copied hot images: {len(hot_imgs)}")
+    print(f"MD links rewritten: {stats['md_links_rewritten']}")
+    print(f"Wikilinks flipped (alias): {stats['wikilinks_flipped']}")
+    print(f"Wikilinks resolved: {stats['wikilinks_resolved']}")
+    print(f"Images rewritten: {stats['images_rewritten']}")
+    print("Per-zone counts:")
+    for z, c in sorted(zone_counts.items()):
+        print(f"  {z}: {c}")
+
+
+if __name__ == "__main__":
+    main()

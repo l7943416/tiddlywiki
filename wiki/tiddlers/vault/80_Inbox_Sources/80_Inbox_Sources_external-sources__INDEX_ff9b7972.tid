@@ -1,0 +1,42 @@
+caption: external-sources 官方原始文档快照索引
+created: 20261130015613000
+domain: ai-engineering
+kind: index
+modified: 20261130015613000
+status: active
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources
+title: 80_Inbox_Sources/external-sources/_INDEX
+type: text/markdown
+valid-as-of: 2026-11-30
+vault-path: 80_Inbox_Sources/external-sources/_INDEX.md
+vault-zone: 80_Inbox_Sources
+
+# `external-sources` · 本地优先知识库官方一手信源快照（16 篇）
+
+返回：[[80_Inbox_Sources 缓冲区|80_Inbox_Sources/_INDEX]] ｜ 主档：[[OpenKnowledge_架构原理与本地优先知识库横评]]
+
+## 一、OpenKnowledge 官方文档与发布源（12 篇）
+
+| 快照文件链接 | 官方主题 | 抓取日期 |
+| :--- | :--- | :--- |
+| [[inkeep-open-knowledge-readme]] | `inkeep/open-knowledge` GitHub README | `2026-11-25` |
+| [[openknowledge-docs-overview]] | OpenKnowledge 官方总览（Overview） | `2026-11-25` |
+| [[openknowledge-docs-quickstart]] | 快速上手指南（Quickstart） | `2026-11-25` |
+| [[openknowledge-core-concepts]] | 核心概念与双向 CRDT 模型（Core Concepts） | `2026-11-25` |
+| [[openknowledge-cli-reference]] | CLI 与 Web App 命令参考 | `2026-11-25` |
+| [[openknowledge-configuration]] | `.ok/config.yml` 三层作用域与 `.okignore` 配置规范 | `2026-11-25` |
+| [[openknowledge-mcp-and-search]] | 19 个 MCP 工具与 Agentic Search 参考 | `2026-11-25` |
+| [[openknowledge-features-and-plugins]] | 功能插件、远程控制与磁盘落点 | `2026-11-25` |
+| [[openknowledge-antigravity-integration]] | Google Antigravity 集成文档 | `2026-11-25` |
+| [[openknowledge-migrate-obsidian]] | 从 Obsidian 迁移与双开指南 | `2026-11-25` |
+| [[openknowledge-workflow-llm-wiki]] | Karpathy LLM Wiki 三层工作流文档 | `2026-11-25` |
+| [[openknowledge-show-hn-launch]] | Hacker News Show HN 发布讨论快照 | `2026-11-25` |
+
+## 二、竞品知识库一手文档快照（4 篇）
+
+| 快照文件链接 | 目标项目 | 来源性质 |
+| :--- | :--- | :--- |
+| [[obsidian-official-overview]] | Obsidian 官方总览、Sync 与 CLI | 官方产品文档 |
+| [[logseq-github-readme]] | `logseq/logseq` | GitHub README |
+| [[siyuan-github-readme]] | `siyuan-note/siyuan`（思源笔记） | GitHub README |
+| [[silverbullet-github-readme]] | `silverbulletmd/silverbullet` | GitHub README |

@@ -1,0 +1,39 @@
+author: Inkeep
+caption: From Obsidian · OpenKnowledge Docs
+created: 20261125144528000
+modified: 20261125144528000
+source-url: https://openknowledge.ai/docs/migrate/obsidian
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge obsidian
+title: openknowledge-migrate-obsidian
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-migrate-obsidian.md
+vault-zone: 80_Inbox_Sources
+
+How to open an existing Obsidian vault in OpenKnowledge, which markdown syntax carries over, and where the two differ.
+
+OpenKnowledge works **directly on your markdown files** — it never moves, renames, or rewrites them just for opening a vault. It keeps its own state in a `.ok/` directory and ignores Obsidian's `.obsidian/` folder, so your Obsidian setup stays untouched. To back out, `ok deinit` removes everything OpenKnowledge added and leaves your markdown untouched.
+
+## What Carries Over Byte-for-Byte
+
+| Obsidian Syntax | Behavior in OpenKnowledge |
+| --- | --- |
+| Wiki links (`[[Page]]`, `[[Page#Heading]]`) | Resolved to target doc; feeds backlinks and graph; preserved as written |
+| Standard Markdown links (`./page.md`) | Recommended default for new links; fully supported |
+| YAML frontmatter (`---`) | Open-shape; `aliases`, `tags`, `cssclasses`, dates preserved and editable in Properties panel |
+| Tags (`#tag` and `tags:`) | Indexed and searchable |
+| Callouts (`> [!note]`, foldable `> [!tip]-`) | 15 themed callout types rendered with icons |
+| Highlights (`==highlighted==`) and Comments (`%%note%%`) | Rendered/dimmed in editor and preserved byte-for-byte |
+| Math (`$inline$`, `$$block$$`) and Mermaid | Rendered natively via KaTeX and Mermaid |
+| Footnotes (`[^1]`) and Asset embeds (`![[image.png]]`, `![[file.pdf#page=3]]`) | Supported inline |
+
+## Where Obsidian and OpenKnowledge Differ
+
+| Feature | Behavior in OpenKnowledge |
+| --- | --- |
+| Note transclusion (`![[Some Note]]`) | Renders as a clickable link rather than inlining another note's body; only file assets embed inline |
+| Block references (`^block-id`, `[[Page#^block-id]]`) | Not recognized; heading links resolve, block IDs do not |
+| `.obsidian/` folder | Ignored; configure OpenKnowledge in `.ok/config.yml` |
+| Community plugins (e.g., Dataview) | Do not run; plugin-specific code blocks stay as plain text |
+| Canvas (`.canvas`) and Bases (`.base`) | Open in read-only text view; still indexed and linkable |
+| Default attachment folder | Defaults to `./{{filename}}.assets` instead of vault root `/` (configurable via `content.attachmentFolderPath`) |
+| Agent skills and MCP | Built-in via `ok init` (`open-knowledge` MCP server + skills), requiring no third-party plugins or hand-written `CLAUDE.md` |

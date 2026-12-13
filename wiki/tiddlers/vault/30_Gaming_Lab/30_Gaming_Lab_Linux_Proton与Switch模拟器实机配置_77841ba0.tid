@@ -1,0 +1,82 @@
+caption: Linux Proton 11 模组注入与 Switch 模拟器（Ryujinx / Eden）实盘运维手册
+created: 20261207072717000
+domain: gaming-lab
+evidence-grade: A
+kind: runbook
+modified: 20261207072717000
+review-after: 2027-05-25
+status: active
+tags: obsidian-vault 热区主档 30_Gaming_Lab
+title: Linux_Proton与Switch模拟器实机配置
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 30_Gaming_Lab/Linux_Proton与Switch模拟器实机配置.md
+vault-zone: 30_Gaming_Lab
+
+# Linux Proton 11 模组注入与 Switch 模拟器（Ryujinx / Eden）实盘运维手册
+
+> [!IMPORTANT]
+> **实盘环境基线**：本手册针对本机 `Ubuntu 26.04.1 LTS`（`GNOME 50.1` Wayland，内核 `7.0.0-44-generic`，`/dev/ntsync` 已加载，`LANG=zh_CN.UTF-8`）、高速游戏盘 `/media/l7943416/game`（`ext4 +F`）以及跨盘 ROM 库 `~/switch`（软链指向 `/media/l7943416/store/backup/switch`）实测归档。
+
+---
+
+## 一、Steam Proton 11 模组注入与修仙双作配置规范
+
+### 1. Proton 11 底层同步与通用启动选项
+- **自动启用 `ntsync`**：经校验本机默认 `Proton - Experimental`（`experimental-11.0-20261112-x86_64`）的 `wineserver` 二进制，**Proton 11 已默认自动启用 `/dev/ntsync`**，无需手动添加 `PROTON_USE_NTSYNC=1`（仅显式传 `PROTON_NO_NTSYNC=1` 才关闭）。
+- **DLL 覆盖铁律**：Wine/Proton 默认将 `winhttp.dll` 与 `version.dll` 视为内置系统库优先（`builtin`），会直接跳过游戏根目录下的同名 Mod 引导库。必须在 Steam「属性 → 通用 → 启动选项」填入 `WINEDLLOVERRIDES`：
+
+| 游戏与 AppID | 底层注入框架 | Steam 启动选项标准配置 | 必守启动与语言约束 |
+| :--- | :--- | :--- | :--- |
+| **觅长生** (`1189490`) | `winhttp.dll`（Doorstop → BepInEx） | `WINEDLLOVERRIDES="winhttp=n,b" gamemoderun %command%` | **严禁从文件夹直开 `.exe`**（会触发 Steam 重启损坏 BepInEx 缓存）；局内按 `F1` 呼出配置器 |
+| **鬼谷八荒** (`1468810`) | `version.dll`（内置 `MelonLoader v0.5.4`） | `WINEDLLOVERRIDES="version,winhttp,winmm=n,b" gamemoderun %command%` | **严禁传 `LC_ALL=C` 或英文 `LANG`**（见下方窄字符中文路径机制） |
+
+*(注：若想两款游戏共用同一套启动项并开启帧率面板，统一填 `WINEDLLOVERRIDES="version,winhttp,winmm=n,b" gamemoderun mangohud %command%` 即可。)*
+
+### 2. 手动安装本地第三方 Mod 路径防错与底层避坑
+- **《觅长生》工坊重定向陷阱**：游戏根目录 `doorstop_config.ini` 将 BepInEx 根目录直接指向了创意工坊 `2824349934`（在游戏根目录自建 `BepInEx/plugins` 完全无效！）。
+  - 含 `plugins` 或 `Next` 子目录的标准包 → 放入 `/media/l7943416/game/SteamLibrary/steamapps/common/觅长生/本地Mod测试/<Mod文件夹>/`；
+  - 单独 `.dll` 插件 → 放入 `.../steamapps/workshop/content/1189490/2824349934/BepInEx/plugins/`；
+  - 排错日志：`.../2824349934/BepInEx/LogOutput.log`。
+- **《鬼谷八荒》两大 ABI 与编码红线**：
+  1. **严禁用 `MelonLoader v0.6+ / v0.7.x` 覆盖自带的 `v0.5.4`**：官方 `Mods/GGBH_MOD.dll`（切勿误删！）与工坊代码 Mod（`GuiUI`、`Fatury 无极框架`、`Villain` 等，需排在普通 Mod 上方并重启一次生效）均基于 `v0.5.4` 的 `UnhollowerBaseLib` 编译，升级至 `Il2CppInterop` (`v0.6+`) 会全线崩溃；下载外部 Mod 必选标注 `ML v0.5.4` 版本。官方格式 `Mod_xxxxxx` 放入 `<游戏根目录>/ModExportData/`，单 `.dll` 放入 `<游戏根目录>/Mods/`。
+  2. **窄字符 API 中文目录机制**：`version.dll` 与 `Bootstrap.dll` 导入表调用窄字符 `GetModuleFileNameA` / `LoadLibraryA`。本机 `LANG=zh_CN.UTF-8` 下 Wine 自动按 `CP936`（GBK）正常解析 `steamapps/common/鬼谷八荒` 中文路径；若未来系统改英文环境，必须在启动项显式前置 `LANG=zh_CN.UTF-8`。
+- **Flatpak 版 `Protontricks` 跨盘授权与白框缺字修复**：
+  ```bash
+  flatpak override --user --filesystem=/media/l7943416/game com.github.Matoking.protontricks
+  # 若个别 BepInEx 悬浮窗中文显示白框，执行：
+  flatpak run com.github.Matoking.protontricks 1189490 corefonts
+  ```
+
+---
+
+## 二、Switch 双模拟器（Ryujinx 与 Eden Flatpak）存档互通与排障
+
+### 1. 沙盒路径防裂脑与最小权限跨盘配置
+- **Ryujinx（`io.github.ryubing.Ryujinx`）**：
+  - 权威配置与存档位于 `~/.var/app/io.github.ryubing.Ryujinx/config/Ryujinx`（宿主机 `~/.config/Ryujinx` 已设为指向该目录的软链，防止脚本还原裂脑）；
+  - `Config.json` 中 `game_dirs` 锁定 `~/switch/Game`，`autoload_dirs` 同时挂载 `switch/Dlc` 与 `switch/update`，音频后端为 `SDL2`；
+  - 沙盒只读穿透跨盘软链：`~/.local/share/flatpak/overrides/io.github.ryubing.Ryujinx` 授予 `/media/l7943416/store/backup/switch:ro`。
+- **Ryujinx 双用户档案（Profile）存档分布**：
+  - 当前默认账号 `l7943416`：《宝可梦 朱》（槽位 `0c`）、《宝可梦传说 Z-A》最新进度（槽位 `0b`）；
+  - 原账号 `RyuPlayer`（游玩时从顶部「选项 → 管理用户档案」切换）：《马力欧卡丁车8 豪华版》（`01`）、《火焰之纹章 风花雪月》（`06`）、《异度神剑2》（`07`）、《圣兽之王》（`08`）。
+
+### 2. Eden（`dev.eden_emu.eden`）与 Ryujinx 六作实时共享软链映射
+Eden 存档根目录 `~/.var/app/dev.eden_emu.eden/data/eden/nand/user/save/0000000000000000/18D3F7565C19F71A3B51C325938F26AF/` 下通过目录软链接直连 Ryujinx 已提交槽位 `.../bis/user/save/<slot>/0`（**严禁双模拟器同时打开同一共享游戏**）：
+
+| 游戏名称 | Title ID | 指向 Ryujinx 槽位路径 | 备注 |
+| :--- | :--- | :--- | :--- |
+| **马力欧卡丁车8 豪华版** | `010075100E8EC000` | `0000000000000001/0` | 双向实时互通 |
+| **火焰之纹章 风花雪月** | `010055D009F78000` | `0000000000000006/0` | 双向实时互通 |
+| **异度神剑2** | `0100E95004038000` | `0000000000000007/0` | 双向实时互通 |
+| **圣兽之王** | `010054B01AD92000` | `0000000000000008/0` | 含 11 个存档槽文件 |
+| **宝可梦传说 Z-A** | `0100F43008C44000` | `000000000000000b/0` | 对齐 `l7943416` 最新进度 |
+| **宝可梦 朱** | `0100A3D008C5C000` | `000000000000000c/0` | 双向实时互通 |
+
+*(注：《异度神剑X 终极版》`0100453019AA8000` 与《真·女神转生V Vengeance》`010069C01AB82000` 为 Eden 原生独立存档；Eden 沙盒覆盖文件仅对 `~/switch` 与 `/media/l7943416/store/backup/switch` 授 `:ro`，仅对 Ryujinx `bis/user/save` 授 `:rw`，且已清理重装失效的 `/run/user/1000/doc/...` Portal 临时路径。)*
+
+### 3. 经典故障溯源：为什么《宝可梦 朱/紫》在未装固件的 Eden 中显示 `？？？`？
+- **源码级根因**：《宝可梦 朱/紫》本体 `RomFS` 不自带中文字体，运行时通过 `pl:u` 服务调用主机固件共享字库（简中 `0100000000000814`、繁中 `0100000000000813`）。当 Eden 的 `nand/system/Contents/registered` 为空时，模拟器触发 `Synthesizing system archive 'FontChineseSimple'` 回退至内置 `font_chinese_simplified.cpp` 占位字体——该内置字体为规避任天堂版权仅 **`212 KB`**（`maxp` 总字形 `931` 个，仅含拉丁字母、数字与假名，**中文汉字数为 `0`**），导致所有汉字全部渲染为 `？？？`。
+- **严格两步修复顺序**（顺序颠倒会导致无法解密新固件！）：
+  1. **先更换最新 `prod.keys`**：将含 `master_key_14` / `master_key_15` 的 `~/switch/prod.keys` 覆盖至 `~/.var/app/dev.eden_emu.eden/data/eden/keys/prod.keys`（换掉仅支持到 `master_key_13` 的旧密钥）；
+  2. **再安装 `22.5.0` 固件**：在 Eden「工具 → 安装固件 → 从 ZIP 安装」选择 `~/switch/Firmware.22.5.0.zip`（238 个 NCA），并按需将 `qt-config.ini` 的 `language_index` 设为 `15`（简体中文）。

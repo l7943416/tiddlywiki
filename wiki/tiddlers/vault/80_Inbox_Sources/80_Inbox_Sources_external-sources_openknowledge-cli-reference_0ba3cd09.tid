@@ -1,0 +1,67 @@
+author: Inkeep
+caption: CLI and Web App · OpenKnowledge Docs
+created: 20261125144527000
+modified: 20261125144527000
+source-url: https://openknowledge.ai/docs/reference/cli
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge
+title: openknowledge-cli-reference
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-cli-reference.md
+vault-zone: 80_Inbox_Sources
+
+Install the `ok` CLI and run the OpenKnowledge web app in your browser — on any platform, including Intel Macs and servers. Requires **Node.js 24+** and **`git`**.
+
+## Install
+
+```bash
+npm install -g @inkeep/open-knowledge
+```
+
+## Set up a project
+
+Run `ok init` in any folder to turn it into an OpenKnowledge project. It scaffolds a `.ok/` directory and registers the OpenKnowledge MCP server with the AI editors it detects on your machine (Claude Code, Claude Desktop, Cursor, Codex, OpenCode, OpenClaw, Pi, Antigravity, LM Studio, Hermes). It only ever adds its own entry — your other settings, comments, and formatting are left untouched.
+
+`ok init` asks two questions: where to register the MCP server (user-level, project-level, or both) and whether to share the OpenKnowledge config files with your team (committed alongside your content) or keep them local to this machine.
+
+In a sub-folder of a git repo, `ok init` sets the project up at the git root — one `.ok/` per repo — and the whole repo becomes the content scope. Pass `--content-dir <dir>` to limit content to one folder. `ok init` also installs the user-global `open-knowledge-discovery` skill (`--skills discovery,write-skill` adds the authoring skill; `--no-skills` installs none). `ok init` refuses to set up a project in your home directory or at the top of a drive and exits with status 64.
+
+Once you have initialized your project, launch the app in your browser:
+
+```bash
+ok start
+```
+
+One server on one port serves everything — the editor, the API, the MCP endpoint, and real-time collaboration — and the editor opens in your browser automatically (`--no-open-browser` skips it). Idle shutdown is on by default at 30 minutes (`--idle-shutdown off` keeps it running). Bare `ok` opens the desktop app when installed, else runs the browser server (`OK_FORCE_BROWSER=1` forces browser).
+
+## Open a doc, folder, or file
+
+```bash
+ok open <path-to-your-file.md>
+```
+
+Pass `--project <dir>` to choose the project explicitly. If you don't have a project initialized, `ok open` still opens the single file directly in a throwaway WYSIWYG/source session.
+
+## Clone and Sync with Git
+
+- `ok clone <owner/repo> [-b <branch>]`: clones the repository (verifying symlinks for safety before checkout), initializes OpenKnowledge if needed, and starts the local server.
+- `ok auth login | status | repos | signout | pat | token [--host <hostname>]`: manages GitHub / GitHub Enterprise / generic Git host credentials.
+- `ok sync` / `ok pull` / `ok push`: commit, pull, and push through the running server (or directly via git with unsafe-symlink checks when offline).
+
+## Manage local servers and lifecycle
+
+| Command | What it does |
+| --- | --- |
+| `ok status` | Show whether a server and UI are running for the current project |
+| `ok ps` | List every running OpenKnowledge server on your machine |
+| `ok stop [target]` | Stop the server for the current directory, port, path, PID, or `all` (verifies PID `processStart` and `machine-id`) |
+| `ok clean` | Remove a stale lock file left behind by a crash (never touches live servers) |
+| `ok seed` | Scaffold a starter pack (`--list-packs`, `--pack <id>`, `--root <dir>`, `--dry-run`) |
+| `ok preview` | Show what content the watcher will track (read-only) |
+| `ok migrate notion <dir>` | Clean up a Notion export in place (`--apply` to write) |
+| `ok config validate` | Validate the merged config (`defaults → user → project`) |
+| `ok config migrate` | Remove retired schema keys (`--dry-run`, `--scope`) |
+| `ok skills installed` | List every skill installed across your agents |
+| `ok skills import <source>` | Import a skill from skills.sh, GitHub `owner/repo`, git URL, or local path |
+| `ok bug-report` | Package an auto-redacted diagnostic bundle under `~/.ok/bug-reports/` |
+| `ok deinit [path]` | Remove `.ok/`, editor MCP entries, git-exclude lines, and shadow repo for one project, leaving markdown untouched |
+| `ok uninstall` | Remove global footprint (`~/.ok`, editor configs, bundled skills), preserving markdown and coordination locks (`~/.ok/local/server-authority.sqlite`) |

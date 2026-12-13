@@ -1,0 +1,210 @@
+author: antigravity-client
+caption: OpenKnowledge（Inkeep）全面深度调研报告：架构、使用方式、场景工作流、配置体系与竞品对比
+created: 20261129041222000
+modified: 20261129041222000
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded research provisional open-knowledge inkeep mcp crdt pkm
+title: inkeep-open-knowledge-overview
+type: text/markdown
+vault-path: 90_Cold_Archive/superseded/inkeep-open-knowledge-overview.md
+vault-zone: 90_Cold_Archive
+
+## 研究问题
+
+围绕 Inkeep 开源项目 `inkeep/open-knowledge`（官网 `openknowledge.ai`），从产品定位与底层架构、安装部署与使用方式、适用场景与核心工作流、配置体系与磁盘落盘边界、本机 Linux 端（`ok v0.89.16`）实证核验，以及与本地优先知识库竞品（Obsidian、Logseq、思源笔记 SiYuan、SilverBullet）的横向对比六个维度展开系统性评估，明确其技术权衡与选型边界。
+
+## 背景与评估语境
+
+在 AI 编程代理（Claude Code、Codex、Cursor、OpenCode、Google Antigravity 等）深度参与研发与知识管理的背景下，传统知识工具面临两类结构性摩擦：云端富文本协作平台（如 Notion）将内容锁定在专有数据库中，难以与本地代码库和 Git 工作流原生融合；而本地 Markdown 工具（如 Obsidian）虽具备开放文件格式，但缺乏面向多写入者并发编辑的实时无冲突合并层，且与外部 AI 代理的深度协同往往依赖社区插件拼装与手写提示词文件（参见 [Show HN 发布说明](../external-sources/openknowledge-show-hn-launch.md) 与 [官方文档概览](../external-sources/openknowledge-docs-overview.md)）。
+
+OpenKnowledge 由 Inkeep 团队以 `GPL-3.0-or-later` 开源许可证发布于 GitHub（仓库地址 `https://github.com/inkeep/open-knowledge`），官方将其定位为“面向人类与 AI 代理的本地优先 Markdown 集成开发环境（Notion 结合 VS Code）”，致力于在不引入外部数据库锁定的前提下，同时提供真所见即所得（WYSIWYG）编辑体验、基于 CRDT 的人机实时并发协同，以及开箱即用的 MCP 与跨代理技能体系（参见 [GitHub 官方 README](../external-sources/inkeep-open-knowledge-readme.md)）。
+
+## 核心发现
+
+### 一、产品定位与三层核心架构
+
+根据 [核心概念文档](../external-sources/openknowledge-core-concepts.md) 与 [官方文档概览](../external-sources/openknowledge-docs-overview.md)，OpenKnowledge 采用严密解耦的“三层同源”架构，所有层级直接读写同一目录树下的普通 `.md` / `.mdx` 文件：
+
+```mermaid
+flowchart TD
+    H["人类作者 (桌面端 Electron / 本地 Web UI)"] -->|"TipTap / ProseMirror 与 CodeMirror 源码切换"| Y["双向无损转换与 Yjs CRDT 协同引擎 (Hocuspocus Server)"]
+    A["AI 代理 (Claude / Codex / Cursor / OpenCode / Antigravity 等)"] -->|"19 个结构化 MCP 工具 + 跨宿主 Skills"| Y
+    E["外部编辑器 / Git 工作流 (VS Code / Vim / CLI)"] -->|"文件监听与自动冲突归并 (Shadow Git 审计)"| F["本地文件系统 (*.md / *.mdx + Git 版本控制)"]
+    Y -->|"字节级保真往返同步"| F
+```
+
+- **界面编辑层（WYSIWYG Editor）**：基于 `TipTap / ProseMirror`（富文本所见即所得）与 `CodeMirror`（源码模式）构建，原生渲染交互式 `html preview` 沙箱（支持主题 CSS 变量）、Mermaid 图表、KaTeX 数学公式、15 种可折叠 Callout、音视频与 PDF 内嵌及行内属性面板（参见 [Show HN 发布说明](../external-sources/openknowledge-show-hn-launch.md) 与 [Obsidian 迁移对照文档](../external-sources/openknowledge-migrate-obsidian.md)）。
+- **知识引擎与协同层（Knowledge Engine over MCP + CRDT）**：底层由 `@inkeep/open-knowledge-server`（基于 Hocuspocus / Yjs CRDT 与 Orama 检索引擎）驱动。针对 ProseMirror AST 默认不保留原始 Markdown 字节格式的技术难题，Inkeep 实现了**双向无损 `ProseMirror ↔ Markdown` 转换管线**与**双观察者（Dual-Observer）CRDT 状态同步机制**，使人类在 GUI 中输入与 AI 代理通过 MCP 写入同一文档时能够实时收敛且不破坏既有语法（参见 [Show HN 发布说明](../external-sources/openknowledge-show-hn-launch.md) 与 [MCP 与检索参考文档](../external-sources/openknowledge-mcp-and-search.md)）。
+- **文件系统存储层（File System as Database）**：零外部数据库依赖，项目目录中的纯文本 `.md` / `.mdx` 即唯一事实源；同时在项目内维护独立的**影子 Git 仓库（Shadow Git Repo）**，按分支记录人类作者、具体 AI 代理、`file-system` 外部修改与上游同步的细粒度归因快照及逐段回滚能力（参见 [核心概念文档](../external-sources/openknowledge-core-concepts.md) 与 [功能与系统写入参考](../external-sources/openknowledge-features-and-plugins.md)）。
+
+从上游 `pnpm + Turborepo` 单体仓库结构来看，项目要求 `Node.js >= 24.2.0`，核心拆分为 7 个子包：`packages/app`（前端编辑器界面）、`packages/server`（Hocuspocus CRDT、API 与 MCP 服务端）、`packages/core`（核心解析与配置模型）、`packages/cli`（`@inkeep/open-knowledge` 命令行）、`packages/desktop`（Electron 桌面壳，v0.89.15 已升级至 Electron 45.4.1）、`packages/native-config` 与 `packages/plugin`（参见 [GitHub 官方 README](../external-sources/inkeep-open-knowledge-readme.md) 与 [Show HN 发布说明](../external-sources/openknowledge-show-hn-launch.md)）。
+
+### 二、安装部署与使用方式
+
+OpenKnowledge 提供三种互补的运行形态，共享完全一致的编辑器内核与本地单端口服务架构（参见 [快速入门文档](../external-sources/openknowledge-docs-quickstart.md) 与 [CLI 与 Web 应用参考](../external-sources/openknowledge-cli-reference.md)）：
+
+| 运行形态 | 适用平台与前置依赖 | 核心启动与安装方式 | 典型交互入口 |
+| --- | --- | --- | --- |
+| **Desktop 桌面客户端** | macOS 13+（Apple Silicon）、Windows 10+（x64/Arm64）、Linux（`.deb` / `.rpm`，x64/Arm64）；依赖 `git` | 下载安装包安装，终端运行 `openknowledge` 或无参 `ok`（Stable）/ `ok-beta`（Beta） | 独立窗口、内置 Agents 面板、底部停靠终端（Docked TUI）与右键 **Open with AI** |
+| **CLI + 本地 Web 应用** | 任意具备 `Node.js >= 24` 与 `git` 的平台（含 Intel Mac、远程 Linux 服务器、WSL/SSH） | `npm install -g @inkeep/open-knowledge` 后执行 `ok init && ok start` | 单端口同时承载浏览器 UI、REST API、`/mcp` 与 WebSocket 协同（默认 30 分钟空闲自动关闭） |
+| **单文件零侵入预览** | 任意未执行 `ok init` 的散落 `.md` / `.mdx` 或普通代码仓文档 | 终端执行 `ok open /abs/path/file.md` 或代理调用 `preview_url({ file })` | 在操作系统临时目录启动一次性会话，绝不在原仓库写入 `.ok/` |
+
+在人机协同操作方式上，OpenKnowledge 支持四类工作流入口（参见 [快速入门文档](../external-sources/openknowledge-docs-quickstart.md)、[MCP 与检索参考文档](../external-sources/openknowledge-mcp-and-search.md) 与 [功能与系统写入参考](../external-sources/openknowledge-features-and-plugins.md)）：
+
+1. **应用内直接对话（In-App Agents / Ask AI）**：通过空白页 **Ask** 按钮、文档底部 **Ask AI** 输入框或右侧 Agents 面板直接与支持 ACP 的内置代理交互，当开启 `agents.browserTools: true` 时还可为内置 Claude Code 与 Codex 会话按需挂载隔离的 Playwright MCP 浏览器（参见 [配置参考文档](../external-sources/openknowledge-configuration.md)）。
+2. **桌面端内置停靠终端（Docked Terminal TUI）**：默认开启真实系统 Shell（注入环境变量 `OK_DESKTOP_TERMINAL=1`），支持一键在当前文档或目录上下文启动 `agy`（Google Antigravity CLI）、`claude`、`codex`、`opencode` 等终端代理；代理通过 `ok open <name>` 直接切换用户正在查看的桌面窗口，无需输出 `localhost` 链接（参见 [Antigravity 集成指南](../external-sources/openknowledge-antigravity-integration.md)）。
+3. **外部 AI IDE 侧边协同**：`ok init` 自动探测并注入 10 种主流宿主（Claude Code、Claude Desktop、Cursor、Codex、OpenCode、OpenClaw、Pi、Antigravity、LM Studio、Hermes）的 MCP 配置与技能目录；Cursor、Codex、Claude Desktop 等宿主可通过 `preview_url` 在内置浏览器面板中并排打开实时渲染视图（参见 [CLI 与 Web 应用参考](../external-sources/openknowledge-cli-reference.md)）。
+4. **批注驱动修改与无代码 GitHub 分享**：人类可在任意段落添加评论批注（Comments），代理通过 `exec` 读取未解决批注并定向修订；点击顶部 **Share** 按钮可生成 `https://openknowledge.ai/d/...` 深度链接（无远程仓库时引导一键创建 GitHub 仓库并推送），并在本地完成分支新鲜度校验（`current` / `stale` / `absent`）与接收端无损快进检出（参见 [功能与系统写入参考](../external-sources/openknowledge-features-and-plugins.md)）。
+
+### 三、核心应用场景与工作流程
+
+OpenKnowledge 在设计上区分了**引擎原语**与**上层工作流**：底层引擎不强制特定目录结构，但通过 `ok seed --pack <id>`（共内置 **8 套官方 Starter Packs**）将目录级元数据（`<folder>/.ok/frontmatter.yml`）、文档模板（`<folder>/.ok/templates/*.md`）与项目级 `SKILL.md` 组装为开箱即用的领域工作流（参见 [CLI 与 Web 应用参考](../external-sources/openknowledge-cli-reference.md) 与 [LLM Wiki 工作流文档](../external-sources/openknowledge-workflow-llm-wiki.md)）：
+
+| Starter Pack 标识 | 面向场景 | 核心目录与协同机制 |
+| --- | --- | --- |
+| `knowledge-base` | 溯源研究库与 Karpathy LLM Wiki | `external-sources/` → `research/` → `articles/` + `log.md`，强制闭环本地引用 |
+| `software-lifecycle` | 研发工程规范与架构决策（ADR） | 串联变更提案（Pitch）、架构决策记录（Decision）、实施计划与故障复盘（Postmortem） |
+| `codebase-wiki` | 私有代码库导览 Wiki | AI 读取仓库源码生成带架构图与真实源码文件双向链接的说明文档，随代码仓同行 |
+| `entity-vault` | 个人 CRM 与实体记忆库（兼容 GBrain） | 为人物、公司、会议建立独立实体页，由代理持续增量更新并保留人工修正 |
+| `writing-pipeline` | 内容创作与发布流水线 | 三阶段目录流转（灵感收集 → AI 协同草稿修订与版本留痕 → 定稿归档免打扰） |
+| `okf` | Google Open Knowledge Format v0.2 知识库 | 启用 OKF 可移植性校验规则、Agent 可读 Schema 与可选自动目录索引 |
+| `plain-notes` | 极简日常笔记与双链日记 | 单一笔记目录加每日日记（Daily Journal），通过自然链接生长关系图谱 |
+| `worldbuilding` | 小说与游戏世界观设定集 | 角色、地点、阵营与设定独立成页互链，代理自动补建新角色页并检测吃书矛盾 |
+
+此外，官方文档还给出了\*\*会议纪要归档（Ingest meetings）\*\*等组合工作流（用户使用外部录音转写工具产出文本，交由 OpenKnowledge 归档、链接与检索）。
+
+在最具代表性的 **`knowledge-base`（Karpathy 三层知识库扩展工作流）** 中，OpenKnowledge 对 Andrej Karpathy 于 2026 年 4 月提出的 LLM Wiki 模式做了关键工程化改进——**将单一 Wiki 层拆分为草稿研究层（`research/`）与权威定稿层（`articles/`）**，并在交接处设立强制人工确认门禁（STOP Gate），防止未定案的初步推演污染团队单一事实源（参见 [LLM Wiki 工作流文档](../external-sources/openknowledge-workflow-llm-wiki.md)）：
+
+```mermaid
+flowchart LR
+    S["外部 URL / PDF / 本地文件"] -->|"1. ingest 流程 (原文零篡改保存)"| E["external-sources/ (type: source, 不可变)"]
+    E -->|"2. research-with-sources (提纲门禁 + 逐句本地引用)"| R["research/ (status: draft, 阶段性分析)"]
+    R -->|"3. consolidate-notes (决策确认门禁 + supersedes 溯源链)"| C["articles/ (status: stable, 权威知识)"]
+    E -.->|"追加审计记录"| L["log.md (只读追加变更日志)"]
+    R -.->|"追加审计记录"| L
+    C -.->|"追加审计记录"| L
+```
+
+支撑上述工作流高效运转的另一核心机制是**无向量库代理循环检索（Agentic Search）**（参见 [MCP 与检索参考文档](../external-sources/openknowledge-mcp-and-search.md)）：
+
+- **每次读取即简报（Virtualized Briefing）**：代理禁止使用宿主原生 `Read` / `Grep` / `ls` 裸读 Markdown，而是调用 `exec("ls -A ...")`、`exec("cat ...")`、`exec("grep ...")` 与 `search`（标题权重 + 正文 BM25 + 时效性）。每次读取除返回文件内容外，自动附带 YAML Frontmatter、文件夹职责说明、可用模板、反向链接（Backlinks）、出站链接、未解决评论及影子仓库编辑历史。
+- **写入实时反馈（Writing Talks Back）**：每次 `write` / `edit` 在同一响应体中即时返回 `brokenLinks`（死链明细）、`mermaid-parse-error`、`lint-violation` 以及并发修改合并状态（`merged-first`、`both-kept`、`kept-live`），并在 `move` 重命名文档时自动重写全库引用链接，从根源避免传统知识库因长期无人维护而腐化。
+
+### 四、配置体系、插件机制与系统落盘边界
+
+OpenKnowledge 采用**三层作用域配置文件 + 六级覆盖优先级**的设计，所有配置文件均为可选 YAML，编辑器设置面板、`ok config validate` 与手写 YAML 实时双向同步（参见 [配置参考文档](../external-sources/openknowledge-configuration.md)）：
+
+- **覆盖优先级链（由高到低）**：`ok` CLI 命令行参数 → 环境变量（`OK_*` / `HOST` / `PORT`） → 项目本机配置（`./.ok/local/config.yml`，自动 gitignore） → 项目共享配置（`./.ok/config.yml`） → 用户全局配置（Stable 为 `~/.ok/global.yml`，Beta 为 `~/.ok-beta/global.yml`） → 内置默认值。数组类型采取整组替换而非拼接，越界写入更窄作用域文件的高层键会被安全忽略（参见 [配置参考文档](../external-sources/openknowledge-configuration.md)）。
+
+| 配置域与关键字段 | 所属作用域 | 默认值 | 核心作用与安全约束 |
+| --- | --- | --- | --- |
+| `content.dir` / `content.attachmentFolderPath` | `project` | `"."` / `"./{{filename}}.assets"` | 定义知识库扫描根目录与粘贴附件存储路径（可改为 `/` 对齐 Obsidian 习惯） |
+| `contentRules.markdownlint` / `frontmatter` / `okf` | `project` | `false`（按需开启） | 启用 53 条 `markdownlint` 规则、目录级 JSON Schema 属性校验与 OKF v0.2 检查 |
+| `validation.links` / `suppressLogLinkAdvisories` | `project` | `"warning"` / `true` | 控制内部死链告警级别，默认豁免只读追加日志 `log.md` 中的历史前向引用 |
+| `autoSync.default` / `autoSync.mode` | `project` / `project-local` | `null` | 控制 Git 自动同步模式：`off`（手动）、`follow`（仅定时拉取，默认 30s）、`full`（拉取并推送，默认 60s） |
+| `server.bind` / `server.allowExternal` / `externalUrl` | `project-local` / `project` | `["127.0.0.1"]` / `false` | 默认严格仅监听回环地址；暴露非回环网络必须显式开启本机互锁开关 `allowExternal`（不随 Git 传播） |
+| `search.semantic.enabled` / `baseUrl` / `model` | `project-local` | `false` / OpenAI `/v1` | 可选混合语义检索；支持直连本机免密钥 `Ollama` / `LM Studio` / `vLLM`，API 密钥存系统凭据库 |
+| `agents.autoApproveOkTools` / `browserTools` | `user` | `true` / `false` | 自动放行非破坏性 OK MCP 读写（删除/移动/分享仍需确认）；可选为内置会话注入 Playwright 浏览器 |
+| `appearance.*` / `slides.enabled` | `user` | 随系统 / `false` | 控制深浅色主题、双模式 `base16` 调色板、界面语言（含 `zh-Hans`）及桌面端 Slidev 演示窗口 |
+
+除主配置文件外，OpenKnowledge 还有四类关键配置与落盘机制（参见 [配置参考文档](../external-sources/openknowledge-configuration.md) 与 [功能与系统写入参考](../external-sources/openknowledge-features-and-plugins.md)）：
+
+1. **目录元数据与继承模板**：`<folder>/.ok/frontmatter.yml` 仅描述当前文件夹自身职责（供代理 `exec("ls")` 读取，**不会**向子文档级联注入属性）；`<folder>/.ok/templates/<name>.md` 定义新建文档的初始属性与正文骨架（仅允许 `{{date}}` 与 `{{user}}` 两个占位符，按“子目录就近覆盖父目录”向下生效）。
+2. **忽略规则（`.okignore`）**：采用标准 gitignore 语法并与项目 `.gitignore` 合并求值（支持 `!` 反向重纳入），实时控制编辑器侧栏、全文检索与 AI 代理可见范围，无需重启服务。
+3. **跨宿主无损注入与精确卸载**：`ok init` 采用保留格式与注释的外科手术式写入，按需更新 `~/.claude.json`、`~/.cursor/mcp.json`、`~/.codex/config.toml`、`~/.config/opencode/opencode.json`、`~/.gemini/config/mcp_config.json`、`~/.hermes/config.yaml` 等宿主的 `open-knowledge` 条目（Pi 通过 `.pi/extensions/open-knowledge.ts` 桥接）。执行 `ok deinit` 可完整移除单项目的 `.ok/`、影子仓库与编辑器 MCP 注册，百分百保留原始 Markdown 文档；多实例互斥通过 `~/.ok/local/server-authority.sqlite` 文件锁租约协调。
+4. **隐私与数据出境边界**：默认状态下**没有任何文档内容离开本机**；诊断日志与 OpenTelemetry 追踪仅落盘于 `~/.ok/logs/`，仅桌面端自动更新检查与首次启动分享链接探测会产生不含文档内容的元数据请求；语义检索向量化、GitHub 同步、错误报告上传及 `skills.sh` 安装计数均为显式可选操作。
+
+### 五、本机 Linux 端实证观察（Kubuntu 26.04 · `ok v0.89.16`）
+
+> [!NOTE]
+> 以下观察基于当前宿主环境（Kubuntu 26.04 LTS，`ok v0.89.16`）的实时只读命令与 `open-knowledge` MCP 工具返回结果整理，已与前文上游公开信源严格区分。
+
+1. **二进制安装与渠道状态**：本机安装的命令行版本为 `ok 0.89.16`（路径 `~/.ok/bin/ok` 与 `/opt/OpenKnowledge/`，许可证声明为 `GPL-3.0-or-later`，内含 `LGPL-3.0` 组件 `node-liblzma`）。在桌面端内置停靠终端启动代理时，环境自动注入 `OK_DESKTOP_TERMINAL=1`，使终端内的 `agy` 会话可直接感知自身处于桌面端宿主内。
+2. **多代理技能跨宿主投射**：通过 `skills` MCP 工具实测，项目级 `knowledge-base`、`research-with-sources`、`consolidate-notes` 三个技能以 `.claude/skills/` 为源目录（`role: "source"`），并以 `mode: "copy"` 自动同步投射至 `.codex/skills/` 与 `.opencode/skills/`；用户全局技能（`~/.agents/skills/`、`~/.gemini/skills/` 等）则以 `mode: "link"` 或 `copy` 统一纳管。同时，Antigravity IDE 与 `agy` CLI 共享全局 `~/.gemini/config/mcp_config.json`，通过每次工具调用传入 `cwd` 定位当前知识库（参见 [Antigravity 集成指南](../external-sources/openknowledge-antigravity-integration.md)）。
+3. **本仓库有效运行配置与 `.okignore` 联动验证**：`config` 工具实测显示当前仓库启用了 `contentRules.markdownlint.enabled: true`、`validation.links: "warning"`、`appearance.language: "zh-Hans"`、`agents.autoApproveOkTools: true`，且 `search.semantic.enabled: false`（纯本地词法与图谱检索，零外部向量请求）。在本次写入过程中，当 `.okignore` 曾将 `external-sources/` 列入排除项时，`write` 工具立即在响应中精准返回 12 条 `(excluded)` 出站死链告警；将该目录移出 `.okignore` 后索引实时恢复，印证了其写入即校验机制在大规模存量 Obsidian 仓库（逾 3,500 篇文档分区管理）中的实用价值。
+
+### 六、本地优先知识库竞品横向对比
+
+围绕本地优先个人与团队知识库赛道，以下基于各项目官方一手文档对 **OpenKnowledge**、**Obsidian**、**Logseq**、**思源笔记（SiYuan）** 与 **SilverBullet** 进行多维实证对比（参见 [Obsidian 官方概览](../external-sources/obsidian-official-overview.md)、[Obsidian 迁移对照文档](../external-sources/openknowledge-migrate-obsidian.md)、[Logseq 官方 README](../external-sources/logseq-github-readme.md)、[思源笔记官方 README](../external-sources/siyuan-github-readme.md) 与 [SilverBullet 官方 README](../external-sources/silverbullet-github-readme.md)）：
+
+#### 1. 许可证、架构底座、存储格式与同步机制对比
+
+| 工具名称 | 开源协议与技术栈 | 底层落盘格式与数据库 | 实时协同与多端同步方案 |
+| --- | --- | --- | --- |
+| **OpenKnowledge** | `GPL-3.0-or-later`；Electron + React + TipTap + Node + Yjs | 纯 `.md` / `.mdx` 文件 + 影子 Git 仓库（零数据库依赖） | 本地 Yjs CRDT 人机实时共编 + 免费无代码 Git / GitHub 自动同步与隧道远程共享 |
+| **Obsidian** | 闭源专有软件（个人与商用免费）；Electron + CodeMirror 6 | 纯 `.md` 文件 + `.canvas` / `.base`（零数据库依赖） | 官方端到端加密 `Obsidian Sync`（`` `$4` ``–`` `$8 USD` ``/月，支持共享库与 Headless Sync）或第三方同步工具 |
+| **Logseq** | `AGPL-3.0`；ClojureScript + DataScript + Electron | 传统版为大纲式 `.md` / `.org`；2.x DB 测试版转向 SQLite 数据库图谱 | 传统版依赖文件同步或 Git；DB 版内置 Alpha 阶段 `RTC`（实时协同同步） |
+| **思源笔记（SiYuan）** | `AGPL-3.0`；Go 内核（`lute`）+ TypeScript + Electron / Docker | 工作空间内存储 `.sy` JSON AST 文件（标准 `.md` 需导出）；内置 SQL 索引 | **官方明确禁止第三方同步盘**（易致数据损坏）；依赖付费会员云端加密同步、S3/WebDAV 或 Docker 自托管 |
+| **SilverBullet** | `MIT`；Rust 服务端二进制 + TypeScript / CodeMirror 6 / Preact 前端 | 纯 `.md` 文件目录（浏览器端与服务端索引） | 自托管 Web 服务（原生支持单人与多人浏览器在线协同编辑）+ Git 版本控制 |
+
+#### 2. 编辑交互体验、AI 代理集成与适用边界对比
+
+| 工具名称 | 核心编辑交互范式 | AI 代理、MCP 与 CLI 集成深度 | 核心优势与短板边界 |
+| --- | --- | --- | --- |
+| **OpenKnowledge** | 文档级真 WYSIWYG（类 Notion）+ 源码双模 + `html preview` 动态组件 | **原生内置 19 工具 MCP 服务端**、跨 10 宿主 Skills 投射、独立无头 `ok` CLI 与内置终端 | 人机共编归因、链接自愈与团队 Git 协作最强；但无移动端 App，不支持块级引用与第三方插件市场 |
+| **Obsidian** | Live Preview（光标所在行展开源码）+ 源码/阅读模式 | 官方 `obsidian` CLI **强依赖桌面 GUI 进程运行**；MCP 与 AI 协同需安装社区插件（如 `mcp-obsidian`、`Claudian`） | 数千款社区插件（Dataview 等）、Canvas 白板、Bases 数据库视图与移动端生态最成熟；闭源且无原生人机 CRDT |
+| **Logseq** | 强制块级无序列表大纲（Outliner）+ 双链与闪卡 | 提供 Node 版 CLI 与插件 API；MCP 需借助第三方桥接，DB 版迁移期格式存在变动 | 每日日记流、块级引用、Datalog 查询与间隔重复闪卡体验突出；长文排版与通用 Markdown 兼容性较弱 |
+| **思源笔记（SiYuan）** | 块级所见即所得（支持百万字大文档分块加载与块缩放） | 内置免服务端 `siyuan` 内核 CLI（支持 SQL 检索与块读写，不支持加密笔记本）与 OpenAI API 问答 | 细粒度块引用、双链、SQL 嵌入、Docker/移动端（含鸿蒙）全覆盖；但 `.sy` JSON 格式使外部 AI 编程代理无法直接读写源文件 |
+| **SilverBullet** | 基于 CodeMirror 6 的即时渲染 Markdown + `(Space) Lua` 可编程页面 | 提供 Rust `sb` CLI 与 HTTP API；以页面内嵌 Space Lua 脚本自动化为主，无内置多宿主 MCP 投射层 | 单一 Rust 二进制极简自托管与可编程 Wiki 自由度极高；无独立原生桌面离线壳，面向极客自建场景 |
+
+#### 3. 关键竞品差异深度剖析
+
+- **与 Obsidian 的共存及取舍**：两者均将本地纯 `.md` 文件夹作为唯一事实源，且 OpenKnowledge 专门将自身状态隔离在 `.ok/` 下并忽略 `.obsidian/`，保留 `[[WikiLinks]]`、YAML Frontmatter、`` ==高亮== ``、`` %%注释%% ``、Callout 与数学公式字节级无损往返，因此**可在同一本地仓库上无损双开共用**（参见 [Obsidian 迁移对照文档](../external-sources/openknowledge-migrate-obsidian.md)）。核心差异在于：Obsidian 拥有无可替代的插件生态、Canvas/Bases 视图、文档内嵌（`![[Note]]` 内容展开）与 `^block-id` 块引用，但其官方 CLI 要求桌面端保持运行；OpenKnowledge 则补齐了 Obsidian 缺失的**多代理 MCP 强约束读写、Yjs 实时防覆盖合并、影子 Git 代理级归因回滚以及零成本 GitHub 团队共享**（参见 [Obsidian 官方概览](../external-sources/obsidian-official-overview.md) 与 [Show HN 发布说明](../external-sources/openknowledge-show-hn-launch.md)）。
+- **与思源笔记（SiYuan）及 Logseq 的底层路线分野**：思源笔记通过 `.sy` JSON AST 落盘实现了极致的块级引用与 SQL 查询，Logseq 2.x 亦转向 SQLite DB 图谱以支撑块级实时协同，但二者均牺牲了“磁盘上直接就是标准纯文本 `.md`”的透明性——思源官方甚至明确警告第三方文件同步盘会导致数据损坏（参见 [思源笔记官方 README](../external-sources/siyuan-github-readme.md) 与 [Logseq 官方 README](../external-sources/logseq-github-readme.md)）。相比之下，OpenKnowledge 坚持**文档级 Markdown + 双观察者 CRDT**，让 `git diff`、代码审查与外部编程代理始终操作可读的纯文本文件。
+- **与 SilverBullet 的自托管对比**：SilverBullet 凭借单一 Rust 二进制与 Space Lua 在极客自托管可编程 Wiki 领域极为轻量（参见 [SilverBullet 官方 README](../external-sources/silverbullet-github-readme.md)），而 OpenKnowledge 的重心并非页面内脚本编程，而是充当主流 AI 编程代理（Claude Code、Codex、Cursor、Antigravity 等）的统一知识底座与可视化审阅台。
+
+## 方案权衡
+
+| 评估维度 | 采用 OpenKnowledge 的核心收益 | 伴随的工程代价与局限 |
+| --- | --- | --- |
+| **人机并发与一致性** | Yjs CRDT + 影子 Git 彻底解决“人类在编辑器改一半被 AI 代理覆写丢失”的痛点，逐次编辑可按代理归因与回滚 | 代理必须遵守 STOP 规则走 MCP 工具而非原生 `Read`/`Edit`，对未加载项目技能的宿主需额外提示约束 |
+| **检索与索引维护** | 基于实时文件、文件夹元数据与反向链接图谱的 Agentic Search 无需维护外部向量数据库，无分块漂移 | 超大单仓（如数千篇历史冷归档混杂）可能触发 1,000 文件扫描上限或审计超时，需配合 `.okignore` 分区裁剪 |
+| **编辑器形态与扩展性** | 开箱即用类 Notion 真 WYSIWYG、`html preview` 交互图表、JSON Schema 属性校验与 `markdownlint` | 不支持第三方任意 JS 插件市场（仅内置 5 款受控插件），不支持笔记正文转引（Transclusion）与块级 ID 引用 |
+| **跨设备与团队共享** | 基于 Git / GitHub 的免费自动同步与深链分享，数据完全自主可控 | 暂无原生 iOS / Android 移动端应用；远程 Web/MCP 暴露暂不内置多用户账号鉴权，需前置 Tailscale 或反向代理认证 |
+
+## 开放问题与已知边界
+
+基于当前公开文档与 `v0.89.16` 实证，以下问题仍处于快速演进或待观察状态：
+
+1. **多用户服务端原生权限模型缺失**：根据 [功能与系统写入参考](../external-sources/openknowledge-features-and-plugins.md)，远程控制模式（`ok start --external-url`）目前没有内置多用户登录与细粒度 RBAC 权限，任何可访问服务端 URL 的客户端均拥有等同所有者的完整读写权限，生产团队暴露公网必须自行在边缘层部署零信任隧道或鉴权网关。
+2. **非西班牙语界面的机器翻译校对状态**：[配置参考文档](../external-sources/openknowledge-configuration.md) 明确指出，除英语与经人工审校的西班牙语（`es`）外，包括简体中文（`zh-Hans`）在内的其余界面语言目录目前均为机器翻译生成，个别专业术语仍待母语社区校对完善。
+3. **打包桌面端的外链预览限制与插件生态演进**：当前桌面客户端因 `file://` 渲染器防代理解析门禁限制，暂不支持外部网页与 GitHub PR/Issue 悬停预览卡片（仅浏览器模式 `ok start` 生效）；同时社区高度关注的自定义插件扩展机制（参见 [Show HN 发布说明](../external-sources/openknowledge-show-hn-launch.md)）与移动端路线图尚未公布正式时间表。
+
+## 阶段性建议
+
+基于初步调研证据（`status: draft`），给出如下阶段性选型与落地建议：
+
+1. **高度推荐采用的场景**：日常重度使用 Claude Code、Codex、Cursor、OpenCode 或 Google Antigravity（`agy`）的开发者与技术团队，用于构建**可溯源专题研究库（LLM Wiki）**、**随代码仓演进的工程规范/ADR/故障复盘（Software Lifecycle）以及私有代码库导览（Codebase Wiki）**。
+2. **存量 Obsidian 用户的最佳渐进式实践**：无需迁移或放弃 Obsidian——可直接在现有 Vault 根目录初始化 OpenKnowledge，将高频人机共编目录（如 `research/`、`articles/`、`10_AI_Engineering/`）纳入索引，同时利用 `.okignore` 屏蔽海量静态冷归档、二进制大文件及 `.canvas` / `.base` 专有文件：人类与插件重度浏览继续按需使用 Obsidian，而多代理结构化调研、CRDT 并发撰写、死链审计与 GitHub 协作交由 OpenKnowledge 承担（参见 [同库 AI 工程目录](../10_AI_Engineering/Google_Antigravity_完整用户手册.md)）。
+3. **不建议强行替代的场景**：以手机端随时速记、间隔重复背诵闪卡（Anki/Riff）或强依赖块级双链大纲与复杂 Dataview 动态聚合表为核心诉求的纯个人笔记场景，继续使用 Obsidian、Logseq 或思源笔记更为契合。
+
+## 延伸阅读与溯源索引
+
+### 本次归档的 OpenKnowledge 官方一手信源
+
+- [inkeep/open-knowledge — GitHub README](../external-sources/inkeep-open-knowledge-readme.md)
+- [Overview · OpenKnowledge Docs](../external-sources/openknowledge-docs-overview.md)
+- [Quickstart · OpenKnowledge Docs](../external-sources/openknowledge-docs-quickstart.md)
+- [Core Concepts · OpenKnowledge Docs](../external-sources/openknowledge-core-concepts.md)
+- [CLI and Web App · OpenKnowledge Docs](../external-sources/openknowledge-cli-reference.md)
+- [Configuration · OpenKnowledge Docs](../external-sources/openknowledge-configuration.md)
+- [MCP and Agentic Search · OpenKnowledge Docs](../external-sources/openknowledge-mcp-and-search.md)
+- [LLM Wiki Workflow · OpenKnowledge Docs](../external-sources/openknowledge-workflow-llm-wiki.md)
+- [From Obsidian · OpenKnowledge Docs](../external-sources/openknowledge-migrate-obsidian.md)
+- [Antigravity Integration · OpenKnowledge Docs](../external-sources/openknowledge-antigravity-integration.md)
+- [Features, Plugins, Remote Control, and System Footprint · OpenKnowledge Docs](../external-sources/openknowledge-features-and-plugins.md)
+- [Show HN: OpenKnowledge – open source AI-first alternative to Obsidian/Notion](../external-sources/openknowledge-show-hn-launch.md)
+
+### 本次归档的本地优先知识库竞品一手信源
+
+- [Obsidian — Official Overview, Sync, and CLI](../external-sources/obsidian-official-overview.md)
+- [logseq/logseq — GitHub README](../external-sources/logseq-github-readme.md)
+- [siyuan-note/siyuan — GitHub README](../external-sources/siyuan-github-readme.md)
+- [silverbulletmd/silverbullet — GitHub README](../external-sources/silverbullet-github-readme.md)
+
+### 知识库内部关联文档
+
+- [AI Agent 工作台、OpenCode 2.x 与 Google Antigravity ACP 生态全景对比](../10_AI_Engineering/AI_Agent_工作台与ACP生态全景对比.md)
+- [Google Antigravity 深度用户手册](../10_AI_Engineering/Google_Antigravity_完整用户手册.md)
+- [Agent 记忆架构、防重复犯错闭环与 RX 9060 XT 本地 RAG 演进蓝图](../10_AI_Engineering/Agent_记忆架构与本地RAG演进蓝图.md)
+- [10_AI_Engineering 分区索引](../10_AI_Engineering/_INDEX.md)

@@ -1,0 +1,39 @@
+author: Inkeep
+caption: LLM Wiki Workflow · OpenKnowledge Docs
+created: 20261125144528000
+modified: 20261125144528000
+source-url: https://openknowledge.ai/docs/workflows/karpathy-llm-wiki
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text open-knowledge
+title: openknowledge-workflow-llm-wiki
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/openknowledge-workflow-llm-wiki.md
+vault-zone: 80_Inbox_Sources
+
+Point an AI at a folder of your own notes and let it keep them organized, linked, and easy to search. Built on the Knowledge base starter pack and Andrej Karpathy's April 2026 LLM-curated wiki pattern.
+
+## How OpenKnowledge Implements and Extends Karpathy's LLM Wiki
+
+Each file is a live CRDT (Yjs) document, so humans and agents edit the same document and it converges. OpenKnowledge ships the **Knowledge base** starter pack (`ok seed --pack knowledge-base`) as a direct implementation of Karpathy's pattern, with one structural extension: **the wiki layer is split** into `research/` (provisional work stored as `status: draft`) and `articles/` (canonical knowledge stored as `status: stable`), with `consolidate` as the explicit promotion ritual.
+
+| Karpathy Element | OpenKnowledge Implementation |
+| --- | --- |
+| Raw sources (verbatim, immutable) | `external-sources/` + `clip` template + platform `ingest` procedure |
+| The wiki (single LLM-owned layer) | Split into `research/` (`status: draft`, sources cited) + `articles/` (`status: stable`, `supersedes:` chain) |
+| `log.md` (append-only record) | `log.md` at project root |
+| `index.md` (static content catalog) | Dynamic via `exec("ls")` + file sidebar with frontmatter and backlink enrichment |
+| `CLAUDE.md` / `AGENTS.md` (centralized schema) | Distributed per-folder `<folder>/.ok/frontmatter.yml` + `<folder>/.ok/templates/` |
+| LLM agent | Claude Code, Cursor, Codex, OpenCode, OpenClaw, Antigravity, Pi, Hermes |
+
+## Seeding and Member Skills
+
+`ok seed --pack knowledge-base` scaffolds `external-sources/`, `research/`, `articles/`, three templates (`clip`, `research-log`, `article`), `log.md`, and installs three project skills (`knowledge-base`, `research-with-sources`, `consolidate-notes`) into detected agent skill directories.
+
+## Promotion Rhythm and Cadence
+
+| Trigger | Procedure / Tool | Outcome |
+| --- | --- | --- |
+| External URL, PDF, or file arrives | `ingest` | Verbatim preservation in `external-sources/` with `type: source` |
+| Synthesizing 2+ sources into analysis | `research` (`/research-with-sources`) | Provisional article in `research/` with `status: draft` and `sources:` |
+| Team decision finalized | `consolidate` (`/consolidate-notes`) | Canonical article in `articles/` with `status: stable` and `supersedes:` |
+| Plain note / runbook / scratchpad | `write` | Direct markdown authoring without three-layer ceremony |
+| Monthly graph hygiene | `links` / `audit` | Detect stale claims, `orphans`, and `dead` links |

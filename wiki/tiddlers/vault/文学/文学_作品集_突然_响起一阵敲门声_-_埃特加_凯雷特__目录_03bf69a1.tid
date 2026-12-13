@@ -1,0 +1,63 @@
+author: 埃特加·凯雷特
+caption: 《突然，响起一阵敲门声》目录（埃特加·凯雷特）
+created: 20261213031415000
+domain: literature
+modified: 20261213031415000
+source-url: 电子书拆章
+tags: obsidian-vault 冷区归档 文学 作品集 文学/书目合集 文学/圈层/外国文学
+title: 文学/作品集/突然，响起一阵敲门声 - 埃特加·凯雷特/_目录
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作品集/突然，响起一阵敲门声 - 埃特加·凯雷特/_目录.md
+vault-zone: 文学
+
+# 《突然，响起一阵敲门声》· 埃特加·凯雷特
+
+返回：[[文学总索引|文学/_INDEX]] ｜ [[作者档案：埃特加·凯雷特|埃特加·凯雷特]] ｜ [书目与合集库](../../书目与合集库.base)
+
+- **作者**：[[埃特加·凯雷特]]（以色列 · 外国文学）
+- **体裁分类**：短篇小说集（外国经典与现当代）
+- **收录规模**：`3` 篇/章，约 `10,360` 字（不含维基参考条目）
+- **阅读进度**：`在读`
+
+## 篇目与章节目录
+
+| 序号 | 篇目 / 章节 | 体裁 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `01` | [[突然，响起一阵敲门声|01 突然，响起一阵敲门声]] | 短篇小说 | `2,705` |
+| `02` | [[谎言之境|02 谎言之境]] | 短篇小说 | `5,201` |
+| `03` | [[“干酪基督”|03 “干酪基督”]] | 短篇小说 | `2,454` |
+
+## 动态阅读视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学/作品集/突然，响起一阵敲门声 - 埃特加·凯雷特")'
+    - 'type == "work"'
+properties:
+  note.chapter_no:
+    displayName: "序号"
+  note.title:
+    displayName: "篇目"
+  note.genre:
+    displayName: "体裁"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "章节进度表"
+    sort:
+      - property: chapter_no
+        direction: ASC
+    order:
+      - chapter_no
+      - file.name
+      - genre
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

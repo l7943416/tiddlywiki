@@ -1,0 +1,89 @@
+caption: 知识库治理宪章与编译规范（Vault Schema & Governance）
+created: 20261207072717000
+domain: meta-governance
+evidence-grade: A
+kind: schema
+modified: 20261207072717000
+review-after: 2027-05-25
+status: active
+tags: obsidian-vault 热区主档 00_Index
+title: _VAULT_SCHEMA
+type: text/markdown
+valid-as-of: 2026-12-05
+vault-path: 00_Index/_VAULT_SCHEMA.md
+vault-zone: 00_Index
+
+# 知识库治理宪章与编译规范（Vault Schema & Governance）
+
+本宪章定义了 `~/Documents/syncthing/obsidian-vault`（唯一权威领域知识库）与 `deja-vu`、`Open Second Brain`（`OSB`）、`OpenKnowledge`、`~/.agents/skills/` 之间的职责边界、入库准入门控、合并淘汰纪律与渲染规范。所有读写本库的人类与 AI Agent 均须严格遵循。
+
+---
+
+## 一、双库与四路分流职责边界
+
+严禁将原始对话日志或未经验证的草稿直接塞入常青领域页；每次会话产出按以下四路严格分流：
+
+| 知识资产形态 | 唯一权威归宿 | 严禁越界行为 |
+| :--- | :--- | :--- |
+| **1. 原始会话、报错原文与命令回放** | `deja-vu` (`~/.cache/deja/index.db`) | 严禁把聊天流水账或排查试错对话原样贴入 Wiki |
+| **2. 偏好铁律、ADR 决策、死路与待定项** | `Open Second Brain` (`~/.local/share/open-second-brain/vault/Brain/`) | 不在 `OSB` 内存放万字领域长报告，通过 `obsidian-kb` 只读源跨库召回 |
+| **3. 可复用跨会话操作 SOP 与脚本** | 统一技能库 (`~/.agents/skills/<slug>/SKILL.md`) | 覆写已有 `SKILL.md` 必须经人类确认或跑赢双轮基准评测 |
+| **4. 经核验的领域事实、架构横评与主档** | 本库热分区 (`00_Index` – `40_Life_Analytics`) | 严禁在 `~/Documents/`、`~/OpenWork Chat/` 或单项目目录另存孤立分叉副本 |
+
+---
+
+## 二、R-E-D-S 入库准入四道门控
+
+任何内容进入 `10_AI_Engineering` – `40_Life_Analytics` 常青分区前，必须**同时通过**四项校验：
+
+1. **R — Reusability（跨会话复用度）**：未来 30–365 天内有明确重查、对比或执行价值；一次性闲聊、未采纳废案与临时中转文本一律不入库。
+2. **E — Evidence Grade（证据等级 ≥ B）**：
+   - **A 级（直接合并入主档）**：已验证的上游源码、官方一手文档/协议、可复现的本机实盘探针/日志、同行评审论文或全量数据集统计；
+   - **B 级（标注边界后入库）**：多源交叉印证的社区实测或带明确样本边界的调研；
+   - **C/D 级（严禁写入事实正文）**：尚未实机验证的配方/参数记入 `OSB` `brain_decision(open)` 或页末「待核实问题」；已证伪幻觉（如将 `OpenHuman` 误作 `ModelStudio`）直接拦截或记入 `OSB` `brain_dead_ends`。
+3. **D — Half-Life（知识半衰期 ≥ 14 天）**：当日股价、瞬时天气、单次进程 PID 等短命状态不入库。
+4. **S — Sanitization（隐私与凭据脱敏）**：严禁写入明文 API Key、PAT、Cookie 密文、解锁口令或个人敏感身份信息（如出生八字明细）。
+
+---
+
+## 三、目录拓扑与冷热物理隔离
+
+| 分区目录与温度 | OpenKnowledge / OSB 范围 | 核心存储内容 |
+| :--- | :--- | :--- |
+| `00_Index/` · 热核心 | 纳入 / 纳入 | 宪章 `_VAULT_SCHEMA`、总目录 `_MASTER_INDEX`、变更账本 `_CHANGELOG` |
+| `10_AI_Engineering/` · 热核心 | 纳入 / 纳入 | LLM 原理、Agent 工作台、ACP 生态、Skills 架构、记忆与本地 RAG |
+| `20_Linux_System/` · 热核心 | 纳入 / 纳入 | Ubuntu 26.04 实盘基线、桌面环境与发行版工程横评、系统排障圣经 |
+| `30_Gaming_Lab/` · 热核心 | 纳入 / 纳入 | 《觅长生》《群星 4.6》《鬼谷八荒》、Switch 1/2 模拟器与硬件矩阵 |
+| `40_Life_Analytics/` · 热核心 | 纳入 / 纳入 | 马来西亚 TNB RP4 分时电价精算、博彩博弈论与人口地理计量实证 |
+| `80_Inbox_Sources/` · 温缓冲 | 纳入 / 排除 | 待蒸馏的外部剪藏与综述（蒸馏合并进 `10–40` 后归档） |
+| `90_Cold_Archive/` · 冷墓碑 | `.okignore` / 排除 | `superseded/`（已淘汰旧版草稿）与 `inbox_unsorted/`（未分类残片） |
+| `文学/` `reddit/` `历史/` `食谱/` `笔记/` · 冷区 | `.okignore` / 排除 | 原位保留防 Syncthing 全量重传，严禁混入默认技术检索 |
+
+---
+
+## 四、Search-Before-Create 合并覆写与墓碑淘汰铁律
+
+1. **严禁新建同主题分裂文件**：写入前必须先检索 `_MASTER_INDEX.md` 与对应分区 `_INDEX.md`。只要库内已有同主题主档，**必须无损合并更新原主档**，严禁生成 `*_v2.md`、`*_补充版.md`、`*_扩展版.md`。
+2. **旧版淘汰墓碑化（Tombstone）**：当架构或版本迁移导致旧文档整体过时（如从 `Bazzite + Snapper` 迁至 `Ubuntu 26.04 + Timeshift`），严禁将旧稿留在热分区造成语义检索精神分裂，也严禁直接物理删除——必须将其移入 `90_Cold_Archive/superseded/`，并在 YAML 头部标记 `status: "superseded"` 与 `superseded_by: "[[新主档名]]"`。
+3. **标准 YAML Frontmatter 模板**：
+
+```yaml
+---
+title: "文档完整标题"
+domain: "ai-engineering | linux-system | gaming-lab | life-analytics"
+kind: "runbook | guide | comparison | empirical-study | architecture"
+status: "active"
+evidence_grade: "A | B"
+valid_as_of: "YYYY-MM-DD"
+review_after: "YYYY-MM-DD"
+deja_sessions: ["<8位会话ID前缀>"]
+related: ["[[关联文档A]]", "[[关联文档B]]"]
+---
+```
+
+4. **多端渲染与链接防护铁律（Obsidian / GitHub / OpenKnowledge / Goose 兼容）**：
+   - 正文内部链接一律使用标准相对路径 Markdown 链接（如 `[标题](./同目录.md)`、`[标题](../分区/文档.md)`），空格以 `%20` 转义；图片嵌入使用标准 Markdown `![说明](./相对路径.png)`；YAML Frontmatter 的 `related` 字段保留 `[[Wikilink]]` 以维持 Obsidian 图谱与反向链接；
+   - 正文与表格严禁出现任何裸 HTML 标签或注释（如 `br`、`div`、`span`）；
+   - 所有 Markdown 表格严格控制在 **`≤ 4` 列**，单行精炼单元格，首尾带 `|`，严禁出现反斜杠转义竖线；
+   - 严禁在散文中使用单美元符内联公式，一律使用原生 Unicode 符号（`→`、`≤`、`≥`、`≈`、`×`、`−`、`²`）或独立成段的双美元符公式块；
+   - 每次新增、合并或淘汰页面后，必须同步更新对应分区 `_INDEX.md`、`00_Index/_MASTER_INDEX.md` 与 `00_Index/_CHANGELOG.md`。

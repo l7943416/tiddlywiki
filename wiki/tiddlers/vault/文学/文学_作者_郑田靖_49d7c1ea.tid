@@ -1,0 +1,72 @@
+caption: 作者档案：郑田靖
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 郑田靖
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/郑田靖.md
+vault-zone: 文学
+
+# 郑田靖
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `7` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `7` 篇），主署名正文约 `3,806` 字
+- **副刊活跃年份**：`2019–2025`
+- **专栏 / 特辑**：`3·8妇女节特辑` · `杨牧特辑` · `特辑·国家的机会与我们的命运` · `立体的马华文学`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-10-10` | [[陌生的耳朵里发芽|立体的马华文学口口有声诗刊第三期郑田靖梁馨元陌生的耳朵里发芽]] | 立体的马华文学 | `2,473` |
+| `2022-12-09` | [[国家的机会 & 我们的命运 I：诗作|特辑国家的机会_我们的命运_I_诗作]]（合辑/合著） | 特辑·国家的机会与我们的命运 | `1,474` |
+| `2022-06-28` | [[身 ‧ 声 ‧ 森＊|郑田靖身_声_森]] | 星洲日报·文艺春秋 | `267` |
+| `2022-06-24` | [[马华第一本有声诗刊《口口》小辑——通过声音感受诗|马华第一本有声诗刊口口小辑通过声音感受诗]]（合辑/合著） | 立体的马华文学 | `2,247` |
+| `2022-03-04` | [[梁婆婆情趣用品店|38妇女节特辑郑田靖梁婆婆情趣用品店]] | 3·8妇女节特辑 | `697` |
+| `2020-03-27` | [[葭灰——泽淖里的葭苇流浪，以诗悼诗|杨牧特辑郑田靖葭灰泽淖里的葭苇流浪以诗悼诗]] | 杨牧特辑 | `202` |
+| `2019-10-18` | [[疑问：注定你要失望的几个|郑田靖疑问注定你要失望的几个]] | 星洲日报·文艺春秋 | `167` |

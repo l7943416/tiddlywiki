@@ -1,0 +1,326 @@
+created: 20261125002534000
+modified: 20261125002534000
+source-url: AI Agent开发与应用：基于大模型的智能体构建
+tags: obsidian-vault 冷区归档 book ai-agent recommendation-system collaborative-filtering content-based hybrid-recommendation
+title: ch10-recommendation-system
+type: text/markdown
+vault-path: book/ai-agent/part3-advanced-apps/ch10-recommendation-system.md
+vault-zone: book
+
+# 个性化推送：智能推荐系统
+
+## 核心概念
+
+个性化推荐系统通过捕捉用户行为、分析历史数据和理解用户偏好,实现精准推送与个性化内容推荐。
+
+**核心能力**:
+
+- 用户行为数据采集与分析
+- 协同过滤算法
+- 基于内容的推荐
+- 混合推荐策略
+- 实时推荐更新
+
+---
+
+## 用户行为数据采集
+
+### 数据类型
+
+| 数据类型 | 示例 | 用途 |
+| --------- | ------ | ------ |
+| **显性数据** | 点击、点赞、评论、购买 | 直接反映用户偏好 |
+| **隐性数据** | 浏览轨迹、停留时间、滚动深度 | 间接推断用户兴趣 |
+
+### 采集工具
+
+- **Google Analytics**: 网站用户行为分析
+- **Mixpanel**: 事件跟踪和漏斗分析
+- **Apache Kafka**: 分布式流处理平台
+- **Apache Flink**: 实时计算框架
+- **FAISS**: 高效向量检索
+
+---
+
+## 协同过滤算法
+
+### 1. 基于用户的协同过滤
+
+**核心思想**: 相似用户的行为具有可预测性
+
+```python
+from surprise import Dataset, Reader, KNNBasic
+from surprise.model_selection import train_test_split
+import pandas as pd
+
+# 准备数据
+data_dict = {
+    'user_id': [1, 1, 2, 2, 3, 3],
+    'item_id': [101, 102, 101, 103, 102, 103],
+    'rating': [5, 3, 4, 2, 5, 4]
+}
+df = pd.DataFrame(data_dict)
+
+# 加载数据
+reader = Reader(rating_scale=(1, 5))
+data = Dataset.load_from_df(df[['user_id', 'item_id', 'rating']], reader)
+
+# 训练模型
+trainset, testset = train_test_split(data, test_size=0.2)
+algo = KNNBasic(sim_options={'user_based': True})
+algo.fit(trainset)
+
+# 预测
+predictions = algo.test(testset)
+print(predictions)
+```
+
+---
+
+### 2. 基于物品的协同过滤
+
+**核心思想**: 相似物品会吸引相同的用户
+
+```python
+# 使用物品相似度
+algo = KNNBasic(sim_options={'user_based': False})
+algo.fit(trainset)
+```
+
+---
+
+### 3. 矩阵分解技术(SVD)
+
+**解决数据稀疏问题**
+
+```python
+from surprise import SVD
+
+# SVD模型
+svd = SVD(n_factors=50, n_epochs=20, lr_all=0.005, reg_all=0.02)
+svd.fit(trainset)
+
+# 预测
+prediction = svd.predict(uid=1, iid=104)
+print(f"Predicted rating: {prediction.est}")
+```
+
+> [!SUCCESS] 矩阵分解的价值
+> 将用户-物品交互矩阵分解为用户特征矩阵和物品特征矩阵,降低维度,通过特征矩阵的内积预测用户对物品的兴趣。
+
+---
+
+## 基于内容的推荐
+
+### TF-IDF向量化
+
+```python
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+import pandas as pd
+
+# 物品数据
+items_data = {
+    'item_id': [101, 102, 103],
+    'description': [
+        'Python programming machine learning',
+        'Data science and analytics',
+        'Python web development Django'
+    ]
+}
+df_items = pd.DataFrame(items_data)
+
+# TF-IDF向量化
+vectorizer = TfidfVectorizer()
+item_vectors = vectorizer.fit_transform(df_items['description'])
+
+# 计算相似度
+similarity_matrix = cosine_similarity(item_vectors)
+similarity_df = pd.DataFrame(
+    similarity_matrix,
+    index=df_items['item_id'],
+    columns=df_items['item_id']
+)
+
+print("物品相似度矩阵:")
+print(similarity_df)
+```
+
+---
+
+### 推荐逻辑
+
+```python
+def recommend_similar_items(item_id, top_n=3):
+    """
+    推荐相似物品
+    """
+    similar_items = similarity_df[item_id].sort_values(ascending=False)[1:top_n+1]
+    return similar_items
+
+# 推荐
+recommendations = recommend_similar_items(101, top_n=2)
+print(f"与物品101相似的物品: {recommendations}")
+```
+
+---
+
+## 混合推荐系统
+
+### OpenAI API集成
+
+```python
+import openai
+import os
+
+openai.api_key = os.getenv("OPENAI_API_KEY")
+
+def gpt_recommendation(user_query):
+    """
+    使用GPT生成自然语言推荐
+    """
+    prompt = f"根据用户查询推荐相关产品: {user_query}"
+
+    response = openai.Completion.create(
+        model="text-davinci-003",
+        prompt=prompt,
+        max_tokens=150
+    )
+
+    return response.choices[0].text.strip()
+
+# 测试
+query = "我喜欢Python编程和机器学习"
+gpt_result = gpt_recommendation(query)
+print(f"GPT推荐: {gpt_result}")
+```
+
+---
+
+### 混合推荐逻辑
+
+```python
+class HybridRecommender:
+    """
+    混合推荐系统
+    """
+
+    def __init__(self, cf_weight=0.4, content_weight=0.3, gpt_weight=0.3):
+        self.cf_weight = cf_weight
+        self.content_weight = content_weight
+        self.gpt_weight = gpt_weight
+
+    def hybrid_recommend(self, user_id, user_query):
+        """
+        混合推荐
+        """
+        # 1. 协同过滤推荐
+        cf_recommendations = self.collaborative_filtering(user_id)
+
+        # 2. 基于内容推荐
+        content_recommendations = self.content_based(user_id)
+
+        # 3. GPT推荐
+        gpt_recommendations = gpt_recommendation(user_query)
+
+        # 加权融合
+        final_recommendations = self.weighted_merge(
+            cf_recommendations,
+            content_recommendations,
+            gpt_recommendations
+        )
+
+        return final_recommendations
+
+    def collaborative_filtering(self, user_id):
+        # 协同过滤逻辑
+        return ['item_101', 'item_102']
+
+    def content_based(self, user_id):
+        # 基于内容逻辑
+        return ['item_103', 'item_104']
+
+    def weighted_merge(self, cf_recs, content_recs, gpt_recs):
+        """
+        加权合并推荐结果
+        """
+        # 简化版合并逻辑
+        all_recs = set(cf_recs + content_recs)
+        return list(all_recs)[:5]
+
+# 使用
+recommender = HybridRecommender()
+results = recommender.hybrid_recommend(user_id=1, user_query="Python学习资源")
+print(f"混合推荐结果: {results}")
+```
+
+---
+
+## 性能优化
+
+### 1. 增量学习
+
+```python
+def incremental_update(model, new_data):
+    """
+    增量更新模型
+    """
+    model.fit(new_data)
+    return model
+```
+
+### 2. Redis缓存
+
+```python
+import redis
+import json
+
+r = redis.Redis(host='localhost', port=6379, db=0)
+
+def cache_recommendations(user_id, recommendations):
+    """
+    缓存推荐结果
+    """
+    key = f"user:{user_id}:recs"
+    r.setex(key, 3600, json.dumps(recommendations))  # 缓存1小时
+
+def get_cached_recommendations(user_id):
+    """
+    获取缓存的推荐
+    """
+    key = f"user:{user_id}:recs"
+    cached = r.get(key)
+    return json.loads(cached) if cached else None
+```
+
+---
+
+## 相关知识点
+
+- [[ch04-llamaindex-basics]] - 向量索引与检索
+- [[ch08-email-assistant]] - 异步任务处理
+- [[ch12-customer-service]] - 个性化服务
+
+---
+
+## 本章思考题
+
+1. **Surprise库使用**: 在协同过滤推荐算法中,如何通过Surprise库实现基于用户的推荐？请描述如何加载数据集、构建模型,并使用fit()和predict()函数进行训练与预测。
+
+2. **ALS优化**: 在基于矩阵分解的推荐算法中,如何通过ALS(交替最小二乘法)优化用户-物品矩阵？请详细描述ALS的数学过程,包括正则化的实现方式。
+
+3. **大规模数据处理**: 如何使用Pandas和Dask库处理大规模推荐数据集？请描述如何加载大型CSV文件,并在内存不足时进行分块(Chunk)处理。
+
+4. **加权混合策略**: 在混合推荐系统中,如何实现基于加权平均的混合推荐策略？请给出具体公式,描述如何使用NumPy实现不同推荐模型输出的加权组合。
+
+5. **Redis实时推荐**: 如何使用Redis数据库存储和管理用户的推荐列表？请描述Redis的set和get函数的具体用法,并解释Redis为何适合实时推荐场景。
+
+6. **TF-IDF与余弦相似度**: 在基于内容的推荐系统中,如何使用TF-IDF向量化内容,并通过余弦相似度计算推荐得分？
+
+7. **动态权重调整**: 动态权重调整策略如何提升混合推荐系统的效果？请描述一个基于用户反馈的动态权重调整方案。
+
+8. **Spark分布式训练**: 在大数据场景下,如何使用Apache Spark进行分布式推荐模型的训练？请描述MLlib中的ALS模型的API调用方式。
+
+9. **时间加权推荐**: 如何在推荐系统中实现基于时间的动态推荐？请描述如何利用timestamp信息构建时间加权评分函数。
+
+10. **冷启动问题**: 如何在冷启动问题下通过混合推荐缓解用户或物品稀疏的问题？请描述如何组合基于用户、基于物品和基于内容的推荐结果。

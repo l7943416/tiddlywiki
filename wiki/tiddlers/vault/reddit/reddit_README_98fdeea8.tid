@@ -1,0 +1,62 @@
+created: 20260319041037000
+modified: 20260319041037000
+tags: obsidian-vault 冷区归档 reddit
+title: reddit/README
+type: text/markdown
+vault-path: reddit/README.md
+vault-zone: reddit
+
+# Reddit Digest Desktop
+
+Electron desktop app for monitoring Reddit topics, translating Reddit content into Chinese with Gemini, generating short summaries, caching media offline, and searching archived posts locally.
+
+## Features
+
+- Feed-reader style homepage with Chinese titles and summaries
+- Topic management for both `subreddit` and keyword tracking
+- Detail pages rendered as `main post + comment tree`
+- Offline caching for post snapshots and images
+- Local full-text search across titles, summaries, and post bodies
+- Gemini-based translation and summaries
+- Configurable AI base URL, summary model, and translation model
+- AI model discovery and validation from the Settings page
+- Switchable Reddit source modes for `public-json` and `oauth`
+- Linux packaging with `AppImage`
+
+## Stack
+
+- `Electron`
+- `React + Vite + TypeScript`
+- `node:sqlite` with FTS5
+- `electron-builder` for AppImage output
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+npm run dist:linux
+```
+
+## Runtime Data
+
+The app stores its database, cache, and snapshots under Electron's `userData` directory. The cache path is configurable from the Settings page.
+
+## Settings
+
+- `AI provider`: currently `Gemini`
+- `AI API key`: used for both Chinese translation and summaries
+- `AI base URL`: defaults to `https://generativelanguage.googleapis.com/v1beta`
+- `Summary model`: used for list summaries
+- `Translation model`: used for title/body translation
+- `Reddit source mode`: `public-json` for compatibility or `oauth` for a more stable API path
+- `Reddit client id / secret`: required in `oauth` mode
+- `Reddit user agent`: used on Reddit requests to reduce anonymous-block issues
+
+If no AI key is configured, the app still runs, but translations fall back to original text and summaries fall back to a simple local truncation strategy.

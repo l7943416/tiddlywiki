@@ -1,0 +1,104 @@
+caption: 思维链（Chain-of-Thought, COT)
+created: 20261125002612000
+modified: 20261125002612000
+source-url: https://mp.weixin.qq.com/s?src=11&timestamp=1732199988&ver=5642&signature=G6ZOOfdcBVhpaUK*VFPjk4bsKRAvnUJzfgqCFPVfBXoADCk7rGWKTbuyDFDPIRIP0wDEOkhcmZJ0P0OTDTlA59QtQzus3VgrQXSaFdIda2jGGn4msbSwzbLiZx1cFpHn&new=1
+tags: obsidian-vault 温区参考 Clippings clippings
+title: 思维链（Chain-of-Thought, COT)
+type: text/markdown
+vault-path: Clippings/思维链（Chain-of-Thought, COT).md
+vault-zone: Clippings
+
+原创 #数科纵横 胡宇 数科纵横
+
+![[Clippings/_resources/思维链（Chain-of-Thought, COT)/0048a6d90e99fde722253e4ab0ee32b3_MD5.unknown]]
+
+数科纵横
+
+:)数科纵横终于等待您了！聚焦数字产业通用人工智能AGI，跟进业界最新的AI创新理论与实战，通过数科纵横视角诠释AGI技术与行业，共同学习探索，构建通用人工智能及开源技术与各行业的融合务实！
+
+54篇原创内容
+
+*2024年10月23日 05:49*
+
+人是如何解决问题的？在这里我给定一个标准流程以供参考引出后续
+
+![[Clippings/_resources/思维链（Chain-of-Thought, COT)/ad15dd22e7c7651ae79638923ce7a8a3_MD5.webp]]
+
+是什么：  
+对prompt进行改造的技术。  
+改造prompt，引导出模型的推理能力，促使模型在答复时，进行逻辑推理，从而提高答复的准确性。  
+好处：  
+• 提高大模型的逻辑推理能力  
+• 让大模型的输出结果更具可解释性  
+使用场景：  
+算术推理、常识推理、符号推理；  
+自然语言推理、问题回答。
+
+具体的实现方式：  
+CoT的实现很简单，就改下prompt就行了。  
+1） 少样本思维链 few-Shot-Cot：在prompt中提供带有逻辑推理过程的样本示例（即，样本示例多了中间的推理步骤）  
+示例：
+
+![[Clippings/_resources/思维链（Chain-of-Thought, COT)/9410a34ae98a213b23ff4835454c60b6_MD5.webp]]
+
+2） 零样本思维链 Zero-shot CoT：在prompt末尾增加特定语句，例如“Let'sthink step by step”（让我们一步一步思考）。  
+示例：  
+prompt:  
+v—个杂耍演员可以玩杂耍16个球。一半的球是高尔夫球，其中一半的高尔夫球是蓝色的。蓝色高尔夫球有多少个？让我们一步步思考。  
+\*在来尾增加了“让我们一步步思考”这一句话（对应的英文版是：Let's think step by  
+step)  
+模型输出：  
+v 一共有16个球。一半的球是高尔夫球，这意味着有8个高尔夫球。一半的高尔夫球是蓝色的，这意味着有4个蓝色高尔夫球。
+
+\*一个技巧  
+在具体实战中，可以使用两个prompt依次先后执行触发推理和答案提取：  
+• 触发推理：一个prompt使用思维链改造（例如，加入 "Let's think step by step" 提示），让模型生成带推理的答复（rationale + answer）；  
+• 答案提取：另一个prompt让模型从前述生成的带推理的答复中，提取答案，从而可以直接展示答案。例如，prompt将提示、前述生成的带推理的答复和提示词'答案是"（"Therefore, the answeris"）连接起来。它告诉语言模型给我们答案。  
+prompt with CoT （输入）LLM（输出）  
+rationale + answer （构造） prompt （输入）  
+LLM（输出） answer
+
+![[Clippings/_resources/思维链（Chain-of-Thought, COT)/220046adfd32fb6d5a31ab2e08e59b17_MD5.webp]]
+
+扩展：  
+1） Self-consistency：对同一问题独立多次使用思维链，然后选择最一致的答案作为最终答案。  
+2） Least to Most prompting（从最少到最多的提示）：将问题分解为多个子问题，然后对子问题使用思维链解决。每个子问题都通过前面子问题的答案来促进。  
+3） CoT + Finetuning：加入 CoT 的数据来做  
+finetune  
+4） Fine-tune-CoT：用大参数的模型生成 CoT 数据，然后用这些CoT数据微调小参数的模型5） 多模态CoT（Multi-modal CoT）：将文本和视觉整合到一个两阶段框架中。第一步涉及基于多模态信息的基本原理生成。第二阶段是答案推理（使用第一步生成的信息原理来推断问题的正确答案）。  
+6） 自动CoT （Auto-CoT）：自动创建带有问题和推理链的样例的方法。它使用大型语言模型为prompt的每个样例生成推理链，并还加入提示词“让我们一步一步思考"。  
+特点：  
+• 鲁棒性（Robustness）：CoT不依赖于特定的语言风格、样例数或语言模型。  
+• 灵敏度（Sensitivity）：提示应该清晰、简洁、易于模型理解。避免使用模型可能不熟悉的行话或技术术语。提示应与模型试图解决的特定任务相匹配。当提示示例问题类型和任务问题类型不匹配时，few-shot CoT 的性能会恶化。  
+• 连贯性（Coherence）：CoT 使用的基本原理的步骤要按正确顺序排列。  
+局限：  
+• 思维链必须在模型规模足够大时才能涌现  
+• 思维链的应用领域是有限的  
+•思维链只是在一些有限的领域，比如数学问题，五个常识推理基准 （CommonsenseQA，  
+StrategyQA, Date Understanding fI Sports  
+Understanding 以及 SayCan）上显现出作用，其他类型的任务，像是机器翻译，性能提升效果还有待评估。  
+• 即使有思维链提示，大语言模型解决的数学问题依然有限
+
+高级阶段：
+
+Chain-of-Thought-Self-Consistency (CoT-  
+SC）思维链自洽  
+\*思维链自洽即构建多个思维链，评估每个思维链，并最终选择最有效和最连贯的思维链。  
+思维链框架的后续发展是 CoT-Self-Consistency。此方法在响应查询时启动多个并发推理路径，并在最终确定答案之前应用加权机制。这种方法类似于传统机器学习中观察到的集成技术，但应用于大型语言模型中的思维序列。
+
+注意：  
+CoT 是一种涌现能力，只对足够大的模型（例如，通常包含10B 或更多的参数）有积极影响，但对小模型没有影响。此外，由于 CoT 通过中间推理步骤增强了标准提示，因此它主要有效地改进了需要逐步推理的任务，如算术推理、常识推理和符号推理。然而，对于不依赖于复杂推理的其他任务，性能改进小甚至是负面的（可能显示出比标准提示更差的性能）。
+
+相关论文：  
+• 开山作：  
+"Chain-of-Thought Prompting Elicits Reasoning in  
+Large Language Models》-Jason Wei 魏杰森-2022年1月  
+• 其他：  
+«Large Language Models are Zero-Shot  
+Reasoners»  
+«Self-Consistency Improves Chain of Thought  
+Reasoning in Language Models»  
+«Least-to-Most Prompting Enables Complex  
+Reasoning in Large Language Models»  
+«Large Language Models Are Reasoning  
+Teachers»

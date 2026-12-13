@@ -1,0 +1,68 @@
+caption: 作者档案：契诃夫
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/外国文学
+title: 契诃夫
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/契诃夫.md
+vault-zone: 文学
+
+# 契诃夫
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：外国文学 · 俄国（别名/原名：安东·契诃夫、契訶夫、Anton Chekhov）
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `41` 篇（单行本 `1` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `120,826` 字
+
+## 作家简介
+
+安东·巴甫洛维奇·契诃夫（Anton Chekhov，1860–1904），俄国短篇小说大师与剧作家，以克制冷静的日常白描深刻影响现代短篇小说传统。本库收录《契诃夫短篇小说选（下）》（共 41 篇）。
+
+## 收录单行本与作品集
+
+| 书目名称 | 体裁 | 篇/章数 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| [[《契诃夫短篇小说选（下）》|文学/作品集/契诃夫短篇小说选（下） - 契诃夫/_目录]] | 短篇小说集 | `41` | `120,826` |
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

@@ -1,0 +1,173 @@
+caption: 知识库演进与蒸馏变更日志（Vault Changelog）
+created: 20261213031450000
+domain: meta-governance
+evidence-grade: A
+kind: changelog
+modified: 20261213031450000
+status: active
+tags: obsidian-vault 热区主档 00_Index
+title: _CHANGELOG
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 00_Index/_CHANGELOG.md
+vault-zone: 00_Index
+
+# 知识库演进与蒸馏变更日志（Vault Changelog）
+
+本账本按时间倒序记录每次对常青分区的创建、无损合并与淘汰归档操作，附带 `deja` 会话溯源编号，确保每一条知识资产可审计、可回溯。
+
+---
+
+## 2026-12-13 · 文学冷区知识库重构、全库作者谱系归档与 Obsidian Bases 多维数据库搭建 `(deja:1a76bcec)`
+
+- **目录重组与无损清洗**：将 `文学/` 根目录与杂乱抓取目录重组为 `作品集/`（`22` 部中外单行本与短篇集，按章序编号并生成各书 `_目录.md`）、`短篇小说/`（`13` 篇）、`散文/`（`1` 篇）、`文学评论/`（`1` 篇）与 `阅读笔记/`（无损迁移 `2` 份已填写细读备要及 `1` 份复用模板，清除 `1` 份正文完全重复的 `(dup)` 副本与 `8` 份全空重复模板）；`sinchew_文艺春秋/` 全部 `1,954` 篇原位保留文件名以兼容既有引用。
+- **元数据标准化与作者谱系整理**：为全库 `2,347` 篇作品与 `22` 份书目目录统一注入标准化 `YAML Frontmatter`；修复 `sinchew_文艺春秋` 原有 `69` 篇「未知作者」与 `24` 篇专栏括号截断错标，合并已核实简繁及笔名变体（`5` 组未核实省姓署名按零猜测原则分列互链），建成 `文学/作者/` 全部 `473` 份独立作家档案页（均内置 Obsidian inline Base 动态作品视图）与 `文学/作者/_INDEX.md`。
+- **四大原生 Obsidian Bases 数据库与索引同步**：新建 `文学/文学作品库.base`、`文学/书目与合集库.base`、`文学/作者数据库.base` 与 `文学/文艺春秋数据库.base`（适配本机 Obsidian `1.15.1` 原生 table/cards/kanban 多维视图），重建 `文学/_INDEX.md` 与 `文学/sinchew_文艺春秋/_INDEX*.md`（`9` 份），同步更新根目录 [[_INDEX.md|Obsidian全库总目录]] 与 [[_MASTER_INDEX]]，保持 `.okignore` / `Brain/_brain.yaml` 冷热隔离不变。
+
+---
+
+## 2026-12-08 · 新增 OpenKnowledge 源码级全功能完全使用手册 `(deja:718956fd)`
+
+- **新建 A 级工具链手册主档**：[[OpenKnowledge_完整用户手册]] — 基于 `inkeep/open-knowledge` 官方一手文档与源码逐文件核验（对齐本机 `ok v0.89.21`），系统沉淀 12 章完整操作与架构参考，涵盖服务端双观察者 CRDT 与 `map-driven-splice` 局部拼接、三方磁盘协调器与 Shadow Git 归因、Visual/Source 完整快捷键与 17 个组件及 `html preview` 沙箱、批注/在场栏/时间线冲突保护、文件夹模板/三层内容规则（`markdownlint`/Frontmatter Schema/OKF）与 5 大内置插件、9 套官方工作流、Skills Studio 符号链接与锁文件、Orama + 本地 Ollama 混合 RAG（`c8000-o400-m80` 与 RRF 融合）、全部 19 个 MCP 工具契约、`agy` 停靠终端与 `.ok/local/acp-agents.json` 接入及 7 级权限树、Remote Control 双重安全联锁与容器部署、全量配置 Schema/磁盘布局/22 个 CLI 与 12 项排障。
+- **建立双向互链与全库索引同步**：与 [[OpenKnowledge_架构原理与本地优先知识库横评]] 及 [[AI_Agent_工作台与ACP生态全景对比]] 建立双向正文与 `related` 互链，同步更新 `10_AI_Engineering/_INDEX.md`、[[_MASTER_INDEX]] 与根目录 [[_INDEX.md|Obsidian全库总目录]]（`10_AI_Engineering` 活跃主档增至 `17` 篇），并通过 `scripts/lint_vault.py --strict` 验收及 `qmd-kb` 语义索引刷新。
+
+---
+
+## 2026-12-07 · 零 Token 知识库基线体检、退役词漂移清理与《群星》v4.6.1 虚拟龙主档规范化入库 `(deja:bb93b5ee, deja:79694e80)`
+
+- **落盘零 Token 只读体检脚本**：新增 `scripts/lint_vault.py`（纯标准库，受 `.gitignore` 与 `.okignore` 隔离，支持 `--json` 与 `--strict` 门禁），覆盖断链、目录覆盖与排除目录页后的真孤儿页、退役宿主词漂移、YAML Frontmatter 与多端渲染四维体检。
+- **清理 `5` 处退役宿主词现时漂移**：将 `2026-12-02` 迁至 `Ubuntu 26.04.1 LTS (GNOME 50.1)` 后遗留的 `Kubuntu 26.04` / `KDE Plasma 6.6` 现行描述统一校准：
+  - [[Linux_Proton与Switch模拟器实机配置]]（实盘环境基线）；
+  - [[RimWorld_本机实盘与Mod排障基线]]（单一事实源声明、Wayland 小节标题及图形底座）；
+  - [[觅长生_正式版全攻略与全丹方图鉴]]（第九节 Linux Proton 11 标题）；同步刷新 [[_VAULT_SCHEMA]] 墓碑示例。
+- **规范化收口《群星》v4.6.1 虚拟龙主档**：将裸放于热区、文件名截断且缺 Frontmatter 的原始草稿规范重命名并补齐 A 级 Frontmatter（溯源 `deja:79694e80`、`deja:45d92605`）为 [[群星_4.6.1寻宝猎人游牧巨企生物虚拟龙构筑主档]]，与 [[群星_4.6意志之力与游牧毒圣构筑主档]] 建立双向正文与 `related` 互链（一并消除两篇《群星》真孤儿），并同步更新 `30_Gaming_Lab/_INDEX.md`、[[_MASTER_INDEX]] 与根目录 [[_INDEX.md|Obsidian全库总目录]]。
+
+---
+
+## 2026-12-07 · 新增马来西亚合法博彩百万奖金精算与投注策略主档 `(deja:3ef3e4cc)`
+
+- **新建 A 级精算指南主档**：[[马来西亚_合法博彩百万奖金精算与投注策略指南]] — 对齐 `2026-12-07`（`12-06` 开彩后、`12-09` 开彩前）三家持牌 NFO（`Magnum 4D`、`Da Ma Cai`、`Sports Toto`）全 `20` 款在售玩法的一手官网规则、PDF 指南、实时奖池接口与生产算奖服务器探针，完整沉淀：
+  - **全玩法统一精算体系**：以单次百万命中率 `P(≥1M)`、毛资金成本 `C_1M` 与期望净损耗 `L_1M` 横评固定赔率与浮动奖池路径，揭示 `Super 1+3D IB24` 向上取整溢价（`ALL 68.40%`、`STA/CON 67.20%`）、`Sports Toto 4D Fireball` 生产实测独立叠加精确 `RTP = 60.00%` 及 `dmcGO` `+0.50%+` 返水；
+  - **`Magnum mGold` 数学勘误与实盘共享模型**：通过 `471` 期前导零历史实证锁定 `000000–999999` 空间，证成 `mGold` 对 `4D Jackpot Gold` 恒定 `+0.4025%` 固定 RTP 支配优势，给出 `JG2` 边际杠杆 `+4.50%/RM 100k` 精确 `+EV` 公式（`RM 30.18M / RM 28.20M`），并以 `2026` 年 `5` 期并发中奖实盘锁定 `S_eff = 20 × W_JGold + W_mGold` 共享规则；
+  - **四大份额杠杆系统对照与拥挤陷阱实证**：精确核验 `Magnum MSP`、`Da Ma Cai HSSB`（含 `LP` 不含 `HSSB6` 细节）、`Sports Toto i-System`（含 `5` 仙进位溢价）与 `Lotto EZ-Bet`（`EZ-9–15`），推导抗 `1` 名全额赢家公式 `n ≤ floor(J1 / 1,000,000)`，结合 `2015–2025` 历史倾泻与 `RM 1.2173` 亿 `6/58` 拥挤实盘证伪 `RM 30M` 倾泻无脑买 `MSP10–12` 误区；
+  - **年度/五年现实检视与双链同步**：基于 `156` 常规期与 `164` 全年期（含财政部 `8` 次特别开彩）测算各策略累计胜率与预期年净亏损；与 [[马来西亚_博彩选号博弈与中奖地理计量实证]] 建立双向关联，并同步更新 `40_Life_Analytics/_INDEX.md`、[[_MASTER_INDEX]] 与根目录 [[_INDEX.md|Obsidian全库总目录]]。
+
+---
+
+## 2026-12-07 · 新增 Linux 防范 Steam 创意工坊投毒纵深加固实盘手册 `(deja:4a6e1b33)`
+
+- **新建 A 级运维主档**：[[Linux_Steam创意工坊投毒加固方案]] — 结合本机 `Ubuntu 26.04.1 LTS` 只读安全探针与实机沙箱验证，完整落盘五层纵深加固方案：
+  - **宿主机基线收口**：启用 `UFW`、收紧 `~/.ssh` 与 `/media/l7943416/store` 权限、修复 Live-ISO 遗留 `/etc/sysctl.d/20-apparmor.conf`（恢复 `kernel.apparmor_restrict_unprivileged_userns = 1` 并配套 AppImage 白名单预检策略）；
+  - **存储与恢复防线**：`/media/l7943416/store` 改为 `noauto` 按需挂载，增设独立于 `Timeshift` 的原生 root 只读 Btrfs `@home` 每日快照服务与定时器；
+  - **零 `seccomp` 损耗运行时隔离**：实机验证两条防窃密隔离路线——路线 A（`Steam Linux Runtime 3.0 (sniper)` + `PRESSURE_VESSEL_SHARE_HOME=0`，实测隐藏真实 `$HOME` 与 `/media/l7943416/store`）与路线 B（单层纯 `/usr/bin/bwrap` 包装脚本 `steam-bwrap-guard`，实测 `PROC=4`、隐藏 `$HOME`/`store`/`D-Bus`、工坊只读、默认 `--unshare-net` 物理断网），并显式标注 `PRESSURE_VESSEL_SHARE_PID=0` 与外层 `bwrap` 嵌套 `sniper` 踩坑红线；
+  - **跨发行版补丁与应急 SOP**：附 `Fedora 45` / `Bazzite 45` / Flathub Flatpak Steam 必改暗坑、轻量离线静态巡检命令与 5 分钟止损流程；同步更新 `20_Linux_System/_INDEX.md`、[[_MASTER_INDEX]] 与根目录 [[_INDEX.md|Obsidian全库总目录]]。
+
+---
+
+## 2026-12-05 · GitHub 同步基线改造、相对 Markdown 链接迁移与跨 Agent 规范落地 `(deja:cd07eeeb)`
+
+- **Obsidian 链接设定与热区链接批量迁移**：更新 `.obsidian/app.json` 启用 `useMarkdownLinks: true` 与 `newLinkFormat: "relative"`（保留 `alwaysUpdateLinks: true`），并将热区（`00_Index` – `40_Life_Analytics`）与根目录 [[_INDEX.md|Obsidian全库总目录]] 共 `169` 条正文 Wikilink 与图片嵌入无损转换为标准相对路径 Markdown 链接（YAML Frontmatter `related` 字段保留 `[[Wikilink]]` 以维持 Obsidian 图谱与反向链接）；同步更新 [[知识库治理宪章|_VAULT_SCHEMA]] 渲染与链接规范。
+- **白名单 `.gitignore`、本地隔离目录 `.secrets/` 与 Syncthing `.stignore`**：重构根目录 `.gitignore` 为默认拒绝（`/*`）+ 白名单模式（仅放行热区主档、热区关联 `136 KB` Syncthing 参考图、全库各分区 `_INDEX.md`、`Brain/_brain.yaml`、`.obsidian/app.json` 与根目录规范/忽略策略，并与 `.okignore` 保持裸名+斜杠双行放行兼容），显式阻断 `.obsidian/plugins/`（防止 `copilot/data.json` 明文密钥泄漏）及 `> 50 MiB` 历史/书库二进制；建立 `0700` 本地隔离目录 `.secrets/`；在父目录 `../.stignore` 隔离 `.git/`（含 `960 MB` `.git/ok`）、`.secrets/`、`.obsidian/workspace*.json` 与本地运行态数据库。
+- **跨 Agent 仓库规范**：在根目录新建唯一事实源 [AGENTS.md](../AGENTS.md) 及 Syncthing 跨端兼容指针文件 [GEMINI.md](../GEMINI.md) 与 [CLAUDE.md](../CLAUDE.md)。
+
+---
+
+## 2026-12-05 · `Clippings/` 增量 32 篇（累计 119 篇）Agent 记忆与 LLM Wiki 专题蒸馏、2026-12 一手核验与账本同步 `(deja:e63e4cfa)`
+
+### 1. 热区 `10_AI_Engineering` 新建 1 篇 A 级常青主档与 1 篇核心蓝图无损更新
+- **新建 A 级主档**：[[AI_Agent_外部长期记忆引擎源码剖析与横评]] — 系统蒸馏 `2026-12-04..05` 新增的 30 篇 Agent 长期记忆、LLM Wiki 与检索范式剪藏（其中 20 篇入新主档、1 篇核心合入蓝图、2 篇同作者子集去重、2 篇早期快照标过时、5 篇软广/标题党/撞名排雷跳过），涵盖：
+  - **`Hindsight`（`hindsightai/hindsight v1.3.1` · `65,045★`）**：对照 `arXiv:2512.12818` 论文与源码实盘漂移、PG 24 列 Schema/HNSW `UNION ALL` 防退化/`interleave_fusion`/document 树五步级联删、Issue `#3509` 终局（`v0.10.3+` 支持 `PATCH state=invalidated` 软失效但拒做服务端单条硬删）、自研三小模型（`hs-decide-1-flash`/`hs-embed-1`/`hs-rerank-1`）、MIT 45 正则 `Memory Defense`、`pip` 依赖劫持与 OpenAPI 77 路径/99 操作实测审计，并正式纠偏「`world` = 英译版」误读、`env.list` 实配 `rrf` 矛盾及 Virginia Tech/华盛顿邮报共同作者口径。
+  - **`Hy-Memory 2.0`（`Tencent-Hunyuan/Hy-Memory 2.0.17` / `MemHub v1.0.8` · `Apache-2.0`）**：梳理 Chat `L0–L7`（DCPM `arXiv:2606.09483`）、Working/Coding 零 LLM Git Diff Chain、`Hy-Memory-30B-A3B`（`arXiv:2610.22196` OPD+chunk-GRPO 固定 20% 子采样 `55.49 vs 54.62` 拆解与 4 类静默训练失败）、本机 `RX 9060 XT 16GB` 显存判决（`Q4_K_M` 占 `18.24 GB` 超出单卡）、以及 `Agent Memory Atlas` (`2026-11-03`) 2/7 源码审计暴露的五项缺陷（删除纠错复活旧值、聊天写手未验 UUID、OpenClaw `userId` 可被模型覆写、MemHub 忽略 scope、缺少评测脚本）与企业多租户 20 例确定性验收门禁。
+  - **多框架横评与检索范式回归**：对齐 `OpenViking v0.3.22+`（`43,220★`、`crates/ragfs`、ReAct+Patch、狼人杀 `N=11` 与缺原始结果产物注记）、`MemSearch v0.4.27`（Markdown 正本 + 可重建 Milvus 影索引 + Git 惰性 Skill 候选）、`Honcho v3.8.0`（435MiB 人格画像双轨 + `wrangler .dev.vars` 排障）、`Mem0`（勘误 `arXiv:2504.19413` 原表与 OSS V3 简化）、`MemOS v2.0.36`、`Microsoft Mnemis`、`OpenAI Dreaming`（`2026-06-04`）、`Hermes Agent` 8-Provider 互斥选型及 `Grep/LSP/AST` vs `RAG` vs `SAG`（`arXiv:2606.15971`）动态 SQL 超边。
+- **无损更新既有主档**：[[Agent_记忆架构与本地RAG演进蓝图]] — 以 `2026-12-05` 一手实证更新 §2 拒绝外部记忆服务器替换 `deja + OSB` 的 ADR 对比表（纳入 `Hindsight v1.3.1 #3509`、`Hy-Memory 2.0.17` 2/7 缺陷与 16GB 显存判决、`MemSearch` 哲学印证、`Honcho` 轻量按需边界与互斥单写入插件铁律），并于 §4.1 增补代码区 `Grep/LSP/AST` vs 文档区 `qmd-kb` / `SAG` 边界及生产记忆防 Prompt Injection 与三层一致性底线。
+
+### 2. 冷区交叉索引、排雷标注与 118 篇全量哈希账本更新
+- **历史冷区交叉挂载**：将 `Clippings/历史上有哪些名字很野实际上史料价值很高的书籍？ - 上水执明 的回答.md` 原位只读挂载至 `历史/_INDEX.md` 第四节。
+- **全量账本与多级索引同步**：严格保持 `Clippings/` 全部 `119` 篇原始文件零改写；更新 `00_Index/_CLIPPINGS_LEDGER.json`（`87 → 119` 篇，含全量 `SHA-256`、分诊状态与纠错列表，并纳入同步捕获的第 119 篇 Karpathy LLM Wiki / OpenViking DAG / `Graphify` / 受控 Schema 实测长文）、`Clippings/_INDEX.md`（增设第七节 Agent 长期记忆引擎专题并明确标注返佣 AI 幻觉文、静态扫描标题党、强化学习 `Hindsight Relabeling` 撞名误入与零 `MemOS` 拼接贴）、`10_AI_Engineering/_INDEX.md`、[[_MASTER_INDEX]] 与根目录 `_INDEX.md`。
+
+---
+
+## 2026-12-03 · `Clippings/` 全部 87 篇剪藏 LLM Wiki 全量蒸馏、2026 一手事实纠偏与状态账本落地 `(deja:10a913c5, deja:81674fc2)`
+
+### 1. 热区 `10_AI_Engineering` 新建 2 篇 A 级常青主档与 5 篇既有主档无损合并
+- **新建 2 篇 A 级主档**：
+  - [[AI_Agent_工程设计模式与长周期Harness实践指南]] — 综合蒸馏 Anthropic 三大工程支柱（五种可组合工作流、ACI 工具契约工程与 `25,000 tokens` 截断指标、双阶段长周期 Harness）、`Claude Agent SDK` 四层产品矩阵与 `claude.ai` 消费者登录禁令、Claude Code 团队实战、`CLAUDE.md` `2.5k tokens` 克制线与 `/insights` 遥测管线，剖析 `Claude-Code-Multi-Agent` 写放大反模式。
+  - [[提示词工程与高阶推理框架体系指南]] — 去重合一 18 篇提示词与推理剪藏（覆盖 20+ 缩写框架、样例驱动渐进引导、先计划后执行审批流、CoT/SC/ToT/Step-Back/DoT 学术谱系与李继刚概念压缩流派），专设「`2024 → 2026` 八大范式纠错对照表」（含 Claude 4.6+ 废弃末尾 Assistant Prefill 转受限解码 Structured Outputs、原生推理模型禁用手写 CoT 等 `2026-12` 一手实证）。
+- **无损合并与纠偏 5 篇既有主档**：
+  - [[Claude_Skills_深度研究报告]] — 新增附录 H 并于文首标注勘误：对照 `agentskills.io` 与 Anthropic 官方博客，正式纠正旧稿中未证实的 `0.75` 向量阈值路由、`CLAUDE_SKILL_[NAME]_[KEY]`、`claude-code lint` 及附录 G.2 存疑文献，补入 Bash+文件系统第一性原理、四层抽象与「短期红利 vs 长期壁垒」战略研判。
+  - [[Agent_记忆架构与本地RAG演进蓝图]] — 更新本机已实盘上线的 `qmd-kb`（`Qwen3-Embedding-0.6B` + `Qwen3-Reranker-0.6B`），并入多模态 RAG 双路线与 `LongRAG`（`arXiv:2410.18050`）、`Agent-Reach` 编排执行分离与自愈路由范式（明确维持拒用 `Hindsight` ADR）、`NotebookLM → Gemini Notebook` (`2026-11` 企业 API) 基准及过滤低质营销软文注记。
+  - [[OpenKnowledge_架构原理与本地优先知识库横评]] — 扩充为六大本地优先知识库横评并入 `Anytype`（勘误其许可证为 `Any Source Available License 1.0` 非 OSI 开源，对比其专有加密对象库与纯 `.md` 代理协作边界），同步修正本机基线为 `Ubuntu 26.04` (`ok v0.89.18`) 及 `.okignore` `/*` 双行放行法则。
+  - [[AI_Agent_工作台与ACP生态全景对比]] — 刷新本机 `OpenCode` 实盘版本至 `v2.4.3`，补入 `Oh-My-OpenCode` 异构多代理分工与 `/ralph-loop` 范式，排雷 `1.x` 过期命令及 `google/antigravity-*` OAuth 反代封号配置。
+  - [[代码现状_2026年生产级AI模型评估]] — 增补第 9 节（Raschka & Lambert 2026-02 访谈精华）：三轴 Scaling Laws、三阶段训练与 RLVR 潜能解锁、Harness 决定论，并勘误原译文将 OpenAI 开源权重 **`gpt-oss-120b/20b`** 误作 `GPT-o1` 及混淆 `Mistral Large 2`（123B 稠密）与 **`Mistral Large 3`**（675B/41B MoE）。
+
+### 2. 冷区写作技法总纲、交叉映射与剪藏原位只读账本
+- **新建冷区写作主档**：于创作冷区新建 `笔记/严肃写作与短篇小说技法总纲.md`（提炼 15 篇严肃写作与文本细读剪藏，联动 `笔记/自创作/`、`笔记/深耕2021/` 及马华短篇完整原作 `Clippings/23 - Tuesday/消失的方式_上.md`），零污染技术热区检索。
+- **原位只读交叉映射与全量账本**：严守原始 `Clippings/` 正文零修改原则，在 `历史/_INDEX.md`（3 篇史学长文）与 `食谱/_INDEX.md`（番茄炖牛腩 + 香辛料调香分类）建立跨区导航；落盘机器可读状态账本 `00_Index/_CLIPPINGS_LEDGER.json`（按相对路径 + `SHA-256` 登记全部 `87` 篇分诊状态、目标 Wiki 与纠错注记），同步升级 `Clippings/_INDEX.md`、`10_AI_Engineering/_INDEX.md`、[[_MASTER_INDEX]] 与根目录 `_INDEX.md`。
+
+---
+
+## 2026-12-02 · 本机原地无损转换至 Ubuntu 26.04.1 (GNOME 50) 基线演进与运维技能同步 `(deja:83a52088, deja:1244c9af, deja:852bf800)`
+
+### 1. 本机权威运维主档演进与旧版 Kubuntu 基线墓碑化
+- **新建现行权威主档**：基于实机完成从 `Kubuntu 26.04.1 LTS (KDE Plasma 6.6 / SDDM / ksecretd)` 到 **`Ubuntu 26.04.1 LTS (GNOME 50.1 / Mutter 50.1 / GDM3 50.1 / gnome-keyring 50.0-1)`** 的原地无损转换验收，新建 [[Ubuntu_2604_本机实盘基线与排障总纲]]，无损继承四盘物理拓扑、`RX 9060 XT` S3 深度睡眠显存防 OOM 钩子（`10-amdgpu-vram-evict-guard` + `10-deep-only.conf`）、`Timeshift` Btrfs、`gh-apt` 本地源及 `~/.local/opt/{node,uv}` 基线，并完整沉淀 `GDM3` 密码登录联动 `pam_gnome_keyring.so` 自动解锁、`Fcitx5` Wayland 自然码双拼防冲突配置、`systemd-oomd.service/.socket` 双重禁用、`Mutter` `check-alive-timeout=60000`、核心系统 Snap + `Bazaar` Flatpak 五通道治理矩阵。
+- **旧基线墓碑归档与全库双链零断链对齐**：将原 `20_Linux_System/Kubuntu_2604_本机实盘基线与排障总纲.md` 标注 `status: "superseded"` 与 `superseded_by: "[[Ubuntu_2604_本机实盘基线与排障总纲]]"` 移入 `90_Cold_Archive/superseded/`，同步更新 [[_MASTER_INDEX]]、`20_Linux_System/_INDEX.md`、`90_Cold_Archive/_INDEX.md`、根目录 `_INDEX.md` 及热区关联文档 `related` 双链。
+- **跨 Harness 运维技能与记忆层同步**：将 `~/.agents/skills/kubuntu-2604-ops` 退役归档至 `skills_archived/`，新建 `ubuntu-2604-ops` 并同步 `~/.gemini/config/skills/`、`~/.codex/skills/`、`~/.claude/skills/` 一级软链；在 `Open Second Brain` 记录转换 ADR 决策并关闭已淘汰的 `open-brave-kwallet6-boot-unlock-strategy` 待定项。
+
+---
+
+## 2026-11-30 · 全库文档整理、多级索引全覆盖、热区合规修复与 `.okignore` 检索复通 `(deja:10a913c5)`
+
+### 1. 全库多级索引体系落成（覆盖 100% 活跃、温区、书库与冷区文档）
+
+- **统一全库总入口与热区总目录对齐**：新建根目录 `_INDEX.md`（Obsidian 全库 100% 资产双链总门户，排除于 `.okignore` 与 `Brain/_brain.yaml` 之外防污染技术检索），并在 [[_MASTER_INDEX]] 增补「第五节：全库扩展分区与冷归档地图」；同步更新 `10_AI_Engineering`、`20_Linux_System`、`30_Gaming_Lab`、`40_Life_Analytics` 四大热分区 `_INDEX.md` 核验日期与格式规范。
+- **温区、书库与冷区 11 套分区/子级索引补齐**：
+  - 升级 `80_Inbox_Sources/_INDEX.md` 并新建 `80_Inbox_Sources/external-sources/_INDEX.md`（16 篇官方原始文档快照）；
+  - 新建 `90_Cold_Archive/_INDEX.md`（全量登记 `superseded/` 14 份墓碑映射与 `inbox_unsorted/` 18 份历史碎片）；
+  - 新建 `Clippings/_INDEX.md`（按 6 大领域归类全部 `87` 篇剪藏并消除模糊标题歧义）；
+  - 新建 `book/_INDEX.md`（按 6 大主题归类 `27` 份 PDF、`2` 本 EPUB、`1` 份 DOCX 并关联 `book/ai-agent/_index`）；
+  - 新建 `Obsidian/_INDEX.md`（7 篇插件与 Git 指南）、`历史/_INDEX.md`（中世纪史全书与人物志）、`食谱/_INDEX.md`（41 道食谱统一入口）、`笔记/_INDEX.md`（自创作、深耕 2021 与彩云作品）；
+  - 新建 `文学/_INDEX.md`、`文学/sinchew_文艺春秋/_INDEX.md` 与 `2019–2026` 共 `8` 份年度子索引（全量覆盖 `1,954` 篇星洲日报《文艺春秋》及全部 `22` 部中外文学作品集与散篇）。
+
+### 2. 热区文档 Schema 补齐、双端渲染合规修复与 `.okignore` 致命漏洞修复
+
+- **修复 `.okignore` 导致 `OpenKnowledge` 失明缺陷**：经排查 `ok` 源码确认 `isDirExcluded(e)` 同时评估 `ignores(e) || ignores(e + "/")`，原 `*` + `!dir/` 写法导致 `ok preview` 与 `open-knowledge audit` 仅识别 `0` 篇文档；改为 `/*` 搭配双行放行（`!/dir` + `!/dir/`）后精准恢复放行全部 `36` 篇热区主档，断链数与孤儿页均为 `0`。
+- **热区 Frontmatter 与渲染门控 100% 合规**：为 `10_AI_Engineering` 与 `20_Linux_System` 共 `13` 篇主档补齐标准 YAML 字段（`kind`/`evidence_grade`/`related` 及 [[Syncthing_自动启动配置参考]] 缺失的 `domain`/`status`/`valid_as_of`）；彻底清理 `9` 篇热区主档中的 `<br>`/`<br/>`/`<thinking>` 裸 HTML 标签、超宽表格（`5–7` 列压缩重构为无损 `≤ 4` 列）、未转义配对美元符价格与行内 LaTeX 箭头符号。
+
+### 3. 根目录散落文件归位、重复剪藏墓碑化与异常后缀修复
+
+- 将根目录散落电子书 `Linux Application Development by Example...epub` 归位至 `book/`；将 `generated-A-*.png`（2 张伊瓦尔配图）归位至 `历史/_resources/无骨者伊瓦尔/` 并更新 `历史/无骨者伊瓦尔.md` 嵌入路径；将指向已删除 `科技/` 旧路径的 `Untitled.canvas` 移入 `90_Cold_Archive/inbox_unsorted/`。
+- 将 `Clippings/` 中正文完全重复的早期无图副本 `OpenCode + Oh-My-OpenCode：从单模型到多代理协作的 AI 编程革命.md` 标记 `status: superseded` 移入 `90_Cold_Archive/superseded/`；将 `文学/不合理假设...mkd` 更正为 `.md` 以恢复 Obsidian 可读性；清理 `4` 个零字节无引用空占位文件（`Clippings/test`、`Clippings/Clippings.md`、`Obsidian/Obsidian.md`、`_resources/_resources.md`）。
+
+---
+
+## 2026-11-29 · 全机双核 AI 基线追平、RimWorld / OpenKnowledge 入库与双索引白名单统一 `(deja:b514b5bf)`
+
+### 1. 常青主档新建、孤岛归并与实盘状态追平
+- **游戏与模组实验室**：新建并实盘补完 [[RimWorld_本机实盘与Mod排障基线]]，完整沉淀本机原生安装路径（`/media/l7943416/game/SteamLibrary/steamapps/common/RimWorld` `1.6.4871 rev598`）、`Data/` 全套官方原版与 `5` 部 DLC（`Royalty`/`Ideology`/`Biotech`/`Anomaly`/`Odyssey`）`packageId` 对照表、云同步 `44` 份存档与最新 `346` 项激活链核验（`LastPlayed = 0` 待首启生成 `ModsConfig.xml`）、`Kubuntu 26.04` Wayland/`RX 9060 XT` 运行参数、`Antigravity + Codex` 双端 `rimsage` MCP 对齐、本地 `846` 个工坊 Mod 的 `rg` 反查范式、`1.7 Waylith Engine` 兼容红线及 `CE`/`MO`/`VE` 生态定论；将主目录散落的 `~/text_*RimWorld*.json` 归档至 `80_Inbox_Sources/` `(deja:78c848f9, deja:b0d0ffd8, deja:bffd4cb2)`。
+- **AI 工程与知识底座**：将孤岛调研 `research/inkeep-open-knowledge-overview.md` 无损升级为正式主档 [[OpenKnowledge_架构原理与本地优先知识库横评]]，原草稿标记 `status: superseded` 迁入 `90_Cold_Archive/superseded/`；更新 [[AI_Agent_工作台与ACP生态全景对比]]，修正 `Antigravity` 全局技能一级软链发现机制（`~/.gemini/config/skills/`），补入本机原生 `Antigravity + Codex CLI` 双核架构与 `~/.local/opt/{node,uv}` 独立运行时基线。
+- **Linux 运维基线追平**：更新 [[Ubuntu_2604_本机实盘基线与排障总纲|Kubuntu_2604_本机实盘基线与排障总纲]]，合入 `2026-11-26` 部署的 `10-amdgpu-vram-evict-guard` + `10-deep-only.conf` `RX 9060 XT` S3 睡眠显存防 OOM 保护，并同步 `~/.config/kwalletrc` 已开启 `Leave Open=true` 的实盘状态。
+
+### 2. 目录孤岛收口、代码垃圾清理与 `.okignore` 白名单切换
+- 将 `10_AI_Engineering/Prompt/*.md` 4 篇未登记旧教程迁入 `90_Cold_Archive/inbox_unsorted/Prompt/`；将 `external-sources/` 迁入 `80_Inbox_Sources/external-sources/`；清理根目录孤立的 `1-start/`、`research/`、`articles/`、`trash/` 与 `log.md`。
+- 清理 `obsidian-vault/reddit/`（`reddit-digest-desktop` 旧工程）下构建产物、`node_modules/` 完整目录（含此前误计入 `571` 篇总数的 `568` 个 npm 依赖包 `README`/`CHANGELOG`/`LICENSE` 文档及 `node_modules/.bin/` 下 `49` 条悬空软链，共释放约 `1.09 GB` 空间），100% 完好保留全部 `3` 篇真实自撰项目文档（`AGENT.md`、`CODEBASE_ARCHITECTURE.md`、`README.md`），全库断链数归零。
+- 将 `obsidian-vault/.okignore` 由黑名单切换为默认忽略 `*`、显式放行 `!00_Index/`–`!40_Life_Analytics/` 的白名单模式，彻底阻断 `Clippings/`（`114 MB`）等非热区目录污染 `OpenKnowledge` 索引。
+
+---
+
+## 2026-11-25 · 架构重构、多源裂脑合一与 11-24 全量高证据会话蒸馏入库 `(deja:004a11ed)`
+
+### 1. 架构治理与冷热隔离落地
+- 确立 `obsidian-vault` 为唯一领域知识库，建立 `00_Index`、`10_AI_Engineering`、`20_Linux_System`、`30_Gaming_Lab`、`40_Life_Analytics`、`80_Inbox_Sources`、`90_Cold_Archive/{superseded,inbox_unsorted}` 七大标准分区。
+- 将遗留大体积死库（`document.db` `627 MB`、`notes.sqlite`、`科技/.mcp-venvs`、`.mcp-data`、`.space`）无损移出至 `~/.local/share/open-second-brain/backups/20261125-kb-consolidation/heavy-legacy/`；将含 `ModelStudio` 错配幻觉的 `~/OpenWork Chat/reports/` 草稿与 `~/Documents/text_*.json` 隔离归档。
+- 配置 `.okignore` 与 `Brain/_brain.yaml`（`vault.include_paths` 严格限定 `00–40` 五大热分区），屏蔽 `文学/`（2,374 篇）与 `reddit/`（571 篇）冷噪声，并注册为 `Open Second Brain` 只读检索源 `obsidian-kb`。
+
+### 2. 存量裂脑文档三方无损合一与旧稿墓碑归档
+- **《觅长生》三副本合一**：融合 Codex 分支（NPC 延寿 MOD 与 5 大寿元丹）、AGY-CLI 分支（128 全丹方与 83 材料平替表）与 Proton 11 实机配置为单一主档 [[觅长生_正式版全攻略与全丹方图鉴]]，原两处外部路径改为符号链接 `(deja:019aa829, deja:247e1836, deja:b34dc168)`。
+- **AI 工程文档归并**：合并两版 Antigravity 手册为 [[Google_Antigravity_完整用户手册]]；合并三版 Awesome Claude Skills 报告为 [[Awesome_Claude_Skills_生态与十佳案例全集]]；原 6 份分叉旧稿写入 `status: superseded` 移入 `90_Cold_Archive/superseded/`。
+- **Linux 旧架构草稿淘汰**：将 `Bazzite 44/45`、`Arch + Bazzite`、`Snapper`、`Ubuntu GNOME Software` 及 `2026-10-17` 旧盘规划共 5 份已被现行系统取代的旧稿标记 `superseded_by: "[[Ubuntu_2604_本机实盘基线与排障总纲|Kubuntu_2604_本机实盘基线与排障总纲]]"` 移入 `90_Cold_Archive/superseded/`。
+
+### 3. `2026-11-24` 高证据会话抢救与专题编译（新增 11 篇 A 级主档）
+- **AI 工程**：新增 [[LLM_多语言能力折损与上下文腐烂机制]] `(deja:33a2f6c0)`、[[AI_Agent_工作台与ACP生态全景对比]] `(deja:53ec62b2, deja:e46d4619)`、[[Agent_记忆架构与本地RAG演进蓝图]] `(deja:cdc993b5, deja:f346b130)`。
+- **Linux 系统**：新增 [[Ubuntu_2604_本机实盘基线与排障总纲|Kubuntu_2604_本机实盘基线与排障总纲]] `(deja:d47b00c2, deja:263613fc, deja:f346b130)`、[[Linux_桌面环境与发行版工程横评_2026]] `(deja:fffc693f)`、[[PopOS_与_COSMIC_生态追踪]] `(deja:5ba167c3)`。
+- **游戏与模拟实验室**：新增 [[Switch2_转译重编译生态与硬件矩阵]] `(deja:63674b84, deja:019aa9b1)`、[[Linux_Proton与Switch模拟器实机配置]] `(deja:7a27868c, deja:b34dc168)`、[[群星_4.6意志之力与游牧毒圣构筑主档]] `(deja:9f83eb3a)`。
+- **生活制度与计量实证**：新增 [[马来西亚_TNB_RP4智能电表与ToU分时电价指南]] `(deja:06a7cdbd)`、[[马来西亚_博彩选号博弈与中奖地理计量实证]] `(deja:3104e917)`。

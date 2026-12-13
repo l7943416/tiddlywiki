@@ -1,0 +1,250 @@
+caption: Arch Linux 近期社区发展、核心议题与技术路线深度调研（2024-2026）
+created: 20261130015315000
+domain: linux-system
+evidence-grade: B
+kind: reference
+modified: 20261130015315000
+status: active
+tags: obsidian-vault 热区主档 20_Linux_System linux archlinux pacman alpm rust buildbtw signstar aur cachyos steamos
+title: Arch Linux 近期社区发展、核心议题与技术路线深度调研（2024-2026）
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 20_Linux_System/Arch Linux 近期社区发展、核心议题与技术路线深度调研（2024-2026）.md
+vault-zone: 20_Linux_System
+
+# Arch Linux 近期社区发展、核心议题与技术路线深度调研（2024–2026）
+
+## 一、 核心结论与演进全景
+
+在 2024 至 2026 年间，Arch Linux 正在经历自 2012 年全面拥抱 `systemd` 以来**最深刻的一次基础设施重构与治理制度化转型**。
+
+如果说过去二十年的 Arch Linux 依靠的是“极简 Shell 脚本 + 维护者本地/中心节点手工打包 + 个人 GPG 密钥签名 + 高度非正式的志愿者默契”，那么近两年的核心主线则是：**在不牺牲 KISS（Keep It Simple, Stupid）原则与志愿者社区独立性的前提下，引入外部专项资金（Valve、Sovereign Tech Agency），用现代系统语言（Rust）和硬件级安全架构重塑底层的包管理规范、构建流水线与信任根。**
+
+| 演进维度 | 传统 Arch 模式（2023 年以前） | 现代 Arch 演进路线（2024–2026+） | 核心驱动事件 / RFC |
+| :--- | :--- | :--- | :--- |
+| **社区治理与财务** | 单一 Project Leader 统管行政与财务审批；“无异议即共识”易因少数人反对而僵局；传统“Trusted User (TU)”头衔 | 连任 Leader（anthraxx）+ 增设**秘书长兼财务主管（Secretary-Treasurer）**双签制；拟引入**最小阻力共识（LRC）**；细化 Package Maintainer / AUR Moderator / Bug Wrangler 职能 | RFC 0007、RFC 0019、RFC 0031、**RFC 0070**、**RFC 0073** |
+| **商业赞助模式** | 零散捐赠（挂名赞助商 + 社区捐款），全靠志愿者业余时间维护核心设施 | **专项工程资助**：**Valve** 资助构建服务与签名安全设施，**德国主权技术基金（STA）**资助 ALPM Rust 规范化与重写，制定正式赞助流程规范 | 2024.09 Valve 合作官宣、2026 Q3 进展报告、RFC MR !55 |
+| **包管理与底层库** | `pacman` / `libalpm`（纯 C 语言实现，GPL-2.0+），格式规范隐含在 C 代码与 man 手册中 | **Pacman 7.0** 引入 `_alpm` 沙盒下载用户；**ALPM 项目**以 **Rust（Apache-2.0/MIT）** 编写形式化规范（7 大数据格式）及下一代模块化验证与仓库管理库 | Pacman 7.0、**ALPM (`alpm.archlinux.page`)** |
+| **构建基础设施** | 维护者运行 `pkgctl build --offload` 在共享构建机编译，手工推入全局共享 `[staging]`，依赖环靠人工协调 | **`buildbtw` 自动化构建服务**：基于 `vmexec`（QEMU 隔离虚机）、变更集命名空间（Build Namespace）、不可变迭代（Iteration）与自动反向依赖拓扑图计算 | **RFC 0063 (`buildbtw`)**、2026 Q3 Milestone 2 |
+| **签名与供应链安全** | 维护者个人 OpenPGP 密钥签名二进制包；仓库同步数据库（`core.db`/`extra.db`）默认未签名；上游源码信任 tarball | **`Signstar` 硬件级自动签名飞地**：基于只读 **Signstar OS** + **YubiHSM2 / NetHSM** + Shamir 密钥分片；分三阶段覆盖 ISO → **签名同步数据库** → 签名所有包并淘汰个人打包密钥；强制 Git 源码溯源与 `0BSD` + `REUSE` 许可合规 | XZ 后门事件、**RFC 0040**、**RFC 0046**、**RFC 0052**、**RFC 0059 (`Signstar`)** |
+| **CPU 微架构与多架构** | 官方仅支持基础 `x86_64`；`x86_64_v3` 因缺乏自动构建/签名算力而长期搁置，催生 CachyOS / ALHP | 确立 **Arch Linux Ports (`RFC 0032`)** 官方测试床机制：统一托管 `aarch64`、`riscv64`、`loong64` 及 **`x86_64_v2/v3/v4`**，待 `buildbtw` 落成后实现多微架构自动化构建 | RFC 0002、**RFC 0032 (`Arch Linux Ports`)** |
+
+---
+
+## 二、 社区治理、组织架构与外部资助演进
+
+### 1. 领导层连任与治理机制现代化
+
+- **Project Leader 选举（2024 & 2026）**：
+  Levente Polyák（`anthraxx`，知名安全研究员、Reproducible Builds 核心推动者）于 2024 年 4 月当选 Project Leader，并在 **2026 年 6 月 4 日成功连任**新一届两年任期。在其任内，Arch 社区显著加快了通过 **RFC（Request for Comments）** 推进制度化改革的节奏（截至 2026 年 10 月已累计提交超过 73 份 RFC）。
+- **RFC 0070：设立秘书长兼财务主管（Arch Linux Secretary-Treasurer，2026 年 8 月合入）**：
+  随着 Valve 赞助、欧洲本地资金托管机构（除美国 SPI 之外新增欧洲 Fiscal Host）以及日常基础设施支出的增长，原有的“Project Leader 一人兼管行政与财务报销审批”模式面临单点瓶颈与利益冲突合规挑战（Leader 无法自我审批报销）。
+  - **核心制度**：由 Project Leader 提名、Staff 确认任命一名任期两年的 **Secretary-Treasurer**；建立 GitLab `archlinux/finance` 账目追踪机制；实行**交叉审批双签制**（Leader 审批财务主管的报销，财务主管审批 Leader 的报销）；每年向社区发布公开的《年度财务健康报告》。
+- **RFC 0073：最小阻力共识（Least-Resistance Consensus, LRC，2026 年 9 月提议）**：
+  针对传统开源社区“无异议即共识（Consensus by lack of objection）”容易被极少数强硬反对声浪拖入无限期搁置（Pocket Veto / 议而不决）的痛点，Levente Polyák 在 2026 年 9 月提出 **RFC 0073**，拟将治理决策升级为**最小阻力共识（LRC）**：不再追求“所有人 100% 满意”，而是将备选方案（含“维持现状”）置于同行评估矩阵中，量化各方案引发的反对程度（Resistance），选择整体阻力最小的方案推进。
+
+### 2. 社区角色解耦与梯队重构
+
+随着官方仓库与 AUR 规模膨胀（GitLab 上已托管 **14,000+ 个软件包仓库**），传统“只有打包者才算核心成员”的扁平结构已无法支撑日常运转，Arch 通过一系列 RFC 完成了职能解耦：
+
+1. **抹除“Trusted User (TU)”历史名称（RFC 0007）**：正式将“Trusted User”更名为语义清晰的 **Package Maintainer（软件包维护者）**，消除“其他非打包岗位不受信任”的语义暗示。
+2. **全员 RFC 提案与背书权（RFC 0031）**：打破原本仅限 Package Maintainer 发起和附议 RFC 的限制，赋予所有 Arch Linux Staff（含安全团队、DevOps、Wiki 管理员、AUR 团队等）同等的 RFC 立法参与权。
+3. **专职 AUR 审核员（AUR Moderator，RFC 0019）**：降低 AUR 治理门槛，允许熟悉 PKGBUILD 规范但无需承担官方仓库打包职责的社区成员专门负责处理 AUR 垃圾信息、恶意包清理与孤儿包纠纷。
+4. **招募专职 Bug Wranglers（2026 年 9 月启动）**：在从 Flyspray 全面迁移至 `gitlab.archlinux.org` 后，面对海量 Issue，核心开发者 Frederik Schwan（`freswa`）于 2026 年 9 月在邮件列表公开招募志愿者加入 **Bug Wranglers** 团队，专门负责 Issue 复现、分类与跨包调度。
+5. **关键核心组件维护者交接（2026 年 8 月）**：原核心开发者 Morten Linderud（`Foxboron`）卸任 `mkinitcpio` 维护工作后，长期贡献者 `nl6720` 于 2026 年 8 月正式接任 `mkinitcpio` 主维护者。
+
+### 3. Valve 与主权技术基金（STA）的战略注资
+
+2024 年 9 月，Arch Linux 宣布与 **Valve Corporation** 达成直接合作；与此同时，德国联邦政府支持的 **Sovereign Tech Agency（STA，原 Sovereign Tech Fund）** 也对 Arch 展开专项资助。这一资金结构的改变彻底打破了阻塞 Arch 十年之久的两大历史死结：
+
+```mermaid
+flowchart LR
+    subgraph Sponsors["外部战略资金支持 (2024-2026)"]
+        Valve["Valve Corporation\n(SteamOS 3 上游基石需求)"]
+        STA["Sovereign Tech Agency (STA)\n(开源数字基础设施公共资金)"]
+    end
+
+    subgraph Projects["三大核心现代工程 (全员 Rust 驱动)"]
+        BB["buildbtw (RFC 0063)\n自动化构建与依赖图调度服务"]
+        SS["Signstar & Signstar OS (RFC 0059)\nHSM 硬件飞地自动签名系统"]
+        ALPM["ALPM Project\n形式化规范与 Rust 包管理库"]
+    end
+
+    subgraph Outcomes["解锁的长期收益"]
+        O1["解放维护者手工打包与依赖环编排"]
+        O2["同步数据库签名 + 废除个人打包 GPG 密钥"]
+        O3["支撑 Arch Ports (x86_64_v3 / aarch64 / riscv64)"]
+    end
+
+    Valve -->|"直接资助全职自由开发者"| BB
+    Valve -->|"直接资助全职自由开发者"| SS
+    STA -->|"资助规范化与内存安全重写"| ALPM
+
+    BB --> O1
+    BB --> O3
+    SS --> O2
+    SS --> O3
+    ALPM --> BB
+    ALPM --> SS
+```
+
+> [!IMPORTANT]
+> **Arch 对企业赞助的防御性底线（KISS 防绑架原则）**
+> 社区曾高度警惕“一旦企业断供，复杂的基础设施是否会像某些商业发行版一样直接瘫痪”。因此在 **RFC 0063 (`buildbtw`)** 中，架构团队明确写入了一条铁律：**基础设施必须严格遵循 KISS 原则控制复杂度，确保在外部资金完全撤出后，依然能够由纯志愿者 DevOps 团队低成本独立维护**。同时，团队正在通过 MR !55 制定标准化的企业赞助接受与管理流程。
+
+---
+
+## 三、 近期核心关注议题与社区争议焦点
+
+### 1. AUR 恶意投毒危机与开放性边界之争（2025–2026）
+
+作为 Arch 生态最具标志性的资产，**AUR（Arch User Repository）** 在 2025 年 8 月及 **2026 年 6 月** 接连爆发大规模供应链投毒事件：
+
+- **事件还原（2026-06-12 官方安全公告）**：攻击者利用自动化脚本批量注册账号、抢注（Adopt）无人维护的孤儿包，并发布仿冒热门软件（及针对 `yay`、`paru` 等 AUR 助手用户）的恶意 `PKGBUILD`，在构建或安装阶段植入远控载荷。
+- **应急封锁与社区争论**：AUR 团队被迫两度启动紧急限制（暂停新账号注册、限制孤儿包认领、封禁异常推送），并迅速清理恶意提交。此事在社区引爆了关于**“无审查自由提交 vs 强制安全准入”**的激烈争论：
+  - 是否应在 AUR 强制推行硬件/TOTP 双因素认证（2FA）与 SSH 密钥信用分级？
+  - 是否应对包含混淆脚本、异常外部二进制下载或修改用户目录的 `PKGBUILD` 实施静态 AST 扫描拦截？
+  - 围绕 `aurweb` 的现代化改造与 AUR 治理改革（RFC 草稿 `tpkessler/aur`）成为 2026 年最受关注的治理议题之一。
+
+### 2. 持续性 DDoS 攻击、GitLab 反垃圾战与隐私伦理博弈（2025.08–2026）
+
+- **2025 年 8 月大规模 DDoS 瘫痪**：自 2025 年 8 月中旬起，`archlinux.org` 主站、AUR、论坛与软件源镜像协调器遭到持续性高强度 DDoS 攻击，同时 `gitlab.archlinux.org` 遭遇海量僵尸网络刷屏攻击（迫使官方关闭自助开放注册，改为向 `accountsupport@archlinux.org` 发送邮件人工审核，并在部分前端启用如 Anubis 等反爬校验机制）。
+- **核心争议：Cloudflare 等商业 CDN 与自由软件隐私原则的冲突**：
+  在 2025 年 8 月 21 日的官方通报中，DevOps 团队公开探讨了是否引入第三方商业 DDoS 防护提供商，并在社区引发广泛讨论。相当一部分核心开发者与硬核用户反对将 Arch 全站（尤其是包分发与 AUR 接口）常年置于中心化商业 MITM（中间人 TLS 解密）CDN 之下，要求在**抗攻击可用性、经费成本、用户隐私保护与自由软件伦理标准**之间寻找平衡（例如仅在遭受洪峰攻击时按需牵引流量，或采用不劫持应用层隐私的 L3/L4 防护方案）。
+
+### 3. XZ Utils 后门余波与源码供应链彻底整改（RFC 0046 / 0040 / 0052）
+
+2024 年 3 月震惊全球的 **XZ Utils (`5.6.0/5.6.1`) 供应链后门事件（`ASA-202403-1`）** 对 Arch 产生了深远影响。尽管由于 Arch Linux 恪守不乱打第三方补丁的原则（未给 OpenSSH 打入 `libsystemd` 通知补丁），使得 **Arch 的 `sshd` 成为极少数天然免疫该后门远程代码执行的滚更发行版**，但攻击者利用“手工制作的发行版源码 Tarball 夹带隐藏测试二进制文件”的手法，直接促成了 Arch 打包规范的三项强制性改革：
+
+1. **RFC 0046（Upstream Package Sources，2024 年 11 月）**：**强烈抵制上游手工打包的 Release Tarball**。要求维护者优先直接拉取带有加密签名校验的 Git Tag / Commit，或使用代码托管平台自动生成的归档快照；结合 Pacman 6.1 新增的 `PKGBUILD` 独立 `verify()` 函数，建立从上游 VCS 到构建环境的显式信任链。
+2. **RFC 0040（License package sources with 0BSD，2024 年 11 月）**：将 Arch 官方所有软件包仓库中的 `PKGBUILD` 及打包脚本统一明确授权为极度宽松的 **`0BSD`（Zero-Clause BSD）** 许可证，消除衍生版与跨发行版复用打包脚本的法律灰色地带。
+3. **RFC 0052（REUSE for package license linting，2025 年 3 月）**：由于包仓库里既包含 `0BSD` 的 `PKGBUILD`，又经常包含跟随上游开源协议的 `.patch` 补丁文件，Arch 强制在所有包源码仓库引入 FSFE 的 **REUSE 3.3（`REUSE.toml`）** 标准，通过 `reuse lint` 对每一个文件的 SPDX 许可证声明进行机器级校验。
+
+### 4. ALPM 项目的 Rust 化与开源许可证路线之争
+
+在 Sovereign Tech Agency 的资助下，由 David Runge（`dvzrv`）、Orhun Parmaksız（`orhun`）、Arne Beer（`nukesor`）等人主导的 **ALPM（Arch Linux Package Management，`alpm.archlinux.page`）** 项目全面采用 **Rust** 编写，并引发了社区内部多轮深度探讨：
+
+- **为什么不用 C 继续演进 `libalpm`？**
+  传统的 `pacman` 与 `libalpm` 由 C 语言编写，不仅在解析外部不可信元数据（如 `.PKGINFO`、`.MTREE`、同步数据库 tar 流）时面临内存安全风险，而且**Arch 历史上从未有过独立于 C 代码之外的形式化包格式规范**——第三方工具（用 Rust、Go、Python 编写的 AUR 助手或仓库管理工具）只能靠逆向阅读 `libalpm` 源码或调 CLI 来兼容。
+- **Copyleft（GPL-2.0+）vs Permissive（Apache-2.0 / MIT）的争论**：
+  传统 `pacman` 采用 `GPL-2.0-or-later`，而新的 Rust `alpm` 系列 Crate 采用了 Rust 生态主流的 **`Apache-2.0 OR MIT`** 双宽松许可（文档采用 `CC-BY-SA-4.0`）。支持者认为宽松许可有助于让整个生态（包括衍生版、第三方 GUI、跨发行版安全扫描器）无障碍链接标准库，杜绝各自造轮子；保守派则担忧失去 Copyleft 保护后，专有商业公司可能修改底层库而不回馈上游。
+- **渐进式替代而非激进推翻**：
+  目前 `pacman 7.0` 依然保持纯 C 架构并持续迭代，而 Rust `alpm` 采取“**先确立形式化规范（Man Pages 5/7）→ 再提供解析与校验库（`alpm-pkginfo`、`alpm-buildinfo`、`alpm-mtree`、`alpm-srcinfo`、`alpm-repo-db`、`alpm-lint`）→ 先在服务端基础设施（`buildbtw`、`pkgctl`）落地 → 最终才考虑客户端包管理器底层替换**”的稳健路径。
+
+### 5. `x86-64-v3` 微架构优化之争与衍生版（CachyOS）的竞合
+
+- **争议背景**：自 2021 年 RFC 0002 提出为支持 AVX2 的现代 CPU 提供 `x86-64-v3` 仓库以来，普通用户呼声极高，这也是近年来 **CachyOS**（提供全套 `x86-64-v3`、`x86-64-v4`、`znver4/5` 仓库与 BORE/sched-ext 调度器内核）和 **ALHP** 第三方源迅速崛起的重要原因。
+- **为何 Arch 官方迟迟不直接开启 `v3` 官方源？**
+  核心团队并非否认 `v3` 在特定负载（多媒体编解码、科学计算、游戏帧率稳定性）下的收益，而是受制于**工程现实**：在没有 `buildbtw` 自动构建服务和 `Signstar` 自动签名系统之前，每个包都由维护者手工构建并用个人硬件密钥（YubiKey）点击签名。如果直接把架构翻倍（`x86_64` + `x86_64_v3`），维护者的手工编译与签名负担将直接翻倍。
+- **破局方案：RFC 0032（Arch Linux Ports，2024 年底通过）**：
+  Arch 没有选择“一刀切提高 `x86_64` 基线”或“强迫维护者双倍手工打包”，而是借鉴 Debian Ports 设立了官方 **`Arch Linux Ports`** 机制：
+  - 将 **`aarch64`、`riscv64`、`loong64`（龙芯 LoongArch）** 以及微架构变体 **`x86_64_v2`、`x86_64_v3`、`x86_64_v4`** 统一纳入 `/ports/pkg/<arch>/$repo/` 目录树。
+  - 与主仓库共享 GitLab `pkgbase` 源码库和 `any` 架构包（仅在需要架构特定补丁时拉出 `ports/<arch>` 分支，并使用 `pkgrel=1.1` 次级发布号）。
+  - 设定硬性晋升指标：当某个 Port 架构在 **6 个月内保持主仓库 90% 以上的软件包同步率**，且自动化构建与签名流水线就绪时，即可申请晋升为正式的一级架构（Tier-1 Architecture）。
+
+### 6. 官方 WSL2 镜像上线与拒绝入驻微软商店的商标底线（RFC 0050）
+
+长期以来，Arch 社区对 Windows Subsystem for Linux (WSL) 态度冷淡，甚至因第三方非官方 `ArchWSL` 修改系统配置引发大量无效报错而一度锁死 ArchWiki 的 WSL 页面。
+
+- **2025 年 2 月（RFC 0050）态度转向**：核心开发者 Robin Candau（`Antiz`）主导通过了构建**官方 Arch Linux WSL2 镜像**的提案，每月通过 GitLab CI 自动构建，并合入微软官方 `DistributionInfo.json` 清单（用户可直接执行 `wsl --install archlinux` 安装），同时彻底解封并重写了官方 ArchWiki WSL 文档。
+- **坚守商标红线**：Arch 官方**明确拒绝将镜像上架至 Microsoft Store（微软应用商店）**，原因在于微软商店的服务条款（TOS）要求上传者授予微软过于宽泛的商标与分发许可，违背了 Arch Linux 的商标保护政策。通过仅接入开源的 `wsl --install` 命令行清单并托管在 Arch 自有镜像站（`geo.mirror.pkgbuild.com`），实现了便利性与社区主权的双赢。
+
+---
+
+## 四、 核心技术路线图与系统架构演进（2025–2026+）
+
+### 1. 下一代构建平台：`buildbtw`（RFC 0063 & 2026 Q3 进展）
+
+过去，当 Arch 需要更新一个底层核心库（如 2026 年 9 月底涉及 **550+ 个软件包**的 **OpenSSL 4 大规模重编译**，或每年的 Python / ICU / Boost 升级）时，维护者必须在本地跑脚本计算依赖顺序，手工在共享的 `[staging]` 仓库里排队编译，极易出现两个大型 Rebuild 互相污染 `[staging]` 环境的问题。
+
+由 Valve 资助、Sven-Hendrik Haase（`svenstaro`）与 Lukas Fleischer 等人主导设计的 **`buildbtw`（RFC 0063）** 彻底重构了这一流程：
+
+```mermaid
+flowchart TD
+    Dev["Package Maintainer / 外部贡献者"] -->|"pkgctl / bbtw CLI / GitLab MR"| API["buildbtw API Server\n(Rust + Keycloak SSO)"]
+    
+    subgraph Core["buildbtw 核心调度层 (RFC 0063)"]
+        NS["Build Namespace (动态变更集命名空间)\n例如: openssl-4.0-rebuild / python-3.14"]
+        Iter["Immutable Iteration (不可变构建迭代)\n锁定每个 pkgbase 的精确 Git Commit"]
+        Graph["反向依赖拓扑图引擎\n自动检索 SRCINFO + 解耦循环依赖 (Cycle Breaking)"]
+        Repo["隔离的每迭代专属 Pacman 仓库\n支持用户直接挂载测试"]
+        NS --> Iter --> Graph --> Repo
+    end
+
+    subgraph Exec["隔离执行层"]
+        Runner["GitLab Runner Custom Executor"]
+        VM["vmexec (基于 QEMU 的一次性清洁虚机)\n严格隔离网络与宿主环境"]
+        Runner --> VM
+    end
+
+    API --> NS
+    Graph --> Runner
+    Repo -->|"待 Release Queue 校验无冲突后"| Sign["Signstar 硬件签名飞地"]
+    Sign --> Official["同步至官方 core-testing / extra-testing"]
+```
+
+- **2026 年 Q3 最新进展（2026-10-08 邮件列表通报）**：
+  - 已完成 **Milestone 2** 的核心研发，支持通过 Web UI 与 CLI 创建包含数十至数百个包的 Build Namespace，并在每次源码变动时生成不可变的 `Iteration`。
+  - **2026 Q4 攻关重点**：解决构建图中的**循环依赖自动拆解（Dependency Cycle Breaking）**（例如编译器与标准库、或者文档生成工具之间的互锁依赖），以及后续里程碑中的 **Release Queue（发布合并队列，防止多批次构建合入主分支时产生冲突）** 与 **GitOps 外部贡献者 MR 自动构建验证**。
+
+### 2. 硬件级自动化签名与去中心化密钥终结：`Signstar`（RFC 0059 & 2026 Q3 进展）
+
+长期以来，Arch 的信任模型存在三大痛点：
+
+1. **维护者个人密钥维护噩梦**：每当有维护者入职、离职或密钥过期，`archlinux-keyring` 就必须更新；长期未滚更的用户在执行 `pacman -Syu` 时必定遭遇经典的 `signature from "..." is marginal trust / unknown trust` 报错。
+2. **仓库同步数据库（`core.db`、`extra.db`）未签名**：由于数据库在每次有包入库时都在服务端动态生成，而维护者的私钥在各自本地电脑/YubiKey 上，导致**服务端无法自动对 `.db` 文件签名**。这使得攻击者若控制了镜像站，虽无法篡改包本身，但可通过重放旧版 `.db` 实施降级攻击（Downgrade Attack）或冻结特定安全更新。
+3. **无法实现无人值守构建**：哪怕 `buildbtw` 自动编好了 500 个包，最后还得人工插着 YubiKey 签名。
+
+**RFC 0059（Automated digital signing of OS artifacts）** 与 **`Signstar` 项目**给出了终极解决方案：
+
+| 演进阶段 | 签名对象 | 架构意义与对用户的影响 |
+| :--- | :--- | :--- |
+| **第一阶段（低影响验证）** | 安装镜像（`archiso`）、云虚机镜像（`arch-boxes`）、官方 WSL 镜像 | 将 CI 自动产出的系统镜像接入 `Signstar` 自动签名，消除发版人员手工下载再签名的环节。 |
+| **第二阶段（补齐十年短板）** | **仓库同步数据库（`core.db`、`extra.db` 等）** | 在 `dbscripts` 更新仓库元数据时由 `Signstar` 实时硬件签名，Pacman 开启数据库强签名校验，**彻底终结恶意镜像站降级/重放攻击**。 |
+| **第三阶段（信任模型质变）** | **所有官方二进制软件包（`.pkg.tar.zst`）** | `buildbtw` 构建产物经强身份认证后直接由 `Signstar` 签名；**全面退役维护者个人打包 OpenPGP 密钥**（维护者仅需用个人密钥对 Git Commit/Tag 签名），彻底终结用户端 `archlinux-keyring` 频繁过期报错的历史。 |
+
+- **Signstar OS 硬件安全底座（2026 Q3 最新进展）**：
+  为了确保中心化签名服务器绝不成为单点泄密源，David Runge 团队使用 `mkosi` 构建了专用的 **`Signstar OS`**：
+  - 采用**不可变只读根文件系统（Read-only RootFS）**与 **A/B 双分区原子更新**，关闭一切交互式远程 Shell，仅暴露受限的签名请求接口。
+  - 结合主板 **TPM 2.0** 加密运行时凭证，后端连接物理 **YubiHSM2**（及 Nitrokey NetHSM）硬件安全模块（私钥永不离开 HSM 芯片）。
+  - 管理员恢复凭证采用 **Shamir's Secret Sharing（沙米尔秘密共享算法）** 分片保存在多名核心管理员手中，必须多人协同才能执行高危管理操作。
+
+### 3. 编译器加固、全系统性能剖析与可重现构建（Reproducible Builds）
+
+Arch 在二进制生成质量上在 2024–2026 年密集落地了多项关键技术标准：
+
+1. **默认开启帧指针（Frame Pointers，RFC 0026）**：
+   继 Fedora 与 Ubuntu 之后，Arch 在 `makepkg.conf` 中为 `x86_64` 默认追加了 `-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer`。这使得任何 Arch 用户或开发者无需重新编译带 Debug 符号的包，即可直接使用 `perf`、`bpftrace` 或各类 eBPF 剖析器生成完整的全系统内核态+用户态火焰图（FlameGraphs），性能损耗在现代 CPU 上不足 1%~2%。
+2. **强化内存保护与重定位压缩**：
+   - 默认启用 **`_FORTIFY_SOURCE=3`**（RFC 0017），将缓冲区溢出检测从静态大小扩展至动态运行时计算。
+   - 默认启用 **`-Wl,-z,pack-relative-relocs`（`DT_RELR`）**（RFC 0023），显著缩减大型二进制与共享库的重定位表体积并加快动态链接启动速度。
+   - 为 Fortran 代码引入默认硬化编译标志（RFC 0054，2025 年 6 月），并在 2026 年完善了 Go 语言软件包的 Reproducible Builds 构建指南。
+3. **跨发行版可重现构建补丁中心（2026 年 10 月 15 日最新动向）**：
+   在 2026 年哥德堡（Gothenburg）可重现构建峰会后，Arch 核心开发者 Robin Candau（`Antiz`）与 openSUSE 的 Bernhard M. Wiedemann 联手重启并扩建了跨发行版补丁共享库 **`github.com/distropatches/reproducible-builds`**，使 Arch、openSUSE、Debian、NixOS 能够实时共享消除构建时间戳、文件排序非确定性的上游补丁。
+4. **历史仓库结构彻底清理（2025 年 3 月 1 日完成）**：
+   继 2023 年 Git 迁移将 `[community]` 并入 `[extra]` 后，Arch 于 **2025 年 3 月 1 日** 正式从所有镜像站物理删除了遗留的 `[community]`、`[community-testing]`、`[testing]`、`[staging]` 兼容跳转存根，全面统一为 `[core]`、`[core-testing]`、`[extra]`、`[extra-testing]`。
+
+### 4. 系统底座、引导加密与桌面图形栈的关键演进（2025–2026）
+
+1. **启动链、Initramfs 与 TPM2 度量升级（2026 年 9 月）**：
+   - 随着 **`mkinitcpio >= 42`** 与 **`systemd v261/v262`** 在 2026 年 9 月同步进入稳定源，`mkinitcpio` 默认启用了 `systemd-pcrosseparator.service`，改变了 TPM2 PCR `0–7`、`9`、`12–14` 的度量计算方式（使用 `systemd-cryptenroll` 或 `systemd-pcrlock` 绑定 TPM2 自动解锁 LUKS2 的用户需在升级后重新注册密钥）。
+   - 同时，基于 `systemd` 钩子的 Initramfs 与 **UKI（Unified Kernel Image，统一内核镜像）** 方案已成为官方推荐的现代安全启动（Secure Boot）标准路径。
+2. **图形栈与游戏生态巨变**：
+   - **NVIDIA 590 驱动切换开源内核模块（2025 年 12 月 20 日）**：随着 NVIDIA 590 系列进入官方源，Arch 官方 `nvidia` / `nvidia-dkms` 包**正式将默认内核模块切换为 NVIDIA Open Kernel Modules**（仅支持 Turing RTX 20 系及更新架构），Maxwell（GTX 900）、Pascal（GTX 10 系）与 Volta 架构则被剥离至遗留分支。
+   - **KDE Plasma 6.4+ 彻底转向 Wayland-First（2025 年 6 月）**：自 Plasma 6.4 起，`plasma-meta` 与 `plasma-workspace` 默认仅安装 Wayland 会话，X11 支持被拆分为需手动安装的独立包（`kwin-x11`），标志着 Arch 桌面生态全面完成 Wayland 世代交替。
+   - **Wine 新版 WoW64 架构转型（2025 年 6 月）**：自 `wine 10.x` 起，Arch 官方包切换至基于 64 位进程内转换的新版 **WoW64 模式**，不再强依赖庞大的 32 位 `lib32-*` 运行库即可运行绝大多数 32 位 Windows 程序，为未来逐步缩减 `[multilib]` 仓库规模奠定了基础（但针对部分旧版 OpenGL 游戏仍存在过渡期兼容说明）。
+3. **核心系统服务与开源分支替换**：
+   - **默认 D-Bus 守护进程**：全面由传统 `dbus-daemon` 切换为高性能的 **`dbus-broker`**（RFC 0025）。
+   - **防火墙后端**：`iptables` 默认后端于 **2026 年 4 月** 正式切换为 **`nftables` (`nft`)**。
+   - **开源许可证变更引发的上游替换**：因 Redis 与 Varnish 更改许可证或治理模式，Arch 官方源已于 2025 年 4 月用 Linux 基金会旗下的 **`valkey`** 替换 `redis`，并于 2026 年 5 月用 **`vinyl-cache`** 替换 `varnish`。
+   - **网络默认参数调优（RFC 0051，2025 年 2 月）**：在 `/usr/lib/sysctl.d/10-arch.conf` 中将默认 TCP Keepalive 时间从 Linux 内核古老的 7200 秒（2 小时）大幅缩短至 **120 秒（2 分钟）**，有效解决 NAT 网关超时静默断开长连接（如 SSH、数据库连接）的顽疾。
+   - **Archinstall 4.5 与多架构安装（2026 年秋季）**：官方安装脚本 `archinstall` 不仅完善了声明式 JSON 配置与 Btrfs 子卷快照预设，还在 4.5 版本中新增了对 **AArch64 EFI（GRUB 与 Limine 引导器）** 以及实时内核（`linux-rt`）的原生支持。
+
+---
+
+## 五、 总结与未来展望（2027 路线预判）
+
+纵观 2024 至 2026 年的发展，Arch Linux 正在完成从**“手工作坊式的极客发行版”**向**“拥有工业级可验证供应链与现代 Rust 自动化底座的滚动发行版标杆”**的蜕变：
+
+1. **对普通桌面与游戏玩家而言**：随着 `buildbtw`、`Signstar` 与 `Arch Linux Ports (RFC 0032)` 三块拼图在 2026–2027 年正式合拢，原本必须依赖 CachyOS 或第三方源才能享受到的 **`x86_64_v3` / `x86_64_v4` 微架构优化软件包**，以及原生 **`aarch64` / `riscv64`** 官方源，将水到渠成地进入 Arch 官方基础设施；同时，困扰新老用户多年的 `archlinux-keyring` 签名报错也将成为历史。
+2. **对开发者与下游衍生版（SteamOS、EndeavourOS、CachyOS）而言**：`0BSD` 授权的打包源码库、标准化的 `ALPM` Rust 规范库以及开放的 `buildbtw` 构建命名空间，使 Arch 进一步巩固了其作为“滚动发行版上游元生态（Meta-Distribution）”的核心地位。

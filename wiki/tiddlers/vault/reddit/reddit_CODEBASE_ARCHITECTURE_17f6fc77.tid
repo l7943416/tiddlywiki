@@ -1,0 +1,2062 @@
+created: 20260319041117000
+modified: 20260319041117000
+tags: obsidian-vault 冷区归档 reddit
+title: CODEBASE_ARCHITECTURE
+type: text/markdown
+vault-path: reddit/CODEBASE_ARCHITECTURE.md
+vault-zone: reddit
+
+# Reddit Digest Desktop 代码流程与架构总览
+
+## 1. 文档目的
+
+这份文档用于完整梳理当前项目的：
+
+- 运行流程
+- 模块边界
+- 数据流
+- IPC 调用链
+- 数据库存储设计
+- 前端界面组织方式
+- 每个文件和主要函数的职责
+- 已知限制、排错重点和后续迭代建议
+
+目标是让后续维护者可以快速回答这些问题：
+
+- 某个功能是从哪里触发的？
+- 某条数据是如何从 Reddit 进入数据库，再进入 UI 的？
+- 某个翻译、摘要、搜索结果是由哪个函数写入的？
+- 发生错误时，优先检查哪几层？
+
+---
+
+## 2. 当前项目定位
+
+当前项目是一个本地 Linux 桌面应用，功能上是：
+
+- Reddit 热门话题监督器
+- 中文 feed 阅读器
+- 帖子/图片离线归档工具
+- 全文搜索检索工具
+
+运行形态：
+
+- Electron 主进程负责桌面壳、IPC、任务调度
+- React 渲染进程负责 UI
+- SQLite 负责本地状态和全文索引
+- 文件系统负责保存快照和媒体缓存
+- 外部接口：
+  - Reddit 公共 JSON 接口
+  - Reddit OAuth API
+  - Gemini models / generateContent
+
+---
+
+## 3. 项目目录结构
+
+```text
+.
+├── AGENT.md
+├── CODEBASE_ARCHITECTURE.md
+├── README.md
+├── index.html
+├── electron.vite.config.ts
+├── package.json
+├── tsconfig.json
+├── src
+│   ├── shared
+│   │   └── types.ts
+│   ├── main
+│   │   ├── index.ts
+│   │   ├── ipc.ts
+│   │   ├── app-service.ts
+│   │   ├── database.ts
+│   │   ├── reddit-source.ts
+│   │   ├── reddit-client.ts
+│   │   ├── cache-service.ts
+│   │   └── ai-service.ts
+│   ├── preload
+│   │   └── index.ts
+│   └── renderer
+│       ├── main.tsx
+│       ├── App.tsx
+│       ├── styles.css
+│       └── components
+│           ├── Sidebar.tsx
+│           ├── ActivityRail.tsx
+│           ├── FeedView.tsx
+│           ├── TopicsView.tsx
+│           ├── DetailView.tsx
+│           ├── SearchView.tsx
+│           └── SettingsView.tsx
+└── release
+    └── Reddit Digest Desktop-0.1.0.AppImage
+```
+
+---
+
+## 4. 高层架构图
+
+### 4.1 模块关系图
+
+```mermaid
+flowchart LR
+    U[用户操作] --> R[React UI]
+    R --> P[Preload API window.redditDesk]
+    P --> I[ipcMain handlers]
+    I --> A[AppService]
+
+    A --> D[DatabaseService]
+    A --> RS[RedditSource abstraction]
+    A --> C[CacheService]
+    A --> AI[AIService]
+
+    RS --> RC[RedditClient public-json]
+    RS --> RO[Reddit OAuth source]
+    RC --> Reddit[Reddit JSON API]
+    RO --> RedditOAuth[Reddit OAuth API]
+    AI --> Gemini[Gemini API]
+
+    D --> DB[(SQLite 数据库)]
+    C --> FS[(本地文件缓存)]
+
+    DB --> A
+    FS --> A
+    A --> I
+    I --> P
+    P --> R
+```
+
+### 4.2 启动流程图
+
+```mermaid
+flowchart TD
+    A[Electron app.whenReady] --> B[bootstrap]
+    B --> C[new AppService(userDataPath)]
+    C --> D[DatabaseService 初始化 SQLite]
+    C --> E[AIService 绑定 settingsProvider]
+    B --> F[appService.initialize]
+    F --> G[ensureCacheDirs]
+    F --> H[scheduleRefreshLoop]
+    B --> I[registerIpc]
+    B --> J[createWindow]
+    J --> K[BrowserWindow + preload]
+    K --> L[加载 React 页面]
+    L --> M[renderer main.tsx]
+    M --> N[App.tsx]
+    N --> O[getDashboard]
+```
+
+### 4.3 刷新话题流程图
+
+```mermaid
+sequenceDiagram
+    participant UI as React UI
+    participant IPC as ipcMain
+    participant APP as AppService
+    participant REDDIT as RedditClient
+    participant CACHE as CacheService
+    participant DB as DatabaseService
+    participant AI as AIService
+
+    UI->>IPC: refresh:run(topicId?)
+    IPC->>APP: refresh(topicId?)
+    APP->>DB: createTask + updateTask(running)
+    APP->>REDDIT: fetchTopicPosts(topic)
+    REDDIT-->>APP: posts[]
+
+    loop 每一条 post
+        APP->>CACHE: saveSnapshot()
+        CACHE-->>APP: snapshotPath
+        APP->>DB: upsertPost(...)
+        APP->>REDDIT: fetchComments(permalink)
+        APP->>CACHE: downloadMediaAssets(...)
+        APP->>AI: translateTitle(title)
+        APP->>AI: summarize(title, body)
+        APP->>DB: replaceComments(...)
+        APP->>DB: replaceMediaAssets(...)
+        APP->>DB: updateLocalizedPost(...)
+        APP->>DB: setPostThumbnail(...)
+    end
+
+    APP->>DB: touchTopicRun()
+    APP->>DB: updateTask(success/error)
+    APP-->>IPC: RefreshResult[]
+    IPC-->>UI: 刷新结果
+```
+
+### 4.4 帖子详情与正文翻译流程
+
+```mermaid
+sequenceDiagram
+    participant UI as DetailView
+    participant APP as App.tsx
+    participant PRELOAD as window.redditDesk
+    participant IPC as ipcMain
+    participant SERVICE as AppService
+    participant DB as DatabaseService
+    participant AI as AIService
+
+    UI->>APP: 点击帖子
+    APP->>PRELOAD: getPostDetail(postId)
+    PRELOAD->>IPC: posts:get
+    IPC->>SERVICE: getPostDetail(postId)
+    SERVICE->>DB: getPostDetail(postId)
+    DB-->>UI: 主贴 + 评论树 + 媒体
+
+    UI->>APP: 点击 Translate Body
+    APP->>PRELOAD: translateBody(postId)
+    PRELOAD->>IPC: posts:translate-body
+    IPC->>SERVICE: translateBody(postId)
+    SERVICE->>DB: createTask + getPostDetail
+    SERVICE->>AI: translateBody(bodyOriginal)
+    SERVICE->>DB: updateBodyTranslation(postId, bodyZh)
+    SERVICE->>DB: getPostDetail(postId)
+    DB-->>UI: 带中文正文的新详情
+```
+
+### 4.5 搜索流程
+
+```mermaid
+flowchart TD
+    A[SearchView 输入 query] --> B[App.handleSearch]
+    B --> C[window.redditDesk.searchPosts]
+    C --> D[ipcMain search:query]
+    D --> E[AppService.searchPosts]
+    E --> F[DatabaseService.searchPosts]
+    F --> G{长度 >= 3 ?}
+    G -- 是 --> H[trySearchFromFts]
+    G -- 否 --> I[LIKE 查询]
+    H --> J{FTS 有结果?}
+    J -- 是 --> K[返回 FTS 结果]
+    J -- 否 --> I
+    I --> L[返回 fallback 搜索结果]
+    L --> M[SearchView 展示结果]
+```
+
+---
+
+## 5. 根目录配置文件说明
+
+## 5.1 `package.json`
+
+职责：
+
+- 定义项目名称、版本、依赖
+- 提供开发、构建、打包命令
+- 配置 `electron-builder` 的 AppImage 输出
+
+关键点：
+
+- `main: out/main/index.js`
+  - 指向 Electron 构建后的主进程入口
+- `scripts.dev`
+  - `electron-vite dev`
+- `scripts.build`
+  - 构建主进程、预加载和渲染进程
+- `scripts.dist:linux`
+  - 先 `build`，再用 `electron-builder` 打 AppImage
+
+潜在维护点：
+
+- 当前没有 `test` 命令
+- 当前没有 `lint` 命令
+- 当前没有自定义应用图标配置
+
+---
+
+## 5.2 `electron.vite.config.ts`
+
+职责：
+
+- 配置 Electron 三个构建目标：
+  - `main`
+  - `preload`
+  - `renderer`
+
+关键点：
+
+- `externalizeDepsPlugin()`
+  - 主进程和 preload 依赖外部化，减少 bundle 问题
+- `alias`
+  - `@shared -> src/shared`
+  - `@renderer -> src/renderer`
+- `renderer.root = '.'`
+  - 明确渲染层根目录是项目根
+- `rollupOptions.input.index = resolve('index.html')`
+  - 显式告诉 Vite 渲染入口在哪
+
+排错重点：
+
+- 如果渲染构建报 “找不到 index.html”，优先检查这里
+- 如果 alias 只在构建时有效、TS 无法识别，说明 `tsconfig.json` 没同步
+
+---
+
+## 5.3 `tsconfig.json`
+
+职责：
+
+- 提供 TypeScript 编译规则
+
+关键点：
+
+- `strict: true`
+  - 整体是严格 TS 模式
+- `moduleResolution: Bundler`
+  - 配合 Vite
+- `paths`
+  - 让 TS 认识 `@shared/*` 和 `@renderer/*`
+
+排错重点：
+
+- 如果 TS 报模块找不到，但 Vite 能跑，多半是 `paths` 配置缺失或不一致
+
+---
+
+## 5.4 `index.html`
+
+职责：
+
+- 渲染进程 HTML 宿主页面
+
+关键点：
+
+- `#root` 是 React 挂载点
+- `/src/renderer/main.tsx` 是前端入口
+
+---
+
+## 6. 共享类型层 `src/shared/types.ts`
+
+这一层是整个项目的数据契约层，主进程、preload、渲染层都依赖它。
+
+### 类型列表
+
+- `TopicType`
+  - `'subreddit' | 'keyword'`
+- `Topic`
+  - UI 和数据库中的话题实体
+- `TopicInput`
+  - 新建话题时使用
+- `FeedItem`
+  - 列表页卡片数据
+- `MediaAsset`
+  - 离线媒体记录
+- `CommentNode`
+  - 详情页评论树节点
+- `PostDetail`
+  - 帖子详情数据，继承 `FeedItem`
+- `SearchResult`
+  - 搜索结果，继承 `FeedItem`
+- `AppSettings`
+  - 设置页和后台配置
+- `TaskRecord`
+  - 后台任务日志
+- `RefreshResult`
+  - 刷新操作返回值
+- `DashboardPayload`
+  - 启动和轮询时拉取的总览数据
+- `DesktopApi`
+  - preload 暴露给前端的完整 API 形状
+
+维护价值：
+
+- 后续改 IPC 或数据结构时，优先从这里入手
+- 如果 UI 显示错位，往往是这里和数据库映射不一致
+
+---
+
+## 7. Electron 主进程入口 `src/main/index.ts`
+
+职责：
+
+- 启动 Electron
+- 创建窗口
+- 绑定 preload
+- 初始化 `AppService`
+- 注册 IPC
+
+### 主要全局变量
+
+- `mainWindow: BrowserWindow | null`
+  - 保存当前主窗口引用
+
+### 主要函数
+
+#### `createWindow()`
+
+职责：
+
+- 创建主窗口
+- 配置 preload 路径
+- 禁止渲染层直接使用 Node API
+- 拦截新窗口并用系统浏览器打开外链
+- 在开发环境打开 DevTools
+
+关键配置：
+
+- `contextIsolation: true`
+- `nodeIntegration: false`
+- `sandbox: false`
+
+注意：
+
+- 这里的 `sandbox: false` 是 Electron `BrowserWindow` webPreferences 设置
+- 不是当前执行环境沙箱的意思
+
+#### `bootstrap()`
+
+职责：
+
+1. 创建 `AppService`
+2. 调用 `initialize()`
+3. 注册 IPC
+4. 创建窗口
+5. 处理 macOS 风格激活逻辑
+
+#### `app.whenReady().then(...)`
+
+职责：
+
+- 等 Electron 就绪后启动应用
+
+#### `app.on('window-all-closed', ...)`
+
+职责：
+
+- 非 macOS 平台下关闭所有窗口后退出应用
+
+排错重点：
+
+- 窗口不显示：检查 `loadURL/loadFile` 路径
+- 外链打不开：检查 `setWindowOpenHandler`
+- preload 失效：检查 `preload` 构建输出路径
+
+---
+
+## 8. IPC 层 `src/main/ipc.ts`
+
+职责：
+
+- 把渲染进程动作映射到 `AppService`
+
+当前 handler 列表：
+
+- `dashboard:get`
+- `topics:list`
+- `topics:create`
+- `topics:toggle`
+- `topics:delete`
+- `feed:list`
+- `posts:get`
+- `posts:translate-body`
+- `refresh:run`
+- `search:query`
+- `settings:get`
+- `settings:save`
+- `tasks:list`
+
+特点：
+
+- 这一层本身没有业务逻辑
+- 只是路由转发层
+
+排错重点：
+
+- 某个前端按钮无响应，优先检查：
+  - preload 是否调用了正确 channel
+  - 这里是否注册了对应 handler
+  - `AppService` 中是否存在对应方法
+
+---
+
+## 9. 应用协调层 `src/main/app-service.ts`
+
+这是后台的总协调器，负责把数据库、抓取、缓存、AI 连接起来。
+
+### 成员字段
+
+- `database: DatabaseService`
+- `redditClient = new RedditClient()`
+- `cacheService = new CacheService()`
+- `aiService: AIService`
+- `refreshTimer: NodeJS.Timeout | null`
+- `refreshInFlight: boolean`
+
+### 构造函数
+
+职责：
+
+- 保证 `userDataPath` 存在
+- 初始化数据库
+- 初始化 AIService，并注入 `settingsProvider`
+
+这意味着：
+
+- `AIService` 不直接存设置
+- 每次请求都从数据库读取最新设置
+
+### `initialize()`
+
+职责：
+
+- 保证缓存目录存在
+- 启动定时刷新器
+
+### `getDashboard()`
+
+职责：
+
+- 返回首页初始化所需的总数据包
+- 内部调用：
+  - `database.getDashboard()`
+
+### `getTopics() / createTopic() / toggleTopic() / deleteTopic()`
+
+职责：
+
+- 这些都是对数据库层的直接代理
+
+### `getFeed()`
+
+职责：
+
+- 返回 Feed 列表
+
+### `getPostDetail(postId)`
+
+职责：
+
+- 返回详情页所需完整内容
+
+### `translateBody(postId)`
+
+职责：
+
+1. 创建 `translate-body` 任务
+2. 把任务标记成 `running`
+3. 从数据库取正文
+4. 调用 `AIService.translateBody`
+5. 写回 `post_bodies.body_zh`
+6. 更新帖子翻译状态
+7. 重新返回最新详情
+
+失败处理：
+
+- 写空 `bodyZh`
+- 标记 `translationStatus = failed`
+- 更新任务为 `error`
+
+### `searchPosts(query)`
+
+职责：
+
+- 把搜索请求转发给数据库层
+
+### `getSettings()` / `saveSettings()`
+
+职责：
+
+- 读写设置
+- 保存设置后重新：
+  - 确保缓存目录存在
+  - 重建刷新定时器
+
+### `getTasks()`
+
+职责：
+
+- 返回最近任务列表
+
+### `refresh(topicId?)`
+
+职责：
+
+- 统一刷新入口
+- 如果已经在刷新中，则直接返回 `[]`
+
+流程：
+
+1. 检查 `refreshInFlight`
+2. 决定要刷哪些 topic
+3. 顺序调用 `refreshTopic(topic)`
+4. 收集结果数组返回
+
+注意：
+
+- 这里当前是串行刷新，不是并行刷新 topic
+- 原因是实现简单，数据库与外部请求更容易控流
+
+### `scheduleRefreshLoop()`
+
+职责：
+
+- 按 `refreshIntervalMinutes` 建立周期任务
+- 每次设置变更后重新建 timer
+
+### `refreshTopic(topic)`
+
+这是整条后台主流程的核心函数。
+
+流程：
+
+1. 记录任务为 `refresh-topic`
+2. 读取当前设置
+3. 确保缓存目录存在
+4. 用 `RedditClient.fetchTopicPosts(topic)` 拉帖子
+5. 对每条帖子执行：
+   - `saveSnapshot`
+   - `upsertPost`
+   - 并行：
+     - `fetchComments`
+     - `downloadMediaAssets`
+     - `translateTitle`
+     - `summarize`
+   - `replaceComments`
+   - `replaceMediaAssets`
+   - `updateLocalizedPost`
+   - `setPostThumbnail`
+6. 更新 `lastRunAt`
+7. 更新任务状态
+
+这里的并行点很重要：
+
+- 评论抓取
+- 媒体下载
+- 标题翻译
+- 摘要生成
+
+是通过 `Promise.all` 并行做的，以减少单帖处理总时长。
+
+### `toErrorMessage(error)`
+
+职责：
+
+- 把未知错误统一转成字符串
+
+排错重点：
+
+- 刷新无结果：先看 `tasks:list`
+- 刷新一直没反应：检查 `refreshInFlight`
+- 正文翻译没更新：检查 `translateBody` 是否抛错，及 DB 写回是否成功
+
+---
+
+## 10. 数据库层 `src/main/database.ts`
+
+这是整个项目最核心、最复杂的文件，负责：
+
+- 建表
+- 读写帖子
+- 读写评论
+- 读写媒体
+- 读写设置
+- 维护全文索引
+- 构建评论树
+- 把 SQL 结果映射成前端数据结构
+
+建议把这个文件拆成以下心智模型来理解：
+
+1. 初始化与默认设置
+2. Topic 管理
+3. Post 写入与本地化更新
+4. Post / Detail / Search 查询
+5. Task 日志
+6. 全文索引维护
+7. 评论树构建
+
+### 10.1 私有结构与常量
+
+- `SEARCH_QUERY_MIN_LENGTH = 3`
+  - 搜索词长度小于 3 时，不走 FTS，直接走 `LIKE`
+- `UpsertPostPayload`
+  - 后台抓取写库时的输入结构
+- `LocalizedPostPayload`
+  - 标题和摘要写回结构
+- `BodyTranslationPayload`
+  - 正文翻译写回结构
+
+### 10.2 构造函数
+
+职责：
+
+- 确保数据库目录存在
+- 打开 `DatabaseSync`
+- 初始化默认设置
+- 调用 `initialize()`
+
+默认设置：
+
+- `refreshIntervalMinutes = 30`
+- `cacheDir = defaultCacheDir`
+- `aiProvider = 'gemini'`
+- `aiApiKey = ''`
+- `aiBaseUrl = 'https://generativelanguage.googleapis.com/v1beta'`
+- `summaryModel = 'gemini-2.5-flash'`
+- `translationModel = 'gemini-2.5-flash'`
+- `maxConcurrentDownloads = 3`
+- `redditSourceMode = 'public-json'`
+- `redditClientId = ''`
+- `redditClientSecret = ''`
+- `redditUserAgent = 'RedditDigestDesktop/0.1 (desktop app; configure user contact)'`
+
+### 10.3 设置相关方法
+
+#### `getSettings()`
+
+职责：
+
+- 从 `settings` 表中读取所有键值
+- 将其覆盖到默认设置对象上
+
+注意：
+
+- 兼容旧版本时会把历史 `geminiApiKey` 迁移到新的 `aiApiKey`
+- 当前版本只有 `gemini` provider，但接口已经抽象成可扩展结构
+
+#### `saveSettings(settings)`
+
+职责：
+
+- 使用 `insert ... on conflict do update` 保存所有设置项
+
+---
+
+### 10.4 Dashboard / Topic 管理
+
+#### `getDashboard()`
+
+职责：
+
+- 聚合：
+  - `listTopics()`
+  - `listFeed()`
+  - `listTasks()`
+  - `getSettings()`
+
+#### `listTopics()`
+
+SQL 排序：
+
+- `enabled desc`
+- `priority desc`
+- `created_at desc`
+
+#### `listEnabledTopics()`
+
+职责：
+
+- 在内存中过滤 `enabled = true`
+
+#### `getTopicById(topicId)`
+
+职责：
+
+- 先查全部 topic，再用内存 find
+
+说明：
+
+- 当前写法简单，但不是最高效
+- 如果 topic 数量变多，可改成直接 SQL 查询
+
+#### `createTopic(input)`
+
+职责：
+
+- trim query
+- 校验非空
+- 插入 `topics`
+- 再根据 `query` 查回新记录
+
+注意：
+
+- `topics.query` 当前是 `unique`
+- 这意味着：
+  - `subreddit = python`
+  - `keyword = python`
+  不能同时存在
+
+这是当前设计上的约束，也是后续最值得修正的点之一。
+
+#### `toggleTopic(id, enabled)`
+
+职责：
+
+- 更新启用状态
+- 再读回 topic
+
+#### `deleteTopic(id)`
+
+职责：
+
+- 删除话题
+
+#### `touchTopicRun(id)`
+
+职责：
+
+- 刷新完成后更新时间戳
+
+---
+
+### 10.5 帖子写入和本地化更新
+
+#### `upsertPost(payload)`
+
+职责：
+
+1. 以 `reddit_post_id` 为唯一键写入或更新 `posts`
+2. 读取 `postRow.id`
+3. 维护 `post_topics` 多对多关系
+4. 维护 `post_bodies`
+5. 调用 `refreshSearchDocument(postId)`
+
+关键点：
+
+- 帖子去重依赖 `reddit_post_id unique`
+- `post_topics` 允许同一帖子命中多个 topic
+- `post_bodies` 以 `post_id` 为主键，一贴一正文
+
+#### `updateLocalizedPost(postId, payload)`
+
+职责：
+
+- 更新：
+  - `title_zh`
+  - `summary_zh`
+  - `summary_status`
+- 然后刷新全文索引
+
+#### `updateBodyTranslation(postId, payload)`
+
+职责：
+
+- 更新 `post_bodies.body_zh`
+- 更新 `posts.translation_status`
+- 刷新全文索引
+
+#### `setPostThumbnail(postId, thumbnailPath)`
+
+职责：
+
+- 把第一张成功下载的媒体路径写入 `posts.thumbnail_path`
+
+#### `replaceComments(postId, comments)`
+
+职责：
+
+- 先删旧评论
+- 再整批插入当前抓到的评论
+
+说明：
+
+- 当前不是增量更新
+- 每次刷新一条帖子时，评论都会全量替换
+
+#### `replaceMediaAssets(postId, mediaAssets)`
+
+职责：
+
+- 先删旧媒体记录
+- 再插入新媒体记录
+
+---
+
+### 10.6 Feed / Detail / Search 查询
+
+#### `listFeed(limit = 80)`
+
+职责：
+
+- 查询列表页卡片数据
+- 通过 `group_concat(topics.query, '|||')` 聚合命中的 topic
+
+排序：
+
+- `datetime(posts.fetched_at) desc`
+
+输出：
+
+- 经 `mapFeedRow()` 映射成 `FeedItem[]`
+
+#### `getPostDetail(postId)`
+
+职责：
+
+1. 读取帖子主体 + 正文 + 话题标签
+2. 读取媒体列表
+3. 读取评论平面表
+4. 调用 `buildCommentTree(comments)`
+5. 返回 `PostDetail`
+
+如果找不到帖子：
+
+- 抛出 `Post not found.`
+
+#### `searchPosts(query)`
+
+职责：
+
+1. trim query
+2. 空字符串直接返回 `[]`
+3. 如果长度 >= 3，先尝试 `trySearchFromFts`
+4. 如果 FTS 有结果，直接返回
+5. 否则回退到 `LIKE` 查询
+
+搜索字段：
+
+- `title_original`
+- `title_zh`
+- `summary_zh`
+- `body_original`
+- `body_zh`
+
+当前说明：
+
+- 评论不参与搜索
+- 中文搜索依赖 FTS5 `trigram`
+
+#### `listTasks(limit = 25)`
+
+职责：
+
+- 查询最近任务日志
+
+---
+
+### 10.7 Task 日志
+
+#### `createTask(kind, label, detail?)`
+
+职责：
+
+- 插入一条默认状态为 `queued` 的任务
+- 通过 `last_insert_rowid()` 返回 task id
+
+#### `updateTask(taskId, status, detail?)`
+
+职责：
+
+- 更新任务状态与更新时间
+
+---
+
+### 10.8 初始化与建表
+
+#### `initialize()`
+
+职责：
+
+- 打开 `wal`
+- 启用外键
+- 创建所有表和 FTS5 索引
+- 确保默认设置写入数据库
+
+#### 表结构说明
+
+##### `topics`
+
+- `id`
+- `type`
+- `query`
+- `enabled`
+- `priority`
+- `created_at`
+- `last_run_at`
+
+##### `posts`
+
+- `reddit_post_id`
+- `subreddit`
+- `title_original`
+- `title_zh`
+- `summary_zh`
+- `author`
+- `score`
+- `num_comments`
+- `url`
+- `permalink`
+- `created_utc`
+- `fetched_at`
+- `content_path`
+- `thumbnail_path`
+- `translation_status`
+- `summary_status`
+
+##### `post_topics`
+
+- 多对多关系表
+
+##### `post_bodies`
+
+- `body_original`
+- `body_zh`
+- `body_format`
+- `snapshot_path`
+
+##### `comments`
+
+- `reddit_comment_id`
+- `parent_reddit_id`
+- `body_original`
+- `depth`
+
+##### `media_assets`
+
+- `source_url`
+- `local_path`
+- `mime_type`
+- `download_status`
+
+##### `settings`
+
+- `key`
+- `value`
+
+##### `tasks`
+
+- `kind`
+- `label`
+- `status`
+- `detail`
+- `created_at`
+- `updated_at`
+
+##### `search_documents`
+
+FTS5 字段：
+
+- `post_id`
+- `title_original`
+- `title_zh`
+- `summary_zh`
+- `body_original`
+- `body_zh`
+
+分词器：
+
+- `tokenize = "trigram"`
+
+说明：
+
+- 用 `trigram` 是为了尽可能让中文检索可用
+- 同时兼容英文片段匹配
+
+---
+
+### 10.9 全文索引维护
+
+#### `refreshSearchDocument(postId)`
+
+职责：
+
+1. 查询帖子当前的标题、摘要、正文原文、正文译文
+2. 删除旧索引记录
+3. 重新插入新索引记录
+
+触发时机：
+
+- `upsertPost()`
+- `updateLocalizedPost()`
+- `updateBodyTranslation()`
+
+这意味着：
+
+- 搜索索引是“写时同步更新”的
+- 不需要单独跑异步索引任务
+
+#### `trySearchFromFts(query)`
+
+职责：
+
+- 尝试用 FTS5 查找帖子
+- 按 `bm25` 排序
+- 查失败时静默返回空数组
+
+注意：
+
+- 这里 catch 后直接返回 `[]`
+- 所以如果 FTS 查询语法异常，前端看见的是普通 fallback 结果，而不是错误
+
+---
+
+### 10.10 映射与评论树构建
+
+#### `mapFeedRow(row)`
+
+职责：
+
+- 把 SQL 行映射成 `FeedItem`
+- 把 `matched_topics` 字符串拆成数组
+
+#### `buildCommentTree(rows)`
+
+职责：
+
+1. 把评论平面列表转成 `Map`
+2. 根据 `parent_reddit_id` 建父子关系
+3. 没有父评论的作为 root
+4. 递归排序：
+   - 先按分数降序
+   - 分数相同按时间升序
+
+说明：
+
+- `parent_reddit_id` 只有以 `t1_` 开头时才作为父评论
+- 指向主贴的评论会进入根节点列表
+
+排错重点：
+
+- 评论层级异常：先看 `parent_reddit_id`
+- 评论顺序异常：看 `sortNodes`
+
+---
+
+## 11. Reddit 抓取层 `src/main/reddit-client.ts`
+
+职责：
+
+- 和 Reddit 公共接口通信
+- 把 Reddit 原始结构映射成内部结构
+
+### 11.1 `RedditListingPost`
+
+是抓取层返回给业务层的标准帖子对象，包含：
+
+- 基础帖子信息
+- 原始 payload
+- 媒体 URL 列表
+
+### 11.2 `fetchTopicPosts(topic, limit = 12)`
+
+职责：
+
+- 根据 topic 类型决定 URL：
+  - subreddit: `/r/{query}/hot.json`
+  - keyword: `/search.json?q=...&sort=hot`
+- 请求 Reddit
+- 检查 HTTP 状态
+- 解析 children
+- 通过 `mapListingPost` 转为统一结构
+
+### 11.3 `fetchComments(permalink)`
+
+职责：
+
+- 请求 `https://www.reddit.com{permalink}.json`
+- 取数组中的第二段评论 listing
+- 递归展开评论树
+
+### 11.4 `mapListingPost(post)`
+
+职责：
+
+- 从 Reddit 原始对象中抽取内部字段
+
+关键映射：
+
+- `bodyOriginal`
+  - 优先 `selftext`
+  - 否则用链接 URL
+- `bodyFormat`
+  - 有 `selftext` 为 `markdown`
+  - 否则为 `link`
+- `createdUtc`
+  - Unix 时间转 ISO 字符串
+
+### 11.5 `extractMediaUrls(post)`
+
+职责：
+
+- 尝试从多个来源提取图片 URL：
+  - preview.images
+  - 直接图片链接
+  - media_metadata
+
+去重方式：
+
+- `Set<string>`
+
+还原：
+
+- 把 `&amp;` 转回 `&`
+
+### 11.6 `collectComments(node, output)`
+
+职责：
+
+- 递归采集评论
+
+过滤逻辑：
+
+- 没节点直接返回
+- `kind === 'more'` 跳过
+- 没正文跳过
+
+写入字段：
+
+- `redditCommentId`
+- `parentRedditId`
+- `author`
+- `bodyOriginal`
+- `score`
+- `depth`
+- `createdUtc`
+
+已知限制：
+
+- 只保留原文正文
+- 不保留评论 raw payload
+
+---
+
+## 12. 缓存层 `src/main/cache-service.ts`
+
+职责：
+
+- 创建缓存目录
+- 保存帖子快照
+- 下载媒体
+
+### `ensureCacheDirs(cacheDir)`
+
+职责：
+
+- 创建：
+  - `${cacheDir}/posts`
+  - `${cacheDir}/media`
+
+### `saveSnapshot(cacheDir, redditPostId, payload)`
+
+职责：
+
+- 将帖子原始 JSON 保存为：
+  - `posts/{redditPostId}.json`
+
+### `downloadMediaAssets(cacheDir, postId, mediaUrls, maxConcurrentDownloads)`
+
+职责：
+
+1. 去重媒体 URL
+2. 创建帖子专属目录
+3. 使用 `runLimited` 限制并发下载
+4. 每个文件按 URL 的 sha1 生成文件名
+5. 存储文件并返回 `MediaAsset` 数组
+
+成功返回：
+
+- `downloadStatus = completed`
+
+失败返回：
+
+- `downloadStatus = failed`
+- `localPath = null`
+
+### `resolveExtension(sourceUrl, mimeType)`
+
+职责：
+
+- 先从 URL 提取后缀
+- 如果提取不到，再看 MIME type
+- 最后回退 `.bin`
+
+### `runLimited(items, limit, mapper)`
+
+职责：
+
+- 一个通用的受限并发执行器
+
+说明：
+
+- 它通过共享 `index` 分发任务
+- 当前实现简单直接，适合下载场景
+
+排错重点：
+
+- 图片没下载：先看 `media_assets.download_status`
+- 图片后缀异常：检查 `resolveExtension`
+
+---
+
+## 13. AI 层 `src/main/ai-service.ts`
+
+职责：
+
+- 标题翻译
+- 正文翻译
+- 摘要生成
+
+### `constructor(settingsProvider)`
+
+职责：
+
+- 接收一个函数而不是设置对象本身
+- 这样每次调用都能拿到最新设置
+
+### `translateTitle(text)`
+
+职责：
+
+- 如果没配置 AI Key，则直接返回原文
+- 否则调用当前 provider 的翻译实现
+
+- 当前实现：
+
+- provider 为 `Gemini`
+- 使用 `translationModel`
+- 通过 prompt 要求输出简体中文且仅返回翻译文本
+
+### `translateBody(text)`
+
+职责：
+
+- 与 `translateTitle` 结构类似
+- 对正文文本做中文翻译
+
+### `summarize(title, body)`
+
+职责：
+
+- 如果没有 Gemini Key，走本地 fallback 摘要
+- 否则请求 Gemini `generateContent`
+
+Prompt 策略：
+
+- 面向中文 feed 阅读器
+- 输出 2 句中文短句
+- 不要 markdown
+- 聚焦“发生了什么、为什么重要”
+
+正文截断：
+
+- `Body` 部分被切到 12000 字符以内
+
+### `fallbackSummary(text)`
+
+职责：
+
+- 归一化空白
+- 空文本时返回固定提示
+- 长文本截断到 120 字符
+
+排错重点：
+
+- 摘要看起来像原文截断：通常说明 Gemini Key 没配置或调用失败
+- 标题仍为英文：通常是 Gemini Key 没配置、翻译模型不可用，或调用失败
+
+---
+
+## 14. Preload 层 `src/preload/index.ts`
+
+职责：
+
+- 使用 `contextBridge` 向浏览器环境暴露安全 API
+
+暴露对象：
+
+- `window.redditDesk`
+
+当前所有方法：
+
+- `getDashboard`
+- `getTopics`
+- `createTopic`
+- `toggleTopic`
+- `deleteTopic`
+- `getFeed`
+- `getPostDetail`
+- `translateBody`
+- `runRefresh`
+- `searchPosts`
+- `getSettings`
+- `saveSettings`
+- `getTasks`
+
+维护价值：
+
+- 前端不直接接触 `ipcRenderer.invoke(channel, ...)` 细节
+- 所有渲染层调用统一从这里进入
+
+---
+
+## 15. React 入口 `src/renderer/main.tsx`
+
+职责：
+
+- 创建 React root
+- 用 `StrictMode` 渲染 `App`
+- 引入全局样式
+
+这是纯入口文件，没有业务逻辑。
+
+---
+
+## 16. 前端容器层 `src/renderer/App.tsx`
+
+这是前端最核心的文件，负责：
+
+- 页面级状态
+- 页面切换
+- 拉总览数据
+- 发起所有主要操作
+
+### 16.1 状态变量
+
+- `dashboard`
+- `view`
+- `selectedPostId`
+- `detail`
+- `searchQuery`
+- `searchResults`
+- `busyLabel`
+- `statusMessage`
+- `isPending`
+
+### 16.2 `loadDashboard`
+
+职责：
+
+- 调用 `window.redditDesk.getDashboard()`
+- 更新首页总状态
+
+实现特点：
+
+- 用了 `useEffectEvent`
+- 避免 effect 中依赖函数变化导致的重复订阅问题
+
+### 16.3 首次加载和轮询
+
+`useEffect(() => { ... }, [loadDashboard])`
+
+职责：
+
+- 首次进入时加载 dashboard
+- 每 60 秒重新加载一次 dashboard
+
+注意：
+
+- 这里的前端轮询只负责刷新界面
+- 不是后台抓取调度器
+- 后台抓取调度器在 `AppService.scheduleRefreshLoop()`
+
+### 16.4 详情加载 effect
+
+当 `selectedPostId` 改变时：
+
+1. 请求 `getPostDetail(postId)`
+2. 更新 `detail`
+3. 用 `cancelled` 变量防止过期请求回写
+
+### 16.5 `runAction(label, action)`
+
+职责：
+
+- 前端统一操作包装器
+
+做的事情：
+
+1. 设置 `busyLabel`
+2. 清空旧状态提示
+3. 执行 action
+4. 重新加载 dashboard
+5. 设置完成或失败消息
+6. 清理 busy 状态
+
+这是前端最重要的“统一副作用管理函数”。
+
+### 16.6 页面行为函数
+
+#### `openPost(postId)`
+
+- 切换到 `detail` 页面
+- 设置选中帖子 id
+- 使用 `startTransition`
+
+#### `handleRefresh(topicId?)`
+
+- 调后台刷新
+
+#### `handleCreateTopic(type, query)`
+
+- 新建 topic
+
+#### `handleToggleTopic(topic)`
+
+- 切换启用状态
+
+#### `handleDeleteTopic(topicId)`
+
+- 删除 topic
+
+#### `handleTranslateBody()`
+
+- 如果有选中帖子，则触发正文翻译
+- 并将返回的新详情写回 `detail`
+
+#### `handleSearch(query)`
+
+- 直接调用 `searchPosts`
+- 不走 `runAction`
+- 因为搜索结果不需要强制刷新 dashboard
+
+#### `handleSaveSettings(settings)`
+
+- 保存设置
+- 成功后手动把 `settings` 合并回 dashboard
+
+### 16.7 渲染结构
+
+布局分三栏：
+
+- 左侧：`Sidebar`
+- 中间：`FeedView / TopicsView / SearchView / SettingsView / DetailView`
+- 右侧：`ActivityRail`
+
+### 16.8 视图切换规则
+
+- 默认 `feed`
+- 点击侧边栏切换页面
+- 点击帖子进入 `detail`
+- `detail` 点击返回时只切回 `feed`
+
+当前说明：
+
+- 没有保留“从搜索结果进入，再返回搜索页”的来源信息
+- 返回统一回 feed
+
+这是后续可优化点。
+
+---
+
+## 17. 前端组件层
+
+## 17.1 `Sidebar.tsx`
+
+职责：
+
+- 左侧导航
+- 展示：
+  - 当前应用名称
+  - 页面菜单
+  - Posts / Topics / Tasks 数量
+
+常量：
+
+- `items`
+  - 定义四个主页面：
+    - Feed
+    - Topics
+    - Search
+    - Settings
+
+函数：
+
+- `Sidebar(props)`
+  - 根据 `currentView` 给当前项加 `active`
+
+---
+
+## 17.2 `ActivityRail.tsx`
+
+职责：
+
+- 显示运行时信息和最近任务
+
+显示内容：
+
+- 刷新周期
+- 缓存目录
+- 下载并发
+- 当前 busyLabel
+- 当前 statusMessage
+- 最近任务卡片
+
+这里是排错最先看的前端面板。
+
+---
+
+## 17.3 `FeedView.tsx`
+
+职责：
+
+- 首页帖子列表
+
+主要行为：
+
+- 顶部 `Refresh All`
+- 遍历 `feed`
+- 点击卡片进入详情
+
+显示字段：
+
+- subreddit
+- 抓取时间
+- 中文标题
+- 原标题
+- 中文摘要
+- 分数
+- 评论数
+- 命中话题标签
+
+---
+
+## 17.4 `TopicsView.tsx`
+
+职责：
+
+- 创建、查看、刷新、启停、删除 topic
+
+本地状态：
+
+- `type`
+- `query`
+
+函数：
+
+#### `handleSubmit(event)`
+
+- 阻止表单默认提交
+- 校验 query 非空
+- 调用 `onCreateTopic`
+- 创建成功后清空输入框
+
+显示内容：
+
+- Topic 类型
+- Query
+- 是否启用
+- 上次刷新时间
+
+操作按钮：
+
+- `Refresh`
+- `Pause / Enable`
+- `Delete`
+
+---
+
+## 17.5 `DetailView.tsx`
+
+职责：
+
+- 展示完整帖子详情
+
+内部组件：
+
+### `CommentTree`
+
+职责：
+
+- 递归渲染评论树
+
+实现方式：
+
+- 遍历 `comments`
+- 使用 `marginLeft` 和 `depth` 做缩进
+- 如果有 `children`，递归渲染
+
+### `DetailView(props)`
+
+主要展示区块：
+
+- 返回按钮
+- 帖子头部信息
+- 主贴正文
+- 正文翻译按钮
+- 离线图片
+- 评论树
+
+关键细节：
+
+- 图片使用 `file://{localPath}` 加载本地缓存
+- 如果媒体下载失败，显示 fallback 文字
+- 如果帖子没有正文，显示“可能是链接帖”
+
+---
+
+## 17.6 `SearchView.tsx`
+
+职责：
+
+- 搜索历史归档
+
+使用了：
+
+- `useDeferredValue(query)`
+
+用途：
+
+- 把当前输入词延后展示在副文本里
+- 这不是防抖搜索，只是弱化渲染优先级
+
+当前逻辑：
+
+- 搜索动作只在点击 `Search` 按钮时触发
+- 没有输入联想、没有实时查询
+
+---
+
+## 17.7 `SettingsView.tsx`
+
+职责：
+
+- 编辑运行配置
+
+本地状态：
+
+- `draft`
+
+同步逻辑：
+
+- `useEffect` 当 `settings` 变化时，重置 `draft`
+
+函数：
+
+#### `handleSubmit(event)`
+
+- 阻止默认提交
+- 把数值字段强制转成 `Number`
+- 调用 `onSave`
+
+可编辑字段：
+
+- 刷新周期
+- 缓存目录
+- AI Provider
+- AI Key
+- AI Base URL
+- 摘要模型
+- 翻译模型
+- Reddit source 模式
+- Reddit OAuth 凭据
+- Reddit User-Agent
+- 下载并发
+
+---
+
+## 18. 样式层 `src/renderer/styles.css`
+
+这个文件没有业务逻辑，但定义了整体视觉结构与响应式行为。
+
+### 18.1 设计令牌
+
+在 `:root` 中定义了：
+
+- 背景色
+- 面板色
+- 文字色
+- 边框色
+- 强调色
+- 成功/危险色
+
+### 18.2 主布局
+
+- `.app-shell`
+  - 三栏 grid
+- `.sidebar-shell`
+  - 左侧导航栏
+- `.main-stage`
+  - 中间主内容区
+- `.rail-shell`
+  - 右侧任务面板
+
+### 18.3 通用卡片系统
+
+统一为这些类提供玻璃感卡片风格：
+
+- `.panel-card`
+- `.hero-card`
+- `.detail-hero`
+- `.feed-card`
+- `.result-card`
+- `.empty-state`
+
+### 18.4 交互控件
+
+- `.primary-button`
+- `.ghost-button`
+- `.topic-actions button`
+- `.search-row button`
+
+### 18.5 内容区域
+
+- `.feed-grid`
+- `.search-results`
+- `.panel-grid`
+- `.detail-columns`
+- `.topic-list`
+- `.comment-stack`
+- `.media-grid`
+
+### 18.6 性能相关点
+
+- `content-visibility: auto`
+  - 应用于：
+    - `.feed-card`
+    - `.result-card`
+    - `.topic-card`
+    - `.task-card`
+    - `.comment-card`
+    - `.media-card`
+
+这能减少长列表渲染开销。
+
+### 18.7 响应式规则
+
+#### `@media (max-width: 1280px)`
+
+- 从三栏变两栏
+- 右侧面板挪到下方
+
+#### `@media (max-width: 960px)`
+
+- 进一步变成单栏
+- 详情双列改单列
+
+---
+
+## 19. 关键运行链路逐层拆解
+
+## 19.1 启动时发生什么
+
+1. Electron ready
+2. `bootstrap()`
+3. 建立 `AppService`
+4. 数据库初始化
+5. 确保缓存目录存在
+6. 建立刷新 timer
+7. 注册 IPC
+8. 创建窗口
+9. React `App` 挂载
+10. `loadDashboard()`
+11. 首页拿到：
+    - topics
+    - feed
+    - tasks
+    - settings
+
+---
+
+## 19.2 点击 “Refresh All” 发生什么
+
+1. `FeedView` 点击按钮
+2. 调用 `App.handleRefresh()`
+3. `runAction()` 设置忙碌态
+4. 调用 `window.redditDesk.runRefresh()`
+5. preload -> IPC -> `AppService.refresh()`
+6. 逐个 topic 调 `refreshTopic()`
+7. 抓帖子、存快照、写库、抓评论、下图、翻译标题、生成摘要
+8. 更新任务状态
+9. 前端 `runAction()` 再次拉 `dashboard`
+10. UI 列表刷新
+
+---
+
+## 19.3 点击帖子进入详情发生什么
+
+1. Feed/Search 卡片点击
+2. `openPost(postId)`
+3. `view = detail`
+4. `selectedPostId = postId`
+5. `useEffect` 监听到变化
+6. 调用 `getPostDetail(postId)`
+7. 数据库查出：
+   - 主贴
+   - 正文
+   - 媒体
+   - 评论
+8. `buildCommentTree()` 转成树
+9. `DetailView` 渲染
+
+---
+
+## 19.4 点击 “Translate Body” 发生什么
+
+1. `DetailView` 触发 `onTranslateBody`
+2. `App.handleTranslateBody()`
+3. `runAction()`
+4. 调 `window.redditDesk.translateBody(postId)`
+5. `AppService.translateBody()`
+6. 创建任务
+7. 数据库读取帖子正文
+8. `AIService.translateBody()`
+9. `DatabaseService.updateBodyTranslation()`
+10. 再查一次详情
+11. 前端写回新的 `detail`
+
+---
+
+## 19.5 搜索发生什么
+
+1. 用户输入 query
+2. `SearchView` 保存 query 到 `App`
+3. 用户点 Search
+4. `App.handleSearch(query)`
+5. `DatabaseService.searchPosts(query)`
+6. 先尝试 FTS
+7. 失败或无结果再回退 `LIKE`
+8. 搜索结果卡片渲染出来
+
+---
+
+## 20. 主要排错入口
+
+## 20.1 UI 按钮点击无效
+
+优先检查顺序：
+
+1. 对应组件是否调用了 props handler
+2. `App.tsx` 中是否实现该 handler
+3. preload 是否暴露方法
+4. IPC 是否注册 channel
+5. `AppService` 是否有对应方法
+
+---
+
+## 20.2 刷新后没有帖子
+
+优先检查：
+
+1. `ActivityRail` 中 tasks 是否报错
+2. `AppService.refreshTopic()` 是否进入 catch
+3. `RedditClient.fetchTopicPosts()` 是否拿到数据
+4. `DatabaseService.upsertPost()` 是否成功
+
+---
+
+## 20.3 有帖子但没有中文标题/摘要
+
+优先检查：
+
+1. `AIService.translateTitle()`
+2. `AIService.summarize()`
+3. API Key 是否配置
+4. `updateLocalizedPost()` 是否被调用
+
+---
+
+## 20.4 详情页没有评论
+
+优先检查：
+
+1. `RedditClient.fetchComments()`
+2. `collectComments()` 是否把节点过滤掉了
+3. `replaceComments()` 是否写入数据库
+4. `buildCommentTree()` 是否把父子关系建错了
+
+---
+
+## 20.5 搜索搜不到中文
+
+优先检查：
+
+1. `refreshSearchDocument()` 是否被触发
+2. `search_documents` 是否有数据
+3. `trySearchFromFts()` 是否返回空
+4. 搜索词长度是否 < 3，导致直接走 `LIKE`
+
+---
+
+## 20.6 图片无法显示
+
+优先检查：
+
+1. `downloadMediaAssets()` 是否返回 `completed`
+2. `localPath` 是否存在
+3. `setPostThumbnail()` 是否写入
+4. `DetailView` 中 `file://` 路径是否正确
+
+---
+
+## 21. 当前版本的结构性限制
+
+### 21.1 Topic 唯一键设计偏紧
+
+当前 `topics.query unique`，导致：
+
+- `subreddit = python`
+- `keyword = python`
+
+不能共存。
+
+更合理的后续方案：
+
+- 改成 `(type, query)` 联合唯一键
+
+### 21.2 评论不进全文索引
+
+当前只索引：
+
+- 标题
+- 摘要
+- 正文
+
+不索引评论。
+
+### 21.3 刷新队列只有全局锁
+
+`refreshInFlight` 是全局布尔锁：
+
+- 正在刷新时再次点刷新会直接返回空数组
+- 没有按 topic 的细粒度并发控制
+
+### 21.4 后台任务没有持久重试机制
+
+当前只有：
+
+- task 日志
+- 状态更新
+
+没有真正的失败任务队列与自动重试。
+
+### 21.5 缺少测试层
+
+当前没有：
+
+- 单元测试
+- 集成测试
+- UI 测试
+
+---
+
+## 22. 建议的迭代顺序
+
+### 第一优先级
+
+- 把 `topics` 的唯一键改为 `(type, query)`
+- 增加日志细化和错误展示
+- 给搜索结果增加更好的高亮 snippet
+
+### 第二优先级
+
+- 评论可选翻译
+- 评论可选纳入全文索引
+- 增加刷新失败重试
+
+### 第三优先级
+
+- Reddit OAuth
+- 系统托盘
+- 开机自启
+- 通知
+- 图标和品牌资源
+
+---
+
+## 23. 最后总结
+
+如果只记住这套系统的一个核心事实，那就是：
+
+> 这是一个“React 前端 + Electron IPC + AppService 协调 + SQLite/文件缓存落地 + Reddit/AI 外部接口”的单机桌面应用。
+
+它的主链路可以概括成：
+
+1. 前端发起动作
+2. preload 暴露 API
+3. IPC 转发给 AppService
+4. AppService 协调 Reddit / Cache / AI / DB
+5. DatabaseService 输出前端可消费的结构
+6. React 重新渲染页面
+
+后续排错和迭代时，建议永远沿着这条链路定位，而不要只盯住某一层。

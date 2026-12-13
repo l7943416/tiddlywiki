@@ -1,0 +1,75 @@
+caption: 作者档案：方路
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 方路
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/方路.md
+vault-zone: 文学
+
+# 方路
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `10` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `10` 篇），主署名正文约 `14,962` 字
+- **副刊活跃年份**：`2020–2025`
+- **专栏 / 特辑**：`4·23书香日特辑` · `杨牧特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-12-16` | [[沒有人写信给少校（下）|方路沒有人写信给少校下]] | 星洲日报·文艺春秋 | `1,294` |
+| `2025-12-12` | [[没有人写信给少校（上）|方路没有人写信给少校上]] | 星洲日报·文艺春秋 | `2,163` |
+| `2023-01-06` | [[聊斋拾疫|方路聊斋拾疫]] | 星洲日报·文艺春秋 | `3,539` |
+| `2022-04-26` | [[我的字迹，我的书（下篇）|423书香日特辑我的字迹我的书下篇]]（合辑/合著） | 4·23书香日特辑 | `580` |
+| `2022-04-08` | [[别再想小狗的事|方路别再想小狗的事]] | 星洲日报·文艺春秋 | `3,119` |
+| `2021-03-05` | [[哭墙叙者──给Yehuda Amichai|方路哭墙叙者给Yehuda_Amichai]] | 星洲日报·文艺春秋 | `405` |
+| `2020-11-17` | [[第五月台|方路第五月台]] | 星洲日报·文艺春秋 | `230` |
+| `2020-09-18` | [[一碗香炉|方路一碗香炉]] | 星洲日报·文艺春秋 | `3,418` |
+| `2020-07-10` | [[逃亡叙述者|方路逃亡叙述者]] | 星洲日报·文艺春秋 | `570` |
+| `2020-03-27` | [[介壳虫主人|杨牧特辑方路_介壳虫主人]] | 杨牧特辑 | `224` |

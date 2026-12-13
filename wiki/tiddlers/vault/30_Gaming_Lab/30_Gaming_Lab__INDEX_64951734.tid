@@ -1,0 +1,28 @@
+caption: 30_Gaming_Lab 分区索引
+created: 20261207072845000
+domain: gaming-lab
+kind: index
+modified: 20261207072845000
+status: active
+tags: obsidian-vault 热区主档 30_Gaming_Lab
+title: 30_Gaming_Lab/_INDEX
+type: text/markdown
+valid-as-of: 2026-12-07
+vault-path: 30_Gaming_Lab/_INDEX.md
+vault-zone: 30_Gaming_Lab
+
+# `30_Gaming_Lab` · 游戏深度机制、全收集考据与实机模拟
+
+返回总目录：[[_MASTER_INDEX]]
+
+## 游戏机制与全收集主档
+
+- [[觅长生_正式版全攻略与全丹方图鉴]] — `v1.0.042` 千年防错过时间轴、NPC 延寿 MOD 与 5 大寿元丹、128 全丹方与 83 平替表、29 篇社区指南纠错
+- [[群星_4.6意志之力与游牧毒圣构筑主档]] — `Stellaris 4.6 Corona Borealis` + `Willpower` 游牧毒圣五重士兵叠乘、30 格巨球免费排毒转定居与银心黑洞真结局
+- [[群星_4.6.1寻宝猎人游牧巨企生物虚拟龙构筑主档]] — `Stellaris 4.6.1` 寻宝猎人 + 游牧巨企 + 生物舰船 + 虚拟飞升 + `巨兽之怒` 全流程：平等主义红线、黑针 7 选项、战备配装、驿站/分部/附庸防叛乱
+
+## Linux 模组与掌机模拟生态
+
+- [[RimWorld_本机实盘与Mod排障基线]] — 本机 `RimWorld 1.6.4871` 全 `5` 部官方 DLC 对照、云存档与 `ModsConfig` 基线、Wayland/`RX 9060 XT` 参数、双端 `rimsage` 与本地 `846` 工坊 `rg` 排障及 `1.7 Waylith` 兼容定论
+- [[Linux_Proton与Switch模拟器实机配置]] — `Proton 11` `/dev/ntsync`、《觅长生》/《鬼谷八荒》Mod 注入、`Ryujinx` 与 `Eden` 六作存档互通及 `？？？` 固件字库排障
+- [[Switch2_转译重编译生态与硬件矩阵]] — Switch 2 模拟器传闻证伪、Switch 1 32-bit 静态重编译进展与 `x86 PC vs Apple Silicon Mac` 硬件性能矩阵

@@ -1,0 +1,66 @@
+caption: 作者档案：林海崴
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 林海崴
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/林海崴.md
+vault-zone: 文学
+
+# 林海崴
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`副刊收录作者`
+- **本库收录**：共 `2` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `2` 篇），主署名正文约 `1,544` 字
+- **副刊活跃年份**：`2025`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-08-29` | [[政治诗三首|林海崴政治诗三首]] | 星洲日报·文艺春秋 | `1,316` |
+| `2025-07-01` | [[一颗消失的星球引发的祭典|林海崴一颗消失的星球引发的祭典]] | 星洲日报·文艺春秋 | `228` |

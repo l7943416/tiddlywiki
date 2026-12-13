@@ -1,0 +1,77 @@
+caption: 作者档案：谢明成
+created: 20261213031416000
+domain: literature
+modified: 20261213031416000
+tags: obsidian-vault 冷区归档 文学 作者 文学/作者 文学/圈层/马华文学
+title: 谢明成
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 文学/作者/谢明成.md
+vault-zone: 文学
+
+# 谢明成
+
+返回：[[作者总名录|文学/作者/_INDEX]] ｜ [作者数据库](../作者数据库.base) ｜ [[文学总索引|文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `8` 篇（单行本 `0` 部 · 独立散篇 `1` 篇 · 《文艺春秋》 `7` 篇），主署名正文约 `9,011` 字
+- **副刊活跃年份**：`2019–2021`
+- **专栏 / 特辑**：`杨牧特辑`
+
+## 作家简介
+
+马华创作者，曾以《如行的话》获 2016 年第一届海鸥青年文学奖小说首奖。本库跨区收录该首奖短篇及《文艺春秋》7 篇作品。
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2021-08-03` | [[拟态|谢明成拟态]] | 星洲日报·文艺春秋 | `312` |
+| `2021-07-06` | [[无藕|谢明成无藕]] | 星洲日报·文艺春秋 | `254` |
+| `2021-02-23` | [[吃饭|谢明成吃饭]] | 星洲日报·文艺春秋 | `268` |
+| `2021-01-08` | [[诗三首|谢明成诗三首]] | 星洲日报·文艺春秋 | `439` |
+| `2020-04-28` | [[诗两首|谢明成诗两首]] | 星洲日报·文艺春秋 | `629` |
+| `2020-03-27` | [[零方向──听〈Black, Brown & Beige〉，悼杨牧|杨牧特辑谢明成零方向听Black_Brown_Beige悼杨牧]] | 杨牧特辑 | `136` |
+| `2019-10-29` | [[赞美的经过|谢明成赞美的经过]] | 星洲日报·文艺春秋 | `206` |
+| 短篇小说 | [[如行的话|如行的话 - 谢明成]] | 第一届海鸥青年文学奖 | `6,767` |

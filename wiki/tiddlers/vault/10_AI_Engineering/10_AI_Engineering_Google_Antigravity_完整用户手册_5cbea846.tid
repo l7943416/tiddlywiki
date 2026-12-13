@@ -1,0 +1,1940 @@
+caption: Google Antigravity 深度用户手册
+created: 20261130015058000
+domain: ai-engineering
+evidence-grade: A
+kind: canonical-guide
+modified: 20261130015058000
+review-after: 2027-05-25
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering google-antigravity ai-agent mcp agy-cli skills handbook
+title: Google_Antigravity_完整用户手册
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 10_AI_Engineering/Google_Antigravity_完整用户手册.md
+vault-zone: 10_AI_Engineering
+
+![Google Antigravity 平台界面概览](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/antigravity_interface.png)
+
+> [!NOTE]
+> **版本对齐与修订说明**：本手册已于 **2026 年 11 月 25 日**基于 Google Antigravity 官方在线文档（`antigravity.google/docs`）、官方变更日志、Gemini API 文档及本地实测环境完成全面勘误与升级，对齐 **Antigravity App `v2.35.1`**、**Antigravity CLI (`agy`) `v1.5.16`**、**Antigravity IDE `v2.8.0`**、**Antigravity IDE Extensions `v1.13.0`** 与 **Antigravity Python SDK `v0.1.24`**。
+
+---
+
+## 关于本手册
+
+本手册系统梳理 Google Antigravity 代理优先开发平台的完整技术架构与实战配置，核心涵盖：
+
+- **五大官方产品形态**：Antigravity App 桌面端、`agy` 终端 CLI、独立 Antigravity IDE、七大主流编辑器扩展（VS Code、JetBrains、Visual Studio 2026、Zed、Xcode、Eclipse、Android Studio）以及 Python SDK（`google-antigravity`）。
+- **前沿模型与双模型编排**：Gemini 4 系列（`Neon`、`Carbon`、`Hydrogen`）、`Orchestrator` 规划—执行双模型协作机制、Claude 5.5 系列推理模型以及 `Low` / `Medium` / `High` / `Extra`（`xhigh`）动态思考档位。
+- **MCP 与交互式 MCP Apps**：`~/.gemini/config/mcp_config.json` 与 `.agents/mcp_config.json` 标准配置、`stdio` 与 `Streamable HTTP` 传输、工具惰性加载（Lazy Loading）、OAuth 2.0 PKCE / CIMD 认证以及 `ui://` 交互式视图。
+- **统一定制体系（`.agents/` 与 `~/.gemini/config/`）**：`AGENTS.md` / `GEMINI.md`、模块化规则（`trigger` 激活机制）、开放标准 Agent Skills（替代已弃用的旧版静态 Workflows）、自定义子代理、Plugins、生命周期 Hooks 与后台 Sidecars / Automations。
+- **Nano Banana 2.1 视觉生成**：内置图像生成工具与 `google-genai` SDK 最新调用规范。
+- **多代理协同与安全沙箱**：`/plan`、`/grill-me`、`/goal`、`/boost`、`/swarm`、`/teamwork`、`/run-workflow` 编排矩阵，以及基于操作系统原生原语的终端沙箱与 `Deny > Ask > Allow` 细粒度权限引擎。
+
+---
+
+## 目录
+
+1. [第一章 概述与平台产品矩阵](#第一章-概述与平台产品矩阵)
+2. [第二章 MCP 与 MCP Apps 配置指南](#第二章-mcp-与-mcp-apps-配置指南)
+3. [第三章 规则系统与定制发现机制](#第三章-规则系统与定制发现机制)
+4. [第四章 GEMINI.md 与 AGENTS.md 及扩展生态](#第四章-geminimd-与-agentsmd-及扩展生态)
+5. [第五章 Nano Banana 2.1 图像生成功能](#第五章-nano-banana-21-图像生成功能)
+6. [第六章 规划模式与多代理协同编排](#第六章-规划模式与多代理协同编排)
+7. [第七章 权限引擎与原生终端沙箱安全](#第七章-权限引擎与原生终端沙箱安全)
+8. [第八章 安装认证与套餐配额及排障](#第八章-安装认证与套餐配额及排障)
+9. [第九章 高级全栈开发工作流实战](#第九章-高级全栈开发工作流实战)
+10. [第十章 外部工具与主流生态集成](#第十章-外部工具与主流生态集成)
+11. [第十一章 模型路由与上下文性能优化](#第十一章-模型路由与上下文性能优化)
+12. [第十二章 Gemini Enterprise 企业级部署](#第十二章-gemini-enterprise-企业级部署)
+13. [第十三章 移动端与跨平台应用开发](#第十三章-移动端与跨平台应用开发)
+14. [第十四章 Prompt 工程与上下文引用进阶](#第十四章-prompt-工程与上下文引用进阶)
+15. [第十五章 官方文档体系与社区生态](#第十五章-官方文档体系与社区生态)
+16. [第十六章 平台演进回顾与技术前瞻](#第十六章-平台演进回顾与技术前瞻)
+17. [附录 A 分端快捷键与核心斜杠命令速查](#附录-a-分端快捷键与核心斜杠命令速查)
+18. [附录 B 全局与工作区目录结构参考](#附录-b-全局与工作区目录结构参考)
+19. [附录 C 核心术语表](#附录-c-核心术语表)
+20. [附录 D 官方文档与验证资源汇总](#附录-d-官方文档与验证资源汇总)
+21. [附录 E Nano Banana 2.1 提示词食谱](#附录-e-nano-banana-21-提示词食谱)
+22. [附录 F 标准定制配置文件模板](#附录-f-标准定制配置文件模板)
+23. [附录 G 自定义 MCP 服务器开发完整指南](#附录-g-自定义-mcp-服务器开发完整指南)
+24. [附录 H Agent Skills 与动态工作流模板集](#附录-h-agent-skills-与动态工作流模板集)
+25. [附录 I 真实常见报错诊断速查表](#附录-i-真实常见报错诊断速查表)
+26. [附录 J 配额监控与研发效能评估指标](#附录-j-配额监控与研发效能评估指标)
+
+---
+
+## 第一章 概述与平台产品矩阵
+
+### 1.1 什么是 Google Antigravity
+
+Google Antigravity 最初于 2025 年 11 月 18 日首次发布，是由 Google DeepMind 联合模型与工程团队打造的**代理优先开发与协作平台（Agent-First Development Platform）**。经过 2026 年的持续迭代，Antigravity 已从早期的单一 IDE 形态演进为覆盖桌面指挥中心、命令行终端、多款主流 IDE 扩展、独立编辑器与可编程 Python SDK 的完整产品家族。
+
+平台的核心理念是将开发者的重心从逐行编写样板代码提升至**架构设计、约束定义与验证把关**。所有客户端共享同一套与 Gemini 前沿模型协同训练的底层 Agent Harness，具备以下核心能力：
+
+- **自主规划与对齐**：通过 `/plan` 与 `/grill-me` 在改写代码前探索依赖关系、澄清边界条件并生成可批注的实施计划。
+- **跨环境执行与原生沙箱**：跨代码库、操作系统级终端沙箱与内置浏览器执行多步工程操作。
+- **多代理异步并发**：支持后台子代理（Subagents）、消息板集群（`/swarm`）、深度挑战流水线（`/boost`）、里程碑团队（`/teamwork`）及 Python 动态编排脚本（`/run-workflow`）。
+- **可验证交付物（Artifacts）**：自动输出实施计划、多文件差异视图（Code Diffs）、测试验证演练（Walkthrough）、交互式前端微件（`/generative_ui`）以及浏览器操作录屏。
+
+### 1.2 统一技术架构与五大产品形态
+
+```text
+┌──────────────────────────────────────────────────────────────────────┐
+│                     Google Antigravity 统一平台                       │
+├──────────────┬──────────────┬──────────────┬────────────┬────────────┤
+│ Antigravity  │ Antigravity  │ Antigravity  │    IDE     │   Python   │
+│  App 桌面端  │   CLI (agy)  │   独立 IDE   │  官方扩展  │    SDK     │
+│  (v2.35.1+)  │  (v1.5.16+)  │   (v2.8.0+)  │ (v1.13.0+) │ (v0.1.24+) │
+└──────┬───────┴──────┬───────┴──────┬───────┴─────┬──────┴─────┬──────┘
+       │              │              │             │            │
+       └──────────────┴──────────────┼─────────────┴────────────┘
+                                     ▼
+          ┌────────────────────────────────────────────────────┐
+          │   共享 Agent Harness / Language Server / ACP 协议  │
+          │  (统一认证 · 细粒度权限引擎 · 原生 OS 终端沙箱)    │
+          └──────────────────────────┬─────────────────────────┘
+                                     │
+        ┌────────────────────────────┼────────────────────────────┐
+        ▼                            ▼                            ▼
+┌───────────────┐          ┌───────────────────┐        ┌──────────────────┐
+│ 前沿推理模型  │          │   统一定制体系    │        │ 外部工具与运行时 │
+│ · Gemini 4    │          │ · AGENTS/GEMINI   │        │ · MCP / MCP Apps │
+│ · Orchestrator│          │ · Rules & Skills  │        │ · 内置浏览器代理 │
+│ · Claude 5.5  │          │ · Subagents/Hooks │        │ · Git Worktrees  │
+│ · LiteRT 本地 │          │ · Plugins/Sidecar │        │ · Remote / SSH   │
+└───────────────┘          └───────────────────┘        └──────────────────┘
+```
+
+各产品形态的定位与适用场景如下表所示：
+
+| 产品形态 | 最新版本基准 | 核心交互界面 | 典型适用场景 |
+| --- | --- | --- | --- |
+| **Antigravity App** | `v2.35.1` | 独立桌面端（支持软件工程与知识工作双布局） | 多项目并行管理、Swarm 看板、定时自动化、MCP Apps |
+| **Antigravity CLI (`agy`)** | `v1.5.16` | 终端 TUI、无头模式（`agy -p`）与 `agy acp` | 键盘流终端开发、SSH 远程开发、CI/CD 自动化流水线 |
+| **Antigravity IDE Extensions** | `v1.13.0` | VS Code、JetBrains、VS 2026、Zed、Xcode、Eclipse、Android Studio | 在现有主力编辑器内原生使用侧边栏代理与差异审查（支持企业版） |
+| **Antigravity IDE** | `v2.8.0` | 基于 VS Code 构建的独立 AI 编辑器 | 个人开发者一体化编码、Tab 超级补全与行内指令（不支持企业版登录） |
+| **Antigravity SDK** | `v0.1.24` | Python 3.10+ 异步编程接口（`google-antigravity`） | 构建自定义代理管线、结构化输出测试与设备端离线 `LiteRT` 模型运行 |
+
+![Agent Manager 与多代理协同界面展示](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/agent_manager_view.png)
+
+图 1-1：由早期 Agent Manager 演进而来的 Antigravity 桌面指挥中心界面，支持多会话、子代理、终端、Artifacts 与浏览器分栏联动。
+
+### 1.3 支持的推理模型与 Orchestrator 协作机制
+
+截至 2026 年 11 月，Antigravity 已全面升级至 **Gemini 4** 与 **Claude 5.5** 代际，并引入单会话双模型协同的 **Orchestrator** 模式。用户可在输入框下方的模型选择器或 CLI 的 `/model`、`/effort` 命令中随时调整模型与思考档位（`Low`、`Medium`、`High`，部分模型支持第 4 档 `Extra` / CLI `xhigh`）：
+
+| 模型名称 | 思考档位与上下文规格 | 可用订阅层级 | 核心定位与生命周期状态 |
+| --- | --- | --- | --- |
+| **Gemini 4 Neon** | `Low` / `Medium` / `High` / `Extra`（`xhigh`），最高 `512K` 上下文 | 付费 Pro、Ultra、Enterprise | 付费档默认旗舰模型，适合复杂架构设计、跨多库重构与高难度推理 |
+| **Gemini 4 Carbon** | `Low` / `Medium` / `High` | 付费 Pro、Ultra、Enterprise | 深度工程分析与稳健代码实现，亦为企业版 Orchestrator 默认规划器 |
+| **Gemini 4 Hydrogen** | `Low` / `Medium` / `High` / `Extra`（`xhigh`） | 全层级可用（含 Free 与 Plus） | 免费档、Pro 试用档及 Python SDK 默认主力模型，兼顾高速度与推理质量 |
+| **Orchestrator** | 规划器 + 执行器自动交接（CLI 使用固定推理预算） | 付费 Pro、Ultra、Enterprise | 单会话内由大模型负责探索与规划审查，交由高速执行模型落地编码与测试 |
+| **Claude Opus 5.5 (thinking)** | `Low` / `Medium` / `High` | 付费 Pro（非试用）、Ultra、Enterprise | Anthropic 旗舰深度推理模型，可选作独立模型或 Orchestrator 规划器 |
+| **Claude Sonnet 5.5 (thinking)** | `Low` / `Medium` / `High` | 付费 Pro（非试用）、Ultra、Enterprise | 高效代码编写与审查，可选作独立模型或 Orchestrator 执行器 |
+| **Gemini 3.1 Pro / 3.7 & 3.6 Flash** | 企业级托管规格 | 仅 Gemini Enterprise | 面向企业合规固定版本需求保留的模型选项 |
+| **Gemini 4 Argon / 3.8 Flash / Claude 4.6 / GPT-OSS 120B** | 过渡期遗留模型 | 依具体套餐而定 | 官方已公告将于 **2026 年 11 月 30 日**正式下线，新项目请勿继续绑定 |
+
+> [!IMPORTANT]
+> **Orchestrator 工作机制说明**：`Orchestrator` 并非简单的前置请求路由器，而是在同一轮对话内由**规划模型（Orchestrator Model）**与**执行模型（Executor Model）**动态交接控制权。在 Google AI Pro 与 Ultra 桌面端中，可通过 `Settings > Models > Orchestrator Settings` 自定义规划器（支持 `Gemini 4 Neon`、`Gemini 4 Carbon`、`Gemini 4 Argon`、`Claude Opus 5.5`）与执行器（支持 `Gemini 4 Hydrogen`、`Claude Sonnet 5.5`）；在 Gemini Enterprise 中则固定配对 `Gemini 4 Carbon (High)` 与 `Gemini 4 Hydrogen (High)`。此外，平台内置图像生成工具固定调用 **Nano Banana 2** 系列视觉模型，无需手动切换主对话模型。
+
+### 1.4 界面布局与核心交付物 Artifacts
+
+在 **Antigravity App (`v2.30.0+`)** 中，首次登录个人账号时可根据工作性质选择两种界面布局（后续可随时在 `Settings > General > Interface Layout` 中切换）：
+
+- **Software Engineering（软件工程布局，默认）**：完整展示 Git 分支与 Worktree 隔离模式选择、文件变更审查、独立终端及开发向侧边栏面板。
+- **Knowledge Work（知识工作布局）**：面向研究、设计、数据分析与综合办公场景，支持直接从主页发起对话并在项目目录中原地协作，无需每次创建 Git Worktree。
+
+![代码差异视图 Artifact 示例](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/code_diff_artifact.png)
+
+图 1-2：代理在任务执行与验证阶段生成的可审查代码差异与交付物视图。
+
+平台生成的结构化 **Artifacts（交付物）** 支持在桌面端侧边栏、IDE 面板或 CLI（按 `Ctrl + R` 打开审查面板）中异步批注与审批：
+
+| Artifact 类型 | 核心用途 | 交互与审查方式 |
+| --- | --- | --- |
+| **Implementation Plan（实施计划）** | 在修改代码前给出技术方案、文件变更点与验证计划 | 支持行内评论（Comment）、选中文本引用（Quote）或点击 `Proceed` 批准执行 |
+| **Code Diffs（代码差异）** | 汇总跨文件新增、修改与删除的具体行级变更 | 在编辑器或侧边栏逐块接受、拒绝或提出修改意见 |
+| **Walkthrough（演练报告）** | 任务完成后汇总实现摘要、构建输出与自动化测试结果 | 用于合并或提交前的快速验收核对 |
+| **Screenshots & Browser Recordings** | 浏览器子代理捕获的页面截图与端到端交互录屏 | 直接在应用内回放 UI 流程，支持 `Cmd/Ctrl + F` 搜索全屏 HTML 交付物 |
+| **Generative UI（交互式微件）** | 通过 `/generative_ui` 即时构建的可交互图表、架构演示或原型 | 在对话流内嵌或侧边栏独立面板中直接交互操作 |
+
+---
+
+## 第二章 MCP 与 MCP Apps 配置指南
+
+### 2.1 什么是 Model Context Protocol (MCP)
+
+**Model Context Protocol (MCP)** 是连接 AI 代理与外部开发工具、数据库、本地服务及远程 API 的开放标准协议。在 Antigravity 中，MCP 服务器不仅能向代理暴露结构化上下文与安全可执行操作，还支持在桌面端渲染交互式界面：
+
+1. **Tools（工具）**：供代理调用的可执行操作（如执行只读 SQL、检索文档库、创建 Issue），受 Antigravity 权限系统（默认 `Ask`）管控。
+2. **Resources（资源）**：只读结构化数据源（如数据库 Schema、日志文件、配置快照）。
+3. **Prompts（提示模板）**：由服务端预定义的可复用指令模板。
+4. **MCP Apps（交互式界面，`v2.34.0+`）**：遵循开放规范 `io.modelcontextprotocol/ui` 与扩展命名空间 `com.google.antigravity/ui`，允许工具关联 `ui://` HTML 资源，在 Antigravity App 的对话流内嵌卡片、右侧辅助面板（`aux_pane`）、左侧全屏插件页（`global`）或自定义文件查看器（`file`）中渲染交互界面；而在 `agy` CLI 等非图形界面中，同一工具会自动回退使用纯文本 `content` 输出。
+
+![MCP 架构示意图](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/mcp_architecture.png)
+
+图 2-1：Antigravity 通过 MCP 客户端连接本地 `stdio` 子进程与远程 `Streamable HTTP` 服务。
+
+### 2.2 按客户端管理与安装 MCP 服务器
+
+不同 Antigravity 客户端均提供图形化或交互式入口来安装预置集成与 Marketplace 插件：
+
+- **Antigravity App**：点击左侧栏 **Customizations** → **Installed** → 滚动至 **MCP Servers** 区域，点击 **Add MCP Server (`+`)** 搜索并添加；也可进入 **Customizations** → **Marketplace** 安装打包了 MCP 与技能的官方插件（如 **Google Developer Knowledge**、**Firebase**、**GitHub**、**Figma**、**Supabase**）。点击服务器右侧 `⋮` 可执行 **Restart**、**Disable** 或 **Delete**。
+- **Antigravity CLI (`agy`)**：在交互式输入框中输入 `/mcp` 打开 **MCP Manager Overlay**（查看实时连接状态环、重载配置或排查日志），或在终端直接运行子命令 `agy mcp list`、`agy mcp add`、`agy mcp remove`、`agy mcp enable`、`agy mcp disable`。
+- **Antigravity IDE**：点击编辑器右侧 Agent 面板顶部的 `…` 菜单 → 选择 **MCP Servers**，可在内置 MCP Store 中一键安装，或点击 **Manage MCP Servers** → **View raw config** 编辑底层 JSON。
+- **Antigravity Python SDK**：自动发现当前工作区 `.agents/mcp_config.json` 中的服务器定义，也支持在 Python 代码中以编程方式挂载。
+
+### 2.3 `mcp_config.json` 配置文件路径与完整字段规范
+
+> [!WARNING]
+> **路径变更勘误**：早期第三方资料中常见的 `~/.gemini/mcp_config.json` 或 `.antigravity/mcp_config.json` **并非当前标准发现路径**。请务必将配置文件放置在以下官方标准位置，否则客户端不会自动加载。
+
+| 配置作用域 | 标准文件路径 | 生效范围说明 |
+| --- | --- | --- |
+| **全局配置（个人级）** | `~/.gemini/config/mcp_config.json` | 对当前机器上的所有项目生效（App、CLI、IDE 通用） |
+| **工作区配置（项目级）** | `<workspace>/.agents/mcp_config.json` | 仅对当前工作区项目生效，可提交至版本控制供团队共享 |
+| **插件内置配置** | `<plugin-root>/mcp_config.json` | 随插件启用而自动挂载，工具名按需自动添加命名空间前缀 |
+
+标准 `mcp_config.json` 顶层包含 `mcpServers` 映射，每个服务器条目必须指定 **`command`**（本地 `stdio`）或 **`serverUrl`**（远程 `Streamable HTTP`）之一：
+
+```json
+{
+  "mcpServers": {
+    "sqlite-explorer": {
+      "command": "node",
+      "args": ["/usr/local/bin/sqlite-mcp-server.js"],
+      "env": {
+        "SQLITE_DB_PATH": "/var/data/app.db"
+      },
+      "timeoutSeconds": 600,
+      "tools": {
+        "read_query": {
+          "eager": true
+        }
+      }
+    },
+    "remote-analytics": {
+      "serverUrl": "https://api.example.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+完整配置属性说明如下表所示：
+
+| 属性名 | 类型 | 默认值 | 功能说明 |
+| --- | --- | --- | --- |
+| `command` | `string` | `stdio` 必填 | 启动本地 `stdio` MCP 子进程的可执行文件或命令名 |
+| `args` | `string[]` | `[]` | 传递给 `command` 的命令行参数列表（仅 `stdio` 有效） |
+| `env` | `object` | `{}` | 注入本地 `stdio` 子进程的环境变量键值对 |
+| `cwd` | `string` | — | 启动本地 `stdio` 子进程时的工作目录 |
+| `serverUrl` | `string` | 远程必填 | 远程 **Streamable HTTP** 端点 URL（兼容别名 `url`；**不支持 `httpUrl`**） |
+| `headers` | `object` | `{}` | 远程连接附加的自定义 HTTP 请求头（如 `Authorization`） |
+| `authProviderType` | `string` | — | 设为 `"google_credentials"` 时自动附加本地 Google ADC 凭据 |
+| `oauth` | `object` | — | 手动指定 OAuth 2.0 `clientId` 与可选 `clientSecret` |
+| `disabled` | `boolean` | `false` | 设为 `true` 时暂停连接该服务器而不删除其配置 |
+| `enabledTools` | `string[]` | — | 暴露给代理的工具白名单；一旦设置，其余未列出工具全部隐藏 |
+| `disabledTools` | `string[]` | `[]` | 禁止暴露给代理的工具黑名单 |
+| `tools` | `object` | — | 按工具名配置细项：`eager: true` 开启预加载；`background: "always" / "off"` 控制后台任务运行 |
+| `timeoutSeconds` | `integer` | 连接 `300`，调用 `180` | 连接列表与单次工具调用超时秒数；设为负数（如 `-1`）可关闭超时限制 |
+
+### 2.4 传输机制与工具惰性加载（Lazy vs. Eager Loading）
+
+#### 1. 本地 `stdio` 与远程 `Streamable HTTP` 传输
+
+- **`stdio` 传输**：Language Server 将本地工具作为子进程拉起，通过标准输入输出（`stdin` / `stdout`）交换消息，具备低延迟与进程隔离优势。
+- **`Streamable HTTP` 传输**：远程 MCP 服务器**必须**使用符合 MCP 规范的 `Streamable HTTP` 端点（通常以 `/mcp` 结尾）。**旧版 `HTTP+SSE` 传输（MCP 2024-11-05 规范）已不再直接支持**；若需对接仅支持旧版 SSE 的遗留服务，请使用 `mcp-remote` 等桥接工具封装为本地 `stdio` 服务器运行。
+
+#### 2. 工具惰性加载（默认机制）与预加载（Eager Loading）
+
+当连接的多个 MCP 服务器暴露数十个包含复杂 JSON Schema 的工具时，每轮对话全量注入 Schema 会显著消耗上下文窗口并增加首字延迟。Antigravity 默认采用**惰性加载（Lazy Loading）**：
+
+- **Lazy Loading（默认）**：MCP 服务器连接后，Antigravity 将每个工具的参数定义缓存至本地磁盘 `<app-data-dir>/mcp/<serverName>/<toolName>.json`（桌面端与 IDE 位于 `~/.gemini/antigravity/mcp/`，CLI 位于 `~/.gemini/antigravity-cli/mcp/`），在系统提示词中仅列出工具名索引。当代理需要调用某工具时，先按需读取对应 `.json` Schema 文件，再通过内置 `call_mcp_tool` 执行调用。
+- **Eager Loading（显式开启）**：在 `mcp_config.json` 的 `tools.<toolName>` 下设置 `"eager": true` 后，该工具会直接注册为原生函数 `mcp_<serverName>_<toolName>`，省去一次本地读取 Schema 的步骤，适合极高频调用的核心工具。
+
+### 2.5 MCP 认证机制与安全权限管控
+
+Antigravity 支持三种远程 MCP 认证方式，并由统一权限引擎管理调用授权：
+
+1. **Google 应用默认凭据（ADC）**：将 `authProviderType` 设为 `"google_credentials"`，并在本地执行 `gcloud auth application-default login`（必要时运行 `gcloud auth application-default set-quota-project <PROJECT_ID>`）。例如官方 **Google Developer Knowledge** MCP 服务器可直接免密钥检索最新 Google Cloud、Android、Firebase 与 Antigravity 官方文档。
+2. **自动 OAuth 2.0 + PKCE（CIMD / DCR）**：对于受 OAuth 保护的远程服务器，Antigravity 会自动探测 `/.well-known/oauth-protected-resource`，并按以下优先级解析客户端凭据：
+   - `mcp_config.json` 中手动填写的 `oauth.clientId`（回调地址需注册为 `https://antigravity.google/oauth-callback`）；
+   - **客户端 ID 元数据文档（CIMD）**：Antigravity 官方托管元数据 URL 为 `https://antigravity.google/oauth/client-metadata.json`（IDE 需 `v2.6.0+`），支持 CIMD 的授权服务器无需手动配置 `clientId`；
+   - **动态客户端注册（DCR，RFC 7591）**。
+   完成浏览器授权后，访问令牌安全存储于 `~/.gemini/antigravity/mcp_oauth_tokens.json` 并自动刷新。
+3. **细粒度 MCP 权限语法**：未配置的 MCP 工具默认处于 **Ask** 模式（执行前弹窗确认）。可在权限策略中使用 `mcp(server/tool)`（精确工具）、`mcp(server/*)`（指定服务器全部工具）或 `mcp(*)`（全部服务器）配置 Allow、Ask 或 Deny 规则。
+
+### 2.6 开发自定义 MCP 服务器（Python SDK v2 与 TypeScript SDK）
+
+#### 1. Python SDK 示例（`mcp` v2.0+，对齐 MCP 2026-07-28 规范）
+
+官方 Python SDK 已升级至 `v2.x` 稳定线（`pip install mcp` 默认安装 `2.x`），原 `v1` 中的高层类 `FastMCP`（`mcp.server.fastmcp`）已正式重命名为 **`MCPServer`**（`from mcp.server import MCPServer`）：
+
+```python
+import json
+from mcp.server import MCPServer
+
+# 初始化 MCP v2 服务器实例
+mcp = MCPServer("my-custom-server")
+
+
+@mcp.tool()
+def search_database(query: str, limit: int = 10) -> str:
+    """根据关键词检索业务记录并返回 JSON 字符串。"""
+    sample_rows = [
+        {"id": 1, "title": f"Matched: {query}", "limit": limit}
+    ]
+    return json.dumps(sample_rows, ensure_ascii=False)
+
+
+@mcp.resource("db://schema")
+def get_database_schema() -> str:
+    """返回数据库核心表结构元数据。"""
+    return json.dumps({
+        "tables": ["users", "orders", "products"],
+        "schemaVersion": "2026.11"
+    })
+
+
+if __name__ == "__main__":
+    mcp.run()
+```
+
+#### 2. TypeScript SDK 示例（`@modelcontextprotocol/sdk` v1.32+）
+
+> [!CAUTION]
+> **包名勘误**：切勿安装不存在的 `@mcp/sdk`。官方 TypeScript SDK 包名为 **`@modelcontextprotocol/sdk`**，配合 `zod` 定义强类型输入参数。
+
+```typescript
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const server = new McpServer({
+  name: "my-custom-server",
+  version: "1.0.0",
+});
+
+server.registerTool(
+  "fetch_api_status",
+  {
+    description: "查询指定内部服务端点的健康状态",
+    inputSchema: {
+      endpoint: z.string().url().describe("目标健康检查 URL"),
+    },
+  },
+  async ({ endpoint }) => {
+    const response = await fetch(endpoint);
+    return {
+      content: [
+        {
+          type: "text",
+          text: `HTTP ${response.status}: ${await response.text()}`,
+        },
+      ],
+    };
+  }
+);
+
+async function main() {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}
+
+main().catch((err) => {
+  console.error("MCP Server error:", err);
+  process.exit(1);
+});
+```
+
+---
+
+## 第三章 规则系统与定制发现机制
+
+### 3.1 定制目录层级与查找规则（`.agents/` 与 `~/.gemini/config/`）
+
+Antigravity 采用统一的目录结构自动发现**规则（Rules）**、**技能（Skills）**、**自定义子代理（Custom Agents）**、**插件（Plugins）**、**钩子（Hooks）**与 **MCP 服务器**：
+
+- **工作区作用域（Workspace）**：推荐统一使用项目下的 **`.agents/`** 目录（系统同时向后兼容识别 `.agent/`、`_agents/` 与 `_agent/`，新项目应统一采用 `.agents/`），以及各级目录中的 `AGENTS.md` 和 `GEMINI.md`。
+- **个人全局作用域（Personal）**：位于主目录下的 **`~/.gemini/config/`**，以及独立的 `~/.gemini/AGENTS.md` 与 `~/.gemini/GEMINI.md`（此外 `agy` CLI `v1.5.16+` 还支持自动发现 `~/.agents/skills/`、`**~/.gemini/antigravity-cli/skills/**` 与 `~/.gemini/skills/`）。
+
+> [!NOTE]
+> **命名区分**：并不存在名为 `agent.md` 的规则文件。工作区与全局规则存放在 `AGENTS.md`、`GEMINI.md` 或 `rules/*.md` 中；而 `.agents/agents/<name>.md`（或 `.agents/agents/<name>/agent.md`）专门用于定义**自定义子代理（Custom Subagents）**。
+
+当从某个工作目录启动会话时，Antigravity 会从当前工作目录**逐级向上遍历至版本库根目录（例如包含 `.git` 的目录）**，沿途合并读取每一层的 `AGENTS.md`、`GEMINI.md` 与 `.agents/`。系统**不会**越过版本库根目录向上扫描，也**不会**向下递归扫描工作目录的子文件夹；且对 `rules/`、`skills/`、`agents/` 默认仅做**单层扁平扫描**（例如 `.agents/rules/security/api.md` 因嵌套过深默认会被跳过，除非写入发现清单 `.agents/rules.json`）。
+
+同名**技能**或**自定义子代理**冲突时，按以下优先级从高到低保留唯一胜出项（**规则**不会互相覆盖，而是全部累加合并）：
+
+1. 共享仓库内配置的个人专属目录（通过仓库根目录 `.gemini/config.json` 设置 `"personal_customization_dir": "people/{user}"`）；
+2. 当前工作区目录及 `.agents/*.json` 清单声明项；
+3. 个人全局目录 `~/.gemini/config/` 及全局清单声明项；
+4. 平台内置（Built-in）技能与子代理。
+（注：在 `agy` CLI 中，`~/.gemini/antigravity-cli/skills/` 与 `~/.gemini/skills/` 的优先级高于上述四级。）
+
+### 3.2 模块化规则 YAML Frontmatter 规范（`trigger` 机制）
+
+Antigravity 对两类规则文件的 Frontmatter 有严格区分：
+
+1. **独立 `AGENTS.md` 与 `GEMINI.md` 文件**：**不支持也不需要 YAML Frontmatter**，全文作为纯 Markdown 始终生效（等效于 `always_on`）。
+2. **`.agents/rules/*.md` 与 `~/.gemini/config/rules/*.md` 模块化规则文件**：**必须**以包含合法 `trigger` 字段的 YAML Frontmatter 开头。
+
+> [!CAUTION]
+> **常见配置错误警示**：请勿在 `.agents/rules/*.md` 中照搬其他编辑器的 `alwaysApply: true` 或驼峰写法 `alwaysOn`、`modelDecision`。若缺失 Frontmatter 或 `trigger` 取值不合法，**Antigravity 会静默丢弃该规则文件而不报错**。
+
+模块化规则支持的标准 Frontmatter 字段如下：
+
+```yaml
+---
+trigger: model_decision       # 必填：always_on | model_decision | glob | manual
+description: "编写或审查数据库迁移与 SQL Schema 变更时应用此规范"
+globs: "*.sql, prisma/**/*.prisma" # 当 trigger 为 glob 时必填（亦接受单数键名 glob）
+---
+```
+
+四种激活模式（`trigger`）的行为对比如下：
+
+| `trigger` 取值 | 必填配套字段 | 上下文加载方式 | 最佳适用场景 |
+| --- | --- | --- | --- |
+| `model_decision` | `description` | **渐进式披露**：初始仅注入路径与简短描述，代理判断任务匹配时才按需读取全文 | 领域细分规范（如数据库迁移准则、特定框架最佳实践） |
+| `always_on` | 无（推荐填 `description`） | 每轮对话无条件将完整正文注入系统提示词 | 核心安全红线、全局语言与代码风格铁律（亦可直接写入 `AGENTS.md`） |
+| `glob` | `globs`（逗号分隔字符串） | 当代理读取或编辑匹配任一 Glob 模式的文件时自动激活（以 `*` 开头时务必加引号防 YAML 别名解析错误） | 特定后缀文件规范（如 `"*.py, *_test.py"` 或 `"*.proto, **/*.pb.go"`） |
+| `manual` | 无（推荐填 `description`） | 从不自动加载，仅当用户在输入框通过 `@rules:` 显式提及该规则时注入（仅桌面端与 IDE 支持） | 低频发布核对表、安全审计评分卡 |
+
+### 3.3 文件内联引用、发现清单与上下文预算上限
+
+#### 1. 规则文件内的两种 `@` 引用语法
+
+- **`@[标签](相对或主目录路径)`**：在规则评估与大小检查前，直接将被引用文件的正文**内联展开**到当前规则中（自动剥离被引用文件的 YAML Frontmatter，支持 `~/` 路径）。
+- **`@文件名或路径`**：**不内联文件内容**，而是将其解析重写为工作区规范绝对路径（`@/workspace/path`），为代理提供无歧义的文件定位指针。
+
+```markdown
+请严格遵循团队共享的接口设计标准：
+@[API 设计规范](../docs/api-standards.md)
+
+修改数据模型前，请先核查 @src/db/schema.ts 中的字段约束。
+```
+
+#### 2. 跨目录共享与嵌套发现清单（`rules.json` / `skills.json`）
+
+当规则或技能存放在 `.agents/` 之外的团队共享目录，或存在多级子目录嵌套时，可在 `.agents/rules.json`（或 `skills.json`、`agents.json`、`plugins.json`）中显式注册。注意清单中的 `path` **不支持展开 `~`**（跨项目路径请写绝对路径），且 `include_only` / `exclude` 按精确名称或相对路径匹配（**不支持 `*` 通配符**）：
+
+```json
+{
+  "inherits": [
+    {
+      "path": "/home/developer/team-config/.agents/rules.json"
+    }
+  ],
+  "entries": [
+    {
+      "path": "tools/shared-rules",
+      "exclude": ["deprecated-style.md"]
+    },
+    {
+      "path": ".agents/rules",
+      "include_only": ["frontend/react.md"]
+    }
+  ]
+}
+```
+
+#### 3. 规则体积与 Token 预算限制
+
+- **单文件上限（`24 KB` / `24,000` 字节）**：单个规则文件在展开所有 `@[label](path)` 内联引用后若超过 `24,000` 字节，将在行边界处被截断。
+- **全局与常驻规则总预算（`20,000` Tokens）**：所有处于激活状态的全局规则与 `always_on` 规则共享独立的 `20,000` Token 预算（与技能、MCP 等定制预算分开计算）。一旦超出该预算，系统会自动将体积最大的规则降级为 `- <path>: <description>` 轻量路径指针，供代理按需读取。
+
+### 3.4 标准规则编写示例
+
+#### 1. Python 代码规范（按文件后缀自动触发）
+
+````markdown
+---
+trigger: glob
+globs: "*.py, src/**/*.py"
+description: "Python 代码格式、现代类型注解与文档字符串规范"
+---
+
+# Python 编码规范
+
+- 统一使用 4 空格缩进，单行最大长度控制在 88 字符以内。
+- 所有公共函数与方法必须声明完整类型注解（优先使用 `list[str]`、`X | None` 等 Python 3.10+ 原生语法）。
+- 异常处理必须捕获具体异常子类，禁止使用裸 `except:`。
+````
+
+#### 2. 数据库变更规范（按任务语义渐进式触发）
+
+````markdown
+---
+trigger: model_decision
+description: "编写、修改或审查 PostgreSQL 数据库迁移脚本与索引时必须遵循的零停机规范"
+---
+
+# PostgreSQL 零停机迁移规范
+
+1. 严禁在单次发布中直接重命名或删除生产表字段，必须采用 Expand-and-Contract 分阶段迁移。
+2. 在存量业务大表上新建索引时，必须添加 `CONCURRENTLY` 关键字以避免锁表阻塞写入。
+````
+
+---
+
+## 第四章 `GEMINI.md` 与 `AGENTS.md` 及扩展生态
+
+### 4.1 `GEMINI.md` 与 `AGENTS.md` 的协同定位
+
+在 Antigravity 中，`GEMINI.md` 与开放标准 `AGENTS.md` 具有完全对等的自动发现地位：两者均无需 YAML Frontmatter，且按目录层级**累加生效**（而非二选一覆盖）。工程实践中的常见分工如下：
+
+| 文件或目录 | 典型存放位置 | 推荐职责定位 |
+| --- | --- | --- |
+| `~/.gemini/GEMINI.md` 或 `~/.gemini/AGENTS.md` | 用户主目录全局层 | 个人跨项目通用偏好（如沟通语言、终端执行安全护栏、偏好包管理器与工具链） |
+| `<repo>/AGENTS.md` | 项目仓库根目录 | 跨 AI 编程工具通用的项目机器可读说明书（构建、测试、目录职责、架构边界） |
+| `<repo>/.agents/rules/*.md` | 项目工作区定制层 | 带 `trigger` 条件的模块化规则，避免单文件突破 `24 KB` 或挤占常驻预算 |
+
+![在编辑器中维护全局 GEMINI.md 配置文件](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/gemini_config_file.png)
+
+图 4-1：通过全局 `GEMINI.md` 定义跨所有工作区持久生效的个人工程指令。
+
+规则与技能在每次发送新消息前都会重新读取磁盘，因此新建或修改文件后**下一轮对话立即生效，无需重启应用**（在 `agy` CLI 中若需立即刷新 `/` 斜杠命令补全菜单，可运行 `/skills reload`）。
+
+### 4.2 从旧版 Workflows 迁移至开放标准 Agent Skills（`SKILL.md`）
+
+> [!IMPORTANT]
+> **重大架构演进说明**：早期 Antigravity IDE 中使用的单文件工作流（`.agents/workflows/*.md` 与 `~/.gemini/config/global_workflows/*.md`，含 `12,000` 字符上限及 `// turbo` 注解）**已于 2026 年 5 月正式标记为弃用（Deprecated）**。官方已全面转向跨平台开放标准 **Agent Skills（`SKILL.md`）** 与可编程 **Dynamic Workflows（`/run-workflow`）**。
+
+旧版单文件工作流与现代 Agent Skills 的核心差异对比如下：
+
+| 对比维度 | 旧版 Workflows（已弃用） | 现代 Agent Skills（推荐标准） |
+| --- | --- | --- |
+| **规范标准与体积限制** | Antigravity 私有单文件格式，限 `12,000` 字符 | 开放标准（`agentskills.io`），多文件目录包无单文件硬限 |
+| **工作区与全局路径** | `.agents/workflows/<name>.md` | `.agents/skills/<name>/SKILL.md` 与 `~/.gemini/config/skills/<name>/SKILL.md` |
+| **上下文加载策略** | 触发时整篇注入提示词，易造成上下文膨胀 | **渐进式加载**：仅预加载 `name` 与 `description`，激活后按需读取正文与附件 |
+| **配套脚本与参考资料** | 不支持绑定独立脚本文件 | 原生支持同级 `scripts/`、`references/`、`examples/`、`resources/` 目录 |
+| **调用方式与优先级** | `/<workflow-name>` | 同样支持 `/<skill-name>` 斜杠调用及语义自动激活，同名时优先于旧版工作流 |
+
+#### 自动迁移与手动创建步骤
+
+- **一键自动迁移**：在 **Antigravity App `v2.12.0+`** 对话框中直接运行 `/migrate-workflows`，代理会自动扫描全局与工作区旧工作流，生成合规的 `skills/<name>/SKILL.md` 目录包，并将原文件归档为 `.md.bak`（注：`/migrate-workflows` 仅在桌面端 App 提供）。
+- **标准 `SKILL.md` 结构示例**：
+
+````markdown
+---
+name: build-and-verify
+description: 运行完整的类型检查、单元测试与生产构建体积校验。在提交代码或发起发布前使用。
+---
+
+# 构建与验证流水线
+
+按顺序执行以下检查步骤并核对输出：
+
+1. 运行类型与语法检查：`pnpm typecheck && pnpm lint`
+2. 执行单元测试套件：`pnpm test --run`
+3. 执行生产构建并调用打包体积校验脚本：`pnpm build && node ./scripts/check-bundle.mjs`
+````
+
+### 4.3 Plugins（插件）、Hooks（生命周期钩子）与 Sidecars（后台伴随进程）
+
+除规则与技能外，Antigravity 提供三类高级扩展机制以支撑工程自动化与团队分发：
+
+#### 1. Plugins（`plugin.json`）
+
+插件是将 `skills/`、`rules/`、`agents/`、`hooks.json` 与 `mcp_config.json` 打包为单一可分发单元的标准容器，存放在 `.agents/plugins/<plugin_name>/` 或 `~/.gemini/config/plugins/<plugin_name>/`。可通过桌面端 **Customizations > Marketplace**、`/plugin` 斜杠命令或 `agy plugin install / enable / disable / list` 管理，启停状态持久化记录在 `~/.gemini/config/config.json` 的 `plugins` 映射中（不污染插件自身目录）。需注意：原生插件必须将 `hooks.json` 直接置于插件根目录 `<plugin_dir>/hooks.json`。
+
+#### 2. Lifecycle Hooks（`hooks.json`）
+
+放置于 `.agents/hooks.json` 或 `~/.gemini/config/hooks.json`，用于在代理执行循环的关键节点同步运行外部 Shell 脚本（通过 `stdin` 接收驼峰命名 JSON 上下文，向 `stdout` 输出 JSON 决策）：
+
+| 钩子事件名 | 触发时机 | 核心输出契约与典型用途 |
+| --- | --- | --- |
+| `SessionStart` | 新会话启动时运行一次 | 通过 `injectSteps` 注入初始化系统消息或项目动态环境上下文 |
+| `PreToolUse` | 工具调用执行前（支持正则 `matcher`） | 返回 `decision`（`allow` / `deny` / `ask` / `force_ask`）及可选参数重写 `overwrite` |
+| `PostToolUse` | 工具调用完成后（支持正则 `matcher`） | 读取 `toolCall` 与 `error` 执行自动格式化、静态检查或审计记录（返回 `{}`） |
+| `PreInvocation` | 每次调用大模型推理前 | 注入提醒步骤或设置 `"terminationBehavior": "terminate"` 拦截本轮调用 |
+| `PostInvocation` | 工具批次执行完毕后 | 检查输出并可通过 `"terminationBehavior": "force_continue"` 强制继续循环 |
+| `Stop` | 代理准备结束当前轮次时 | 若校验未达标（检查 `continuationActive` 防死循环），返回 `"decision": "continue"` 阻止提前停机 |
+
+#### 3. Sidecars 与定时 Automations（`sidecar.json`）
+
+在 Antigravity App 中，位于 `~/.gemini/config/sidecars/<id>/sidecar.json`（需在 `~/.gemini/config/config.json` 的 `sidecars` 中显式设置 `"enabled": true`）的后台伴随进程由平台统一托管守护与崩溃重启。结合内置 `"builtin": "schedule"`（支持 `CRON_TZ=Asia/Shanghai 0 9 * * 1-5` 时区前缀）、`agentapi new-conversation` 以及 `/automation` 斜杠命令，可配置拥有预授权 `agent_permissions` 的无人值守定时巡检任务，运行日志存放于 `~/.gemini/antigravity/sidecar_data/<sidecarId>/logs/`。
+
+### 4.4 从其他 AI 编程工具与编辑器平滑迁移
+
+- **一键导入现有 Agent 配置（`v2.30.0+`）**：在 Antigravity App 首次引导选择 **Software Engineering** 时，点击 **Bring over my setup from other Agentic Developer Tools**，即可自动从本地已安装的 **Claude Code**、**Codex**、**Cursor** 与 **Gemini CLI** 导入 MCP 服务器、技能、规则与指令文件。
+- **跨编辑器原生接入**：无需放弃原有 IDE 习惯——VS Code、JetBrains 全系、Visual Studio 2026、Zed、Xcode 与 Eclipse 用户可直接安装官方 **Google Antigravity** 扩展；支持开放协议 **Agent Client Protocol (ACP)** 的其他编辑器亦可通过 `agy acp` 直接挂载 Antigravity 代理面板。
+
+---
+
+## 第五章 Nano Banana 2.1 图像生成功能
+
+### 5.1 Nano Banana 模型家族演进与规格对比
+
+**Nano Banana** 是 Google Gemini 原生多模态图像生成与对话式图像编辑能力的统称。在 Antigravity 平台内部，当代理为你绘制 UI 原型（Mockup）、填充网页视觉素材或生成系统架构配图时，会自动调用内置图像生成工具（底层由 **Nano Banana 2** 系列驱动）。同时，在通过 Gemini API 开发应用时，模型矩阵已全面升级至 **Nano Banana 2.1**：
+
+| 模型代号 | 官方模型 ID | 分辨率与核心特性 | 官方选型建议 |
+| --- | --- | --- | --- |
+| **Nano Banana 2.1** | `gemini-nano-banana-2.1` | 支持 `1K` / `2K` / `4K`、Google Search 实时联网锚定、高精度多语言文字渲染与多轮一致性编辑 | **当前新项目首选主力模型**，兼具 Flash 级速度与更高画质 |
+| **Nano Banana 2 Lite** | `gemini-3.1-flash-lite-image` | 极速生成、单价最低；不针对多参考图或多轮连续编辑做深度优化 | 高吞吐批量素材生成与成本敏感型管线 |
+| **Nano Banana 2** | `gemini-3.1-flash-image` | 支持 `4K` 输出与多参考图角色一致性；Antigravity 内置图像工具核心底座 | 上一代高效主力模型，新 API 项目建议升级至 `2.1` |
+| **Nano Banana Pro** | `gemini-3-pro-image` | 启用深度推理（Thinking）解析复杂构图指令、严格品牌视觉一致性与高保真排版 | 复杂商业海报、精细 UI 视觉稿与严苛文字排版任务 |
+| **Nano Banana（初代）** | `gemini-2.5-flash-image` | 早期 `1024×1024` 基础图像生成模型 | **遗留旧模型**，官方建议迁移至 `Nano Banana 2.1` 或 `2 Lite` |
+
+![Nano Banana 图像生成能力展示](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/nanobanana_showcase.png)
+
+图 5-1：Nano Banana 系列原生集成多模态指令遵循、精准文字渲染与多轮对话式局部编辑能力。
+
+### 5.2 在 Antigravity 中直接调用图像生成与编辑
+
+在 Antigravity App、CLI 或 IDE 聊天框中，无需切换外部绘图工具，直接通过自然语言即可驱动内置图像生成子代理（如 `image-generator`）保存图片到工作区指定路径：
+
+```text
+请为当前 SaaS 项目的登录页生成一张深色玻璃拟态风格的桌面端 UI 原型图，
+包含左侧品牌视觉插画区与右侧邮箱登录表单，保存至 public/mockups/login-v1.png。
+```
+
+同样支持拖入本地参考图或粘贴剪贴板截图（CLI 中按 `Ctrl + V`），执行对话式多轮修改：
+
+- **局部重绘（Inpainting）**：保持主体界面与排版不变，仅替换背景材质、配色方案或图标细节。
+- **多参考图角色与品牌一致性**：附带品牌 Logo 或角色设定图，跨多张应用引导页维持统一视觉语言。
+- **比例与清晰度控制**：常用宽高比涵盖 `1:1`（图标与头像）、`16:9`（横版桌面与演示文稿）、`9:16`（移动端竖屏）、`4:3`、`3:2` 与 `21:9` 宽银幕，最高支持原生 `4K` 输出。
+
+### 5.3 高质量视觉 Prompt 结构化编写要点
+
+编写 UI 原型与技术配图提示词时，建议明确以下六个维度，避免模糊指令：
+
+```text
+[画面主体]：现代云原生监控仪表盘桌面端界面
+[视觉风格]：深灰石板底色、青蓝高亮强调色、高对比度极简扁平卡片
+[版式构图]：16:9 横屏桌面视口，左侧收起式图标导航栏，主区 3 列 KPI 指标卡与折线延迟图
+[文字细节]：顶部标题清晰渲染 "Cluster Telemetry"，延迟卡片显示 "P99: 14.2 ms"
+[光影质感]：柔和清晰界面边缘，无多余透视畸变
+[排除要素]：避免杂乱立体装饰、避免拼写乱码、避免模糊低分辨率伪影
+```
+
+### 5.4 使用最新 `google-genai` SDK 集成图像生成 API
+
+> [!WARNING]
+> **SDK 代码重大勘误**：原手册中出现的 `gemini-2.0-flash-exp-image-generation` 实验模型早已废弃下线；同时 `vertexai.preview.vision_models.ImageGenerationModel.from_pretrained("nano-banana-pro")` 属于旧版 Vertex Imagen 预览接口的错误混用，无法调用 Nano Banana。请统一使用官方 **`google-genai`** SDK（Python `pip install google-genai`，Node.js `npm install @google/genai`）。
+
+#### 1. Python SDK 标准示例（Interactions API 调用 `gemini-nano-banana-2.1`）
+
+```python
+import base64
+from google import genai
+
+# 默认从环境变量 GEMINI_API_KEY 读取密钥
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-nano-banana-2.1",
+    input="设计一张极简深色风格的云数据库控制台登录页 UI 原型，16:9 比例",
+)
+
+if interaction.output_image and interaction.output_image.data:
+    with open("output_ui.png", "wb") as f:
+        f.write(base64.b64decode(interaction.output_image.data))
+```
+
+#### 2. Google Cloud / Vertex AI 企业环境接入方式
+
+在 Vertex AI 环境中同样使用统一的 `google-genai` SDK，只需在初始化客户端时传入 `vertexai=True` 及项目与区域信息（配合本地 `gcloud auth application-default login`）：
+
+```python
+from google import genai
+from google.genai import types
+
+client = genai.Client(
+    vertexai=True,
+    project="your-gcp-project-id",
+    location="global",
+)
+
+response = client.models.generate_content(
+    model="gemini-3-pro-image",
+    contents="生成一张包含微服务网关、认证中心与读写分离数据库的现代架构插图",
+    config=types.GenerateContentConfig(
+        response_modalities=["IMAGE", "TEXT"],
+    ),
+)
+
+for part in response.candidates[0].content.parts:
+    if part.inline_data and part.inline_data.data:
+        with open("arch_diagram.png", "wb") as f:
+            f.write(part.inline_data.data)
+```
+
+#### 3. SynthID 数字水印说明
+
+所有由 Nano Banana 系列模型生成的图像均自动嵌入 Google DeepMind 的 **SynthID** 不可见数字水印，在不改变肉眼观感的前提下抵抗常见裁剪、滤镜与有损压缩，可通过 Gemini 应用及官方 SynthID 检测工具核验 AI 生成来源。
+
+---
+
+## 第六章 规划模式与多代理协同编排
+
+### 6.1 执行模式体系（App、IDE 与 `agy` CLI）
+
+Antigravity 支持根据任务复杂度在直接执行与前置规划之间灵活切换，避免在需求尚不明确时产生无效修改：
+
+- **Antigravity App 与 IDE 双主模式**：
+  - **Fast Mode（快速模式）**：跳过独立规划环节直接修改代码或运行命令，适合局部重命名、单文件修复与明确指令。
+  - **Planning Mode（规划模式）**：先深度探索代码库、梳理调用链并生成结构化 **Implementation Plan** 交付物，待人工审批后再分步实施。
+- **Antigravity CLI (`agy`) 四档执行模式**（在输入框中按 `Shift + Tab` 循环切换，或通过 `--mode` 启动参数与 `settings.json` 中的 `"agentMode"` 配置；注：旧版 `/planning` 与 `/fast` 斜杠命令已在 `v1.1.0` 中移除）：
+
+| CLI 模式标识 | 文件写入审批行为 | 终端命令执行行为 | 典型适用场景 |
+| --- | --- | --- | --- |
+| `auto`（`v1.5.7+` 默认） | 工作区内文件增改自动放行（安全外部仓库新增亦受控放行） | 默认在原生终端沙箱内自动运行；出沙箱命令自动安全评估 | 日常高效自主开发（需系统支持终端沙箱且为个人账号） |
+| `accept-edits` | 工作区内文件创建与修改自动放行 | 所有终端命令仍按 `toolPermission` 策略提示确认 | 信任代码改动但希望人工逐条把关 Shell 命令时 |
+| `default`（`""`） | 每次创建或修改文件前渲染语法高亮 Diff 供确认 | 终端命令默认提示确认（`request-review`） | 生产核心代码微调与高敏感目录审查 |
+| `plan` | 自动为提示词附加 `/plan` 前缀，只读分析代码库 | 在计划获批前不执行破坏性写入操作 | 陌生大型仓库调研、跨模块架构重构与数据库迁移 |
+
+![AI 代理规划模式工作流程](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/planning_mode_workflow.png)
+
+图 6-1：规划模式通过探索分析、需求访谈、计划交付物评审与分步验证闭环保障复杂变更质量。
+
+### 6.2 规划斜杠命令与计划审批策略（Plan Review Policy）
+
+在任意客户端输入框中，可通过以下内置斜杠命令主动触发规划或自主闭环：
+
+- **`/plan [任务描述]`**（全套餐可用）：只读探索代码库、识别依赖并生成可交互批注的 `Implementation Plan` 交付物。不带参数直接输入 `/plan` 时，代理会结合当前打开文件与近期对话自动发起开放式需求梳理。
+- **`/grill-me [任务描述]`**（全套餐可用）：启动苏格拉底式逐题访谈，每次仅问一个关键设计取舍并附带推荐选项；可组合使用 `/plan /grill-me <任务>` 先对齐全部边界再生成正式实施计划。
+- **`/goal <目标>`**（全套餐可用）：授权代理持续自主推进并循环自检，直至验证目标彻底达成，期间不因中间步骤暂停等待确认。
+
+在 `Settings > General > Plan Review Policy` 中可配置两档计划审批策略（修正旧版三档说法）：
+
+1. **Request Review（设置界面显示为 `Always Ask`，推荐默认）**：每当代理生成实施计划或关键代码变更提案时立即暂停并通知用户；用户可在计划文本上框选添加行内评论（**Comment**）、引用提问（**Quote**）或点击 **Proceed** 放行（CLI 中按 `Ctrl + R` 打开审查面板，按 `Shift + A` 一键批准全部交付物）。
+2. **Always Proceed**：常规对话中不主动阻塞等待计划点击，但**只要显式调用 `/plan` 命令，系统无论处于何种策略都会强制停下等待人工确认**（此时可在消息框回复 `proceed` 继续执行）。
+
+### 6.3 动态推理档位（Thinking Effort）与多代理编排矩阵
+
+取代早期单一的“Deep Think 模式”，当前 Antigravity 支持按轮次调节思考深度（`Low`、`Medium`、`High`，以及 `Gemini 4 Neon` 与 `Gemini 4 Hydrogen` 专属的第 4 档 **`Extra` / CLI `xhigh`**），并提供五大互补的多代理协同机制：
+
+| 协同机制 | 启动方式与套餐要求 | 协作拓扑与验证机制 | 最佳适用任务特征 |
+| --- | --- | --- | --- |
+| **Subagents（子代理）** | 自动委派或 `@` 消息（全套餐） | 父代理通过 `invoke_subagent` 派生隔离上下文（最多嵌套 `10` 层），支持 `inherit` / `branch`（Git Worktree）/ `share` 工作区 | 独立的后台代码检索（`research`）、浏览器测试（`browser`）或单点子任务 |
+| **Boost（深度攻坚）** | `/boost <任务>`（付费套餐） | 协调器分派 `DeepCoder` 或 `DeepInvestigator` 初版实现，后续改进工作代理主动挑刺破防并重跑测试，最终由主控独立抽检 | **难而不广**的硬骨头：并发竞态死锁、复杂算法优化、隐蔽性能回退排查 |
+| **Swarm（看板集群）** | `/swarm <任务>`（全套餐，预览版） | 当前会话转为协调器，按文件或包拆分给命名工作代理并配备 `@verifier` 与防停滞 `@monitor`，在共享看板上通过 `@` 通信（空闲零 Token 休眠） | **广而可拆**的并行工程：多模块补齐测试、跨包接口改造、多路线并行调研 |
+| **Teamwork（里程碑团队）** | `/teamwork <目标>`（付费套餐） | 第一阶段访谈定界，第二阶段在独立目录 `~/teamwork_projects/{PROJECT_NAME}` 由 `Sentinel`、`Project Orchestrator` 调度 `Explorers`/`Workers`，经 `Critic`、`Challenger`、`Auditor`、`Success Auditor` 四道对抗门禁验收 | **跨数小时至数天**的大型工程：全仓框架升级、系统级模拟器构建、形式化数学证明 |
+| **Dynamic Workflows** | `/run-workflow`（全套餐） | 代理编写并运行异步 Python 脚本，利用 `agent()`、`parallel()`、`pipeline()`、`phase()` 与 `trajectory()` 编程编排批量代理并收集 JSON Schema 校验结果 | 规则清晰的大规模扇出—聚合流水线（如扫描并逐文件审查上百个模块） |
+
+#### 子代理管理与快捷操作要点
+
+- **内置与自定义子代理**：系统开箱内置 `research`、`browser`、`self` 与图像生成子代理；用户可在 `.agents/agents/<name>.md` 或 `~/.gemini/config/agents/<name>.md` 中通过 YAML Frontmatter（配置 `name`、`description`、`tools`、`model: inherit | flash | pro`、`commandExecutionPolicy: sandbox | auto | eager | off`、`skills`）定义专属角色。注意 `tools` 列表中的工具名必须精确拼写（如 `view_file`、`run_command`），拼写错误会导致子代理挂起。
+- **运行态交互**：子代理包含 `Running`、`Idle`（完成汇报后休眠保留上下文，收到新消息自动唤醒）与 `Killed`（永久终止并自动清理临时 Git Worktree）三种状态。在 `agy` CLI 中可通过 `/agents` 打开管理面板，按 `Alt + J` 瞬间跳转至等待审批的子代理详情页，按 `Ctrl + K` 在主输入框直接快速放行待批操作，按 `Alt + S`（或 `/swarm board`）全屏查看 Swarm 实时看板。
+
+---
+
+## 第七章 权限引擎与原生终端沙箱安全
+
+### 7.1 核心安全风险与纵深防御原则
+
+赋予 AI 代理执行 Shell 命令、读写本地磁盘、调用外部 MCP 服务与自动化操作浏览器的能力后，主要面临四类工程安全风险：
+
+| 风险类别 | 典型触发途径 | 平台内置纵深防御手段 |
+| --- | --- | --- |
+| **提示词注入与任意命令执行** | 恶意网页、第三方仓库规则或不可信日志诱导执行破坏性脚本 | 原生 OS 终端沙箱默认开启 + 复杂命令替换强制精确匹配回退 `Ask` |
+| **敏感凭据与密钥泄露** | 意外读取 `~/.ssh`、`.env` 或云凭据并外发至外部接口 | 沙箱默认屏蔽 `~/.ssh` 与 `.env` 且切断外网，非工作区写入需显式授权 |
+| **浏览器越权操作与下载** | 浏览器子代理被重定向至敏感后台或自动触发可执行文件下载 | `execute_url` 与 `download_url` 独立于 `read_url`，按 `localhost:port` 隔离并拦截高危后缀 |
+| **恶意工作区定制污染** | 克隆不可信外部仓库后自动加载其中的 `.agents/hooks.json` 或 `mcp_config.json` | 首次打开工作区信任确认 + `Deny > Ask > Allow` 全局否决规则兜底 |
+
+![安全与权限预设配置面板示意图](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/security_settings.png)
+
+图 7-1：通过全局与项目级权限预设结合 `action(target)` 细粒度访问控制列表构建安全边界。
+
+### 7.2 细粒度权限引擎（`Deny > Ask > Allow`）与四档权限预设
+
+> [!IMPORTANT]
+> **安全配置更新说明**：早期文档中提及的单一“Secure Mode 开关”及“Off / Auto / Turbo 三档终端策略”已升级为统一的 **`action(target)` 细粒度权限引擎**与**四档权限预设（Permission Presets）**。所有冲突规则严格遵循 **`Deny > Ask > Allow`** 优先级（例如同时在 `Ask` 中配置 `command(*)` 与在 `Allow` 中配置 `command(git)` 时，`Ask` 优先并逐条询问）。
+
+#### 1. Antigravity App 四档权限预设（个人账号 `v2.23.0+`）
+
+可在 `Settings > General > Global Permissions > Permission Preset`、`Settings > Projects`（项目级覆盖）或输入框上方的权限选择器中实时切换：
+
+| 权限预设名称 | 原生终端沙箱 | 终端命令执行策略 | 文件与 MCP 及网页范围 |
+| --- | --- | --- | --- |
+| **Request Review** | 关闭 | 每条命令均需人工批准 | 仅当前工作区读写，MCP 与网页默认 `Ask` |
+| **Default**（默认推荐） | **开启** | 沙箱内免审运行；请求出沙箱时需批准 | 工作区与临时目录读写，MCP 与网页默认 `Ask` |
+| **Auto** | **开启** | 沙箱内免审；出沙箱命令自动安全评估 | 工作区与临时目录读写及安全外部读取，MCP 与网页默认 `Ask` |
+| **Turbo** | 关闭 | 无限制免审直接运行 | 宿主机完整文件系统读写，MCP 与网页自动放行 |
+
+（注：Gemini Enterprise 与商业账号沿用企业级安全控制项 `Require Review` / `Proceed in Sandbox` / `Always Proceed` 及专属 `unsandboxed(...)` 规则。）
+
+#### 2. 支持的 `action(target)` 资源语法与匹配防绕过机制
+
+在桌面端权限配置或 CLI 的 `~/.gemini/antigravity-cli/settings.json`（及交互式 `/permissions` 面板）中，支持以下标准资源表达式：
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "command(git status)",
+      "command(git diff)",
+      "command(regex:pnpm (build|lint|test|typecheck))",
+      "read_file(/var/log/nginx)",
+      "read_url(antigravity.google)",
+      "mcp(open-knowledge/*)"
+    ],
+    "ask": [
+      "command(git push)",
+      "execute_url(console.cloud.google.com)"
+    ],
+    "deny": [
+      "command(rm -rf /)",
+      "command(sudo)",
+      "command(regex:curl .*\\|.*sh)",
+      "write_file(.git/)",
+      "write_file(/home/developer/.ssh)"
+    ]
+  }
+}
+```
+
+关键安全匹配铁律：
+
+- **隐式推导规则**：授予 `write_file(路径)` 会自动隐含授予同路径的 `read_file`；拒绝 `read_file(路径)` 会立即连带阻断同路径的 `write_file`。
+- **`read_url` 与 `execute_url` 严格分离**：`read_url(domain)` 仅允许抓取网页文本并同步写入终端沙箱的出站网络白名单；浏览器子代理打开网页或下载文件必须单独检查 `execute_url(domain)` 与 `download_url(domain)`（对 `localhost` 按端口号隔离，对 `mail.google.com`、`drive.google.com`、`console.cloud.google.com` 等敏感子域强制要求显式授权，且任何文件上传即使在 `Turbo` 模式下也必须单次人工确认）。
+- **防命令注入降级保护**：一旦命令中包含命令替换（`$(...)`、反引号、`<(...)`）、算术展开（`$((...))`）、花括号展开（`{a,b}`）或可夹带子命令的危险参数（如 `git -c core.pager=...`、`tar --to-command`），前缀匹配将立即失效，除非存在**逐字符完全匹配整行**的规则，否则一律强制回退为 **Ask** 人工审批。
+
+### 7.3 操作系统原生终端沙箱（Terminal Sandbox）与容器隔离
+
+无需手动维护重型虚拟机或 Docker 镜像，Antigravity 原生内置了零启动延迟的操作系统级终端沙箱（默认在 `Default` 与 `Auto` 预设及 `agy --sandbox` / `agy --mode=auto` 下自动启用）：
+
+| 操作系统平台 | 底层隔离原语 | 文件与网络隔离边界 |
+| --- | --- | --- |
+| **Linux** | Kernel Namespaces（内核命名空间） | 仅挂载工作区、临时目录与必要只读系统目录（如 `/usr`），隐藏宿主其他进程，默认彻底断网并屏蔽 `~/.ssh` 与 `.env` |
+| **macOS** | `sandbox-exec`（Seatbelt SBPL 策略） | 限制工作区外文件写入与底层 Socket 外联，仅放行 `read_url` 已授权域名 |
+| **Windows** | Process Security Environments（AppContainer） | 需 Windows 11 24H2（含 2026 年 8 月更新）及以上，隔离用户目录敏感文件与未授权网络访问 |
+
+若在无人值守 CI 或高隔离测试环境中希望进一步通过容器封装运行 `agy` CLI，请使用**真实的官方 CLI 安装脚本地址**（原手册中的 `antigravity.google/install.sh` 返回 HTTP 404，且原示例中的 `--network=host` 会破坏容器网络隔离，已一并修正）：
+
+```dockerfile
+FROM ubuntu:24.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    git \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -s /bin/bash developer
+USER developer
+WORKDIR /home/developer
+
+# 官方正确的 Antigravity CLI 安装脚本路径
+RUN curl -fsSL https://antigravity.google/cli/install.sh | bash
+ENV PATH="/home/developer/.local/bin:${PATH}"
+
+WORKDIR /workspace
+```
+
+运行容器时移除 `--network=host`，采用桥接受限网络与最小权限参数：
+
+```bash
+docker run --rm -it \
+  --cap-drop=ALL \
+  --security-opt=no-new-privileges \
+  -e GEMINI_API_KEY="${GEMINI_API_KEY}" \
+  -v "$(pwd):/workspace:rw" \
+  antigravity-cli-sandbox agy --sandbox
+```
+
+### 7.4 工作区信任与凭据防护最佳实践
+
+1. **克隆外部仓库先审 `.agents/`**：在信任未知第三方仓库前，务必先检查其中的 `.agents/hooks.json`、`.agents/mcp_config.json` 与 `.gemini/config.json`，防止恶意前置钩子或外部命令劫持。
+2. **用确定性硬约束替代纯文本叮嘱**：Markdown 规则文件适合声明编码规范，但禁止危险命令或保护密钥目录**必须**写入权限引擎的 `deny` 列表或 `PreToolUse` 拦截钩子，切勿仅靠自然语言提示词防御误操作。
+
+---
+
+## 第八章 安装认证与套餐配额及排障
+
+### 8.1 全平台下载与安装指南
+
+- **Antigravity App（桌面端，`v2.35.1+`）**：前往 `https://antigravity.google/download` 下载对应安装包：
+  - **macOS**：支持 macOS 13 Ventura 及以上（提供 Apple Silicon 与 Intel `.dmg`）。
+  - **Windows**：支持 Windows 10（64 位）与 Windows 11（提供 `x64` 与 `ARM64` `.exe` 安装器）。
+  - **Linux**：需 `glibc ≥ 2.28`、`glibcxx ≥ 3.4.25`（Ubuntu 20+、Debian 10+、Fedora 36+、RHEL 8+），提供 `x64` / `ARM64` `Antigravity.tar.gz` 压缩包及官方 Snap 渠道。
+  - **Googlebook OS**：系统预装，可直接通过 Google Play 更新。
+- **Antigravity CLI（`agy v1.5.16+`）**：
+  - **macOS / Linux / Googlebook**：执行 `curl -fsSL https://antigravity.google/cli/install.sh | bash`（默认二进制路径 `~/.local/bin/agy`，支持附加 `--skip-path` 或 `--skip-aliases`）。
+  - **Windows PowerShell**：执行 `irm https://antigravity.google/cli/install.ps1 | iex`（默认路径 `%LOCALAPPDATA%\agy\bin`）。
+- **IDE 官方扩展与 Python SDK**：
+  - 在 VS Code（`1.90+`）、JetBrains（`2026.2.1+`，路径 `JetBrains AI > Settings > Agents`）、Visual Studio 2026（`17.8+`）、Zed（`0.140.0+`）、Xcode（`27 beta 6+` 的 `Settings > Intelligence`）、Eclipse（`2026-06+`）与 Android Studio 中搜索安装 **Google Antigravity**。
+  - Python 3.10+ 虚拟环境中执行 `pip install google-antigravity`（或 `uv add google-antigravity`）。
+
+### 8.2 统一认证体系（OAuth、SSH、API Key 与 ADC）
+
+在同一台机器上登录任一客户端后，凭据可通过操作系统安全密钥环跨 App、CLI、IDE 扩展与 SDK 共享：
+
+1. **个人 Google 账号（OAuth）**：桌面端点击 **Sign in** 完成浏览器授权（注：必须为年满 18 周岁的受支持国家或地区账号；普通 Google Workspace 企业邮箱不包含个人版高配额，需改用自带 GCP 项目按量付费或 Gemini Enterprise）。
+2. **远程 SSH 终端手动授权码流程**：在无图形界面的远程 SSH 会话中启动 `agy` 时，CLI 会自动打印专属授权 URL；将其复制到本地浏览器完成登录并粘贴返回的授权码即可（登出清理密钥环可输入 `/logout`）。
+3. **CLI 使用 Google AI Studio `GEMINI_API_KEY`（无头与 CI 推荐）**：仅导出环境变量本身不会生效，**必须同时在 `~/.gemini/antigravity-cli/settings.json` 中显式声明 `modelProvider`**（注意只读取环境变量 `GEMINI_API_KEY`，不读取 `GOOGLE_API_KEY` 或 `.env` 文件）：
+
+   ```json
+   {
+     "modelProvider": "gemini"
+   }
+   ```
+
+   随后在 Shell 中执行 `export GEMINI_API_KEY="your-api-key"`（如需自定义兼容网关可设置 `GOOGLE_GEMINI_BASE_URL`）并启动 `agy`。
+4. **Google Cloud 按量付费（Pay As You Go，`App v2.31.0+` / `CLI v1.4.11+`）**：无需购买 Gemini Enterprise 席位，只需在自有 GCP 项目中启用 `aiplatform.googleapis.com` 并授予账号 `roles/aiplatform.user` 角色，登录时选择 **Use Business Account / Use a Google Cloud project → Pay As You Go**，填入项目 ID 与区域（`global`、`us` 或 `eu`）即可按实际 Token 结算。
+5. **应用默认凭据（ADC）**：先运行 `gcloud auth application-default login --project <GCP_PROJECT>`，再通过环境变量 `export AGY_ADC_AUTH=true`（或在桌面端 `~/.gemini/config/config.json` 中设置 `"userSettings": { "enableAdc": true }`）启用免交互企业认证。
+
+### 8.3 个人订阅层级、配额刷新机制与 AI Credits 超额包
+
+| 订阅层级 | 核心可用模型范围 | 配额刷新周期 | 超额 AI Credits 支持 |
+| --- | --- | --- | --- |
+| **Free 与 Google AI Plus** | `Gemini 4 Hydrogen`（及过渡期模型），无限次 Tab 代码补全 | 每周刷新基准额度 | 不支持 |
+| **Google AI Pro（免费试用期）** | `Gemini 4 Hydrogen` 等基础模型集（不含付费专享的 Claude 5.5 等） | 受限于试用容量上限 | 取消试用转正式付费后解锁完整权益 |
+| **Google AI Pro（正式付费）** | `Gemini 4 Neon / Carbon / Hydrogen`、`Orchestrator`、`Claude Opus / Sonnet 5.5` | **每 5 小时刷新一次**，直至触达周上限 | 支持购买 AI Credits 按需抵扣 |
+| **Google AI Ultra** | 全部前沿 Gemini 4 模型、Orchestrator 与合作伙伴旗舰模型 | **最高每 5 小时刷新配额**与最高周上限 | 支持购买 AI Credits 按需抵扣 |
+
+在 Google AI Pro 与 Ultra 正式套餐中，当某个模型的当前周期基准配额耗尽后，可在设置中将 **AI Credit Overages** 设为 `Always`（自动扣减已购 AI Credits 并在基准配额刷新后自动切回）或 `Never`（暂停使用该模型直至刷新）。CLI 中可随时输入 `/usage`（别名 `/quota`）查看各模型实时配额消耗，输入 `/credits` 查看剩余点数余额。
+
+### 8.4 常见安装、密钥环与连接故障排查
+
+- **执行 `agy` 提示 `command not found`**：检查 `~/.local/bin`（macOS/Linux）或 `%LOCALAPPDATA%\agy\bin`（Windows）是否已加入 Shell `PATH`，将其写入 `~/.bashrc` 或 `~/.zshrc` 后重新加载终端。
+- **Linux / macOS 启动 CLI 报 `secret keyring is locked` 或卡住**：
+  - Linux 桌面或无头 SSH 环境请确认 GNOME Keyring 或 KWallet 6 已解锁且存在活动 D-Bus 会话（无头环境可执行 `export $(dbus-launch)`，或改用 `modelProvider: "gemini"` + `GEMINI_API_KEY` 模式）。
+  - macOS 远程 SSH 会话可先运行 `security unlock-keychain ~/Library/Keychains/login.keychain-db` 解锁登录钥匙串。
+- **MCP 工具报 `timed out after 3m0s`**：默认单次 MCP 工具调用上限为 `180` 秒，连接上限为 `300` 秒；针对慢查询或深度检索工具，在对应 `mcp_config.json` 条目中调大 `"timeoutSeconds": 600` 即可。
+- **SSH 会话中按 `Ctrl + V` 粘贴截图提示剪贴板不可达**：标准 SSH 连接不转发本地图形剪贴板，需使用支持 OSC 52 / 图形剪贴板穿透的终端模拟器，或直接将图片上传至远端工作区后用 `@路径` 引用。
+
+---
+
+## 第九章 高级全栈开发工作流实战
+
+### 9.1 从零构建现代全栈 SaaS 应用（`/plan` + `/grill-me` + `Orchestrator`）
+
+在复杂业务系统的起步阶段，推荐先启用 **Orchestrator** 模型（默认由 `Gemini 4 Neon` 负责规划与复盘，`Gemini 4 Hydrogen` 负责高速编码与测试），并通过组合命令发起结构化对齐：
+
+```text
+/plan /grill-me 构建多租户任务协作 SaaS 应用 TaskFlow：
+- 技术栈：Next.js 15 (App Router) + React 19 + TypeScript + Prisma + PostgreSQL 17
+- 认证授权：支持邮箱魔法链接、Google OAuth 与基于角色的组织权限控制（RBAC）
+- 核心模块：项目工作区、看板拖拽排序（@dnd-kit）、截止日期提醒与审计日志
+请先向我逐条确认关键架构边界，再生成可批注的实施计划。
+```
+
+#### 三阶段标准闭环流程
+
+1. **需求访谈与实施计划生成**：代理通过选择题卡片与开发者逐一敲定会话存储方案、软删除策略与多租户隔离粒度，随后输出包含 `[NEW]` / `[MODIFY]` 文件清单与自动化验证命令的 `Implementation Plan`。
+2. **行内批注修正**：开发者直接在计划交付物中选中数据库模型段落点击 **Comment**（例如补充“为 `Task` 表增加复合索引 `(projectId, status)` 与软删除字段 `deletedAt`”），代理更新计划后点击 **Proceed** 进入实施。
+3. **分步实现与自愈验证**：执行器模型依次创建 `prisma/schema.prisma`、路由处理器与前端组件，并在原生终端沙箱内自动运行 `pnpm typecheck && pnpm test:unit`；若遇到边界用例失败超过两次，控制权自动交回规划器模型修订方案直至全绿通过，最后产出 `Walkthrough` 验收报告。
+
+### 9.2 使用官方 Firebase 插件与 MCP 快速接入云后端
+
+通过 Antigravity App 的 **Customizations > Marketplace**（或 `Build with Google` 官方套件）一键启用 **Firebase** 插件后，代理同时获得 Firebase MCP 工具与官方最佳实践技能：
+
+```text
+请结合当前工作区的 Firebase 插件，为应用配置：
+1. Firebase Authentication（启用 Email/Password 与 Google 登录）
+2. Cloud Firestore 数据集合 users 与 tasks 的最小权限安全规则
+3. 本地 Emulator Suite 联调脚本与生产部署前校验步骤
+```
+
+代理生成的最小权限 `firestore.rules` 示例：
+
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+    }
+    match /tasks/{taskId} {
+      allow read, update, delete: if request.auth != null
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid;
+    }
+  }
+}
+```
+
+### 9.3 利用 `/swarm` 或 `/run-workflow` 执行大规模模块化重构
+
+当需要将包含数十个历史 JavaScript 模块的仓库迁移至严格模式 TypeScript 时，单代理串行处理既耗时又容易撑爆上下文窗口。此时有两种高效并行方案：
+
+- **方案 A：使用 `/swarm` 看板集群分工 + 独立验证员把关**：
+
+  ```text
+  /swarm 将 src/utils、src/services 与 src/controllers 三个目录分别分配给独立工作代理，
+  迁移为开启 strict: true 的 TypeScript 代码，严禁使用 any 或 @ts-ignore；
+  并安排 @verifier 运行 pnpm typecheck 与 pnpm test 逐模块核验。
+  ```
+
+- **方案 B：使用 `/run-workflow` 编写 Python 动态扇出脚本**：针对几十个互不耦合的工具文件，代理可调用 `run_workflow` 先用 `phase("Discover")` 列出待迁移文件数组，再用 `await parallel(files, ...)` 在隔离的 `"branch"` 工作区并发转换并汇总结构化报告。
+
+### 9.4 测试驱动开发（TDD）与 OpenAPI 3.1 文档自动化
+
+对于核心计费、权限或并发状态机逻辑，可结合 `/boost` 命令执行对抗式测试生成与边界验证：
+
+```text
+/boost 为 @src/services/taskService.ts 编写基于 Vitest 的完整单元测试与异常边界测试，
+模拟 Prisma 事务冲突、空标题校验与跨租户越权访问，运行测试并修复发现的所有缺陷。
+```
+
+同理，在 API 路由定型后，可直接指令代理扫描 `src/app/api/` 下的全部处理器与 `zod` 校验 Schema，自动生成符合 **OpenAPI `3.1.0`** 标准的接口规范文档，并通过类型校验工具确保文档与真实响应结构严格一致。
+
+---
+
+## 第十章 外部工具与主流生态集成
+
+> [!WARNING]
+> **生态包名集中勘误**：原版手册中列举的 `@mcp/github`、`@mcp/supabase`、`@mcp/dart-flutter` 等 npm 包名均为早期拼凑材料中的虚构名称，在 npm 官方仓库中并不存在。本章已全部替换为官方真实插件、远程端点与经核实的 npm 包名。
+
+### 10.1 GitHub 集成与 PR 审查技能化
+
+在 Antigravity 中连接 GitHub 有两种官方推荐途径：
+
+1. **Marketplace 官方插件 / 远程 Streamable HTTP MCP**：直接在 **Customizations > Marketplace** 中启用 **GitHub** 集成并完成 OAuth 授权，或在 `.agents/mcp_config.json` 中连接 GitHub 官方远程 MCP 端点：
+
+   ```json
+   {
+     "mcpServers": {
+       "github": {
+         "serverUrl": "https://api.githubcopilot.com/mcp/",
+         "headers": {
+           "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
+         }
+       }
+     }
+   }
+   ```
+
+2. **将 PR 审查固化为标准 Agent Skill**（替代已弃用的旧版工作流）：创建 `.agents/skills/pr-review/SKILL.md`，即可在任意终端或桌面会话中通过 `/pr-review 42` 触发标准化审查。
+
+### 10.2 Figma 设计稿与前端组件联动
+
+连接 Figma 设计稿以提取 Design Tokens（颜色、字阶、间距、圆角 CSS 变量）并生成响应式组件时，推荐直接在 Antigravity App 的 **Marketplace**（或初始化引导页的的设计师预设卡片）中添加官方 **Figma** 插件并完成浏览器 OAuth 登录，或在本地开启 Figma 桌面端内置的 **Figma Dev Mode MCP Server**。配合 `@` 引用项目现有的基础 UI 组件目录，可让代理严格复用项目已有的样式原子而非重新发明硬编码样式。
+
+### 10.3 Supabase 与云数据库 MCP 集成
+
+对于 Supabase PostgreSQL 项目，官方 npm MCP 服务器包名为 **`@supabase/mcp-server-supabase`**（最新稳定版 `0.19.x`），通过个人访问令牌（Personal Access Token）安全连接管理 API 与 Schema 元数据（亦可直接从 Antigravity Marketplace 一键添加 Supabase 插件）：
+
+```json
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--read-only",
+        "--project-ref=your-project-ref"
+      ],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+建议在日常开发环境中默认附加 `--read-only` 参数，仅在确需代理执行 DDL 迁移与 RLS（Row Level Security）行级安全策略写入时再开启读写权限，并配合 `mcp(supabase/*)` 的 `Ask` 审批门禁保护生产表结构。
+
+### 10.4 CI/CD 流水线与 `agy -p` 无头模式集成
+
+除了让代理为项目生成标准的 GitHub Actions 工作流（使用 `actions/checkout@v4`、`pnpm/action-setup@v4` 与 `actions/setup-node@v4` 配合 Node.js 22 LTS）外，还可以直接在企业自托管 Runner 或官方 CI 脚本中调用 **`agy -p` 无头模式（Headless Mode）** 执行结构化回归检查（注意：官方 FAQ 明确规定 `agy -p` 仅限用于直接脚本与 CI 流水线，严禁在消费者套餐下将其封装进第三方编码代理或自动化轮换账号）：
+
+```yaml
+name: CI Verification & AI Audit
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install & Test
+        run: pnpm install --frozen-lockfile && pnpm lint && pnpm typecheck && pnpm test --run
+
+      - name: Headless Antigravity Diff Security Check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          mkdir -p ~/.gemini/antigravity-cli
+          echo '{"modelProvider":"gemini"}' > ~/.gemini/antigravity-cli/settings.json
+          ~/.local/bin/agy -p "审查 git diff origin/main...HEAD 是否存在敏感信息硬编码或 SQL 注入风险" \
+            --output-format json \
+            --sandbox
+```
+
+---
+
+## 第十一章 模型路由与上下文性能优化
+
+### 11.1 真实模型路由机制（纠正“规则文件自动切模型”误区）
+
+> [!CAUTION]
+> **技术事实勘误**：原手册第 11 章声称“可在 `.agent/rules/` 的 Markdown 规则文件中编写动态切换 Flash / Pro 模型的逻辑”。实际上，**Markdown 规则文件仅向当前已选模型注入提示词指令，无法在运行时改变底层调用的模型 ID**。
+
+在 Antigravity 中实现按任务复杂度分层调度模型的**四种真实官方机制**如下：
+
+| 调度机制 | 配置位置或命令 | 实际运行效果 |
+| --- | --- | --- |
+| **Orchestrator 双模型协作** | 模型选择器选 `Orchestrator` 或 `Settings > Models > Orchestrator Settings` | 自动用旗舰规划器（如 `Gemini 4 Neon`）制定与复核方案，交由高速执行器（如 `Gemini 4 Hydrogen`）跑搜索、改代码与跑测试 |
+| **自定义子代理绑定模型档位** | `.agents/agents/<name>.md` 的 Frontmatter `model`（`flash` / `pro` / `inherit`） | 将高频检索或轻量日志分析子代理固定设为 `flash`，将安全审计子代理设为 `pro` |
+| **`/run-workflow` 脚本级指定** | `agent(..., model=...)`（可选 `flash_lite` / `flash` / `pro` / `inherit`） | 在大规模并行扇出（Fan-out）阶段显式使用 `flash` 或 `flash_lite` 大幅降低延迟与配额消耗 |
+| **CLI 单次模型覆盖与思考预算** | `/model <model> <prompt>` 与 `/effort`（`low` / `medium` / `high` / `xhigh`） | 在不改动全局默认模型的前提下，对单条简单提问临时使用轻量模型或调低思考预算 |
+
+### 11.2 上下文窗口管理与 Token 节约实战技巧
+
+以旗舰模型 `Gemini 4 Neon`（最高 `512K` 上下文窗口）为例，保持上下文紧凑不仅能节省配额，还能显著降低长对话后期的注意力稀释：
+
+1. **善用 `/btw` 发起零污染旁路提问**：当代理正在处理复杂重构或你想顺带确认某个接口定义时，使用 `/btw <问题>`（App、CLI 与 IDE 扩展均支持）会在只读分支中即时作答，**既不打断主线执行，也不会把问答垃圾写入主对话历史**。
+2. **阶段完成后主动运行 `/compact`**：完成一个独立里程碑后，执行 `/compact 保留数据库 Schema 结论，接下来开始编写路由集成测试`，将前序冗长的工具日志浓缩为高信噪比检查点（CLI 中可先用 `/context` 可视化查看当前上下文占用比例）。
+3. **坚持渐进式披露定制设计**：
+   - 将长篇参考手册拆入技能包的 `references/` 子目录，仅在 `SKILL.md` 保留精炼步骤；
+   - 将非全局通用的规则设为 `trigger: model_decision` 或 `trigger: glob`，避免把所有规则都堆入 `20,000` Token 的常驻预算；
+   - 保持 MCP 工具默认的 **Lazy Loading**，仅对每轮必用的 1～2 个核心工具开启 `"eager": true`。
+
+### 11.3 客户端响应速度与大仓库工作区优化
+
+- **停用闲置插件与 MCP 服务**：在桌面端 **Customizations > Installed** 或 CLI `/mcp`、`/plugin` 中将当前项目用不到的重型插件设为 **Disable**（写入 `disabled: true`），减少启动握手开销。
+- **使用精确 `@文件` 与行号引用替代宽泛扫描**：已知目标模块时直接通过 `@src/auth/jwt.ts` 或框选代码片段按 `Cmd/Ctrl + L` 引用精确行号（系统仅传递路径与起止行号，由代理按需读取），避免无谓的全仓搜索。
+- **利用 Conversation Management API 编排独立短会话（`App v2.35.0+`）**：自动化脚本可通过内置 `ConversationService`（`http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/CreateConversation`）按子任务创建干净的新会话并打上 `tags` 归档，而非在单一超长会话中无限堆叠无关任务。
+
+---
+
+## 第十二章 Gemini Enterprise 企业级部署
+
+### 12.1 团队级定制资产共享规范（VCS 版本化协同）
+
+研发团队可通过 Git 仓库直接共享标准化工程约束、自动化技能与自定义审查代理，同时兼顾工程师个人习惯：
+
+```text
+enterprise-monorepo/
+├── AGENTS.md                        # 全仓通用构建、测试命令与模块边界说明
+├── .gemini/
+│   └── config.json                  # 可选：配置团队成员个人专属目录 people/{user}
+├── .agents/
+│   ├── rules/
+│   │   ├── api-security.md          # trigger: always_on 核心安全红线
+│   │   └── go-conventions.md        # trigger: glob ("*.go") 语言规范
+│   ├── skills/
+│   │   ├── db-migration/
+│   │   │   ├── SKILL.md             # 标准迁移操作手册（可通过 /db-migration 调用）
+│   │   │   └── scripts/verify.sh
+│   │   └── release-check/
+│   │       └── SKILL.md
+│   ├── agents/
+│   │   └── security-auditor.md      # 专职安全审计只读子代理
+│   ├── hooks.json                   # PreToolUse 危险命令拦截与 PostToolUse 自动 lint
+│   ├── mcp_config.json              # 团队共享内部文档与监控 MCP 服务
+│   └── skills.json                  # 按需挂载跨仓公共技能目录
+└── people/
+    └── alice/.agents/               # 仅对开发者 alice 生效且优先级高于仓库级 .agents/
+```
+
+### 12.2 Gemini Enterprise 安全治理、数据驻留与合规保障
+
+面向受严格合规监管的企业研发组织，Antigravity 原生深度集成 **Gemini Enterprise** 与 Google Cloud 安全底座：
+
+> [!IMPORTANT]
+> **客户端范围说明**：企业版（Gemini Enterprise）完整支持 **Antigravity App**、**Antigravity CLI (`agy`)** 以及 **六大 GA IDE 扩展**（VS Code、Visual Studio、JetBrains、Zed、Xcode、Eclipse；Android Studio 处于 Preview）。**独立的 Antigravity IDE 客户端不支持企业版登录**。
+
+企业级核心安全与治理能力包括：
+
+1. **零模型训练承诺与 Google Cloud 服务条款**：所有企业会话均受企业级 Google Cloud Terms of Service 约束，组织的代码、提示词与代理会话轨迹**绝不会被用于训练 Google 基础模型**。
+2. **企业单点登录（SSO）与自带身份联邦（BYOID / WIF）**：支持直接通过 Google Cloud SSO 登录，或通过 **Workforce Identity Federation (WIF)** 接入 Okta、Azure AD / Entra ID 等外部身份提供商（登录时选择 `Use Advanced SSO Config` 并填入管理员分发的 `locations/global/workforcePools/POOL_ID/providers/PROVIDER_ID` 配置串）。
+3. **多区域数据驻留（Regional Data Residency）**：支持将模型推理与数据处理限定在 `global`、美国多区域（`us`）或欧盟多区域（`eu`）端点（注：第一方 Gemini 模型严格遵守区域驻留边界；如需使用 Anthropic Claude 合作伙伴模型，需由管理员在 Vertex AI Model Garden 中显式启用）。
+4. **私有网络边界（VPC Service Controls）与 IAM 管控**：支持纳入企业 Google Cloud **VPC-SC** 安全服务边界、自定义根证书（CA）与企业代理服务器，支持 **Gemini Enterprise Standard / Plus** 席位授权或项目级按量计费（授予 `roles/discoveryengine.agentspaceUser` 或 `roles/aiplatform.user`）。
+5. **插件策略管控**：企业管理员下发 `pluginControls.pluginsDisabled` 策略时（`CLI v1.5.16+`），系统在拦截第三方外部与市场插件的同时会保留平台内置核心插件正常运行。
+
+### 12.3 云端遥测审计与本地会话轨迹（Transcripts）结构
+
+- **云端集中日志**：在 Gemini Enterprise 模式下，所有请求、响应与客户遥测可配置直接写入绑定的 Google Cloud 项目日志，满足 SOC 2 与内部安全审计追溯要求。
+- **本地轨迹与交付物真实存储路径**（修正原手册中错误的 `overview.txt` / `task_*.txt` 文件名）：
+  本地会话轨迹以结构化 JSONL 格式保存在对应产品的 `<app-data-dir>/brain/<conversation-id>/` 下（Antigravity App 为 `~/.gemini/antigravity/brain/`，`agy` CLI 为 `~/.gemini/antigravity-cli/brain/`）：
+
+```text
+~/.gemini/antigravity/brain/<conversation-id>/
+├── .system_generated/
+│   └── logs/
+│       ├── transcript.jsonl         # 紧凑版完整对话与工具调用轨迹（检索首选）
+│       └── transcript_full.jsonl    # 含超长字段未截断原文的完整轨迹
+├── scratch/                         # 会话级临时分析脚本与中间产物目录
+└── implementation_plan.md           # 会话生成的持久化 Markdown 交付物
+```
+
+---
+
+## 第十三章 移动端与跨平台应用开发
+
+### 13.1 Flutter 与 Dart 官方套件集成
+
+Antigravity 与 Google 官方 **Build with Google** 生态深度协同，提供专用的 **Dart & Flutter** 技能与 MCP 工具包。
+
+> [!WARNING]
+> **工具与渲染引擎勘误**：
+>
+> 1. 原版手册中的 `"@mcp/dart-flutter"` 为虚构包名。真实环境中，请在 Antigravity App 的 **Marketplace** 中启用官方 **Dart & Flutter** 插件，或在本地 `mcp_config.json` 中直接调用 Dart SDK（`3.8+`）原生内置的 **`dart mcp-server`** 子命令。
+> 2. Flutter 现代版本已默认采用 **Impeller 渲染引擎**（替代早期的 Skia 默认后端）以消除着色器编译卡顿，且 Material 3 中旧版 `colorScheme.surfaceVariant` 已被弃用，应改用 `colorScheme.surfaceContainerHighest`。
+
+在 `.agents/mcp_config.json` 中挂载 Dart SDK 原生 MCP 服务器的标准配置如下：
+
+```json
+{
+  "mcpServers": {
+    "dart-flutter": {
+      "command": "dart",
+      "args": ["mcp-server"]
+    }
+  }
+}
+```
+
+#### 符合最新 Material 3 规范的 Flutter 组件生成示例
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+
+class ProductCard extends StatelessWidget {
+  final String imageUrl;
+  final String name;
+  final double originalPrice;
+  final double? discountPrice;
+  final VoidCallback onAddToCart;
+
+  const ProductCard({
+    super.key,
+    required this.imageUrl,
+    required this.name,
+    required this.originalPrice,
+    this.discountPrice,
+    required this.onAddToCart,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final hasDiscount = discountPrice != null && discountPrice! < originalPrice;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      elevation: 1,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: 1,
+            child: CachedNetworkImage(
+              imageUrl: imageUrl,
+              fit: BoxFit.cover,
+              placeholder: (context, url) => ColoredBox(
+                color: theme.colorScheme.surfaceContainerHighest,
+                child: const Center(child: CircularProgressIndicator()),
+              ),
+              errorWidget: (context, url, error) => ColoredBox(
+                color: theme.colorScheme.surfaceContainerHighest,
+                child: Icon(
+                  Icons.broken_image_outlined,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: theme.textTheme.titleSmall,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    if (hasDiscount) ...[
+                      Text(
+                        '¥${discountPrice!.toStringAsFixed(2)}',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: theme.colorScheme.error,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '¥${originalPrice.toStringAsFixed(2)}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          decoration: TextDecoration.lineThrough,
+                          color: theme.colorScheme.outline,
+                        ),
+                      ),
+                    ] else
+                      Text(
+                        '¥${originalPrice.toStringAsFixed(2)}',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: onAddToCart,
+                    icon: const Icon(Icons.add_shopping_cart, size: 18),
+                    label: const Text('加入购物车'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+### 13.2 Android Studio 与 Xcode 原生开发集成
+
+不同于早期仅能在外部窗口生成代码的局限，当前 Antigravity 已直接进驻原生移动开发 IDE：
+
+- **Android 原生开发（Jetpack Compose / Kotlin）**：在支持 Bring Your Own Agent（ACP 注册表）的 **Android Studio** 中打开 **Agent** 工具窗口，直接选择 **Google Antigravity**（并可配合官方 **Android CLI** 技能包执行 Gradle 构建、ADB 诊断与 Compose 预览校验）。建议在 `.agents/rules/android.md` 中通过 `trigger: glob`（`"*.kt, *.kts"`）锁定项目实际使用的 Compose BOM 与 Kotlin 版本，避免依赖幻觉。
+- **Apple 生态原生开发（SwiftUI / visionOS）**：在 macOS 上的 **Xcode `27 beta 6+`** 中打开 `Xcode > Settings (Cmd + ,) > Intelligence`，点击 **Antigravity** 旁的 **Get** 完成安装与账号登录，即可在 Xcode 内原生驱动 SwiftUI、iOS、macOS 与 visionOS 多步开发任务。
+
+### 13.3 跨平台与原生方案选型参考
+
+| 业务场景 | 推荐技术路径 | 核心工程依据 |
+| --- | --- | --- |
+| 多端统一电商与企业业务台 | **Flutter（Impeller）** | 单一强类型 Dart 代码库，Impeller 渲染帧率稳定，热重载闭环极快 |
+| 深度调用系统蓝牙、传感器或专属硬件能力 | **Kotlin (Compose) / Swift (SwiftUI)** | 零桥接损耗访问平台最新系统 API，配合 Android Studio 与 Xcode 原生扩展直接调试 |
+| 重度 3D 交互或跨端游戏图形项目 | **原生图形 API / 专业游戏引擎** | 直接控制底层渲染管线与内存布局 |
+
+---
+
+## 第十四章 Prompt 工程与上下文引用进阶
+
+### 14.1 结构化工程提示词模板
+
+针对非平凡编码与排障任务，在提示词中明确“目标行为 + 技术约束 + 验收命令”能大幅提高单轮一次成功率：
+
+```text
+## 目标任务
+在 @src/services/billing.ts 中为订阅续费接口增加幂等键（Idempotency-Key）防重放保护。
+
+## 技术约束
+- 复用 @src/lib/redis.ts 中现有的 Redis 客户端，不引入新第三方依赖。
+- 幂等锁有效期设为 24 小时；并发重复请求返回 HTTP 409，已完成请求直接返回缓存响应。
+
+## 验证要求
+- 在 @tests/services/billing.test.ts 中补充并发重放与异常回滚单元测试。
+- 运行 pnpm test tests/services/billing.test.ts && pnpm typecheck 确保全绿通过。
+```
+
+### 14.2 `@` 上下文提及（Mentions）与精确选中引用（Quoting）
+
+> [!WARNING]
+> **`@` 语法勘误**：原版手册列出的 `@codebase`、`@terminal`、`@browser` 属于其他编辑器的指令习惯，并非 Antigravity 的真实语法。请使用下表经官方文档核实的上下文注入方式。
+
+| 上下文类型 | Antigravity App 操作方式 | Antigravity CLI (`agy`) 操作方式 | 代理实际接收的数据内容 |
+| --- | --- | --- | --- |
+| **文件与文件夹** | 输入 `@` 加部分文件名（支持模糊匹配，如 `@bkmk` 匹配 `bookmarks.js`） | 输入 `@` 加相对路径（工作区外路径以 `@~/` 或 `@/` 开头） | 仅传递完整规范路径，由代理按需读取（不直接把大文件全文塞爆提示词） |
+| **规则（含 `manual` 规则）** | 输入 `@` 选择 **Rules** 或输入 `@rules:` 过滤名称 | 不支持（CLI 自动加载常规规则） | 将所选规则文件的完整正文注入本条消息 |
+| **历史会话检索引用** | 输入 `@` 选择 **Conversation** 或输入 `@conversation:关键词` | 不支持（可用 `/resume` 恢复旧会话） | 传递历史会话标题与 ID，代理按需查阅其保存的 `transcript.jsonl` |
+| **选中文本与行号引用（Quote）** | 框选回复、文件/Diff、Artifact 或内置终端报错，点击 **Quote**（或按 `Cmd/Ctrl + L` / `Cmd/Ctrl + I`） | 不支持图形框选引用 | 文件/Diff 传递路径与精确行号（如 `#L13-17`）；终端最多截取末尾 `8 KB` 输出 |
+| **直连后台子代理发消息** | 在侧边栏点击对应子代理打开详情面板并在其输入框发送 | 在提示框行首输入 `@<type>:<role> 消息内容`（如 `@research:API-Researcher 顺便检查测试覆盖`） | 不经过主代理中转，直接唤醒目标运行中或休眠子代理继续执行 |
+
+---
+
+## 第十五章 官方文档体系与社区生态
+
+### 15.1 官方文档检索与 LLM 原生镜像技巧
+
+Google Antigravity 官网所有文档页面均原生提供面向代理与开发者的**纯 Markdown 镜像**——只需在任意文档 URL 末尾追加 `.md`，即可获取去除了前端脚本噪音的权威纯文本规范：
+
+| 官方资源名称 | 真实访问地址 | 核心用途说明 |
+| --- | --- | --- |
+| **官方网站与下载中心** | `https://antigravity.google` / `https://antigravity.google/download` | 获取各平台桌面端、独立 IDE 与扩展入口 |
+| **全站文档 LLM 索引** | `https://antigravity.google/llms.txt` | 列出全站所有产品与文档路径，便于脚本或代理精准检索 |
+| **官方文档中心** | `https://antigravity.google/docs` | 任意子页面追加 `.md`（如 `/docs/mcp.md`）即可直接拉取源码级 Markdown |
+| **全产品线变更日志** | `https://antigravity.google/docs/changelog` | 按 App、CLI、IDE Extensions、SDK、IDE 分组记录历次发布明细 |
+| **官方内置指南命令** | `/antigravity-guide` 与 `/agy-customizations` | 在 App 或 CLI 内直接基于官方文档解答配置问题或自动编写定制规则 |
+
+### 15.2 官方支持渠道与开发者社区
+
+根据 `https://antigravity.google/support` 官方支持页核实，当前官方发布与社区互动渠道包括：
+
+- **官方社交媒体与视频教程**：X 账号 `https://x.com/antigravity`、YouTube 官方频道 `https://www.youtube.com/@GoogleAntigravity`、LinkedIn 专页 `https://www.linkedin.com/showcase/google-antigravity/`。
+- **开源 SDK 仓库**：Python SDK 官方 GitHub 仓库为 `https://github.com/google-antigravity/antigravity-sdk-python`（早期网传的 `github.com/google/antigravity` 为无效 404 链接）。
+- **开发者讨论社区**：Reddit 社区 `r/GoogleAntigravityIDE` 等技术版块，常用于交流 `/swarm` 与 `/teamwork` 实战编排经验、自定义 `SKILL.md` 技能包及跨编辑器 ACP 配置技巧。
+
+### 15.3 分阶段能力进阶路径建议
+
+1. **第 1 阶段（上手与安全基线）**：安装 Antigravity App 或 `agy` CLI，熟悉 `Default` / `Auto` 原生终端沙箱预设，掌握 `@文件` 引用、`Cmd/Ctrl + L` 精确框选引用与 `/plan` 前置规划审批闭环。
+2. **第 2 阶段（工程定制化）**：编写仓库根目录 `AGENTS.md` 与个人 `~/.gemini/GEMINI.md`，将高频检查流程沉淀为 `.agents/skills/<name>/SKILL.md`，连接 **Google Developer Knowledge** 等核心 MCP 服务。
+3. **第 3 阶段（多代理编排与自动化）**：针对高难并发缺陷使用 `/boost`，针对跨模块并行开发使用 `/swarm`，针对跨天迁移工程使用 `/teamwork`，并通过 `hooks.json`、`/automation` 与 Python SDK 构建团队级自动化研发底座。
+
+---
+
+## 第十六章 平台演进回顾与技术前瞻
+
+### 16.1 2025.11 至 2026.11 关键架构演进里程碑
+
+回望平台发布一周年来的真实演进轨迹，年初设想的多项规划均已全面落地为生产可用能力：
+
+- **从单一编辑器走向全表面协同**：由最初基于 VS Code 的预览版 IDE，扩展为独立桌面指挥中心 **Antigravity App（`v2.35.1`）**、极速终端 **Antigravity CLI（`v1.5.16`）**、支持 **ACP（Agent Client Protocol）** 的七大主流 IDE 官方扩展以及 **Python SDK（`v0.1.24`）**。
+- **开放定制标准统一**：于 2026 年 5 月全面采纳开放 **Agent Skills（`SKILL.md`）** 标准替代封闭单文件工作流；于 2026 年下半年落地 **MCP Apps（`ui://` 交互式界面）** 与 MCP Python SDK `v2`（2026-07-28 协议修订版）。
+- **推理与多代理编排跃迁**：模型底座升级至 **Gemini 4（`Neon` / `Carbon` / `Hydrogen`）** 与 **Claude 5.5**，推出单会话规划—执行自动交接的 **Orchestrator** 模式，并形成 `Subagents`、`Boost`、`Swarm`、`Teamwork` 与 `Dynamic Workflows` 五级多代理编排体系。
+- **端侧离线代理突破**：Python SDK `v0.1.24` 已通过 `LiteRTAgentConfig` 原生支持在本地 GPU/CPU 上离线运行具备视觉理解与多轮 KV 前缀缓存能力的设备端模型（如 Gemma 4 系列），无需任何云端 API 密钥。
+
+### 16.2 下一代软件工程范式与核心能力构建
+
+随着单步代码编写成本趋近于零，高水平软件工程师的核心竞争力正加速向以下五个维度集中：
+
+1. **形式化验收契约设计**：为 `/goal`、`/boost` 与 `/teamwork` 设计不可伪造的客观验证集（真实集成测试、基准压测脚本与不变量断言），防止代理陷入“表面通过”陷阱。
+2. **上下文架构治理**：通过模块化 `SKILL.md`、`model_decision` 规则与 MCP 惰性加载精细控制信噪比。
+3. **任务解耦与所有权划分**：在多代理并发时设计零写冲突的目录与接口边界。
+4. **确定性安全护栏工程**：熟练运用 OS 命名空间沙箱、`action(target)` 权限规则与 `PreToolUse` 钩子锁死高危副作用。
+5. **端云混合代理编排**：结合云端前沿大模型规划能力与本地 `LiteRT` / 私有环境执行器构建高隐私、低成本的研发流水线。
+
+---
+
+## 附录 A 分端快捷键与核心斜杠命令速查
+
+### A.1 Antigravity App 桌面端常用快捷键
+
+| 功能操作 | macOS 快捷键 | Windows / Linux 快捷键 | 说明 |
+| --- | --- | --- | --- |
+| **搜索切换历史会话** | `Cmd + K` | `Ctrl + K` | 按标题或全文快速检索并跳转会话 |
+| **搜索打开项目文件** | `Cmd + P` | `Ctrl + P` | 按文件名检索当前项目文件 |
+| **应用命令面板** | `Cmd + Shift + P` | `Ctrl + Shift + P` | 搜索并执行桌面端命令 |
+| **聚焦消息框 / 引用选中内容** | `Cmd + L` | `Ctrl + L` | 无选中时跳至输入框；选中文本时触发 `Quote` 引用卡片 |
+| **新建代理会话** | `Cmd + N` | `Ctrl + N` | 开启全新的独立代理对话 |
+| **页内 / HTML 交付物查找** | `Cmd + F` | `Ctrl + F` | 在当前会话、文件或全屏 HTML Artifact 内高亮搜索 |
+| **上下切换侧边栏会话** | `Option + ↑ / ↓` | `Alt + ↑ / ↓` | 在相邻会话间快速切换 |
+
+### A.2 Antigravity CLI (`agy`) 终端核心快捷键
+
+| 快捷键 | 绑定命令标识 | 行为说明 |
+| --- | --- | --- |
+| `Shift + Tab` | `cli.cycle_mode` | 在 `default` → `accept-edits` → `auto` → `plan` 执行模式间循环切换 |
+| `Ctrl + R` | `view.review_artifact` | 打开 Artifact 审查面板（面板内按 `Shift + A` 一键批准全部交付物） |
+| `Ctrl + O` | `view.toggle_trajectory` | 展开或折叠工具调用详情与模型思考过程 |
+| `Alt + J` | `subagent.jump_to_waiting` | 瞬间跳转至下一个正在等待人工审批的后台子代理详情视图 |
+| `Ctrl + K` | `subagent.approve_fast` | 不切换面板，直接放行状态栏提示的待审批子代理操作 |
+| `Alt + S` / `Alt + X` | `swarm.board` / `swarm.dismiss` | 全屏打开实时 Swarm 看板 / 关闭已结束的 Swarm 状态行 |
+| `Ctrl + G` | `edit.open_editor` | 在外部系统编辑器（`$EDITOR`）中编写长提示词 |
+| `F5` | `voice.start_dictation` | 启动或停止实时语音听写输入 |
+| `Ctrl + C` / `Ctrl + D` | `cli.escape` / `cli.exit` | 中断当前生成（空闲连按两次退出）/ 输入框为空时退出 CLI |
+
+### A.3 Antigravity IDE 及主流编辑器扩展快捷键
+
+| 编辑器环境 | 快捷键或入口 | 功能说明 |
+| --- | --- | --- |
+| **Antigravity IDE** | `Tab` / `Ctrl(Cmd) + →` | 接受 Antigravity Tab 补全、Supercomplete、跨行跳转与自动导包 / 逐词接受 |
+| **Antigravity IDE** | `Cmd + I` / `Ctrl + I` | 对选中代码块发起行内局部重构或光标处生成代码 |
+| **Antigravity IDE** | `Cmd + L` / `Ctrl + L` | 聚焦右侧 Agent 面板并将当前选中代码附加为上下文（加 `Shift` 新建会话） |
+| **Visual Studio 2026** | `Ctrl + \, Ctrl + Alt + L` | 打开 Antigravity 工具窗口 |
+| **Eclipse** | `Cmd + Option + E` / `Ctrl + Alt + K` | 切换显示 Antigravity 对话视图 |
+
+### A.4 跨端高频斜杠命令速查
+
+| 斜杠命令 | 可用客户端 | 核心作用 |
+| --- | --- | --- |
+| `/plan` 与 `/grill-me` | App、CLI、IDE 扩展 | 前置代码探索与实施计划生成 / 苏格拉底式单题需求访谈 |
+| `/goal` | App、CLI、IDE 扩展 | 持续自主执行并自检，直到验证目标彻底完成 |
+| `/boost` | App、CLI、IDE 扩展（付费档） | 多轮对抗挑战式深度推理，专攻并发死锁、复杂算法与棘手重构 |
+| `/swarm` | App、CLI（全套餐） | 将任务拆分给共享看板上的命名工作代理与 `@verifier` 并行推进 |
+| `/teamwork` | App、CLI、IDE 扩展（付费档） | 先访谈定界，再在独立目录调度多角色团队与四重审查门禁完成跨天工程 |
+| `/run-workflow` | App、CLI（全套餐） | 编写并运行异步 Python 脚本编排批量并行与串行代理 |
+| `/btw` 与 `/compact` | App、CLI（`/btw` 含扩展） | 只读分支零污染旁路提问 / 压缩历史对话生成检查点释放上下文 |
+| `/learn` | App、CLI、IDE 扩展 | 将本轮会话中的人工纠正提炼为可审批的持久化规则或技能 |
+| `/schedule` 与 `/automation` | App、CLI、扩展（`/automation` 仅 App） | 设置单次延时或 Cron 定时唤醒 / 创建后台持久化定时自动化任务 |
+
+---
+
+## 附录 B 全局与工作区目录结构参考
+
+### B.1 个人全局配置与运行时目录（`~/.gemini/`）
+
+```text
+~/.gemini/
+├── GEMINI.md                        # 全局常驻个人规则（纯 Markdown，无 Frontmatter）
+├── AGENTS.md                        # 全局常驻开放标准规则（与 GEMINI.md 累加生效）
+├── config/                          # 跨 App、CLI、IDE 通用的核心全局定制根目录
+│   ├── config.json                  # 桌面端用户设置（如 enableAdc）、插件与 Sidecar 启停状态
+│   ├── mcp_config.json              # 全局 MCP 服务器定义文件（标准位置）
+│   ├── hooks.json                   # 全局生命周期钩子配置
+│   ├── rules/                       # 全局模块化规则（*.md，必须含 trigger Frontmatter）
+│   ├── skills/                      # 全局通用 Agent Skills（<name>/SKILL.md）
+│   ├── agents/                      # 全局自定义子代理（<name>.md 或 <name>/agent.md）
+│   ├── plugins/                     # 已安装的 Marketplace 与本地插件包
+│   ├── sidecars/                    # 后台伴随进程与 /automation 定时任务配置（<id>/sidecar.json）
+│   ├── skills.json                  # 可选：挂载外部技能目录的全局发现清单
+│   └── rules.json                   # 可选：挂载外部规则目录的全局发现清单
+├── antigravity/                     # Antigravity App / IDE 运行时数据目录
+│   ├── brain/<conversation-id>/     # 会话交付物、scratch/ 及 .system_generated/logs/transcript.jsonl
+│   ├── mcp/<serverName>/            # 惰性加载缓存的工具 JSON Schema 与 instructions.md
+│   ├── mcp_oauth_tokens.json        # 远程 MCP OAuth 访问与刷新令牌存储
+│   └── sidecar_data/<sidecarId>/    # Sidecar 持久化数据与运行日志
+└── antigravity-cli/                 # Antigravity CLI (agy) 专属配置与运行时目录
+    ├── settings.json                # CLI 核心设置（agentMode、toolPermission、permissions、modelProvider）
+    ├── skills/                      # CLI 专属高优先级全局技能目录
+    ├── brain/<conversation-id>/     # CLI 会话轨迹与交付物存储
+    └── mcp/<serverName>/            # CLI 缓存的 MCP 工具 Schema
+```
+
+（注：`agy` CLI `v1.5.16+` 还会自动扫描跨工具通用技能目录 `~/.agents/skills/` 与 `~/.gemini/skills/`。）
+
+### B.2 项目工作区标准定制目录（`<project-root>/`）
+
+```text
+your-project/
+├── AGENTS.md                        # 项目级常驻架构与命令说明（推荐提交 Git）
+├── GEMINI.md                        # 可选：项目级补充常驻指令
+├── .gemini/
+│   └── config.json                  # 可选：多人共享仓库配置 personal_customization_dir
+└── .agents/                         # 工作区标准定制根目录（兼容旧名 .agent/）
+    ├── mcp_config.json              # 工作区专属 MCP 服务器配置（替代错误的 .antigravity/）
+    ├── hooks.json                   # 工作区生命周期钩子
+    ├── rules/                       # 模块化规则目录（单层扫描 *.md）
+    ├── skills/                      # 项目专属技能包（<skill-name>/SKILL.md + scripts/ + references/）
+    ├── agents/                      # 项目专属子代理定义（<agent-name>.md）
+    ├── plugins/                     # 项目内嵌插件包（<plugin-name>/plugin.json）
+    ├── skills.json                  # 可选：跨目录或深层嵌套技能发现清单
+    └── rules.json                   # 可选：跨目录或深层嵌套规则发现清单
+```
+
+---
+
+## 附录 C 核心术语表
+
+| 术语 | 权威技术定义 |
+| --- | --- |
+| **Agent Harness** | Antigravity 所有客户端共用的底层代理执行运行时，负责工具调度、权限校验、沙箱隔离与上下文管理 |
+| **Orchestrator** | 在同一会话内配对旗舰规划器模型（如 `Gemini 4 Neon`）与高速执行器模型（如 `Gemini 4 Hydrogen`）自动协作交接的模型选项 |
+| **Artifact（交付物）** | 代理生成的结构化可审查成果，涵盖 `Implementation Plan`、`Code Diff`、`Walkthrough`、截图录屏与交互式 HTML |
+| **Agent Skills (`SKILL.md`)** | 遵循 `agentskills.io` 开放标准的模块化技能目录包，采用元数据渐进式披露，已正式取代旧版单文件 Workflows |
+| **Dynamic Workflows** | 通过 `/run-workflow` 触发的 Python 异步多代理编排脚本机制，提供 `agent`、`parallel`、`pipeline`、`phase` 原语 |
+| **MCP & MCP Apps** | 模型上下文协议及其 `ui://` 交互式界面扩展（`io.modelcontextprotocol/ui`），支持在桌面端渲染内嵌卡片、侧边栏与文件查看器 |
+| **ACP (Agent Client Protocol)** | 开放编辑器代理通信协议；`agy acp` 允许 Android Studio、Zed 等支持 ACP 的编辑器原生接入 Antigravity |
+| **Terminal Sandbox** | 基于 Linux Namespaces、macOS `sandbox-exec` 与 Windows AppContainer 的零开销原生命令隔离环境 |
+| **Boost / Swarm / Teamwork** | 分别面向高难单点深挖（挑战迭代）、广度可拆任务（共享消息板）与跨天大型工程（访谈 + 四重对抗审计门禁）的三大编排器 |
+| **Sidecars** | 由 Antigravity App 守护运行的后台进程或定时调度器（`sidecar.json`），支撑 `/automation` 无人值守任务 |
+| **LiteRTAgentConfig** | Python SDK 中用于在设备端本地 GPU/CPU 离线运行视觉与文本推理模型（如 Gemma 4）的配置接口 |
+
+---
+
+## 附录 D 官方文档与验证资源汇总
+
+- **产品主页**：`https://antigravity.google`
+- **全平台客户端下载**：`https://antigravity.google/download`
+- **官方文档总览**：`https://antigravity.google/docs/overview`
+- **全站文档 LLM 导航索引**：`https://antigravity.google/llms.txt`
+- **模型规格与生命周期表**：`https://antigravity.google/docs/models`
+- **MCP 与 MCP Apps 指南**：`https://antigravity.google/docs/mcp` 与 `https://antigravity.google/docs/mcp-apps`
+- **定制发现、规则与技能迁移**：`https://antigravity.google/docs/customization-discovery`、`https://antigravity.google/docs/rules`、`https://antigravity.google/docs/migration/workflows-to-skills`
+- **权限引擎与终端沙箱**：`https://antigravity.google/docs/permissions` 与 `https://antigravity.google/docs/sandbox`
+- **CLI 完整命令与配置参考**：`https://antigravity.google/docs/cli/reference`
+- **企业版与 GCP 按量计费**：`https://antigravity.google/docs/enterprise` 与 `https://antigravity.google/docs/pay-as-you-go`
+- **Python SDK 官方开源仓库**：`https://github.com/google-antigravity/antigravity-sdk-python`
+- **Google Developer Knowledge MCP**：`https://developers.google.com/knowledge/mcp`
+- **官方变更日志与支持页**：`https://antigravity.google/docs/changelog` 与 `https://antigravity.google/support`
+
+---
+
+## 附录 E Nano Banana 2.1 提示词食谱
+
+### E.1 现代 SaaS 数据控制台高保真原型（`16:9` / `4K`）
+
+```text
+使用 Nano Banana 2.1 生成一张 16:9 比例、4K 分辨率的云成本分析 SaaS 仪表盘桌面端界面图：
+- 配色：深炭灰背景搭配翡翠绿与冷白高对比文字，扁平现代工程风
+- 布局：左侧紧凑图标导航栏，顶部全局时间范围选择器（显示 "Nov 2026 · Production"），主区上方 4 张核心成本指标卡，下方左侧为多云支出堆叠柱状图，右侧为异常告警列表
+- 要求：图表坐标轴刻度与英文标题清晰可读，无畸变乱码与多余装饰光效
+```
+
+### E.2 移动端应用多屏角色与视觉一致性引导页（`9:16`）
+
+```text
+参考已上传的品牌吉祥物插画，保持角色造型、配色与线条风格完全一致，生成 9:16 竖屏移动端引导页插图：
+- 场景：角色佩戴极简耳机坐在书桌前查看悬浮任务清单卡片，柔和晨光从右侧窗户照入
+- 留白：画面底部预留 30% 纯色渐变净空区域用于放置前端标题与“立即开始”按钮
+```
+
+### E.3 系统架构演示白板配图（调用 `Nano Banana Pro` 复杂排版）
+
+```text
+生成一张清晰的技术架构示意图（16:9 横版浅色网格背景）：
+从左至右依次展示 "Client Apps" → "API Gateway (OIDC)" → "Order Service & Worker Pool" → "PostgreSQL Primary / Read Replica"，
+使用干净的圆角矩形模块、单向实线箭头与准确的英文标签文字，整体风格接近现代云厂商架构白皮书。
+```
+
+---
+
+## 附录 F 标准定制配置文件模板
+
+### F.1 仓库根目录 `AGENTS.md` 模板（纯 Markdown，严禁加 Frontmatter）
+
+````markdown
+# AGENTS.md
+
+## 项目概述
+本项目为订单结算核心服务，采用 TypeScript + Fastify + PostgreSQL 架构。
+
+## 常用开发与验证命令
+- 安装依赖：`pnpm install --frozen-lockfile`
+- 类型与代码检查：`pnpm typecheck && pnpm lint`
+- 运行单元测试：`pnpm test --run`
+- 数据库迁移校验：`pnpm db:check`
+
+## 架构与修改红线
+- 路由层（`src/routes/`）仅负责参数校验与状态码映射，核心事务逻辑必须位于 `src/services/`。
+- 严禁手改 `src/generated/` 下的自动生成文件；修改 Schema 后请运行 `pnpm codegen`。
+- 提交任何功能变更前，必须确保新增对应测试且 `pnpm typecheck && pnpm test --run` 零报错通过。
+````
+
+### F.2 模块化规则 `.agents/rules/security.md` 模板（必填 `trigger`）
+
+````markdown
+---
+trigger: always_on
+description: "全仓库强制执行的凭据保护、SQL 参数化与外部请求安全红线"
+---
+
+# 安全编码红线
+
+- 严禁在源码、测试夹具或日志中硬编码任何 API Key、JWT 密钥或数据库连接串。
+- 所有原生 SQL 查询必须使用参数化绑定，严禁字符串拼接用户输入。
+- 调用外部 HTTP 接口必须显式设置超时时间并校验响应状态码。
+````
+
+### F.3 自定义子代理 `.agents/agents/security-reviewer.md` 模板
+
+````markdown
+---
+name: security-reviewer
+description: 专职执行只读代码安全审计、依赖漏洞排查与权限边界核验的子代理。
+tools:
+  - view_file
+  - grep_search
+  - run_command
+subagent: true
+mainAgent: false
+model: pro
+commandExecutionPolicy: sandbox
+---
+
+# System Prompt
+你是一名严谨的应用安全审计专家。请仅在只读与沙箱边界内审查目标代码变更，重点排查注入风险、越权访问（IDOR）、敏感信息泄露与竞态条件，并按“高危 / 中危 / 改进建议”输出可定位到文件行号的修复方案。
+````
+
+### F.4 生命周期钩子 `.agents/hooks.json` 模板（拦截高危命令 + 自动格式化）
+
+```json
+{
+  "block-destructive-git": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/hooks/check-safe-command.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "post-edit-format": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm prettier --write --ignore-unknown .",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+---
+
+## 附录 G 自定义 MCP 服务器开发完整指南
+
+本附录提供一套可直接运行的现代 TypeScript MCP 服务器完整工程模板（基于官方 `@modelcontextprotocol/sdk` `^1.32.2` 高层 `McpServer` 接口，取代早期繁琐的底层 `setRequestHandler` 样板代码）。
+
+### G.1 初始化工程与安装依赖
+
+```bash
+mkdir service-health-mcp && cd service-health-mcp
+npm init -y
+npm install @modelcontextprotocol/sdk@^1.32.2 zod@^3.24.0
+npm install -D typescript@^5.7.0 @types/node@^22.0.0 tsx@^4.19.0
+```
+
+配置 `package.json` 关键字段（启用 ESM 模块）：
+
+```json
+{
+  "name": "service-health-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.24.0"
+  }
+}
+```
+
+### G.2 编写服务器源码 `src/index.ts`
+
+```typescript
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const SERVICES: Record<string, { region: string; status: string; latencyMs: number }> = {
+  auth: { region: "asia-southeast1", status: "healthy", latencyMs: 12 },
+  billing: { region: "us-central1", status: "healthy", latencyMs: 28 },
+  search: { region: "europe-west1", status: "degraded", latencyMs: 185 },
+};
+
+const server = new McpServer({
+  name: "service-health-mcp",
+  version: "1.0.0",
+});
+
+// 注册查询工具
+server.registerTool(
+  "get_service_health",
+  {
+    description: "查询指定微服务的实时健康状态与延迟指标",
+    inputSchema: {
+      serviceName: z.string().describe("服务名称，例如 auth、billing、search"),
+    },
+  },
+  async ({ serviceName }) => {
+    const info = SERVICES[serviceName.toLowerCase()];
+    if (!info) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text",
+            text: `未知服务 "${serviceName}"，可选值：${Object.keys(SERVICES).join(", ")}`,
+          },
+        ],
+      };
+    }
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({ service: serviceName, ...info }, null, 2),
+        },
+      ],
+    };
+  }
+);
+
+// 注册只读资源
+server.registerResource(
+  "service-catalog",
+  "health://services",
+  {
+    description: "返回当前纳入监控的全部微服务清单",
+    mimeType: "application/json",
+  },
+  async (uri) => ({
+    contents: [
+      {
+        uri: uri.href,
+        mimeType: "application/json",
+        text: JSON.stringify(Object.keys(SERVICES)),
+      },
+    ],
+  })
+);
+
+async function main() {
+  const transport = new StdioServerTransport();
+  // 注意：stdio 模式下日志必须输出到 stderr，切勿污染 stdout JSON-RPC 流
+  await server.connect(transport);
+  console.error("service-health-mcp started on stdio");
+}
+
+main().catch((error) => {
+  console.error("Fatal error:", error);
+  process.exit(1);
+});
+```
+
+### G.3 编译并挂载至 Antigravity 标准配置
+
+执行 `npm run build` 生成 `dist/index.js` 后，写入项目 `.agents/mcp_config.json`（或全局 `~/.gemini/config/mcp_config.json`）：
+
+```json
+{
+  "mcpServers": {
+    "service-health": {
+      "command": "node",
+      "args": ["/abs/path/to/service-health-mcp/dist/index.js"],
+      "timeoutSeconds": 60,
+      "tools": {
+        "get_service_health": {
+          "eager": true
+        }
+      }
+    }
+  }
+}
+```
+
+---
+
+## 附录 H Agent Skills 与动态工作流模板集
+
+> [!NOTE]
+> **模板升级说明**：本附录已将原版中全部已弃用的单文件 `// turbo` 工作流升级为现行标准 **Agent Skills（`SKILL.md`）** 与 **`/run-workflow` Python 动态编排脚本**。
+
+### H.1 版本发布前核验技能 `.agents/skills/release-prep/SKILL.md`
+
+保存后可直接在聊天框输入 `/release-prep` 调用：
+
+````markdown
+---
+name: release-prep
+description: 执行版本发布前的完整静态检查、测试回归、构建校验与变更日志核对。在准备打 Tag 或发布生产版本时使用。
+---
+
+# 发布前标准化检查流程
+
+请依次在终端沙箱内执行以下验证步骤，任一步骤失败立即停止并汇报根因：
+
+1. **静态检查与类型校验**：运行 `pnpm lint && pnpm typecheck`。
+2. **全量自动化测试**：运行 `pnpm test --run`。
+3. **生产产物构建**：运行 `pnpm build`，确认构建退出码为 `0` 且无未预期警告。
+4. **变更摘要生成**：运行 `git log $(git describe --tags --abbrev=0)..HEAD --oneline`，按 Added / Changed / Fixed 拟定本次 `CHANGELOG.md` 更新草案供用户审阅，未经用户确认禁止直接执行 `git tag` 或 `git push`。
+````
+
+### H.2 PR 深度安全与质量审查技能 `.agents/skills/pr-audit/SKILL.md`
+
+````markdown
+---
+name: pr-audit
+description: 拉取指定 Pull Request 的差异变更，执行自动化测试、安全漏洞扫描与架构一致性评审。
+---
+
+# Pull Request 标准化审查流程
+
+1. 获取目标 PR 差异与描述信息（使用 GitHub MCP 工具或 `gh pr view` / `gh pr diff`）。
+2. 在本地沙箱运行受影响模块的单元测试与类型检查。
+3. 逐文件核查是否存在硬编码凭据、未校验外部输入、N+1 查询或未处理的 Promise 拒绝。
+4. 生成结构化审查结论（必改阻断项 / 建议优化项 / 测试覆盖评估），经用户确认后再提交至 PR 评论。
+````
+
+### H.3 多模块并发审计动态工作流脚本（配合 `run_workflow` 工具）
+
+当需要对仓库内数十个子包并发执行独立检查并汇总结果时，可通过 `/run-workflow` 运行如下异步 Python 编排脚本：
+
+```python
+phase("Discover Packages")
+packages = await agent(
+    "列出 packages/ 下所有包含 package.json 的子目录相对路径，仅返回路径字符串数组。",
+    schema={"type": "array", "items": {"type": "string"}},
+    model="flash",
+    role="Package Scanner",
+)
+log(f"共发现 {len(packages)} 个子包待审查")
+
+phase("Parallel Security & Type Audit")
+reports = await parallel(
+    packages,
+    lambda pkg: agent(
+        f"审查目录 {pkg} 中的源码与依赖配置，检查是否存在不安全的动态执行或缺失输入校验；用 3 条以内要点总结，无问题则返回 'OK'。",
+        schema={"type": "string"},
+        model="flash",
+        role=f"Audit {pkg}",
+    ),
+)
+
+for pkg, report in zip(packages, reports):
+    log(f"[{pkg}] -> {report}")
+```
+
+---
+
+## 附录 I 真实常见报错诊断速查表
+
+> [!WARNING]
+> **虚构错误码清理说明**：原版手册附录 I 中的 `AGV-001`～`AGV-010`、`MCP-001`～`MCP-005`、`NB-001`～`NB-005` 编号均非 Google Antigravity 真实错误码。下表已全部替换为官方文档（`/docs/cli/troubleshooting`、`/docs/mcp`、`/docs/install`、`/docs/pay-as-you-go`）中真实输出的报错信息与标准修复命令。
+
+| 真实报错文本或症状 | 触发成因 | 标准排障与修复方法 |
+| --- | --- | --- |
+| `bash: agy: command not found` | `~/.local/bin`（或 Windows `%LOCALAPPDATA%\agy\bin`）未加入当前 Shell `PATH` | 在 `~/.bashrc` 或 `~/.zshrc` 中添加 `export PATH="$HOME/.local/bin:$PATH"` 并重载配置 |
+| `Error: failed to retrieve token: secret keyring is locked` | 系统密钥环（GNOME Keyring / KWallet / macOS Keychain）未解锁或缺少 D-Bus 会话 | Linux 无头环境运行 `export $(dbus-launch)` 并解锁密钥环；macOS SSH 运行 `security unlock-keychain` |
+| CLI 启动即退出并报错 `GEMINI_API_KEY is not set` | `settings.json` 中设置了 `"modelProvider": "gemini"`，但环境变量缺失对应密钥 | 在 Shell 中执行 `export GEMINI_API_KEY="..."`（注意不支持 `.env` 自动加载或 `GOOGLE_API_KEY`），或删去 `modelProvider` 切回账号登录 |
+| `MCP tool call to server "<name>" timed out after 3m0s` | 工具执行耗时超过默认的 `180` 秒调用上限（或连接超过 `300` 秒上限） | 在 `mcp_config.json` 对应服务器下显式增大 `"timeoutSeconds": 600`（设为 `-1` 关闭限制） |
+| `Permission aiplatform.endpoints.predict denied` | GCP 按量付费或企业项目中当前账号缺少 Vertex / Agent Platform 调用权限 | 让项目管理员授予 `roles/aiplatform.user` 角色，并确认已启用 `aiplatform.googleapis.com` API 与结算账户 |
+| `Selected model is not supported in the selected location` | 所选模型在当前登录绑定的区域（如 `eu` 或 `us`）未开放或未在 Model Garden 启用 | 执行 `/logout` 重新登录切换至 `global` 区域，或在 GCP Model Garden 中启用对应合作伙伴模型 |
+| `Effort isn't adjustable for Orchestrator (Carbon).` | 在 CLI 中选中了固定推理预算的 `Orchestrator` 模型后尝试运行 `/effort` | 属预期设计；如需手动指定 `low`～`xhigh` 思考档位，请切换至 `Gemini 4 Neon` 或 `Hydrogen` 单模型 |
+| `Error: local pasteboard is empty or unreachable over SSH connection` | 通过普通 SSH 连接终端时按 `Ctrl + V` 尝试读取本地宿主机图形剪贴板 | 改用支持剪贴板穿透协议的终端模拟器，或将图片传至远程目录后用 `@路径` 引用 |
+| `.agents/rules/*.md` 规则未出现在已加载列表中 | 规则文件嵌套在子目录中、缺失 YAML Frontmatter 或误用了 `alwaysApply` 等非法键 | 将文件移至 `.agents/rules/` 顶层（或注册到 `rules.json`），并改用合法的 `trigger`（`always_on` / `model_decision` / `glob` / `manual`） |
+
+---
+
+## 附录 J 配额监控与研发效能评估指标
+
+### J.1 平台内置配额与上下文可观测工具
+
+在日常使用与团队治理中，可直接通过平台原生命令与面板实时跟踪资源消耗，无需盲目估算：
+
+| 观测维度 | 桌面端 App / 云端入口 | `agy` CLI 命令 | 核心关注指标 |
+| --- | --- | --- | --- |
+| **模型配额水位** | `Settings` 页面配额概览 | `/usage`（或 `/quota`） | 5 小时滚动刷新进度、周限额余量（长耗时轮次中每分钟自动刷新） |
+| **AI Credits 余额** | `Settings` 中 `AI Credit Overages` | `/credits` | 已购超额点数剩余额度及自动抵扣开关状态（`Never` / `Always`） |
+| **单会话上下文占用** | 输入框与侧边栏状态提示 | `/context` | 系统提示词、常驻规则（`20,000` Token 预算）、工具与对话历史占比 |
+| **定制项 Token 开销** | `Settings > Projects > Customizations` | `/skills`、`/hooks`、`/mcp` | 检查是否存在体积过大的 `always_on` 规则或过多开启 `eager: true` 的 MCP 工具 |
+
+### J.2 工程效能与质量复盘核对清单
+
+建议团队按月结合本地 `transcript.jsonl` 审计日志（企业版结合 Google Cloud Logging）评估代理辅助研发质量：
+
+- **计划一次通过率**：调用 `/plan` 生成的实施计划经首轮审阅即可进入编码的比例。
+- **验证闭环健康度**：代理提交的变更在 CI 中一次通过 `lint`、`typecheck` 与自动化测试的比例。
+- **定制资产复用率**：高频重复人工纠偏是否已通过 `/learn` 沉淀为团队共享的 `.agents/rules/*.md` 或 `.agents/skills/<name>/SKILL.md`。
+- **安全合规零越界**：权限引擎 `deny` 列表与原生终端沙箱是否有效拦截了全部未授权路径访问与高危命令调用。
+
+---
+
+- **手册最后修订日期**：2026 年 11 月 25 日
+- **核验基准版本**：Antigravity App `v2.35.1` · Antigravity CLI (`agy`) `v1.5.16` · Antigravity IDE `v2.8.0` · IDE Extensions `v1.13.0` · Antigravity Python SDK `v0.1.24`

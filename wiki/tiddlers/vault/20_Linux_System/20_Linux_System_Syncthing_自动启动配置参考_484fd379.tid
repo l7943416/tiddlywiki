@@ -1,0 +1,460 @@
+caption: 自动启动 Syncthing — Syncthing 文档 --- Starting Syncthing Automatically — Syncthing documentation
+created: 20261205102651000
+domain: linux-system
+evidence-grade: A
+kind: guide
+modified: 20261205102651000
+source-url: https://docs.syncthing.net/users/autostart.html#linux
+status: active
+tags: obsidian-vault 热区主档 20_Linux_System clippings
+title: Syncthing_自动启动配置参考
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 20_Linux_System/Syncthing_自动启动配置参考.md
+vault-zone: 20_Linux_System
+
+Jump to configuration for your system:  
+跳转到您的系统配置：
+
+- [Windows Windows：窗口](https://docs.syncthing.net/users/#windows)
+- [macOS macOS：macOS](https://docs.syncthing.net/users/#macos)
+- [Linux](https://docs.syncthing.net/users/#linux)
+
+## Windows[¶](https://docs.syncthing.net/users/#windows "Link to this heading") Windows®
+
+There is currently no official installer available for Windows. However, there are a number of easy solutions.  
+目前没有官方的 Windows 安装程序可用。然而，有几种简单的解决方案。
+
+Built-in solutions: 内置解决方案：
+
+- [Run at user log on or at system startup using Task Scheduler  
+运行在用户登录或系统启动时使用任务计划程序](https://docs.syncthing.net/users/#autostart-windows-taskschd)
+- [Run at user log on using the Startup folder  
+在用户登录时使用启动文件夹运行](https://docs.syncthing.net/users/#autostart-windows-startup)
+
+Other solutions: 其他解决方案：
+
+- [Install and run using third-party tools  
+安装并使用第三方工具运行](https://docs.syncthing.net/users/#autostart-windows-tools)
+- [Run as a service independent of user log on  
+以独立于用户登录的服务运行](https://docs.syncthing.net/users/#autostart-windows-service)
+
+### Run at user log on or at system startup using Task Scheduler[¶](https://docs.syncthing.net/users/#run-at-user-log-on-or-at-system-startup-using-task-scheduler "Link to this heading")  
+
+运行在用户登录或系统启动时使用任务计划程序
+
+Task Scheduler is a built-in administrative tool, which can be used to start Syncthing automatically either at user log on, or at system startup. In both cases, Syncthing will open and stay invisible in background.  
+任务计划程序是一个内置的管理工具，可以用于在用户登录或系统启动时自动启动 Syncthing。在这两种情况下，Syncthing 将打开并保持在后台不可见。
+
+For technical information about Task Scheduler visit [https://docs.microsoft.com/windows/win32/taskschd](https://docs.microsoft.com/windows/win32/taskschd).  
+有关任务计划程序的技术信息，请访问 <https://docs.microsoft.com/windows/win32/taskschd。>
+
+1. Start the Task Scheduler either by going to `Start Menu > Windows Administrative Tools` and clicking on `Task Scheduler`, or by opening `taskschd.msc` from the Run command (`Win+R`).  
+启动任务计划程序，可以通过转到 `Start Menu > Windows Administrative Tools` 并点击 `Task Scheduler` ，或者从运行命令（ `Win+R` ）打开 `taskschd.msc` 。
+2. Create a new Task (“Actions” sidebar > “Create Task…”).  
+创建一个新任务（“操作”侧边栏 > “创建任务...”）。
+
+![f37a05c3b5aa755ecec2f95aeef2018c_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/f37a05c3b5aa755ecec2f95aeef2018c_MD5.png)
+3. General tab: 常规标签：
+
+1. Name the task (for example “Syncthing”).  
+命名任务（例如“Syncthing”）。
+2. Select “Run whether user is logged on or not”.  
+选择“用户登录与否都运行”。
+
+![4fa4a6d79555de68cbdfc44da413c937_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/4fa4a6d79555de68cbdfc44da413c937_MD5.png)
+4. Triggers tab: 触发标签页：
+
+Syncthing can be set up to start either at user log on, or at system startup. Pick your preferred method and follow the instructions below. If unsure, read the explanations underneath each of the two options.  
+Syncthing 可以设置为在用户登录或系统启动时启动。选择您首选的方法，并按照以下说明操作。如果不确定，请阅读每个选项下方的说明。
+
+- Run at user log on  
+运行在用户登录时
+
+Choose this option if you intend to use Syncthing only when being logged on to your Windows user account.  
+选择此选项，如果您打算仅在登录到 Windows 用户帐户时使用 Syncthing。
+
+1. Click “New…”. 点击“新建...”。
+2. Set “Begin the task:” to “At log on”.  
+设置“开始任务：”为“登录时”。
+3. Select “Specific user:” 选择“特定用户：”
+4. Click “OK”. 点击“确定”。
+
+![7b9b0e06deabb46b53c000e088c585b0_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/7b9b0e06deabb46b53c000e088c585b0_MD5.png)
+
+- Run at system startup  
+运行于系统启动时
+
+Choose this option if you want Syncthing to open in background as soon as Windows starts, and even when not being logged on to your user account. Do not use this method if your Syncthing folders are stored on a non-system partition protected by BitLocker, as they will be inaccessible before user log on.  
+选择此选项，如果希望在 Windows 启动时立即以后台方式打开 Syncthing，即使未登录到您的用户帐户也是如此。如果您的 Syncthing 文件夹存储在由 BitLocker 保护的非系统分区上，请不要使用此方法，因为用户登录之前将无法访问。
+
+1. Click “New…”. 点击“新建...”。
+2. Set “Begin the task:” to “At startup”.  
+设置“开始任务：”为“启动时”。
+3. Click “OK”. 点击“确定”。
+
+![8d73900ddd36d59b1b8e11703db27283_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/8d73900ddd36d59b1b8e11703db27283_MD5.png)
+5. Actions tab: 操作标签页：
+
+1. Click “New…”. 点击“新建...”。
+2. Enter the path to `syncthing.exe` in “Program/script:” (for example `C:\syncthing\syncthing.exe`).  
+输入“程序/脚本:”中 `syncthing.exe` 的路径（例如 `C:\syncthing\syncthing.exe` ）。
+3. Enter `--no-console --no-browser` in “Add arguments (optional):”  
+输入 `--no-console --no-browser` 到“添加参数（可选）：”中
+4. Click “OK”. 点击“确定”。
+
+![e8647d8274d2eedfc2ef90eb622db1f4_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/e8647d8274d2eedfc2ef90eb622db1f4_MD5.png)
+6. Settings tab: 设置选项卡：
+
+1. Uncheck “Stop task if it runs longer than:”.  
+取消勾选“如果运行时间超过：则停止任务”。
+2. Click OK. 点击确定。
+3. Enter password for the user.  
+输入用户密码。
+
+![ae10354e9dd265806cbeb7a651ec3b31_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ae10354e9dd265806cbeb7a651ec3b31_MD5.png)
+
+#### Additional configuration in Task Scheduler[¶](https://docs.syncthing.net/users/#additional-configuration-in-task-scheduler "Link to this heading")  
+
+任务计划程序中的附加配置
+
+The following settings are optional. They are not required for Syncthing to run properly, but can offer additional functionality. Feel free to make selective use of them depending on your needs.  
+以下设置是可选的。它们不是 Syncthing 正常运行所必需的，但可以提供额外的功能。根据您的需求，您可以自由选择性地使用它们。
+
+1. Conditions Tab: 条件标签：
+
+- Uncheck “Stop if the computer switches to battery power”. Note that unchecking “Start the task only if the computer is on AC power” does not disable this option. Even if greyed out, it still applies, and has to be unchecked separately.  
+取消选中“如果计算机切换到电池电源则停止”。请注意，取消选中“仅在计算机连接到 AC 电源时启动任务”并不会禁用此选项。即使变灰，它仍然适用，必须单独取消选中。
+- Uncheck “Start the task only if the computer is on AC power”.  
+取消选中“仅在计算机连接到 AC 电源时启动任务”。
+- Check “Start only if the following network connection is available” and set to “Network”. Use this option on a laptop, when you want Syncthing to start only on a wired Internet connection, and not on Wi-Fi. Note that once started, Syncthing will not stop running if the connection changes or becomes unavailable later.  
+请检查“仅在以下网络连接可用时启动”并设置为“网络”。在笔记本电脑上使用此选项，当您希望 Syncthing 仅在有线互联网连接上启动，而不是在 Wi-Fi 上时。请注意，一旦启动，如果连接更改或后来变得不可用，Syncthing 将不会停止运行。
+
+![ed1bfa4991239cfecf481e022582d64b_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ed1bfa4991239cfecf481e022582d64b_MD5.png)
+2. Actions Tab: 操作标签页：
+
+1. Select the previously created action and click “Edit…”.  
+选择之前创建的操作，然后点击“编辑...”。
+2. Enter the path to the parent folder of `syncthing.exe` in “Start in (optional)”. This will allow you to use paths relative to this folder in Syncthing.  
+输入“开始于（可选）”中 `syncthing.exe` 的父文件夹路径。这将允许您在 Syncthing 中使用相对于此文件夹的路径。
+3. Click “OK”. 点击“确定”。
+
+![4566a140143cc523e6ccb3adb50aa151_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/4566a140143cc523e6ccb3adb50aa151_MD5.png)
+
+Warning 警告
+
+Due to technical limitations, ending the task in Task Scheduler terminates only the monitor process of Syncthing. In order to actually exit Syncthing, open the Web GUI and press the “Shutdown” button under the “Actions” dropdown menu.  
+由于技术限制，在任务计划程序中结束任务只会终止 Syncthing 的监控进程。为了实际退出 Syncthing，请打开 Web GUI，并在“操作”下拉菜单下按下“关机”按钮。
+
+### Run at user log on using the Startup folder[¶](https://docs.syncthing.net/users/#run-at-user-log-on-using-the-startup-folder "Link to this heading")  
+
+在用户登录时运行，使用启动文件夹 ¶
+
+Starting Syncthing at user log on, without a console window or browser opening on start, is relatively easy.  
+启动 Syncthing 在用户登录时，没有在启动时打开控制台窗口或浏览器，相对简单。
+
+1. Copy and paste `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup` into the Address Bar in Windows Explorer, and press Enter.  
+将 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup` 复制并粘贴到 Windows 资源管理器的地址栏中，然后按 Enter 键。
+
+![ce789e234a0c0cb957bbd79079c6963d_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ce789e234a0c0cb957bbd79079c6963d_MD5.png)
+
+Alternatively, in newer versions of Windows, open `shell:startup` from the Run command (`Win+R`).  
+或者，在 Windows 的新版本中，从“运行”命令中打开 `shell:startup` （ `Win+R` ）。
+2. Right-click empty space in the folder and choose “New”, and then “Shortcut”.  
+在文件夹中右键点击空白区域，选择“新建”，然后选择“快捷方式”。
+
+![d76c9873eb20c0f31e81357148fe6611_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/d76c9873eb20c0f31e81357148fe6611_MD5.png)
+3. Enter the path to `syncthing.exe` in “Type the location of the item:” followed by `--no-console --no-browser` (for example `C:\syncthing\syncthing.exe --no-console --no-browser`).  
+输入“在“输入物品位置：”中输入 `syncthing.exe` 的路径，然后输入 `--no-console --no-browser` （例如 `C:\syncthing\syncthing.exe --no-console --no-browser` ）。”
+
+![35b14bd2e386f154cfa719bc120bd7fa_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/35b14bd2e386f154cfa719bc120bd7fa_MD5.png)
+4. Click “Next”. 点击“下一步”。
+5. Click “Finish”. 点击“完成”。
+
+Syncthing will now automatically start the next time you log on to your user account in Windows. No console or browser window will pop-up, but you can still access the interface by opening [http://localhost:8384](http://localhost:8384/) in a Web browser.  
+Syncthing 将在您下次登录 Windows 用户账户时自动启动。没有控制台或浏览器窗口会弹出，但您仍然可以通过在 Web 浏览器中打开 <http://localhost:8384> 来访问界面。
+
+### Install and run using third-party tools[¶](https://docs.syncthing.net/users/#install-and-run-using-third-party-tools "Link to this heading")  
+
+安装并使用第三方工具运行 ¶
+
+There are a number of third-party utilities which aim to help install and run Syncthing more easily. These typically provide an installer, an option to start the program automatically, and a more polished user experience (e.g. by behaving as a “proper” Windows application, rather than forcing you to start a Web browser to interact with Syncthing).  
+有多个第三方实用程序旨在帮助更轻松地安装和运行 Syncthing。这些通常提供安装程序、自动启动程序选项以及更流畅的用户体验（例如，作为“正规”的 Windows 应用程序运行，而不是强迫您启动网页浏览器来与 Syncthing 交互）。
+
+### Run as a service independent of user login[¶](https://docs.syncthing.net/users/#run-as-a-service-independent-of-user-login "Link to this heading")  
+
+以独立于用户登录的服务运行 ¶
+
+Warning 警告
+
+There are important security considerations with this approach. If you do not secure Syncthing’s GUI (and REST API), then **any** process running with **any** permissions can read/write **any** file on your filesystem, by opening a connection with Syncthing.  
+此方法存在重要的安全考虑。如果您不安全 Syncthing 的 GUI（以及 REST API），那么任何具有任何权限的进程都可以通过打开与 Syncthing 的连接来读取/写入您的文件系统上的任何文件。
+
+Therefore, you **must** ensure that you set a GUI password, or run Syncthing as an unprivileged user.  
+因此，您必须确保您设置了 GUI 密码，或者以非特权用户身份运行 Syncthing。
+
+With the above configuration, Syncthing only starts when a user logs on to the machine. This is not optimal on servers where a machine can run long times after a reboot without anyone logged in. In this case it is best to create a service that runs as soon as Windows starts. This can be achieved using NSSM, the “Non-Sucking Service Manager”.
+
+Note that starting Syncthing on login is the preferred approach for almost any end-user scenario. The only scenario where running Syncthing as a service makes sense is for (mostly) headless servers, administered by a sysadmin who knows enough to understand the security implications.
+
+1. Download and extract [nssm](http://nssm.cc/download) to a folder where it can stay. The NSSM executable performs administration as well as executing as the Windows service so it will need to be kept in a suitable location.
+2. From an administrator Command Prompt, CD to the NSSM folder and run `nssm.exe install <syncthing service name>`
+3. Application Tab
+
+- Set *Path* to your `syncthing.exe` and enter `--no-restart --no-browser --home="<path to your Syncthing folder>"` as Arguments. Note: Logging is set later on. `--logfile` here will not be applied.
+- ![ff433608bd33acd0cc2469e2fd8662fd_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ff433608bd33acd0cc2469e2fd8662fd_MD5.png)
+
+1. Details Tab
+
+- Optional: Set *Startup type* to *Automatic (Delayed Start)* to delay the start of Syncthing when the system first boots, to improve boot speed.
+
+1. Log On Tab
+
+- Enter the user account to run Syncthing as. This user needs to have full access to the Syncthing executable and its parent folder, configuration files / database folder and synced folders. You can leave this as *Local System* but doing so poses security risks. Setting this to your Windows user account will reduce this; ideally create a dedicated user account with minimal permissions.
+
+1. Process Tab
+
+- Optional: Change priority to *Low* if you want a more responsive system at the cost of somewhat longer sync time when the system is busy.
+- Optional: To enable logging enable “Console window”.
+
+1. Shutdown Tab
+
+- To ensure Syncthing is shut down gracefully select all of the checkboxes and set all *Timeouts* to *10000ms*.
+
+1. Exit Actions Tab
+
+- Set *Restart Action* to *Stop service (oneshot mode)*. Specific settings are used later for handling Syncthing exits, restarts and upgrades.
+
+1. I/O Tab
+
+- Optional: To enable logging set *Output (stdout)* to the file desired for logging. The *Error* field will be automatically set to the same file.
+
+ 1. File Rotation Tab
+
+- Optional: Set the rotation settings to your preferences.
+
+ 1. Click the *Install Service* Button
+ 2. To ensure that Syncthing exits, restarts and upgrades are handled correctly by the Windows service manager, some final settings are needed. Execute these in the same Command Prompt:
+
+- `nssm set syncthing AppExit Default Exit`
+- `nssm set syncthing AppExit 0 Exit`
+- `nssm set syncthing AppExit 3 Restart`
+- `nssm set syncthing AppExit 4 Restart`
+
+ 1. Start the service via `sc start syncthing` in the Command Prompt.
+ 2. Connect to the Syncthing UI, enable HTTPS, and set a secure username and password.
+
+## macOS[¶](https://docs.syncthing.net/users/#macos "Link to this heading") macOS：macOS
+
+### Using [homebrew](https://brew.sh/)[¶](https://docs.syncthing.net/users/#using-homebrew "Link to this heading") 使用 Homebrew
+
+1. `brew install syncthing`
+2. Follow the information presented by `brew` to autostart Syncthing using launchctl.  
+按照 `brew` 提供的信息使用 launchctl 自动启动 Syncthing。
+
+### Without homebrew[¶](https://docs.syncthing.net/users/#without-homebrew "Link to this heading") 没有 homebrew
+
+Download and extract Syncthing for Mac: [https://github.com/syncthing/syncthing/releases/latest](https://github.com/syncthing/syncthing/releases/latest).  
+下载并解压 Mac 版 Syncthing：<https://github.com/syncthing/syncthing/releases/latest。>
+
+1. Copy the syncthing binary (the file you would open to launch Syncthing) into a directory called `bin` in your home directory i.e. into /Users/<username>/bin. If “bin” does not exist, create it.  
+将 syncthing 二进制文件（您要打开以启动 Syncthing 的文件）复制到名为 `bin` 的目录中，即在您的家目录中，即到 /Users//bin。如果“bin”不存在，则创建它。
+2. Open `syncthing.plist` located in /etc/macos-launchd. Replace the four occurrences of /Users/USERNAME with your actual home directory location.  
+打开位于 /etc/macos-launchd 的 `syncthing.plist` 。将四个出现的 /Users/USERNAME 替换为您的实际家目录位置。
+3. Copy the `syncthing.plist` file to `~/Library/LaunchAgents`. If you have trouble finding this location select the “Go” menu in Finder and choose “Go to folder…” and then type `~/Library/LaunchAgents`. Copying to ~/Library/LaunchAgents will require admin password in most cases.  
+复制 `syncthing.plist` 文件到 `~/Library/LaunchAgents` 。如果您找不到此位置，请选择 Finder 中的“前往”菜单，然后选择“前往文件夹...”，接着输入 `~/Library/LaunchAgents` 。将文件复制到 ~/Library/LaunchAgents 通常需要管理员密码。
+4. Log out and back in again. Or, if you do not want to log out, you can run this command in terminal: `launchctl load ~/Library/LaunchAgents/syncthing.plist`  
+退出并重新登录。或者，如果您不想退出，可以在终端运行此命令： `launchctl load ~/Library/LaunchAgents/syncthing.plist`
+
+**Note:** You probably want to turn off “Start Browser” in the web GUI settings to avoid it opening a browser window on each login. Then, to access the GUI type 127.0.0.1:8384 (by default) into Safari.  
+注意：您可能希望在 Web GUI 设置中关闭“启动浏览器”，以避免每次登录时打开浏览器窗口。然后，要访问 GUI，请将 127.0.0.1:8384（默认）输入到 Safari 中。
+
+## Linux[¶](https://docs.syncthing.net/users/#linux "Link to this heading") Linux ¶ Linux（Linux）
+
+### Using the Desktop Environment (KDE, Gnome, Xfce, Cinnamon, …)[¶](https://docs.syncthing.net/users/#using-the-desktop-environment-kde-gnome-xfce-cinnamon "Link to this heading")  
+
+使用桌面环境（KDE、Gnome、Xfce、Cinnamon 等）
+
+You can make Syncthing start when you log into your desktop environment (DE) in two ways.  
+您可以通过两种方式在登录桌面环境（DE）时启动 Syncthing。
+
+Using DE tools: 使用 DE 工具：
+
+1. Search for and launch a tool related to autostart or startup applications.  
+搜索并启动与自动启动或启动应用程序相关的工具。
+2. Add a new autostart application and search for and choose “Start Syncthing”.  
+添加一个新的自动启动应用程序，并搜索并选择“启动 Syncthing”。
+
+If you don’t find “Start Syncthing” in the steps above or just prefer doing it manually:  
+如果您在上面的步骤中没有找到“启动 Syncthing”或只是喜欢手动操作：
+
+1. Find the file `syncthing-start.desktop`: Either from the package you downloaded from GitHub in `etc/linux-desktop/`, in `/usr/share/applications/` if installed from your package manager or [from our repository](https://github.com/syncthing/syncthing/tree/main/etc/linux-desktop).  
+找到文件 `syncthing-start.desktop` ：无论是从您在 `etc/linux-desktop/` 下载的包中，还是从您的包管理器安装的 `/usr/share/applications/` 中，或者从我们的仓库中。
+2. Copy `syncthing-start.desktop` to `~/.config/autostart/`.  
+复制 `syncthing-start.desktop` 到 `~/.config/autostart/` 。
+
+For more information relating to `.desktop` files e.g. for application menus, refer to [https://github.com/syncthing/syncthing/tree/main/etc/linux-desktop](https://github.com/syncthing/syncthing/tree/main/etc/linux-desktop).  
+有关 `.desktop` 文件的相关信息，例如应用程序菜单，请参阅 <https://github.com/syncthing/syncthing/tree/main/etc/linux-desktop。>
+
+### Using Supervisord[¶](https://docs.syncthing.net/users/#using-supervisord "Link to this heading") 使用 Supervisord
+
+Go to `/etc/supervisor/conf.d/` and create a new file named `syncthing.conf` with the following content (ensure you replaced `<USERNAME>` with valid username):  
+前往 `/etc/supervisor/conf.d/` 并创建一个名为 `syncthing.conf` 的新文件（确保将 `<USERNAME>` 替换为有效的用户名）：
+
+```
+[program:syncthing]
+autorestart = True
+directory = /home/<USERNAME>/
+user = <USERNAME>
+command = /usr/bin/syncthing --no-browser
+environment = STNORESTART="1", HOME="/home/<USERNAME>"
+```
+
+Reload Supervisord: 重新加载 Supervisord：
+
+Then start it: 然后开始它：
+
+```
+supervisorctl start syncthing
+```
+
+and check it is all working:  
+并且检查它是否全部正常工作：
+
+```
+supervisorctl status syncthing
+```
+
+In case of troubles check the logs:  
+如果遇到问题，请检查日志：
+
+```
+supervisorctl tail syncthing
+```
+
+### Using systemd[¶](https://docs.syncthing.net/users/#using-systemd "Link to this heading") 使用 systemd
+
+systemd is a suite of system management daemons, libraries, and utilities designed as a central management and configuration platform for the Linux computer operating system. It also offers users the ability to manage services under the user’s control with a per-user systemd instance, enabling users to start, stop, enable, and disable their own units. Service files for systemd are provided by Syncthing, either in the `etc/linux-systemd` directory of the downloaded tarball or directly installed to the appropriate location on your system when installed through [apt.syncthing.net](https://apt.syncthing.net/).  
+systemd 是一套系统管理守护进程、库和实用工具，旨在为 Linux 计算机操作系统提供一个中央管理和配置平台。它还允许用户通过每个用户的 systemd 实例来管理受用户控制的各项服务，使用户能够启动、停止、启用和禁用他们自己的单元。systemd 的服务文件由 Syncthing 提供，可以是下载的 tarball 的 `etc/linux-systemd` 目录中的，也可以是通过 apt.syncthing.net 安装时直接安装到系统上的适当位置。
+
+You have two primary options: You can set up Syncthing as a system service, or a user service.  
+你有两个主要选项：你可以将 Syncthing 设置为系统服务，或者用户服务。
+
+Running Syncthing as a system service ensures that Syncthing is run at startup even if the Syncthing user has no active session. Since the system service keeps Syncthing running even without an active user session, it is intended to be used on a *server*.  
+运行 Syncthing 作为系统服务确保即使 Syncthing 用户没有活跃会话，Syncthing 也能在启动时运行。由于系统服务即使在没有活跃用户会话的情况下也能保持 Syncthing 运行，因此它适用于服务器使用。
+
+Running Syncthing as a user service ensures that Syncthing only starts after the user has logged into the system (e.g., via the graphical login screen, or ssh). Thus, the user service is intended to be used on a *(multiuser) desktop computer*. It avoids unnecessarily running Syncthing instances.  
+运行 Syncthing 作为用户服务确保 Syncthing 仅在用户登录系统后启动（例如，通过图形登录界面或 ssh）。因此，用户服务旨在在（多用户）台式计算机上使用。它避免了不必要地运行 Syncthing 实例。
+
+The official [Debian/Ubuntu Syncthing repository](https://apt.syncthing.net/), and several distros (including Arch Linux) ship these service files along with the Syncthing package. If your distro provides the systemd service files for Syncthing, you can skip step #2 when you’re setting up either the system service or the user service, as described below. If in doubt, try if it works without and go back to step #2 only if enabling the service failed.  
+官方 Debian/Ubuntu Syncthing 仓库以及几个发行版（包括 Arch Linux）在 Syncthing 软件包中附带这些服务文件。如果你的发行版提供了 Syncthing 的系统服务文件，那么在设置系统服务或用户服务时，你可以跳过以下步骤#2，如下所述。如有疑问，尝试不使用它是否可行，如果启用服务失败，再回到步骤#2。
+
+#### How to set up a system service[¶](https://docs.syncthing.net/users/#how-to-set-up-a-system-service "Link to this heading")  
+
+如何设置系统服务
+
+1. Create the user who should run the service, or choose an existing one.  
+创建应运行服务的用户，或选择一个现有的用户。
+2. (Skip if your distribution package already installs these files, see above.) From [git location](https://github.com/syncthing/syncthing/raw/main/etc/linux-systemd/system/) copy the `syncthing@.service` file into the [load path of the system instance](https://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20File%20Load%20Path).  
+（如果您的分发包已经安装了这些文件，请跳过，见上文。）从 git 位置将 `syncthing@.service` 文件复制到系统实例的加载路径中。
+3. Enable and start the service. Replace “myuser” with the actual Syncthing user after the `@`:  
+启用并启动服务。在 `@` : 后将“myuser”替换为实际的 Syncthing 用户。
+
+```
+systemctl enable syncthing@myuser.service
+systemctl start syncthing@myuser.service
+```
+
+#### How to set up a user service[¶](https://docs.syncthing.net/users/#how-to-set-up-a-user-service "Link to this heading")  
+
+如何设置用户服务
+
+1. Create the user who should run the service, or choose an existing one. *Probably this will be your own user account.*  
+创建应运行服务的用户，或选择一个现有的用户。可能这将是你自己的用户账户。
+2. (Skip if your distribution package already installs these files, see above.) From [git location](https://github.com/syncthing/syncthing/raw/main/etc/linux-systemd/user/) copy the `syncthing.service` file into the [load path of the user instance](https://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20File%20Load%20Path). To do this without root privileges you can just use this folder under your home directory: `~/.config/systemd/user/`.  
+（如果您的发行版包已经安装了这些文件，请跳过，见上文。）从 git 位置将 `syncthing.service` 文件复制到用户实例的加载路径中。要无需 root 权限完成此操作，您只需使用您家目录下的此文件夹： `~/.config/systemd/user/` 。
+3. Enable and start the service:  
+启用并启动服务：
+
+```
+systemctl --user enable syncthing.service
+systemctl --user start syncthing.service
+```
+
+1. If your home directory is encrypted with eCryptfs on Debian/Ubuntu, then you will need to make the change described in [Ubuntu bug 1734290](https://bugs.launchpad.net/ecryptfs/+bug/1734290). Otherwise the user service will not start, because by default, systemd checks for user services before your home directory has been decrypted.  
+如果您的家目录在 Debian/Ubuntu 上使用 eCryptfs 加密，那么您需要按照 Ubuntu 错误报告 1734290 中描述的更改进行操作。否则，由于默认情况下 systemd 会在您的家目录解密之前检查用户服务，因此用户服务将无法启动。
+
+Automatic start-up of systemd user instances at boot (before login) is possible through systemd’s “lingering” function, if a system service cannot be used instead. Refer to the [enable-linger](https://www.freedesktop.org/software/systemd/man/loginctl.html#enable-linger%20USER%E2%80%A6) command of `loginctl` to allow this for a particular user.  
+系统引导时（登录前）可以通过 systemd 的“linger”功能自动启动 systemd 用户实例，如果无法使用系统服务。请参阅 `loginctl` 的 enable-linger 命令，以允许特定用户进行此操作。
+
+#### Checking the service status[¶](https://docs.syncthing.net/users/#checking-the-service-status "Link to this heading")  
+
+检查服务状态
+
+To check if Syncthing runs properly you can use the `status` subcommand. To check the status of a system service:  
+要检查 Syncthing 是否正常运行，可以使用 `status` 子命令。要检查系统服务的状态：
+
+```
+systemctl status syncthing@myuser.service
+```
+
+To check the status of a user service:  
+检查用户服务的状态：
+
+```
+systemctl --user status syncthing.service
+```
+
+#### Using the journal[¶](https://docs.syncthing.net/users/#using-the-journal "Link to this heading") 使用该期刊 ¶
+
+Systemd logs everything into the journal, so you can easily access Syncthing log messages. In both of the following examples, `-e` tells the pager to jump to the very end, so that you see the most recent logs.  
+Systemd 将所有内容记录到日志中，因此您可以轻松访问 Syncthing 的日志消息。在以下两个示例中， `-e` 告诉分页器跳转到最末尾，以便您看到最新的日志。
+
+To see the logs for the system service:  
+查看系统服务的日志：
+
+```
+journalctl -e -u syncthing@myuser.service
+```
+
+To see the logs for the user service:  
+查看用户服务的日志：
+
+```
+journalctl -e --user-unit=syncthing.service
+```
+
+#### Permissions[¶](https://docs.syncthing.net/users/#permissions "Link to this heading") 权限
+
+If you enabled the `Ignore Permissions` option in the Syncthing client’s folder settings, then you will also need to add the line `UMask=0002` (or any other [umask setting](https://www.tech-faq.com/umask.html) you like) in the `[Service]` section of the `syncthing@.service` file.  
+如果您在 Syncthing 客户端文件夹设置中启用了 `Ignore Permissions` 选项，那么您还需要在 `syncthing@.service` 文件的 `[Service]` 部分添加行 `UMask=0002` （或您喜欢的任何 umask 设置）。
+
+For the [syncOwnership](https://docs.syncthing.net/advanced/folder-sync-ownership.html) option to work, you can grant extra capabilities to the service via the systemd unit file. Add the following snippet to the service file (commented out in the provided template). To ensure smooth upgrades, keeping it in an override file using `systemctl edit ...` is advised:  
+为了使 syncOwnership 选项生效，您可以通过 systemd 单元文件向服务授予额外能力。将以下片段添加到服务文件中（在提供的模板中已注释）。为确保平稳升级，建议将其放在使用 `systemctl edit ...` 的覆盖文件中：
+
+```
+[Service]
+AmbientCapabilities=CAP_CHOWN CAP_FOWNER
+```
+
+#### Debugging[¶](https://docs.syncthing.net/users/#debugging "Link to this heading") 调试
+
+If you are asked on the bugtracker to start Syncthing with specific environment variables it will not work the normal way. Systemd isolates each service and it cannot access global environment variables. The solution is to add the variables to the service file instead.  
+如果您在问题跟踪器中被要求使用特定的环境变量启动 Syncthing，它将不会以正常方式工作。Systemd 将每个服务隔离，并且无法访问全局环境变量。解决方案是将这些变量添加到服务文件中。
+
+To edit the system service, run:  
+编辑系统服务，请运行：
+
+```
+systemctl edit syncthing@myuser.service
+```
+
+To edit the user service, run:  
+编辑用户服务，请运行：
+
+```
+systemctl --user edit syncthing.service
+```
+
+This will create an additional configuration file automatically and you can define (or overwrite) further service parameters like e.g. `Environment=STTRACE=model`.  
+这将自动创建一个额外的配置文件，并且您可以定义（或覆盖）更多的服务参数，例如 `Environment=STTRACE=model` 。

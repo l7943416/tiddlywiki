@@ -1,0 +1,255 @@
+caption: OpenCode 中文用户手册
+created: 20261205102651000
+domain: ai-engineering
+evidence-grade: B
+kind: guide
+modified: 20261205102651000
+status: active
+tags: obsidian-vault 热区主档 10_AI_Engineering
+title: OpenCode_中文用户手册
+type: text/markdown
+valid-as-of: 2026-11-25
+vault-path: 10_AI_Engineering/OpenCode_中文用户手册.md
+vault-zone: 10_AI_Engineering
+
+# OpenCode 详细用户手册
+
+**版本**: 1.0+（`OpenCode 2.x` 破坏性变更与 V2 客户端生态请同步参阅 [[AI_Agent_工作台与ACP生态全景对比]]）
+**来源**: 汇总自 [opencode.ai/docs](https://opencode.ai/docs) 的官方文档
+
+---
+
+> [!NOTE]
+> **提供完整的离线镜像**
+> 除了本手册外，文档的完整离线镜像已保存至 `opencode_docs/` 目录。这包含了覆盖文档网站每一页的 58+ 个独立 Markdown 文件。
+
+---
+
+## 1. 简介
+
+OpenCode 是一款开源的 AI 编程代理，专为在终端、IDE 和工作流中高效运行而设计。它支持广泛的 LLM（75+ 提供商），并提供原生的“代理（Agentic）”体验，AI 可以自主规划、执行、调试和迭代代码更改。
+
+### 主要特性
+
+- **多模型支持**: 原生支持 Anthropic, OpenAI, Google Gemini, 以及 [OpenCode Zen](https://opencode.ai/docs/zen) (精选模型)。
+- **代理能力**: 专用于规划（Planning）、构建（Building）、审查（Reviewing）等的专用代理。
+- **技能系统**: 使用 `SKILL.md` 定义可复用的工作流。
+- **界面**: 丰富的 TUI（终端用户界面）、CLI（命令行界面）和 IDE 扩展（VS Code, JetBrains）。
+- **本地与安全**: 代码和上下文保留在本地；支持本地模型（Ollama）。
+
+---
+
+## 2. 快速开始
+
+### 安装
+
+OpenCode 提供 CLI 和 IDE 扩展两种形式。
+
+**CLI**:
+
+```bash
+# Install via npm/bun
+npm install -g opencode
+# or
+bun add -g opencode
+```
+
+**VS Code 扩展**:
+
+1. 打开 VS Code。
+2. 打开集成终端。
+3. 运行 `opencode` - 扩展将自动安装。
+
+### 初始设置
+
+运行初始化命令以设置您的项目：
+
+```bash
+opencode init
+```
+
+这将扫描您的项目并生成 `AGENTS.md` 文件，帮助 OpenCode 理解您的项目结构和规范。
+
+### 连接提供商 (Providers)
+
+OpenCode 需要 LLM 提供商才能工作。您可以使用 TUI 命令 `/connect` 或配置 `auth.json`。
+
+**推荐**: 使用 **OpenCode Zen**以此获得精选体验。
+
+1. 在 Opencode TUI 中运行 `/connect`。
+2. 选择 "OpenCode Zen" (或其他提供商如 Anthropic/OpenAI)。
+3. 粘贴您的 API 密钥。
+
+---
+
+## 3. 配置
+
+OpenCode 可通过 `opencode.json` 进行高度配置。
+**位置** (按优先级排序):
+
+1. 项目配置: `.opencode/config.json` (或根目录下的 `opencode.json`)
+2. 全局配置: `~/.config/opencode/config.json`
+
+### 基础配置 Schema
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "theme": "opencode",
+  "model": "anthropic/claude-3-5-sonnet-20241022",
+  "default_agent": "build",
+  "editor": "code --wait",
+  "autoupdate": true
+}
+```
+
+### 关键配置选项
+
+- **`model`**: 默认模型 ID (例如 `anthropic/claude-3-5-sonnet-20241022`)。
+- **`agent`**: 定义自定义代理或覆盖内置代理。
+- **`permissions`**: 控制代理可以在未经批准的情况下使用哪些工具（write, bash 等）。
+- **`rules`**: 自定义指令（可以引用外部文件如 `AGENTS.md`）。
+- **`mcp`**: 模型上下文协议（Model Context Protocol）服务器的配置。
+
+---
+
+## 4. 核心概念
+
+### 代理 (Agents)
+
+代理是专门的角色 (Personas)。
+
+- **`build` (主要)**: 默认代理。拥有完整的工具访问权限（read, write, bash）。最适合实现功能。
+- **`plan` (主要)**: 受限代理。默认为只读。最适合在编码前进行分析和架构设计。
+- **`explore` (子代理)**: 用于查找文件和搜索代码的快速代理。
+- **自定义代理**: 您可以在配置中或通过 `.opencode/agent/` 中的 Markdown 文件定义自己的代理。
+
+**自定义代理示例**:
+
+```json
+"agent": {
+  "reviewer": {
+    "description": "Code reviewer",
+    "prompt": "You are a strict code reviewer. Focus on security.",
+    "tools": { "write": false, "edit": false }
+  }
+}
+```
+
+### 技能 (Skills / `SKILL.md`)
+
+技能是定义在 Markdown 中的可复用工作流。
+**位置**: `.opencode/skill/<skill-name>/SKILL.md`
+
+**结构**:
+
+```markdown
+---
+name: git-release
+description: Create a release and changelog
+---
+## Steps
+1. Check current version.
+2. Generate changelog from git history.
+3. Commit and tag.
+```
+
+代理会“学习”这些技能，并在被要求时（例如“帮我发布这个”）调用它们。
+
+### 规则 (Rules / `AGENTS.md`)
+
+`AGENTS.md` 是您项目的“系统提示词（System Prompt）”上下文。
+
+- **最佳实践**: 提交此文件到版本控制。
+- **内容**: 项目结构、编码标准、架构决策。
+
+### 工具 (Tools)
+
+工具是代理可以使用的能力。
+
+- **文件操作**: `read`, `write`, `edit` (搜索/替换), `patch`.
+- **Shell**: `bash` (执行命令), `glob`, `grep`, `list`.
+- **辅助**: `browser` (网页抓取), `skill` (加载技能), `mcp` (使用 MCP 服务器)。
+
+---
+
+## 5. 界面
+
+### TUI (终端用户界面)
+
+与 OpenCode 交互的主要方式。
+**关键命令**:
+
+- `/new` / `/clear`: 重新开始。
+- `/mode`: 切换代理（例如 `/mode plan`）。
+- `/open`: 打开文件。
+- `/paste`: 安全粘贴剪贴板内容。
+- `/undo`: 撤销上一步操作（通过 git 恢复文件更改）。
+
+**快捷键**:
+
+- `Ctrl+X` 是默认的前导键 (Leader key)。
+- `Ctrl+X c`: 压缩（总结）会话。
+- `Ctrl+X q`: 退出。
+
+### CLI
+
+- `opencode`: 启动 TUI。
+- `opencode run "query"`: 运行一次性提示。
+- `opencode serve`: 启动无头服务器 (Headless Server)。
+- `opencode ssh`: SSH 助手。
+
+---
+
+## 6. 高级用法
+
+### MCP 服务器 (Model Context Protocol)
+
+OpenCode 支持 MCP 以连接外部数据（数据库、GitHub、Linear 等）。
+**配置**:
+
+```json
+"mcp": {
+  "postgres": {
+    "type": "local",
+    "command": ["npx", "-y", "@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost/db"]
+  }
+}
+```
+
+### 自定义命令
+
+在 `.opencode/command/<name>.md` 中定义斜杠命令（例如 `/test`, `/deploy`）。
+这允许您为重复性任务创建模板化的提示词。
+
+### 模式 (Modes)
+
+模式允许您动态切换代理的行为、模型和工具集。
+例如 `Architect`（架构师）模式可能使用 `o1-preview` 且无写入权限，而 `Coder`（编码员）模式使用 `claude-3-5-sonnet` 并拥有完全写入权限。
+
+---
+
+## 7. 开发与生态系统
+
+### SDK
+
+OpenCode 提供 TypeScript SDK 以构建自定义工具和集成。
+
+```typescript
+import { createClient } from '@opencode/sdk';
+const client = createClient();
+await client.agent.chat("Fix this bug");
+```
+
+### 服务器 (Server)
+
+`opencode serve` 命令暴露 REST API 和 Web 界面，允许您在远程服务器上运行 OpenCode，并通过本地 TUI 或 Web 浏览器连接到它。
+
+---
+
+## 8. 故障排除
+
+- **认证问题**: 再次运行 `/connect` 或检查 `~/.local/share/opencode/auth.json`。
+- **模型错误**: 验证模型 ID。使用 `/models` 列出可用模型。
+- **权限被拒绝**: 检查 `opencode.json` 中的 `permissions` 部分。您可能需要将某些工具（如 `bash`）的权限从 `"ask"` 更改为 `"allow"`。
+- **日志**: 存储在 `~/.cache/opencode/log/`。使用 `opencode --print-logs` 进行实时调试。

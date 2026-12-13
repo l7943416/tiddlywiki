@@ -1,0 +1,152 @@
+caption: 我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁
+created: 20261125011101000
+modified: 20261125011101000
+source-url: https://www.playpcesor.com/2025/12/notebooklm-gemini3google.html
+tags: obsidian-vault 温区参考 80_Inbox_Sources clippings
+title: 我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁
+type: text/markdown
+vault-path: 80_Inbox_Sources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁.md
+vault-zone: 80_Inbox_Sources
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/e86a16778a6edcf46e84cb601f14ba97_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEgASSng6xt9prV-BZcKhsRL6LDRRYEBP3eTQrx9RJ8kmwiBW5Y2ErWdj-ek-4DXf5rsB2wam-wNz3TskrKrOcsqCGkWhrRRsbCixrTNtWIdgVy7Him6fmWpOHNtxsKuQDkjB3oll2UNJgencZvdnHWb5kydHiRkgD-FDtePu5vTJLXhvIcoJ4HnwQ)
+
+這篇文章要幫你解決下這個問題：「NotebookLM 存了一堆資料卻產不出更好作品、教材、報告嗎？」把它接到更會思考與輸出的 Gemini，知識庫立刻可以轉變成更厲害的圖解、Google 簡報、互動網頁。
+
+這陣子，Google 的 [NotebookLM](https://www.playpcesor.com/2025/05/notebooklm-ai.html) 做了非常多的升級，除了 [在資料庫中可以解析圖片、圖表](https://www.playpcesor.com/2025/11/ai-notebooklm.html) ，還延伸出 [可以設計圖文並茂的知識圖表、簡報](https://www.playpcesor.com/2025/11/gemini-3-Nano-Banana-Pro-notebooklm-ai.html) 等等功能，這也讓越來越多人會利用 NotebookLM 來建立自己的各種工作、學習資料庫。
+
+可是 NotebookLM上面的 AI 處理能力其實是有局限的，雖然它的工作室好像可以做出很絢麗的東西（例如那些 Podcast、影片或圖像簡報），但比起原生 Google Gemini 可以做的資料分析處理、邏輯推理、網路搜尋等等能力，對比最後產出成品的細節深度、可控制和變化性（延伸閱讀： [活用三大 Google AI 教學神器，把複雜知識變成手繪心智圖、遊戲網頁、圖解簡報](https://www.playpcesor.com/2025/11/gemini-3-Nano-Banana-Pro-notebooklm-ai.html) ）， NotebookLM 相較於 Gemini 還是有一定程度的落差。
+
+但是， **現在 Google 這兩大強力 AI 工具可以連接在一起了！在 Google Gemini 當中可以直接連接 NotebookLM 的資料庫（ 2025/12/16 更新：看起來這個功能陸續推出中，很多朋友尚未獲得 ）** ，利用 Gemini 3 Pro 強大的思考能力，結合 Gemini 的 [繪製網頁](https://www.playpcesor.com/2025/05/google-gemini.html) 、 [製作 Google 簡報](https://www.playpcesor.com/2025/11/gemini-ai-google-google.html) 、繪製圖像等等的功能，將 NotebookLM 資料庫進行更多樣化輸出，搭配到更多 AI 的工作流程裡面。
+
+下面我實際測試了三個我在工作、學習流程真的會用到的案例，效果都非常好：
+
+- 在 Gemini **調用一個我的 AI 課程 NotebookLM 資料庫** ，輸出一張 **更可控的知識圖解** 。
+- 在 Gemini **調用三個不同主題的 NotebookLM 資料庫** ，整合成新教案，製作成 **Google 簡報** 。
+- 在 Gemini **調用兩個健康相關 NotebookLM 資料庫** ，整理知識， **延伸寫故事，設計一個 AI 互動網頁** 。
+
+以結論來說，這個新的連結，可以讓下面這樣的工作流程的自動化成為可能：
+
+- **NotebookLM = AI 知識庫（資料庫、素材庫）** ：收集錄音、講義、白板、文件，透過 AI 進行整理。
+- **Gemini 3 Pro = AI 輸出引擎（推理、整合、轉成作品）** ：用更強的思考能力把知識庫「變成可用輸出」，而且可以直接做成圖、簡報、網頁。
+
+**2025/12/21 新增 ： [把混亂數據試算表丟進 NotebookLM：自動清理統計，直接變圖表簡報](https://www.playpcesor.com/2025/12/notebooklm.html)**
+
+## 調用 NotebookLM 整理好的資料庫，用 Gemini 3 pro 設計圖解
+
+**在 Gemini 提問中的「＋」選單** ，可以直接連結同帳號下的 NotebookLM 資料庫。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/b3a42d3dde4936e4622577032effd09b_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEjdgDlVOUEr73EdWDC5DDLLgk_3Dy7sE9bXfimZh6MYR6K3RkkXynLPFtGjgFkEA_KTL7PqU7C0HHZ4_fr8iTtwuKxRGh2DlamhOGIEHj2mjTQuskZv6c39NnBMHyLOCYBs6FlmOZbtO8hU9gF6VEMkv5SN5sVOteDFPLwUbIY_TLaUu6NVI7olTw)
+
+在這個案例中， **我連結了自己最近開設的「 [大人學：用 AI 提升工作效率的實戰工作坊](https://shop.darencademy.com/product/view/id/150) 」專用的 NotebookLM 資料庫** ，裡面有我的課程錄音檔、課程白板圖表、課程講義簡報等等內容。
+
+我要利用 Gemini 去解析這個 NotebookLM 資料庫，製作一個「以 RPG 遊戲舉例的 AI 攻略清單」，於是我這樣跟 AI 溝通：
+
+你是電腦玩物站長 esor ，跟讀者用最簡單的方式，解說「打造你專屬AI助理的工作流程」。請一步一步分析：
+
+1.根據指定 notebookLM 資料庫中的內容，抓取打造 AI 助理的關鍵邏輯。
+
+2.在資料庫中抓出適合的案例。
+
+3.用「RPG遊戲練功升級」的角度，整合上述資料，建立對一般人來說有趣又淺顯易懂的解說。
+
+4.用攻略清單的方式呈現。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/fe64401cd98894614ef2f98ee74be14a_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEjZREkrrDOcdzT8Q18Vz6wSdqLcJO6s2pNzLu6UO3bfng2falvtJav1wLzdVCRDTcT8pa0WbHsuZ0TRoA0L_NX7GuxiSVZvmb0HPJ4IFPiOCSXxV-SOFZ9wcAsydfdtrLyEBJ5G25kvIGwV63WXiy7quwcVZIZToXBnPGdkwpojGodG0WsNwAFw2g)
+
+輸出的答案效果，真的把我的課程內容重新梳理成「 RPG 攻略」的角度。
+
+**而且正確的抓取了 NotebookLM 中的關鍵資料** ，例如下圖，把我課程錄音中講過的一段話，準確抓出來，變成攻略內容。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/55acacc72bcb5813e35ab8f8936f4414_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEiHnsSpOElNdbF6kTKpQ6v41JHvAMvjK62LnU9kQO06tj5FN15oWRMx3CW4lPMucobFuyp5FvIB5DMg9EupZcVvpnZBj2VthKW9VzAcQRxmngJNcl8smvJNP6W9j5LDRDDIF6PnphPRyTfkCn7WsDpAyqu3Gz0ri2mNL30CEXBkrlWl3KoWCr7y3w)
+
+**更進一步，透過 Gemini 3 Pro 強大的推理思考能力** ，準確地把資料庫中分散的錄音、圖表、文件，梳理出：攻略目標、技能操作、實戰案例等等不同層次。
+
+**因為 NotebookLM 目前內建的 AI 是降級版的 Gemini ，所以直接用 Gemini 3 Pro 來處理，效果明顯更好** 。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/186dea1890a41f7d2c26299204d30653_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEgjgOBeToRQCkGq7rWuksa63E4UgPwPYyEYNvLfBlVE2wAQKMI3jE6rw4hK373THAI6iQSezPM2tLZq1qKUXbLXX1a6nVK4DHAnDfBt7-KkR2aKXrJ4J_U4Md_x0-G_BQEPndzdJti4AICa2eYbeHM64aHYrxACMxiFJxWGNV_OONu6f4pGr6JxtA)
+
+不過我最終想要輸出的是一張攻略圖表， **所以我繼續讓 Gemini 進行第二步的解析，把前面的資料庫梳理，轉化成更適合圖解的攻略文案：**
+
+非常棒的「AI 隊友練功攻略清單」，你是知識圖表的專家設計師，把這份攻略清單精簡成適合放到知識圖表的文字架構，並思考如何設計版面。
+
+請一步一步處理，
+
+以上面的攻略清單為核心，抓出對讀者最有吸引力的目標、技能操作、案例關鍵字，然後理解正確的攻略流程，清理出要放入知識圖表的文字內容。
+
+接著根據這樣的內容，思考什麼樣的設計風格、版面架構最適合，也最能吸引讀者注意力，寫出你的設計指令。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/34494ac3cfc64eb537cfe623b0eef246_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEhrvgWwlbcCJakfyDAHDSlzNmJlhGfgKEBgnbei1fuaMX_qgBgj4-pnRdPrloVu5Hq68MLyzK5HNRJt-98XKFMiMdSnFgucyXqm-7ug2AFAQ8cB7uGPr0K-ZZXPdleiLu1DidndIMRQSBhIkPwbzjdJD7nIN5RHEwnGCystUxOGPBHkAi2n1OCGQw)
+
+最後， **我打開 Gemini 3 Pro 的「圖像（Nano Banana Pro ）」功能，要求 AI 根據上面的設計，直接繪製出圖片：**
+
+你設計得非常好，請根據前面你設定的設計文案、構圖、風格，繪製出這張圖片。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/38c84144c7c555fabdbd60c773675043_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEijHU4EqsfFyaUQeZToytsILzMcfuSUOBIZNE0_VU99d49f3UKmmYSpQSVxBL1AHFFpULaGN093c1HntjncBskGGhFTHIV6tzyoO3vzf6vh6QCdI4gBUreDdEp9kakrY7C8Nb1DcwYXK-UCQmROsKsYLnPeg33rbkkCgpu2gLNsI8zKm5oy28odYw)
+
+NotebookLM 上面雖然也有「知識圖表」的功能 **（延伸閱讀： [活用三大 Google AI 教學神器，把複雜知識變成手繪心智圖、遊戲網頁、圖解簡報](https://www.playpcesor.com/2025/11/gemini-3-Nano-Banana-Pro-notebooklm-ai.html) ）** ，但是有一個最大缺點： **NotebookLM 可控性比較低** ，如果我要精簡文字、仔細設計圖像邏輯與風格，很難完全由我掌控。
+
+但是如果我利用上面的工作流程：
+
+> 在 Gemini 3 Pro 中處理 NotebookLM 資料庫，就可能很好的達到我的可控需求。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/ab97792a65cf2c952f71562f9025548f_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEjJHTIpnn05Rqivnni4s9LdjkiPjAbdqji3ELo52BWg0M3VIfEc2XEfGxngi7PQ6_Q7rOXvBnbeTP3MjMFCyjoOnUFf4El3EYhBm4Ba4s59ZRPldbFjzsx1N33hhx5zAMmpSTOl6pQszjXGAGp62BvltPKvHBBFDv-ZwKXzT-PZYZKSBcZhzuIS4w)
+
+## 在討論中，同時調用不同 NotebookLM 資料庫，整合出整合多種知識的教材，用 Google 簡報輸出
+
+前面的案例，我只調用了一個 NotebookLM ， **那如果我同一時間調用多個 NotebookLM 資料庫， Gemini 還能完成有效處理嗎？**
+
+下面這個例子，我在 Gemini 中一次「勾選多個」 NotebookLM 資料庫：防彈筆記法、年度目標規劃、AI 工作流程。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/ff325662e8722ae8b3745841ce2c3f58_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEiBss_4CJzxPUc2Jucp_KYuX2M8Al8QC8hO_0hI1wM2qOxnJFZdJj2svhSX5koAYJp_aom5EO_n2ni_hVtCC4LuX7-SA3iHqVCOOFGDWtcIP-L-a5VO3Sz8Zs7Gze3GcLWdfU2EHRfB49HD8-pbQ3gIFJWKWkmUrKIVLcSqhIyy6utCe9xTR3m7rA)
+
+然後我請 Gemini 同時整理三個資料庫，並完成一份簡報大綱設計，而且我還明確的指定每一個步驟要處理哪一個資料庫：
+
+你是電腦玩物站長 esor ，設計一份「2026 打造個人年度專案管理系統」的簡報大綱。請一步一步處理：
+
+1.根據指定 notebookLM 資料庫「防彈筆記法」的任務、專案筆記管理方法為基準。
+
+2.搭配notebookLM 資料庫「我的 AI 高效工作法」中的 AI 助理工作流程，結合到原本的筆記管理方法。
+
+3.加入notebookLM 資料庫「年終目標」中如何透過復盤持續累積並產出目標的實際案例，搭配在前面的筆記、AI任務管理流程中。
+
+4.把前面整合好的方法論，根據明確的操作邏輯、觀念翻轉與案例說明，設計成簡報大綱。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/7398b9e463fecab63e7a299aaf4a729d_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEhPS3QZYhfHGxdmQPI_vjO9t2WOUM9iDhjp6pqfaXC87LLV738VF1fPzL0ADDcg4FifbnDsYIcgCuVxWQwe89--HhoNdahcO111H-71HGocmtJDmLTz0zBMLG_xvWtQ7FGEKJ5dcM515Oo4F4I2iG77PWfeogAqm25oW1c0lpRow5m_fYNFCegl5Q)
+
+結果， Gemini 確實可以根據我的指令，依據我的邏輯去分別處裡不同資料庫，完成簡報大綱輸出。
+
+> **所以透過 Gemini 連結 NotebookLM ，我們還能完成多個資料庫的互通整理！**
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/f6f696df49fdf2563b768df62e0b72f3_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEgIvNvu9Lo7buIClfss0PUKgGeMmQCC-1HWXBXybKDYer1KilPmXTqPnk4tUPbrvsFyFNzYOqK0Z9P2yrBU-UlVIkZEhtZZCV3cy1DB3MDWNCajcS7bBAnxjMifPRMnA1FAJdh-ZqKdZfk9g5CVZHLeW6KOhwVybnDZJF4nnJ_F_E5GHJ9coruohA)
+
+**接著我要讓 Gemini 製作 Google 簡報，這時需要開一個新的討論串，開啟 Canvas** ，然後把前面的簡報大綱複製過去，比較能成功製作出 Google Slides。（延伸閱讀： [Gemini AI 一鍵將 Google 文件製作成 Google 簡報，最簡單的教材轉投影片工作流程](https://www.playpcesor.com/2025/11/gemini-ai-google-google.html) ）
+
+非常好，根據並維持下面的「2026 打造個人年度專案管理系統：從防彈筆記到 AI 複利效應」簡報內容、大綱架構，以及建議的視覺風格，製作出 Google 簡報
+
+下面是 Gemini 透過上述流程完成的簡報，歡迎參考：
+
+[2026 Personal Project Management](https://docs.google.com/presentation/d/1WsvkohKfMCZZfN1OTpnHtLRqPaQjVW3MJ3sFtfom9jg/edit?usp=sharing)
+
+這條工作流程可行，那麼老師、工作者在製作簡報時，可以先在 NotebookLM 做各種資料收集與處理，之後透過 Gemini 產出各種分析：
+
+> NotebookLM 負責知識庫， Gemini 負責輸出工作，非常強大的搭配。
+
+[Clippings/\_resources/我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁/81c05dc5d42925ee0f4d61cfc4b06874_MD5.webp](https://blogger.googleusercontent.com/img/a/AVvXsEim-Z9_geRsF2pjlSNiqdOIAy59JQFgZILOBSCVSJbXT49Zmc0rfeBEG1xRv8mnmkvUhqzQeYm5Tl6MAQ423bK0-4Vm-exl3jdrRMc4UVU1dJhBnfZCl_tpVNWAv9jEezS-HBd9h8B9AWbd_HQqJupbvqQ-iY8AMX3ZOUXHIaIgwhb1wrLkqk1HFA)
+
+## 調用 NotebookLM 資料庫，透過 Gemini 建立互動學習網頁
+
+之前我在「 [用 NotebookLM 實踐 AI 卡片盒筆記法：輸入、學習、輸出、復盤 6 步驟流程教學](https://www.playpcesor.com/2025/09/NotebookLM-AI-Zettelkasten.html) 」一文中分享過我結合卡片盒筆記法的邏輯，建立了很多健康學習的知識庫。
+
+於是我在 Gemini 中，連結了兩個我建立的 NotebookLM 健康學習資料庫， **嘗試透過 Gemini 強大的網頁設計功能，加上 Gemini 可以延伸補充更多知識（因為 NotebookLM 只能以資料庫中的資料進行處理）** ，設計一個可以互動學習的健康教學網頁。
+
+你是個人健康管理專家，建立一本推廣健康運動與心理健康的 Storybook 。請一步一步處理：
+
+1.先梳理 notebookLM 資料庫中的健康運動、心理健康關鍵知識。
+
+2\. 根據一個人養成習慣的最佳邏輯，排列這些知識的學習順序。
+
+3\. 以手繪溫暖的故事繪圖風格，搭配知識說明。
+
+4,完成 Storybook
+
+歡迎參考我這篇文章，打造一個 AI 工作流程。

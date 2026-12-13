@@ -1,0 +1,24 @@
+author: SilverBullet Contributors
+caption: silverbulletmd/silverbullet — GitHub README
+created: 20261125144649000
+modified: 20261125144649000
+source-url: https://github.com/silverbulletmd/silverbullet
+tags: obsidian-vault 温区参考 80_Inbox_Sources external-sources source immutable layer-ingest text competitor silverbullet
+title: silverbullet-github-readme
+type: text/markdown
+vault-path: 80_Inbox_Sources/external-sources/silverbullet-github-readme.md
+vault-zone: 80_Inbox_Sources
+
+SilverBullet is an open-source (`MIT`) knowledge base that scales from personal notes to product documentation and customizable team wikis.
+
+## Overview
+
+SilverBullet supports both single-user and multi-player editing, built on top of a folder of plain **markdown** files, programmable with **(Space) Lua**, under versioned control.
+
+## Architecture and Stack
+
+- **Frontend (`client/`)**: written in TypeScript, built on **CodeMirror 6** and **Preact**, bundled with ESBuild.
+- **Server (`server/`, `bin/silverbullet/`)**: standalone compiled binary written in **Rust**, serving the client bundle, file/space HTTP API, authentication, and a headless-Chrome runtime (`server-runtime-chrome/`) for server-side Lua.
+- **CLI (`bin/sb/`)**: Rust CLI client (`sb`).
+- **Extensibility (`plugs/` & `libraries/`)**: TypeScript Plugs and Space Lua scripts, page templates, and slash templates.
+- **Deployment**: runs as a single self-contained Rust binary (`./silverbullet <PATH-TO-YOUR-DATA-FOLDER>`) or Docker container (`zefhemel/silverbullet` on port `3000`).

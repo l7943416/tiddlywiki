@@ -1,0 +1,675 @@
+created: 20260319041134000
+modified: 20260319041134000
+tags: obsidian-vault 冷区归档 reddit
+title: reddit/AGENT
+type: text/markdown
+vault-path: reddit/AGENT.md
+vault-zone: reddit
+
+# AGENT
+
+## 会话目标总览
+
+本次会话从“思考和设计一个监督 Reddit 热门话题的网站程序”开始，逐步收敛为一个更明确的产品：
+
+- 不是单纯的数据监控面板
+- 而是一个本地运行的 Reddit 中文 feed 阅读器
+- 同时具备热门话题监督、论坛归档、离线缓存、全文搜索、中文翻译和摘要能力
+
+最终落地形态确定为：
+
+- `Electron` 桌面应用
+- Linux 平台分发形式为 `AppImage`
+- 单机使用，不依赖远程自建服务
+- 支持自定义 `subreddit` 和关键词
+- 支持全局定时刷新和单话题手动刷新
+- 标题默认翻译成中文
+- 列表页显示中文摘要
+- 详情页按“主贴 + 评论树”展示
+- 内容和图片离线缓存
+- 支持全文搜索，用于找回过去话题
+
+## 需求如何一步步收敛
+
+### 初始需求
+
+用户最早提出的需求是：
+
+- 做一个监督 Reddit 热门话题的网站程序
+- 可增加自定义热门话题
+- 可设置自定义时间定时更新
+- 内容会离线下载，包括图片
+- 可用 Gemini API Key 做总结
+- 可用 Gemini API Key 做翻译
+- 先思考如何做、如何实践、使用什么工具或环境，再给方案
+
+### 设计阶段的关键决策
+
+在设计阶段，需求被逐步收敛为下面这些明确决策：
+
+- 产品形态采用本地单机应用，而不是先做远程服务
+- 自定义热门话题同时支持两种来源：
+  - `subreddit`
+  - 关键词
+- 更新方式采用：
+  - 全局定时刷新
+  - 单话题手动刷新
+- AI 处理默认对抓到的新帖子自动执行
+- 后续明确接受使用 `Electron`
+- 发布目标明确为 `AppImage`
+- Linux 兼容目标不是泛兼容，而是优先针对当前机器
+- 阅读模型明确为：
+  - 列表页像 feed 阅读器
+  - 每条内容有中文标题和简单摘要
+  - 点击进入详情后以论坛形式展示
+- 论坛形式进一步收敛为：
+  - 主贴
+  - 评论树
+- 中文化范围收敛为：
+  - 标题和摘要必须中文化
+  - 正文按需翻译
+- 搜索范围最终收敛为：
+  - 标题
+  - 摘要
+  - 主贴正文
+  - 第一版评论不进全文索引
+
+### 最终产品定位
+
+因此最终实现的不是“一个普通网站”，而是：
+
+> 一个本地 Linux 桌面版 Reddit 中文 feed 阅读器与归档工具。
+
+它兼顾了四类用途：
+
+- 热门话题监督
+- 中文阅读
+- 离线归档
+- 旧话题检索
+
+## 最终采用的技术方案
+
+### 技术栈
+
+- 桌面壳：`Electron`
+- 前端界面：`React + Vite + TypeScript`
+- 本地数据库：`node:sqlite`
+- 全文搜索：`SQLite FTS5`
+- 打包：`electron-builder`
+- Linux 产物：`AppImage`
+
+### 为什么这样选
+
+之所以采用这套方案，是因为它最符合当前的约束：
+
+- 用户要本地单机运行
+- 要访问本地文件系统做图片和内容离线缓存
+- 要保存 API Key
+- 要定时更新
+- 要提供桌面应用体验
+- 要输出 `AppImage`
+
+如果拆成“浏览器站点 + 本地服务”，第一版复杂度会明显变高。  
+如果用 Python 分离后端，也会增加 Electron 和后台服务之间的进程协同复杂度。  
+因此选择了 `Electron + Node + SQLite` 的一体化架构。
+
+## 实现内容总览
+
+### 已实现的核心能力
+
+- Electron 桌面工程骨架
+- React 渲染层
+- 主进程与渲染进程 IPC
+- SQLite 数据存储
+- FTS5 搜索索引
+- Topic 管理
+- Feed 列表页
+- Post 详情页
+- 评论树展示
+- 本地图片缓存
+- 本地帖子 JSON 快照缓存
+- Gemini 摘要调用
+- Gemini 标题/正文翻译调用
+- 全局刷新与单话题刷新
+- AppImage 打包
+
+### 已实现的页面结构
+
+- `Feed`
+  - 显示抓到的帖子
+  - 中文标题
+  - 简要中文摘要
+  - subreddit、热度、评论数、匹配话题
+- `Topics`
+  - 新增 `subreddit`
+  - 新增关键词
+  - 启用/暂停
+  - 删除
+  - 单项刷新
+- `Detail`
+  - 主贴
+  - 中文摘要
+  - 正文原文
+  - 正文按需翻译
+  - 离线图片展示
+  - 评论树
+- `Search`
+  - 搜索标题、摘要、正文
+- `Settings`
+  - 刷新间隔
+  - 缓存目录
+  - AI Provider
+  - AI API Key
+  - 自定义 AI Base URL
+  - 摘要模型
+  - 翻译模型
+  - Reddit Source 模式
+  - Reddit OAuth 凭据
+  - Reddit User-Agent
+  - 下载并发
+
+## 代码结构
+
+### 主要文件
+
+- `package.json`
+  - 项目脚本
+  - Electron Builder 配置
+- `electron.vite.config.ts`
+  - Electron/Vite 构建配置
+- `src/main/index.ts`
+  - Electron 主进程入口
+- `src/main/ipc.ts`
+  - IPC 注册
+- `src/main/app-service.ts`
+  - 应用业务协调层
+- `src/main/database.ts`
+  - SQLite 表结构、读写、搜索
+- `src/main/reddit-source.ts`
+  - Reddit source 抽象层，封装 `public-json` 和 `oauth`
+- `src/main/reddit-client.ts`
+  - Reddit 抓取逻辑
+- `src/main/cache-service.ts`
+  - 快照与媒体离线缓存
+- `src/main/ai-service.ts`
+  - 通用 AI Provider 层，当前实现 Gemini 摘要和翻译
+- `src/preload/index.ts`
+  - 安全桥接 API
+- `src/renderer/App.tsx`
+  - 前端主界面状态调度
+- `src/renderer/components/*`
+  - 各页面组件
+- `src/shared/types.ts`
+  - 主进程与渲染层共享类型
+- `README.md`
+  - 运行说明
+
+## 实现方式与具体步骤
+
+### 第一步：确认环境和边界
+
+先确认了：
+
+- 当前目录为空
+- 当前机器可用 `node` 和 `npm`
+- 当前系统是 `Fedora Linux 43`
+- 桌面环境是 `KDE`
+- 项目不是现成仓库，需要从零初始化
+
+这一步的重要性在于：
+
+- 不能假设已有代码
+- 不能假设已有构建链
+- `AppImage` 需要考虑 Linux 桌面和打包链路
+
+### 第二步：创建项目骨架
+
+创建了最小可运行桌面项目结构：
+
+- `package.json`
+- `tsconfig.json`
+- `electron.vite.config.ts`
+- `index.html`
+- `src/main`
+- `src/preload`
+- `src/renderer`
+- `src/shared`
+
+同时把构建脚本和 AppImage 配置写入 `package.json`。
+
+### 第三步：定义共享数据模型
+
+先在 `src/shared/types.ts` 中定义了应用核心模型：
+
+- `Topic`
+- `FeedItem`
+- `PostDetail`
+- `CommentNode`
+- `MediaAsset`
+- `TaskRecord`
+- `AppSettings`
+- `DesktopApi`
+
+这样做的目的是让：
+
+- 前端组件
+- preload API
+- 主进程服务
+
+共用一套稳定类型，减少后续返工。
+
+### 第四步：实现数据库层
+
+在 `src/main/database.ts` 中实现了：
+
+- `topics` 表
+- `posts` 表
+- `post_topics` 关联表
+- `post_bodies` 表
+- `comments` 表
+- `media_assets` 表
+- `settings` 表
+- `tasks` 表
+- `search_documents` FTS5 虚表
+
+同时实现了这些能力：
+
+- 新建和切换话题
+- 帖子去重写入
+- 主贴正文存储
+- 评论替换写入
+- 媒体替换写入
+- 设置存储
+- 任务状态记录
+- Feed 查询
+- 详情查询
+- 搜索查询
+
+### 第五步：实现 Reddit 抓取
+
+在 `src/main/reddit-client.ts` 中实现了：
+
+- 对 `subreddit` 热门内容的拉取
+- 对关键词搜索结果的拉取
+- 评论树抓取
+- 图片 URL 抽取
+
+第一版使用 Reddit 公共 JSON 接口，优点是：
+
+- 依赖少
+- 易调试
+- 先把产品闭环做起来
+
+代价是：
+
+- 不支持 OAuth 扩展能力
+- 不适合 private subreddit
+
+### 第六步：实现离线缓存
+
+在 `src/main/cache-service.ts` 中实现了：
+
+- 帖子 JSON 快照保存
+- 媒体下载
+- 本地目录结构创建
+- 下载并发限制
+
+缓存分成两类：
+
+- `posts/` 保存原始帖子快照
+- `media/` 保存下载的图片
+
+### 第七步：实现 AI 处理
+
+在 `src/main/ai-service.ts` 中实现了：
+
+- 标题翻译
+- 正文翻译
+- 中文摘要
+
+具体策略：
+
+- 标题默认自动翻译
+- 摘要默认自动生成
+- 正文在详情页按需翻译
+- 如果没有配置 Key，则使用降级逻辑：
+  - 翻译直接回退原文
+  - 摘要使用本地简单截断
+
+### 第八步：实现业务协调层
+
+在 `src/main/app-service.ts` 中实现了统一流程：
+
+1. 读取设置
+2. 获取启用的话题
+3. 抓取帖子
+4. 保存快照
+5. 写入数据库
+6. 抓取评论
+7. 下载图片
+8. 翻译标题
+9. 生成摘要
+10. 更新数据库状态
+11. 写入任务日志
+
+这里还实现了：
+
+- 定时刷新
+- 单话题手动刷新
+- 正文按需翻译
+
+### 第九步：实现 IPC
+
+在 `src/main/ipc.ts` 和 `src/preload/index.ts` 中打通主进程与渲染进程：
+
+- `dashboard:get`
+- `topics:list/create/toggle/delete`
+- `feed:list`
+- `posts:get`
+- `posts:translate-body`
+- `refresh:run`
+- `search:query`
+- `settings:get/save`
+- `tasks:list`
+
+### 第十步：实现前端界面
+
+在 `src/renderer` 中实现了：
+
+- 整体三栏布局
+- 左侧导航
+- 中间主内容区
+- 右侧活动面板
+
+具体组件包括：
+
+- `Sidebar`
+- `ActivityRail`
+- `FeedView`
+- `TopicsView`
+- `DetailView`
+- `SearchView`
+- `SettingsView`
+
+视觉风格上没有使用默认的 AI 式白底紫色方案，而是做了：
+
+- 暖色调背景
+- 玻璃感面板
+- 带层次的卡片式阅读界面
+- 更偏桌面阅读器的视觉感受
+
+### 第十一步：安装依赖并修正构建链
+
+执行了：
+
+- `npm install`
+- `npm run typecheck`
+- `npm run build`
+- `npm run dist:linux`
+
+最终成功生成：
+
+- `release/Reddit Digest Desktop-0.1.0.AppImage`
+
+## 会话中遇到的困难与排错方式
+
+### 1. 当前目录不是 Git 仓库
+
+#### 现象
+
+执行 `git status --short` 时报错：
+
+- 当前目录不是 Git 仓库
+
+#### 影响
+
+- 无法使用 Git 状态辅助检查改动
+
+#### 处理方式
+
+- 不依赖 Git 状态继续实现
+- 按当前目录为全新工程处理
+
+---
+
+### 2. 当前目录完全为空
+
+#### 现象
+
+工程目录最初没有任何代码和配置
+
+#### 影响
+
+- 所有工程结构都需要从零搭建
+
+#### 处理方式
+
+- 从项目骨架开始创建
+- 先定义共享类型和构建链，再补业务
+
+---
+
+### 3. `npm install` 在默认沙箱中没有正常完成
+
+#### 现象
+
+第一次执行 `npm install` 没有产出 `node_modules`
+
+#### 原因
+
+- 沙箱网络访问受限
+
+#### 处理方式
+
+- 检查是否生成 `node_modules` 和 `package-lock.json`
+- 确认未安装后，申请提权执行 `npm install`
+- 成功完成依赖安装
+
+---
+
+### 4. Electron-Vite 找不到渲染入口
+
+#### 现象
+
+`npm run build` 时报错：
+
+- `index.html file is not found in /src/renderer directory`
+- `build.rollupOptions.input option is required`
+
+#### 原因
+
+- 项目使用根目录 `index.html`
+- 但 `electron-vite` 默认寻找 `src/renderer/index.html`
+
+#### 处理方式
+
+- 在 `electron.vite.config.ts` 中显式配置：
+  - renderer `build.rollupOptions.input`
+  - renderer `root`
+
+这样让 Vite 正确识别根目录入口页。
+
+---
+
+### 5. TypeScript 无法解析 `@shared/types`
+
+#### 现象
+
+`npm run typecheck` 报出多处错误：
+
+- `Cannot find module '@shared/types'`
+
+#### 原因
+
+- Vite alias 已配置
+- 但 TypeScript 的 `paths` 没有同步配置
+
+#### 处理方式
+
+- 在 `tsconfig.json` 中补充：
+  - `baseUrl`
+  - `paths`
+
+从而让编译器和构建器对 alias 的理解一致。
+
+---
+
+### 6. Reddit 抓取中的类型缩窄问题
+
+#### 现象
+
+TypeScript 提示：
+
+- `Record<string, any> | undefined` 不能直接传给需要确定对象的方法
+
+#### 原因
+
+- `child.data` 可能为空
+- `.filter(Boolean)` 不足以让 TypeScript 完成精确类型缩窄
+
+#### 处理方式
+
+- 使用类型谓词：
+  - `.filter((post): post is Record<string, any> => Boolean(post))`
+- 对评论递归部分也显式判空
+
+---
+
+### 7. IPC 重复注册风险
+
+#### 现象
+
+主进程窗口创建逻辑里调用了 `registerIpc`
+
+#### 风险
+
+- 如果窗口重建，IPC handler 可能重复注册
+
+#### 处理方式
+
+- 把 IPC 注册移动到应用启动阶段
+- 窗口重建只负责创建窗口，不重复注册 handler
+
+---
+
+### 8. 外链打开策略
+
+#### 现象
+
+详情页需要打开原始链接
+
+#### 风险
+
+- 如果不处理，会导致新窗口或安全边界行为不稳定
+
+#### 处理方式
+
+- 在主进程中使用：
+  - `shell.openExternal`
+- 拦截新窗口请求并交给系统浏览器处理
+
+---
+
+### 9. AppImage 打包时网络下载被沙箱拦截
+
+#### 现象
+
+第一次执行 `npm run dist:linux` 失败，错误指向：
+
+- 无法访问 GitHub 下载 Electron 二进制
+
+#### 原因
+
+- `electron-builder` 需要联网拉取 Electron 发布包
+- 当前沙箱禁止该网络操作
+
+#### 处理方式
+
+- 先确认失败是网络权限问题而不是代码问题
+- 补充 `package.json` 中缺失的 `author`
+- 申请提权重新执行 `npm run dist:linux`
+- 成功产出 AppImage
+
+---
+
+### 10. GUI 二进制在当前沙箱里无法做真正的启动烟雾测试
+
+#### 现象
+
+尝试在沙箱里直接运行打包后二进制时，被 Chromium/Electron sandbox 限制拦下
+
+#### 原因
+
+- 当前执行环境本身对 GUI/Chromium sandbox 有限制
+
+#### 处理方式
+
+- 不把这个错误当成应用逻辑故障
+- 用以下方式验证项目完整性：
+  - `npm run typecheck`
+  - `npm run build`
+  - `npm run dist:linux`
+- 以编译、打包、产物生成作为本轮验证基线
+
+## 本次实现的验证结果
+
+已实际完成并通过的命令：
+
+- `npm install`
+- `npm run typecheck`
+- `npm run build`
+- `npm run dist:linux`
+
+已生成的关键产物：
+
+- `package-lock.json`
+- `release/Reddit Digest Desktop-0.1.0.AppImage`
+
+## 当前版本的已知限制
+
+### 产品层面
+
+- 第一版使用 Reddit 公共 JSON 接口，不含 OAuth
+- 不支持 private subreddit
+- 评论内容已离线存储，但不进入全文索引
+- 评论还没有自动翻译
+- 视频和外链网页归档不在第一版内
+
+### 视觉与桌面细节
+
+- 当前 AppImage 还在使用默认 Electron 图标
+- 还没有系统托盘
+- 还没有开机自启
+- 还没有桌面通知
+
+### 数据与 AI 层面
+
+- Gemini 摘要失败时会回退到简单截断摘要
+- Gemini 翻译未配置时会回退到原文
+- 已支持单独配置摘要模型和翻译模型
+- 已支持自定义 AI Base URL、模型拉取和 API 可用性校验
+- 还没有 API 额度统计和更细的失败重试队列
+
+## 如果继续开发，推荐下一步
+
+优先级建议如下：
+
+1. 加应用图标与品牌资源，完善 AppImage 桌面表现
+2. 增加 Reddit MCP sidecar 或其他可替换 source provider
+3. 给评论增加可选翻译
+4. 把评论加入可配置全文索引
+5. 为搜索结果增加更好的高亮片段
+6. 增加系统托盘、启动自启和通知
+7. 增加导出能力，例如 Markdown 或 Obsidian 笔记输出
+
+## 本次会话的结论
+
+本次会话已经把一个模糊的“监督 Reddit 热门话题的网站程序”成功收敛并落地成了一个真正可构建的桌面产品原型：
+
+- 方向已明确
+- 架构已确定
+- 工程已搭好
+- 功能主链路已贯通
+- AppImage 已成功打包
+
+当前项目已经适合作为后续迭代的基础版本继续开发。

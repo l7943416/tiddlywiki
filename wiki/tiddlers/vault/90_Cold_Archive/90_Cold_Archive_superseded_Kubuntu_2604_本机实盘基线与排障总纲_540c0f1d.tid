@@ -1,0 +1,104 @@
+caption: Kubuntu 26.04 LTS（26.04.1）本机硬件实盘基线、混合包管理与密钥环排障总纲
+created: 20261202072402000
+domain: linux-system
+evidence-grade: A
+kind: runbook
+modified: 20261202072402000
+review-after: 2027-05-29
+status: superseded
+tags: obsidian-vault 冷区归档 90_Cold_Archive superseded
+title: Kubuntu_2604_本机实盘基线与排障总纲
+type: text/markdown
+valid-as-of: 2026-11-29
+vault-path: 90_Cold_Archive/superseded/Kubuntu_2604_本机实盘基线与排障总纲.md
+vault-zone: 90_Cold_Archive
+
+# Kubuntu 26.04.1 LTS 本机硬件实盘基线、混合包管理与密钥环排障总纲
+
+> [!IMPORTANT]
+> **单一事实源声明**：本文档为本机（`l7943416-home`）自 `2026-11-21` 完成系统重装迁移后的**现行权威运维基线**，已正式取代此前 `Bazzite 44/45`、`Arch + Bazzite 双系统`、`Snapper` 快照及 `Ubuntu GNOME Software` 等旧版规划草稿（旧稿均已归档至 `90_Cold_Archive/superseded/`）。
+
+---
+
+## 一、本机物理硬件探针与现行磁盘拓扑（`2026-11-25` 实盘）
+
+### 1. 核心计算、图形与外设基线
+
+| 硬件子系统 | 实机型号与 PCI/USB ID | 现行驱动与软件栈 | 关键调优与运维约束 |
+| :--- | :--- | :--- | :--- |
+| **处理器 (CPU)** | `AMD Ryzen 7 5800X3D`（8C/16T, Zen 3, `96 MiB` 3D V-Cache） | `Kernel 7.0.0-44-generic` · `amd-pstate-epp` · `gamemode` | 指令集 `x86-64-v3`（无 AVX-512）；桌面默认须设 `EPP=balance_performance` 防 `79.4°C` 积热降频；BIOS `P2.80` 建议 PBO Curve Optimizer 全核 `-20` |
+| **显卡 (GPU)** | `Sapphire Radeon RX 9060 XT 16GB`（Navi 44 / RDNA 4, `1002:7590` `GFX1200`） | `amdgpu` + `Mesa 26.x` (`RADV`) + `/dev/kfd` + `/dev/dri/renderD128` | `16 GiB` 显存就绪，支撑 `2560×1440` 高刷 Wayland 游戏与本地 Ollama 双语向量加速 |
+| **主板与网卡** | `ASRock B550M Phantom Gaming 4`（BIOS `P2.80`, Secure Boot 关闭） | Realtek `10ec:8168` 有线千兆（主线 `r8169`） | 无无线网卡；`7.0` 内核下主线 `r8169` 稳定免 DKMS |
+| **外设生态** | Razer DeathAdder (`1532:0098`) · 8BitDo 手柄 (`2dc8:3208`) · ASRock LED (`26ce:01a2`) | `openrazer` / `game-devices-udev` | 蓝牙手柄连接注意 `bluetooth.disable_ertm=1` 兼容 |
+
+### 2. 四盘实盘挂载与快照架构
+
+| 块设备节点 | 物理介质与容量 | 文件系统与挂载点 | 当前职责与核心特性 |
+| :--- | :--- | :--- | :--- |
+| `/dev/sda` (`953.9G`) | Micron 1100 1TB SATA SSD | `sda2` `vfat` `/boot/efi` (`1G`) · `sda1` `btrfs` `/` (`@`) 与 `/home` (`@home`) | Kubuntu 26.04.1 主系统盘；由 **`Timeshift`（Btrfs 模式）** 统一接管秒级快照回滚（淘汰 `Snapper`） |
+| `/dev/nvme1n1` (`953.9G`) | Predator GM7 1TB PCIe 4.0 NVMe | `ext4`（已开启 `+F` 目录大小写不敏感折叠）· `/media/l7943416/game` | 主力高速 Steam 游戏库与 Mod 盘 |
+| `/dev/nvme0n1` (`27.3G`) | Intel Optane 32GB (`MEMPEK1W032GA`) | `nvme0n1p1` `swap` (`27.2G`) | 超低延迟二级交换分区（后续可按需切分独立低延迟缓存区） |
+| `/dev/sdc` (`2.7T`) | Seagate 3TB SATA HDD | `sdc1` `ext4` · `/media/l7943416/store` | 冷数据仓库、系统迁移归档与 Switch ROM/固件库（`~/switch` 软链指向此处） |
+
+---
+
+## 二、Kubuntu 26.04.1 系统底座特性与分层软件管理法则
+
+### 1. 必知底层特性：Ubuntu Pro 安全兜底与 Rust 核心工具链
+- **Ubuntu Pro `esm-apps` 必须保持激活**：实测本机 `2,437` 个已装 DEB 包中有 **`980` 个（占 `40%`）位于社区维护的 `universe` 仓库**（含 `sddm`、`kwin-wayland`、`kwallet6`、`okular`）。绑定免费个人版 Ubuntu Pro 开启 `esm-apps` 后，这 980 个核心组件方纳入 Canonical 10 年安全补丁覆盖；同时受益于 2026 年 8 月启动的「Bullet-Proof KDE LTS」计划，桌面栈已持续升级至 `plasma-workspace 6.6.7`。
+- **26.04 底层命令默认切换为 Rust 实现**：`/usr/bin/sudo` 默认指向 **`sudo-rs 0.2.13`**，`ls`、`cp`、`mv`、`df`、`dd` 等核心命令默认指向 **`rust-coreutils`（`uutils 0.8.0`）**。若极个别老旧编译或安装脚本报冷门参数错误，可对照仓库内 `gnu-coreutils` 排查。
+- **纯净度与日常效率微调**：
+  - **Snap 极简克制**：清理全部桌面 Snap，全机仅保留 `canonical-livepatch`（内核热补丁）与 `antigravity`。
+  - **`Baloo` 索引边界**：在「系统设置 → 搜索 → 文件搜索」将编译缓存、`~/.cache`、`/media/l7943416/game` 与 `/media/l7943416/store` 列入排除黑名单。
+  - **原生离线截图 OCR**：Plasma 6.6 自带 `Spectacle` 已内置离线文字识别，安装 `sudo apt install -y tesseract-ocr-chi-sim tesseract-ocr-eng` 即可一键框选提取中日英文本；安装 LibreOffice 时务必附带 `libreoffice-kf6` 外观桥接包；严禁套用第三方 Global Theme，坚持官方 `Breeze / Breeze Dark`；切勿安装 `kmail` / `kdepim` 避免拉起后台重型 `Akonadi + MariaDB`。
+
+### 2. 四通道零冲突软件包治理矩阵
+
+| 软件形态 | 标准管理通道 | 本机实装代表资产 | 严禁踩坑红线 |
+| :--- | :--- | :--- | :--- |
+| **系统库与 CLI** | 原生 `apt` + `~/.local/opt` + `uv tool` | `~/.local/opt/node` (`v26.13.0`)、`~/.local/opt/uv` (`v0.13.7`)、`ast-grep`、`ddgs`、`webclaw`、`yq`、`duckdb` | `node`/`npm`/`npx`/`uv`/`uvx` 独立固化于 `~/.local/opt/`（脱钩 Goose hermit 缓存）；`ast-grep` 已从 `uv-receipt.toml` 移除 `sg` 入口防遮蔽 `/usr/bin/sg`；`paper-search-mcp` 与 `steamdb-mcp` 锁死 `mcp<2` |
+| **GitHub Release `.deb`** | 自研 **`gh-apt`** 本地源钩子 | `/etc/gh-apt/packages.conf`：`goose`、`opencode`、`openchamber`、`openknowledge` | 由 `/usr/local/sbin/gh-apt-sync` 与 `/etc/apt/sources.list.d/local-github.sources` 托管，随 `sudo apt update && sudo apt full-upgrade` 一键同步并自动触发 `goose-patch-catalog` / `opencode-sync-cli`，禁止另装第三方 `.deb` 管理器 |
+| **独立桌面 GUI** | `~/AppImages` + **`Gear Lever`** | `Cherry Studio`、`RimSort` (`v1.17.4`)、`DeepSeek Harness` | 统一收纳生成桌面入口，不污染宿主机 `/usr` 库 |
+| **沙盒隔离应用** | 原生 `Discover` + `Flatpak` | `Ryujinx`、`Eden`、`Calibre` (`calibredb`)、`Protontricks` | 跨盘访问一律用 `flatpak override --user --filesystem=...` 按最小权限精确放行 `:ro` 或 `:rw` |
+
+*(注：需交互式 `sudo` 补齐的系统源高优 CLI 一键命令：`sudo apt update && sudo apt install -y ripgrep fd-find gh pandoc ffmpeg shellcheck shfmt gitleaks && ln -sf /usr/bin/fdfind ~/.local/bin/fd`。)*
+
+---
+
+## 三、KDE Wallet 6 (`kwallet6 6.24.0`) 与 Brave 登录态排障圣经
+
+KDE Frameworks `6.24.0` 正处在新旧密钥环双守护进程并行的过渡期：底层存储与标准 `org.freedesktop.secrets`（`libsecret`）由 **`ksecretd`** 接管，而旧版 `org.kde.kwalletd6` 接口由桥接进程 **`kwalletd6`** 转发。本机已实证查明并修复两大连环源码级故障，并定位了 `Brave` 掉登录根因：
+
+### 1. 故障一：`kwalletd6` 主线程死锁导致 `kwalletmanager5` 卡死 46 秒崩溃 (`SIGABRT`)
+- **源码根因**：在 `kwallet6 6.24.0` 的 `KWalletFreedesktopPrompt::Dismiss()` 中，当用户**取消或关闭「新建钱包」弹窗**时，`ksecretd` 错误将 `Completed` 信号返回类型硬编码为对象路径数组 `ao` 而非单个路径 `o`；`libsecret 0.21.7` 的 `secret_prompt_perform_finish()` 收到 `ao` 返回 `NULL` 时漏设 `GError`，触发 `g_task_return_error: assertion 'error != NULL' failed`，导致 `kwalletd6` 永远挂死在嵌套 GLib 事件循环中（上游已在提交 `ec152c08dc7f` 修复，Ubuntu 源包尚未合入）。
+- **免重启一键恢复命令**：
+  ```bash
+  killall kwalletd6 && systemctl --user reset-failed 'app-*kwalletmanager5*'
+  ```
+  *(切记只杀假死的桥接进程 `kwalletd6`，严禁误杀正常工作的 `ksecretd`！)*
+
+### 2. 故障二：`password__0_` → `password__0___0_` 无限裂变弹窗循环（已根治）
+- **源码根因**：`ksecretd` 的 `FdoUniqueLabel::fromName()` 会自动剥离文件名末尾的 `__0_` 后缀，使 `password__0_.kwl` 在 D-Bus 上公布的 `Label` 变成 `"password"`；而 `kwalletd6` 拿着 `kwalletrc` 中的 `Default Wallet=password__0_` 去比对 `Label` 永远查不到，误判默认钱包不存在而每次开机强弹新建向导，不断裂变出新后缀文件；同时 `/etc/pam.d/sddm` 中的 `pam_kwallet5.so` 硬编码**只解锁名为 `kdewallet` 的钱包**。
+- **已落地的永久根治状态**：已将唯一装有 11 条核心凭证的主力钱包无损重命名归位为标准三件套 `~/.local/share/kwalletd/kdewallet.{kwl,salt,_attributes.json}`，并将 `~/.config/kwalletrc` 锁死为 `Default Wallet=kdewallet`（原始备份留存于 `~/.local/share/kwalletd-backup-20261124-120800`）。
+
+### 3. 故障三：`brave-origin` 反复遗忘网页登录态的三重冲突与实盘状态
+- **加密对账机制**：KDE 6 下 Brave 默认读取 `Brave Keys/Brave Safe Storage` 派生密钥加密持久化 Cookie（密文前缀 **`v11`**）；一旦启动瞬间钱包未解锁或弹窗失焦取消，Brave 静默回退至固定弱密钥 `peanuts`（密文前缀 **`v10`**），导致原有 `v11` 登录 Cookie 全部解密失败丢弃，引发 `v11 ↔ v10` 反复翻转。
+- **本机实盘核查的三重环节与当前进度**：
+  1. `/etc/sddm.conf` 开启了免密自动登录（走 `/etc/pam.d/sddm-autologin` 的 `pam_permit.so`），开机无用户口令传递给 PAM，导致带密码的 `kdewallet.kwl` 冷启动必处于锁定状态；
+  2. **会话保活已修复生效**：实盘 `~/.config/kwalletrc`（`L10`）已设置为 **`Leave Open=true`**（且 `Default Wallet=kdewallet`、`Enabled=true`），根治了 Chromium 读完密钥调用 `CloseSession()` 后导致 `ksecretd` 自动重锁钱包的问题；
+  3. Brave 本地 `Preferences` 需确保开启「启动时继续浏览上次打开的网页」（`restore_on_startup: 1`），防止关闭浏览器时 `CookieMonster` 清空会话级（`is_persistent = 0`）登录 Cookie。
+- **剩余开机自动解锁二选一待拍板项（已同步 `Brain/decisions/open-brave-kwallet6-boot-unlock-strategy.md`）**：
+  - **方案 A（保留桌面免密自动登录）**：在密码库管理器中将 `kdewallet` 改为空密码（`ksecretd.cpp:593` 检测空密码直接静默打开，适合室内固定台式机）；
+  - **方案 B（保留钱包 Blowfish 口令加密）**：关闭 `/etc/sddm.conf` 免密自动登录，开机输一次系统密码由 `pam_kwallet5.so` 自动静默解锁同名 `kdewallet`。
+
+---
+
+## 四、`RX 9060 XT` S3 深度睡眠显存驱逐防 OOM 与禁退回 `s2idle` 防护（`2026-11-26` 部署）
+
+在 Linux `7.0` 内核下，独立显卡执行 S3 挂起（`amdgpu_device_suspend`）发生于内核 `pm_restrict_gfp_mask()` 锁死 `__GFP_IO`（Swap 写入）与 `__GFP_FS`（Btrfs 页缓存元数据释放）之后：当 `16 GiB` 显存占用较高而空闲物理内存不足时，显存 BO 驱逐会触发 `GFP_NOIO` 页面分配失败（`-12`）、`dc_state_create` 引用计数下溢黑屏、Optane NVMe Swap 重置失败以及 `systemd-sleep` 立即降级重试 `s2idle`（`-16`）。本机已于 `2026-11-26` 部署双组件永久防护（ADR：`decision-kubuntu-26-04-rx-9060-xt-s3-suspend-vram-eviction-oom-and-s2idle`）：
+
+1. **挂起前主动内存水位预清理钩子（`/usr/lib/systemd/system-sleep/10-amdgpu-vram-evict-guard`）**：
+   - 在 `systemd-sleep` 冻结 `user.slice` 后、内核关闭 `__GFP_IO`/`__GFP_FS` 之前自动介入，汇总 `/sys/class/drm/card*/device/mem_info_vram_used` 实测活跃显存并要求安全空闲水位 `required = vram_used + 2 GiB`（`AMDGPU_SUSPEND_MARGIN_KB=2097152`）。
+   - 若 `/proc/meminfo` 中 `MemFree < required`：第一步执行 `sync` 与 `drop_caches=3` 释放干净页缓存；若仍不足且 `SwapFree ≥ 512 MiB`，第二步向 `/sys/fs/cgroup/user.slice/memory.reclaim` 最多分 4 轮主动将冷匿名页预驱逐至 `nvme0n1p1` Optane Swap，并将前后水位写入 `journalctl -t amdgpu-suspend-guard`。
+2. **锁定纯 S3 深度挂起禁止降级 `s2idle`（`/etc/systemd/sleep.conf.d/10-deep-only.conf`）**：
+   - 显式配置 `[Sleep] SuspendState=mem`，阻止 `systemd-sleep` 在极端异常时退回高功耗且易死锁显示管线的 `s2idle`（`freeze`）状态。
