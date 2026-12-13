@@ -1,0 +1,478 @@
+title: $:/custom/styles/home.css
+tags: $:/tags/Stylesheet
+type: text/css
+
+/* ==========================================================================
+   Homepage Portal & Content Recommendation System
+   Tuned for TiddlyWiki v5.4.1 (686px default story river, fluid wide & mobile)
+   Palette-adaptive: inherits foreground/background, works in Light & Dark
+   ========================================================================== */
+
+.tw-home-wrap {
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+
+/* --- Hero Header --- */
+.tw-home-hero {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.26);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(13, 148, 136, 0.05));
+  margin-bottom: 1rem;
+}
+
+.tw-home-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.tw-home-hero-title {
+  font-size: 1.42em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.tw-home-hero-meta {
+  font-size: 0.84em;
+  opacity: 0.78;
+}
+
+.tw-home-hero-desc {
+  margin: 0.45rem 0 0.75rem;
+  font-size: 0.9em;
+  opacity: 0.88;
+}
+
+/* --- KPI Telemetry Strip --- */
+.tw-home-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.tw-home-kpi {
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(128, 128, 128, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.tw-home-kpi-val {
+  font-size: 1.16em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.tw-home-kpi-label {
+  font-size: 0.78em;
+  opacity: 0.78;
+}
+
+/* --- Unified Quick Search --- */
+.tw-home-searchbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: rgba(128, 128, 128, 0.05);
+}
+
+.tw-home-searchbar input {
+  flex: 1 1 210px;
+  min-width: 160px;
+  padding: 0.34rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.36);
+  background: transparent;
+  color: inherit;
+  font-size: 0.92em;
+}
+
+.tw-home-searchbar select {
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.36);
+  background: transparent;
+  color: inherit;
+  font-size: 0.88em;
+}
+
+.tw-home-search-results {
+  margin-top: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(37, 99, 235, 0.32);
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.tw-home-search-head {
+  font-size: 0.86em;
+  opacity: 0.85;
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* --- Section Headings --- */
+.tw-home-section {
+  margin: 1.35rem 0 1rem;
+}
+
+.tw-home-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.24);
+}
+
+.tw-home-sec-title {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.tw-home-sec-sub {
+  font-size: 0.84em;
+  opacity: 0.78;
+}
+
+/* --- Tabs & Pills --- */
+.tw-home-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin: 0.5rem 0 0.85rem;
+}
+
+.tw-home-tab {
+  padding: 0.34rem 0.72rem;
+  border-radius: 7px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.88em;
+  line-height: 1.3;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tw-home-tab:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.tw-home-tab.tw-home-tab-active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  font-weight: 600;
+}
+
+.tw-home-btn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  background: rgba(128, 128, 128, 0.08);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.86em;
+}
+
+.tw-home-btn:hover {
+  background: rgba(128, 128, 128, 0.16);
+}
+
+.tw-home-btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  font-weight: 600;
+}
+
+.tw-home-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+/* --- Cards Grids (balanced 2x3 for dense curated cards, 3x2 for compact cards) --- */
+.tw-home-grid,
+.tw-home-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0.8rem;
+}
+
+.tw-home-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.7rem;
+}
+
+.tw-home-card {
+  padding: 0.8rem 0.92rem;
+  border-radius: 9px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: rgba(128, 128, 128, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tw-home-card-accent-blue { border-top: 3px solid #2563eb; }
+.tw-home-card-accent-teal { border-top: 3px solid #0d9488; }
+.tw-home-card-accent-purple { border-top: 3px solid #7c3aed; }
+.tw-home-card-accent-amber { border-top: 3px solid #d97706; }
+.tw-home-card-accent-rose { border-top: 3px solid #e11d48; }
+.tw-home-card-accent-slate { border-top: 3px solid #475569; }
+
+.tw-home-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tw-home-card-title {
+  font-weight: 700;
+  font-size: 0.98em;
+  line-height: 1.3;
+}
+
+.tw-home-card-desc {
+  font-size: 0.84em;
+  opacity: 0.82;
+  line-height: 1.45;
+}
+
+.tw-home-card-foot {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(128, 128, 128, 0.22);
+  font-size: 0.82em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  opacity: 0.9;
+}
+
+/* --- Compact Item Lists Inside Cards & Panels --- */
+.tw-home-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.tw-home-list-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.24rem 0;
+  border-bottom: 1px dotted rgba(128, 128, 128, 0.2);
+  font-size: 0.9em;
+}
+
+.tw-home-list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tw-home-item-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.tw-home-item-meta {
+  flex: 0 0 auto;
+  font-size: 0.8em;
+  opacity: 0.78;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Badges & Tags --- */
+.tw-home-badge {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.76em;
+  font-weight: 600;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: rgba(128, 128, 128, 0.08);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tw-home-badge-a {
+  border-color: rgba(13, 148, 136, 0.45);
+  background: rgba(13, 148, 136, 0.12);
+  color: #0f766e;
+}
+
+.tw-home-badge-b {
+  border-color: rgba(217, 119, 6, 0.45);
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+.tw-home-badge-blue {
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.tw-home-badge-warn {
+  border-color: rgba(225, 29, 72, 0.4);
+  background: rgba(225, 29, 72, 0.1);
+}
+
+/* --- Discovery Toolbar --- */
+.tw-home-discovery-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  background: rgba(128, 128, 128, 0.05);
+  margin-bottom: 0.75rem;
+  font-size: 0.88em;
+}
+
+.tw-home-discovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* --- Quick Jump Pills --- */
+.tw-home-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.45rem 0;
+}
+
+.tw-home-panel .tw-home-pills {
+  margin-top: 0.75rem;
+  margin-bottom: 0.1rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(128, 128, 128, 0.24);
+}
+
+.tw-home-panel .tw-home-pills:first-child {
+  margin-top: 0.1rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.tw-home-pill {
+  display: inline-block;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: rgba(128, 128, 128, 0.06);
+  font-size: 0.85em;
+}
+
+/* --- Panel Box & Details --- */
+.tw-home-panel {
+  padding: 0.75rem 0.9rem;
+  border-radius: 9px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  background: rgba(128, 128, 128, 0.03);
+  margin-bottom: 0.75rem;
+}
+
+.tw-home-panel-title {
+  font-weight: 700;
+  font-size: 0.94em;
+  margin-bottom: 0.45rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tw-home-details {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  background: rgba(128, 128, 128, 0.03);
+}
+
+.tw-home-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92em;
+}
+
+.tw-home-details-body {
+  margin-top: 0.6rem;
+}
+
+/* --- TrendRadar Digest Row --- */
+.tw-home-digest-row {
+  padding: 0.48rem 0;
+  border-bottom: 1px dotted rgba(128, 128, 128, 0.22);
+}
+
+.tw-home-digest-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tw-home-digest-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.91em;
+}
+
+.tw-home-digest-hl {
+  margin-top: 0.18rem;
+  font-size: 0.83em;
+  opacity: 0.8;
+  line-height: 1.45;
+}
+
+/* --- Responsive Mobile Guard --- */
+@media (max-width: 600px) {
+  .tw-home-grid,
+  .tw-home-grid-2,
+  .tw-home-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .tw-home-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tw-home-list-item {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}

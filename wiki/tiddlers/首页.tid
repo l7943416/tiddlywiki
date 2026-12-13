@@ -1,85 +1,687 @@
 created: 20261212160000000
-modified: 20261213043500000
+modified: 20261213052500000
 tags: 导航
 title: 首页
 type: text/vnd.tiddlywiki
 
-! 欢迎使用 TiddlyWiki 知识库
+<div class="tw-home-wrap">
 
-本知识库采用 ''Node.js 多文件 `.tid` 仓库 + GitHub Actions 自动构建发布'' 架构，底层版本为 `TiddlyWiki v5.4.1`。
+<!-- ==================== 1. 首屏概览与统一速查 ==================== -->
+<div class="tw-home-hero">
+  <div class="tw-home-hero-top">
+    <div class="tw-home-hero-title">个人全景知识库门户</div>
+    <div class="tw-home-hero-meta">`TiddlyWiki v5.4.1` · Node.js 多文件仓库 · 全库 1,019 张静态外链图</div>
+  </div>
+  <div class="tw-home-hero-desc">聚合 ''Obsidian 常青领域主档（00–40）与文学/历史/食谱专题（50–90）''、''TrendRadar 热点深度情报''、''六大原生交互数据库'' 及 ''《群星》v4.6.1 全量攻略与词条图谱''。</div>
+  <div class="tw-home-kpis">
+    <div class="tw-home-kpi">
+      <span class="tw-home-kpi-val"><$count filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]]"/> 篇</span>
+      <span class="tw-home-kpi-label">热区常青主档（A 级 <$count filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]field:evidence-grade[A]]"/>）</span>
+    </div>
+    <div class="tw-home-kpi">
+      <span class="tw-home-kpi-val"><$count filter="[tag[db-trendradar-topic]]"/> 篇</span>
+      <span class="tw-home-kpi-label">TrendRadar 议题 · <$count filter="[tag[db-trendradar-hotlist]]"/> 日</span>
+    </div>
+    <div class="tw-home-kpi">
+      <span class="tw-home-kpi-val"><$count filter="[tag[db-lit-work]]"/> 篇</span>
+      <span class="tw-home-kpi-label">文学作品 · <$count filter="[tag[db-lit-author]]"/> 位作者</span>
+    </div>
+    <div class="tw-home-kpi">
+      <span class="tw-home-kpi-val"><$count filter="[tag[群星词条]]"/> 条</span>
+      <span class="tw-home-kpi-label">群星 v4.6.1 词条 · <$count filter="[tag[群星章节]]"/> 章</span>
+    </div>
+    <div class="tw-home-kpi">
+      <span class="tw-home-kpi-val"><$count filter="[tag[obsidian-vault]type[text/markdown]]"/> 篇</span>
+      <span class="tw-home-kpi-label">Obsidian 同步总文档</span>
+    </div>
+    <div class="tw-home-kpi">
+      <span class="tw-home-kpi-val"><$count filter="[tag[数据库]]"/> 座</span>
+      <span class="tw-home-kpi-label">原生交互数据库</span>
+    </div>
+  </div>
+  <$let
+    hq={{$:/temp/home/q}}
+    hScope={{{ [{$:/temp/home/scope}!is[blank]else[core]] }}}
+  >
+  <div class="tw-home-searchbar">
+    <$edit-text tiddler="$:/temp/home/q" tag="input" placeholder="全库直达检索：输入 ≥2 字关键词（如 Agent、Ubuntu、群星、巴沙鱼、张贵兴、GPT）" default=""/>
+    <$select tiddler="$:/temp/home/scope" default="core">
+      <option value="core">全部核心条目（不含群星词条）</option>
+      <option value="hot">常青热区主档（00–40）</option>
+      <option value="trendradar">TrendRadar 深度议题与日报</option>
+      <option value="lit">文学书目、作品与作者</option>
+      <option value="stellaris-entity">群星特有名词词条（3,237）</option>
+    </$select>
+    <%if [<hq>!is[blank]] %>
+      <$button class="tw-home-btn" set="$:/temp/home/q" setTo="">清空</$button>
+    <%endif%>
+  </div>
+  <%if [<hq>length[]compare:number:gteq[2]] %>
+    <$let
+      fHot="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]sort[title]!sort[valid-as-of]] :filter[home.match-q<hq>]"
+      fTr="[tag[db-trendradar-topic]sort[tr-index]!sort[tr-date]] [tag[db-trendradar-daily]!sort[tr-date]] :filter[home.match-q<hq>]"
+      fLit="[tag[db-lit-collection]sort[title]] [tag[db-lit-author]sort[title]] [tag[50_Literature_Writing]type[text/markdown]!tag[db-lit-collection]!tag[db-lit-author]sort[title]] :filter[home.match-q<hq>]"
+      fEnt="[tag[群星词条]sort[title]] :filter[home.match-entity<hq>]"
+      fCore="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]sort[title]!sort[valid-as-of]] [tag[db-trendradar-topic]sort[tr-index]!sort[tr-date]] [tag[db-trendradar-daily]!sort[tr-date]] [tag[数据库]sort[title]] [tag[群星章节]sort[title]] [tag[obsidian-vault]!tag[热区主档]type[text/markdown]sort[title]] :filter[home.match-q<hq>]"
+    >
+    <$let resFilter={{{ [<hScope>match[hot]then<fHot>] :else[<hScope>match[trendradar]then<fTr>] :else[<hScope>match[lit]then<fLit>] :else[<hScope>match[stellaris-entity]then<fEnt>] :else[<fCore>] }}}>
+    <div class="tw-home-search-results">
+      <div class="tw-home-search-head">
+        <span>检索命中 ''<$count filter=<<resFilter>>/>'' 条（优先展示热区主档与深度议题，最多 15 条）</span>
+        <span>更多高级检索：[[分区按标签浏览]] · [[16 · 全库特有名词词条双链总索引]]</span>
+      </div>
+      <ul class="tw-home-list">
+        <$list filter="[subfilter<resFilter>limit[15]]" emptyMessage="<li class='tw-home-list-item'><span class='tw-home-item-main'>当前范围内无匹配条目，可尝试切换检索范围或缩短关键词。</span></li>">
+        <li class="tw-home-list-item">
+          <span class="tw-home-item-main">
+            <%if [{!!vault-zone}!is[blank]] %><span class="tw-home-badge"><$transclude $variable="home-zone-label" z={{!!vault-zone}}/></span> <%elseif [{!!tr-domain}!is[blank]] %><span class="tw-home-badge tw-home-badge-blue"><$text text={{!!tr-domain}}/></span> <%elseif [{!!tr-date}!is[blank]] %><span class="tw-home-badge tw-home-badge-blue">TrendRadar 日报</span> <%elseif [{!!entity-category}!is[blank]] %><span class="tw-home-badge"><$text text={{!!entity-category}}/></span> <%elseif [{!!stellaris-kind}!is[blank]] %><span class="tw-home-badge">群星百科</span> <%elseif [all[current]tag[数据库]] %><span class="tw-home-badge tw-home-badge-a">交互数据库</span> <%endif%>
+            <$link><$text text={{{ [{!!note-title}!is[blank]else{!!book-title}!is[blank]else{!!title}] }}}/></$link>
+          </span>
+          <span class="tw-home-item-meta">
+            <%if [{!!valid-as-of}!is[blank]] %><$text text={{!!valid-as-of}}/><%elseif [{!!tr-date}!is[blank]] %><$text text={{!!tr-date}}/><%elseif [{!!entity-en}!is[blank]] %><$text text={{!!entity-en}}/><%elseif [{!!author}!is[blank]] %><$text text={{!!author}}/><%endif%>
+          </span>
+        </li>
+        </$list>
+      </ul>
+    </div>
+    </$let>
+    </$let>
+  <%endif%>
+  </$let>
+</div>
+
+<!-- ==================== 2. 智能内容推荐中心 ==================== -->
+<div class="tw-home-section">
+  <div class="tw-home-sec-head">
+    <span class="tw-home-sec-title">内容推荐中心</span>
+    <span class="tw-home-sec-sub">依据知识库实际内容结构、个人兴趣优先级与动态核验/阅读字段自动组织</span>
+  </div>
+
+  <$let recTab={{{ [{$:/temp/home/rec-tab}!is[blank]else[curated]] }}}>
+  <div class="tw-home-tabs">
+    <$button set="$:/temp/home/rec-tab" setTo="curated" class={{{ [<recTab>match[curated]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>精选主线推荐</$button>
+    <$button set="$:/temp/home/rec-tab" setTo="fresh" class={{{ [<recTab>match[fresh]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>近期热点与最新核验</$button>
+    <$button set="$:/temp/home/rec-tab" setTo="discover" class={{{ [<recTab>match[discover]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>今日漫游发现</$button>
+    <$button set="$:/temp/home/rec-tab" setTo="reading" class={{{ [<recTab>match[reading]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>阅读与生活工作台</$button>
+    <$button set="$:/temp/home/rec-tab" setTo="governance" class={{{ [<recTab>match[governance]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>治理与纠偏雷达</$button>
+  </div>
+
+  <!-- Tab 1: 精选主线推荐 -->
+  <%if [<recTab>match[curated]] %>
+  <div class="tw-home-grid">
+
+    <div class="tw-home-card tw-home-card-accent-blue">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">AI 工程、Agent 工作台与本地知识库</span>
+        <span class="tw-home-badge tw-home-badge-a">优先级 #1</span>
+      </div>
+      <div class="tw-home-card-desc">聚焦多代理 Harness、长期记忆引擎源码剖析、本地优先知识库与提示词工程总纲。</div>
+      <ul class="tw-home-list">
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[AI Agent 工作台与 ACP 生态全景对比|AI_Agent_工作台与ACP生态全景对比]]</span><span class="tw-home-item-meta">A · 12-08</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[OpenKnowledge 源码级完整用户手册|OpenKnowledge_完整用户手册]]</span><span class="tw-home-item-meta">A · 12-08</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[AI Agent 外部长期记忆引擎源码剖析与横评|AI_Agent_外部长期记忆引擎源码剖析与横评]]</span><span class="tw-home-item-meta">A · 12-05</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[Agent 记忆架构与本地 RAG 演进蓝图|Agent_记忆架构与本地RAG演进蓝图]]</span><span class="tw-home-item-meta">A · 12-05</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[AI Agent 工程设计模式与长周期 Harness 指南|AI_Agent_工程设计模式与长周期Harness实践指南]]</span><span class="tw-home-item-meta">A · 12-03</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[提示词工程与高阶推理框架体系指南|提示词工程与高阶推理框架体系指南]]</span><span class="tw-home-item-meta">A · 12-03</span></li>
+      </ul>
+      <div class="tw-home-card-foot">
+        <span>[[10_AI_Engineering 目录|10_AI_Engineering/_INDEX]]</span>
+        <span>·</span>
+        <span>[[Claude Skills 报告|Claude_Skills_深度研究报告]]</span>
+        <span>·</span>
+        <span>[[Antigravity 手册|Google_Antigravity_完整用户手册]]</span>
+      </div>
+    </div>
+
+    <div class="tw-home-card tw-home-card-accent-teal">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">Linux 系统基线、桌面工程与安全加固</span>
+        <span class="tw-home-badge tw-home-badge-a">优先级 #2</span>
+      </div>
+      <div class="tw-home-card-desc">覆盖 Ubuntu 26.04 (GNOME 50) 本机实盘、Steam 工坊沙箱加固与桌面/发行版工程横评。</div>
+      <ul class="tw-home-list">
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[Linux Steam 创意工坊投毒纵深加固方案|Linux_Steam创意工坊投毒加固方案]]</span><span class="tw-home-item-meta">A · 12-07</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[Ubuntu 26.04 本机实盘基线与排障总纲|Ubuntu_2604_本机实盘基线与排障总纲]]</span><span class="tw-home-item-meta">A · 12-02</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[GNOME 50 vs KDE 6.6 与发行版工程横评|Linux_桌面环境与发行版工程横评_2026]]</span><span class="tw-home-item-meta">A · 11-25</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[Pop!_OS 与 Rust COSMIC 生态追踪|PopOS_与_COSMIC_生态追踪]]</span><span class="tw-home-item-meta">A · 11-25</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[2026 Linux 发行版终极横评与无人值守架构|2026 Linux 发行版终极横评、无人值守架构、商业梯队与分层求新法则（实证终篇）]]</span><span class="tw-home-item-meta">A · 11-25</span></li>
+      </ul>
+      <div class="tw-home-card-foot">
+        <span>[[20_Linux_System 目录|20_Linux_System/_INDEX]]</span>
+        <span>·</span>
+        <span>[[Btrfs 与引导架构|Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）]]</span>
+      </div>
+    </div>
+
+    <div class="tw-home-card tw-home-card-accent-purple">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">硬核策略游戏与《群星》v4.6.1 百科</span>
+        <span class="tw-home-badge tw-home-badge-blue">3,329+ 条目</span>
+      </div>
+      <div class="tw-home-card-desc">串联《群星》Corona Borealis v4.6.1 全量双链百科、高难构筑主档、《觅长生》丹方及实机运维。</div>
+      <ul class="tw-home-list">
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[《群星》v4.6.1 全量攻略与百科总览|《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]]</span><span class="tw-home-item-meta">15 卷 · 66 章</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[群星 04 · 主流流派构筑、运营与环境评价|04 · 主流流派构筑、运营与环境评价]]</span><span class="tw-home-item-meta">58 套构筑</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[群星 4.6.1 寻宝猎人游牧巨企虚拟龙主档|群星_4.6.1寻宝猎人游牧巨企生物虚拟龙构筑主档]]</span><span class="tw-home-item-meta">A · 12-07</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[《觅长生》正式版全攻略与全 128 丹方图鉴|觅长生_正式版全攻略与全丹方图鉴]]</span><span class="tw-home-item-meta">A · 11-25</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[RimWorld 本机实盘与 Mod 排障基线|RimWorld_本机实盘与Mod排障基线]]</span><span class="tw-home-item-meta">A · 11-29</span></li>
+      </ul>
+      <div class="tw-home-card-foot">
+        <span>[[30_Gaming_Lab 目录|30_Gaming_Lab/_INDEX]]</span>
+        <span>·</span>
+        <span>[[群星 4 张流程图|15 · 配套信息流程图]]</span>
+        <span>·</span>
+        <span>[[3,237 词条检索|16 · 全库特有名词词条双链总索引]]</span>
+        <span>·</span>
+        <span>[[Proton/Switch 运维|Linux_Proton与Switch模拟器实机配置]]</span>
+      </div>
+    </div>
+
+    <div class="tw-home-card tw-home-card-accent-amber">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">马来西亚生活精算与宏观算力追踪</span>
+        <span class="tw-home-badge tw-home-badge-a">精算 + 实时情报</span>
+      </div>
+      <div class="tw-home-card-desc">结合本地电价/博彩计量实证主档与 TrendRadar 最新马来西亚动态及芯片宏观深度解读。</div>
+      <ul class="tw-home-list">
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[马来西亚合法博彩百万奖金精算与投注指南|马来西亚_合法博彩百万奖金精算与投注策略指南]]</span><span class="tw-home-item-meta">A · 12-07</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[马来西亚 TNB RP4 智能电表与 ToU 分时电价|马来西亚_TNB_RP4智能电表与ToU分时电价指南]]</span><span class="tw-home-item-meta">A · 11-25</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[马来西亚博彩选号博弈与中奖地理计量实证|马来西亚_博彩选号博弈与中奖地理计量实证]]</span><span class="tw-home-item-meta">A · 11-25</span></li>
+        <$list filter="[tag[db-trendradar-topic]field:tr-domain[马来西亚本地动态]sort[tr-index]!sort[tr-date]limit[1]]">
+        <li class="tw-home-list-item"><span class="tw-home-item-main"><span class="tw-home-badge">大马动态</span> <$link><$text text={{!!note-title}}/></$link></span><span class="tw-home-item-meta"><$text text={{!!tr-date}}/></span></li>
+        </$list>
+        <$list filter="[tag[db-trendradar-topic]field:tr-domain[芯片管制与宏观财经]sort[tr-index]!sort[tr-date]limit[1]]">
+        <li class="tw-home-list-item"><span class="tw-home-item-main"><span class="tw-home-badge">芯片宏观</span> <$link><$text text={{!!note-title}}/></$link></span><span class="tw-home-item-meta"><$text text={{!!tr-date}}/></span></li>
+        </$list>
+      </ul>
+      <div class="tw-home-card-foot">
+        <span>[[40_Life_Analytics 目录|40_Life_Analytics/_INDEX]]</span>
+        <span>·</span>
+        <span>[[TrendRadar 热门话题数据库]]</span>
+      </div>
+    </div>
+
+    <div class="tw-home-card tw-home-card-accent-rose">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">文学在读进度与马华/中外典藏</span>
+        <span class="tw-home-badge">动态同步进度</span>
+      </div>
+      <div class="tw-home-card-desc">自动追踪当前标注为「在读/精读」的书目与篇目，串联严肃写作总纲与《文艺春秋》副刊库。</div>
+      <ul class="tw-home-list">
+        <$list filter="[tag[db-lit-collection]field:reading-status[在读]limit[2]]">
+        <li class="tw-home-list-item"><span class="tw-home-item-main"><span class="tw-home-badge tw-home-badge-blue">在读书目</span> <$link><$text text={{!!book-title}}/></$link>（<$text text={{!!author}}/>）</span><span class="tw-home-item-meta"><$text text={{!!total-k}}/></span></li>
+        </$list>
+        <$list filter="[tag[db-lit-work]field:reading-status[精读]sort[title]limit[2]]">
+        <li class="tw-home-list-item"><span class="tw-home-item-main"><span class="tw-home-badge tw-home-badge-a">精读篇目</span> <$link><$text text={{{ [{!!note-title}!is[blank]else{!!title}] }}}/></$link></span><span class="tw-home-item-meta"><$text text={{!!author}}/></span></li>
+        </$list>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[严肃写作、叙事结构与短篇小说技法总纲|严肃写作与短篇小说技法总纲]]</span><span class="tw-home-item-meta">写作总纲</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[猴杯（张贵兴 · 马华典藏）|50_Literature_Writing/文学/作品集/猴杯 - 张贵兴/_目录]]</span><span class="tw-home-item-meta">155.6 千字</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[呼吸（特德·姜 · 科幻短篇集）|50_Literature_Writing/文学/作品集/呼吸 - 特德·姜/_目录]]</span><span class="tw-home-item-meta">157.8 千字</span></li>
+      </ul>
+      <div class="tw-home-card-foot">
+        <span>[[书目与合集库]]</span>
+        <span>·</span>
+        <span>[[文艺春秋数据库]]</span>
+        <span>·</span>
+        <span>[[作者数据库]]</span>
+        <span>·</span>
+        <span>[[写作笔记索引|50_Literature_Writing/笔记/_INDEX]]</span>
+      </div>
+    </div>
+
+    <div class="tw-home-card tw-home-card-accent-slate">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">欧洲中世纪史专题与离线图文食谱</span>
+        <span class="tw-home-badge">专题深潜 + 生活</span>
+      </div>
+      <div class="tw-home-card-desc">涵盖公元 500–1500 年欧洲中世纪史完整体系、维京人物考据，以及 41 道带 269 张配图的离线食谱。</div>
+      <ul class="tw-home-list">
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[欧洲中世纪史（800–1453）深度历史导论|欧洲中世纪史（公元约800-1453年）：转型时期与核心主题的深度历史导论 - 终极深度调研与分析报告]]</span><span class="tw-home-item-meta">深度导论</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[《欧洲中世纪史：第 10 版》全书拆章目录|目录]]</span><span class="tw-home-item-meta">135 篇 + 109 图</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[无骨者伊瓦尔（维京异教徒大军考据）|无骨者伊瓦尔]]</span><span class="tw-home-item-meta">人物志</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[巴沙鱼器材分组食谱索引（烤箱/煎/微波/高压锅）|巴沙鱼器材分组食谱索引]]</span><span class="tw-home-item-meta">20 道</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[烤箱煎鱼食谱索引（白身鱼/三文鱼/整鱼）|烤箱煎鱼食谱索引]]</span><span class="tw-home-item-meta">20 道</span></li>
+      </ul>
+      <div class="tw-home-card-foot">
+        <span>[[60_History 索引|60_History/_INDEX]]</span>
+        <span>·</span>
+        <span>[[70_Recipes 索引|70_Recipes/_INDEX]]</span>
+        <span>·</span>
+        <span>[[电高压锅无水炖菜食谱]]</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tab 2: 近期热点与最新核验 -->
+  <%elseif [<recTab>match[fresh]] %>
+  <div class="tw-home-panel">
+    <div class="tw-home-panel-title">
+      <span>最新 TrendRadar 原子深度议题（Top 6 · 按日期自动倒序）</span>
+      <span>[[进入 TrendRadar 完整数据库|TrendRadar 热门话题数据库]]</span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[tag[db-trendradar-topic]sort[tr-index]!sort[tr-date]limit[6]]">
+        <$transclude $variable="home-topic-row" showDomain="yes"/>
+      </$list>
+    </ul>
+    <div class="tw-home-pills">
+      <span class="tw-home-pill">[[GitHub 每日趋势跨日汇总（76 仓库）|TrendRadar/GitHub每日趋势汇总]]</span>
+      <span class="tw-home-pill">[[跨日高频话题统计（Top 80 共振）|TrendRadar/跨日高频话题统计]]</span>
+      <span class="tw-home-pill">[[兴趣基线与降噪口径|TrendRadar/兴趣基线配置]]</span>
+    </div>
+  </div>
+
+  <div class="tw-home-panel">
+    <div class="tw-home-panel-title">
+      <span>最近核验的热区常青主档（Top 10 · 按 `valid-as-of` 倒序）</span>
+      <span>[[热区总目录|_MASTER_INDEX]] · [[演进变更日志|_CHANGELOG]]</span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]sort[title]!sort[valid-as-of]limit[10]]">
+        <$transclude $variable="home-hot-row" showZone="yes"/>
+      </$list>
+    </ul>
+  </div>
+
+  <!-- Tab 3: 今日漫游发现（按日期自动轮换 + 换一批） -->
+  <%elseif [<recTab>match[discover]] %>
+  <$let
+    daySeed=<<now "YYYY0MM0DD">>
+    userOff={{{ [{$:/temp/home/seed}!is[blank]else[0]] }}}
+    nHot={{{ [tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]field:evidence-grade[A]count[]] }}}
+    nTr={{{ [tag[db-trendradar-topic]count[]] }}}
+    nSt={{{ [tag[群星章节]count[]] }}}
+    nBook={{{ [tag[db-lit-collection]count[]] }}}
+    nSc={{{ [tag[db-lit-sinchew]] :filter[get[char-count]compare:number:gteq[3000]] +[count[]] }}}
+    nRec={{{ [tag[巴沙鱼食谱]] [tag[烤箱煎鱼食谱]] +[count[]] }}}
+  >
+  <div class="tw-home-discovery-bar">
+    <span>今日漫游种子：<code><$text text=<<daySeed>>/></code><%if [<userOff>!match[0]] %> · 已切换第 ''<$text text=<<userOff>>/>'' 批<%else%> · 每日自动轮换 6 个知识切片<%endif%></span>
+    <span class="tw-home-discovery-actions">
+      <$button class="tw-home-btn tw-home-btn-primary">换一批推荐<$action-setfield $tiddler="$:/temp/home/seed" text={{{ [<userOff>add[1]] }}}/></$button>
+      <%if [<userOff>!match[0]] %>
+        <$button class="tw-home-btn" set="$:/temp/home/seed" setTo="0">恢复今日默认</$button>
+      <%endif%>
+    </span>
+  </div>
+
+  <div class="tw-home-grid-3">
+    <!-- 1. 今日 A 级热区主档 -->
+    <%if [<nHot>compare:number:gt[0]] %>
+    <$let idx={{{ [<daySeed>add<userOff>remainder<nHot>] }}}>
+    <$list filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]field:evidence-grade[A]sort[title]zth<idx>]">
+    <div class="tw-home-card tw-home-card-accent-blue">
+      <div class="tw-home-card-head"><span class="tw-home-badge tw-home-badge-a">A 级主档重温</span><span class="tw-home-item-meta"><$transclude $variable="home-zone-label" z={{!!vault-zone}}/></span></div>
+      <div class="tw-home-card-title"><<home-hot-link>></div>
+      <div class="tw-home-card-desc">类型：<$transclude $variable="home-kind-label" k={{!!kind}}/> · 核验基准日：<$text text={{!!valid-as-of}}/></div>
+      <div class="tw-home-card-foot">池规模：<$text text=<<nHot>>/> 篇 A 级常青主档</div>
+    </div>
+    </$list>
+    </$let>
+    <%endif%>
+
+    <!-- 2. 今日 TrendRadar 深度议题 -->
+    <%if [<nTr>compare:number:gt[0]] %>
+    <$let idx={{{ [<userOff>multiply[3]add<daySeed>remainder<nTr>] }}}>
+    <$list filter="[tag[db-trendradar-topic]sort[title]zth<idx>]">
+    <div class="tw-home-card tw-home-card-accent-teal">
+      <div class="tw-home-card-head"><span class="tw-home-badge tw-home-badge-blue">热点深度回看</span><span class="tw-home-item-meta"><$text text={{!!tr-date}}/></span></div>
+      <div class="tw-home-card-title"><$link><$text text={{!!note-title}}/></$link></div>
+      <div class="tw-home-card-desc">兴趣域：<$text text={{!!tr-domain}}/> · 含 <$text text={{!!tr-urls-count}}/> 条一手外链 · <$link to={{!!tr-daily-ref}}>查看当日全文</$link></div>
+      <div class="tw-home-card-foot">池规模：<$text text=<<nTr>>/> 篇原子深度议题</div>
+    </div>
+    </$list>
+    </$let>
+    <%endif%>
+
+    <!-- 3. 今日《群星》百科章节 -->
+    <%if [<nSt>compare:number:gt[0]] %>
+    <$let idx={{{ [<userOff>multiply[5]add<daySeed>remainder<nSt>] }}}>
+    <$list filter="[tag[群星章节]sort[title]zth<idx>]">
+    <div class="tw-home-card tw-home-card-accent-purple">
+      <div class="tw-home-card-head"><span class="tw-home-badge">群星 v4.6.1 机制</span><span class="tw-home-item-meta">原子章节</span></div>
+      <div class="tw-home-card-title"><$link/></div>
+      <div class="tw-home-card-desc">内置全库官方特有名词双链与底层公式对照，可直达 [[《群星》总览|《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]]。</div>
+      <div class="tw-home-card-foot">池规模：<$text text=<<nSt>>/> 篇群星原子章节</div>
+    </div>
+    </$list>
+    </$let>
+    <%endif%>
+
+    <!-- 4. 今日典藏书架推荐 -->
+    <%if [<nBook>compare:number:gt[0]] %>
+    <$let idx={{{ [<userOff>multiply[7]add<daySeed>remainder<nBook>] }}}>
+    <$list filter="[tag[db-lit-collection]sort[title]zth<idx>]">
+    <div class="tw-home-card tw-home-card-accent-rose">
+      <div class="tw-home-card-head"><span class="tw-home-badge">典藏书架抽选</span><span class="tw-home-item-meta"><$text text={{!!circle}}/></span></div>
+      <div class="tw-home-card-title"><$link><$text text={{!!book-title}}/></$link></div>
+      <div class="tw-home-card-desc">作者：<<db-author-link>> · <$text text={{!!item-count}}/> 篇 · <$text text={{!!total-k}}/> · 预计 <$text text={{!!est-hours}}/></div>
+      <div class="tw-home-card-foot">当前状态：<<db-status-badge>> · 池规模：<$text text=<<nBook>>/> 部书目</div>
+    </div>
+    </$list>
+    </$let>
+    <%endif%>
+
+    <!-- 5. 今日《文艺春秋》长篇精读 -->
+    <%if [<nSc>compare:number:gt[0]] %>
+    <$let idx={{{ [<userOff>multiply[11]add<daySeed>remainder<nSc>] }}}>
+    <$list filter="[tag[db-lit-sinchew]] :filter[get[char-count]compare:number:gteq[3000]] +[sort[title]zth<idx>]">
+    <div class="tw-home-card tw-home-card-accent-amber">
+      <div class="tw-home-card-head"><span class="tw-home-badge">文艺春秋长篇</span><span class="tw-home-item-meta"><$text text={{!!pub-date}}/></span></div>
+      <div class="tw-home-card-title"><$link><$text text={{{ [{!!note-title}!is[blank]else{!!title}] }}}/></$link></div>
+      <div class="tw-home-card-desc">作者：<<db-author-link>><%if [{!!column}!is[blank]] %> · 专栏：<$text text={{!!column}}/><%endif%> · <$text text={{!!word-k}}/>（<$text text={{!!est-read-min}}/>）</div>
+      <div class="tw-home-card-foot">池规模：<$text text=<<nSc>>/> 篇 ≥3,000 字长篇副刊</div>
+    </div>
+    </$list>
+    </$let>
+    <%endif%>
+
+    <!-- 6. 今日离线菜单灵感 -->
+    <%if [<nRec>compare:number:gt[0]] %>
+    <$let idx={{{ [<userOff>multiply[13]add<daySeed>remainder<nRec>] }}}>
+    <$list filter="[tag[巴沙鱼食谱]] [tag[烤箱煎鱼食谱]] +[sort[title]zth<idx>]">
+    <div class="tw-home-card tw-home-card-accent-slate">
+      <div class="tw-home-card-head"><span class="tw-home-badge">今日菜单灵感</span><span class="tw-home-item-meta">离线图文食谱</span></div>
+      <div class="tw-home-card-title"><$link/></div>
+      <div class="tw-home-card-desc">归属：<%if [all[current]tag[巴沙鱼食谱]] %>[[巴沙鱼食谱索引]]<%else%>[[烤箱煎鱼食谱索引]]<%endif%> · 含步骤配图，支持完全离线查阅。</div>
+      <div class="tw-home-card-foot">池规模：<$text text=<<nRec>>/> 道实测鱼类食谱</div>
+    </div>
+    </$list>
+    </$let>
+    <%endif%>
+  </div>
+  </$let>
+
+  <!-- Tab 4: 阅读与生活工作台 -->
+  <%elseif [<recTab>match[reading]] %>
+  <div class="tw-home-panel">
+    <div class="tw-home-panel-title">
+      <span>当前在读 / 已精读追踪（实时同步数据库状态）</span>
+      <span>[[书目与合集库]] · [[文学作品库]]</span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[tag[db-lit-collection]] :filter[db.is-read-or-reading[]]" emptyMessage="<li class='tw-home-list-item'><span class='tw-home-item-main'>暂无标记为在读/已读/精读的书目，可前往 [[书目与合集库]] 标记阅读进度。</span></li>">
+      <li class="tw-home-list-item">
+        <span class="tw-home-item-main"><span class="tw-home-badge tw-home-badge-blue">书目</span> <$link><$text text={{!!book-title}}/></$link> — <<db-author-link>>（<$text text={{!!total-k}}/> · <$text text={{!!est-hours}}/>）</span>
+        <span class="tw-home-item-meta"><<db-status-select>></span>
+      </li>
+      </$list>
+      <$list filter="[tag[db-lit-work]] :filter[db.is-read-or-reading[]] +[sort[title]limit[8]]">
+      <li class="tw-home-list-item">
+        <span class="tw-home-item-main"><span class="tw-home-badge tw-home-badge-a">单篇</span> <$link><$text text={{{ [{!!note-title}!is[blank]else{!!title}] }}}/></$link> — <<db-author-link>>（<$text text={{!!word-k}}/>）</span>
+        <span class="tw-home-item-meta"><<db-status-select>></span>
+      </li>
+      </$list>
+    </ul>
+  </div>
+
+  <div class="tw-home-grid">
+    <div class="tw-home-card tw-home-card-accent-rose">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">核心典藏作家速览（Top 8）</span>
+        <span class="tw-home-item-meta">[[全部 473 位|作者数据库]]</span>
+      </div>
+      <ul class="tw-home-list">
+        <$list filter="[tag[db-lit-author]field:tier[核心典藏作家]!nsort[works-count]limit[8]]">
+        <li class="tw-home-list-item">
+          <span class="tw-home-item-main"><$link><$text text={{{ [{!!author-name}!is[blank]else{!!title}] }}}/></$link> <span class="tw-home-badge"><$text text={{!!circle}}/></span></span>
+          <span class="tw-home-item-meta"><$text text={{!!works-count}}/> 篇 · <$text text={{!!total-k}}/></span>
+        </li>
+        </$list>
+      </ul>
+    </div>
+
+    <div class="tw-home-card tw-home-card-accent-slate">
+      <div class="tw-home-card-head">
+        <span class="tw-home-card-title">中世纪史通读路线与厨房速查</span>
+        <span class="tw-home-item-meta">[[历史|60_History/_INDEX]] · [[食谱|70_Recipes/_INDEX]]</span>
+      </div>
+      <ul class="tw-home-list">
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[第一部分 中世纪早期：欧洲的诞生（500—1000）|第一部分 中世纪早期：欧洲的诞生，500—1000]]</span><span class="tw-home-item-meta">39 篇</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[第二部分 中世纪中期：改革、复兴与扩张（1000—1300）|第二部分 中世纪中期：改革、复兴与扩张，1000—1300]]</span><span class="tw-home-item-meta">45 篇</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[第三部分 中世纪晚期：危机与活力（1300—1500）|第三部分 中世纪晚期：危机与活力，约1300—1500]]</span><span class="tw-home-item-meta">25 篇</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[巴沙鱼器材分组食谱索引]]</span><span class="tw-home-item-meta">20 道</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[烤箱煎鱼食谱索引]]</span><span class="tw-home-item-meta">20 道</span></li>
+        <li class="tw-home-list-item"><span class="tw-home-item-main">[[电高压锅无水炖菜食谱]]</span><span class="tw-home-item-meta">炖菜合集</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tab 5: 治理与纠偏雷达 -->
+  <%elseif [<recTab>match[governance]] %>
+  <div class="tw-home-panel">
+    <div class="tw-home-panel-title">
+      <span>待复核 / 可升格为 A 级的 B 级热区主档（共 <$count filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]field:evidence-grade[B]]"/> 篇 · 按核验日期升序）</span>
+      <span>[[治理宪章|_VAULT_SCHEMA]]</span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]field:evidence-grade[B]sort[title]sort[valid-as-of]]">
+        <$transclude $variable="home-hot-row" showZone="yes"/>
+      </$list>
+    </ul>
+  </div>
+
+  <div class="tw-home-panel">
+    <div class="tw-home-panel-title">
+      <span>剪藏事实纠偏与高危排雷雷达（抽选 8 条 · 全库共 <$count filter="[tag[db-clippings-ledger]field:ledger-has-warnings[yes]]"/> 篇警示）</span>
+      <span>[[查看全部纠偏账本|剪藏蒸馏账本数据库]]</span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[tag[db-clippings-ledger]field:ledger-has-warnings[yes]sort[title]limit[8]]">
+      <li class="tw-home-list-item">
+        <span class="tw-home-item-main">
+          <span class="tw-home-badge tw-home-badge-warn"><$text text={{!!ledger-cluster}}/></span>
+          <$link/> — <span style="opacity:0.82;font-size:0.9em;"><$text text={{!!ledger-warnings}}/></span>
+        </span>
+      </li>
+      </$list>
+    </ul>
+    <div class="tw-home-pills">
+      <span class="tw-home-pill">[[Obsidian全库总目录]]</span>
+      <span class="tw-home-pill">[[热区总目录（Master MOC）|_MASTER_INDEX]]</span>
+      <span class="tw-home-pill">[[知识库治理宪章|_VAULT_SCHEMA]]</span>
+      <span class="tw-home-pill">[[演进变更账本|_CHANGELOG]]</span>
+      <span class="tw-home-pill">[[TrendRadar 兴趣基线|TrendRadar/兴趣基线配置]]</span>
+    </div>
+  </div>
+  <%endif%>
+  </$let>
+</div>
+
+<!-- ==================== 3. 六大原生交互数据库 ==================== -->
+<div class="tw-home-section">
+  <div class="tw-home-sec-head">
+    <span class="tw-home-sec-title">原生交互数据库（6 座）</span>
+    <span class="tw-home-sec-sub">Obsidian Bases、剪藏账本与 TrendRadar 全量数据原生驱动</span>
+  </div>
+  <div class="tw-home-grid-3">
+    <div class="tw-home-card tw-home-card-accent-teal">
+      <div class="tw-home-card-title">[[TrendRadar 热门话题数据库]]</div>
+      <div class="tw-home-card-desc"><$count filter="[tag[db-trendradar-daily]]"/> 篇报告 · <$count filter="[tag[db-trendradar-topic]]"/> 篇深度议题 · <$count filter="[tag[db-trendradar-hotlist]]"/> 日热榜</div>
+      <div class="tw-home-card-foot">时间轴 · 6 大兴趣域 · 原始热榜 · GitHub 趋势</div>
+    </div>
+    <div class="tw-home-card tw-home-card-accent-rose">
+      <div class="tw-home-card-title">[[书目与合集库]]</div>
+      <div class="tw-home-card-desc"><$count filter="[tag[db-lit-collection]]"/> 部作品集 · <$text text={{{ [tag[db-lit-collection]get[total-chars]sum[]divide[10000]fixed[1]] }}}/> 万字</div>
+      <div class="tw-home-card-foot">总览表 · 卡片墙 · 阅读看板 · 按圈层</div>
+    </div>
+    <div class="tw-home-card tw-home-card-accent-rose">
+      <div class="tw-home-card-title">[[文学作品库]]</div>
+      <div class="tw-home-card-desc"><$count filter="[tag[db-lit-work]]"/> 篇作品 · 多维条件筛选与进度追踪</div>
+      <div class="tw-home-card-foot">全库总表 · 单行本与散篇 · 看板 · 精读记录</div>
+    </div>
+    <div class="tw-home-card tw-home-card-accent-amber">
+      <div class="tw-home-card-title">[[文艺春秋数据库]]</div>
+      <div class="tw-home-card-desc"><$count filter="[tag[db-lit-sinchew]]"/> 篇《星洲日报》副刊（2019–2026）</div>
+      <div class="tw-home-card-foot">时间轴 · 专栏 · 花踪专题 · 长篇 · 新诗</div>
+    </div>
+    <div class="tw-home-card tw-home-card-accent-purple">
+      <div class="tw-home-card-title">[[作者数据库]]</div>
+      <div class="tw-home-card-desc"><$count filter="[tag[db-lit-author]]"/> 位规范作者 · 跨库与高产维度统计</div>
+      <div class="tw-home-card-foot">核心高频 · 单行本 · 文艺春秋榜 · 圈层看板</div>
+    </div>
+    <div class="tw-home-card tw-home-card-accent-blue">
+      <div class="tw-home-card-title">[[剪藏蒸馏账本数据库]]</div>
+      <div class="tw-home-card-desc"><$count filter="[tag[db-clippings-ledger]]"/> 篇剪藏 · 含 <$count filter="[tag[db-clippings-ledger]field:ledger-has-warnings[yes]]"/> 篇纠偏警示</div>
+      <div class="tw-home-card-foot">全量账本 · 按状态分组 · 纠偏排雷清单</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRENDRADAR-PORTAL-START -->
+<!-- ==================== 4. TrendRadar 热点情报专区 ==================== -->
+<div class="tw-home-section">
+  <div class="tw-home-sec-head">
+    <span class="tw-home-sec-title">TrendRadar 热门话题与全网热榜（<$count filter="[tag[db-trendradar-hotlist]]"/> 天 · <$count filter="[tag[db-trendradar-topic]]"/> 篇议题）</span>
+    <span class="tw-home-sec-sub">[[完整数据库|TrendRadar 热门话题数据库]] · [[跨日高频统计|TrendRadar/跨日高频话题统计]] · [[GitHub 趋势榜|TrendRadar/GitHub每日趋势汇总]] · [[兴趣基线|TrendRadar/兴趣基线配置]]</span>
+  </div>
+
+  <$let trView={{{ [{$:/temp/home/tr-view}!is[blank]else[daily]] }}}>
+  <div class="tw-home-tabs">
+    <$button set="$:/temp/home/tr-view" setTo="daily" class={{{ [<trView>match[daily]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>最新 7 期每日解读</$button>
+    <$list filter="[[AI 工程与大模型]] [[芯片管制与宏观财经]] [[Linux 与开源系统]] [[马来西亚本地动态]] [[硬核游戏与模拟生态]] [[GitHub 开源趋势]]" variable="domOpt">
+      <$button set="$:/temp/home/tr-view" setTo=<<domOpt>> class={{{ [<trView>match<domOpt>then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}><$text text=<<domOpt>>/>（<$count filter="[tag[db-trendradar-topic]field:tr-domain<domOpt>]"/>）</$button>
+    </$list>
+  </div>
+
+  <%if [<trView>match[daily]] %>
+  <div class="tw-home-panel">
+    <$list filter="[tag[db-trendradar-daily]!sort[title]!sort[tr-date]limit[7]]">
+    <div class="tw-home-digest-row">
+      <div class="tw-home-digest-top">
+        <span class="tw-home-badge tw-home-badge-blue"><$text text={{!!tr-date}}/></span>
+        ''<$link><$text text={{{ [{!!note-title}!is[blank]else{!!title}] }}}/></$link>''
+        <span class="tw-home-badge"><$text text={{!!tr-source}}/></span>
+        <%if [{!!tr-hotlist-ref}!is[blank]] %><span class="tw-home-item-meta"><$link to={{!!tr-hotlist-ref}}>当日热榜（<$text text={{!!tr-hotlist-count}}/>）</$link></span><%endif%>
+      </div>
+      <div class="tw-home-digest-hl"><$text text={{!!tr-highlights}}/></div>
+    </div>
+    </$list>
+  </div>
+  <%else%>
+  <div class="tw-home-panel">
+    <div class="tw-home-panel-title">
+      <span>「<$text text=<<trView>>/>」最新深度议题（按日期倒序，最多展示 10 篇）</span>
+      <span>[[查看全部|TrendRadar 热门话题数据库]]</span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[tag[db-trendradar-topic]field:tr-domain<trView>sort[tr-index]!sort[tr-date]limit[10]]">
+        <$transclude $variable="home-topic-row" showDomain="no"/>
+      </$list>
+    </ul>
+  </div>
+  <%endif%>
+  </$let>
+</div>
+<!-- TRENDRADAR-PORTAL-END -->
+
+<!-- OBSIDIAN-VAULT-PORTAL-START -->
+<!-- ==================== 5. Obsidian 全库分层浏览器 ==================== -->
+<div class="tw-home-section">
+  <div class="tw-home-sec-head">
+    <span class="tw-home-sec-title">Obsidian 全库分层导航（<$count filter="[tag[obsidian-vault]type[text/markdown]]"/> 篇 Markdown · 1,019 张外链图）</span>
+    <span class="tw-home-sec-sub">[[全库总目录|Obsidian全库总目录]] · [[热区总目录|_MASTER_INDEX]] · [[治理宪章|_VAULT_SCHEMA]] · [[变更账本|_CHANGELOG]] · [[按分区浏览|分区按标签浏览]]</span>
+  </div>
+
+  <$let hotZone={{{ [{$:/temp/home/hot-zone}!is[blank]else[10_AI_Engineering]] }}}>
+  <div class="tw-home-tabs">
+    <$button set="$:/temp/home/hot-zone" setTo="10_AI_Engineering" class={{{ [<hotZone>match[10_AI_Engineering]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>10 AI 工程（<$count filter="[field:vault-zone[10_AI_Engineering]type[text/markdown]!suffix[/_INDEX]]"/>）</$button>
+    <$button set="$:/temp/home/hot-zone" setTo="20_Linux_System" class={{{ [<hotZone>match[20_Linux_System]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>20 Linux 系统（<$count filter="[field:vault-zone[20_Linux_System]type[text/markdown]!suffix[/_INDEX]]"/>）</$button>
+    <$button set="$:/temp/home/hot-zone" setTo="30_Gaming_Lab" class={{{ [<hotZone>match[30_Gaming_Lab]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>30 游戏实证（<$count filter="[field:vault-zone[30_Gaming_Lab]type[text/markdown]!suffix[/_INDEX]]"/>）</$button>
+    <$button set="$:/temp/home/hot-zone" setTo="40_Life_Analytics" class={{{ [<hotZone>match[40_Life_Analytics]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>40 生活精算（<$count filter="[field:vault-zone[40_Life_Analytics]type[text/markdown]!suffix[/_INDEX]]"/>）</$button>
+    <$button set="$:/temp/home/hot-zone" setTo="all-hot" class={{{ [<hotZone>match[all-hot]then[tw-home-tab tw-home-tab-active]else[tw-home-tab]] }}}>全部热区（<$count filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]]"/>）</$button>
+  </div>
+
+  <div class="tw-home-panel">
+    <%if [<hotZone>match[all-hot]] %>
+    <div class="tw-home-panel-title">
+      <span>全部热区常青主档（按核验日期倒序）</span>
+      <span>[[热区总目录|_MASTER_INDEX]]</span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[tag[热区主档]type[text/markdown]!suffix[/_INDEX]!field:vault-zone[00_Index]sort[title]!sort[valid-as-of]]">
+        <$transclude $variable="home-hot-row" showZone="yes"/>
+      </$list>
+    </ul>
+    <%else%>
+    <$let idxTitle={{{ [<hotZone>addsuffix[/_INDEX]] }}}>
+    <div class="tw-home-panel-title">
+      <span><code><$text text=<<hotZone>>/></code> · <$transclude $variable="home-zone-label" z=<<hotZone>>/>（按核验日期倒序）</span>
+      <span><$link to=<<idxTitle>>>打开本分区目录</$link></span>
+    </div>
+    <ul class="tw-home-list">
+      <$list filter="[field:vault-zone<hotZone>type[text/markdown]!suffix[/_INDEX]sort[title]!sort[valid-as-of]]">
+        <$transclude $variable="home-hot-row" showZone="no"/>
+      </$list>
+    </ul>
+    </$let>
+    <%endif%>
+  </div>
+  </$let>
+
+  <div class="tw-db-scroll">
+    <table class="tw-db-table">
+      <thead>
+        <tr><th class="tw-db-nowrap">扩展与冷归档分区（50–90）</th><th class="tw-db-num">文档数</th><th>分区目录与专题直达</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tw-db-nowrap">`50_Literature_Writing`</td>
+          <td class="tw-db-num"><$count filter="[field:vault-zone[50_Literature_Writing]type[text/markdown]]"/></td>
+          <td>[[文学总索引|50_Literature_Writing/文学/_INDEX]] · [[写作笔记|50_Literature_Writing/笔记/_INDEX]] · [[作者名录|50_Literature_Writing/文学/作者/_INDEX]] · [[文艺春秋|50_Literature_Writing/文学/sinchew_文艺春秋/_INDEX]]</td>
+        </tr>
+        <tr>
+          <td class="tw-db-nowrap">`60_History`</td>
+          <td class="tw-db-num"><$count filter="[field:vault-zone[60_History]type[text/markdown]]"/></td>
+          <td>[[历史总索引|60_History/_INDEX]] · [[中世纪深度导论|欧洲中世纪史（公元约800-1453年）：转型时期与核心主题的深度历史导论 - 终极深度调研与分析报告]] · [[《欧洲中世纪史：第 10 版》目录|目录]] · [[无骨者伊瓦尔]]</td>
+        </tr>
+        <tr>
+          <td class="tw-db-nowrap">`70_Recipes`</td>
+          <td class="tw-db-num"><$count filter="[field:vault-zone[70_Recipes]type[text/markdown]]"/></td>
+          <td>[[食谱总索引|70_Recipes/_INDEX]] · [[巴沙鱼器材分组|巴沙鱼器材分组食谱索引]] · [[烤箱煎鱼|烤箱煎鱼食谱索引]] · [[电高压锅无水炖菜食谱]]</td>
+        </tr>
+        <tr>
+          <td class="tw-db-nowrap">`80_Inbox_Sources`</td>
+          <td class="tw-db-num"><$count filter="[field:vault-zone[80_Inbox_Sources]type[text/markdown]]"/></td>
+          <td>[[缓冲总索引|80_Inbox_Sources/_INDEX]] · [[剪藏目录|80_Inbox_Sources/Clippings/_INDEX]] · [[书库索引|80_Inbox_Sources/book/_INDEX]] · [[Obsidian 参考|80_Inbox_Sources/Obsidian/_INDEX]]</td>
+        </tr>
+        <tr>
+          <td class="tw-db-nowrap">`90_Cold_Archive`</td>
+          <td class="tw-db-num"><$count filter="[field:vault-zone[90_Cold_Archive]type[text/markdown]]"/></td>
+          <td>[[冷归档总索引|90_Cold_Archive/_INDEX]]（含淘汰墓碑与历史残片）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- OBSIDIAN-VAULT-PORTAL-END -->
 
 <!-- STELLARIS-KB-PORTAL-START -->
-!! 已同步知识库
-
-* ''[[《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]]''（`Corona Borealis v4.6.1`｜全 36 款官方中文 DLC｜15 分卷、66 篇原子章节、4 张高清信息流程图、72 组对称分卷双链、3,237 个官方特有名词双链词条与 9,524 组章节↔词条双向关联）
-* ''快速检索词条''：[[16 · 全库特有名词词条双链总索引]]
-
-<div class="tc-table-of-contents">
-<<toc-selective-expandable "《群星》Corona Borealis v4.6.1 全量攻略与百科知识库">>
+<!-- ==================== 6. 《群星》v4.6.1 百科专区 ==================== -->
+<div class="tw-home-section">
+  <div class="tw-home-sec-head">
+    <span class="tw-home-sec-title">《群星》Corona Borealis v4.6.1 全量攻略与百科知识库</span>
+    <span class="tw-home-sec-sub">全 36 款官方中文 DLC · 15 分卷 · <$count filter="[tag[群星章节]]"/> 原子章节 · 4 张高清流程图 · <$count filter="[tag[群星词条]]"/> 词条</span>
+  </div>
+  <div class="tw-home-panel">
+    <div class="tw-home-pills">
+      <span class="tw-home-pill">''[[知识库总览门户|《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]]''</span>
+      <span class="tw-home-pill">[[00 · 总索引与版本变更]]</span>
+      <span class="tw-home-pill">[[04 · 主流流派构筑、运营与环境评价]]</span>
+      <span class="tw-home-pill">[[13 · 新手教程、开局设置与全维度实战经验]]</span>
+      <span class="tw-home-pill">[[14 · 控制台指令作弊码与全实体ID速查手册]]</span>
+      <span class="tw-home-pill">[[15 · 配套信息流程图]]</span>
+      <span class="tw-home-pill">[[16 · 全库特有名词词条双链总索引]]</span>
+    </div>
+    <details class="tw-home-details">
+      <summary>展开完整三层知识目录树（15 分卷 + 66 原子章节）</summary>
+      <div class="tw-home-details-body tc-table-of-contents">
+        <<toc-selective-expandable "《群星》Corona Borealis v4.6.1 全量攻略与百科知识库">>
+      </div>
+    </details>
+  </div>
 </div>
 <!-- STELLARIS-KB-PORTAL-END -->
 
-<!-- OBSIDIAN-VAULT-PORTAL-START -->
----
-
-!! 原生交互数据库（Obsidian Bases → TiddlyWiki 原生视图）
-
-|!数据库入口 |!收录规模 |!支持多维视图 |
-|''[[书目与合集库]]'' |<$count filter="[tag[db-lit-collection]]"/> 部作品集 |总览表 · 书架卡片墙 · 阅读进度看板 · 按圈层分组 |
-|''[[文学作品库]]'' |<$count filter="[tag[db-lit-work]]"/> 篇作品 |全库总表 · 单行本与散篇 · 阅读进度看板 · 按圈层 · 精读记录 |
-|''[[文艺春秋数据库]]'' |<$count filter="[tag[db-lit-sinchew]]"/> 篇副刊 |时间轴 · 按专栏分组 · 花踪专题 · 按年份 · 长篇深度 · 新诗专辑 |
-|''[[作者数据库]]'' |<$count filter="[tag[db-lit-author]]"/> 位规范作者 |核心高频 · 单行本作家 · 文艺春秋高产榜 · 全表 · 卡片墙 · 圈层看板 |
-|''[[剪藏蒸馏账本数据库]]'' |<$count filter="[tag[db-clippings-ledger]]"/> 篇剪藏 |全量账本 · 按蒸馏状态分组 · 纠偏警示清单 |
-|''[[TrendRadar 热门话题数据库]]'' |<$count filter="[tag[db-trendradar-daily]]"/> 篇报告 · <$count filter="[tag[db-trendradar-topic]]"/> 篇议题 · <$count filter="[tag[db-trendradar-hotlist]]"/> 日热榜 |每日解读时间轴 · 重点事件深度库 · 6 大兴趣域分组 · 全平台原始热榜 · GitHub 趋势榜 |
-
-<!-- TRENDRADAR-PORTAL-START -->
----
-
-!! TrendRadar 热门话题与全网热榜专区（<$count filter="[tag[db-trendradar-hotlist]]"/> 天 · <$count filter="[tag[db-trendradar-daily]]"/> 篇报告 · <$count filter="[tag[db-trendradar-topic]]"/> 篇原子深度议题）
-
-* ''核心入口''：[[TrendRadar 热门话题数据库]] · [[跨日高频话题统计|TrendRadar/跨日高频话题统计]] · [[GitHub 每日趋势汇总|TrendRadar/GitHub每日趋势汇总]] · [[兴趣基线配置|TrendRadar/兴趣基线配置]]
-
-!!! 最新每日深度解读（近 7 期）
-
-<$list filter="[tag[db-trendradar-daily]!sort[tr-date]!sort[title]limit[7]]">
-* ''<$text text={{!!tr-date}}/>'' · <$link><$text text={{{ [{!!note-title}!is[blank]else{!!title}] }}}/></$link>（<$text text={{!!tr-source}}/>） — <$text text={{!!tr-highlights}}/>
-</$list>
-<!-- TRENDRADAR-PORTAL-END -->
-
----
-
-!! Obsidian 全库同步专区（<$count filter="[tag[obsidian-vault]type[text/markdown]]"/> 篇 Markdown · 全库 1,019 张静态图片外链托管，含 <$count filter="[tag[热区图片]]"/> 张热区索引图）
-
-* ''核心入口''：[[Obsidian全库总目录]] · [[热区总目录（Master MOC）|_MASTER_INDEX]] · [[治理宪章|_VAULT_SCHEMA]] · [[变更账本|_CHANGELOG]] · [[按分区筛选浏览|分区按标签浏览]]
-
-!!! 热区常青主档（<$count filter="[tag[热区主档]type[text/markdown]]"/> 篇）
-
-* ''`10_AI_Engineering`''（<$count filter="[field:vault-zone[10_AI_Engineering]type[text/markdown]]"/> 篇）· [[分区目录|10_AI_Engineering/_INDEX]]
-<$list filter="[field:vault-zone[10_AI_Engineering]type[text/markdown]!suffix[/_INDEX]sort[title]]">
-** <$link/>
-</$list>
-
-* ''`20_Linux_System`''（<$count filter="[field:vault-zone[20_Linux_System]type[text/markdown]]"/> 篇）· [[分区目录|20_Linux_System/_INDEX]]
-<$list filter="[field:vault-zone[20_Linux_System]type[text/markdown]!suffix[/_INDEX]sort[title]]">
-** <$link/>
-</$list>
-
-* ''`30_Gaming_Lab`''（<$count filter="[field:vault-zone[30_Gaming_Lab]type[text/markdown]]"/> 篇）· [[分区目录|30_Gaming_Lab/_INDEX]]
-<$list filter="[field:vault-zone[30_Gaming_Lab]type[text/markdown]!suffix[/_INDEX]sort[title]]">
-** <$link/>
-</$list>
-
-* ''`40_Life_Analytics`''（<$count filter="[field:vault-zone[40_Life_Analytics]type[text/markdown]]"/> 篇）· [[分区目录|40_Life_Analytics/_INDEX]]
-<$list filter="[field:vault-zone[40_Life_Analytics]type[text/markdown]!suffix[/_INDEX]sort[title]]">
-** <$link/>
-</$list>
-
-!!! 扩展与归档分区（`50`–`90`）
-
-|!分区 |!文档数 |!分区目录入口 |
-|`50_Literature_Writing` |<$count filter="[field:vault-zone[50_Literature_Writing]type[text/markdown]]"/> |[[文学总索引|50_Literature_Writing/文学/_INDEX]] · [[笔记索引|50_Literature_Writing/笔记/_INDEX]] · [[文艺春秋|50_Literature_Writing/文学/sinchew_文艺春秋/_INDEX]] |
-|`60_History` |<$count filter="[field:vault-zone[60_History]type[text/markdown]]"/> |[[历史索引|60_History/_INDEX]] |
-|`70_Recipes` |<$count filter="[field:vault-zone[70_Recipes]type[text/markdown]]"/> |[[食谱索引|70_Recipes/_INDEX]] |
-|`80_Inbox_Sources` |<$count filter="[field:vault-zone[80_Inbox_Sources]type[text/markdown]]"/> |[[缓冲索引|80_Inbox_Sources/_INDEX]] · [[剪藏|80_Inbox_Sources/Clippings/_INDEX]] · [[书库|80_Inbox_Sources/book/_INDEX]] · [[Obsidian参考|80_Inbox_Sources/Obsidian/_INDEX]] |
-|`90_Cold_Archive` |<$count filter="[field:vault-zone[90_Cold_Archive]type[text/markdown]]"/> |[[冷归档索引|90_Cold_Archive/_INDEX]] |
-<!-- OBSIDIAN-VAULT-PORTAL-END -->
+</div>

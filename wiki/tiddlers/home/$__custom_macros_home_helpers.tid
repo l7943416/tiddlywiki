@@ -1,0 +1,45 @@
+title: $:/custom/macros/home-helpers
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+\function home.match-q(q)
+[<currentTiddler>search:title,note-title,book-title,author,author-name,tr-highlights,tr-domain,vault-zone<q>]
+\end
+
+\function home.match-entity(q)
+[<currentTiddler>search:title,entity-en,entity-ids,entity-category,entity-summary<q>]
+\end
+
+\procedure home-grade-badge()
+<%if [{!!evidence-grade}match[A]] %>
+<span class="tw-home-badge tw-home-badge-a">A 级</span>
+<%elseif [{!!evidence-grade}match[B]] %>
+<span class="tw-home-badge tw-home-badge-b">B 级</span>
+<%endif%>
+\end
+
+\procedure home-zone-label(z)
+<%if [<z>match[10_AI_Engineering]] %>AI 工程<%elseif [<z>match[20_Linux_System]] %>Linux 系统<%elseif [<z>match[30_Gaming_Lab]] %>游戏实证<%elseif [<z>match[40_Life_Analytics]] %>生活精算<%elseif [<z>match[50_Literature_Writing]] %>文学写作<%elseif [<z>match[60_History]] %>历史专题<%elseif [<z>match[70_Recipes]] %>离线食谱<%elseif [<z>match[80_Inbox_Sources]] %>信源参考<%elseif [<z>match[90_Cold_Archive]] %>冷归档<%else%><$text text=<<z>>/><%endif%>
+\end
+
+\procedure home-kind-label(k)
+<%if [<k>match[canonical-guide]] %>总纲指南<%elseif [<k>match[comparison]] %>深度横评<%elseif [<k>match[architecture]] %>架构蓝图<%elseif [<k>match[runbook]] %>运维手册<%elseif [<k>match[empirical-study]] %>实证调研<%elseif [<k>match[guide]] %>实战指南<%elseif [<k>match[reference]] %>工程参考<%else%><$text text=<<k>>/><%endif%>
+\end
+
+\procedure home-hot-link()
+<$link><$text text={{{ [{!!title}match[Syncthing_自动启动配置参考]then[Syncthing 自动启动配置参考]] :else[{!!note-title}!is[blank]else{!!title}] }}}/></$link>
+\end
+
+\procedure home-hot-row(showZone:"no")
+<li class="tw-home-list-item">
+  <span class="tw-home-item-main"><<home-grade-badge>> <%if [<showZone>match[yes]] %><span class="tw-home-badge"><$transclude $variable="home-zone-label" z={{!!vault-zone}}/></span> <%endif%><<home-hot-link>></span>
+  <span class="tw-home-item-meta"><%if [{!!kind}!is[blank]] %><$transclude $variable="home-kind-label" k={{!!kind}}/> · <%endif%><$text text={{!!valid-as-of}}/></span>
+</li>
+\end
+
+\procedure home-topic-row(showDomain:"yes")
+<li class="tw-home-list-item">
+  <span class="tw-home-item-main"><%if [<showDomain>match[yes]] %><span class="tw-home-badge tw-home-badge-blue"><$text text={{!!tr-domain}}/></span> <%endif%><$link><$text text={{{ [{!!note-title}!is[blank]else{!!title}] }}}/></$link></span>
+  <span class="tw-home-item-meta"><$text text={{!!tr-date}}/><%if [{!!tr-daily-ref}!is[blank]] %> · <$link to={{!!tr-daily-ref}}>日报</$link><%endif%></span>
+</li>
+\end
