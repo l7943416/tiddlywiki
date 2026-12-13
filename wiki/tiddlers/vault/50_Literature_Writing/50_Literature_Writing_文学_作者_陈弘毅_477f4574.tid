@@ -1,0 +1,93 @@
+active-years: 2023–2024
+author-name: 陈弘毅
+books-count: 0
+circle: 马华文学
+columns: 新秀个人特辑、零刻度诗社作品展
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.3 小时
+first-year: 2023
+genres: 新诗、副刊创作
+last-year: 2024
+modified: 20261213034321000
+note-title: 作者档案：陈弘毅
+note-type: author
+primary-count: 9
+region: 马来西亚
+sinchew-count: 9
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 陈弘毅
+total-chars: 8957
+total-k: 9.0 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/陈弘毅.md
+vault-zone: 50_Literature_Writing
+works-count: 9
+
+# 陈弘毅
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `9` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `9` 篇），主署名正文约 `8,957` 字
+- **副刊活跃年份**：`2023–2024`
+- **专栏 / 特辑**：`新秀个人特辑` · `零刻度诗社作品展`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-08-09` | [[再见后山|陈弘毅再见后山]] | 星洲日报·文艺春秋 | `355` |
+| `2024-03-22` | [[日常|陈弘毅日常]] | 星洲日报·文艺春秋 | `239` |
+| `2024-02-16` | [[我们法庭上见|陈弘毅我们法庭上见]] | 星洲日报·文艺春秋 | `311` |
+| `2023-09-08` | [[爱与原谅与恨|陈弘毅爱与原谅与恨]] | 星洲日报·文艺春秋 | `174` |
+| `2023-07-28` | [[如果你的生命也开始走路（写给阿连）|陈弘毅如果你的生命也开始走路写给阿连]] | 星洲日报·文艺春秋 | `436` |
+| `2023-06-30` | [[臃肿|新秀个人特辑陈弘毅臃肿]] | 新秀个人特辑 | `3,670` |
+| `2023-05-26` | [[诗十首|新秀个人特辑陈弘毅诗十首]] | 新秀个人特辑 | `2,737` |
+| `2023-03-17` | [[彼时， 文字首次呼啸而过|陈弘毅彼时_文字首次呼啸而过]] | 星洲日报·文艺春秋 | `318` |
+| `2023-02-17` | [[小学|零刻度诗社作品展陈弘毅小学]] | 零刻度诗社作品展 | `717` |

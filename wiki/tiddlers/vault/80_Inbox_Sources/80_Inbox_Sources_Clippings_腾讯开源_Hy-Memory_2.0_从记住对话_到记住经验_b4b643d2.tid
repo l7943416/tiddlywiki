@@ -1,0 +1,321 @@
+created: 20261205074814000
+ledger-cluster: agent_memory
+ledger-has-warnings: no
+ledger-notes: 吸收 Trace→Fact→Experience→Evaluation→Skill 经验投毒风险链与云端 LLM 隐私边界警示
+ledger-processed: 2026-12-05
+ledger-status: compiled_new
+ledger-target: AI_Agent_外部长期记忆引擎源码剖析与横评
+modified: 20261205074814000
+note-source: https://zhuanlan.zhihu.com/p/2095297646902633614
+note-title: 腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验
+tags: obsidian-vault 温区参考 80_Inbox_Sources Clippings clippings db-clippings-ledger
+title: 腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验
+type: text/markdown
+vault-path: 80_Inbox_Sources/Clippings/腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验.md
+vault-zone: 80_Inbox_Sources
+
+[收录于 · AI日记](https://www.zhihu.com/column/c_2053139023384818366)
+
+10 人赞同了该文章
+
+[腾讯混元](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83&zhida_source=entity) 又又又开源了，这次是 [Hy-Memory 2.0](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Hy-Memory+2.0&zhida_source=entity) 。
+
+发布的东西不少，包括面向三种场景的记忆框架 Hy-Memory、专门训练的记忆模型 [Hy-Memory-30B-A3B](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Hy-Memory-30B-A3B&zhida_source=entity) ，以及跨 AI 工具共享记忆的 [MemHub](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=MemHub&zhida_source=entity) 。
+
+![[腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验/bf24038fffd997373e4b398be318d784_MD5.jpg]]
+
+看完整个项目，感觉混元开始把 Agent 的记忆从「信息存储」推进到「工作经验积累」。
+
+这背后其实涉及一个长期被低估的问题。
+
+现在的 Coding Agent 已经能够连续工作几个小时，编写代码、运行测试、修复 Bug。各种办公 Agent 也开始接管复杂的多步骤任务。
+
+但它们往往存在一个共同的缺陷：任务完成了，执行过程中获得的经验却没有很好地沉淀下来。
+
+几天后，当 Agent 再次遇到类似问题，如果历史上下文已经丢失，它很可能需要重新探索，甚至重复之前失败的尝试。
+
+这显然不是我们期望的长期自主 Agent。
+
+## 一、为什么传统 Memory 已经不够用了？
+
+过去的 Agent Memory，主要解决两个问题：
+
+第一，如何突破上下文窗口限制，让 Agent 记住长期历史。
+
+第二，如何在需要的时候，从历史信息中检索出相关内容。
+
+典型实现是将对话总结成事实，存储到向量数据库中，再通过语义检索找回来。
+
+例如：「用户喜欢使用 Python」、「用户正在开发一个 AI Agent 项目」
+
+这类记忆对于聊天助手、Personal Agent 很有帮助。
+
+但当 Agent 开始执行复杂任务，问题就变得不一样了。
+
+它需要记住的不仅是事实，还有任务目标、执行过程、决策依据、失败原因，以及最终验证过的解决方案。
+
+更麻烦的是，这些信息会不断变化。
+
+昨天选择的技术方案，今天可能被推翻；上次成功的方法，换个运行环境可能就会失效。
+
+因此，长期记忆不仅涉及如何存储信息，还涉及如何管理不断变化的状态，以及如何判断一段经验未来是否仍然有效。
+
+Hy-Memory 2.0 的设计正是围绕这些问题展开的。
+
+## 二、三种 Memory：从记住用户，到记住工作
+
+Hy-Memory 将记忆分成 Chat、Working、Coding 三种场景，分别使用不同的处理逻辑。
+
+![[腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验/ea25b169f9b0de6ae12e7b84e9a05fdf_MD5.jpg]]
+
+1\. [Chat Memory](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Chat+Memory&zhida_source=entity) ：从事实走向认知
+
+Chat Memory 延续了 Hy-Memory 1.0 的双系统认知架构。
+
+其中，System 1 负责快速处理信息，包括事实提取、冲突消解和记忆更新。
+
+System 2 则负责更高层次的认知加工，例如从长期历史中发现规律、构建 Schema（ [心智图式](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=%E5%BF%83%E6%99%BA%E5%9B%BE%E5%BC%8F&zhida_source=entity) ），以及推断用户未来可能采取的行动。
+
+例如，一个用户连续几周都在研究 AI Agent、Memory 和 [Harness](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Harness&zhida_source=entity) 。
+
+传统系统可能存储数十条研究记录。
+
+System 2 则尝试进一步归纳：用户正在探索如何构建具备持续学习能力的 Agent。
+
+这里有一个值得注意的区别。
+
+「用户研究过哪些项目」属于可追溯的事实。
+
+「用户可能有什么长期目标」则是一种推断。
+
+Hy-Memory 将这类信息组织在不同的记忆层级中，并支持带有有效期的意图记忆。这比把所有信息塞进一个用户画像更加合理，也为后续处理事实与推断之间的冲突提供了基础。
+
+2\. [Working Memory](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Working+Memory&zhida_source=entity) ：让 Agent 积累工作经验
+
+Hy-Memory 将一次任务的执行轨迹，提炼成两个层次：
+
+Fact：工作事实。
+
+记录这次执行了什么任务、采用什么方法，以及获得什么结果。每段符合要求的任务会话生成一条 Working Fact，保证执行历史可以追溯。
+
+Experience：可复用经验。
+
+进一步分析执行过程，提取未来可能再次使用的解决方案。与 Fact 不同，Experience 并非每次都必须生成，只有具有复用价值的信息才值得保存。
+
+例如，一个 Agent 负责处理几百页的复杂文档。
+
+第一次直接使用长上下文进行提取，结果遗漏了部分跨页表格。
+
+第二次调整为分层解析，先恢复文档结构，再执行信息提取，效果有所改善。
+
+最终发现，对于包含大量复杂表格的文档，提前恢复表格结构，有助于降低信息遗漏风险。
+
+Fact 记录的是这次任务如何完成；Experience 记录的是针对特定类型文档，什么方法更值得优先尝试。
+
+更重要的是，Hy-Memory 的 Experience 并不是一句简单的自然语言总结。
+
+它包含 task、search\_keys、solution、boundary\_envs 和 confidence 等字段。
+
+其中，boundary\_envs 用于描述经验的适用边界。
+
+很多经验只在特定条件下有效。忽略这些条件，Agent 就可能把过去的成功经验应用到错误的场景里。
+
+Hy-Memory 还将 Fact 和 Experience 双向关联，当旧的工作事实被新进展取代时，仍然保留可追溯的演进链。
+
+我认为，这种「事实 + 经验 + 适用边界」的设计，比单纯增加向量数据库中的记忆数量更有意义。
+
+3\. [Coding Memory](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Coding+Memory&zhida_source=entity) ：把失败的技术决策也保存下来
+
+Coding Memory 在 Working Memory 的基础上增加了版本演进链（Diff Chain）。
+
+如果只保存最终代码，Agent 可以知道现在怎么实现，却未必清楚之前为什么放弃缓存方案。
+
+Hy-Memory 的 Diff Chain 会保存真实代码修改记录，并将其与相关工作事实联系起来。
+
+这里有一个有意思的工程选择。版本演进链不依赖 LLM 重新生成代码历史，而是使用 Git Diff 或确定性的工具操作获取修改记录。
+
+LLM 负责提炼语义层面的事实与经验，确定性的工程工具负责保留精确修改，这样的分工能够减少摘要过程中的信息损失。
+
+对于长期运行的 Coding Agent，失败记录可能和成功方案同样重要。毕竟，知道什么方法不能用、为什么不能用，本身就是一种工程经验。
+
+## 三、Hy-Memory-30B-A3B模型：开始训练模型学会「如何记忆」
+
+这次发布还有一个值得深入研究的模型：专门用于记忆写入的 Hy-Memory-30B-A3B。
+
+它采用 MoE 架构，总参数约 30B，激活参数约 3B。
+
+为什么记忆需要专门训练一个模型？因为 Memory Writing 本身就不是简单的信息摘要。
+
+假设用户连续说了三句话：「下个月准备上线新版本」、「可能要延期一周」、「最终决定还是按照原计划发布」
+
+一个合格的记忆系统，需要判断哪些信息值得保存、哪些状态已经失效，以及新信息如何修改原有记忆。
+
+更复杂的是：有些信息在当下看起来并不重要，但可能在很多轮对话之后才体现价值。
+
+如果一开始就漏掉了，后续再强的检索模型也找不回来。
+
+反过来，如果把所有对话都保存下来，又会导致存储膨胀、检索噪声增加。
+
+因此，记忆写入实际上是一种需要长期权衡的决策行为。
+
+Hy-Memory-30B-A3B 的训练分成两个阶段。
+
+![[腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验/73956eff0e60e2e6263acbaa27ea7d56_MD5.jpg]]
+
+第一阶段： [On-Policy Distillation](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=On-Policy+Distillation&zhida_source=entity) ，学会操作记忆系统
+
+先通过蒸馏，让模型学习不同 Memory Harness 的记忆写入协议。
+
+例如，Mem0、 [MemOS](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=MemOS&zhida_source=entity) 和 Hy-Memory 的记忆结构、写入操作和更新流程并不相同。
+
+模型需要理解什么时候新增、修改或合并记忆，以及如何生成正确的操作格式。
+
+这里采用了 On-Policy Distillation。
+
+它的重要特点是，学生模型在自己生成的记忆状态上继续学习，而不只是模仿教师模型面对理想记忆状态时的操作。
+
+这样可以让训练更接近实际使用场景。
+
+第二阶段： [Memory RL](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Memory+RL&zhida_source=entity) ，让未来任务结果评价过去的记忆
+
+普通强化学习可能直接通过任务最终是否成功来计算 Reward。
+
+但记忆系统存在一个特别的问题：假设 Agent 进行了 20 轮交互，写入了几十条记忆。
+
+最后问题回答错误，到底是哪一轮的记忆出了问题？是某个重要事实没保存？还是旧事实没有更新？或者因为保存了太多无关信息，导致检索受到干扰？
+
+如果把最终 Reward 直接分配给所有记忆操作，很难知道应该优化什么。
+
+Hy-Memory 的解决思路是建立更细粒度的奖励归因机制。
+
+它使用局部事实检查，验证每一段交互中的关键事实有没有被正确保留。
+
+再通过跨片段问题，衡量早期写入的记忆能否帮助解决后续问题。
+
+同时引入错误信息检测和存储增长惩罚，避免模型通过「什么都记下来」获得高分。
+
+最后采用 Chunk-level GRPO，在每个记忆片段上比较不同写入策略的效果。
+
+本质上，它尝试回答一个问题：未来能够正确完成任务，究竟应该归功于之前的哪一次记忆写入？
+
+在公布的评测中，Hy-Memory-30B-A3B 在四套记忆系统上的综合平均分为 55.49，Claude Opus 5 为 54.62。
+
+相比其基础模型的 47.66，记忆专项训练带来了约 7.8 个百分点的提升。
+
+Hy-Memory 框架本身也在 [MemoryArena](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=+MemoryArena&zhida_source=entity) 工作记忆任务中取得 55.31% 的平均分，官方报告领先次优开源方案约 10.2 个百分点。
+
+值得关注的其实是从基础模型到专项训练模型的提升。记忆管理可能成为一项能够独立训练、优化和评测的模型能力。
+
+未来，一个强大的 Agent 未必需要让主模型亲自完成所有记忆操作。
+
+主模型负责推理与任务执行，专门的 Memory Model 负责记忆抽取、更新和维护，可能是一种更经济的系统架构。
+
+## 四、MemHub：记忆开始成为跨 Agent 的独立资产
+
+除了模型和框架，这次还发布了 MemHub。
+
+它希望将 Cursor、Codex、OpenCode 等 AI 工具的历史会话和任务轨迹汇集起来，在用户授权下提供跨工具记忆召回。
+
+例如，今天你在 Cursor 中完成一个项目的架构设计。明天切换到 Codex，希望它继续修改代码。
+
+理想情况下，Codex 不需要从头了解项目背景，就能够找回之前的技术决策和工作经验。
+
+这种设计背后有一个更大的变化。
+
+过去，Memory 往往是某个 Agent 自己的内部模块。随着越来越多的 Agent 进入工作流程，用户可能同时使用多个模型、多个 IDE，以及多个办公助手。
+
+如果记忆只能存在于单个产品内部，那么更换工具就意味着重新建立上下文。
+
+MemHub 提出了一种可能性：将 Memory 从具体的 Agent 中抽离，作为独立、可治理的基础能力。
+
+当然，跨应用记忆共享还涉及数据安全、访问授权、来源追溯和记忆冲突等问题。
+
+本地存储也不等于完全离线，调用外部模型进行记忆处理时，仍然需要关注数据传输边界。
+
+但这个方向很值得关注：未来用户的数据资产，可能不仅包括文档、代码和知识库，还包括长期积累的 AI 工作记忆。
+
+## 五、进一步思考：Experience 会不会成为 Skill 自进化的原材料？
+
+读完整个项目，我一直在想一个问题：
+
+Agent 已经可以通过工具完成复杂任务，也可以通过 Memory 积累经验，那么下一步能否让它把这些经验转化成真正可复用的能力？
+
+这里需要区分两个概念。
+
+Experience 是从执行历史中归纳的方法与经验。
+
+Skill 则进一步将这些方法组织成相对稳定、可调用的流程、指令和工具。
+
+例如，Coding Agent 连续处理多个项目后，发现某类依赖冲突总可以通过固定的排查步骤解决。
+
+Working Memory 可以将其沉淀为 Experience。
+
+如果这条经验在更多任务中得到验证，系统就有机会将它进一步固化为 Skill。
+
+于是，一个可能的演化链条出现了：
+
+Task Trace → Fact → Experience → Evaluation → Skill
+
+Agent 在执行任务过程中不断产生轨迹。
+
+Memory 从轨迹中提取经验。
+
+评测系统判断经验是否可靠、是否真正改善了后续任务表现。
+
+经过验证的经验，再逐渐沉淀成更加稳定的 Skill。
+
+这让我想到最近 Agent Harness 自进化方向的一些研究，包括通过执行反馈不断改进 Prompt、工具选择和工作流程的尝试。
+
+不过，Hy-Memory 本身并没有实现这条完整的自动进化链路。
+
+它主要提供了经验提取、持久化、更新和召回等基础能力。
+
+从 Experience 到可执行 Skill，中间还需要经验验证、冲突处理、版本控制与发布机制。
+
+而且，这里可能还有一个更难的问题：
+
+Agent 记住了成功经验，是否真的意味着它获得了更强的能力？
+
+答案显然不能直接画等号。
+
+一条经验可能来自偶然成功。
+
+某个解决方案可能只适用于特定环境。
+
+甚至 Agent 对失败原因的总结，本身就可能是错误的。
+
+如果错误经验不断积累，再被后续任务反复引用，Memory 反而可能造成系统性的性能下降。
+
+因此，我认为未来真正值得研究的，是如何建立一套面向经验的验证机制。
+
+每条经验不仅要记录来源、适用条件和置信度，还需要能够接受后续执行结果的检验。
+
+成功经验可以提高权重，失效经验需要修订，错误经验则应该被废弃或降级。
+
+只有建立这样的反馈闭环，Memory 才有可能真正参与 Agent 的持续改进。
+
+## 六、写在最后：Agent 的成长，可能从记住自己做过什么开始
+
+回过头看，过去一段时间 Agent 的发展，主要围绕几个方向展开：让模型具有更强的推理能力、让 Agent 能调用更多工具、让 Harness 支持更长时间、更复杂的任务执行。
+
+但对于长期自主工作的 Agent，还有一个基础问题需要解决：
+
+如果每次完成任务后，都无法有效保留经验，那么再强的执行能力，也很难转化成持续积累的工作能力。
+
+Hy-Memory 2.0 尝试让 Agent 记住自己的任务、决策、失败，以及经过提炼的解决方案。
+
+Hy-Memory-30B-A3B 则进一步探索，能否用强化学习训练模型，学会更准确、更有价值地管理这些记忆。
+
+而 MemHub 又将这些记忆从单个 Agent 中抽离出来，让不同 AI 工具有机会共享长期积累的上下文。
+
+这三个方向组合在一起很有想象空间。
+
+今天的 Agent 已经越来越擅长完成任务。未来更大的变化，可能是它开始从自己完成过的任务中积累经验，并持续改善后续工作。
+
+毕竟，一个真正成熟的工作伙伴，除了能够解决眼前的问题，还应该记得之前走过的弯路。
+
+发布于 2026-10-18 23:38・新加坡
+
+[腾讯](https://www.zhihu.com/topic/19550757)
+
+赞同 10

@@ -1,0 +1,89 @@
+active-years: 2020–2024
+author-name: 苏清强
+books-count: 0
+circle: 马华文学
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.1 小时
+first-year: 2020
+genres: 新诗、副刊创作
+last-year: 2024
+modified: 20261213034321000
+note-title: 作者档案：苏清强
+note-type: author
+primary-count: 7
+region: 马来西亚
+sinchew-count: 7
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 苏清强
+total-chars: 3144
+total-k: 3.1 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/苏清强.md
+vault-zone: 50_Literature_Writing
+works-count: 7
+
+# 苏清强
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `7` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `7` 篇），主署名正文约 `3,144` 字
+- **副刊活跃年份**：`2020–2024`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-08-23` | [[如河。流光|苏清强如河流光]] | 星洲日报·文艺春秋 | `344` |
+| `2024-02-23` | [[出去走走（外二章）|苏清强出去走走外二章]] | 星洲日报·文艺春秋 | `438` |
+| `2023-12-01` | [[静夜四首|苏清强静夜四首]] | 星洲日报·文艺春秋 | `360` |
+| `2022-07-19` | [[梦。匙。战。选|苏清强梦匙战选]] | 星洲日报·文艺春秋 | `959` |
+| `2022-05-17` | [[初会美枫|苏清强初会美枫]] | 星洲日报·文艺春秋 | `260` |
+| `2022-04-15` | [[冷静|苏清强冷静]] | 星洲日报·文艺春秋 | `348` |
+| `2020-12-08` | [[一片叶子掉落|苏清强一片叶子掉落]] | 星洲日报·文艺春秋 | `435` |

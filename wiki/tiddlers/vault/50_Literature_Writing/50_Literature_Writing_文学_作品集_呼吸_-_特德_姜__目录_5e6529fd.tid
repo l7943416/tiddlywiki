@@ -1,0 +1,86 @@
+author: 特德·姜
+author-page: 特德·姜
+book-title: 呼吸
+category: 外国经典与现当代
+circle: 外国文学
+created: 20261213034321000
+domain: literature
+est-hours: 5.3 小时
+genre: 科幻短篇小说集
+item-count: 10
+modified: 20261213034321000
+note-source: 霹雳书坊
+note-title: 《呼吸》目录（特德·姜）
+note-type: collection
+reading-status: 未读
+region: 美国
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/书目合集 文学/圈层/外国文学 db-lit-collection
+title: 50_Literature_Writing/文学/作品集/呼吸 - 特德·姜/_目录
+total-chars: 157843
+total-k: 157.8 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作品集/呼吸 - 特德·姜/_目录.md
+vault-zone: 50_Literature_Writing
+
+# 《呼吸》· 特德·姜
+
+返回：[[文学总索引|50_Literature_Writing/文学/_INDEX]] ｜ [[作者档案：特德·姜|特德·姜]] ｜ [[书目与合集库]]
+
+- **作者**：[[特德·姜]]（美国 · 外国文学）
+- **体裁分类**：科幻短篇小说集（外国经典与现当代）
+- **收录规模**：`10` 篇/章，约 `157,843` 字（不含维基参考条目）
+- **阅读进度**：`未读`
+
+## 作品简介
+
+★ 《降临》原著小说作者，美国华裔科幻奇才特德·姜新结集。★ 9个短篇，9集《黑镜》，融科幻的诗意与哲学的浪漫于一体：我所有的欲望和沉思，都是这个宇宙缓缓呼出的气流。★ 每一个“科幻必读”书单上都有特德·姜。特德·姜作品新结集，内藏《商人和炼金术师之门》《呼吸》《前路迢迢》《软件体的生命周期》《达西的新型自动机器保姆》《双面真相》《大寂静》《脐》《焦虑是自由引起的眩晕》九篇作品——
+
+## 篇目与章节目录
+
+| 序号 | 篇目 / 章节 | 体裁 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `01` | [[商人和炼金术士之门|01 商人和炼金术士之门]] | 科幻短篇小说 | `17,464` |
+| `02` | [[呼吸|02 呼吸]] | 科幻短篇小说 | `10,389` |
+| `03` | [[前路迢迢|03 前路迢迢]] | 科幻短篇小说 | `1,764` |
+| `04` | [[软件体的生命周期|04 软件体的生命周期]] | 科幻短篇小说 | `53,423` |
+| `05` | [[达西的新型自动机器保姆|05 达西的新型自动机器保姆]] | 科幻短篇小说 | `5,569` |
+| `06` | [[双面真相|06 双面真相]] | 科幻短篇小说 | `21,025` |
+| `07` | [[大寂静|07 大寂静]] | 科幻短篇小说 | `2,585` |
+| `08` | [[脐|08 脐]] | 科幻短篇小说 | `14,931` |
+| `09` | [[焦虑是自由引起的眩晕|09 焦虑是自由引起的眩晕]] | 科幻短篇小说 | `29,348` |
+| `10` | [[注释|10 注释]] | 序跋与附录 | `1,345` |
+
+## 动态阅读视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学/作品集/呼吸 - 特德·姜")'
+    - 'type == "work"'
+properties:
+  note.chapter_no:
+    displayName: "序号"
+  note.title:
+    displayName: "篇目"
+  note.genre:
+    displayName: "体裁"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "章节进度表"
+    sort:
+      - property: chapter_no
+        direction: ASC
+    order:
+      - chapter_no
+      - file.name
+      - genre
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

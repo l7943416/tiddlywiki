@@ -1,0 +1,88 @@
+active-years: 2020–2024
+author-name: 张锦忠
+books-count: 0
+circle: 马华文学
+columns: 陈瑞献特辑
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.2 小时
+first-year: 2020
+genres: 副刊创作、书评与纪念
+last-year: 2024
+modified: 20261213034321000
+note-title: 作者档案：张锦忠
+note-type: author
+primary-count: 4
+region: 马来西亚
+sinchew-count: 4
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 副刊收录作者
+title: 张锦忠
+total-chars: 6378
+total-k: 6.4 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/张锦忠.md
+vault-zone: 50_Literature_Writing
+works-count: 4
+
+# 张锦忠
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`副刊收录作者`
+- **本库收录**：共 `4` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `4` 篇），主署名正文约 `6,378` 字
+- **副刊活跃年份**：`2020–2024`
+- **专栏 / 特辑**：`陈瑞献特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-12-06` | [[诗的柏林苏标记， 离散的辩证方式|张锦忠诗的柏林苏标记_离散的辩证方式]] | 星洲日报·文艺春秋 | `1,929` |
+| `2023-03-03` | [[感伤的旅程，荒野地的呼唤——给中年诗人木焱的信|张锦忠感伤的旅程荒野地的呼唤给中年诗人木焱的信]] | 星洲日报·文艺春秋 | `1,668` |
+| `2021-12-31` | [[看七种重彩的云朵── 陈瑞献及其诗歌英译集|陈瑞献特辑张锦忠看七种重彩的云朵_陈瑞献及其诗歌英译集]] | 陈瑞献特辑 | `1,765` |
+| `2020-06-19` | [[黑鸟黑鸟穿过时光甬道唱著黑色的歌──四十年后读飘贝零诗稿有感|张锦忠黑鸟黑鸟穿过时光甬道唱著黑色的歌四十年后读飘贝零诗稿有感]] | 星洲日报·文艺春秋 | `1,016` |

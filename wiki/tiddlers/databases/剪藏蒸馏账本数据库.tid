@@ -1,0 +1,98 @@
+created: 20261213035000000
+modified: 20261213035000000
+tags: 数据库 导航
+title: 剪藏蒸馏账本数据库
+type: text/vnd.tiddlywiki
+
+<div class="tw-db-wrap">
+
+! 剪藏蒸馏状态账本数据库（`00_Index/_CLIPPINGS_LEDGER.json`）
+
+> 由 `00_Index/_CLIPPINGS_LEDGER.json` 自动同步生成 · 相关入口：[[剪藏索引|80_Inbox_Sources/Clippings/_INDEX]] · [[热区总目录|_MASTER_INDEX]]
+
+<div class="tw-db-summary">
+  <span class="tw-db-stat">纳管剪藏 <span class="tw-db-stat-val"><$count filter="[tag[db-clippings-ledger]]"/></span> 篇</span>
+  <span class="tw-db-stat">含纠偏/警示 <span class="tw-db-stat-val"><$count filter="[tag[db-clippings-ledger]field:ledger-has-warnings[yes]]"/></span> 篇</span>
+  <span class="tw-db-stat">状态类别 <span class="tw-db-stat-val"><$text text={{{ [tag[db-clippings-ledger]get[ledger-status]unique[]count[]] }}}/></span> 类</span>
+  <span class="tw-db-stat">主题聚类 <span class="tw-db-stat-val"><$text text={{{ [tag[db-clippings-ledger]get[ledger-cluster]unique[]count[]] }}}/></span> 类</span>
+</div>
+
+<$let activeTab={{{ [{$:/state/db/ledger/tab}!is[blank]else[all]] }}}>
+<div class="tw-db-tabs">
+  <$button set="$:/state/db/ledger/tab" setTo="all" class={{{ [<activeTab>match[all]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>全量账本总表</$button>
+  <$button set="$:/state/db/ledger/tab" setTo="status" class={{{ [<activeTab>match[status]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>按蒸馏状态分组</$button>
+  <$button set="$:/state/db/ledger/tab" setTo="warnings" class={{{ [<activeTab>match[warnings]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>含纠偏警示清单</$button>
+</div>
+
+<%if [<activeTab>match[all]] %>
+<$let
+  q={{$:/temp/db/ledger/q}}
+  fStatus={{$:/temp/db/ledger/status}}
+  fCluster={{$:/temp/db/ledger/cluster}}
+>
+<div class="tw-db-toolbar">
+  <span>搜索：<$edit-text tiddler="$:/temp/db/ledger/q" tag="input" placeholder="标题 / 备注" default=""/></span>
+  <span>状态：<$select tiddler="$:/temp/db/ledger/status" default=""><option value="">全部状态</option><$list filter="[tag[db-clippings-ledger]get[ledger-status]unique[]sort[]]"><option value=<<currentTiddler>>><$text text=<<currentTiddler>>/></option></$list></$select></span>
+  <span>聚类：<$select tiddler="$:/temp/db/ledger/cluster" default=""><option value="">全部聚类</option><$list filter="[tag[db-clippings-ledger]get[ledger-cluster]unique[]sort[]]"><option value=<<currentTiddler>>><$text text=<<currentTiddler>>/></option></$list></$select></span>
+</div>
+<$let baseMatch="[tag[db-clippings-ledger]] :filter[db.match-q<q>] :filter[db.match-field[ledger-status],<fStatus>] :filter[db.match-field[ledger-cluster],<fCluster>]">
+<p>当前筛选命中 ''<$count filter=<<baseMatch>>/>'' 篇：</p>
+<div class="tw-db-scroll">
+<table class="tw-db-table">
+<thead><tr><th>剪藏原文</th><th>状态</th><th>主题聚类</th><th>蒸馏去向主档</th><th>说明</th></tr></thead>
+<tbody>
+<$list filter="[subfilter<baseMatch>sort[ledger-status]]">
+<tr>
+  <td><$link/></td>
+  <td class="tw-db-nowrap"><span class="tw-db-badge"><$text text={{!!ledger-status}}/></span></td>
+  <td class="tw-db-nowrap"><$text text={{!!ledger-cluster}}/></td>
+  <td><%if [{!!ledger-target}!is[blank]] %><$link to={{!!ledger-target}}/><%else%>—<%endif%></td>
+  <td><$text text={{!!ledger-notes}}/></td>
+</tr>
+</$list>
+</tbody>
+</table>
+</div>
+</$let>
+</$let>
+
+<%elseif [<activeTab>match[status]] %>
+<$list filter="[tag[db-clippings-ledger]get[ledger-status]unique[]sort[]]" variable="grpSt">
+<div class="tw-db-group-head"><$text text=<<grpSt>>/>（<$count filter="[tag[db-clippings-ledger]field:ledger-status<grpSt>]"/> 篇）</div>
+<div class="tw-db-scroll">
+<table class="tw-db-table">
+<thead><tr><th>剪藏原文</th><th>聚类</th><th>去向主档</th><th>备注</th></tr></thead>
+<tbody>
+<$list filter="[tag[db-clippings-ledger]field:ledger-status<grpSt>sort[title]]">
+<tr>
+  <td><$link/></td>
+  <td class="tw-db-nowrap"><$text text={{!!ledger-cluster}}/></td>
+  <td><%if [{!!ledger-target}!is[blank]] %><$link to={{!!ledger-target}}/><%else%>—<%endif%></td>
+  <td><$text text={{!!ledger-notes}}/></td>
+</tr>
+</$list>
+</tbody>
+</table>
+</div>
+</$list>
+
+<%elseif [<activeTab>match[warnings]] %>
+<p>共 ''<$count filter="[tag[db-clippings-ledger]field:ledger-has-warnings[yes]]"/>'' 篇剪藏带有事实纠偏或版本过时警示：</p>
+<div class="tw-db-scroll">
+<table class="tw-db-table">
+<thead><tr><th>剪藏原文</th><th>状态</th><th>纠偏与警示内容</th></tr></thead>
+<tbody>
+<$list filter="[tag[db-clippings-ledger]field:ledger-has-warnings[yes]sort[title]]">
+<tr>
+  <td><$link/></td>
+  <td class="tw-db-nowrap"><span class="tw-db-badge"><$text text={{!!ledger-status}}/></span></td>
+  <td><$text text={{!!ledger-warnings}}/></td>
+</tr>
+</$list>
+</tbody>
+</table>
+</div>
+<%endif%>
+
+</$let>
+</div>

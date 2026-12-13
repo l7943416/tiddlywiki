@@ -1,7 +1,8 @@
 author: antigravity-client
-caption: OpenKnowledge（Inkeep）全面深度调研报告：架构、使用方式、场景工作流、配置体系与竞品对比
 created: 20261129041222000
 modified: 20261129041222000
+note-title: OpenKnowledge（Inkeep）全面深度调研报告：架构、使用方式、场景工作流、配置体系与竞品对比
+note-type: research-note
 status: superseded
 tags: obsidian-vault 冷区归档 90_Cold_Archive superseded research provisional open-knowledge inkeep mcp crdt pkm
 title: inkeep-open-knowledge-overview

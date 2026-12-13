@@ -1,0 +1,75 @@
+author: 哈尔·克莱门特
+author-page: 哈尔·克莱门特
+book-title: 宇航服防尘指南
+category: 外国经典与现当代
+circle: 外国文学
+created: 20261213034321000
+domain: literature
+est-hours: 2.3 小时
+genre: 科幻短篇小说集
+item-count: 3
+modified: 20261213034321000
+note-source: 飞库网
+note-title: 《宇航服防尘指南》目录（哈尔·克莱门特）
+note-type: collection
+reading-status: 未读
+region: 美国
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/书目合集 文学/圈层/外国文学 db-lit-collection
+title: 50_Literature_Writing/文学/作品集/宇航服防尘指南 - 哈尔·克莱门特/_目录
+total-chars: 68827
+total-k: 68.8 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作品集/宇航服防尘指南 - 哈尔·克莱门特/_目录.md
+vault-zone: 50_Literature_Writing
+
+# 《宇航服防尘指南》· 哈尔·克莱门特
+
+返回：[[文学总索引|50_Literature_Writing/文学/_INDEX]] ｜ [[作者档案：哈尔·克莱门特|哈尔·克莱门特]] ｜ [[书目与合集库]]
+
+- **作者**：[[哈尔·克莱门特]]（美国 · 外国文学）
+- **体裁分类**：科幻短篇小说集（外国经典与现当代）
+- **收录规模**：`3` 篇/章，约 `68,827` 字（不含维基参考条目）
+- **阅读进度**：`未读`
+
+## 篇目与章节目录
+
+| 序号 | 篇目 / 章节 | 体裁 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `01` | [[宇航服防尘指南|01 宇航服防尘指南]] | 科幻短篇小说 | `11,573` |
+| `02` | [[不合理假设|02 不合理假设]] | 科幻短篇小说 | `26,615` |
+| `03` | [[理所当然的错误|03 理所当然的错误]] | 科幻短篇小说 | `30,639` |
+
+## 动态阅读视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学/作品集/宇航服防尘指南 - 哈尔·克莱门特")'
+    - 'type == "work"'
+properties:
+  note.chapter_no:
+    displayName: "序号"
+  note.title:
+    displayName: "篇目"
+  note.genre:
+    displayName: "体裁"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "章节进度表"
+    sort:
+      - property: chapter_no
+        direction: ASC
+    order:
+      - chapter_no
+      - file.name
+      - genre
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

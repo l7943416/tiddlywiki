@@ -1,9 +1,9 @@
-caption: 代码现状：2026 年生产级 AI 模型评估
-created: 20261205102651000
+created: 20261213034321000
 domain: ai-engineering
 evidence-grade: B
 kind: comparison
-modified: 20261205102651000
+modified: 20261213034321000
+note-title: 代码现状：2026 年生产级 AI 模型评估
 status: active
 tags: obsidian-vault 热区主档 10_AI_Engineering
 title: 代码现状_2026年生产级AI模型评估
@@ -243,7 +243,7 @@ OpenCode（终端 TUI）与 Cline（VS Code 插件）是 DeepSeek 与 GLM 的天
 
 ## 9. 2026 训练范式、三轴 Scaling Laws 与开源生态演进增补
 
-综合 Sebastian Raschka 与 Nathan Lambert 在 Lex Fridman 播客（`2026-02`）的技术剖析（原始剪藏：`Clippings/栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。.md`）及 `2026-12-03` 一手开源权重档案核验，补充影响模型选型的四项底层演进规律：
+综合 Sebastian Raschka 与 Nathan Lambert 在 Lex Fridman 播客（`2026-02`）的技术剖析（原始剪藏：`80_Inbox_Sources/Clippings/栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。.md`）及 `2026-12-03` 一手开源权重档案核验，补充影响模型选型的四项底层演进规律：
 
 1. **三轴 Scaling Laws 与服务经济学权衡**：规模扩展已分化为**预训练（Pre-training）**、**强化学习后训练（RLVR）**与**推理时计算（Test-Time Compute）**三条正交轴。预训练并非失效，而是超大规模稠密模型的线上推理服务成本高达数十亿美元，促使工业界转向 **MoE 稀疏激活 + RLVR + 测试时算力分配** 追求更高 ROI。
 2. **三阶段训练与 RLVR 本质**：主流管线已稳定为 `Pre-training`（含 OCR / QA 重写等技术合成数据） → `Mid-training`（长上下文扩展与高质量聚焦，防止灾难性遗忘） → `Post-training`（RLVR 可验证奖励强化学习，突破传统 RLHF 奖励模型过拟合天花板）。Raschka 实测对 `Qwen 2.5 Base` 仅做 `50` 步 RLVR 即可将 `MATH-500` 从 `15%` 推升至 `50%`，证实 RLVR 本质在于**解锁与放大预训练中已习得的潜能**。

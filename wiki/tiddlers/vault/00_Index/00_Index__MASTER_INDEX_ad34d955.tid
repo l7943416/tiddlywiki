@@ -1,9 +1,9 @@
-caption: 领域知识库总目录（Master Map of Content）
-created: 20261213031450000
+created: 20261213034507000
 domain: meta-governance
 evidence-grade: A
 kind: index
-modified: 20261213031450000
+modified: 20261213034507000
+note-title: 领域知识库总目录（Master Map of Content）
 status: active
 tags: obsidian-vault 热区主档 00_Index
 title: _MASTER_INDEX
@@ -89,13 +89,9 @@ vault-zone: 00_Index
 
 | 扩展分区与索引路径 | 温度定位 | 资产规模 | 收录内容概要 |
 | :--- | :--- | :--- | :--- |
-| `_INDEX.md` | 全库总入口 | 覆盖全部 `15` 个内容分区 | Obsidian 端全库双链总导航门户（热区 + 温区 + 书库 + 冷区 + 工程目录） |
-| `80_Inbox_Sources/_INDEX.md` | 温缓冲 | `151` 篇 `.md` + `2` 份 JSON | 外部待蒸馏文章、`external-sources/_INDEX.md`（16 份官方快照）、`learnopencode_markdown/` |
-| `Clippings/_INDEX.md` | 温剪藏 | `119` 篇 `.md`（已完成 LLM Wiki 蒸馏） | 全部 119 篇原位只读存档，已建状态账本 `00_Index/_CLIPPINGS_LEDGER.json` 与分诊映射 |
-| `book/_INDEX.md` | 电子书库 | `30` 份书刊/报告 + `14` 篇书摘 | 27 份深度研究 PDF、2 本 EPUB、1 份 DOCX 及 `book/ai-agent/_index.md` |
-| `Obsidian/_INDEX.md` | 工具参考 | `7` 篇 `.md` | Obsidian 常用社区插件与 Git 版本控制指南 |
-| `历史/_INDEX.md` | 历史冷区 | `139` 篇 `.md` + `3` 份电子书 | 《欧洲中世纪史：第 10 版》全书拆章、中世纪深度导论、《无骨者伊瓦尔》及剪藏史学交叉索引 |
-| `食谱/_INDEX.md` | 食谱冷区 | `47` 篇 `.md` | 巴沙鱼食谱（20 道）、烤箱煎鱼食谱（20 道）、电高压锅无水炖菜食谱及剪藏延伸索引 |
-| `笔记/_INDEX.md` | 创作冷区 | `112` 篇 `.md` + `2` 份 PDF | `严肃写作与短篇小说技法总纲`、`自创作/`、`深耕2021/` 写作班讲义与小说接龙、`彩云作品/` |
-| `文学/_INDEX.md` | 文学冷区 | `2,347` 篇作品 + `473` 作者档案 + `4` `.base` | `22` 部中外作品集、`15` 篇散篇评论、`文学/作者/_INDEX.md` 与 `文学/sinchew_文艺春秋/_INDEX.md`（1,954 篇） |
-| `90_Cold_Archive/_INDEX.md` | 冷墓碑 | `33` 份归档文件 | `superseded/`（15 份已淘汰旧稿墓碑）与 `inbox_unsorted/`（18 份未分类残片） |
+| `_INDEX.md` | 全库总入口 | 覆盖全部 `00–90` 十大分舱 | Obsidian 端全库双链总导航门户（热区 `00–40` + 个人冷区 `50–70` + 温区参考 `80` + 冷归档 `90`） |
+| `50_Literature_Writing/_INDEX.md` | 文学与写作冷区 | `2,459` 篇作品/笔记 + `473` 作者 + `4` `.base` | `文学/`（22 部作品集、15 篇散篇、473 作家档案、1,954 篇文艺春秋）与 `笔记/`（写作总纲、自创作、深耕2021） |
+| `60_History/_INDEX.md` | 历史冷区 | `139` 篇 `.md` + `12` 份电子书 | 《欧洲中世纪史：第 10 版》全书拆章、中世纪深度导论、《无骨者伊瓦尔》、历史电子书及剪藏史学交叉索引 |
+| `70_Recipes/_INDEX.md` | 食谱冷区 | `47` 篇 `.md` + `269` 配图 | 巴沙鱼食谱（20 道）、烤箱煎鱼食谱（20 道）、电高压锅无水炖菜食谱、子规范 `AGENT.md` 与剪藏延伸索引 |
+| `80_Inbox_Sources/_INDEX.md` | 温缓冲与参考源 | `289` 篇 `.md` + `30` 书刊 + `2` JSON | 待蒸馏缓冲、`external-sources/`、`learnopencode_markdown/`、`Clippings/`（119 篇）、`book/` 与 `Obsidian/` |
+| `90_Cold_Archive/_INDEX.md` | 冷墓碑与遗留 | `74` 份归档文件 | `superseded/`（15 份淘汰墓碑）、`inbox_unsorted/`（18 份残片）、`legacy_projects/reddit/`、`legacy_mirror_logs/`、`legacy_plugins/` |

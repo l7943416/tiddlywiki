@@ -1,0 +1,92 @@
+active-years: 2023–2024
+author-name: 连宏勋
+books-count: 0
+circle: 马华文学
+columns: 新秀个人特辑、零刻度诗社作品展
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.1 小时
+first-year: 2023
+genres: 新诗、副刊创作
+last-year: 2024
+modified: 20261213034321000
+note-title: 作者档案：连宏勋
+note-type: author
+primary-count: 8
+region: 马来西亚
+sinchew-count: 8
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 连宏勋
+total-chars: 4152
+total-k: 4.2 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/连宏勋.md
+vault-zone: 50_Literature_Writing
+works-count: 8
+
+# 连宏勋
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `8` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `8` 篇），主署名正文约 `4,152` 字
+- **副刊活跃年份**：`2023–2024`
+- **专栏 / 特辑**：`新秀个人特辑` · `零刻度诗社作品展`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-07-05` | [[第111位暗恋对象死掉以前|连宏勋第111位暗恋对象死掉以前]] | 星洲日报·文艺春秋 | `463` |
+| `2024-03-15` | [[你毕业而我不在场 ——致C|连宏勋你毕业而我不在场_致C]] | 星洲日报·文艺春秋 | `505` |
+| `2024-01-12` | [[鼻之外|连宏勋鼻之外]] | 星洲日报·文艺春秋 | `188` |
+| `2023-11-24` | [[许愿|连宏勋许愿]] | 星洲日报·文艺春秋 | `524` |
+| `2023-09-19` | [[我定是要错过你的 ——致C|连宏勋我定是要错过你的_致C]] | 星洲日报·文艺春秋 | `261` |
+| `2023-06-30` | [[诗三首|新秀个人特辑连宏勋诗三首]] | 新秀个人特辑 | `1,197` |
+| `2023-04-14` | [[明天记得带历史课本|连宏勋明天记得带历史课本]] | 星洲日报·文艺春秋 | `209` |
+| `2023-02-17` | [[伊甸|零刻度诗社作品展连宏勋伊甸]] | 零刻度诗社作品展 | `805` |

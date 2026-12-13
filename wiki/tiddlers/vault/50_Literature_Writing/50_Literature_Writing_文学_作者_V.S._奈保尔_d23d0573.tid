@@ -1,0 +1,85 @@
+active-years: 单行本/散篇典藏
+author-name: V.S. 奈保尔
+books-count: 1
+circle: 外国文学
+created: 20261213034321000
+cross-badge: 单行本
+domain: literature
+est-hours: 2.5 小时
+genres: 短篇小说
+modified: 20261213034321000
+note-title: 作者档案：V.S. 奈保尔
+note-type: author
+primary-count: 17
+region: 特立尼达和多巴哥/英国
+sinchew-count: 0
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/外国文学 db-lit-author
+tier: 核心典藏作家
+title: V.S. 奈保尔
+total-chars: 74190
+total-k: 74.2 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/V.S. 奈保尔.md
+vault-zone: 50_Literature_Writing
+works-count: 17
+
+# V.S. 奈保尔
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：外国文学 · 特立尼达和多巴哥/英国（别名/原名：V.S.奈保尔、V·S·奈保尔、奈波尔、V. S. Naipaul）
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `17` 篇（单行本 `1` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `74,190` 字
+- **本地详档资料**：[[V.S. 奈保尔 - 维基百科资料]]
+
+## 作家简介
+
+维迪亚德哈尔·苏拉吉普拉萨德·奈保尔爵士（Sir V. S. Naipaul，1932–2018），印度裔英国作家，1971 年布克奖、2001 年诺贝尔文学奖得主（详见库内维基百科资料档）。本库收录其早期成名连环短篇小说集《米格尔街》（17 篇）及作家资料。
+
+## 收录单行本与作品集
+
+| 书目名称 | 体裁 | 篇/章数 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| [[《米格尔街》|50_Literature_Writing/文学/作品集/米格尔街 - V.S. 奈保尔/_目录]] | 连环短篇小说集 | `17` | `74,190` |
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

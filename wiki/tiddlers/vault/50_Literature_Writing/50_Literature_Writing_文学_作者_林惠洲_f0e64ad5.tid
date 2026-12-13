@@ -1,0 +1,103 @@
+active-years: 2019–2025
+author-name: 林惠洲
+books-count: 0
+circle: 马华文学
+columns: 专栏、特辑·国家的机会与我们的命运
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.5 小时
+first-year: 2019
+genres: 副刊创作、新诗
+last-year: 2025
+modified: 20261213034321000
+note-title: 作者档案：林惠洲
+note-type: author
+primary-count: 18
+region: 马来西亚
+sinchew-count: 19
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 林惠洲
+total-chars: 14204
+total-k: 14.2 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/林惠洲.md
+vault-zone: 50_Literature_Writing
+works-count: 19
+
+# 林惠洲
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `19` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `19` 篇），主署名正文约 `14,204` 字
+- **副刊活跃年份**：`2019–2025`
+- **专栏 / 特辑**：`专栏` · `特辑·国家的机会与我们的命运`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-12-05` | [[监考日志|林惠洲监考日志]] | 星洲日报·文艺春秋 | `643` |
+| `2025-07-18` | [[拾荒者|林惠洲拾荒者]] | 星洲日报·文艺春秋 | `299` |
+| `2025-05-13` | [[雨——悼吴素爱师|林惠洲雨悼吴素爱师]] | 星洲日报·文艺春秋 | `232` |
+| `2024-12-06` | [[那年我回到台大|林惠洲那年我回到台大]] | 星洲日报·文艺春秋 | `659` |
+| `2024-01-19` | [[小镇黄昏|林惠洲小镇黄昏]] | 星洲日报·文艺春秋 | `810` |
+| `2023-11-10` | [[秋风月影|林惠洲秋风月影]] | 星洲日报·文艺春秋 | `3,619` |
+| `2023-08-08` | [[南洋魅影|林惠洲南洋魅影]] | 星洲日报·文艺春秋 | `415` |
+| `2023-07-04` | [[废园札记|林惠洲废园札记]] | 星洲日报·文艺春秋 | `429` |
+| `2023-01-20` | [[晨运|林惠洲晨运]] | 星洲日报·文艺春秋 | `290` |
+| `2022-12-09` | [[国家的机会 & 我们的命运 I：诗作|特辑国家的机会_我们的命运_I_诗作]]（合辑/合著） | 特辑·国家的机会与我们的命运 | `1,474` |
+| `2022-09-13` | [[中元节那天早上|林惠洲中元节那天早上]] | 星洲日报·文艺春秋 | `215` |
+| `2022-08-02` | [[微雨，孔子像|林惠洲微雨孔子像]] | 星洲日报·文艺春秋 | `214` |
+| `2022-04-29` | [[夜啼|林惠洲夜啼]] | 星洲日报·文艺春秋 | `91` |
+| `2020-01-17` | [[最后|林惠洲最后]] | 星洲日报·文艺春秋 | `1,195` |
+| `2019-12-17` | [[一个独中校长流落江湖|专栏林惠洲一个独中校长流落江湖]] | 专栏 | `1,004` |
+| `2019-11-12` | [[短亭|专栏林惠洲短亭]] | 专栏 | `1,043` |
+| `2019-10-15` | [[路途|专栏林惠洲路途]] | 专栏 | `1,088` |
+| `2019-09-24` | [[遥寄|专栏林惠洲遥寄]] | 专栏 | `895` |
+| `2019-08-16` | [[黍离|专栏林惠洲黍离]] | 专栏 | `1,063` |

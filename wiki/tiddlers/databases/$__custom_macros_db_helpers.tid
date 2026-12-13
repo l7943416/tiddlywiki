@@ -1,0 +1,72 @@
+title: $:/custom/macros/db-helpers
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+\function db.match-q(q)
+[<q>is[blank]] ~[<currentTiddler>search:title,note-title,book-title,author,author-name,collection,column,region,circle,ledger-notes<q>]
+\end
+
+\function db.match-field(fname, val)
+[<val>is[blank]] ~[<currentTiddler>get<fname>match<val>]
+\end
+
+\function db.match-self(val)
+[<val>is[blank]] ~[<currentTiddler>match<val>]
+\end
+
+\function db.gteq-num(fname, n)
+[<currentTiddler>get<fname>compare:number:gteq<n>]
+\end
+
+\function db.gt-num(fname, n)
+[<currentTiddler>get<fname>compare:number:gt<n>]
+\end
+
+\function db.has-book-or-standalone()
+[<currentTiddler>get[books-count]compare:number:gt[0]] [<currentTiddler>get[standalone-count]compare:number:gt[0]]
+\end
+
+\function db.is-core-or-freq-author()
+[<currentTiddler>get[tier]match[核心典藏作家]] [<currentTiddler>get[tier]match[高频副刊作家]]
+\end
+
+\function db.is-read-or-reading()
+[<currentTiddler>get[reading-status]match[精读]] [<currentTiddler>get[reading-status]match[已读]] [<currentTiddler>get[reading-status]match[在读]]
+\end
+
+\procedure db-status-badge()
+<%if [{!!reading-status}match[精读]] %>
+<span class="tw-db-badge">⭐ 精读</span>
+<%elseif [{!!reading-status}match[已读]] %>
+<span class="tw-db-badge">✅ 已读</span>
+<%elseif [{!!reading-status}match[在读]] %>
+<span class="tw-db-badge">📖 在读</span>
+<%else%>
+<span class="tw-db-badge">📚 未读</span>
+<%endif%>
+\end
+
+\procedure db-status-select()
+<$select field="reading-status" default="未读" class="tw-db-inline-select">
+<option value="未读">📚 未读</option>
+<option value="在读">📖 在读</option>
+<option value="已读">✅ 已读</option>
+<option value="精读">⭐ 精读</option>
+</$select>
+\end
+
+\procedure db-author-link()
+<%if [{!!author-page}!is[blank]] %>
+<$link to={{!!author-page}}><$text text={{{ [{!!author}!is[blank]else{!!author-page}] }}}/></$link>
+<%else%>
+<$text text={{!!author}}/>
+<%endif%>
+\end
+
+\procedure db-collection-link()
+<%if [{!!collection-page}!is[blank]] %>
+<$link to={{!!collection-page}}><$text text={{{ [{!!collection}!is[blank]else{!!collection-page}] }}}/></$link>
+<%else%>
+<$text text={{!!collection}}/>
+<%endif%>
+\end

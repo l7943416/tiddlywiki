@@ -1,9 +1,9 @@
-caption: Claude Skills 架构与协议深度研究报告
-created: 20261203144613000
+created: 20261213034321000
 domain: ai-engineering
 evidence-grade: A
 kind: canonical-guide
-modified: 20261203144613000
+modified: 20261213034321000
+note-title: Claude Skills 架构与协议深度研究报告
 status: active
 tags: obsidian-vault 热区主档 10_AI_Engineering
 title: Claude_Skills_深度研究报告
@@ -1674,7 +1674,7 @@ Claude Skills 的生态正在以指数级速度增长。最好的学习方式不
 
 ## 附录 H：2026-12 一手规范勘误、Skill 与 MCP 边界及长期壁垒增补
 
-本附录依据 `2026-12-03` 一手官方文档（`agentskills.io/specification`、`anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills`、`github.com/anthropics/skills`）及剪藏复核（`Clippings/Agent Skill 相关资料、笔记和思考.md`、`Clippings/Skills 究竟是短期红利还是长期壁垒？.md`）完成勘误与增量合并。
+本附录依据 `2026-12-03` 一手官方文档（`agentskills.io/specification`、`anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills`、`github.com/anthropics/skills`）及剪藏复核（`80_Inbox_Sources/Clippings/Agent Skill 相关资料、笔记和思考.md`、`80_Inbox_Sources/Clippings/Skills 究竟是短期红利还是长期壁垒？.md`）完成勘误与增量合并。
 
 ### H.1 对原稿（2026-01-11）四处事实偏差的正式勘误
 

@@ -1,0 +1,83 @@
+author: 张贵兴
+author-page: 张贵兴
+book-title: 猴杯
+category: 华语与台马文学
+circle: 马华文学
+created: 20261213034321000
+domain: literature
+est-hours: 5.2 小时
+genre: 长篇小说
+item-count: 7
+modified: 20261213034321000
+note-source: 飞库网
+note-title: 《猴杯》目录（张贵兴）
+note-type: collection
+reading-status: 未读
+region: 马来西亚/台湾
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/书目合集 文学/圈层/马华文学 db-lit-collection
+title: 50_Literature_Writing/文学/作品集/猴杯 - 张贵兴/_目录
+total-chars: 155606
+total-k: 155.6 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作品集/猴杯 - 张贵兴/_目录.md
+vault-zone: 50_Literature_Writing
+
+# 《猴杯》· 张贵兴
+
+返回：[[文学总索引|50_Literature_Writing/文学/_INDEX]] ｜ [[作者档案：张贵兴|张贵兴]] ｜ [[书目与合集库]]
+
+- **作者**：[[张贵兴]]（马来西亚/台湾 · 马华文学）
+- **体裁分类**：长篇小说（华语与台马文学）
+- **收录规模**：`7` 篇/章，约 `155,606` 字（不含维基参考条目）
+- **阅读进度**：`未读`
+
+## 作品简介
+
+《猴杯》是张贵兴继《赛莲之歌》《群象》两部小说之后，“雨林三部曲”（黄锦树语）的终章，也是他的生涯代表作。他以故乡风物为背景、以魔幻现实的笔调书写家族史，在极尽曲折的四代情仇之下，《猴杯》令人惊艳的，应是他笔下浓墨重彩描绘的雨林意象，华丽文字将暴力、情欲投射在犀牛、蜥蜴、猴子、猪笼草、丝绵树……种种野兽草木之中，超越历史与现实，打造出了一个狂野暴虐的传奇舞台。
+
+## 篇目与章节目录
+
+| 序号 | 篇目 / 章节 | 体裁 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `01` | [[自序 飞行的丛林|01 自序 飞行的丛林]] | 序跋与附录 | `2,067` |
+| `02` | [[02 第一章|第一章]] | 长篇小说 | `26,153` |
+| `03` | [[第二章|03 第二章]] | 长篇小说 | `12,162` |
+| `04` | [[第三章|04 第三章]] | 长篇小说 | `23,103` |
+| `05` | [[第四章|05 第四章]] | 长篇小说 | `25,577` |
+| `06` | [[第五章|06 第五章]] | 长篇小说 | `27,242` |
+| `07` | [[第六章|07 第六章]] | 长篇小说 | `39,302` |
+
+## 动态阅读视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学/作品集/猴杯 - 张贵兴")'
+    - 'type == "work"'
+properties:
+  note.chapter_no:
+    displayName: "序号"
+  note.title:
+    displayName: "篇目"
+  note.genre:
+    displayName: "体裁"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "章节进度表"
+    sort:
+      - property: chapter_no
+        direction: ASC
+    order:
+      - chapter_no
+      - file.name
+      - genre
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

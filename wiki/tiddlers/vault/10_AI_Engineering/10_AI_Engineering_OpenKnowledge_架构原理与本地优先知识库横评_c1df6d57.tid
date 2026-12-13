@@ -1,9 +1,9 @@
-caption: OpenKnowledge（Inkeep）架构原理、工作流与本地优先知识库横评
-created: 20261208145728000
+created: 20261213034321000
 domain: ai-engineering
 evidence-grade: A
 kind: comparison
-modified: 20261208145728000
+modified: 20261213034321000
+note-title: OpenKnowledge（Inkeep）架构原理、工作流与本地优先知识库横评
 review-after: 2027-06-08
 status: active
 tags: obsidian-vault 热区主档 10_AI_Engineering
@@ -122,7 +122,7 @@ flowchart TD
 | **Logseq** | 强制块级无序列表大纲 + 双链与闪卡 | 提供 Node CLI；MCP 需第三方桥接，DB 版迁移期格式变动大 | 每日日记流、块引用、Datalog 查询突出；长文通用 Markdown 兼容弱 |
 | **思源笔记（SiYuan）** | 块级所见即所得（百万字分块加载与块缩放） | 内置免服务端 `siyuan` CLI（支持 SQL 检索与块读写） | 细粒度块引用、SQL 嵌入与全平台覆盖强；`.sy` JSON 阻碍外部代理直改 |
 | **SilverBullet** | CodeMirror 6 即时渲染 + Space Lua 可编程页 | 提供 Rust `sb` CLI 与 HTTP API；无多宿主 MCP 投射层 | 单二进制极简自托管自由度极高；无独立原生桌面壳 |
-| **Anytype** | 面向对象块级编辑（`Object`/`Type`/`Relation`/`Set`/`Collection`） | 提供 gRPC API 与 `AGENTS.md` 扩展；**无法由外部 CLI/Git 直接读写纯文本** | 免费全端零知识 E2EE 同步与跨对象全局聚合突出；**许可证非 OSI 开源**（勘误 `Clippings/离线版 Notion 来了？Anytype 万字入门解析.md` 旧称）、专有库锁定导致 AI 代理协作成本高于纯 Markdown 底座 |
+| **Anytype** | 面向对象块级编辑（`Object`/`Type`/`Relation`/`Set`/`Collection`） | 提供 gRPC API 与 `AGENTS.md` 扩展；**无法由外部 CLI/Git 直接读写纯文本** | 免费全端零知识 E2EE 同步与跨对象全局聚合突出；**许可证非 OSI 开源**（勘误 `80_Inbox_Sources/Clippings/离线版 Notion 来了？Anytype 万字入门解析.md` 旧称）、专有库锁定导致 AI 代理协作成本高于纯 Markdown 底座 |
 
 ### 3. 与存量 Obsidian 仓库无损双开最佳实践
 - **字节级共存**：`OpenKnowledge` 将自身状态完全隔离在 `.ok/` 下并忽略 `.obsidian/`，无损保留 `[[WikiLinks]]`、YAML Frontmatter、高亮、注释、Callout 与公式，因此可在同一 `obsidian-vault` 上与 `Obsidian` 及 `Syncthing` 安全双开。

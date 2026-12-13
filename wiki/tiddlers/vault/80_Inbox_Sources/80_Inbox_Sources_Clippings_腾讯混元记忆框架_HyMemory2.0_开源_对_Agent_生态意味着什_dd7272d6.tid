@@ -1,0 +1,78 @@
+created: 20261205074809000
+ledger-cluster: agent_memory
+ledger-has-warnings: yes
+ledger-notes: 吸收 PRM/ORM 双通道奖励数据筛选漏斗（478k→410k / 164,576 probes）及 30B-A3B 本地/云端尴尬定位社区批评
+ledger-processed: 2026-12-05
+ledger-status: compiled_new
+ledger-target: AI_Agent_外部长期记忆引擎源码剖析与横评
+ledger-warnings: 剔除知乎底部热搜噪声与重复拼接回答
+modified: 20261205074809000
+note-source: https://www.zhihu.com/question/2094503307029100396/answer/2094532257251848324
+note-title: 腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答
+tags: obsidian-vault 温区参考 80_Inbox_Sources Clippings clippings db-clippings-ledger
+title: 腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答
+type: text/markdown
+vault-path: 80_Inbox_Sources/Clippings/腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答.md
+vault-zone: 80_Inbox_Sources
+
+## 腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？
+
+感谢IT之家网友 未央 的线索投递！ IT之家 10 月 16 日消息，腾讯混元官方今日宣布推出智能体记忆框架 Hy Memory 2.0 版本，并开…
+
+[收录于 · AI 跨平台之家](https://www.zhihu.com/column/c_1010519741030551552)
+
+30 人赞同了该回答
+
+![[腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答/8dd135e7d1eb7e8ebd0aac233603393d_MD5.jpg]]
+
+![[腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答/c00ada1f7c5f8f8682c1f2728cc3a859_MD5.jpg]]
+
+![[腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答/6deb7e18180253d145667c45e165be87_MD5.jpg]]
+
+Diff Chain 这个还是挺有意思的，这个版本加了代码记忆引入版本演化链路，可以「 保留代码之前怎么修改、为什么回退，还有最终采用什么方案 」，这个看起来还挺实用的。 记忆模型用的专门的强化学习训练，30B 总参数、 3B 激活参数，专门学习怎么选择、更新和保留有用记忆，避免无意义的信息堆积。 对比上一代提升还是很大的，特别是有了专用模型和事件关联之后 ，至少代码场景实用很多，加上 MemHub ，等于是把跨工具记忆做成现成产品，可以直接用在 Codex、Claude Code、Cursor、OpenCode ， Harness 工具公用一套记忆： 对比 Hy-Memory 1.0 Hy-Memory 2.0 聊天记忆 分层存储、事实演化、个人偏好 加强事件关联、多条记忆合并及冲突处理 工作记忆 缺少独立的工作记忆体系 新增任务进度、决策、经验和适用条件 代码记忆 缺少专门的代码记忆体系 新增代码位置、历史决策和 Diff Chain 专用模型 依靠外部通用模型 开源 Hy-Memory-30B-A3B 开源交付 研究成果及产品方案 Python SDK、模型权重、MemHub 应用 特别是 Coding 场景，比如你让 Codex 升级一个 Android 视频播放器，连续经历了三轮修改： 第一轮：为了支持 HTTPS-HLS，修改了网络连接处理，但长时间播放会断流 第二轮：改成另一种连接策略，断流解决了，硬解码却开始花屏 第三轮：保留第二轮的网络实现，同时回退了硬解码相关修改，最终测试通过 但是一个月后换到 Claude Code 维护，新的 Agent 如果只看当前代码，就算 Codex 记忆也给不完整，它可能不知道第二轮为什么只保留了一部分，也不知道第一轮已经尝试过····· 而 Hy-Memory 2.0 没有把每次生成的代码全部交给大模型做摘要，它会先让模型提炼修改事实和经验，保留具体文件、函数、分支等坐标，然后真实 Diff 也会通过 Git 差异或者工具执行轨迹确定性地记录，这部分不需要额外的大模型调用。 然后当你询问「 之前为什么放弃第一个 HLS 方案 」的时候，系统会先通过向量检索定位相关事实，再沿着这项事实对应的 Diff Chain 找回历次修改，这样能同时提供当时的决策说明和真实代码差异。 也就是就算某个中间版本已经不在当前工作树或 HEAD 中，也有机会通过历史链恢复。 这里版本链没有直接参与全库的语义搜索，它只负责给已经命中的事实补充版本上下文。 另外就是双层记忆， 工作记忆（Working Memory）采用两层设计： 每个带有工具操作的任务会生成一条任务事实，记录做过什么、进展到哪里、最后结果如何 同时可以生成零到多条经验，只有达到价值门槛的经验才会被保留 事实和经验之间有来源关联，任务进度也能通过演化链追溯。 这个有个叫 boundary\_envs 的字段，也就是经验的适用边界，比如某个 Agent 之前解决过一个问题： Android 模拟器上视频无法正常显示，但真机测试成功。 很久前的记忆最后很可能只剩下一句“这个问题可以忽略”，然后下一次碰到完全不同的模拟器崩溃，它可能照样忽略，但是留存下来新的经验可以携带更具体的适用条件： 当确认是模拟器特有的图形环境差异，并且目标 ABI 的真机回归通过时，才参考之前的处理经验。 这种带条件的经验还是很有价值的，因为开发过程里大量经验可能只在某些版本、依赖和运行环境下才成立。 而且论文里的训练过程也很有参考价值，比如： Agentic trajectory：收集长期对话， 一个用户有三次 Session，分别包含 18、17、24 个 Turn，系统把它们按时间顺序串起来 Chunk ing & windows：把长对话切开， 每约 10 个 Turn 形成一个 Chunk，再把最多 5 个 Chunk 组成一个 Window，这里一总共有 7 个 Chunk，前 5 个构成 W1，剩下 2 个构成 W2，后面的强化学习按照 Window 进行 然后是 Two annotation passes： 上面蓝色的 PRM，检查单个 Chunk 中的事实有没有记对，比如用户说「项目支持 Android 8」，就生成「最低支持哪个 Android 版本」的召回题，还有用来检查模型是否编造信息的陷阱题，标注器可以看到当前 Chunk 原文和前两个 Chunk 提取的事实 下面紫色的 ORM，检查跨 Chunk 的信息能否组合起来，比如前面说 Android 8 播放失败，后面说尝试修复，再后面说最终解决，它会设计「最后用了什么方案、为什么放弃前一个方案」这种需要结合多段历史的问题，最后标出应该引用哪些 Chunk。 这里前一个 Window 的事实可以作为背景，但不能为当前 Window 的奖励冒领功劳。 然后就是对齐： Data verification：防止考试题本身有问题，包括验证问题是否有歧义、答案是否真的依赖对应事实，同时用标准答案、改写答案、部分答案、干扰答案和拒答进行区分能力测试，比如这里图写了 478k 到 410k 的 Probe 筛选，还有 72k 到 61k 的问题筛选 Reward artifact：输出完整的奖励数据， 最终有 12,671 个 Window、57,616 个 Chunk、164,576 道事实召回测试和 60,800 道跨 Chunk 结果题 等于是支持到了逐 Chunk 归因、跨 Chunk 结果奖励，还有训练过程中始终使用模型自己产生的记忆库，还是挺有创新的。
+
+赞同 30
+
+#### 更多回答
+
+![[腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答/e5e55de80feca1d1e51b267219fff579_MD5.jpg]]
+
+![[腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答/4958f3ae39bfd43c3098262d852b1579_MD5.jpg]]
+
+![[腾讯混元记忆框架 HyMemory2.0 开源，对 Agent 生态意味着什么？ - 恋猫 的回答/83f8686465ae74757ec9c9f3b528012d_MD5.jpg]]
+
+官方架构图：chat 的“7-layer”沿用图中文字，层级口径差异见正文；蓝色写入含模型提取，橙色链仅用于 coding。
+
+赞同 3
+
+30BA3B……
+
+咋说呢，这个体量，使用群体是谁呢？
+
+本地部署这玩意太大了，吃的资源太多。
+
+云上部署的话，这玩意难道免费？
+
+就很难评。
+
+可能确实我不是适用群体吧……
+
+赞同
+
+[福建隧道火灾致26死 534 万](https://www.zhihu.com/search?q=%E7%A6%8F%E5%BB%BA%E9%9A%A7%E9%81%93%E7%81%AB%E7%81%BE%E8%87%B426%E6%AD%BB&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa) 热
+
+[黄仁勋被问觉得猫王还活着吗 533 万](https://www.zhihu.com/search?q=%E9%BB%84%E4%BB%81%E5%8B%8B%E8%A2%AB%E9%97%AE%E8%A7%89%E5%BE%97%E7%8C%AB%E7%8E%8B%E8%BF%98%E6%B4%BB%E7%9D%80%E5%90%97&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa) 热
+
+[特斯拉FSD面向中国大陆开放 359 万](https://www.zhihu.com/search?q=%E7%89%B9%E6%96%AF%E6%8B%89FSD%E9%9D%A2%E5%90%91%E4%B8%AD%E5%9B%BD%E5%A4%A7%E9%99%86%E5%BC%80%E6%94%BE&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa) 热
+
+[巴菲特每天喝5罐可乐 348 万](https://www.zhihu.com/search?q=%E5%B7%B4%E8%8F%B2%E7%89%B9%E6%AF%8F%E5%A4%A9%E5%96%9D5%E7%BD%90%E5%8F%AF%E4%B9%90&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa)
+
+[黄仁勋离职概率再飙升 333 万](https://www.zhihu.com/search?q=%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E8%81%8C%E6%A6%82%E7%8E%87%E5%86%8D%E9%A3%99%E5%8D%87&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa) 热
+
+[小林制药毒保健品已致数百人死亡 313 万](https://www.zhihu.com/search?q=%E5%B0%8F%E6%9E%97%E5%88%B6%E8%8D%AF%E6%AF%92%E4%BF%9D%E5%81%A5%E5%93%81%E5%B7%B2%E8%87%B4%E6%95%B0%E7%99%BE%E4%BA%BA%E6%AD%BB%E4%BA%A1&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa) 热
+
+[比特币跌破5.3万美元 311 万](https://www.zhihu.com/search?q=%E6%AF%94%E7%89%B9%E5%B8%81%E8%B7%8C%E7%A0%B45.3%E4%B8%87%E7%BE%8E%E5%85%83&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa) 热
+
+[国务院批准成立中国特种化工集团 288 万](https://www.zhihu.com/search?q=%E5%9B%BD%E5%8A%A1%E9%99%A2%E6%89%B9%E5%87%86%E6%88%90%E7%AB%8B%E4%B8%AD%E5%9B%BD%E7%89%B9%E7%A7%8D%E5%8C%96%E5%B7%A5%E9%9B%86%E5%9B%A2&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa)
+
+[颜宁团队《Nature》论文遭质疑 265 万](https://www.zhihu.com/search?q=%E9%A2%9C%E5%AE%81%E5%9B%A2%E9%98%9F%E3%80%8ANature%E3%80%8B%E8%AE%BA%E6%96%87%E9%81%AD%E8%B4%A8%E7%96%91&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content&request_click_id=d9e2cca1-7b58-4792-b085-dcb0e98236fa)

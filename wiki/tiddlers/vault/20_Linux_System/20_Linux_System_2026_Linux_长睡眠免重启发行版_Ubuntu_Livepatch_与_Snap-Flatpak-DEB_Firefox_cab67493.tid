@@ -1,9 +1,9 @@
-caption: 2026 Linux 长睡眠免重启发行版、Ubuntu Livepatch 与 Snap-Flatpak-DEB（Firefox vs Brave）深度研究全案
 created: 20261205102651000
 domain: linux-system
 evidence-grade: A
 kind: reference
 modified: 20261205102651000
+note-title: 2026 Linux 长睡眠免重启发行版、Ubuntu Livepatch 与 Snap-Flatpak-DEB（Firefox vs Brave）深度研究全案
 status: active
 tags: obsidian-vault 热区主档 20_Linux_System linux distro ubuntu livepatch unattended-upgrades needrestart snap flatpak deb firefox brave chromium apparmor bubblewrap zypak security aurora bluefin
 title: 2026 Linux 长睡眠免重启发行版、Ubuntu Livepatch 与 Snap-Flatpak-DEB（Firefox vs Brave）深度研究全案

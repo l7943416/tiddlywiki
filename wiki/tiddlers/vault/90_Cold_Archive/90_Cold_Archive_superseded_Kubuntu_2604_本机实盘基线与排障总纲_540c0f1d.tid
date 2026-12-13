@@ -1,9 +1,9 @@
-caption: Kubuntu 26.04 LTS（26.04.1）本机硬件实盘基线、混合包管理与密钥环排障总纲
 created: 20261202072402000
 domain: linux-system
 evidence-grade: A
 kind: runbook
 modified: 20261202072402000
+note-title: Kubuntu 26.04 LTS（26.04.1）本机硬件实盘基线、混合包管理与密钥环排障总纲
 review-after: 2027-05-29
 status: superseded
 tags: obsidian-vault 冷区归档 90_Cold_Archive superseded

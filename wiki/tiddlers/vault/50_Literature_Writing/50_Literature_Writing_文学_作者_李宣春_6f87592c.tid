@@ -1,0 +1,88 @@
+active-years: 2023–2026
+author-name: 李宣春
+books-count: 0
+circle: 新华文学
+columns: 悼念李天葆、花踪17·马华散文奖、跨年特辑
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.2 小时
+first-year: 2023
+genres: 访谈与对谈、书评与纪念、散文
+last-year: 2026
+modified: 20261213034321000
+note-title: 作者档案：李宣春
+note-type: author
+primary-count: 2
+region: 新加坡/马来西亚
+sinchew-count: 4
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/新华文学 db-lit-author
+tier: 副刊收录作者
+title: 李宣春
+total-chars: 5310
+total-k: 5.3 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/李宣春.md
+vault-zone: 50_Literature_Writing
+works-count: 4
+
+# 李宣春
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：新华文学 · 新加坡/马来西亚
+- **作者层级**：`副刊收录作者`
+- **本库收录**：共 `4` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `4` 篇），主署名正文约 `5,310` 字
+- **副刊活跃年份**：`2023–2026`
+- **专栏 / 特辑**：`悼念李天葆` · `花踪17·马华散文奖` · `跨年特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2026-01-13` | [[距离刚好的旅伴|悼念李天葆李宣春距离刚好的旅伴]] | 悼念李天葆 | `1,702` |
+| `2024-10-29` | [[Pulang，The Road与野东西|花踪17马华散文评审奖李宣春PulangThe_Road与野东西]] | 花踪17·马华散文奖 | `3,608` |
+| `2024-01-02` | [[时空的人 时代的笔——港马青年作家沙龙摘记（下）|跨年特辑时空的人_时代的笔_港马青年作家沙龙摘记下]]（合辑/合著） | 跨年特辑 | `1,535` |
+| `2023-12-29` | [[时空的人 时代的笔——港马青年作家沙龙摘记（上）|跨年特辑时空的人_时代的笔_港马青年作家沙龙摘记上]]（合辑/合著） | 跨年特辑 | `4,644` |

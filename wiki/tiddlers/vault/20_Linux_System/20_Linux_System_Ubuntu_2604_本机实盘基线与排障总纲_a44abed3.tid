@@ -1,9 +1,9 @@
-caption: Ubuntu 26.04.1 LTS (GNOME 50) 本机硬件实盘基线、混合包管理与密钥环排障总纲
 created: 20261202072400000
 domain: linux-system
 evidence-grade: A
 kind: runbook
 modified: 20261202072400000
+note-title: Ubuntu 26.04.1 LTS (GNOME 50) 本机硬件实盘基线、混合包管理与密钥环排障总纲
 review-after: 2027-06-02
 status: active
 tags: obsidian-vault 热区主档 20_Linux_System

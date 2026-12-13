@@ -1,0 +1,95 @@
+active-years: 2019–2024
+author-name: 碧澄
+books-count: 0
+circle: 马华文学
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.2 小时
+first-year: 2019
+genres: 副刊创作、新诗
+last-year: 2024
+modified: 20261213034321000
+note-title: 作者档案：碧澄
+note-type: author
+primary-count: 13
+region: 马来西亚
+sinchew-count: 13
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 碧澄
+total-chars: 6264
+total-k: 6.3 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/碧澄.md
+vault-zone: 50_Literature_Writing
+works-count: 13
+
+# 碧澄
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `13` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `13` 篇），主署名正文约 `6,264` 字
+- **副刊活跃年份**：`2019–2024`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-08-23` | [[松鼠，抓住它|碧澄松鼠抓住它]] | 星洲日报·文艺春秋 | `1,658` |
+| `2024-06-21` | [[微悟五行诗五首|碧澄微悟五行诗五首]] | 星洲日报·文艺春秋 | `166` |
+| `2024-02-20` | [[微悟三行诗五首|碧澄微悟三行诗五首]] | 星洲日报·文艺春秋 | `146` |
+| `2023-08-18` | [[它总是无声无息|碧澄它总是无声无息]] | 星洲日报·文艺春秋 | `146` |
+| `2023-07-28` | [[夜起|碧澄夜起]] | 星洲日报·文艺春秋 | `182` |
+| `2021-09-03` | [[写诗与灵感|碧澄写诗与灵感]] | 星洲日报·文艺春秋 | `2,315` |
+| `2021-07-27` | [[挂白旗的季节|碧澄挂白旗的季节]] | 星洲日报·文艺春秋 | `195` |
+| `2021-07-23` | [[历史性的，那一针|碧澄历史性的那一针]] | 星洲日报·文艺春秋 | `392` |
+| `2021-06-11` | [[晚风|碧澄晚风]] | 星洲日报·文艺春秋 | `206` |
+| `2021-04-02` | [[静夜，英雄|碧澄静夜英雄]] | 星洲日报·文艺春秋 | `244` |
+| `2021-01-05` | [[灯笼鱼咸鱼|碧澄灯笼鱼咸鱼]] | 星洲日报·文艺春秋 | `85` |
+| `2020-01-07` | [[瓜拉古楼，遐思|碧澄瓜拉古楼遐思]] | 星洲日报·文艺春秋 | `266` |
+| `2019-12-10` | [[迷濛的瓜拉古楼之晨|碧澄迷濛的瓜拉古楼之晨]] | 星洲日报·文艺春秋 | `263` |

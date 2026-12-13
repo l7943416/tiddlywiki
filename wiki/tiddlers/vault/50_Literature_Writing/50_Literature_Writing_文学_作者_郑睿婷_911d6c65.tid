@@ -1,0 +1,96 @@
+active-years: 2025–2026
+author-name: 郑睿婷
+books-count: 0
+circle: 马华文学
+columns: 新秀个人特辑
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.3 小时
+first-year: 2025
+genres: 副刊创作、新诗、访谈与对谈
+last-year: 2026
+modified: 20261213034321000
+note-title: 作者档案：郑睿婷
+note-type: author
+primary-count: 12
+region: 马来西亚
+sinchew-count: 12
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 郑睿婷
+total-chars: 8968
+total-k: 9.0 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/郑睿婷.md
+vault-zone: 50_Literature_Writing
+works-count: 12
+
+# 郑睿婷
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `12` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `12` 篇），主署名正文约 `8,968` 字
+- **副刊活跃年份**：`2025–2026`
+- **专栏 / 特辑**：`新秀个人特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2026-01-13` | [[短诗四首|郑睿婷短诗四首]] | 星洲日报·文艺春秋 | `287` |
+| `2025-11-11` | [[割裂二则|郑睿婷割裂二则]] | 星洲日报·文艺春秋 | `1,569` |
+| `2025-08-22` | [[离家二则|郑睿婷离家二则]] | 星洲日报·文艺春秋 | `1,326` |
+| `2025-06-27` | [[诗六首|新秀个人特辑_02郑睿婷诗六首]] | 新秀个人特辑 | `821` |
+| `2025-06-27` | [[洗衣液|新秀个人特辑_04郑睿婷洗衣液]] | 新秀个人特辑 | `695` |
+| `2025-06-27` | [[永远只有一首诗|新秀个人特辑_05郑睿婷永远只有一首诗]] | 新秀个人特辑 | `510` |
+| `2025-06-27` | [[快问快答|新秀个人特辑_01郑睿婷快问快答]] | 新秀个人特辑 | `434` |
+| `2025-06-27` | [[上山|新秀个人特辑_03郑睿婷上山]] | 新秀个人特辑 | `1,166` |
+| `2025-05-23` | [[别扭|郑睿婷别扭]] | 星洲日报·文艺春秋 | `911` |
+| `2025-04-11` | [[诗作两首|郑睿婷诗作两首]] | 星洲日报·文艺春秋 | `356` |
+| `2025-02-04` | [[蛇|郑睿婷蛇]] | 星洲日报·文艺春秋 | `640` |
+| `2025-01-17` | [[小诗二首|郑睿婷小诗二首]] | 星洲日报·文艺春秋 | `253` |

@@ -1,0 +1,82 @@
+author: 弋舟
+author-page: 弋舟
+book-title: 丙申故事集
+category: 华语与台马文学
+circle: 中国大陆
+created: 20261213034321000
+domain: literature
+est-hours: 2.1 小时
+genre: 短篇小说集
+item-count: 6
+modified: 20261213034321000
+note-source: 霹雳书坊
+note-title: 《丙申故事集》目录（弋舟）
+note-type: collection
+reading-status: 未读
+region: 中国大陆
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/书目合集 文学/圈层/中国大陆 db-lit-collection
+title: 50_Literature_Writing/文学/作品集/丙申故事集 - 弋舟/_目录
+total-chars: 63627
+total-k: 63.6 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作品集/丙申故事集 - 弋舟/_目录.md
+vault-zone: 50_Literature_Writing
+
+# 《丙申故事集》· 弋舟
+
+返回：[[文学总索引|50_Literature_Writing/文学/_INDEX]] ｜ [[作者档案：弋舟|弋舟]] ｜ [[书目与合集库]]
+
+- **作者**：[[弋舟]]（中国大陆 · 中国大陆）
+- **体裁分类**：短篇小说集（华语与台马文学）
+- **收录规模**：`6` 篇/章，约 `63,627` 字（不含维基参考条目）
+- **阅读进度**：`未读`
+
+## 作品简介
+
+《丙申故事集》是新晋鲁迅文学奖得主弋舟短篇小说代表作。收录其获得鲁迅文学奖的作品《出警》等。郁另有《随园》《发声笛》《巨型鱼缸》《但求杯水》多个传奇故事。其中，《随园》讲述了80年代的文艺青年杨洁，在时过境迁之后对于往事的追索，她身患乳癌，和曾经的恋人踏上前往西部大漠的旅途，并见到垂垂老矣的初恋，由此展开的一系列心理的剧变。《出警》则讲述了“我”进入警察队伍之后看到的跌宕起伏的人生
+
+## 篇目与章节目录
+
+| 序号 | 篇目 / 章节 | 体裁 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `01` | [[随园|01 随园]] | 短篇小说 | `13,194` |
+| `02` | [[发声笛|02 发声笛]] | 短篇小说 | `8,752` |
+| `03` | [[出警|03 出警]] | 短篇小说 | `12,719` |
+| `04` | [[巨型鱼缸|04 巨型鱼缸]] | 短篇小说 | `10,139` |
+| `05` | [[但求杯水|05 但求杯水]] | 短篇小说 | `11,606` |
+| `06` | [[代后记：重逢准确的事实|06 代后记：重逢准确的事实]] | 序跋与附录 | `7,217` |
+
+## 动态阅读视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学/作品集/丙申故事集 - 弋舟")'
+    - 'type == "work"'
+properties:
+  note.chapter_no:
+    displayName: "序号"
+  note.title:
+    displayName: "篇目"
+  note.genre:
+    displayName: "体裁"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "章节进度表"
+    sort:
+      - property: chapter_no
+        direction: ASC
+    order:
+      - chapter_no
+      - file.name
+      - genre
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

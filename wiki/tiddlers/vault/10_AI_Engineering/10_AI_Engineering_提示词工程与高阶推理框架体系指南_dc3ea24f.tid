@@ -1,9 +1,9 @@
-caption: 提示词工程、高阶推理范式与 2026 上下文控制总纲
-created: 20261205102651000
+created: 20261213034321000
 domain: ai-engineering
 evidence-grade: A
 kind: canonical-guide
-modified: 20261205102651000
+modified: 20261213034321000
+note-title: 提示词工程、高阶推理范式与 2026 上下文控制总纲
 review-after: 2027-06-03
 status: active
 tags: obsidian-vault 热区主档 10_AI_Engineering
@@ -97,7 +97,7 @@ vault-zone: 10_AI_Engineering
 
 ## 五、2024 → 2026 范式纠错与过时剪藏冲突对照表
 
-本库 `Clippings/` 中大量提示词文章采集于 `2024-11`（涵盖吴恩达 2023 课程笔记、53AI 模版大全、各路公众号 CoT 教程及旧版 Console 技巧），若直接照搬至 `2026-12` 生产环境会引发报错或性能倒退。以下是必须显式纠偏的八项硬冲突：
+本库 `80_Inbox_Sources/Clippings/` 中大量提示词文章采集于 `2024-11`（涵盖吴恩达 2023 课程笔记、53AI 模版大全、各路公众号 CoT 教程及旧版 Console 技巧），若直接照搬至 `2026-12` 生产环境会引发报错或性能倒退。以下是必须显式纠偏的八项硬冲突：
 
 | 2023–2024 旧剪藏常见主张 | `2026-12` 一手实证与生产真相 | 推荐替代方案 |
 | :--- | :--- | :--- |
@@ -115,7 +115,7 @@ vault-zone: 10_AI_Engineering
 ## 六、溯源剪藏清单（原始文件只读归档）
 
 本常青主档完成以下 `18` 篇原始剪藏（另涵括 5 篇低价值营销/外贸/玄学单用途剪藏的分流裁决）的去重综合与 `2026-12` 事实纠偏：
-- 基础与官方体系：`Clippings/【LLM】吴恩达『提示工程』课程完全笔记.md`、`Clippings/OpenAI 官方推出的 AI Prompt 提示词编写公式.md`、`Clippings/Gemini 提示词使用指南_谷歌Gemini官网.md`、`Clippings/Google 的 5 步提示词框架，AI 产出好 3 倍！.md`、`Clippings/Prompt工程师压箱底绝活——Prompt的基本组成部分、格式化输出与应用构建.md`、`Clippings/人人都是AI大师 - Prompt工程.md`、`Clippings/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI.md`、`Clippings/【AI入门】掌握这个Prompt技巧，基本超过90%的人类了.md`
-- 迭代与审批流：`Clippings/[ 样例驱动的渐进式引导法：利用 AI 高效设计提示词 ，生成预期内容].md`、`Clippings/這樣做，不必再幫AI擦屁股！一句「萬用提示詞」，幫你維持高效工作流.md`、`Clippings/神级Prompt多到用不完，我用Claude将它们重构了一遍.md`
-- 推理范式：`Clippings/小学生都能看懂的 Prompt  高级技巧： Few-Shots 、 COT 、 SC、 TOT 、 Step-Back.md`、`Clippings/思维链（Chain-of-Thought, COT).md`、`Clippings/大模型思维链升级之DoT框架.md`、`Clippings/大模型思维链推理的秘密：为什么让AI一步步想清楚会更靠谱？ 如何让大模型真正读懂长文本？.md`、`Clippings/适合知识类的解答的Step-Back Prompting的测试.md`
-- 中文元提示与认知流派：`Clippings/专访Prompt之神李继刚 - 我想用20年时间，给世界留一句话。.md`、`Clippings/【Claude Prompt】概念探索器：重构概念，拓展心智.md`
+- 基础与官方体系：`80_Inbox_Sources/Clippings/【LLM】吴恩达『提示工程』课程完全笔记.md`、`80_Inbox_Sources/Clippings/OpenAI 官方推出的 AI Prompt 提示词编写公式.md`、`80_Inbox_Sources/Clippings/Gemini 提示词使用指南_谷歌Gemini官网.md`、`80_Inbox_Sources/Clippings/Google 的 5 步提示词框架，AI 产出好 3 倍！.md`、`80_Inbox_Sources/Clippings/Prompt工程师压箱底绝活——Prompt的基本组成部分、格式化输出与应用构建.md`、`80_Inbox_Sources/Clippings/人人都是AI大师 - Prompt工程.md`、`80_Inbox_Sources/Clippings/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI.md`、`80_Inbox_Sources/Clippings/【AI入门】掌握这个Prompt技巧，基本超过90%的人类了.md`
+- 迭代与审批流：`80_Inbox_Sources/Clippings/[ 样例驱动的渐进式引导法：利用 AI 高效设计提示词 ，生成预期内容].md`、`80_Inbox_Sources/Clippings/這樣做，不必再幫AI擦屁股！一句「萬用提示詞」，幫你維持高效工作流.md`、`80_Inbox_Sources/Clippings/神级Prompt多到用不完，我用Claude将它们重构了一遍.md`
+- 推理范式：`80_Inbox_Sources/Clippings/小学生都能看懂的 Prompt  高级技巧： Few-Shots 、 COT 、 SC、 TOT 、 Step-Back.md`、`80_Inbox_Sources/Clippings/思维链（Chain-of-Thought, COT).md`、`80_Inbox_Sources/Clippings/大模型思维链升级之DoT框架.md`、`80_Inbox_Sources/Clippings/大模型思维链推理的秘密：为什么让AI一步步想清楚会更靠谱？ 如何让大模型真正读懂长文本？.md`、`80_Inbox_Sources/Clippings/适合知识类的解答的Step-Back Prompting的测试.md`
+- 中文元提示与认知流派：`80_Inbox_Sources/Clippings/专访Prompt之神李继刚 - 我想用20年时间，给世界留一句话。.md`、`80_Inbox_Sources/Clippings/【Claude Prompt】概念探索器：重构概念，拓展心智.md`

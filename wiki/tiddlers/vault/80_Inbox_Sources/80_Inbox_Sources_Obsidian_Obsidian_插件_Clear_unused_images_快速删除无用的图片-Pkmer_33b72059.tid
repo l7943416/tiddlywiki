@@ -1,0 +1,124 @@
+created: 20261125002649000
+modified: 20261125002649000
+note-source: https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/
+note-title: Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer
+tags: obsidian-vault 温区参考 80_Inbox_Sources Obsidian clippings
+title: Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer
+type: text/markdown
+vault-path: 80_Inbox_Sources/Obsidian/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer.md
+vault-zone: 80_Inbox_Sources
+
+- [回到顶部](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E5%9B%9E%E5%88%B0%E9%A1%B6%E9%83%A8)
+- [概述](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E6%A6%82%E8%BF%B0)
+- [效果&特性](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E6%95%88%E6%9E%9C%E7%89%B9%E6%80%A7)
+- [设置](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E8%AE%BE%E7%BD%AE)
+- [删除图片的处理方式](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E5%88%A0%E9%99%A4%E5%9B%BE%E7%89%87%E7%9A%84%E5%A4%84%E7%90%86%E6%96%B9%E5%BC%8F)
+- [排除文件夹](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E6%8E%92%E9%99%A4%E6%96%87%E4%BB%B6%E5%A4%B9)
+- [使用方法](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
+- [支持的格式](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E6%94%AF%E6%8C%81%E7%9A%84%E6%A0%BC%E5%BC%8F)
+- [功能更按钮](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E5%8A%9F%E8%83%BD%E6%9B%B4%E6%8C%89%E9%92%AE)
+- [命令面板](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E5%91%BD%E4%BB%A4%E9%9D%A2%E6%9D%BF)
+- [删除日志](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/oz-clear-unused-images/#%E5%88%A0%E9%99%A4%E6%97%A5%E5%BF%97)
+
+obsidian社区插件
+
+Obsidian 插件：Clear unused images 快速删除无用的图片
+
+[OS](https://pkmer.cn/authors/os)
+
+于  2023-08-31 17:56  发布
+
+分享
+
+复制成功，开始分享吧
+
+---
+
+插件ID：oz-clear-unused-images oz-clear-unused-images oz clear-unused-images：Obsidian 插件：Clear unused images 快速删除无用的图片
+
+Obsidian插件用于清理未使用的图片，帮助用户节省空间。插件会扫描所有Markdown文档中的图片链接，并与Vault中的所有图片文件进行比对。未被引用的图片将被自动删除。用户可以选择删除图片的目的地，包括移动到Obsidian垃圾箱、系统垃圾箱或永久删除。还可以排除不想在扫描中删除的文件夹。使用简便，可通过插件设置中的图标或命令来运行清理操作。支持的图片格式包括jpg、jpeg、png、gif、svg、bmp。适用于需要清理未使用图片的用户，提高Vault整洁度。
+
+Obsidian插件用于清理未使用的图片，帮助用户节省空间。插件会扫描所有Markdown文档中的图片链接，并与Vault中的所有图片文件进行比对。未被引用的图片将被自动删除。用户可以选择删除图片的目的地，包括移动到Obsidian垃圾箱、系统垃圾箱或永久删除。还可以排除不想在扫描中删除的文件夹。使用简便，可通过插件设置中的图标或命令来运行清理操作。支持的图片格式包括jpg、jpeg、png、gif、svg、bmp。适用于需要清理未使用图片的用户，提高Vault整洁度。
+
+## 概述
+
+通过删除标记笔记中不再引用的图像，帮助您保持仓库整洁和占用存储控件的节省。
+
+> **插件名片**
+>
+> - 插件名称：clear unused images
+> - 插件作者：Ozan Tellioglu
+> - 插件说明：清除笔记中不再使用的图像以节省空间。
+> - 插件分类：\[’ 自动化 ’, ’ 文件管理 ’, ’ 图片 ’, ’ 附件 ’, ’ 效率 ’, ‘obsidian 插件 ‘\]
+> - 插件项目地址：[点我跳转](https://github.com/ozntel/oz-clear-unused-images-obsidian)
+> - 国内下载地址：[下载安装](https://pkmer.cn/products/plugin/pluginMarket/?oz-clear-unused-images)
+
+> **Warning**
+>
+> 对于把 OB 当作图片管理器，或者一些笔记就是图片形式存储的同学。请慎用此插件。
+
+## 效果&特性
+
+- 该插件从所有 Markdown 文档中获取所有的图像链接，并将这些图像与您的金库中可用的所有图像文件进行比较。
+- 如果检索的图像文件中的任何一个未在仓库的任何文档中引用，它们将被自动删除。
+
+## 设置
+
+### 删除图片的处理方式
+
+请确保在“清除未使用的图像设置”设置下选择已删除图片放到何处。您有 3 个选项：
+
+- 移动到 Obsidian 的 垃圾回收站（.Trash）。和其他删除的文件混在一起，如果你默认开启删除笔记也是放到 OB 自己的回收站的话。
+- 移动到操作系统的回收站。和其他操作系统的删除文件混在一起。
+- 直接删除：不经过任何回收站，直接从电脑上删除，你可能无法找回。 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/cd9bc9a2dcafa5027646f5269258058c_MD5.png]]
+
+### 排除文件夹
+
+您可以排除需要扫描期的文件夹，如果你不希望删除这些文件夹内的图片。
+
+- 当需要排除多个文件夹时，可以用“，”分隔。
+- 请确保在保险库中提供完整的路径。 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/92e5df2a46f22c0518408e4de029106d_MD5.png]]
+
+也可以排除上面提供的文件夹路径下的所有子文件夹：
+
+![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/eda79848ae9a5dc2ab7e1577611657a2_MD5.png]]
+
+## 使用方法
+
+### 支持的格式
+
+**扫描的图像格式**：jpg、jpeg、png、gif、svg、bmp
+
+### 功能更按钮
+
+1. 开启插件后
+2. 从插件设置中激活功能区（Ribbon）图标，并从左侧功能区单击图标以运行清理 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/ca4f8424a8a50e0fa2b3f0e0dab393d3_MD5.png]]
+
+### 命令面板
+
+1. 打开命令面板（使用 Ctrl/Cmd+P）运行“清除未使用的图像”。【 “Clear Unused Images”】 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/3f6846ce5c34513c2d8f7a563c1bd14a_MD5.png]]
+2. 当然你也可以给这个命令增加 快捷键。
+
+### 删除日志
+
+如果你在插件设置中打开了“删除日志”选项，你会看到一个弹出的模式，显示哪些图片从你的数据库中已经删除了。
+
+![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/b80695996596303fbc58146d618b71c1_MD5.png]]
+
+- 如果所有图像都被使用了，你将会看到以下通知：
+
+![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/f096c077aa02bf1cfeebcd1a6ab584f9_MD5.png]]
+
+> **相关推荐**
+>
+> - [attachment-management](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/attachment-management)：可以基于一些建议规则，自动化归类你笔记中的附件内容
+> - [find-unlinked-files](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/find-unlinked-files)：遍历整个仓库，搜索没有反向链接的文件。它将创建一个文件，其中包含指向这些未链接文件的链接列表
+> - [settings-search](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/settings-search)：提供搜索 Obsidian 设置和插件设置选项的能力
+> - [nl-fast-image-cleaner](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/nl-fast-image-cleaner)：快速删除笔记中图片和引用链接
+> - [obsidian-regex-pipeline](https://pkmer.cn/Pkmer-Docs/10-obsidian/obsidian%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6/obsidian-regex-pipeline)：让用户用自定义的正则表达式进行格式化文本的插件，相比 Obsidian 自带的搜索替换，Regex Pipeline 利用正则表达式这个强大的文本处理技术可以执行更复杂的文本操作
+
+> **讨论**
+>
+> 若阁下有独到的见解或新颖的想法，诚邀您在文章下方留言，与大家共同探讨。
+
+<svg width="650" height="390"><g transform="translate(130,78) scale(0.65)"><g class="links"><line stroke-width="1" x1="134.42431193681432" y1="219.84522088170118" x2="283.379423044053" y2="161.4341072792283"></line><line stroke-width="1" x1="384.7680146095221" y1="418.55851083798984" x2="283.379423044053" y2="161.4341072792283"></line><line stroke-width="1" x1="432.60179496028474" y1="101.9741734241389" x2="283.379423044053" y2="161.4341072792283"></line><line stroke-width="1" x1="406.9635992223907" y1="261.22576076193803" x2="283.379423044053" y2="161.4341072792283"></line><line stroke-width="1" x1="307.84570667135586" y1="3.118948367701056" x2="283.379423044053" y2="161.4341072792283"></line><line stroke-width="1" x1="158.39310823278421" y1="61.90125810598555" x2="283.379423044053" y2="161.4341072792283"></line><line stroke-width="1" x1="258.305398825788" y1="319.45718561679877" x2="283.379423044053" y2="161.4341072792283"></line><line stroke-width="1" x1="283.379423044053" y1="161.4341072792283" x2="432.60179496028474" y2="101.9741734241389"></line><line stroke-width="1" x1="283.379423044053" y1="161.4341072792283" x2="406.9635992223907" y2="261.22576076193803"></line><line stroke-width="1" x1="283.379423044053" y1="161.4341072792283" x2="555.2237886605042" y2="204.35641002050235"></line><line stroke-width="1" x1="283.379423044053" y1="161.4341072792283" x2="307.84570667135586" y2="3.118948367701056"></line><line stroke-width="1" x1="283.379423044053" y1="161.4341072792283" x2="158.39310823278421" y2="61.90125810598555"></line><line stroke-width="1" x1="555.2237886605042" y1="204.35641002050235" x2="283.379423044053" y2="161.4341072792283"></line></g><g class="nodes"><circle r="8" cx="134.42431193681432" cy="219.84522088170118"></circle><circle r="8" cx="384.7680146095221" cy="418.55851083798984"></circle><circle r="8" cx="432.60179496028474" cy="101.9741734241389"></circle><circle r="8" cx="406.9635992223907" cy="261.22576076193803"></circle><circle r="8" cx="307.84570667135586" cy="3.118948367701056"></circle><circle r="8" cx="158.39310823278421" cy="61.90125810598555"></circle><circle r="8" cx="258.305398825788" cy="319.45718561679877"></circle><circle r="12.36931687685298" cx="283.379423044053" cy="161.4341072792283"></circle><circle r="8" cx="555.2237886605042" cy="204.35641002050235"></circle></g><g class="text"><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="134.42431193681432" y="187.84522088170118">关于附件的思考</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="384.7680146095221" y="386.55851083798984">Obsidian基础操作问题</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="432.60179496028474" y="69.9741734241389">attachment-management</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="406.9635992223907" y="229.22576076193803">find-unlinked-files</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="307.84570667135586" y="-28.881051632298945">nl-fast-image-cleaner</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="158.39310823278421" y="29.901258105985548">obsidian-regex-pipeline</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="258.305398825788" y="287.45718561679877">Obsidian社区插件</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="283.379423044053" y="133.8034241560813">oz-clear-unused-images</text><text font-size="16px" text-anchor="middle" alignment-baseline="central" x="555.2237886605042" y="172.35641002050235">settings-search</text></g></g></svg>

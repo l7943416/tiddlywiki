@@ -1,0 +1,89 @@
+active-years: 2022–2024
+author-name: 黄荟如
+books-count: 0
+circle: 马华文学
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.5 小时
+first-year: 2022
+genres: 副刊创作
+last-year: 2024
+modified: 20261213034321000
+note-title: 作者档案：黄荟如
+note-type: author
+primary-count: 7
+region: 马来西亚
+sinchew-count: 7
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 黄荟如
+total-chars: 15728
+total-k: 15.7 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/黄荟如.md
+vault-zone: 50_Literature_Writing
+works-count: 7
+
+# 黄荟如
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `7` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `7` 篇），主署名正文约 `15,728` 字
+- **副刊活跃年份**：`2022–2024`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-05-24` | [[臭港翻身|黄荟如臭港翻身]] | 星洲日报·文艺春秋 | `1,869` |
+| `2024-04-12` | [[寻大水淹没的路|黄荟如寻大水淹没的路]] | 星洲日报·文艺春秋 | `2,197` |
+| `2023-05-23` | [[山神的诅咒（下）|黄荟如山神的诅咒下]] | 星洲日报·文艺春秋 | `2,725` |
+| `2023-05-19` | [[山神的诅咒（上）|黄荟如山神的诅咒上]] | 星洲日报·文艺春秋 | `3,444` |
+| `2022-12-16` | [[流沙静逝|黄荟如流沙静逝]] | 星洲日报·文艺春秋 | `2,937` |
+| `2022-09-30` | [[过敏|黄荟如过敏]] | 星洲日报·文艺春秋 | `1,220` |
+| `2022-08-16` | [[老妖|黄荟如老妖]] | 星洲日报·文艺春秋 | `1,336` |

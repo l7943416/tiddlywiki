@@ -1,0 +1,86 @@
+active-years: 单行本/散篇典藏
+author-name: 袁哲生
+books-count: 2
+circle: 台湾文学
+created: 20261213034321000
+cross-badge: 单行本
+domain: literature
+est-hours: 7.1 小时
+genres: 短篇小说、中篇小说、序跋与附录
+modified: 20261213034321000
+note-title: 作者档案：袁哲生
+note-type: author
+primary-count: 65
+region: 中国台湾
+sinchew-count: 0
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/台湾文学 db-lit-author
+tier: 核心典藏作家
+title: 袁哲生
+total-chars: 213750
+total-k: 213.8 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/袁哲生.md
+vault-zone: 50_Literature_Writing
+works-count: 65
+
+# 袁哲生
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：台湾文学 · 中国台湾
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `65` 篇（单行本 `2` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `213,750` 字
+- **本地详档资料**：[[袁哲生生平写作年表|09 罗汉池 · 袁哲生生平写作年表]]
+
+## 作家简介
+
+袁哲生（1966–2004），台湾重要小说家，曾获时报文学奖、联合报文学奖、吴浊流文学奖等，以精微留白与时间感著称。本库收录其《送行》纪念文集（56 篇）及中短篇集《猴子·罗汉池》（9 篇，内含生平写作年表）。
+
+## 收录单行本与作品集
+
+| 书目名称 | 体裁 | 篇/章数 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| [[《送行》|50_Literature_Writing/文学/作品集/送行 - 袁哲生/_目录]] | 纪念文集（小说/随笔） | `56` | `152,351` |
+| [[《猴子·罗汉池》|50_Literature_Writing/文学/作品集/猴子·罗汉池 - 袁哲生/_目录]] | 中短篇小说集 | `9` | `61,399` |
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

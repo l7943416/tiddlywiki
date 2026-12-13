@@ -1,9 +1,9 @@
-caption: Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）
 created: 20261202072544000
 domain: linux-system
 evidence-grade: A
 kind: reference
 modified: 20261202072544000
+note-title: Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）
 status: active
 tags: obsidian-vault 热区主档 20_Linux_System linux archlinux endeavouros cachyos btrfs snapper timeshift limine grub dracut mkinitcpio
 title: Arch Linux Btrfs 快照与引导架构深度调研（Snapper vs Timeshift、Limine vs GRUB、Dracut vs mkinitcpio）

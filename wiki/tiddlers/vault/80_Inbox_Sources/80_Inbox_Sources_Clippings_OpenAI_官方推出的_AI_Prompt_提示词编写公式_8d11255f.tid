@@ -1,0 +1,116 @@
+created: 20261125002626000
+ledger-cluster: prompt_reasoning
+ledger-has-warnings: yes
+ledger-notes: 提炼 OpenAI 六大核心策略（指令、参考文本、拆解、思考、工具、评测）
+ledger-processed: 2026-12-03
+ledger-status: compiled_new
+ledger-target: 提示词工程与高阶推理框架体系指南
+ledger-warnings: 2026-12 对齐 OpenAI Reasoning best practices（原生推理模型忌手写 CoT）
+modified: 20261125002626000
+note-source: https://mp.weixin.qq.com/s?src=11&timestamp=1732201124&ver=5642&signature=gGdmZtqlBJ57m7e6CgADO1JtOH6E5PytD9T3W4oguoQBk*WzSZ3xXfHWemPzaunGUd6qFOtBIS4MrYqQM9WlypUgoW57ERWPKDt07DaAHMRs1AgWzSPzSaKCZRzBbq*N&new=1
+note-title: OpenAI 官方推出的 AI Prompt 提示词编写公式
+tags: obsidian-vault 温区参考 80_Inbox_Sources Clippings clippings db-clippings-ledger
+title: OpenAI 官方推出的 AI Prompt 提示词编写公式
+type: text/markdown
+vault-path: 80_Inbox_Sources/Clippings/OpenAI 官方推出的 AI Prompt 提示词编写公式.md
+vault-zone: 80_Inbox_Sources
+
+自 OpenAI 的 ChatGPT 横空出世至今，各种 AI 大模型百花齐放、百家争鸣。按照用途可以分为两类：
+
+- **对话类** ：即通过文字、语音、图片或者视频输入来给模型下达指令，然后模型按照指令以文字的形式将回答输出给用户；
+- **生成类** ：目前 AI 界已经实现语音、图片和视频的生成式 AI，输入方式不变，输出方式以这些类型为主体。
+
+AI 的诞生为人们的工作生活都提供了极大的便利。在工作中，即使不会编程，也可以通过 AI 来生成一些可以提高工作效率的脚本，比如：
+
+- 整理 Excel 数据
+- 进行数据分析
+- 根据预设条件进行简历筛选
+- ……
+
+但是大多数情况下，人们发现 AI 返回的结果并没有达到预期，甚至会 **出现严重的幻觉（也就是瞎编乱造）** 。这种问题通常是**因为**人们在给大模型发送提示词时， **输入的内容往往会过于泛化或者没有问到点子上** ，举两个例子：
+
+- **本来想结合实际业务写一个可维护性好、可读性强的自定义 Hook** ，但是因为还没有使用过自定义 Hook，所以直接提问「自定义 React Hook 怎么写？」，从而只得到一个入门级别的 demo
+- 有两个抽屉，其中一个侧滑框 A 要展示在侧滑框 B 的上面，但是现在 A 设置了 `z-index:9999` 却没有效果， **本来想问为什么及如何解决** ，但是最终千言万语汇成了一句「CSS 中如何将一个弹窗设置在顶层？」
+
+那对于这两个被“精简”了的问题来说，Gemini 是这样回答的：
+
+---
+
+### 反面示范
+
+\![[_resources/OpenAI 官方推出的 AI Prompt 提示词编写公式/a7e62bfaaefa3b0630d36611e436ed78_MD5.webp]]
+
+可以看到 Gemini 给我们讲解了自定义 Hook 的基础用法，但是 **实际上我们这里可能是想再问得具体一点** ，比如：「自定义 React Hook 怎么写？以及如何做到让该 Hook 的可维护性好、可读性强并且返回的值符合当前的业务场景？」
+
+> 为什么会写这个问题，是因为一些新手在看完文档或者相关入门资料以后，第一反应是按照这些资料中写的 demo 原模原样写的抄一遍，这就导致写得业务大概率和实际场景不符，demo 中返回了一个函数，他也跟着返回一个函数，但实际上直接返回值更合理。
+
+\![[_resources/OpenAI 官方推出的 AI Prompt 提示词编写公式/d057b8f207f261a4abbb802679bfab69_MD5.webp]]
+
+看看，是不是比之前好很多了，这就是提问的智慧！
+
+### OpenAI 官方提供的 Prompt 编写文档
+
+为了能让我们写出有效的、能让大模型理解的提示词， **OpenAI 官方也推出了「提示词工程」说明书** ，也算是为使用 ChatGPT 出了一个提示词标准。
+
+访问地址：<https://platform.openai.com/docs/guides/prompt-engineering>
+
+\![[_resources/OpenAI 官方推出的 AI Prompt 提示词编写公式/264ebf152f0b55f4bf17cab55efba5c5_MD5.webp]]
+
+可以看到官方为我们提供了6个标准：
+
+1. Write clear instructions **写下清晰的提示**
+
+- 问题要携带关键信息
+- 要定义好背景角色
+- 对于问题的不同部分，可以使用分隔符进行区分
+- 有条理、有次序的指定完成任务所需要的步骤
+- 提供例子，让大模型有参考对象
+- 指定回答的长度，也就是字数
+
+1. Provide reference text **提供参考文字**
+
+- 让模型使用指定的文本进行回答。说简单点，就是类似于让 Kimi Chat 帮你读一本书，你喂它一本书，它将书中的内容给你概括起来
+- 让模型在回答时可以引用问题中的内容。
+
+1. Split complex tasks into simpler subtasks **将复杂的任务拆分为更简单的子任务**
+
+- 使用意图分类来识别与用户查询最相关的指令
+- 对于需要很长对话的内容，总结或者过滤以前的对话（更合理的方式看下一条）
+- 分段总结长文档并递归构建完整摘要（个人理解也适用于上一条）
+
+1. Give the model time to "think" **给模型时间“思考”**
+
+- 在做一些判断性问题时，可以让模型先在给出结论之前制定自己的解决方案
+- 有一些引导性场景下，模型回答问题时的推导过程可能不适合与用户分享。这个时候可以使用内心独白或者一系列查询的方式来隐藏模型的推理过程
+- 在询问模型时检查是否有遗漏什么内容。也就是说，对于一些长文本的内容，大多数情况下需要我们多次提问才可以得到最准确最完整的答案
+
+1. Use external tools **使用外部工具**
+
+- 使用基于嵌入的搜索实现高效的知识检索
+- 使用代码执行来执行更准确的计算或调用外部API
+- 授予模型访问特定功能的权限
+
+ 1. Test changes systematically **系统地测试及变更优化**
+
+- 官方这里提供了一个：参考黄金标准答案评估模型输出
+
+我们可以根据文档中提出的这6个原则写一个自动生成 prompt 的 AI 应用，这样也可以轻松搞定提示词了。
+
+### 写在最后
+
+提示词的编写套路其实大同小异，**掌握好主要的几个关键点**就可以写得大差不差。而 **最便捷的方式就是花点时间用这些方法去定制化一个自动生成 prompt 的 AI 应用** ，之后的工作就是润润提示词就可以了。
+
+附思维导图：  
+\![[_resources/OpenAI 官方推出的 AI Prompt 提示词编写公式/71ca993788c639e618375399510eb749_MD5.webp]]
+
+写作不易，如果小伙伴们都看到了这里，请点个`赞`和`在看`，分享给更多的朋友；为确保您能收到每一篇文章，`点个关注`并在主页右上角设置星标。  
+
+往期推荐：
+
+- ⭐️⭐️⭐️[在这里免费使用 Stable Diffusion-XL 文生图 和 Llama3-70b 等 AI 产品](http://mp.weixin.qq.com/s?__biz=MzUyODkwNTg3MA==&mid=2247484671&idx=1&sn=5a99b2009c544afa558d65de548fb16c&chksm=fa68671ecd1fee081ec2cfd9380def9075b140b5dfa65be0a775cbf797813bf3b67af66788c2&scene=21#wechat_redirect)
+- [⭐️⭐️⭐️⭐️⭐️使用 Docker 一键免费部署 63.8k 的私人 ChatGPT 网页应用](http://mp.weixin.qq.com/s?__biz=MzUyODkwNTg3MA==&mid=2247484158&idx=1&sn=23e029c31fd2a41cf8d47b7d465a092f&chksm=fa68611fcd1fe809b183614bdde6ab41831b8a01be5156208626fc441764f0e26565490321d3&scene=21#wechat_redirect)
+- ⭐️⭐️⭐️[33.5k 的开放平台，可免费访问 gpt-4-turbo 和 Claude3](http://mp.weixin.qq.com/s?__biz=MzUyODkwNTg3MA==&mid=2247484348&idx=1&sn=6db453defae69469edb02d463efa0941&chksm=fa68605dcd1fe94bfb4171dd339dbdaa943f3b0a01783628d64bafdd4d60dbec49ebe586c219&scene=21#wechat_redirect)
+- [⭐️⭐️⭐️没有网络限制！超简单本地部署 Llama3 的方法](http://mp.weixin.qq.com/s?__biz=MzUyODkwNTg3MA==&mid=2247484427&idx=1&sn=71f8590c6a0147e6974a972e4f0388cb&chksm=fa6867eacd1feefc7b9cd98f434524d1d84168071f1dcef915a627717d3a935bb88cd0a29fc2&scene=21#wechat_redirect)
+- [⭐️⭐️⭐️为微信公众号接入 AI 智能客服](http://mp.weixin.qq.com/s?__biz=MzUyODkwNTg3MA==&mid=2247484541&idx=1&sn=02212e0d029e70eff13515f45e543115&chksm=fa68679ccd1fee8acc1969249cebb8b27c1c4a232d480cccb877dd549c372acf9526203e8cea&scene=21#wechat_redirect)
+- [18k star 的开源本地部署大模型利器-Jan，支持启动本地服务](http://mp.weixin.qq.com/s?__biz=MzUyODkwNTg3MA==&mid=2247484607&idx=1&sn=7429aeedd2d53b563ad3207d5add86b3&chksm=fa68675ecd1fee4833470d58daf206160f697191cd6aaedfb56688f8bf269db1b04d7c683e3d&scene=21#wechat_redirect)
+- [使用 Docker 部署 4k Star 的 GeminiProChat ,实现国内访问 Gemini AI](http://mp.weixin.qq.com/s?__biz=MzUyODkwNTg3MA==&mid=2247484472&idx=1&sn=87911ed0bf52fc0e243f728eaeaea9a1&chksm=fa6867d9cd1feecf9c5718eff803f39a8299fb42bb208779cabfa3341d95a6adb0e2897b1cef&scene=21#wechat_redirect)

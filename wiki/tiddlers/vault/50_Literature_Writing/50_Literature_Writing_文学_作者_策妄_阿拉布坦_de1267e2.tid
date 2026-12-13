@@ -1,0 +1,84 @@
+active-years: 单行本/散篇典藏
+author-name: 策妄·阿拉布坦
+books-count: 0
+circle: 外国文学
+created: 20261213034321000
+cross-badge: 散篇
+domain: literature
+est-hours: 0.1 小时
+genres: 历史叙事短篇
+modified: 20261213034321000
+note-title: 作者档案：策妄·阿拉布坦
+note-type: author
+primary-count: 1
+region: 西班牙
+sinchew-count: 0
+standalone-count: 1
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/外国文学 db-lit-author
+tier: 核心典藏作家
+title: 策妄·阿拉布坦
+total-chars: 2650
+total-k: 2.6 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/策妄·阿拉布坦.md
+vault-zone: 50_Literature_Writing
+works-count: 1
+
+# 策妄·阿拉布坦
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：外国文学 · 西班牙（别名/原名：Tsevan Rabtan）
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `1` 篇（单行本 `0` 部 · 独立散篇 `1` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `2,650` 字
+
+## 作家简介
+
+策妄·阿拉布坦（Tsevan Rabtan），西班牙匿名历史/随笔作家，以准噶尔大汗之名为笔名，著有《人类善恶小史》（*Atlas del bien y del mal*，2020 年中译本由姚云青译）。本库收录该书选篇《砂拉越的吉姆爷》。
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| 短篇小说 | [[砂拉越的吉姆爷|砂拉越的吉姆爷 - 策妄·阿拉布坦]] | 人类善恶小史（节选） | `2,650` |

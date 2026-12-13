@@ -1,9 +1,9 @@
-caption: obsidian-vault 全库文档总导航入口（Root Vault Index）
-created: 20261213031450000
+created: 20261213034507000
 domain: meta-governance
 evidence-grade: A
 kind: index
-modified: 20261213031450000
+modified: 20261213034507000
+note-title: obsidian-vault 全库文档总导航入口（Root Vault Index）
 status: active
 tags: obsidian-vault 全库入口
 title: Obsidian全库总目录
@@ -12,16 +12,16 @@ valid-as-of: 2026-12-13
 vault-path: _INDEX.md
 vault-zone: root
 
-# `obsidian-vault` 全库文档总导航入口
+# `obsidian-vault` 全库文档总导航入口（`00–90` 统一分舱）
 
 > [!NOTE]
-> **冷热分区与检索边界说明**：本页为 Obsidian 桌面端浏览全库 100% 文档的统一入口。核心热分区（`00_Index` – `40_Life_Analytics`）为经过 `R-E-D-S` 门控校验的权威主档，同时纳入 `OpenKnowledge` 与 `Open Second Brain`（`obsidian-kb`）索引；温区与冷归档区按 [[治理宪章|_VAULT_SCHEMA]] 物理隔离于默认技术检索之外，但均已通过分区 `_INDEX.md` 建立完整可导航索引。
+> **冷热分区与检索边界说明**：本页为 Obsidian 桌面端浏览全库 100% 资产的统一入口。核心热分区（`00_Index` – `40_Life_Analytics`）为经过 `R-E-D-S` 门控校验的权威主档，同时纳入 `OpenKnowledge`、`Open Second Brain`（`obsidian-kb`）与 `qmd-kb` 索引；个人专题冷区（`50` – `70`）、温区信源参考库（`80`）与冷归档墓碑区（`90`）按 [[治理宪章|_VAULT_SCHEMA]] 物理隔离于默认技术检索之外，并全部建有可导航 `_INDEX.md`。
 
 ---
 
-## 一、核心热分区（权威领域知识库 · 纳入 AI 检索）
+## 一、`00–40` 核心热分区（权威领域知识库 · 纳入 AI 检索与 GitHub 全量同步）
 
-- **总目录与治理宪章**：[[领域知识库总目录（Master MOC）|_MASTER_INDEX]] · [[知识库治理宪章|_VAULT_SCHEMA]] · [[演进与蒸馏变更日志|_CHANGELOG]]
+- **总控中心（`00_Index`）**：[[领域知识库总目录（Master MOC）|_MASTER_INDEX]] · [[知识库治理宪章|_VAULT_SCHEMA]] · [[演进与蒸馏变更日志|_CHANGELOG]]
 
 | 分区入口 | 领域范围 | 活跃文档数 | 核心内容定位 |
 | :--- | :--- | :--- | :--- |
@@ -32,36 +32,30 @@ vault-zone: root
 
 ---
 
-## 二、温区缓冲、剪藏与书库（待蒸馏信源与参考资料）
-
-| 分区入口 | 温度定位 | 资产规模 | 收录内容概要 |
-| :--- | :--- | :--- | :--- |
-| [[80_Inbox_Sources/_INDEX]] | 温缓冲 | `151` 篇 `.md` + `2` 份 JSON | 6 篇外部文章剪藏、`external-sources/`（16 篇官方原始文档快照）、`learnopencode_markdown/`（127 篇教程备份）、RimWorld 检索快照 |
-| [[Clippings/_INDEX]] | 温剪藏 | `119` 篇 `.md`（已完成 LLM Wiki 蒸馏） | 原始剪藏原位只读存档，全量分诊状态与目标 Wiki 映射见 `Clippings/_INDEX.md` 及 `00_Index/_CLIPPINGS_LEDGER.json` |
-| [[book/_INDEX]] | 书库 | `27` 份 PDF + `2` 本 EPUB + `1` 份 DOCX + `14` 篇书摘 | AI Agent / Claude / OpenCode / NotebookLM / Linux 深度研究 PDF、系统编程电子书与《AI Agent开发与应用》12 章笔记 |
-| [[Obsidian/_INDEX]] | 工具参考 | `7` 篇 `.md` | Obsidian 常用插件（Calendar / Clear unused images / Floating Search / Local image plus / Textgenerator / Smart Connections）与 Git 同步指南 |
-
----
-
-## 三、个人专题与冷归档库（原位保留 · 排除默认技术检索）
+## 二、`50–70` 个人专题冷区（独立分舱 · 排除默认技术检索）
 
 | 分区入口 | 分区定位 | 资产规模 | 收录内容概要 |
 | :--- | :--- | :--- | :--- |
-| [[历史/_INDEX]] | 历史冷区 | `139` 篇 `.md` + `3` 份电子书 | 《欧洲中世纪史：第 10 版》全书拆章与索引、公元 800–1453 深度导论报告、《无骨者伊瓦尔》人物志 |
-| [[食谱/_INDEX]] | 食谱冷区 | `47` 篇 `.md` + 269 配图 | 巴沙鱼食谱（20 道，含器材分组索引）、烤箱煎鱼食谱（20 道）、电高压锅无水炖菜食谱与抓取脚本 |
-| [[笔记/_INDEX]] | 创作冷区 | `112` 篇 `.md` + `2` 份 PDF | `严肃写作与短篇小说技法总纲`、`自创作/`（成品与草稿箱）、`深耕2021/`（写作班讲义与小说接龙）、`彩云作品/`（7 篇） |
-| [[文学/_INDEX]] | 文学冷区 | `2,347` 篇作品 + `473` 份作者档案 + `4` 个 `.base` 库 | `22` 部中外单行本与短篇集、`15` 篇散篇/评论、[[作者总名录|文学/作者/_INDEX]] 与 [[星洲《文艺春秋》|文学/sinchew_文艺春秋/_INDEX]]（1,954 篇） |
-| [[90_Cold_Archive/_INDEX]] | 冷墓碑 | `32` 份文档/文件 | `superseded/`（15 份已淘汰旧版与重复剪藏墓碑，均标注替代主档）与 `inbox_unsorted/`（18 份历史草片与旧 Prompt 笔记） |
+| [[50_Literature_Writing/_INDEX]] | 文学典藏与个人写作 | `2,459` 篇作品/笔记 + `473` 作者 + `4` `.base` | [[文学/_INDEX|50_Literature_Writing/文学/_INDEX]]（22 部作品集、15 篇散篇、[[作者名录|50_Literature_Writing/文学/作者/_INDEX]]、[[文艺春秋|50_Literature_Writing/文学/sinchew_文艺春秋/_INDEX]] 1,954 篇）与 [[笔记/_INDEX|50_Literature_Writing/笔记/_INDEX]]（写作技法总纲、自创作、深耕2021、彩云作品） |
+| [[60_History/_INDEX]] | 历史专题与书库 | `139` 篇 `.md` + `12` 份电子书 | 《欧洲中世纪史：第 10 版》全书拆章与索引、公元 800–1453 深度导论报告、《无骨者伊瓦尔》人物志及历史 EPUB/PDF |
+| [[70_Recipes/_INDEX]] | 本地离线食谱库 | `47` 篇 `.md` + `269` 配图 | 巴沙鱼食谱（20 道，含器材分组索引）、烤箱煎鱼食谱（20 道）、电高压锅无水炖菜食谱、子规范 `AGENT.md` 与抓取脚本 |
 
 ---
 
-## 四、工程、脚本与历史插件状态目录（非知识正文）
+## 三、`80–90` 温区信源参考与冷归档墓碑
 
-| 目录路径 | 用途分类 | 文件统计 | 备注说明 |
+| 分区入口 | 温度定位 | 资产规模 | 收录内容概要 |
 | :--- | :--- | :--- | :--- |
-| `reddit/` | 旧工程源码文档 | `3` 篇 `.md` | `reddit-digest-desktop` 自撰架构文档（`AGENT.md`、`CODEBASE_ARCHITECTURE.md`、`README.md`），已清理 `node_modules` |
-| `scripts/` | 运维与迁移脚本 | `7` 个脚本（`.py`/`.sh`） | 零 Token 体检脚本 `lint_vault.py`、历史链接修复/图片找回脚本及旧 `distro-setup/` 装机脚本 |
-| `archive/` | 历史镜像与清单 | `22` 份日志/脚本/TSV | 早期网页镜像与断图恢复追踪清单（`ARCHIVING_STRATEGY.md`、`archiving_plan.md` 等） |
-| `_resources/` | 公共媒体附件池 | `109` 张图片 | `Syncthing` 参考与部分历史文章引用的本地图片目录 |
-| `copilot/` · `gemini-scribe/` · `smart-chats/` · `textgenerator/` · `Tags/` | Obsidian 插件数据 | `33` 篇模板/日志 | 各类 Obsidian AI 插件默认提示词模板、早期对话记录与遗留 `.space` 标签库 |
-| `Brain/` | OSB 检索配置 | `2` 份配置/指标 | `Brain/_brain.yaml` 锁定 `obsidian-kb` 只读范围为 `00_Index` – `40_Life_Analytics` |
+| [[80_Inbox_Sources/_INDEX]] | 温缓冲与参考源 | `289` 篇 `.md` + `30` 书刊 + `2` JSON | 待蒸馏外部缓冲、[[external-sources|80_Inbox_Sources/external-sources/_INDEX]]（16 篇）、`learnopencode_markdown/`（127 篇）、[[Clippings|80_Inbox_Sources/Clippings/_INDEX]]（119 篇已蒸馏剪藏）、[[book|80_Inbox_Sources/book/_INDEX]]（27 PDF/2 EPUB/1 DOCX/12 章书摘）、[[Obsidian|80_Inbox_Sources/Obsidian/_INDEX]]（7 篇插件参考） |
+| [[90_Cold_Archive/_INDEX]] | 冷墓碑与历史遗留 | `74` 份归档文件 | `superseded/`（15 份淘汰旧稿墓碑）、`inbox_unsorted/`（18 份历史残片）、`legacy_projects/reddit/`、`legacy_mirror_logs/` 与 `legacy_plugins/`（`smart-chats` / `textgenerator` / `Tags`） |
+
+---
+
+## 四、根目录必要运行态与工程目录（仅保留 `4` 个）
+
+| 目录路径 | 用途分类 | 保留原因与说明 |
+| :--- | :--- | :--- |
+| `Brain/` | OSB 检索配置 | 系统硬约束：`Brain/_brain.yaml` 锁定 `obsidian-kb` 只读范围为 `00_Index` – `40_Life_Analytics` |
+| `scripts/` | 运维与体检脚本 | 零 Token 体检脚本 `lint_vault.py`、历史链接/图片修复脚本与 `distro-setup/` |
+| `copilot/` | Obsidian 插件运行态 | 已启用社区插件 `copilot` 的对话、自定义提示词与日志目录 |
+| `gemini-scribe/` | Obsidian 插件运行态 | 已启用社区插件 `gemini-scribe` 的配置与模板目录 |

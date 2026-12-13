@@ -1,0 +1,90 @@
+active-years: 2020–2024
+author-name: 林武聪
+books-count: 0
+circle: 马华文学
+columns: 4·23书香日特辑
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.2 小时
+first-year: 2020
+genres: 副刊创作、书评与纪念、新诗
+last-year: 2024
+modified: 20261213034321000
+note-title: 作者档案：林武聪
+note-type: author
+primary-count: 5
+region: 马来西亚
+sinchew-count: 6
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 林武聪
+total-chars: 5076
+total-k: 5.1 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/林武聪.md
+vault-zone: 50_Literature_Writing
+works-count: 6
+
+# 林武聪
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `6` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `6` 篇），主署名正文约 `5,076` 字
+- **副刊活跃年份**：`2020–2024`
+- **专栏 / 特辑**：`4·23书香日特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2024-09-20` | [[林深不知处|林武聪林深不知处]] | 星洲日报·文艺春秋 | `475` |
+| `2022-04-22` | [[我的字迹，我的书（上篇）|423书香日特辑我的字迹我的书上篇]]（合辑/合著） | 4·23书香日特辑 | `392` |
+| `2022-02-18` | [[玫瑰之秘|林武聪玫瑰之秘]] | 星洲日报·文艺春秋 | `388` |
+| `2021-09-17` | [[风来巴里奥|林武聪风来巴里奥]] | 星洲日报·文艺春秋 | `3,232` |
+| `2020-11-24` | [[雨夜书斋志异2020版|林武聪雨夜书斋志异2020版]] | 星洲日报·文艺春秋 | `497` |
+| `2020-01-07` | [[转角遇见X，Y，Z|林武聪转角遇见XYZ]] | 星洲日报·文艺春秋 | `484` |

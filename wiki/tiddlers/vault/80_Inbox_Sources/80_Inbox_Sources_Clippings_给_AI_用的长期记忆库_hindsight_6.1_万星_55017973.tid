@@ -1,0 +1,46 @@
+created: 20261204072452000
+ledger-cluster: agent_memory
+ledger-has-warnings: yes
+ledger-notes: 吸收自托管中文抽取漂移、未挂 .pg0 卷重启丢数与“Markdown/文件作单一正本”工程警示
+ledger-processed: 2026-12-05
+ledger-status: compiled_new
+ledger-target: AI_Agent_外部长期记忆引擎源码剖析与横评
+ledger-warnings: 实盘核验：2026-12-05 hindsightai/hindsight 实达 65,045★；确认自研三小模型 hs-decide-1-flash/hs-embed-1/hs-rerank-1 与 MIT 45 正则 Memory Defense（默认关闭）
+modified: 20261204072452000
+note-source: https://zhuanlan.zhihu.com/p/2107986848219935175
+note-title: 给 AI 用的长期记忆库：hindsight（6.1 万星）
+tags: obsidian-vault 温区参考 80_Inbox_Sources Clippings clippings db-clippings-ledger
+title: 给 AI 用的长期记忆库：hindsight（6.1 万星）
+type: text/markdown
+vault-path: 80_Inbox_Sources/Clippings/给 AI 用的长期记忆库：hindsight（6.1 万星）.md
+vault-zone: 80_Inbox_Sources
+
+跟 AI 长期协作的人都有这个体验：上次聊得好好的事，下次打开它全忘了；重要决定散落在几十段聊天记录里，想找找不回来；就算把对话全塞给它，查起来又全是噪音。问题不在模型笨，在它压根没有「长期记忆」这一层。
+
+[GitHub](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=GitHub&zhida_source=entity) 上有个项目叫 hindsight（ [vectorize-io](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=vectorize-io&zhida_source=entity) /hindsight，2026-11-18 我们实查时 61,631 星，是这批里星数最高的一件）：一个给 AI 用的长期记忆系统。它存记忆的方式很特别——分四层：世界事实（客观信息）、亲身经历（发生过的事）、观察（从经历里提炼的规律）、 [心智模型](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=%E5%BF%83%E6%99%BA%E6%A8%A1%E5%9E%8B&zhida_source=entity) （它对你和世界的判断）。写入时把对话抽成结构化的事实和经历；查询时四路检索一起上（语义、关键词、知识图谱、时间）再重排；最特别的是「反思」：读记忆的时候它会把新旧信息合起来，更新自己的判断——心智模型这一层读出来就是现成的结论，不用每次再让模型现想。每个 [记忆库](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=%E8%AE%B0%E5%BF%86%E5%BA%93&zhida_source=entity) 独立隔离，互不串味。跑法很全：一条命令用 Docker 起（含内置数据库，带管理界面）、外接数据库的生产版、装进 Python/ [Node](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=Node&zhida_source=entity) 程序里当库用，都有。它能接 25 家以上的模型服务，也能全本地跑、接任意兼容端点——数据不出门这件事是可控的。它自家还开放了三个小模型（判断、重排、向量各一个，许可干净）。每个记忆库自带一个标准接口，编程助手能直接连上用。存入前还会先扫一遍 45 种密钥和隐私格式，防止把不该记的东西记进去。
+
+它自报在公开记忆基准上排第一，还称有两家机构独立复现过——这是作者口径，原始出处我们还没核，不替它背书；真准不准，得拿咱们自己的数据验。
+
+跟咱们的关系是老大亲点的：公司记忆层选型正在比，这个就是候选主力，而且他定的口径是大家都要用得上。当前进度如实说：本机自托管试点版已经接通（只走自托管、绝不用它的收费云版、数据不外发），写入和回忆验过一轮、能命中。但两个短板实测摆着：抽记忆的小模型会把中文口径抽成英文概括、丢原话，重启还会清掉记忆。所以现阶段只当线索索引用，文件记忆仍是正本；换大模型加正规落盘库的正式版，等我们负责人点头再上。它要和同批另一件记忆系统、以及一件「上下文装得多」的件三件对照，最后定记忆层选哪家。
+
+授权照实说：代码 [MIT](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=MIT&zhida_source=entity) ，可商用可自托管；自家三个小模型许可也干净（两个 MIT、一个 [Apache-2.0](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=Apache-2.0&zhida_source=entity) ）；只有它的收费云版是按量计费的商业服务，咱们不用。
+
+状态说透：仓已克隆入库，自托管试点版已接通、验过一轮，正式版未上。
+
+![[给 AI 用的长期记忆库：hindsight（6.1 万星）/210c2f64212ba5df4595ca8e189d833d_MD5.jpg]]
+
+![[给 AI 用的长期记忆库：hindsight（6.1 万星）/e69a6f6b0fa47b43434e2de78cdd5107_MD5.jpg]]
+
+![[给 AI 用的长期记忆库：hindsight（6.1 万星）/9e42e6fccead450f94174034b04ad40b_MD5.jpg]]
+
+![[给 AI 用的长期记忆库：hindsight（6.1 万星）/de756156468958c7d2d458a693a18c99_MD5.jpg]]
+
+![[给 AI 用的长期记忆库：hindsight（6.1 万星）/4fd1f34ff6b4dc6ea73e4c46e9bfa39a_MD5.jpg]]
+
+你最想让 AI 记住你哪件事？
+
+#GitHub #开源工具 # [AI记忆](https://zhida.zhihu.com/search?content_id=288044833&content_type=Article&match_order=1&q=AI%E8%AE%B0%E5%BF%86&zhida_source=entity) #长期记忆 #智能体
+
+发布于 2026-11-23 00:05・陕西・包含 AI 辅助创作 作者对内容负责
+
+赞同

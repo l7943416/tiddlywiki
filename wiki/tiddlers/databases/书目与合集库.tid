@@ -1,0 +1,142 @@
+created: 20261213035000000
+modified: 20261213035000000
+tags: 数据库 文学 导航
+title: 书目与合集库
+type: text/vnd.tiddlywiki
+
+<div class="tw-db-wrap">
+
+! 书目与合集库（TiddlyWiki 原生交互数据库）
+
+> 由 Obsidian Bases `50_Literature_Writing/文学/书目与合集库.base` 原生转换 · 相关入口：[[文学作品库]] · [[作者数据库]] · [[文艺春秋数据库]] · [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+<div class="tw-db-summary">
+  <span class="tw-db-stat">书目合集 <span class="tw-db-stat-val"><$count filter="[tag[db-lit-collection]]"/></span> 部</span>
+  <span class="tw-db-stat">收录篇/章合计 <span class="tw-db-stat-val"><$text text={{{ [tag[db-lit-collection]get[item-count]sum[]] }}}/></span> 篇</span>
+  <span class="tw-db-stat">总字数 <span class="tw-db-stat-val"><$text text={{{ [tag[db-lit-collection]get[total-chars]sum[]divide[10000]fixed[1]] }}}/></span> 万字</span>
+</div>
+
+<$let activeTab={{{ [{$:/state/db/books/tab}!is[blank]else[all]] }}}>
+<div class="tw-db-tabs">
+  <$button set="$:/state/db/books/tab" setTo="all" class={{{ [<activeTab>match[all]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>全部书目总览</$button>
+  <$button set="$:/state/db/books/tab" setTo="cards" class={{{ [<activeTab>match[cards]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>书架卡片视图</$button>
+  <$button set="$:/state/db/books/tab" setTo="kanban" class={{{ [<activeTab>match[kanban]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>书目阅读看板</$button>
+  <$button set="$:/state/db/books/tab" setTo="circle" class={{{ [<activeTab>match[circle]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>按文学圈层分组</$button>
+</div>
+
+<%if [<activeTab>match[all]] %>
+<$let
+  q={{$:/temp/db/books/q}}
+  fCircle={{$:/temp/db/books/circle}}
+  fSort={{{ [{$:/temp/db/books/sort}!is[blank]else[category]] }}}
+>
+<div class="tw-db-toolbar">
+  <span>搜索：<$edit-text tiddler="$:/temp/db/books/q" tag="input" placeholder="书名 / 作者 / 地区" default=""/></span>
+  <span>圈层：<$select tiddler="$:/temp/db/books/circle" default=""><option value="">全部圈层</option><$list filter="[tag[db-lit-collection]get[circle]unique[]sort[]]"><option value=<<currentTiddler>>><$text text=<<currentTiddler>>/></option></$list></$select></span>
+  <span>排序：<$select tiddler="$:/temp/db/books/sort" default="category"><option value="category">按大类</option><option value="items">按篇数降序</option><option value="chars">按总字数降序</option></$select></span>
+</div>
+<$let
+  fByItems="[tag[db-lit-collection]] :filter[db.match-q<q>] :filter[db.match-field[circle],<fCircle>] +[!nsort[item-count]]"
+  fByChars="[tag[db-lit-collection]] :filter[db.match-q<q>] :filter[db.match-field[circle],<fCircle>] +[!nsort[total-chars]]"
+  fByCat="[tag[db-lit-collection]] :filter[db.match-q<q>] :filter[db.match-field[circle],<fCircle>] +[!nsort[item-count]sort[category]]"
+>
+<$let resultFilter={{{ [<fSort>match[items]then<fByItems>] :else[<fSort>match[chars]then<fByChars>] :else[<fByCat>] }}}>
+<div class="tw-db-scroll">
+<table class="tw-db-table">
+<thead><tr><th>书名</th><th>作者</th><th>文学圈层</th><th>国家/地区</th><th>体裁</th><th class="tw-db-num">篇/章数</th><th class="tw-db-num">篇幅</th><th class="tw-db-num">预计阅读</th><th>阅读状态</th></tr></thead>
+<tbody>
+<$list filter=<<resultFilter>>>
+<tr>
+  <td><$link><$text text={{{ [{!!book-title}!is[blank]else{!!title}] }}}/></$link></td>
+  <td class="tw-db-nowrap"><<db-author-link>></td>
+  <td class="tw-db-nowrap"><$text text={{!!circle}}/></td>
+  <td class="tw-db-nowrap"><$text text={{!!region}}/></td>
+  <td class="tw-db-nowrap"><$text text={{!!genre}}/></td>
+  <td class="tw-db-num"><$text text={{!!item-count}}/></td>
+  <td class="tw-db-num"><$text text={{!!total-k}}/></td>
+  <td class="tw-db-num"><$text text={{!!est-hours}}/></td>
+  <td class="tw-db-nowrap"><<db-status-select>></td>
+</tr>
+</$list>
+</tbody>
+<tfoot>
+<tr>
+  <td colspan="5">当前筛选合计（<$count filter=<<resultFilter>>/> 部）</td>
+  <td class="tw-db-num"><$text text={{{ [subfilter<resultFilter>get[item-count]sum[]] }}}/></td>
+  <td class="tw-db-num"><$text text={{{ [subfilter<resultFilter>get[total-chars]sum[]divide[1000]fixed[1]] }}}/> 千字</td>
+  <td colspan="2"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</$let>
+</$let>
+</$let>
+
+<%elseif [<activeTab>match[cards]] %>
+<div class="tw-db-cards">
+<$list filter="[tag[db-lit-collection]!nsort[item-count]]">
+<div class="tw-db-card">
+  <div class="tw-db-card-title"><$link><$text text={{{ [{!!book-title}!is[blank]else{!!title}] }}}/></$link></div>
+  <div class="tw-db-card-meta"><span>作者：<<db-author-link>></span></div>
+  <div class="tw-db-card-meta">
+    <span class="tw-db-badge"><$text text={{!!circle}}/></span>
+    <span class="tw-db-badge"><$text text={{!!genre}}/></span>
+  </div>
+  <div class="tw-db-card-meta">
+    <span><$text text={{!!item-count}}/> 篇</span> · <span><$text text={{!!total-k}}/></span> · <span><$text text={{!!est-hours}}/></span>
+  </div>
+  <div><<db-status-badge>></div>
+</div>
+</$list>
+</div>
+
+<%elseif [<activeTab>match[kanban]] %>
+<div class="tw-db-kanban">
+<$list filter="未读 在读 已读 精读" variable="colStatus">
+<div class="tw-db-kanban-col">
+  <div class="tw-db-kanban-head">
+    <span><$text text=<<colStatus>>/></span>
+    <span class="tw-db-badge"><$count filter="[tag[db-lit-collection]field:reading-status<colStatus>]"/></span>
+  </div>
+  <div class="tw-db-kanban-items">
+  <$list filter="[tag[db-lit-collection]field:reading-status<colStatus>!nsort[item-count]]">
+    <div class="tw-db-card">
+      <div class="tw-db-card-title"><$link><$text text={{{ [{!!book-title}!is[blank]else{!!title}] }}}/></$link></div>
+      <div class="tw-db-card-meta"><<db-author-link>> · <$text text={{!!circle}}/> · <$text text={{!!total-k}}/></div>
+      <div><<db-status-select>></div>
+    </div>
+  </$list>
+  </div>
+</div>
+</$list>
+</div>
+
+<%elseif [<activeTab>match[circle]] %>
+<$list filter="[tag[db-lit-collection]get[circle]unique[]sort[]]" variable="grpCircle">
+<div class="tw-db-group-head">
+  <$text text=<<grpCircle>>/>（<$count filter="[tag[db-lit-collection]field:circle<grpCircle>]"/> 部 · <$text text={{{ [tag[db-lit-collection]field:circle<grpCircle>get[item-count]sum[]] }}}/> 篇 · <$text text={{{ [tag[db-lit-collection]field:circle<grpCircle>get[total-chars]sum[]divide[1000]fixed[1]] }}}/> 千字）
+</div>
+<div class="tw-db-scroll">
+<table class="tw-db-table">
+<thead><tr><th>书名</th><th>作者</th><th>国家/地区</th><th>体裁</th><th class="tw-db-num">篇/章数</th><th class="tw-db-num">总字数</th><th>状态</th></tr></thead>
+<tbody>
+<$list filter="[tag[db-lit-collection]field:circle<grpCircle>!nsort[total-chars]]">
+<tr>
+  <td><$link><$text text={{{ [{!!book-title}!is[blank]else{!!title}] }}}/></$link></td>
+  <td class="tw-db-nowrap"><<db-author-link>></td>
+  <td class="tw-db-nowrap"><$text text={{!!region}}/></td>
+  <td class="tw-db-nowrap"><$text text={{!!genre}}/></td>
+  <td class="tw-db-num"><$text text={{!!item-count}}/></td>
+  <td class="tw-db-num"><$text text={{!!total-chars}}/></td>
+  <td class="tw-db-nowrap"><<db-status-badge>></td>
+</tr>
+</$list>
+</tbody>
+</table>
+</div>
+</$list>
+<%endif%>
+
+</$let>
+</div>

@@ -1,0 +1,95 @@
+active-years: 2022–2025
+author-name: 戴晓珊
+books-count: 0
+circle: 马华文学
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 1.2 小时
+first-year: 2022
+genres: 副刊创作
+last-year: 2025
+modified: 20261213034321000
+note-title: 作者档案：戴晓珊
+note-type: author
+primary-count: 13
+region: 马来西亚
+sinchew-count: 13
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 戴晓珊
+total-chars: 35356
+total-k: 35.4 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/戴晓珊.md
+vault-zone: 50_Literature_Writing
+works-count: 13
+
+# 戴晓珊
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `13` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `13` 篇），主署名正文约 `35,356` 字
+- **副刊活跃年份**：`2022–2025`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-07-04` | [[天那么大|戴晓珊天那么大]] | 星洲日报·文艺春秋 | `3,663` |
+| `2025-01-17` | [[风光旖旎|戴晓珊风光旖旎]] | 星洲日报·文艺春秋 | `3,304` |
+| `2024-10-04` | [[如果人会死|戴晓珊如果人会死]] | 星洲日报·文艺春秋 | `3,702` |
+| `2024-04-19` | [[且一不足|戴晓珊且一不足]] | 星洲日报·文艺春秋 | `3,188` |
+| `2023-08-11` | [[秘密清零|戴晓珊秘密清零]] | 星洲日报·文艺春秋 | `2,488` |
+| `2023-06-09` | [[将错就错|戴晓珊将错就错]] | 星洲日报·文艺春秋 | `3,155` |
+| `2023-02-24` | [[人际气球（下）|戴晓珊人际气球下]] | 星洲日报·文艺春秋 | `1,383` |
+| `2023-02-21` | [[人际气球（上）|戴晓珊人际气球上]] | 星洲日报·文艺春秋 | `2,377` |
+| `2022-09-16` | [[怪姑姑吗（下）|戴晓珊怪姑姑吗下]] | 星洲日报·文艺春秋 | `1,747` |
+| `2022-09-13` | [[怪姑姑吗？（上）|戴晓珊怪姑姑吗上]] | 星洲日报·文艺春秋 | `2,637` |
+| `2022-04-05` | [[叛逆了一辈子（下）|戴晓珊叛逆了一辈子下]] | 星洲日报·文艺春秋 | `1,763` |
+| `2022-04-01` | [[叛逆了一辈子（上）|戴晓珊叛逆了一辈子上]] | 星洲日报·文艺春秋 | `2,455` |
+| `2022-01-07` | [[厨师的第二玩乐|戴晓珊厨师的第二玩乐]] | 星洲日报·文艺春秋 | `3,494` |

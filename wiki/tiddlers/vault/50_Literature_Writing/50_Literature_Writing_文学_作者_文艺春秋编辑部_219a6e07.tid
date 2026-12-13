@@ -1,0 +1,92 @@
+active-years: 2022–2025
+author-name: 文艺春秋编辑部
+books-count: 0
+circle: 合集与机构
+columns: 悼西西特辑、文艺报道、立体的马华文学
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.3 小时
+first-year: 2022
+genres: 特辑与报道、书评与纪念、访谈与对谈
+last-year: 2025
+modified: 20261213034321000
+note-title: 作者档案：文艺春秋编辑部
+note-type: author
+primary-count: 4
+region: 马来西亚（星洲日报）
+sinchew-count: 4
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/合集与机构 db-lit-author
+tier: 合辑与评审机构
+title: 文艺春秋编辑部
+total-chars: 7673
+total-k: 7.7 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/文艺春秋编辑部.md
+vault-zone: 50_Literature_Writing
+works-count: 4
+
+# 文艺春秋编辑部
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：合集与机构 · 马来西亚（星洲日报）
+- **作者层级**：`合辑与评审机构`
+- **本库收录**：共 `4` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `4` 篇），主署名正文约 `7,673` 字
+- **副刊活跃年份**：`2022–2025`
+- **专栏 / 特辑**：`悼西西特辑` · `文艺报道` · `立体的马华文学`
+
+## 作家简介
+
+《星洲日报·文艺春秋》编辑部策划之编按、专题导言与文学活动报道。
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-11-27` | [[“从校园到文坛：培养青年写作力”系列讲座：张惠嘉谈理解本土著作|从校园到文坛培养青年写作力系列讲座_把马华文学带进课室与图书馆_张惠嘉让更多人理解本土著作]] | 文艺报道 | `956` |
+| `2025-05-09` | [[马大中文系文学双周《苏瑞亚》舞台剧：马华科幻文学端上台|立体的马华文学01马大中文系文学双周苏瑞亚舞台剧马华科幻文学端上台]] | 立体的马华文学 | `3,366` |
+| `2023-01-13` | [[西西与我们|悼西西_1937_20221218西西与我们]] | 悼西西特辑 | `1,104` |
+| `2022-06-24` | [[马华第一本有声诗刊《口口》小辑——通过声音感受诗|马华第一本有声诗刊口口小辑通过声音感受诗]] | 立体的马华文学 | `2,247` |

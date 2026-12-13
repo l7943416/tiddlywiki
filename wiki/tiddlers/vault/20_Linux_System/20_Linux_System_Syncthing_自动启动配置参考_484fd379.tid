@@ -1,10 +1,10 @@
-caption: 自动启动 Syncthing — Syncthing 文档 --- Starting Syncthing Automatically — Syncthing documentation
-created: 20261205102651000
+created: 20261213034321000
 domain: linux-system
 evidence-grade: A
 kind: guide
-modified: 20261205102651000
-source-url: https://docs.syncthing.net/users/autostart.html#linux
+modified: 20261213034321000
+note-source: https://docs.syncthing.net/users/autostart.html#linux
+note-title: 自动启动 Syncthing — Syncthing 文档 --- Starting Syncthing Automatically — Syncthing documentation
 status: active
 tags: obsidian-vault 热区主档 20_Linux_System clippings
 title: Syncthing_自动启动配置参考
@@ -54,7 +54,7 @@ For technical information about Task Scheduler visit [https://docs.microsoft.com
 2. Create a new Task (“Actions” sidebar > “Create Task…”).  
 创建一个新任务（“操作”侧边栏 > “创建任务...”）。
 
-![f37a05c3b5aa755ecec2f95aeef2018c_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/f37a05c3b5aa755ecec2f95aeef2018c_MD5.png)
+![f37a05c3b5aa755ecec2f95aeef2018c_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/f37a05c3b5aa755ecec2f95aeef2018c_MD5.png)
 3. General tab: 常规标签：
 
 1. Name the task (for example “Syncthing”).  
@@ -62,7 +62,7 @@ For technical information about Task Scheduler visit [https://docs.microsoft.com
 2. Select “Run whether user is logged on or not”.  
 选择“用户登录与否都运行”。
 
-![4fa4a6d79555de68cbdfc44da413c937_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/4fa4a6d79555de68cbdfc44da413c937_MD5.png)
+![4fa4a6d79555de68cbdfc44da413c937_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/4fa4a6d79555de68cbdfc44da413c937_MD5.png)
 4. Triggers tab: 触发标签页：
 
 Syncthing can be set up to start either at user log on, or at system startup. Pick your preferred method and follow the instructions below. If unsure, read the explanations underneath each of the two options.  
@@ -80,7 +80,7 @@ Choose this option if you intend to use Syncthing only when being logged on to y
 3. Select “Specific user:” 选择“特定用户：”
 4. Click “OK”. 点击“确定”。
 
-![7b9b0e06deabb46b53c000e088c585b0_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/7b9b0e06deabb46b53c000e088c585b0_MD5.png)
+![7b9b0e06deabb46b53c000e088c585b0_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/7b9b0e06deabb46b53c000e088c585b0_MD5.png)
 
 - Run at system startup  
 运行于系统启动时
@@ -93,7 +93,7 @@ Choose this option if you want Syncthing to open in background as soon as Window
 设置“开始任务：”为“启动时”。
 3. Click “OK”. 点击“确定”。
 
-![8d73900ddd36d59b1b8e11703db27283_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/8d73900ddd36d59b1b8e11703db27283_MD5.png)
+![8d73900ddd36d59b1b8e11703db27283_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/8d73900ddd36d59b1b8e11703db27283_MD5.png)
 5. Actions tab: 操作标签页：
 
 1. Click “New…”. 点击“新建...”。
@@ -103,7 +103,7 @@ Choose this option if you want Syncthing to open in background as soon as Window
 输入 `--no-console --no-browser` 到“添加参数（可选）：”中
 4. Click “OK”. 点击“确定”。
 
-![e8647d8274d2eedfc2ef90eb622db1f4_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/e8647d8274d2eedfc2ef90eb622db1f4_MD5.png)
+![e8647d8274d2eedfc2ef90eb622db1f4_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/e8647d8274d2eedfc2ef90eb622db1f4_MD5.png)
 6. Settings tab: 设置选项卡：
 
 1. Uncheck “Stop task if it runs longer than:”.  
@@ -112,7 +112,7 @@ Choose this option if you want Syncthing to open in background as soon as Window
 3. Enter password for the user.  
 输入用户密码。
 
-![ae10354e9dd265806cbeb7a651ec3b31_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ae10354e9dd265806cbeb7a651ec3b31_MD5.png)
+![ae10354e9dd265806cbeb7a651ec3b31_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/ae10354e9dd265806cbeb7a651ec3b31_MD5.png)
 
 #### Additional configuration in Task Scheduler[¶](https://docs.syncthing.net/users/#additional-configuration-in-task-scheduler "Link to this heading")  
 
@@ -130,7 +130,7 @@ The following settings are optional. They are not required for Syncthing to run 
 - Check “Start only if the following network connection is available” and set to “Network”. Use this option on a laptop, when you want Syncthing to start only on a wired Internet connection, and not on Wi-Fi. Note that once started, Syncthing will not stop running if the connection changes or becomes unavailable later.  
 请检查“仅在以下网络连接可用时启动”并设置为“网络”。在笔记本电脑上使用此选项，当您希望 Syncthing 仅在有线互联网连接上启动，而不是在 Wi-Fi 上时。请注意，一旦启动，如果连接更改或后来变得不可用，Syncthing 将不会停止运行。
 
-![ed1bfa4991239cfecf481e022582d64b_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ed1bfa4991239cfecf481e022582d64b_MD5.png)
+![ed1bfa4991239cfecf481e022582d64b_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/ed1bfa4991239cfecf481e022582d64b_MD5.png)
 2. Actions Tab: 操作标签页：
 
 1. Select the previously created action and click “Edit…”.  
@@ -139,7 +139,7 @@ The following settings are optional. They are not required for Syncthing to run 
 输入“开始于（可选）”中 `syncthing.exe` 的父文件夹路径。这将允许您在 Syncthing 中使用相对于此文件夹的路径。
 3. Click “OK”. 点击“确定”。
 
-![4566a140143cc523e6ccb3adb50aa151_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/4566a140143cc523e6ccb3adb50aa151_MD5.png)
+![4566a140143cc523e6ccb3adb50aa151_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/4566a140143cc523e6ccb3adb50aa151_MD5.png)
 
 Warning 警告
 
@@ -156,18 +156,18 @@ Starting Syncthing at user log on, without a console window or browser opening o
 1. Copy and paste `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup` into the Address Bar in Windows Explorer, and press Enter.  
 将 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup` 复制并粘贴到 Windows 资源管理器的地址栏中，然后按 Enter 键。
 
-![ce789e234a0c0cb957bbd79079c6963d_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ce789e234a0c0cb957bbd79079c6963d_MD5.png)
+![ce789e234a0c0cb957bbd79079c6963d_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/ce789e234a0c0cb957bbd79079c6963d_MD5.png)
 
 Alternatively, in newer versions of Windows, open `shell:startup` from the Run command (`Win+R`).  
 或者，在 Windows 的新版本中，从“运行”命令中打开 `shell:startup` （ `Win+R` ）。
 2. Right-click empty space in the folder and choose “New”, and then “Shortcut”.  
 在文件夹中右键点击空白区域，选择“新建”，然后选择“快捷方式”。
 
-![d76c9873eb20c0f31e81357148fe6611_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/d76c9873eb20c0f31e81357148fe6611_MD5.png)
+![d76c9873eb20c0f31e81357148fe6611_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/d76c9873eb20c0f31e81357148fe6611_MD5.png)
 3. Enter the path to `syncthing.exe` in “Type the location of the item:” followed by `--no-console --no-browser` (for example `C:\syncthing\syncthing.exe --no-console --no-browser`).  
 输入“在“输入物品位置：”中输入 `syncthing.exe` 的路径，然后输入 `--no-console --no-browser` （例如 `C:\syncthing\syncthing.exe --no-console --no-browser` ）。”
 
-![35b14bd2e386f154cfa719bc120bd7fa_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/35b14bd2e386f154cfa719bc120bd7fa_MD5.png)
+![35b14bd2e386f154cfa719bc120bd7fa_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/35b14bd2e386f154cfa719bc120bd7fa_MD5.png)
 4. Click “Next”. 点击“下一步”。
 5. Click “Finish”. 点击“完成”。
 
@@ -202,7 +202,7 @@ Note that starting Syncthing on login is the preferred approach for almost any e
 3. Application Tab
 
 - Set *Path* to your `syncthing.exe` and enter `--no-restart --no-browser --home="<path to your Syncthing folder>"` as Arguments. Note: Logging is set later on. `--logfile` here will not be applied.
-- ![ff433608bd33acd0cc2469e2fd8662fd_MD5.png](../_resources/自动启动%20Syncthing%20—%20Syncthing%20文档%20---%20Starting%20Syncthing%20Automatically%20—%20Syncthing%20documentation/ff433608bd33acd0cc2469e2fd8662fd_MD5.png)
+- ![ff433608bd33acd0cc2469e2fd8662fd_MD5.png](files/20_Linux_System/Syncthing_%E8%87%AA%E5%8A%A8%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83_assets/ff433608bd33acd0cc2469e2fd8662fd_MD5.png)
 
 1. Details Tab
 

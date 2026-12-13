@@ -1,0 +1,106 @@
+created: 20261204072631000
+ledger-cluster: agent_memory
+ledger-has-warnings: yes
+ledger-notes: 跨领域关键词误入且公式残缺，原位保留跳过
+ledger-processed: 2026-12-05
+ledger-status: skipped_low_value
+ledger-warnings: 关键词撞名误入：2020 年多任务强化学习 HER/GHRL/HIPI 论文笔记，与 Hindsight 记忆引擎无关且剪藏丢失公式配图
+modified: 20261204072631000
+note-source: https://zhuanlan.zhihu.com/p/191639584
+note-title: 强化学习Hindsight Relabeling的三层境界
+tags: obsidian-vault 温区参考 80_Inbox_Sources Clippings clippings db-clippings-ledger
+title: 强化学习Hindsight Relabeling的三层境界
+type: text/markdown
+vault-path: 80_Inbox_Sources/Clippings/强化学习Hindsight Relabeling的三层境界.md
+vault-zone: 80_Inbox_Sources
+
+[收录于 · 强化学习研究](https://www.zhihu.com/column/c_1213050642086166528)
+
+60 人赞同了该文章
+
+**Hindsight Relabeling是一类多任务强化学习中的数据增强方法** ，通过给 [数据标注](https://zhida.zhihu.com/search?content_id=130719717&content_type=Article&match_order=1&q=%E6%95%B0%E6%8D%AE%E6%A0%87%E6%B3%A8&zhida_source=entity) 为不同的task， **实现多任务问题中不同任务之间的数据共享** ，从而提高数据利用效率。
+
+我在这里把以下三篇文章的hindsight relabeling方法分为了三层境界：启发式的relabel方法、 从逆强化学习的角度进行relabel和从最大熵逆强化学习出发得到最优的relabel分布。
+
+1. [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495) （启发式）；
+2. [Generalized Hindsight for Reinforcement Learning](https://arxiv.org/abs/2002.11708) （近似的逆强化学习）；
+3. [Hindsight Inference for Policy Improvement](https://arxiv.org/abs/2002.11089) （最优分布）；
+
+## 1\. 境界一：启发式
+
+最早提出来的HER这篇文章从人类的学习过程中得到启发，比如踢球的时候我们踢的偏左了，我们就知道下次要偏右一点，失败的经历依然能够用于人类的学习。将这种想法结合到强化学习，就可以通过relabeling来实现，假设把球门向左放一点，我们就进球了。我们将产生的历史数据 $\left(s_{t} , a_{t} , r_{t + 1} , s_{t + 1} , g\right)$ relabel为实现的goal（比如last state） $\left(s_{t} , a_{t} , r_{t + 1} , s_{t + 1} , g_{a c h i e v e}\right)$ ，这样整个 [trajectory](https://zhida.zhihu.com/search?content_id=130719717&content_type=Article&match_order=1&q=trajectory&zhida_source=entity) 就能保证在最后一步得到奖励用于训练。需要注意的是，由于我们对数据进行了修改，实际上采样策略在 $g_{a c h i e v e}$ 下并不一定得到 $a_{t}$ ， $\mu \left(s_{t} , g_{a c h i e v e}\right) \neq \mu \left(s_{t} , g\right) = a_{t}$ ，因此数据只能看做不同策略的采样，只能用off-policy的算法训练。
+
+HER这篇文章还给出了多种 **启发式的relabeling goal采样的方式** ：
+
+- future：从同一trajectory上该transition之后发生的状态中随机采样；
+- episode：从同一trajectory上的状态中随机采样；
+- random：从全部采样数据中的状态随机采样。
+
+最后文章进行了多次实验认为future这种goal采样方式是平均表现最好的。
+
+![[强化学习Hindsight Relabeling的三层境界/31b089278ee49dae7d61f3adcc42d1a7_MD5.png]]
+
+启发式的hindsight relabeling方法HER就介绍完了，但是HER给我们留下了以下可以思考的问题：
+
+- **是否存在更优的goal relabel方式优于future这样的 [启发式方法](https://zhida.zhihu.com/search?content_id=130719717&content_type=Article&match_order=1&q=%E5%90%AF%E5%8F%91%E5%BC%8F%E6%96%B9%E6%B3%95&zhida_source=entity) ？**
+- 在更一般的multi-task设定下，比如机械臂开门和关门两个离散的任务，不能直接从状态映射得到task， **general multi-task的情况下应该如何relabel呢？**
+
+## 2\. 境界二：逆强化学习
+
+Generalized Hindsight for Reinforcement Learning（GHRL）这篇文章从Inverse RL的角度来解决以上两个问题，最后做了很多近似和简化，提出了一个general multi-task hindsight relabeling方法。
+
+**Why Inverse RL？**
+
+RL的目标是给定奖励函数去学习最大化累积奖励的策略；相反，IRL是给定了一定策略采样的trajectory去推测trajectory想要优化的目标（奖励函数）。在Hindsight relabeling中，奖励函数与task有关，IRL就是从采样的trajectory推测最优的task。这正好解决了我们的第一个问题，即使用逆强化学习的方法能够找到更优的relabeling方式。
+
+如何使用逆强化学习呢？这篇文章提出了以下思路：
+
+首先，用 代表在任务 下的trajectory 的累积折扣奖励，逆强化学习可以表示为找到一个奖励函数 （在这里就是找到task ）使得专家策略下的的期望 大于等于任意策略下的 ：
+
+对于任意策略，计算复杂度大很难实现，我们用比较激进的近似——选择一个task使得当前的trajectory累计奖励最大：
+
+此外还需要考虑奖励尺度对task选择的影响，文章使用的是减去值函数的方式，不过这种方式不能完全解决multi-task的reward尺度不同的问题：
+
+然后我们来谈一谈第二个问题，GHRL是如何解决multi-task的问题的。
+
+对于离散的 [multi-task](https://zhida.zhihu.com/search?content_id=130719717&content_type=Article&match_order=6&q=multi-task&zhida_source=entity) 问题，GHRL直接对每个trajectory的数据替换为离散的task求一遍累计奖励，然后根据(1)式选择relabeling task；对于连续的multi-task/multi-goal问题，GHRL从task/goal空间中随机采样N个task/goal（离散化处理），然后根据（1）式选择累计奖励最大的relabeling task。
+
+最后实验的结果：AIR（不减去值函数V），Advantage（减去值函数V）均比HER（future）、IU（随机采样）表现更好。
+
+![[强化学习Hindsight Relabeling的三层境界/d27c4cdbd250a77259317afb57ff5203_MD5.png]]
+
+## 3\. 境界三：最优分布
+
+境界三对应着 **Rewriting History with Inverse RL: Hindsight Inference for Policy Improvement** 这篇文章，该文章从最大熵逆强化学习出发，证明了hindsight relabeling就是最大熵逆强化学习，并且理论上得到了最优的task relabeling的采样分布，回答了境界二的第一个问题。同时，利用soft Q值函数代替累积折扣奖励，能够实现对单个transition的标注，回答了境界二的第二个问题。
+
+对于这篇文章更详细的介绍参考我的这个博客：
+
+MaxEnt RL与MaxEnt inverse RL可以看作优化相同的目标函数，但是优化的变量不同，RL是已知task分布对trajectories进行优化，inverse RL 是已知trajectory分布对task进行优化。
+
+将我们的总优化目标写为（等价于Max entropy RL的优化目标）：  
+
+针对MaxEnt inverse RL，已知trajectory分布，分解 [联合概率分布](https://zhida.zhihu.com/search?content_id=130719717&content_type=Article&match_order=1&q=%E8%81%94%E5%90%88%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83&zhida_source=entity) ：
+
+带入 ：
+
+将优化目标改写为下式：
+
+其中 就是relabeling distribution，将上式中与task无关的项去掉并且表示为KL散度形式，优化目标可以写作：
+
+那么最优的relabeling distribution就是（这也是MaxEnt inverse RL的形式）：
+
+上式的计算需要整个trajectory， **论文还给出了使用单个transition进行task relabeling的方法** （利用到了soft Q值函数的定义，证明方法类似）：
+
+![[强化学习Hindsight Relabeling的三层境界/f93e45dfffff69abdb9ca4c6fd45cf70_MD5.png]]
+
+实验结果如下，相比于HER的各种采样方式提升很大：
+
+![[强化学习Hindsight Relabeling的三层境界/ec7ec5e4f5d43762250110ddf06e4e04_MD5.png]]
+
+## 4\. 总结
+
+以上三篇文章对hindsight relabeling的理解逐渐加深，从现实中得到启发式的HER，到从inverse RL出发的GHRL，再到从MaxEnt inverse RL的理论证明了最优采样分布的HIPI，理论性逐渐增强。最后，对于 [Multi-task](https://zhida.zhihu.com/search?content_id=130719717&content_type=Article&match_order=1&q=Multi-task&zhida_source=entity) RL我们不仅可以从RL的角度优化策略，同时也能从IRL的角度优化task的label，形式上类似 [EM算法](https://zhida.zhihu.com/search?content_id=130719717&content_type=Article&match_order=1&q=EM%E7%AE%97%E6%B3%95&zhida_source=entity) ，非常优美。
+
+编辑于 2020-08-21 01:02
+
+赞同 60

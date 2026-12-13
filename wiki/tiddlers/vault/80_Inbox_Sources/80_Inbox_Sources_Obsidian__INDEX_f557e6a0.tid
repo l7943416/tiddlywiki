@@ -1,0 +1,26 @@
+created: 20261213034321000
+domain: ai-engineering
+kind: index
+modified: 20261213034321000
+note-title: Obsidian 插件与工作流参考索引
+status: active
+tags: obsidian-vault 温区参考 80_Inbox_Sources Obsidian
+title: 80_Inbox_Sources/Obsidian/_INDEX
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 80_Inbox_Sources/Obsidian/_INDEX.md
+vault-zone: 80_Inbox_Sources
+
+# `80_Inbox_Sources/Obsidian` · 插件配置与 Git 版本控制参考（7 篇）
+
+返回：[[全库总导航|Obsidian全库总目录]] ｜ [[信源缓冲总目录|80_Inbox_Sources/_INDEX]] ｜ [[热区总目录|_MASTER_INDEX]]
+
+| 指南文档链接 | 覆盖插件 / 能力 | 一句话用途说明 |
+| :--- | :--- | :--- |
+| [[80_Inbox_Sources/Obsidian/Obsidian 插件：Calendar 简单使用的阅历和任务管理方式-Pkmer|Obsidian 插件：Calendar 简单使用的阅历和任务管理方式-Pkmer]] | `Calendar` | 日历视图与日记/任务轻量管理 |
+| [[80_Inbox_Sources/Obsidian/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer|Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer]] | `Clear unused images` | 扫描并清理库内无引用的冗余图片附件 |
+| [[80_Inbox_Sources/Obsidian/Obsidian 插件：Floating Search 给 Obsidian 增加悬浮搜索功能-Pkmer|Obsidian 插件：Floating Search 给 Obsidian 增加悬浮搜索功能-Pkmer]] | `Floating Search` | 全局悬浮预览式快速全文搜索 |
+| [[80_Inbox_Sources/Obsidian/Obsidian 插件：Local image plus 将网络图片自动变为本地-Pkmer|Obsidian 插件：Local image plus 将网络图片自动变为本地-Pkmer]] | `Local Images Plus` | 自动拉取剪藏笔记中的外链图片并本地化 |
+| [[80_Inbox_Sources/Obsidian/Obsidian 插件：Textgenerator 简洁易用的 AI 书写增强-Pkmer|Obsidian 插件：Textgenerator 简洁易用的 AI 书写增强-Pkmer]] | `Text Generator` | Obsidian 内置 LLM 文本生成与模板增强 |
+| [[80_Inbox_Sources/Obsidian/Obsidian 插件：smart-connections 用 AI 查询本地库-Pkmer|Obsidian 插件：smart-connections 用 AI 查询本地库-Pkmer]] | `Smart Connections` | 基于本地向量的相似笔记关联与 AI 问答 |
+| [[80_Inbox_Sources/Obsidian/obsidian和Git连用实现版本控制（obsidian Git插件介绍） by 软通达 - Obsidian中文教程 - Obsidian Publish|obsidian和Git连用实现版本控制（obsidian Git插件介绍） by 软通达 - Obsidian中文教程 - Obsidian Publish]] | `Obsidian Git` | 通过 Git 自动提交、备份与多端同步知识库 |

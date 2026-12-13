@@ -1,9 +1,9 @@
-caption: 知识库演进与蒸馏变更日志（Vault Changelog）
-created: 20261213031450000
+created: 20261213034507000
 domain: meta-governance
 evidence-grade: A
 kind: changelog
-modified: 20261213031450000
+modified: 20261213034507000
+note-title: 知识库演进与蒸馏变更日志（Vault Changelog）
 status: active
 tags: obsidian-vault 热区主档 00_Index
 title: _CHANGELOG
@@ -15,6 +15,19 @@ vault-zone: 00_Index
 # 知识库演进与蒸馏变更日志（Vault Changelog）
 
 本账本按时间倒序记录每次对常青分区的创建、无损合并与淘汰归档操作，附带 `deja` 会话溯源编号，确保每一条知识资产可审计、可回溯。
+
+---
+
+## 2026-12-13 · 全库 `00–90` 分区统一重构、`_resources/` 附件池按区拆分与冷区索引收口 `(deja:5cf6ec0b)`
+
+- **全库目录收束为 `00–90` 十大分舱**：保持热核心 `00_Index`–`40_Life_Analytics` 检索边界不变，将原根目录散落的 `16` 个未编号目录无损归位至 `50–90`：
+  - `50_Literature_Writing/`：收拢 `文学/`（`2,347` 篇作品、`473` 作家档案、`4` 个 `.base`）与 `笔记/`（写作技法总纲、自创作、深耕2021、彩云作品），新建统一分区目录 `50_Literature_Writing/_INDEX.md`；
+  - `60_History/`：由原 `历史/` 直接更名，保持一级平铺结构；
+  - `70_Recipes/`：由原 `食谱/` 直接更名，保留 `AGENT.md`、本地配图与抓取脚本相对结构；
+  - `80_Inbox_Sources/`：保留目录名以兼容 `joplin-ops` 默认导出路径，收拢 `Clippings/`（`119` 篇不可变原档正文零改写，全部 `SHA-256` 核验一致）、`book/` 与 `Obsidian/`；
+  - `90_Cold_Archive/`：保留 `superseded/` 与 `inbox_unsorted/`，收拢旧项目 `legacy_projects/reddit/`、历史镜像日志 `legacy_mirror_logs/`（原 `archive/`）及已卸载插件残余 `legacy_plugins/`（`smart-chats/`、`textgenerator/`、`Tags/`、`_resources_space/`）。
+- **根目录 `_resources/` 附件池按归属彻底拆分**：将 `Syncthing` 参考图（`12` 张 PNG）迁入 `20_Linux_System/Syncthing_自动启动配置参考_assets/` 并清除空目录 `20_Linux_System/Syncthing_自动启动配置参考/`；其余配图按归属分别迁入 `80_Inbox_Sources/Clippings/_resources/`、`80_Inbox_Sources/Obsidian/_resources/`、`80_Inbox_Sources/_resources/` 与 `90_Cold_Archive/_resources/`，彻底清空并移除根目录 `_resources/`，根目录非隐藏功能目录精简为 `00–90` 加 `4` 个必要运行态目录（`Brain/`、`scripts/`、`copilot/`、`gemini-scribe/`）。
+- **全库引用、Bases 过滤、账本与同步规则同步**：批量重写 `50_Literature_Writing/文学/` 全部 `4` 个 `.base`、`22` 份书目 `_目录.md` 与 `473` 份作家页的 `file.inFolder("50_Literature_Writing/文学...")` 过滤条件及全库跨区链接；同步更新 `00_Index/_CLIPPINGS_LEDGER.json`、[[_VAULT_SCHEMA]]、[[_MASTER_INDEX]]、根目录 [[_INDEX.md|Obsidian全库总目录]]、[AGENTS.md](../AGENTS.md) 与 `.gitignore` 白名单（保持 `.okignore` 与 `Brain/_brain.yaml` 仅放行 `00–40` 热核心不变）。
 
 ---
 

@@ -1,0 +1,184 @@
+title: $:/custom/styles/databases.css
+tags: $:/tags/Stylesheet
+type: text/css
+
+.tw-db-wrap {
+  font-size: 0.94em;
+}
+.tw-db-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.75rem 0 1rem;
+}
+.tw-db-stat {
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(128,128,128,0.28);
+  background: rgba(128,128,128,0.06);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.tw-db-stat-val {
+  font-weight: 700;
+  font-size: 1.08em;
+}
+.tw-db-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(128,128,128,0.28);
+}
+.tw-db-tab-btn {
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid rgba(128,128,128,0.35);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.92em;
+}
+.tw-db-tab-btn:hover {
+  background: rgba(128,128,128,0.12);
+}
+.tw-db-tab-btn.tw-db-tab-active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  font-weight: 600;
+}
+.tw-db-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.6rem 0 0.9rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(128,128,128,0.06);
+  border: 1px solid rgba(128,128,128,0.2);
+}
+.tw-db-toolbar input,
+.tw-db-toolbar select {
+  padding: 0.25rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid rgba(128,128,128,0.4);
+  font-size: 0.92em;
+}
+.tw-db-scroll {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.tw-db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.tw-db-table th,
+.tw-db-table td {
+  padding: 0.42rem 0.55rem;
+  border-bottom: 1px solid rgba(128,128,128,0.22);
+  text-align: left;
+  vertical-align: middle;
+}
+.tw-db-table th {
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(128,128,128,0.09);
+}
+.tw-db-table tbody tr:hover {
+  background: rgba(128,128,128,0.06);
+}
+.tw-db-table tfoot td {
+  font-weight: 600;
+  background: rgba(128,128,128,0.08);
+  border-top: 2px solid rgba(128,128,128,0.32);
+}
+.tw-db-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tw-db-nowrap {
+  white-space: nowrap;
+}
+.tw-db-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.84em;
+  border: 1px solid rgba(128,128,128,0.32);
+  background: rgba(128,128,128,0.08);
+  white-space: nowrap;
+}
+.tw-db-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 0.85rem;
+  margin: 0.75rem 0 1rem;
+}
+.tw-db-card {
+  padding: 0.85rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(128,128,128,0.28);
+  background: rgba(128,128,128,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.tw-db-card-title {
+  font-weight: 700;
+  font-size: 1.02em;
+  line-height: 1.35;
+}
+.tw-db-card-meta {
+  font-size: 0.86em;
+  opacity: 0.85;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.tw-db-kanban {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+  margin: 0.75rem 0 1rem;
+}
+.tw-db-kanban-col {
+  border: 1px solid rgba(128,128,128,0.28);
+  border-radius: 8px;
+  background: rgba(128,128,128,0.04);
+  padding: 0.6rem;
+}
+.tw-db-kanban-head {
+  font-weight: 700;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(128,128,128,0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tw-db-kanban-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 620px;
+  overflow-y: auto;
+}
+.tw-db-group-head {
+  margin: 1rem 0 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border-left: 3px solid #2563eb;
+  background: rgba(128,128,128,0.07);
+  font-weight: 600;
+}
+.tw-db-inline-select {
+  font-size: 0.86em;
+  padding: 0.12rem 0.3rem;
+  border-radius: 4px;
+  border: 1px solid rgba(128,128,128,0.35);
+}

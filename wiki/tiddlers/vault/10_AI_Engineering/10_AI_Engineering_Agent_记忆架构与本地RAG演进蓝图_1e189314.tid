@@ -1,9 +1,9 @@
-caption: Agent 记忆架构、防重复犯错闭环与 RX 9060 XT 本地 RAG 演进蓝图
-created: 20261205102651000
+created: 20261213034321000
 domain: ai-engineering
 evidence-grade: A
 kind: architecture
-modified: 20261205102651000
+modified: 20261213034321000
+note-title: Agent 记忆架构、防重复犯错闭环与 RX 9060 XT 本地 RAG 演进蓝图
 review-after: 2027-06-05
 status: active
 tags: obsidian-vault 热区主档 10_AI_Engineering
@@ -29,7 +29,7 @@ vault-zone: 10_AI_Engineering
 | **L1 情景原始证据层** | 跨 6 客户端原始对话、报错原文、成功命令序列、文件演化归因 | `deja-vu v0.25.0` (`index.db`) | 零大模型改写保留原话；严禁将原始会话流水账倒灌进 Wiki |
 | **L2 认知与过程控制面** | 偏好规则、Wilson 置信度、`ret-*` 拒斥墓碑、ADR 决策、死路库、Skill 提案 | `Open Second Brain v1.98.0` | 不存放数万字领域长报告；覆写既有 `SKILL.md` 必须经人类 CLI 审批 |
 | **L3 领域编译知识库** | 经一手核验合并的 AI 工程、Linux 运维、游戏机制与生活精算常青专题 | `obsidian-vault`（热分区 `00–40`） | 严禁同主题建 `_v2`/`_扩展版` 分裂副本；废弃旧稿移入 `90_Cold_Archive/superseded/` |
-| **L4 异构文献与话题沙盒** | 论文库（Zotero 795 项）、书库（Calibre 1,168 本）及单议题深度讨论包 | `zotero-cli` / `calibredb` / `Topic Notebook` | 冷语料（`文学/` 2,374 篇、`reddit/` 571 篇）严禁进入默认每轮自动召回 |
+| **L4 异构文献与话题沙盒** | 论文库（Zotero 795 项）、书库（Calibre 1,168 本）及单议题深度讨论包 | `zotero-cli` / `calibredb` / `Topic Notebook` | 冷语料（`50_Literature_Writing/文学/` 2,374 篇、`90_Cold_Archive/legacy_projects/reddit/` 571 篇）严禁进入默认每轮自动召回 |
 
 ---
 
@@ -69,9 +69,9 @@ vault-zone: 10_AI_Engineering
 
 ### 1. 冷热隔离与本地 `RX 9060 XT 16GB` 语义升级实况（`2026-12-03` 更新）
 - **当前已落地双引擎底座**：
-  1. `obsidian-vault` 已通过 `Brain/_brain.yaml` 的 `vault.include_paths` 严格锁定 `00_Index` 至 `40_Life_Analytics` 五大热分区（彻底屏蔽 `文学/` 与冷区噪声），作为只读源 `obsidian-kb` 接入 OSB 跨库混合检索。
+  1. `obsidian-vault` 已通过 `Brain/_brain.yaml` 的 `vault.include_paths` 严格锁定 `00_Index` 至 `40_Life_Analytics` 五大热分区（彻底屏蔽 `50_Literature_Writing/文学/` 与冷区噪声），作为只读源 `obsidian-kb` 接入 OSB 跨库混合检索。
   2. **零常驻本地神经检索引擎 `qmd-kb` 已实盘上线**：采用 `BM25 + Qwen3-Embedding-0.6B-Q8_0 + Qwen3-Reranker-0.6B` 组合，直接覆盖 `obsidian-vault` 热区与 PTGI 知识库集合；在跨语言（英查中）与中文概念检索上显著优于纯词法与 `hashing-ngram-v1`，并已配套 `qmd-search` 技能供跨 Harness 优先调用。
-- **多模态 RAG 与长文检索增量模式**（蒸馏自 `Clippings/一文读懂什么是RAG，如何搭建多模态RAG降低大模型幻觉.md` 与 `LongRAG` `arXiv:2410.18050`）：
+- **多模态 RAG 与长文检索增量模式**（蒸馏自 `80_Inbox_Sources/Clippings/一文读懂什么是RAG，如何搭建多模态RAG降低大模型幻觉.md` 与 `LongRAG` `arXiv:2410.18050`）：
   1. **两条多模态路线**：路线一为统一多模态向量检索（早期 CLIP 已演进至 ColPali / VLM Embedding）；路线二为**「图表提取 → VLM 生成检索优化摘要建索 → 命中后回传原始高清图表送入 VLM 作答」**，在财报/论文含密集数值表格场景下精度显著高于纯文字 OCR。
   2. **混合向量与双视角长文检索**：`BGE-M3`（`8192` token 上限）单模型同时输出稠密向量（Dense）与稀疏词法向量（Sparse），与本机 `qmd-kb` 混合检索理念一致；针对超长文档，可参考 `LongRAG`（`arXiv:2410.18050`）以「全局摘要脉络 + 细粒度片段」双视角缓解长上下文注意力衰减。
   3. **后训练记忆前沿信号**（蒸馏自 Raschka & Lambert 2026-02 访谈）：云端为单用户实时微调权重在经济上不可行，高质量上下文工程仍是唯一现实解；下一代前沿正转向将**上下文压缩训练为模型原生动作（Compaction as an Action）**以及**递归语言模型（Recursive Language Models）**分治处理超长语料。
@@ -79,11 +79,11 @@ vault-zone: 10_AI_Engineering
   5. **生产记忆安全与一致性底线（`2026-12-05` 增补）**：① 始终将召回记忆视为**不可信输入**（防御经记忆库植入的二次 Prompt Injection 与过期指令），必须结合当前真实文件/命令结果复核；② 严守「**改/删源文件 ≠ 搜索索引已同步 ≠ 当前会话上下文已刷新**」三层一致性验收；③ 严禁将明文密钥、凭据或个人敏感信息写入对话长记忆。
 - **情报采集与开源 RAG 平台边界注记**：
   1. **外部情报工作流（`Agent-Reach + TrendRadar` 范式适配）**：吸收 `Panniantong/Agent-Reach` 的三项优秀架构设计——**编排与执行分离**（不自建爬虫代理，直接调用成熟社区 CLI）、**Channel + 有序 Backend 实测自愈路由**、以及**把 `doctor` 环境体检暴露为 MCP 工具**；但**严格否决原剪藏将情报直接写入 `Hindsight` 的做法**（参见第二节 ADR 冲突），本机统一路由为 `TrendRadar MCP / 内容抓取 → L3 obsidian-vault（经 R-E-D-S 蒸馏）或 L4 Topic Notebook`，且 Reddit 通道继续优先走本机专用 `mcp-reddit` 规避 Cookie 封号风险。
-  2. **团队级开源编排平台分界**：`Dify`、`FastGPT`、`MaxKB`、`AnythingLLM`、`RAGFlow` 面向企业 Web 应用编排与团队知识库部署，与本机单人多 Harness 轻量文件底座定位不同（注：`Clippings/AI知识库：FastGPT...` 原文为夹带严重技术幻觉的营销软文，已被过滤未采信）。
+  2. **团队级开源编排平台分界**：`Dify`、`FastGPT`、`MaxKB`、`AnythingLLM`、`RAGFlow` 面向企业 Web 应用编排与团队知识库部署，与本机单人多 Harness 轻量文件底座定位不同（注：`80_Inbox_Sources/Clippings/AI知识库：FastGPT...` 原文为夹带严重技术幻觉的营销软文，已被过滤未采信）。
   3. **关于 `Open Second Brain v2.0.0`（`2026-11-23` 发布）**：虽新增 Append-only 存储、`Topics` 与 `o2b dream queue` 本机 Agent 代工，但引入了破坏性 `dream owner` 门禁且需先验证本机 CLI 通过 `o2b dream agent check`，且本机计划于 `2026-12-30` 评估是否继续保留 OSB，在此之前保持现有稳定拓扑不贸然升级。
 
 ### 2. 类 Gemini Notebook（原 NotebookLM）小知识库聚合讨论方案
-Google 已将原 `NotebookLM` 更名为 **`Gemini Notebook`**（`notebook.google.com`）并于 `2026-11` 推出企业级 **Gemini Notebook API**（个人免费/Pro 档暂未开放直连 API）。其标杆功能基线包括外部 `Discover` 来源探索、Studio 多模式音视频摘要（含中文摘要/深入/评论/辩论）、自动生成可回溯原引文的**学习卡（Flashcards）**与**测验（Quizzes）**，以及公开只读/仅对话（Chat-Only）分享模式；第三方插件 `zotero-gemini-notebook`（原 `zotero-notebooklm`）可桥接 Zotero，但机密资料仍不宜上传公有云（注：`Clippings/Gemini in Zotero，全文 AI，免费不限量！.md` 属 2024 年废弃 `makersuite` / `gemini-pro 1.0` 免费 60 RPM 过期软文，仅保留「单篇长论文整篇喂入优于机械切块 RAG」这一设计直觉）。
+Google 已将原 `NotebookLM` 更名为 **`Gemini Notebook`**（`notebook.google.com`）并于 `2026-11` 推出企业级 **Gemini Notebook API**（个人免费/Pro 档暂未开放直连 API）。其标杆功能基线包括外部 `Discover` 来源探索、Studio 多模式音视频摘要（含中文摘要/深入/评论/辩论）、自动生成可回溯原引文的**学习卡（Flashcards）**与**测验（Quizzes）**，以及公开只读/仅对话（Chat-Only）分享模式；第三方插件 `zotero-gemini-notebook`（原 `zotero-notebooklm`）可桥接 Zotero，但机密资料仍不宜上传公有云（注：`80_Inbox_Sources/Clippings/Gemini in Zotero，全文 AI，免费不限量！.md` 属 2024 年废弃 `makersuite` / `gemini-pro 1.0` 免费 60 RPM 过期软文，仅保留「单篇长论文整篇喂入优于机械切块 RAG」这一设计直觉）。
 
 全局 RAG 解决“大海捞针”，而单议题深度对质依赖**强封闭话题边界 + 三档上下文直塞（`Full` / `Digest` / `Off`）+ 强制引文溯源**：
 

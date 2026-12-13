@@ -1,0 +1,100 @@
+active-years: 2021–2025
+author-name: 邱然
+books-count: 0
+circle: 马华文学
+columns: 新秀个人特辑
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.6 小时
+first-year: 2021
+genres: 副刊创作、新诗
+last-year: 2025
+modified: 20261213034321000
+note-title: 作者档案：邱然
+note-type: author
+primary-count: 16
+region: 马来西亚
+sinchew-count: 16
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 邱然
+total-chars: 18422
+total-k: 18.4 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/邱然.md
+vault-zone: 50_Literature_Writing
+works-count: 16
+
+# 邱然
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `16` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `16` 篇），主署名正文约 `18,422` 字
+- **副刊活跃年份**：`2021–2025`
+- **专栏 / 特辑**：`新秀个人特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-06-24` | [[托雷多大教堂|邱然托雷多大教堂]] | 星洲日报·文艺春秋 | `544` |
+| `2025-04-18` | [[看话剧|邱然看话剧]] | 星洲日报·文艺春秋 | `3,879` |
+| `2025-02-21` | [[青苔—— 2024春天写于巴黎拉雪兹神父公墓|邱然青苔_2024春天写于巴黎拉雪兹神父公墓]] | 星洲日报·文艺春秋 | `520` |
+| `2024-06-25` | [[上海1.0——写于上海|邱然上海10写于上海]] | 星洲日报·文艺春秋 | `632` |
+| `2024-05-21` | [[灵隐寺|邱然灵隐寺]] | 星洲日报·文艺春秋 | `1,963` |
+| `2024-04-12` | [[给历史以老去的一粒灰尘|邱然给历史以老去的一粒灰尘]] | 星洲日报·文艺春秋 | `473` |
+| `2023-11-14` | [[当潮汐温柔地涌起|邱然当潮汐温柔地涌起]] | 星洲日报·文艺春秋 | `1,692` |
+| `2022-12-02` | [[诗作四首|新秀个人特辑二诗作四首邱然]] | 新秀个人特辑 | `1,001` |
+| `2022-12-02` | [[如果我有一片海|新秀个人特辑一如果我有一片海邱然]] | 新秀个人特辑 | `4,198` |
+| `2022-07-01` | [[在路上|邱然在路上]] | 星洲日报·文艺春秋 | `292` |
+| `2022-04-01` | [[何必让我的窗金灿灿|邱然何必让我的窗金灿灿]] | 星洲日报·文艺春秋 | `176` |
+| `2021-12-28` | [[舌尖所及，不是他乡|邱然舌尖所及不是他乡]] | 星洲日报·文艺春秋 | `2,353` |
+| `2021-12-10` | [[酒狂|邱然酒狂]] | 星洲日报·文艺春秋 | `165` |
+| `2021-11-16` | [[诗就这样长出来|邱然诗就这样长出来]] | 星洲日报·文艺春秋 | `152` |
+| `2021-10-12` | [[草，一种植物|邱然草一种植物]] | 星洲日报·文艺春秋 | `198` |
+| `2021-09-10` | [[咖啡夜半|邱然咖啡夜半]] | 星洲日报·文艺春秋 | `184` |

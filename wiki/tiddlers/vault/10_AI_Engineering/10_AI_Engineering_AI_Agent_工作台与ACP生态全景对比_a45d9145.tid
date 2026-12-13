@@ -1,9 +1,9 @@
-caption: AI Agent 工作台、OpenCode 2.x 与 Google Antigravity ACP 生态全景对比
-created: 20261208145728000
+created: 20261213034321000
 domain: ai-engineering
 evidence-grade: A
 kind: comparison
-modified: 20261208145728000
+modified: 20261213034321000
+note-title: AI Agent 工作台、OpenCode 2.x 与 Google Antigravity ACP 生态全景对比
 review-after: 2027-06-08
 status: active
 tags: obsidian-vault 热区主档 10_AI_Engineering
@@ -52,8 +52,8 @@ vault-zone: 10_AI_Engineering
 | **内核级增强插件** | `oh-my-opencode-slim` / `plannotator` / `crit` | `"opencode": ">=2.3.0"` V2 插件 | 提供分工子代理分屏（需搭配后台 `service` 或 `--server`），或在改代码前拦截计划弹出本地浏览器划线批注 |
 
 ### 1. 多代理分工插件与 `OpenCode 2.4.3` 实操补充（剪藏去重与 `1.x` 纠偏）
-- **可复用多代理角色路由思想**（源自 `Clippings/OpenCode + Oh-My-OpenCode...`）：将主控拆解代理（`Sisyphus`）与专职异构模型解耦——强推理模型充当架构/深调专家（`Oracle`）、低价快模型并行扫库（`Explore`）、文档/源码检索代理（`Librarian`），并通过 `modelConcurrency` 对昂贵模型单独限流、以带最大迭代上限的 `/ralph-loop` 驱动闭环验收。原版 `oh-my-opencode` 因功能膨胀被社区批评过于臃肿，`OpenCode 2.x` 生态优先关注精简分支 `alvinunreal/oh-my-opencode-slim`（注意 `--standalone` 模式无法承载多窗格分屏，须连接共享后台 `service` 或 `--server`）。
-- **过期 `1.x` 假设与合规排雷**：`Clippings/OpenCode 速查表 - 文档共建.md`（`2026-03`）中的 `opencode upgrade v0.1.48`、旧 npm 包名 `opencode-ai` 及 `OPENCODE_EXPERIMENTAL_PLAN_MODE` 均停留在 `1.x` 契约；本机 `v2.4.3` 实测子命令集已演进为 `service`、`serve`、`acp`、`stats`、`session`、`mcp`、`plugin`、`models`、`machine`、`pair`、`run --server`（用于复用常驻服务避免 MCP 冷启动）及密钥引用 `{env:VAR}` / `{file:...}`。另须严厉剔除旧剪藏配置中的 `google/antigravity-*` OAuth 反代模型写法，避免触碰第五节所述封号红线。
+- **可复用多代理角色路由思想**（源自 `80_Inbox_Sources/Clippings/OpenCode + Oh-My-OpenCode...`）：将主控拆解代理（`Sisyphus`）与专职异构模型解耦——强推理模型充当架构/深调专家（`Oracle`）、低价快模型并行扫库（`Explore`）、文档/源码检索代理（`Librarian`），并通过 `modelConcurrency` 对昂贵模型单独限流、以带最大迭代上限的 `/ralph-loop` 驱动闭环验收。原版 `oh-my-opencode` 因功能膨胀被社区批评过于臃肿，`OpenCode 2.x` 生态优先关注精简分支 `alvinunreal/oh-my-opencode-slim`（注意 `--standalone` 模式无法承载多窗格分屏，须连接共享后台 `service` 或 `--server`）。
+- **过期 `1.x` 假设与合规排雷**：`80_Inbox_Sources/Clippings/OpenCode 速查表 - 文档共建.md`（`2026-03`）中的 `opencode upgrade v0.1.48`、旧 npm 包名 `opencode-ai` 及 `OPENCODE_EXPERIMENTAL_PLAN_MODE` 均停留在 `1.x` 契约；本机 `v2.4.3` 实测子命令集已演进为 `service`、`serve`、`acp`、`stats`、`session`、`mcp`、`plugin`、`models`、`machine`、`pair`、`run --server`（用于复用常驻服务避免 MCP 冷启动）及密钥引用 `{env:VAR}` / `{file:...}`。另须严厉剔除旧剪藏配置中的 `google/antigravity-*` OAuth 反代模型写法，避免触碰第五节所述封号红线。
 
 ---
 

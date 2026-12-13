@@ -1,5 +1,5 @@
 created: 20261212160000000
-modified: 20261213034000000
+modified: 20261213035000000
 tags: 导航
 title: 首页
 type: text/vnd.tiddlywiki
@@ -20,6 +20,17 @@ type: text/vnd.tiddlywiki
 <!-- STELLARIS-KB-PORTAL-END -->
 
 <!-- OBSIDIAN-VAULT-PORTAL-START -->
+---
+
+!! 原生交互数据库（Obsidian Bases → TiddlyWiki 原生视图）
+
+|!数据库入口 |!收录规模 |!支持多维视图 |
+|''[[书目与合集库]]'' |<$count filter="[tag[db-lit-collection]]"/> 部作品集 |总览表 · 书架卡片墙 · 阅读进度看板 · 按圈层分组 |
+|''[[文学作品库]]'' |<$count filter="[tag[db-lit-work]]"/> 篇作品 |全库总表 · 单行本与散篇 · 阅读进度看板 · 按圈层 · 精读记录 |
+|''[[文艺春秋数据库]]'' |<$count filter="[tag[db-lit-sinchew]]"/> 篇副刊 |时间轴 · 按专栏分组 · 花踪专题 · 按年份 · 长篇深度 · 新诗专辑 |
+|''[[作者数据库]]'' |<$count filter="[tag[db-lit-author]]"/> 位规范作者 |核心高频 · 单行本作家 · 文艺春秋高产榜 · 全表 · 卡片墙 · 圈层看板 |
+|''[[剪藏蒸馏账本数据库]]'' |<$count filter="[tag[db-clippings-ledger]]"/> 篇剪藏 |全量账本 · 按蒸馏状态分组 · 纠偏警示清单 |
+
 ---
 
 !! Obsidian 全库同步专区（<$count filter="[tag[obsidian-vault]type[text/markdown]]"/> 篇 Markdown · <$count filter="[tag[热区图片]]"/> 张热区静态图片）
@@ -48,21 +59,12 @@ type: text/vnd.tiddlywiki
 ** <$link/>
 </$list>
 
-!!! 温区缓冲与参考（<$count filter="[tag[温区参考]type[text/markdown]]"/> 篇）
+!!! 扩展与归档分区（`50`–`90`）
 
 |!分区 |!文档数 |!分区目录入口 |
-|`80_Inbox_Sources` |<$count filter="[field:vault-zone[80_Inbox_Sources]type[text/markdown]]"/> |[[80_Inbox_Sources/_INDEX]] |
-|`Clippings` |<$count filter="[field:vault-zone[Clippings]type[text/markdown]]"/> |[[Clippings/_INDEX]] |
-|`Obsidian` |<$count filter="[field:vault-zone[Obsidian]type[text/markdown]]"/> |[[Obsidian/_INDEX]] |
-|`食谱` |<$count filter="[field:vault-zone[食谱]type[text/markdown]]"/> |[[食谱/_INDEX]] |
-
-!!! 冷区与个人藏书（<$count filter="[tag[冷区归档]type[text/markdown]]"/> 篇）
-
-|!分区 |!文档数 |!分区目录入口 |
-|`文学` |<$count filter="[field:vault-zone[文学]type[text/markdown]]"/> |[[文学/_INDEX]] · [[文艺春秋目录|文学/sinchew_文艺春秋/_INDEX]] |
-|`历史` |<$count filter="[field:vault-zone[历史]type[text/markdown]]"/> |[[历史/_INDEX]] |
-|`笔记` |<$count filter="[field:vault-zone[笔记]type[text/markdown]]"/> |[[笔记/_INDEX]] |
-|`book` |<$count filter="[field:vault-zone[book]type[text/markdown]]"/> |[[book/_INDEX]] |
-|`90_Cold_Archive` |<$count filter="[field:vault-zone[90_Cold_Archive]type[text/markdown]]"/> |[[90_Cold_Archive/_INDEX]] |
-|`reddit` |<$count filter="[field:vault-zone[reddit]type[text/markdown]]"/> |（前往 [[分区按标签浏览]] 或搜索查看） |
+|`50_Literature_Writing` |<$count filter="[field:vault-zone[50_Literature_Writing]type[text/markdown]]"/> |[[文学总索引|50_Literature_Writing/文学/_INDEX]] · [[笔记索引|50_Literature_Writing/笔记/_INDEX]] · [[文艺春秋|50_Literature_Writing/文学/sinchew_文艺春秋/_INDEX]] |
+|`60_History` |<$count filter="[field:vault-zone[60_History]type[text/markdown]]"/> |[[历史索引|60_History/_INDEX]] |
+|`70_Recipes` |<$count filter="[field:vault-zone[70_Recipes]type[text/markdown]]"/> |[[食谱索引|70_Recipes/_INDEX]] |
+|`80_Inbox_Sources` |<$count filter="[field:vault-zone[80_Inbox_Sources]type[text/markdown]]"/> |[[缓冲索引|80_Inbox_Sources/_INDEX]] · [[剪藏|80_Inbox_Sources/Clippings/_INDEX]] · [[书库|80_Inbox_Sources/book/_INDEX]] · [[Obsidian参考|80_Inbox_Sources/Obsidian/_INDEX]] |
+|`90_Cold_Archive` |<$count filter="[field:vault-zone[90_Cold_Archive]type[text/markdown]]"/> |[[冷归档索引|90_Cold_Archive/_INDEX]] |
 <!-- OBSIDIAN-VAULT-PORTAL-END -->

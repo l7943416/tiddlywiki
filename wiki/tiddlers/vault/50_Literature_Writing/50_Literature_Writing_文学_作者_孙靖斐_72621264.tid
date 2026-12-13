@@ -1,0 +1,92 @@
+active-years: 2022–2025
+author-name: 孙靖斐
+books-count: 0
+circle: 合集与机构
+columns: 3·8妇女节特辑、文学Q&A、特辑·非常文学奖
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.1 小时
+first-year: 2022
+genres: 访谈与对谈、副刊创作
+last-year: 2025
+modified: 20261213034321000
+note-title: 作者档案：孙靖斐
+note-type: author
+primary-count: 2
+region: 马来西亚（星洲日报）
+sinchew-count: 8
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/合集与机构 db-lit-author
+tier: 高频副刊作家
+title: 孙靖斐
+total-chars: 1659
+total-k: 1.7 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/孙靖斐.md
+vault-zone: 50_Literature_Writing
+works-count: 8
+
+# 孙靖斐
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：合集与机构 · 马来西亚（星洲日报）
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `8` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `8` 篇），主署名正文约 `1,659` 字
+- **副刊活跃年份**：`2022–2025`
+- **专栏 / 特辑**：`3·8妇女节特辑` · `文学Q&A` · `特辑·非常文学奖`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-08-01` | [[当我写不出来的时候 06：找回写作的自己|文学QA当我写不出来的时候_06找回写作的自己]]（合辑/合著） | 文学Q&A | `856` |
+| `2025-08-01` | [[当我写不出来的时候 05：是累了，还是真写不出了？|文学QA当我写不出来的时候_05是累了还是真写不出了]]（合辑/合著） | 文学Q&A | `757` |
+| `2025-08-01` | [[当我写不出来的时候 04：逃避写作篇|文学QA当我写不出来的时候_04逃避写作篇]]（合辑/合著） | 文学Q&A | `643` |
+| `2025-08-01` | [[当我写不出来的时候 03：写不出时，最常说的一句话……|文学QA当我写不出来的时候_03写不出时最常说的一句话]]（合辑/合著） | 文学Q&A | `589` |
+| `2025-08-01` | [[当我写不出来的时候 02：最痛苦的经验|文学QA当我写不出来的时候_02最痛苦的经验]]（合辑/合著） | 文学Q&A | `879` |
+| `2025-08-01` | [[当我写不出来的时候 01：创作习惯篇|文学QA当我写不出来的时候_01创作习惯篇]]（合辑/合著） | 文学Q&A | `1,604` |
+| `2024-08-30` | [[先刷掉比AI创作更油腻的作品|特辑非常文学奖孙靖斐先刷掉比AI创作更油腻的作品]] | 特辑·非常文学奖 | `1,126` |
+| `2022-03-04` | [[打怪专用绿宠专卖店|38妇女节特辑孙靖斐打怪专用绿宠专卖店]] | 3·8妇女节特辑 | `533` |

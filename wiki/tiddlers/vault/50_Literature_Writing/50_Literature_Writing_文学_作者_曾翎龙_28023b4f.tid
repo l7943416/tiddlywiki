@@ -1,0 +1,86 @@
+active-years: 2020–2022
+author-name: 曾翎龙
+books-count: 0
+circle: 合集与机构
+columns: 4·23书香日特辑
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.0 小时
+first-year: 2020
+genres: 书评与纪念、副刊创作
+last-year: 2022
+modified: 20261213034321000
+note-title: 作者档案：曾翎龙
+note-type: author
+primary-count: 1
+region: 马来西亚（星洲日报）
+sinchew-count: 2
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/合集与机构 db-lit-author
+tier: 副刊收录作者
+title: 曾翎龙
+total-chars: 548
+total-k: 0.5 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/曾翎龙.md
+vault-zone: 50_Literature_Writing
+works-count: 2
+
+# 曾翎龙
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：合集与机构 · 马来西亚（星洲日报）
+- **作者层级**：`副刊收录作者`
+- **本库收录**：共 `2` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `2` 篇），主署名正文约 `548` 字
+- **副刊活跃年份**：`2020–2022`
+- **专栏 / 特辑**：`4·23书香日特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2022-04-26` | [[我的字迹，我的书（下篇）|423书香日特辑我的字迹我的书下篇]]（合辑/合著） | 4·23书香日特辑 | `580` |
+| `2020-04-14` | [[屙青屎和一颈血|曾翎龙屙青屎和一颈血]] | 星洲日报·文艺春秋 | `548` |

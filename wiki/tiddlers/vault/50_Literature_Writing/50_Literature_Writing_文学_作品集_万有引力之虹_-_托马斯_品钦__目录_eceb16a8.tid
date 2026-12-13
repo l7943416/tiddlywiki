@@ -1,0 +1,83 @@
+author: 托马斯·品钦
+author-page: 托马斯·品钦
+book-title: 万有引力之虹
+category: 外国经典与现当代
+circle: 外国文学
+created: 20261213034321000
+domain: literature
+est-hours: 20.5 小时
+genre: 长篇小说
+item-count: 6
+modified: 20261213034321000
+note-source: 霹雳书坊
+note-title: 《万有引力之虹》目录（托马斯·品钦）
+note-type: collection
+reading-status: 未读
+region: 美国
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/书目合集 文学/圈层/外国文学 db-lit-collection
+title: 50_Literature_Writing/文学/作品集/万有引力之虹 - 托马斯·品钦/_目录
+total-chars: 615982
+total-k: 616.0 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作品集/万有引力之虹 - 托马斯·品钦/_目录.md
+vault-zone: 50_Literature_Writing
+
+# 《万有引力之虹》· 托马斯·品钦
+
+返回：[[文学总索引|50_Literature_Writing/文学/_INDEX]] ｜ [[作者档案：托马斯·品钦|托马斯·品钦]] ｜ [[书目与合集库]]
+
+- **作者**：[[托马斯·品钦]]（美国 · 外国文学）
+- **体裁分类**：长篇小说（外国经典与现当代）
+- **收录规模**：`6` 篇/章，约 `615,982` 字（不含维基参考条目）
+- **阅读进度**：`未读`
+
+## 作品简介
+
+《万有引力之虹》像许多后现代主义小说一样，没有什么故事情节，全书由许多零散插曲和作者似是而非的议论构成，内容包括现代物理、火箭工程、高等数学、性心理学、变态性爱等等。小说的线索围绕着德国的V-2火箭展开。V-2火箭袭击伦敦，美国和英国情报机构都想弄到火箭的秘密。他们发现美国军官发生性行为的地方，往往是火箭的落点。于是开始对这问题进行研究，吸引和牵连了许多人，一位研究巴甫洛夫学说的军官甚至认为这个美国军官的头脑里有个支配生死的开关，决定利用他的感应能力，派他到敌后去刺探火箭秘密。随后小说又以不少篇幅描写了德国军官的性虐待狂和性变态，论述了科技和性欲总是结合在一起并向死亡发展的荒谬理论。小说还提出了“热寂说”，即宇宙中的热能散发完后会冷寂下来，整个世界将会冰冻，作者认为人类社会中的一切活动也能用“热寂”法则来解释，各种狂热在热能消耗光之后也都会冷寂，趋向死亡。“万有引力之虹”是火箭发射后形成的弧线，火箭摧毁一切，作者认为它是死亡的象征，同时也是现代世界的象征，因而被用作书名。
+
+## 篇目与章节目录
+
+| 序号 | 篇目 / 章节 | 体裁 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| 资料 | [[万有引力之虹（维基百科条目）]] | 作家与作品资料 | `1,786` |
+| `01` | [[译者的话|01 译者的话]] | 序跋与附录 | `3,662` |
+| `02` | [[零之下|02 零之下]] | 长篇小说 | `138,856` |
+| `03` | [[埃尔曼·戈林赌场的休假|03 埃尔曼·戈林赌场的休假]] | 长篇小说 | `74,740` |
+| `04` | [[在占领区|04 在占领区]] | 长篇小说 | `254,718` |
+| `05` | [[反作用力 1020|05 反作用力 1020]] | 长篇小说 | `110,255` |
+| `06` | [[注释|06 注释]] | 序跋与附录 | `33,751` |
+
+## 动态阅读视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学/作品集/万有引力之虹 - 托马斯·品钦")'
+    - 'type == "work"'
+properties:
+  note.chapter_no:
+    displayName: "序号"
+  note.title:
+    displayName: "篇目"
+  note.genre:
+    displayName: "体裁"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "章节进度表"
+    sort:
+      - property: chapter_no
+        direction: ASC
+    order:
+      - chapter_no
+      - file.name
+      - genre
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

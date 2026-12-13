@@ -1,0 +1,85 @@
+active-years: 单行本/散篇典藏
+author-name: 陈思安
+books-count: 0
+circle: 中国大陆
+created: 20261213034321000
+cross-badge: 散篇
+domain: literature
+est-hours: 1.5 小时
+genres: 短篇小说、中短篇小说
+modified: 20261213034321000
+note-title: 作者档案：陈思安
+note-type: author
+primary-count: 2
+region: 中国大陆
+sinchew-count: 0
+standalone-count: 2
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/中国大陆 db-lit-author
+tier: 核心典藏作家
+title: 陈思安
+total-chars: 43856
+total-k: 43.9 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/陈思安.md
+vault-zone: 50_Literature_Writing
+works-count: 2
+
+# 陈思安
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：中国大陆 · 中国大陆
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `2` 篇（单行本 `0` 部 · 独立散篇 `2` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `43,856` 字
+
+## 作家简介
+
+陈思安，中国当代小说家兼戏剧编导，长期在舞台剧场与小说创作间穿行（2026 年出版中篇集《穿行》）。本库收录其小说《活食》《森林里的七个夜晚》。
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| 短篇小说 | [[活食|活食 - 陈思安]] | 单篇收藏 | `11,067` |
+| 短篇小说 | [[森林里的七个夜晚|森林里的七个夜晚 - 陈思安]] | 单篇收藏 | `32,789` |

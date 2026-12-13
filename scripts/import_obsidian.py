@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Convert obsidian-vault Markdown notes and hot-core images into TiddlyWiki 5 Node.js tiddlers."""
+"""Convert obsidian-vault Markdown notes, structured Bases metadata, ledger, and hot-core images into TiddlyWiki 5."""
 
 from __future__ import annotations
 
 import hashlib
+import json
 import mimetypes
 import os
 import posixpath
@@ -29,23 +30,33 @@ HOT_DIRS = {
     "40_Life_Analytics",
 }
 WARM_DIRS = {
+    "70_Recipes",
     "80_Inbox_Sources",
-    "Clippings",
-    "Obsidian",
-    "食谱",
 }
 COLD_DIRS = {
-    "文学",
-    "历史",
-    "笔记",
-    "book",
+    "50_Literature_Writing",
+    "60_History",
     "90_Cold_Archive",
-    "reddit",
 }
 INCLUDE_DIRS = HOT_DIRS | WARM_DIRS | COLD_DIRS
+SKIP_SUBDIRS = {
+    "90_Cold_Archive/legacy_mirror_logs",
+    "90_Cold_Archive/legacy_plugins",
+}
 ROOT_INCLUDE_FILES = {"_INDEX.md"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 STRUCTURAL_STEMS = {"_INDEX", "_index", "index", "_目录", "README", "AGENT"}
+
+BASE_LINK_MAP = {
+    "50_Literature_Writing/文学/书目与合集库.base": "书目与合集库",
+    "50_Literature_Writing/文学/文学作品库.base": "文学作品库",
+    "50_Literature_Writing/文学/文艺春秋数据库.base": "文艺春秋数据库",
+    "50_Literature_Writing/文学/作者数据库.base": "作者数据库",
+    "文学/书目与合集库.base": "书目与合集库",
+    "文学/文学作品库.base": "文学作品库",
+    "文学/文艺春秋数据库.base": "文艺春秋数据库",
+    "文学/作者数据库.base": "作者数据库",
+}
 
 FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", re.DOTALL)
 FENCE_SPLIT_RE = re.compile(r"(```.*?```|~~~.*?~~~|`[^`\n]+`)", re.DOTALL)
@@ -100,7 +111,6 @@ def safe_disk_filename(rel_no_ext: str) -> str:
     base = re.sub(r"[^\w\u4e00-\u9fff.-]+", "_", rel_no_ext).strip("_")
     h = hashlib.sha1(rel_no_ext.encode("utf-8")).hexdigest()[:8]
     if len(base.encode("utf-8")) > 120:
-        # Truncate safely by character count while preserving UTF-8 validity
         chars = []
         byte_len = 0
         for ch in base:
@@ -154,7 +164,13 @@ def collect_markdown_files() -> list[tuple[str, str, Path]]:
         if not base.is_dir():
             continue
         for root, dirs, files in os.walk(base):
-            dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+            rel_root = Path(root).relative_to(VAULT_ROOT).as_posix()
+            dirs[:] = sorted(
+                d
+                for d in dirs
+                if not d.startswith(".")
+                and f"{rel_root}/{d}" not in SKIP_SUBDIRS
+            )
             for f in sorted(files):
                 if not f.endswith(".md"):
                     continue
@@ -181,7 +197,13 @@ def collect_hot_images() -> list[tuple[str, Path]]:
 
 
 def collect_existing_non_vault_titles() -> set[str]:
-    existing: set[str] = set()
+    existing: set[str] = {
+        "书目与合集库",
+        "文学作品库",
+        "文艺春秋数据库",
+        "作者数据库",
+        "剪藏蒸馏账本数据库",
+    }
     tiddlers_root = TW_WIKI_DIR / "tiddlers"
     if not tiddlers_root.is_dir():
         return existing
@@ -232,7 +254,6 @@ def build_title_maps(
         else:
             title = rel_no_ext
 
-        # Guarantee uniqueness and forbid system-prefix collision
         if title.startswith("$:/"):
             title = "vault/" + title.lstrip("$:/")
         if title in used_titles:
@@ -259,6 +280,34 @@ def resolve_relative_path(current_rel: str, target: str) -> str:
     cur_dir = posixpath.dirname(current_rel)
     joined = posixpath.normpath(posixpath.join(cur_dir, target_clean))
     return joined.lstrip("./")
+
+
+def resolve_wikilink_field(
+    raw_val: object,
+    current_rel: str,
+    rel_to_title: dict[str, str],
+    rel_no_ext_to_title: dict[str, str],
+    unique_stem_to_title: dict[str, str],
+) -> str:
+    if not raw_val:
+        return ""
+    s = clean_header_value(raw_val)
+    m = re.match(r"^\[\[(.+)\]\]$", s)
+    if m:
+        s = m.group(1).split("|", 1)[0].strip()
+    s_no_hash = s.split("#", 1)[0].strip()
+    if not s_no_hash:
+        return ""
+    resolved = (
+        rel_no_ext_to_title.get(s_no_hash)
+        or rel_to_title.get(s_no_hash)
+        or rel_to_title.get(s_no_hash + ".md")
+        or unique_stem_to_title.get(s_no_hash)
+    )
+    if not resolved:
+        rel_try = resolve_relative_path(current_rel, s_no_hash)
+        resolved = rel_no_ext_to_title.get(rel_try) or rel_to_title.get(rel_try + ".md")
+    return resolved or ""
 
 
 def rewrite_segment(
@@ -310,12 +359,21 @@ def rewrite_segment(
 
     seg = OB_IMG_EMBED_RE.sub(repl_ob_img, seg)
 
-    # 3. Rewrite relative Markdown links [label](target.md) -> [[label|TiddlerTitle]]
+    # 3. Rewrite relative Markdown links [label](target.md or target.base) -> [[label|TiddlerTitle]]
     def repl_md_link(m: re.Match) -> str:
         label, raw_target = m.group(1), m.group(2).strip()
         if raw_target.startswith(("http://", "https://", "mailto:", "#", "file://")):
             return m.group(0)
         resolved = resolve_relative_path(current_rel, raw_target)
+        # First check .base database links
+        base_target = BASE_LINK_MAP.get(resolved)
+        if base_target:
+            stats["base_links_rewritten"] += 1
+            safe_label = label.replace("|", " ").replace("]", "").strip()
+            if not safe_label or safe_label == base_target:
+                return f"[[{base_target}]]"
+            return f"[[{safe_label}|{base_target}]]"
+
         target_title = rel_to_title.get(resolved)
         if not target_title and not resolved.endswith(".md"):
             target_title = rel_to_title.get(resolved + ".md")
@@ -340,7 +398,6 @@ def rewrite_segment(
             raw_target, alias = inner.split("|", 1)
             raw_target = raw_target.strip()
             alias = alias.strip()
-            # If this already looks like a TiddlyWiki link we just emitted (alias is a known title), keep it!
             if alias in all_titles and raw_target not in unique_stem_to_title and raw_target not in rel_no_ext_to_title:
                 return m.group(0)
         else:
@@ -349,6 +406,11 @@ def rewrite_segment(
         target_no_hash = raw_target.split("#", 1)[0].strip()
         if not target_no_hash:
             return m.group(0)
+
+        if target_no_hash in BASE_LINK_MAP:
+            bt = BASE_LINK_MAP[target_no_hash]
+            stats["base_links_rewritten"] += 1
+            return f"[[{alias}|{bt}]]" if alias and alias != bt else f"[[{bt}]]"
 
         resolved_title = (
             rel_no_ext_to_title.get(target_no_hash)
@@ -402,6 +464,15 @@ def rewrite_markdown_body(
     return "".join(parts)
 
 
+def to_num(val: object) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        return float(str(val).strip())
+    except ValueError:
+        return None
+
+
 def write_tid_file(path: Path, headers: dict[str, str], body: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = []
@@ -413,8 +484,19 @@ def write_tid_file(path: Path, headers: dict[str, str], body: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def load_clippings_ledger() -> dict[str, dict]:
+    ledger_path = VAULT_ROOT / "00_Index" / "_CLIPPINGS_LEDGER.json"
+    if not ledger_path.is_file():
+        return {}
+    try:
+        data = json.loads(ledger_path.read_text(encoding="utf-8"))
+        entries = data.get("entries", {})
+        return entries if isinstance(entries, dict) else {}
+    except Exception:
+        return {}
+
+
 def main() -> None:
-    # Clean previous generated outputs
     if OUT_TIDDLERS_DIR.exists():
         shutil.rmtree(OUT_TIDDLERS_DIR)
     if OUT_FILES_DIR.exists():
@@ -426,9 +508,9 @@ def main() -> None:
     hot_imgs = collect_hot_images()
     reserved_titles = collect_existing_non_vault_titles()
     rel_to_title, rel_no_ext_to_title, unique_stem_to_title = build_title_maps(md_items, reserved_titles)
-    all_titles = set(rel_to_title.values())
+    all_titles = set(rel_to_title.values()) | set(BASE_LINK_MAP.values())
+    ledger_entries = load_clippings_ledger()
 
-    # Copy hot-core images and create _canonical_uri image tiddlers
     hot_img_by_rel: set[str] = set()
     hot_img_by_name: dict[str, str] = {}
     for rel, src in hot_imgs:
@@ -458,7 +540,47 @@ def main() -> None:
 
     stats: Counter = Counter()
     zone_counts: Counter = Counter()
+    db_counts: Counter = Counter()
     secret_alerts: list[tuple[str, str]] = []
+
+    scalar_field_map = {
+        "title": "note-title",
+        "type": "note-type",
+        "book_title": "book-title",
+        "domain": "domain",
+        "kind": "kind",
+        "status": "status",
+        "evidence_grade": "evidence-grade",
+        "valid_as_of": "valid-as-of",
+        "review_after": "review-after",
+        "source_url": "source-url",
+        "source": "note-source",
+        "author": "author",
+        "author_name": "author-name",
+        "collection": "collection",
+        "category": "category",
+        "circle": "circle",
+        "region": "region",
+        "genre": "genre",
+        "section": "section",
+        "column": "column",
+        "tier": "tier",
+        "item_count": "item-count",
+        "total_chars": "total-chars",
+        "char_count": "char-count",
+        "chapter_no": "chapter-no",
+        "pub_date": "pub-date",
+        "pub_year": "pub-year",
+        "reading_status": "reading-status",
+        "books_count": "books-count",
+        "standalone_count": "standalone-count",
+        "sinchew_count": "sinchew-count",
+        "works_count": "works-count",
+        "primary_count": "primary-count",
+        "active_years": "active-years",
+        "first_year": "first-year",
+        "last_year": "last-year",
+    }
 
     for top, rel, full_path in md_items:
         raw_text = full_path.read_text(encoding="utf-8", errors="replace")
@@ -497,35 +619,112 @@ def main() -> None:
         elif isinstance(fm_tags, str):
             tags.extend(re.split(r"[,，\s]+", fm_tags))
 
+        note_type = clean_header_value(fm.get("type", "")) if fm.get("type") is not None else ""
+        # Add O(1) indexed database scope tags matching the 4 Obsidian Bases filters
+        if rel.startswith("50_Literature_Writing/文学/作品集/") and note_type == "collection":
+            tags.append("db-lit-collection")
+            db_counts["db-lit-collection"] += 1
+        if rel.startswith("50_Literature_Writing/文学/") and note_type == "work":
+            tags.append("db-lit-work")
+            db_counts["db-lit-work"] += 1
+        if rel.startswith("50_Literature_Writing/文学/sinchew_文艺春秋/") and note_type == "work":
+            tags.append("db-lit-sinchew")
+            db_counts["db-lit-sinchew"] += 1
+        if rel.startswith("50_Literature_Writing/文学/作者/") and note_type == "author":
+            tags.append("db-lit-author")
+            db_counts["db-lit-author"] += 1
+
         headers: dict[str, str] = {
             "created": mtime_tw,
             "modified": mtime_tw,
-            "tags": format_tw_tags(tags),
             "title": title,
             "type": "text/markdown",
             "vault-path": rel,
             "vault-zone": "root" if top == "." else top,
         }
 
-        # Preserve safe structured YAML frontmatter metadata as TiddlyWiki fields
-        field_map = {
-            "title": "caption",
-            "domain": "domain",
-            "kind": "kind",
-            "status": "status",
-            "evidence_grade": "evidence-grade",
-            "valid_as_of": "valid-as-of",
-            "review_after": "review-after",
-            "source_url": "source-url",
-            "source": "source-url",
-            "author": "author",
-        }
-        for fk, tk in field_map.items():
+        for fk, tk in scalar_field_map.items():
             val = fm.get(fk)
             if val is not None and not isinstance(val, (dict, list)):
                 cleaned = sanitize_body(clean_header_value(val))
-                if cleaned and tk not in headers:
+                if cleaned != "" and tk not in headers:
                     headers[tk] = cleaned
+
+        # Resolve list fields (columns, genres) into readable strings
+        for lk in ("columns", "genres"):
+            lv = fm.get(lk)
+            if isinstance(lv, list) and lv:
+                joined = "、".join(clean_header_value(x) for x in lv if clean_header_value(x))
+                if joined:
+                    headers[lk] = joined
+
+        # Resolve author_page and collection_page links to exact Tiddler titles
+        ap = resolve_wikilink_field(
+            fm.get("author_page"), rel, rel_to_title, rel_no_ext_to_title, unique_stem_to_title
+        )
+        if ap:
+            headers["author-page"] = ap
+        cp = resolve_wikilink_field(
+            fm.get("collection_page"), rel, rel_to_title, rel_no_ext_to_title, unique_stem_to_title
+        )
+        if cp:
+            headers["collection-page"] = cp
+
+        # Precompute Obsidian Bases formulas for instant table/card/kanban rendering
+        tc = to_num(fm.get("total_chars"))
+        if tc is not None and tc > 0:
+            headers["total-k"] = f"{tc / 1000:.1f} 千字"
+            headers["est-hours"] = f"{tc / 30000:.1f} 小时"
+        cc = to_num(fm.get("char_count"))
+        if cc is not None and cc > 0:
+            headers["word-k"] = f"{cc / 1000:.1f} 千字"
+            headers["est-read-min"] = f"{round(cc / 500)} 分钟"
+
+        if note_type == "author":
+            bc = to_num(fm.get("books_count")) or 0
+            sc = to_num(fm.get("standalone_count")) or 0
+            snc = to_num(fm.get("sinchew_count")) or 0
+            if bc > 0 and snc > 0:
+                headers["cross-badge"] = "跨库（书+刊）"
+            elif sc > 0 and snc > 0:
+                headers["cross-badge"] = "跨库（散篇+刊）"
+            elif bc > 0:
+                headers["cross-badge"] = "单行本"
+            elif sc > 0:
+                headers["cross-badge"] = "散篇"
+            else:
+                headers["cross-badge"] = "文艺春秋"
+
+        # Enrich Clippings from 00_Index/_CLIPPINGS_LEDGER.json
+        if rel in ledger_entries:
+            le = ledger_entries[rel]
+            tags.append("db-clippings-ledger")
+            db_counts["db-clippings-ledger"] += 1
+            if le.get("status"):
+                headers["ledger-status"] = clean_header_value(le["status"])
+            if le.get("cluster"):
+                headers["ledger-cluster"] = clean_header_value(le["cluster"])
+            if le.get("notes"):
+                headers["ledger-notes"] = sanitize_body(clean_header_value(le["notes"]))
+            if le.get("processed_at"):
+                headers["ledger-processed"] = clean_header_value(le["processed_at"])
+            corrs = le.get("corrections") or []
+            if isinstance(corrs, list) and corrs:
+                headers["ledger-has-warnings"] = "yes"
+                headers["ledger-warnings"] = sanitize_body(
+                    clean_header_value("；".join(str(x) for x in corrs))
+                )
+            else:
+                headers["ledger-has-warnings"] = "no"
+            tw_target = le.get("target_wiki")
+            if isinstance(tw_target, str) and tw_target.strip():
+                resolved_target = rel_to_title.get(tw_target.strip()) or rel_no_ext_to_title.get(
+                    tw_target.strip().removesuffix(".md")
+                )
+                if resolved_target:
+                    headers["ledger-target"] = resolved_target
+
+        headers["tags"] = format_tw_tags(tags)
 
         zone_dir = "root" if top == "." else top
         out_path = OUT_TIDDLERS_DIR / zone_dir / safe_disk_filename(rel[:-3] if rel.endswith(".md") else rel)
@@ -539,9 +738,13 @@ def main() -> None:
     print(f"Imported notes: {stats['notes_imported']}")
     print(f"Copied hot images: {len(hot_imgs)}")
     print(f"MD links rewritten: {stats['md_links_rewritten']}")
+    print(f"Base links rewritten: {stats['base_links_rewritten']}")
     print(f"Wikilinks flipped (alias): {stats['wikilinks_flipped']}")
     print(f"Wikilinks resolved: {stats['wikilinks_resolved']}")
     print(f"Images rewritten: {stats['images_rewritten']}")
+    print("Database scope counts:")
+    for dbk, c in sorted(db_counts.items()):
+        print(f"  {dbk}: {c}")
     print("Per-zone counts:")
     for z, c in sorted(zone_counts.items()):
         print(f"  {z}: {c}")

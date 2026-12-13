@@ -1,0 +1,85 @@
+active-years: 单行本/散篇典藏
+author-name: 沈大成
+books-count: 1
+circle: 中国大陆
+created: 20261213034321000
+cross-badge: 单行本
+domain: literature
+est-hours: 2.0 小时
+genres: 短篇小说
+modified: 20261213034321000
+note-title: 作者档案：沈大成
+note-type: author
+primary-count: 10
+region: 中国大陆
+sinchew-count: 0
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/中国大陆 db-lit-author
+tier: 核心典藏作家
+title: 沈大成
+total-chars: 59194
+total-k: 59.2 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/沈大成.md
+vault-zone: 50_Literature_Writing
+works-count: 10
+
+# 沈大成
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：中国大陆 · 中国大陆（别名/原名：徐晓倩）
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `10` 篇（单行本 `1` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `59,194` 字
+- **本地详档资料**：[[沈大成 - 维基百科资料]]
+
+## 作家简介
+
+沈大成（1977–），本名徐晓倩，上海小说家、《小说界》编辑，以都市怪诞寓言与轻盈冷峻的短篇闻名（详见库内维基百科资料档）。本库收录《小行星掉在下午》10 篇及作家维基资料。
+
+## 收录单行本与作品集
+
+| 书目名称 | 体裁 | 篇/章数 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| [[《小行星掉在下午》|50_Literature_Writing/文学/作品集/小行星掉在下午 - 沈大成/_目录]] | 短篇小说集 | `10` | `59,194` |
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

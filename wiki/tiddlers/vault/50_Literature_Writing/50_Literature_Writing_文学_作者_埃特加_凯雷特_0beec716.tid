@@ -1,0 +1,85 @@
+active-years: 单行本/散篇典藏
+author-name: 埃特加·凯雷特
+books-count: 2
+circle: 外国文学
+created: 20261213034321000
+cross-badge: 单行本
+domain: literature
+est-hours: 3.0 小时
+genres: 短篇小说
+modified: 20261213034321000
+note-title: 作者档案：埃特加·凯雷特
+note-type: author
+primary-count: 25
+region: 以色列
+sinchew-count: 0
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/外国文学 db-lit-author
+tier: 核心典藏作家
+title: 埃特加·凯雷特
+total-chars: 90328
+total-k: 90.3 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/埃特加·凯雷特.md
+vault-zone: 50_Literature_Writing
+works-count: 25
+
+# 埃特加·凯雷特
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：外国文学 · 以色列（别名/原名：埃特加·凱雷特、Etgar Keret）
+- **作者层级**：`核心典藏作家`
+- **本库收录**：共 `25` 篇（单行本 `2` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `0` 篇），主署名正文约 `90,328` 字
+
+## 作家简介
+
+埃特加·凯雷特（Etgar Keret），以色列当代短篇小说家，擅长以极短篇幅融合黑色幽默、超现实寓言与日常困境。本库收录《银河系边缘的小失常》（22 篇）与《突然，响起一阵敲门声》（3 篇），其中同名篇附有个人细读备要。
+
+## 收录单行本与作品集
+
+| 书目名称 | 体裁 | 篇/章数 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| [[《银河系边缘的小失常》|50_Literature_Writing/文学/作品集/银河系边缘的小失常 - 埃特加·凯雷特/_目录]] | 短篇小说集 | `22` | `79,968` |
+| [[《突然，响起一阵敲门声》|50_Literature_Writing/文学/作品集/突然，响起一阵敲门声 - 埃特加·凯雷特/_目录]] | 短篇小说集 | `3` | `10,360` |
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

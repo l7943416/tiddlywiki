@@ -1,9 +1,9 @@
-caption: AI Agent 工程设计模式、工具契约与长周期 Harness 实践指南
-created: 20261205102651000
+created: 20261213034321000
 domain: ai-engineering
 evidence-grade: A
 kind: canonical-guide
-modified: 20261205102651000
+modified: 20261213034321000
+note-title: AI Agent 工程设计模式、工具契约与长周期 Harness 实践指南
 review-after: 2027-06-03
 status: active
 tags: obsidian-vault 热区主档 10_AI_Engineering
@@ -125,11 +125,11 @@ Claude Code 内置的 `/insights` 命令提供了一套值得复用的**本地�
 
 ## 六、溯源剪藏清单（原始文件只读归档）
 
-本常青主档综合蒸馏并核验以下原始剪藏（均保留原位只读存档于 `Clippings/`）：
-- `Clippings/Building Effective AI Agents.md`
-- `Clippings/Effective harnesses for long-running agents.md`
-- `Clippings/Writing effective tools for AI agents—using AI agents.md`
-- `Clippings/Quickstart.md`（Claude Agent SDK 快速上手）
-- `Clippings/Claude Code 团队的 10 个内部技巧，但你不一定都要学.md`
-- `Clippings/深度解析：Claude Code insights 命令的运作机制.md`
-- `Clippings/【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优.md`（仅作 Hooks 机制剖析与过度封装反模式对照）
+本常青主档综合蒸馏并核验以下原始剪藏（均保留原位只读存档于 `80_Inbox_Sources/Clippings/`）：
+- `80_Inbox_Sources/Clippings/Building Effective AI Agents.md`
+- `80_Inbox_Sources/Clippings/Effective harnesses for long-running agents.md`
+- `80_Inbox_Sources/Clippings/Writing effective tools for AI agents—using AI agents.md`
+- `80_Inbox_Sources/Clippings/Quickstart.md`（Claude Agent SDK 快速上手）
+- `80_Inbox_Sources/Clippings/Claude Code 团队的 10 个内部技巧，但你不一定都要学.md`
+- `80_Inbox_Sources/Clippings/深度解析：Claude Code insights 命令的运作机制.md`
+- `80_Inbox_Sources/Clippings/【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优.md`（仅作 Hooks 机制剖析与过度封装反模式对照）

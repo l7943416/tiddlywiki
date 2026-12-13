@@ -1,0 +1,40 @@
+created: 20261213034419000
+domain: literature
+kind: index
+modified: 20261213034419000
+note-title: 50_Literature_Writing 文学典藏与个人写作分区总目录
+status: active
+tags: obsidian-vault 冷区归档 50_Literature_Writing
+title: 50_Literature_Writing/_INDEX
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/_INDEX.md
+vault-zone: 50_Literature_Writing
+
+# `50_Literature_Writing` · 文学典藏、作者谱系与个人写作工坊
+
+返回：[[全库总导航|Obsidian全库总目录]] ｜ [[热区总目录|_MASTER_INDEX]] ｜ [[治理宪章|_VAULT_SCHEMA]]
+
+> [!NOTE]
+> 本分区为个人文学阅读与创意写作闭环冷区（经 `.okignore` 与 `Brain/_brain.yaml` 物理隔离于默认技术检索之外），下设 `文学/`（`2,347` 篇中外作品、`473` 位作家档案与 `4` 个 Obsidian Bases 数据库）与 `笔记/`（写作技法总纲、个人自创作与深耕写作班档案）。
+
+---
+
+## 一、两大子分区入口
+
+| 子分区入口 | 资产规模 | 核心收录内容 |
+| :--- | :--- | :--- |
+| [[文学/_INDEX|50_Literature_Writing/文学/_INDEX]] | `2,347` 篇作品 + `473` 作家档案 + `4` `.base` | `22` 部中外单行本与短篇集、`15` 篇散篇/评论、[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] 与 [[星洲《文艺春秋》|50_Literature_Writing/文学/sinchew_文艺春秋/_INDEX]]（`1,954` 篇） |
+| [[笔记/_INDEX|50_Literature_Writing/笔记/_INDEX]] | `112` 篇 `.md` + `2` 份 PDF | [[严肃写作与短篇小说技法总纲]]、`自创作/`（成品与草稿箱）、`深耕2021/`（写作班讲义与小说接龙）、`彩云作品/`（`7` 篇） |
+
+---
+
+## 二、原生 Obsidian Bases 数据库与核心枢纽直达
+
+| 数据库 / 枢纽入口 | 覆盖对象 | 典型用途 |
+| :--- | :--- | :--- |
+| [[文学作品库.base|文学作品库]] | 全库 `2,347` 篇文学作品 | 全库总表、单行本与散篇、阅读进度看板、圈层筛选、精读记录 |
+| [[书目与合集库.base|书目与合集库]] | `22` 部中外单行本与合集 | 书目总览、书架卡片墙、书目阅读看板、按文学圈层分组 |
+| [[作者数据库.base|作者数据库]] | 全库 `473` 位规范作者 | 核心与高频作家、单行本作家、文艺春秋高产榜、卡片墙、圈层看板 |
+| [[文艺春秋数据库.base|文艺春秋数据库]] | `1,954` 篇副刊归档 | 最新时间轴、专栏分组、花踪专题、年份归档、长篇与新诗专辑 |
+| [[严肃写作与短篇小说技法总纲]] | 蒸馏自 `15` 篇严肃写作剪藏 | 叙事结构四线、冰山理论、自由间接文体与个人创作拆解方法论 |

@@ -1,48 +1,53 @@
-caption: 80_Inbox_Sources 外部原始剪藏与信源缓冲区索引
-created: 20261130015612000
+created: 20261213034419000
 domain: meta-governance
 kind: index
-modified: 20261130015612000
+modified: 20261213034419000
+note-title: 80_Inbox_Sources 外部原始剪藏、书库与信源缓冲区索引
 status: active
 tags: obsidian-vault 温区参考 80_Inbox_Sources
 title: 80_Inbox_Sources/_INDEX
 type: text/markdown
-valid-as-of: 2026-11-30
+valid-as-of: 2026-12-13
 vault-path: 80_Inbox_Sources/_INDEX.md
 vault-zone: 80_Inbox_Sources
 
-# `80_Inbox_Sources` · 外部原始剪藏与信源缓冲区
+# `80_Inbox_Sources` · 外部信源缓冲、网页剪藏、电子书库与工具参考
 
-返回：[[全库总导航|Obsidian全库总目录]] ｜ [[热区总目录|_MASTER_INDEX]] ｜ [[准入宪章|_VAULT_SCHEMA]]
+返回：[[全库总导航|Obsidian全库总目录]] ｜ [[热区总目录|_MASTER_INDEX]] ｜ [[治理宪章|_VAULT_SCHEMA]]
 
 > [!NOTE]
-> 本目录存放尚未经过多源交叉核验的外部文章剪藏及已提炼主档的原始信源归档。按治理宪章排除于 `Open Second Brain`（`obsidian-kb`）与 `OpenKnowledge` 默认热检索之外，避免原始外部文本污染核心事实库。
+> 本分区汇总全部外部原始信源与温区参考资料（含 `joplin-ops` 默认导出缓冲区、`Clippings/` 不可变剪藏存档、`book/` 技术书库与 `Obsidian/` 插件指南）。按治理宪章排除于 `Open Second Brain`（`obsidian-kb`）与 `OpenKnowledge` 默认热检索之外，避免原始外部文本污染核心事实库。
 
 ---
 
-## 一、待蒸馏外部文章剪藏（6 篇）
+## 一、子信源库总览
 
-| 文档链接 | 主题方向 | 建议蒸馏去向 |
+| 子信源入口 | 资产规模 | 状态与定位 |
 | :--- | :--- | :--- |
-| [[大模型检索增强生成（RAG）有哪些好用的技巧？ - 知乎]] | RAG 优化技巧与工程实践 | 合并至 `10_AI_Engineering` [[Agent_记忆架构与本地RAG演进蓝图]] |
-| [[全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理]] | OpenAI o1 推理模型综述 | 保留参考或归并入推理专题 |
+| [[Clippings/_INDEX|80_Inbox_Sources/Clippings/_INDEX]] | `119` 篇 `.md` + 配套配图 | 已完成 LLM Wiki 全量蒸馏的不可变只读剪藏原档；哈希与分诊账本见 [剪藏状态账本](../00_Index/_CLIPPINGS_LEDGER.json) |
+| [[book/_INDEX|80_Inbox_Sources/book/_INDEX]] | `27` PDF + `2` EPUB + `1` DOCX + `14` 篇书摘 | AI Agent / Claude / OpenCode / NotebookLM / Linux 深度研究 PDF、系统编程电子书与《AI Agent 开发与应用》12 章笔记 |
+| [[Obsidian/_INDEX|80_Inbox_Sources/Obsidian/_INDEX]] | `7` 篇 `.md` + 本地配图 | Obsidian 常用社区插件（Calendar / Clear unused images / Floating Search / Local Images Plus / Text Generator / Smart Connections）与 Git 指南 |
+| [[external-sources/_INDEX|80_Inbox_Sources/external-sources/_INDEX]] | `16` 篇官方原始文档快照 | 已提炼入 [[OpenKnowledge_架构原理与本地优先知识库横评]] |
+| [[learnopencode_markdown/index|80_Inbox_Sources/learnopencode_markdown/index]] | `127` 篇 `.md` + 配套配图 | `OpenCode 1.x` 中文社区教程全站备份（`2.x` 变更见 [[AI_Agent_工作台与ACP生态全景对比]]） |
+
+---
+
+## 二、待蒸馏外部文章剪藏（`6` 篇）与原始检索快照
+
+| 文档 / 文件 | 主题方向 | 建议蒸馏去向 / 对应主档 |
+| :--- | :--- | :--- |
+| [[大模型检索增强生成（RAG）有哪些好用的技巧？ - 知乎]] | RAG 优化技巧与工程实践 | 合并至 [[Agent_记忆架构与本地RAG演进蓝图]] |
+| [[全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理]] | OpenAI o1 推理模型综述 | 保留参考或归并入推理专题（本地配图位于 `_resources/`） |
 | [[张俊林拆解o1：OpenAI o1原理逆向工程图解]] | OpenAI o1 技术机制拆解 | 与上篇合并对照 |
 | [[【AIGC-扩散模型系列35】IC-Light：论文如闪电般归来，模拟真实世界光照，有望拿下ICLR最高分 1]] | 扩散模型重打光（IC-Light） | 影像模型专题参考 |
 | [[我把 NotebookLM 知識庫接到 Gemini：3分鐘將課程素材變成攻略圖解、Google簡報、互動網頁]] | NotebookLM 与 Gemini 联动工作流 | AI 生产力工具参考 |
 | [[现在AI大模型能帮做数据分析吗？ - 知乎]] | LLM 数据分析能力边界 | 评估后决定保留或冷归档 |
+| `text_RimWorld_Combat_Extended_20261125_011443.json` | 原始检索 JSON | 已提炼入 [[RimWorld_本机实盘与Mod排障基线]] |
+| `text_reddit.com_r_RimWorld_..._20261125_011321.json` | 原始检索 JSON | 已提炼入 [[RimWorld_本机实盘与Mod排障基线]] |
 
 ---
 
-## 二、结构化原始信源包与归档快照
-
-| 子目录 / 快照入口 | 文件规模 | 状态与对应常青主档 |
-| :--- | :--- | :--- |
-| [[80_Inbox_Sources/external-sources/_INDEX]] | `16` 篇官方原始文档快照 | 已提炼入 [[OpenKnowledge_架构原理与本地优先知识库横评]] |
-| [[80_Inbox_Sources/learnopencode_markdown/index]] | `127` 篇 `.md` + 配套图资源 | `OpenCode 1.x` 中文社区教程全站备份（`2.x` 变更见 [[AI_Agent_工作台与ACP生态全景对比]]） |
-| `text_RimWorld_Combat_Extended_20261125_011443.json` | 原始检索 JSON | 已提炼入 [[RimWorld_本机实盘与Mod排障基线]] |
-| `text_reddit.com_r_RimWorld_'new_mod'_OR_'mod_release'_OR_'mod_showcase'_OR_'released_my_mod'_OR_'hidden_gem'_20261125_011321.json` | 原始检索 JSON | 已提炼入 [[RimWorld_本机实盘与Mod排障基线]] |
-
-### `learnopencode_markdown/` 分章导航
+## 三、`learnopencode_markdown/` 分章导航
 
 - [[1. 快速入门（1-start，17 篇）|80_Inbox_Sources/learnopencode_markdown/1-start/index]]
 - [[2. 日常使用（2-daily，7 篇）|80_Inbox_Sources/learnopencode_markdown/2-daily/index]]

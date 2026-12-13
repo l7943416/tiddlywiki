@@ -1,0 +1,84 @@
+author: 阿利斯泰尔·麦克劳德
+author-page: 阿利斯泰尔·麦克劳德
+book-title: 海风中失落的血色馈赠
+category: 外国经典与现当代
+circle: 外国文学
+created: 20261213034321000
+domain: literature
+est-hours: 2.8 小时
+genre: 短篇小说集
+item-count: 8
+modified: 20261213034321000
+note-source: 霹雳书坊
+note-title: 《海风中失落的血色馈赠》目录（阿利斯泰尔·麦克劳德）
+note-type: collection
+reading-status: 未读
+region: 加拿大
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/书目合集 文学/圈层/外国文学 db-lit-collection
+title: 50_Literature_Writing/文学/作品集/海风中失落的血色馈赠 - 阿利斯泰尔·麦克劳德/_目录
+total-chars: 84452
+total-k: 84.5 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作品集/海风中失落的血色馈赠 - 阿利斯泰尔·麦克劳德/_目录.md
+vault-zone: 50_Literature_Writing
+
+# 《海风中失落的血色馈赠》· 阿利斯泰尔·麦克劳德
+
+返回：[[文学总索引|50_Literature_Writing/文学/_INDEX]] ｜ [[作者档案：阿利斯泰尔·麦克劳德|阿利斯泰尔·麦克劳德]] ｜ [[书目与合集库]]
+
+- **作者**：[[阿利斯泰尔·麦克劳德]]（加拿大 · 外国文学）
+- **体裁分类**：短篇小说集（外国经典与现当代）
+- **收录规模**：`8` 篇/章，约 `84,452` 字（不含维基参考条目）
+- **阅读进度**：`未读`
+
+## 作品简介
+
+本书所收入的七个故事，有少年渴望摆脱家族在海岛世代挖煤的命运而在成年之际离家远行，有人到中年的大学教师回忆少年时他那心怀壮志但困居海岛打鱼为生的父亲，有散居各地的大家族在老祖母96岁生日之际齐聚老祖母寡居的海角……这些故事勾画了男女之间、父母与子女之间紧密的纽带和难以逾越的鸿沟，既温柔又残酷。这些故事都发生在新斯科舍省布雷顿角那些严酷的风景中，写的都是复杂、神秘的人心。
+
+## 篇目与章节目录
+
+| 序号 | 篇目 / 章节 | 体裁 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `01` | [[船|01 船]] | 短篇小说 | `11,346` |
+| `02` | [[海风中失落的血色馈赠|02 海风中失落的血色馈赠]] | 短篇小说 | `10,891` |
+| `03` | [[灰白的金色馈赠|03 灰白的金色馈赠]] | 短篇小说 | `9,164` |
+| `04` | [[秋|04 秋]] | 短篇小说 | `9,565` |
+| `05` | [[黑暗茫茫|05 黑暗茫茫]] | 短篇小说 | `15,123` |
+| `06` | [[回乡|06 回乡]] | 短篇小说 | `8,611` |
+| `07` | [[去乱岑角的路|07 去乱岑角的路]] | 短篇小说 | `16,278` |
+| `08` | [[跋|08 跋]] | 序跋与附录 | `3,474` |
+
+## 动态阅读视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学/作品集/海风中失落的血色馈赠 - 阿利斯泰尔·麦克劳德")'
+    - 'type == "work"'
+properties:
+  note.chapter_no:
+    displayName: "序号"
+  note.title:
+    displayName: "篇目"
+  note.genre:
+    displayName: "体裁"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "章节进度表"
+    sort:
+      - property: chapter_no
+        direction: ASC
+    order:
+      - chapter_no
+      - file.name
+      - genre
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```

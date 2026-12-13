@@ -1,0 +1,177 @@
+author: 凌峰
+created: 20261125002527000
+modified: 20261125002527000
+note-source: AI Agent开发与应用：基于大模型的智能体构建
+tags: obsidian-vault 温区参考 80_Inbox_Sources book ai-agent knowledge-base-index llm
+title: 80_Inbox_Sources/book/ai-agent/_index
+type: text/markdown
+vault-path: 80_Inbox_Sources/book/ai-agent/_index.md
+vault-zone: 80_Inbox_Sources
+
+# AI Agent开发与应用 - 知识库索引
+
+## 书籍概览
+
+本书详尽地阐述智能体的基础理论、开发工具以及不同层次的开发方法，通过融合自然语言理解、多轮对话和任务自动化技术，提供从理论到实践的全方位指导。
+
+**关键技术栈**：LLM、LangChain、LlamaIndex、OpenAI API、ReAct框架
+
+---
+
+## Part I: 初窥智能体（第1-5章）
+
+深入解析智能体的工作原理及开发所需的工具链。
+
+### [[ch01-what-is-agent]]
+
+**第1章：何为智能体**
+
+- 智能体的定义与构成
+- 智能体与大语言模型的关系
+- 智能体的分类与应用场景
+
+### [[ch02-agent-architecture]]
+
+**第2章：基于大模型的智能体开发体系**
+
+- 智能体的三层结构（感知、决策、执行）
+- 上下文管理与记忆模块
+- 与API和向量数据库的集成
+- ReAct、Hugging Face、LangChain技术栈
+
+### [[ch03-langchain-basics]]
+
+**第3章：LangChain框架应用**
+
+- 链式逻辑与任务分解
+- 多步骤推理与任务自动化
+- 记忆管理与多轮对话
+
+### [[ch04-llamaindex-basics]]
+
+**第4章：LlamaIndex数据管理**
+
+- 数据索引与检索机制
+- 非结构化数据转换为知识库
+- 实时查询与响应优化
+
+### [[ch05-openai-api-quickstart]]
+
+**第5章：OpenAI API快速开发**
+
+- 论文润色智能体案例
+- 快速迭代开发实践
+- API调用与配置
+
+---
+
+## Part II: 智能体初步开发（第6-7章）
+
+通过实践案例展示智能体的实际应用场景。
+
+### [[ch06-booking-agent]]
+
+**第6章：出行订票智能体**
+
+- LangChain与ReAct框架结合
+- 订票流程自动化
+- 用户行为预测
+
+### [[ch07-translation-agent]]
+
+**第7章：智能翻译系统**
+
+- 多语言处理
+- 翻译质量优化
+- 部署方案
+
+---
+
+## Part III: 高级智能体开发（第8-12章）
+
+探索复杂、专业的智能体应用场景。
+
+### [[ch08-email-assistant]]
+
+**第8章：智能邮件助理**
+
+- 实时邮件自动处理
+- 内容理解与生成
+- 优先级判断
+
+### [[ch09-interview-assistant]]
+
+**第9章：智能面试助手**
+
+- 招聘流程自动化
+- 候选人评估
+- 问答生成
+
+### [[ch10-recommendation-system]]
+
+**第10章：智能推荐系统**
+
+- 个性化推送算法
+- 用户画像构建
+- 推荐策略优化
+
+### [[ch11-writing-assistant]]
+
+**第11章：智能写作助手**
+
+- 内容生成策略
+- 风格迁移
+- 质量评估
+
+### [[ch12-customer-service]]
+
+**第12章：智能在线客服**
+
+- 多轮对话管理
+- 意图识别
+- 知识库检索
+
+---
+
+## 核心概念图谱
+
+```
+智能体（Agent）
+├── 核心组件
+│   ├── 感知模块
+│   ├── 决策模块（LLM驱动）
+│   ├── 执行模块
+│   └── 反馈机制
+├── 开发框架
+│   ├── LangChain（任务自动化）
+│   ├── LlamaIndex（数据管理）
+│   └── ReAct（推理-行动循环）
+├── 应用场景
+│   ├── 任务自动化
+│   ├── 对话系统
+│   ├── 推荐系统
+│   └── 知识管理
+└── 关键技术
+    ├── 自然语言理解
+    ├── 多轮对话
+    ├── 上下文管理
+    └── 记忆机制
+```
+
+---
+
+## 学习路径建议
+
+1. **基础阶段**（第1-2章）：理解智能体概念和架构
+2. **工具掌握**（第3-5章）：学习LangChain、LlamaIndex、OpenAI API
+3. **初步实践**（第6-7章）：完成订票和翻译案例
+4. **高级应用**（第8-12章）：根据兴趣选择领域深入学习
+
+---
+
+## 前置知识要求
+
+- Python编程基础
+- 机器学习基本概念
+- RESTful API使用
+- 基础的NLP知识（推荐）

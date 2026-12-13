@@ -1,15 +1,15 @@
-caption: 知识库治理宪章与编译规范（Vault Schema & Governance）
-created: 20261207072717000
+created: 20261213034507000
 domain: meta-governance
 evidence-grade: A
 kind: schema
-modified: 20261207072717000
+modified: 20261213034507000
+note-title: 知识库治理宪章与编译规范（Vault Schema & Governance）
 review-after: 2027-05-25
 status: active
 tags: obsidian-vault 热区主档 00_Index
 title: _VAULT_SCHEMA
 type: text/markdown
-valid-as-of: 2026-12-05
+valid-as-of: 2026-12-13
 vault-path: 00_Index/_VAULT_SCHEMA.md
 vault-zone: 00_Index
 
@@ -50,14 +50,16 @@ vault-zone: 00_Index
 
 | 分区目录与温度 | OpenKnowledge / OSB 范围 | 核心存储内容 |
 | :--- | :--- | :--- |
-| `00_Index/` · 热核心 | 纳入 / 纳入 | 宪章 `_VAULT_SCHEMA`、总目录 `_MASTER_INDEX`、变更账本 `_CHANGELOG` |
+| `00_Index/` · 热核心 | 纳入 / 纳入 | 宪章 `_VAULT_SCHEMA`、总目录 `_MASTER_INDEX`、变更账本 `_CHANGELOG`、剪藏账本 `_CLIPPINGS_LEDGER` |
 | `10_AI_Engineering/` · 热核心 | 纳入 / 纳入 | LLM 原理、Agent 工作台、ACP 生态、Skills 架构、记忆与本地 RAG |
 | `20_Linux_System/` · 热核心 | 纳入 / 纳入 | Ubuntu 26.04 实盘基线、桌面环境与发行版工程横评、系统排障圣经 |
 | `30_Gaming_Lab/` · 热核心 | 纳入 / 纳入 | 《觅长生》《群星 4.6》《鬼谷八荒》、Switch 1/2 模拟器与硬件矩阵 |
 | `40_Life_Analytics/` · 热核心 | 纳入 / 纳入 | 马来西亚 TNB RP4 分时电价精算、博彩博弈论与人口地理计量实证 |
-| `80_Inbox_Sources/` · 温缓冲 | 纳入 / 排除 | 待蒸馏的外部剪藏与综述（蒸馏合并进 `10–40` 后归档） |
-| `90_Cold_Archive/` · 冷墓碑 | `.okignore` / 排除 | `superseded/`（已淘汰旧版草稿）与 `inbox_unsorted/`（未分类残片） |
-| `文学/` `reddit/` `历史/` `食谱/` `笔记/` · 冷区 | `.okignore` / 排除 | 原位保留防 Syncthing 全量重传，严禁混入默认技术检索 |
+| `50_Literature_Writing/` · 个人冷区 | `.okignore` / 排除 | `文学/`（2,347 篇中外作品、473 作家档案、4 个 `.base`）与 `笔记/`（写作技法总纲、自创作、深耕2021） |
+| `60_History/` · 个人冷区 | `.okignore` / 排除 | 《欧洲中世纪史：第 10 版》拆章、中世纪导论、《无骨者伊瓦尔》与历史电子书 |
+| `70_Recipes/` · 个人冷区 | `.okignore` / 排除 | 巴沙鱼/烤箱煎鱼/电高压锅离线图文食谱、本地配图与子规范 `AGENT.md` |
+| `80_Inbox_Sources/` · 温缓冲与参考源 | `.okignore` / 排除 | 待蒸馏剪藏、`external-sources/`、`learnopencode_markdown/`、`Clippings/`（119 篇）、`book/` 与 `Obsidian/` |
+| `90_Cold_Archive/` · 冷墓碑与遗留 | `.okignore` / 排除 | `superseded/`（淘汰旧稿）、`inbox_unsorted/`（历史残片）、`legacy_projects/`、`legacy_mirror_logs/`、`legacy_plugins/` |
 
 ---
 

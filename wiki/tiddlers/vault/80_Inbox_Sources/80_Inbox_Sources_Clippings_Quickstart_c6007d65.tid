@@ -1,0 +1,301 @@
+created: 20261125011009000
+ledger-cluster: agent_engineering
+ledger-has-warnings: yes
+ledger-notes: Claude Agent SDK（Python/TS）query() 接口与权限模式
+ledger-processed: 2026-12-03
+ledger-status: compiled_new
+ledger-target: AI_Agent_工程设计模式与长周期Harness实践指南
+ledger-warnings: 2026-12 补全 Anthropic 四层产品矩阵并重申禁止第三方复用 claude.ai 登录态
+modified: 20261125011009000
+note-source: https://platform.claude.com/docs/en/agent-sdk/quickstart
+note-title: Quickstart
+tags: obsidian-vault 温区参考 80_Inbox_Sources Clippings clippings db-clippings-ledger
+title: Quickstart
+type: text/markdown
+vault-path: 80_Inbox_Sources/Clippings/Quickstart.md
+vault-zone: 80_Inbox_Sources
+
+Use the Agent SDK to build an AI agent that reads your code, finds bugs, and fixes them, all without manual intervention.  
+使用 Agent SDK 构建 AI 代理，它可以读取您的代码、查找错误并修复它们，所有这些都无需人工干预。
+
+**What you'll do:你的工作内容：**
+
+1. Set up a project with the Agent SDK  
+ 使用 Agent SDK 设置项目
+2. Create a file with some buggy code  
+ 创建一个包含一些错误代码的文件
+3. Run an agent that finds and fixes the bugs automatically  
+ 运行一个代理程序，自动查找并修复错误。
+
+## Prerequisites
+
+- **Node.js 18+** or **Python 3.10+**  
+ **Node.js 18+** 或 **Python 3.10+**
+- An **Anthropic account** ([sign up here](https://platform.claude.com/))  
+ **人类学账户** （ [在此注册](https://platform.claude.com/) ）
+
+## Setup 设置
+
+1. Install Claude Code 安装 Claude Code
+ The Agent SDK uses Claude Code as its runtime. Install it for your platform:  
+ Agent SDK 使用 Claude Code 作为运行时环境。请为您的平台安装它：
+
+ ```
+ curl -fsSL https://claude.ai/install.sh | bash
+ ```
+
+ After installing Claude Code onto your machine, run `claude` in your terminal and follow the prompts to authenticate. The SDK will use this authentication automatically.  
+ 将 Claude Code 安装到您的计算机上后，在终端中运行 `claude` 并按照提示进行身份验证。SDK 将自动使用此身份验证信息。
+2. Create a project folder 创建项目文件夹
+ Create a new directory for this quickstart:  
+ 为本快速入门指南创建一个新目录：
+
+ ```
+ mkdir my-agent && cd my-agent
+ ```
+
+ For your own projects, you can run the SDK from any folder; it will have access to files in that directory and its subdirectories by default.  
+ 对于您自己的项目，您可以从任何文件夹运行 SDK；默认情况下，它将可以访问该目录及其子目录中的文件。
+3. Install the SDK 安装 SDK
+ Install the Agent SDK package for your language:  
+ 安装适用于您所选语言的代理 SDK 软件包：
+
+ ```
+ npm install @anthropic-ai/claude-agent-sdk
+ ```
+
+1. Set your API key 设置您的 API 密钥
+ If you've already authenticated Claude Code (by running `claude` in your terminal), the SDK uses that authentication automatically.  
+ 如果您已经通过终端运行 `claude` 对 Claude Code 进行了身份验证，则 SDK 会自动使用该身份验证。
+ Otherwise, you need an API key, which you can get from the [Claude Console](https://platform.claude.com/).  
+ 否则，您需要一个 API 密钥，您可以从 [Claude 控制台](https://platform.claude.com/) 获取该密钥。
+ Create a `.env` file in your project directory and store the API key there:  
+ 在项目目录中创建一个 `.env` 文件，并将 API 密钥存储在该文件中：
+
+ ```
+ ANTHROPIC_API_KEY=your-api-key
+ ```
+
+ **Using Amazon Bedrock, Google Vertex AI, or Microsoft Azure?** See the setup guides for [Bedrock](https://code.claude.com/docs/en/amazon-bedrock), [Vertex AI](https://code.claude.com/docs/en/google-vertex-ai), or [Azure AI Foundry](https://code.claude.com/docs/en/azure-ai-foundry).  
+ **正在使用 Amazon Bedrock、Google Vertex AI 或 Microsoft Azure？** 请参阅 [Bedrock](https://code.claude.com/docs/en/amazon-bedrock) 、 [Vertex AI](https://code.claude.com/docs/en/google-vertex-ai) 或 [Azure AI Foundry](https://code.claude.com/docs/en/azure-ai-foundry) 的设置指南。
+ Unless previously approved, Anthropic does not allow third party developers to offer claude.ai login or rate limits for their products, including agents built on the Claude Agent SDK. Please use the API key authentication methods described in this document instead.  
+ 除非事先获得批准，Anthropic 不允许第三方开发者为其产品（包括基于 Claude Agent SDK 构建的代理）提供 claude.ai 登录或速率限制。请改用本文档中描述的 API 密钥身份验证方法。
+
+## Create a buggy file 创建一个有缺陷的文件
+
+This quickstart walks you through building an agent that can find and fix bugs in code. First, you need a file with some intentional bugs for the agent to fix. Create `utils.py` in the `my-agent` directory and paste the following code:  
+本快速入门指南将引导您构建一个能够查找并修复代码错误的代理。首先，您需要一个包含一些故意设置的错误的文件，供代理修复。在 `my-agent` 目录下创建 `utils.py` ，并将以下代码粘贴到该文件中：
+
+```
+def calculate_average(numbers):
+
+    total = 0
+
+    for num in numbers:
+
+        total += num
+
+    return total / len(numbers)
+
+def get_user_name(user):
+
+    return user["name"].upper()
+```
+
+This code has two bugs:  
+这段代码有两个错误：
+
+1. `calculate_average([])` crashes with division by zero  
+ `calculate_average([])` 函数因除以零而崩溃
+2. `get_user_name(None)` crashes with a TypeError  
+ `get_user_name(None)` 函数崩溃并抛出 TypeError 异常。
+
+## Build an agent that finds and fixes bugs构建一个能够查找并修复漏洞的代理
+
+Create `agent.py` if you're using the Python SDK, or `agent.ts` for TypeScript:  
+如果您使用的是 Python SDK，请创建 `agent.py` 如果您使用的是 TypeScript，请创建 `agent.ts` ：
+
+```
+import asyncio
+
+from claude_agent_sdk import query, ClaudeAgentOptions, AssistantMessage, ResultMessage
+
+async def main():
+
+    # Agentic loop: streams messages as Claude works
+
+    async for message in query(
+
+        prompt="Review utils.py for bugs that would cause crashes. Fix any issues you find.",
+
+        options=ClaudeAgentOptions(
+
+            allowed_tools=["Read", "Edit", "Glob"],  # Tools Claude can use
+
+            permission_mode="acceptEdits"            # Auto-approve file edits
+
+        )
+
+    ):
+
+        # Print human-readable output
+
+        if isinstance(message, AssistantMessage):
+
+            for block in message.content:
+
+                if hasattr(block, "text"):
+
+                    print(block.text)              # Claude's reasoning
+
+                elif hasattr(block, "name"):
+
+                    print(f"Tool: {block.name}")   # Tool being called
+
+        elif isinstance(message, ResultMessage):
+
+            print(f"Done: {message.subtype}")      # Final result
+
+asyncio.run(main())
+```
+
+This code has three main parts:  
+这段代码主要由三部分组成：
+
+1. **`query`**: the main entry point that creates the agentic loop. It returns an async iterator, so you use `async for` to stream messages as Claude works. See the full API in the [Python](https://platform.claude.com/docs/en/agent-sdk/python#query) or [TypeScript](https://platform.claude.com/docs/en/agent-sdk/typescript#query) SDK reference.  
+ **`query`** ：创建代理循环的主要入口点。它返回一个异步迭代器，因此您可以使用 `async for` 循环来传输消息，就像 Claude 的工作方式一样。请参阅 [Python](https://platform.claude.com/docs/en/agent-sdk/python#query) 或 [TypeScript](https://platform.claude.com/docs/en/agent-sdk/typescript#query) SDK 参考文档中的完整 API。
+2. **`prompt`**: what you want Claude to do. Claude figures out which tools to use based on the task.  
+ **`prompt`** ：你希望克劳德做什么。克劳德会根据任务确定使用哪些工具。
+3. **`options`**: configuration for the agent. This example uses `allowedTools` to restrict Claude to `Read`, `Edit`, and `Glob`, and `permissionMode: "acceptEdits"` to auto-approve file changes. Other options include `systemPrompt`, `mcpServers`, and more. See all options for [Python](https://platform.claude.com/docs/en/agent-sdk/python#claudeagentoptions) or [TypeScript](https://platform.claude.com/docs/en/agent-sdk/typescript#claudeagentoptions).  
+ **`options`** ：代理的配置。本示例使用 `allowedTools` 将 Claude 的权限限制为 `Read` 、 `Edit` 和 `Glob` ，并 `permissionMode: "acceptEdits"` 自动批准文件更改。其他选项包括 `systemPrompt` 、 `mcpServers` 等。查看 [Python](https://platform.claude.com/docs/en/agent-sdk/python#claudeagentoptions) 或 [TypeScript](https://platform.claude.com/docs/en/agent-sdk/typescript#claudeagentoptions) 的所有选项。
+
+The `async for` loop keeps running as Claude thinks, calls tools, observes results, and decides what to do next. Each iteration yields a message: Claude's reasoning, a tool call, a tool result, or the final outcome. The SDK handles the orchestration (tool execution, context management, retries) so you just consume the stream. The loop ends when Claude finishes the task or hits an error.  
+`async for` 循环会持续运行，Claude 会思考、调用工具、观察结果并决定下一步操作。每次迭代都会产生一条消息：Claude 的推理过程、工具调用、工具结果或最终结果。SDK 会处理所有编排工作（工具执行、上下文管理和重试），您只需使用流即可。当 Claude 完成任务或遇到错误时，循环结束。
+
+The message handling inside the loop filters for human-readable output. Without filtering, you'd see raw message objects including system initialization and internal state, which is useful for debugging but noisy otherwise.  
+循环内部的消息处理会对输出进行过滤，使其更易于阅读。如果不进行过滤，您将看到包含系统初始化和内部状态的原始消息对象，这对于调试很有用，但除此之外，这些信息会显得冗余。
+
+This example uses streaming to show progress in real-time. If you don't need live output (e.g., for background jobs or CI pipelines), you can collect all messages at once. See [Streaming vs. single-turn mode](https://platform.claude.com/docs/en/agent-sdk/streaming-vs-single-mode) for details.  
+本示例使用流式传输来实时显示进度。如果您不需要实时输出（例如，用于后台作业或 CI 流水线），则可以一次性收集所有消息。有关详细信息，请参阅“流式 [传输模式与单轮传输模式”](https://platform.claude.com/docs/en/agent-sdk/streaming-vs-single-mode) 。
+
+### Run your agent 运行你的代理
+
+Your agent is ready. Run it with the following command:  
+您的代理已准备就绪。请使用以下命令运行它：
+
+```
+python3 agent.py
+```
+
+After running, check `utils.py`. You'll see defensive code handling empty lists and null users. Your agent autonomously:  
+运行完成后，检查 `utils.py` 。你会看到处理空列表和空用户的防御性代码。你的代理将自主执行以下操作：
+
+1. **Read** `utils.py` to understand the code  
+ **阅读** `utils.py` 以了解代码。
+2. **Analyzed** the logic and identified edge cases that would crash  
+ **分析了** 逻辑并识别出会导致崩溃的极端情况
+3. **Edited** the file to add proper error handling  
+ **编辑** 文件以添加适当的错误处理
+
+This is what makes the Agent SDK different: Claude executes tools directly instead of asking you to implement them.  
+这就是 Agent SDK 的不同之处：Claude 直接执行工具，而不是要求你实现它们。
+
+If you see "Claude Code not found", [install Claude Code](https://platform.claude.com/docs/en/agent-sdk/#install-claude-code) and restart your terminal. For "API key not found", [set your API key](https://platform.claude.com/docs/en/agent-sdk/#set-your-api-key). See the [full troubleshooting guide](https://code.claude.com/docs/en/troubleshooting) for more help.  
+如果看到“找不到 Claude Code”， [请安装 Claude Code](https://platform.claude.com/docs/en/agent-sdk/#install-claude-code) 并重启终端。如果看到“找不到 API 密钥”， [请设置您的 API 密钥](https://platform.claude.com/docs/en/agent-sdk/#set-your-api-key) 。更多帮助，请参阅 [完整的故障排除指南](https://code.claude.com/docs/en/troubleshooting) 。
+
+### Try other prompts 尝试其他提示
+
+Now that your agent is set up, try some different prompts:  
+现在您的代理已设置完毕，请尝试一些不同的提示：
+
+- `"Add docstrings to all functions in utils.py"`
+- `"Add type hints to all functions in utils.py"`
+- `"Create a README.md documenting the functions in utils.py"`
+
+### Customize your agent 自定义您的代理
+
+You can modify your agent's behavior by changing the options. Here are a few examples:  
+您可以通过更改选项来修改代理的行为。以下是一些示例：
+
+**Add web search capability:  
+添加网络搜索功能：**
+
+```
+options=ClaudeAgentOptions(
+
+    allowed_tools=["Read", "Edit", "Glob", "WebSearch"],
+
+    permission_mode="acceptEdits"
+
+)
+```
+
+**Give Claude a custom system prompt:  
+给 Claude 一个自定义系统提示：**
+
+```
+options=ClaudeAgentOptions(
+
+    allowed_tools=["Read", "Edit", "Glob"],
+
+    permission_mode="acceptEdits",
+
+    system_prompt="You are a senior Python developer. Always follow PEP 8 style guidelines."
+
+)
+```
+
+**Run commands in the terminal:  
+在终端中运行命令：**
+
+```
+options=ClaudeAgentOptions(
+
+    allowed_tools=["Read", "Edit", "Glob", "Bash"],
+
+    permission_mode="acceptEdits"
+
+)
+```
+
+With `Bash` enabled, try: `"Write unit tests for utils.py, run them, and fix any failures"`  
+启用 `Bash` 后，请尝试： `"Write unit tests for utils.py, run them, and fix any failures"`
+
+## Key concepts 关键概念
+
+**Tools** control what your agent can do:  
+**工具** 控制着您的代理人可以执行的操作：
+
+| Tools 工具 | What the agent can do   代理人能做什么 |
+| --- | --- |
+| `Read`, `Glob`, `Grep`   `Read` 、 `Glob` 、 `Grep` | Read-only analysis 只读分析 |
+| `Read`, `Edit`, `Glob`   `Read` 、 `Edit` 、 `Glob` | Analyze and modify code 分析和修改代码 |
+| `Read`, `Edit`, `Bash`, `Glob`, `Grep`   `Read` 、 `Edit` 、 `Bash` 、 `Glob` 、 `Grep` | Full automation 全自动 |
+
+**Permission modes** control how much human oversight you want:  
+**权限模式** 控制您希望接受多少人工监督：
+
+| Mode 模式 | Behavior 行为 | Use case 用例 |
+| --- | --- | --- |
+| `acceptEdits` | Auto-approves file edits, asks for other actions   自动批准文件编辑，并询问其他操作 | Trusted development workflows   可信的开发工作流程 |
+| `bypassPermissions` | Runs without prompts 无需提示即可运行 | CI/CD pipelines, automation   CI/CD 流水线、自动化 |
+| `default` | Requires a `canUseTool` callback to handle approval   需要一个 `canUseTool` 回调函数来处理审批 | Custom approval flows 自定义审批流程 |
+
+The example above uses `acceptEdits` mode, which auto-approves file operations so the agent can run without interactive prompts. If you want to prompt users for approval, use `default` mode and provide a [`canUseTool` callback](https://platform.claude.com/docs/en/agent-sdk/user-input) that collects user input. For more control, see [Permissions](https://platform.claude.com/docs/en/agent-sdk/permissions).  
+上述示例使用了 `acceptEdits` 模式，该模式会自动批准文件操作，因此代理无需交互式提示即可运行。如果您希望提示用户批准，请使用 `default` 模式并提供一个 [`canUseTool` 回调函数](https://platform.claude.com/docs/en/agent-sdk/user-input) 来收集用户输入。有关更多控制选项，请参阅 [“权限”部分](https://platform.claude.com/docs/en/agent-sdk/permissions) 。
+
+Now that you've created your first agent, learn how to extend its capabilities and tailor it to your use case:  
+现在您已经创建了第一个代理，接下来请学习如何扩展其功能并根据您的使用场景进行定制：
+
+- **[Permissions](https://platform.claude.com/docs/en/agent-sdk/permissions)**: control what your agent can do and when it needs approval  
+ **[权限](https://platform.claude.com/docs/en/agent-sdk/permissions)** ：控制您的代理可以执行哪些操作以及何时需要获得批准
+- **[Hooks](https://platform.claude.com/docs/en/agent-sdk/hooks)**: run custom code before or after tool calls  
+ **[钩子](https://platform.claude.com/docs/en/agent-sdk/hooks)** ：在工具调用之前或之后运行自定义代码
+- **[Sessions](https://platform.claude.com/docs/en/agent-sdk/sessions)**: build multi-turn agents that maintain context  
+ **[会话](https://platform.claude.com/docs/en/agent-sdk/sessions)** ：构建能够维护上下文的多回合代理
+- **[MCP servers](https://platform.claude.com/docs/en/agent-sdk/mcp)**: connect to databases, browsers, APIs, and other external systems  
+ **[MCP 服务器](https://platform.claude.com/docs/en/agent-sdk/mcp)** ：连接到数据库、浏览器、API 和其他外部系统
+- **[Hosting](https://platform.claude.com/docs/en/agent-sdk/hosting)**: deploy agents to Docker, cloud, and CI/CD  
+ **[托管](https://platform.claude.com/docs/en/agent-sdk/hosting)** ：将代理部署到 Docker、云和 CI/CD。
+- **[Example agents](https://github.com/anthropics/claude-agent-sdk-demos)**: see complete examples: email assistant, research agent, and more  
+ **[示例代理](https://github.com/anthropics/claude-agent-sdk-demos)** ：查看完整示例：电子邮件助理、研究代理等

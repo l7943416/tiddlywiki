@@ -1,0 +1,69 @@
+created: 20261125002619000
+ledger-cluster: rag_tools
+ledger-has-warnings: no
+ledger-notes: 2024 仅千字浅层泛谈，无增量技术信息，原位保留
+ledger-processed: 2026-12-03
+ledger-status: skipped_low_value
+modified: 20261125002619000
+note-source: https://mp.weixin.qq.com/s?src=11&timestamp=1732200267&ver=5642&signature=plT87tXUJGl3Rqe1eMOuoboCd2n4BPFjSvSWJRd8LPhEDoyAaWB1xX*P4XV8y99Bzd2JcbWZK*26XK1Vi0x91U935XRlg2SMpWcXmKo1b04q5sif79l3zxkLJimPvf4H&new=1
+note-title: AI新秀登场！Claude如何颠覆学术写作的未来？
+tags: obsidian-vault 温区参考 80_Inbox_Sources Clippings clippings db-clippings-ledger
+title: AI新秀登场！Claude如何颠覆学术写作的未来？
+type: text/markdown
+vault-path: 80_Inbox_Sources/Clippings/AI新秀登场！Claude如何颠覆学术写作的未来？.md
+vault-zone: 80_Inbox_Sources
+
+专业的人工智能技术及工具分享
+
+23篇原创内容
+
+*2024年11月21日 20:40*
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/f6ae9fc7107e15ae7b0912e660c6a166_MD5.webp]]写在开头
+
+随着人工智能技术的发展，尤其是像ChatGPT这样的工具的出现，学术写作、文献解读等等已经变得更加高效和便捷。而今天本文将为您介绍一位AI界的新秀——Claude。Claude，这个由Anthropic公司打造的人工智能聊天机器人，其联合创始人曾是OpenAI的研究副总裁，如今Anthropic公司推出了Claude，这款与ChatGPT技术同源但理念不同的AI聊天机器人，它不仅能够理解复杂的指令，还能进行深入的对话，甚至在某些方面还能与其他AI模型一较高下。
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/0f07bc07f57706adca13b7ec03300614_MD5.webp]]在这里我们用**文章仿写**来为大家举例子
+
+首先我们提供给Claude需要其仿写的部分，并附上我们对此部分的要求，让其进行拆解：
+
+**提示词文字版：**  
+
+请你扮演一位【角色】。我将发给你一段【文本类型】，请你帮我【任务】。【附上要求】（分析维度可以包括“内容结构”、“写作角度”、“观点”、“句式”、“语言风格”、“技巧”、“文章结构”等，详细分析并告诉我如何写出类似的论文风格）。
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/e6e16c7b8aa87617c6febedb3e37e5ae_MD5.webp]]
+
+**Claude反馈：**  
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/9cffbed38c69e600c17e79429ff8d0db_MD5.webp]]
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/3459044450996bbb9a5e05a5e628cfc4_MD5.webp]]
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/3b4d4781be410e58cdf614691c948ce3_MD5.webp]]
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/87febe0ce0871029e0e070236e627283_MD5.webp]]
+
+可以看到，Claude可以帮助我们进行文本拆解并详细分析，从而帮助我们对写作风格的进一步把握。
+
+接下来我们可以让它对分析过后的文本进行仿写内容：  
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/f2cd5f7b03c2c0bba99a4964071885c7_MD5.webp]]
+
+**Claude反馈**：
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/372053815e0b4113c283e97db51af2cb_MD5.webp]]
+
+按照同样的步骤，我同样对ChatGPT进行了提问，以下是**ChatGPT的内容反馈：**  
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/2bdd3765da704fc6b13a324429759569_MD5.webp]]
+
+可以看到，ChatGPT也是很好地完成了任务，在语言的运用上，二者反馈的内容几乎不分上下，在形容词和部分语境中Claude的用词恰当度等都很不错。因此，Claude的名声不是空穴来风，大家进行精进的论文操作等方面时，Claude模型不失为一个好的选择！
+
+\![[_resources/AI新秀登场！Claude如何颠覆学术写作的未来？/0f07bc07f57706adca13b7ec03300614_MD5.webp]]**接下来，为大家总结文章仿写的步骤**：
+
+1. 提供原文：提供需仿写的文章原文，继续下一步。
+2. 分析原文：提炼仿写内容原文的核心论点、风格特点及结构布局，而后提出自己的具体要求。
+3. 仿写文章：按照全新的结构重写，避免直接复制原文，完成后根据自己是否满意提出进一步的完善要求。
+4. 进一步优化：根据反馈不断优化仿写内容，直到满意为止。
+
+**如果有同学想要迅速实操，这里为大家提供了便捷的AI工具！  

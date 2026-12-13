@@ -1,5 +1,5 @@
 created: 20261213033000000
-modified: 20261213033000000
+modified: 20261213035000000
 tags: 导航
 title: 分区按标签浏览
 type: text/vnd.tiddlywiki
@@ -8,21 +8,16 @@ type: text/vnd.tiddlywiki
 
 选择分区：
 <$select tiddler="$:/temp/vault-zone-filter" default="10_AI_Engineering">
-<option value="00_Index">00_Index</option>
-<option value="10_AI_Engineering">10_AI_Engineering</option>
-<option value="20_Linux_System">20_Linux_System</option>
-<option value="30_Gaming_Lab">30_Gaming_Lab</option>
-<option value="40_Life_Analytics">40_Life_Analytics</option>
-<option value="80_Inbox_Sources">80_Inbox_Sources</option>
-<option value="Clippings">Clippings</option>
-<option value="Obsidian">Obsidian</option>
-<option value="食谱">食谱</option>
-<option value="历史">历史</option>
-<option value="笔记">笔记</option>
-<option value="book">book</option>
-<option value="90_Cold_Archive">90_Cold_Archive</option>
-<option value="reddit">reddit</option>
-<option value="文学">文学（前 200 篇，更多请用搜索框）</option>
+<option value="00_Index">00_Index（元治理总目录）</option>
+<option value="10_AI_Engineering">10_AI_Engineering（AI 工程）</option>
+<option value="20_Linux_System">20_Linux_System（Linux 系统）</option>
+<option value="30_Gaming_Lab">30_Gaming_Lab（游戏实证）</option>
+<option value="40_Life_Analytics">40_Life_Analytics（生活精算）</option>
+<option value="50_Literature_Writing">50_Literature_Writing（文学与笔记，前 200 篇）</option>
+<option value="60_History">60_History（历史）</option>
+<option value="70_Recipes">70_Recipes（食谱）</option>
+<option value="80_Inbox_Sources">80_Inbox_Sources（剪藏/书库/缓冲，前 200 篇）</option>
+<option value="90_Cold_Archive">90_Cold_Archive（冷归档）</option>
 </$select>
 
 <$let zone={{{ [{$:/temp/vault-zone-filter}!is[blank]else[10_AI_Engineering]] }}}>

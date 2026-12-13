@@ -1,0 +1,92 @@
+active-years: 2020–2023
+author-name: 翁弦尉
+books-count: 0
+circle: 马华文学
+columns: 4·23书香日特辑
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.1 小时
+first-year: 2020
+genres: 新诗、副刊创作、书评与纪念
+last-year: 2023
+modified: 20261213034321000
+note-title: 作者档案：翁弦尉
+note-type: author
+primary-count: 7
+region: 马来西亚
+sinchew-count: 8
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 高频副刊作家
+title: 翁弦尉
+total-chars: 3049
+total-k: 3.0 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/翁弦尉.md
+vault-zone: 50_Literature_Writing
+works-count: 8
+
+# 翁弦尉
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`高频副刊作家`
+- **本库收录**：共 `8` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `8` 篇），主署名正文约 `3,049` 字
+- **副刊活跃年份**：`2020–2023`
+- **专栏 / 特辑**：`4·23书香日特辑`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2023-07-21` | [[共乘一座电梯下坠|翁弦尉共乘一座电梯下坠]] | 星洲日报·文艺春秋 | `271` |
+| `2022-07-01` | [[水疗|翁弦尉水疗]] | 星洲日报·文艺春秋 | `281` |
+| `2022-04-22` | [[我的字迹，我的书（上篇）|423书香日特辑我的字迹我的书上篇]]（合辑/合著） | 4·23书香日特辑 | `392` |
+| `2021-11-19` | [[爱的时速（外一首）|翁弦尉爱的时速外一首]] | 星洲日报·文艺春秋 | `658` |
+| `2021-06-04` | [[看耽美泰剧偶得（外一首）|翁弦尉看耽美泰剧偶得外一首]] | 星洲日报·文艺春秋 | `486` |
+| `2021-04-13` | [[新常态|翁弦尉新常态]] | 星洲日报·文艺春秋 | `403` |
+| `2021-02-26` | [[笑话|翁弦尉笑话]] | 星洲日报·文艺春秋 | `352` |
+| `2020-07-03` | [[云南园新景|翁弦尉云南园新景]] | 星洲日报·文艺春秋 | `598` |

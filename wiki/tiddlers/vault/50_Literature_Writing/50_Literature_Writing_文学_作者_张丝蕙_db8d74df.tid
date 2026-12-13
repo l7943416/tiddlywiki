@@ -1,0 +1,83 @@
+active-years: 2025
+author-name: 张丝蕙
+books-count: 0
+circle: 马华文学
+created: 20261213034321000
+cross-badge: 文艺春秋
+domain: literature
+est-hours: 0.1 小时
+first-year: 2025
+genres: 副刊创作
+last-year: 2025
+modified: 20261213034321000
+note-title: 作者档案：张丝蕙
+note-type: author
+primary-count: 1
+region: 马来西亚
+sinchew-count: 1
+standalone-count: 0
+tags: obsidian-vault 冷区归档 50_Literature_Writing 文学 文学/作者 文学/圈层/马华文学 db-lit-author
+tier: 副刊收录作者
+title: 张丝蕙
+total-chars: 3505
+total-k: 3.5 千字
+type: text/markdown
+valid-as-of: 2026-12-13
+vault-path: 50_Literature_Writing/文学/作者/张丝蕙.md
+vault-zone: 50_Literature_Writing
+works-count: 1
+
+# 张丝蕙
+
+返回：[[作者总名录|50_Literature_Writing/文学/作者/_INDEX]] ｜ [[作者数据库]] ｜ [[文学总索引|50_Literature_Writing/文学/_INDEX]]
+
+- **文坛归属**：马华文学 · 马来西亚
+- **作者层级**：`副刊收录作者`
+- **本库收录**：共 `1` 篇（单行本 `0` 部 · 独立散篇 `0` 篇 · 《文艺春秋》 `1` 篇），主署名正文约 `3,505` 字
+- **副刊活跃年份**：`2025`
+
+## 本库全部作品动态视图（Obsidian Bases）
+
+```base
+filters:
+  and:
+    - 'file.inFolder("50_Literature_Writing/文学")'
+    - 'type == "work"'
+    - 'authors.contains(this.author_name)'
+properties:
+  note.title:
+    displayName: "篇名"
+  note.collection:
+    displayName: "所属集/刊"
+  note.genre:
+    displayName: "体裁"
+  note.pub_date:
+    displayName: "发表日期"
+  note.char_count:
+    displayName: "字数"
+  note.reading_status:
+    displayName: "阅读状态"
+views:
+  - type: table
+    name: "全部收录作品"
+    sort:
+      - property: pub_date
+        direction: DESC
+      - property: chapter_no
+        direction: ASC
+    order:
+      - file.name
+      - collection
+      - genre
+      - pub_date
+      - char_count
+      - reading_status
+    summaries:
+      char_count: Sum
+```
+
+## 单篇与副刊篇目清单
+
+| 日期 / 分类 | 篇目链接 | 专栏 / 来源 | 约字数 |
+| :--- | :--- | :--- | :--- |
+| `2025-01-03` | [[星星泡饭|张丝蕙星星泡饭]] | 星洲日报·文艺春秋 | `3,505` |
