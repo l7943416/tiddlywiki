@@ -18,7 +18,7 @@ vault-zone: 80_Inbox_Sources
 
 预计阅读时间： 5分钟
 
-![[Clippings/_resources/【AI入门】掌握这个Prompt技巧，基本超过90%的人类了/b7f2a358db7da7dd4e419e620d2c2979_MD5.png]]
+![b7f2a358db7da7dd4e419e620d2c2979_MD5](files/80_Inbox_Sources/Clippings/_resources/%E3%80%90AI%E5%85%A5%E9%97%A8%E3%80%91%E6%8E%8C%E6%8F%A1%E8%BF%99%E4%B8%AAPrompt%E6%8A%80%E5%B7%A7%EF%BC%8C%E5%9F%BA%E6%9C%AC%E8%B6%85%E8%BF%8790%25%E7%9A%84%E4%BA%BA%E7%B1%BB%E4%BA%86/b7f2a358db7da7dd4e419e620d2c2979_MD5.webp)
 
 日常办公中，我们常常会被一些琐碎却耗时的任务困扰：如何快速写出优秀的工作总结？怎样生成符合要求的项目计划？甚至是制作数据报告时找不到合适的表达方式。别着急，这些问题只需一句高效Prompt即可迎刃而解。  
 
@@ -34,11 +34,11 @@ Prompt是指我们与AI对话时给出的指令或问题。一个好的Prompt，
 
 普通Prompt：帮我写一份工作总结。
 
-![[Clippings/_resources/【AI入门】掌握这个Prompt技巧，基本超过90%的人类了/07303fee786614a25476bfe2d5e59508_MD5.png]]
+![07303fee786614a25476bfe2d5e59508_MD5](files/80_Inbox_Sources/Clippings/_resources/%E3%80%90AI%E5%85%A5%E9%97%A8%E3%80%91%E6%8E%8C%E6%8F%A1%E8%BF%99%E4%B8%AAPrompt%E6%8A%80%E5%B7%A7%EF%BC%8C%E5%9F%BA%E6%9C%AC%E8%B6%85%E8%BF%8790%25%E7%9A%84%E4%BA%BA%E7%B1%BB%E4%BA%86/07303fee786614a25476bfe2d5e59508_MD5.webp)
 
 优化Prompt：我是一名市场专员，负责社群运营和活动策划，请帮我撰写一份季度工作总结，包括关键成果、数据表现和下一季度计划，语气专业简洁。
 
-![[Clippings/_resources/【AI入门】掌握这个Prompt技巧，基本超过90%的人类了/9b52f6943c5b12292fdbf7afa883f613_MD5.png]]
+![9b52f6943c5b12292fdbf7afa883f613_MD5](files/80_Inbox_Sources/Clippings/_resources/%E3%80%90AI%E5%85%A5%E9%97%A8%E3%80%91%E6%8E%8C%E6%8F%A1%E8%BF%99%E4%B8%AAPrompt%E6%8A%80%E5%B7%A7%EF%BC%8C%E5%9F%BA%E6%9C%AC%E8%B6%85%E8%BF%8790%25%E7%9A%84%E4%BA%BA%E7%B1%BB%E4%BA%86/9b52f6943c5b12292fdbf7afa883f613_MD5.webp)
 
 优化后的Prompt，**不仅明确任务，还清晰地传达了背景信息和期望输出的格式。**
 
@@ -52,7 +52,7 @@ Prompt是指我们与AI对话时给出的指令或问题。一个好的Prompt，
 
 编写高效Prompt的黄金法则
 
-![[Clippings/_resources/【AI入门】掌握这个Prompt技巧，基本超过90%的人类了/b14a4f15363bf30d601c81777e49541c_MD5.png]]
+![b14a4f15363bf30d601c81777e49541c_MD5](files/80_Inbox_Sources/Clippings/_resources/%E3%80%90AI%E5%85%A5%E9%97%A8%E3%80%91%E6%8E%8C%E6%8F%A1%E8%BF%99%E4%B8%AAPrompt%E6%8A%80%E5%B7%A7%EF%BC%8C%E5%9F%BA%E6%9C%AC%E8%B6%85%E8%BF%8790%25%E7%9A%84%E4%BA%BA%E7%B1%BB%E4%BA%86/b14a4f15363bf30d601c81777e49541c_MD5.webp)
 
 **1\. 明确目标：告诉AI“做什么”**
 

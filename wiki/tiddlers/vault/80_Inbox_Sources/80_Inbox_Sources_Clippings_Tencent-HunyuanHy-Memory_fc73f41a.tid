@@ -15,7 +15,7 @@ type: text/markdown
 vault-path: 80_Inbox_Sources/Clippings/Tencent-HunyuanHy-Memory.md
 vault-zone: 80_Inbox_Sources
 
-[![[Tencent-HunyuanHy-Memory/2284173976e7052be0d004d19acfe606_MD5.png]]](https://github.com/Tencent-Hunyuan/Hy-Memory/blob/main/docs/images/hunyuanlogo.png)
+[![2284173976e7052be0d004d19acfe606_MD5](files/80_Inbox_Sources/Clippings/Tencent-HunyuanHy-Memory/2284173976e7052be0d004d19acfe606_MD5.webp)](https://github.com/Tencent-Hunyuan/Hy-Memory/blob/main/docs/images/hunyuanlogo.png)
 
 ## Hy Memory
 
@@ -175,7 +175,7 @@ result["chain_block"]    # 仅 coding：版本演进上下文（默认空；需 
 
 ## 架构设计
 
-[![[Tencent-HunyuanHy-Memory/1c235f15a53ecd0677fc19d7daf92a86_MD5.svg]]](https://github.com/Tencent-Hunyuan/Hy-Memory/blob/main/docs/images/architecture.svg)
+[![1c235f15a53ecd0677fc19d7daf92a86_MD5](files/80_Inbox_Sources/Clippings/Tencent-HunyuanHy-Memory/1c235f15a53ecd0677fc19d7daf92a86_MD5.svg)](https://github.com/Tencent-Hunyuan/Hy-Memory/blob/main/docs/images/architecture.svg)
 
 Hy Memory 按任务类型提供三种记忆场景（`scene`）。`add()` / `search()` 先经过 scene 路由，再进入 Chat 或 Working / Coding 链路（图中橙色部分为 Coding 独有，去掉后即为 Working）：
 

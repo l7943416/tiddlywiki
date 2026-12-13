@@ -64,7 +64,7 @@ smart connections 的主要功能有：
 
 ### 笔记对话
 
-![[_resources/Obsidian 插件：smart-connections 用 AI 查询本地库-Pkmer/ed64d6f7d5a138857b9f54ef0941bc37_MD5.png]]
+![ed64d6f7d5a138857b9f54ef0941bc37_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9Asmart-connections%20%E7%94%A8%20AI%20%E6%9F%A5%E8%AF%A2%E6%9C%AC%E5%9C%B0%E5%BA%93-Pkmer/ed64d6f7d5a138857b9f54ef0941bc37_MD5.webp)
 
 如图所示，左侧是一篇发表在美国杂志上的英文文章，右侧是 smart connection 的聊天界面，我用双链指向了本地笔记，叫 chatGPT 总结一下，很快得到了较为准确的总结。
 
@@ -75,13 +75,13 @@ smart connections 的主要功能有：
 
 ### 笔记检索
 
-![[_resources/Obsidian 插件：smart-connections 用 AI 查询本地库-Pkmer/b177ef85302dee348113fcade72b9a26_MD5.png]]
+![b177ef85302dee348113fcade72b9a26_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9Asmart-connections%20%E7%94%A8%20AI%20%E6%9F%A5%E8%AF%A2%E6%9C%AC%E5%9C%B0%E5%BA%93-Pkmer/b177ef85302dee348113fcade72b9a26_MD5.webp)
 
 如图，左侧是笔记，右侧是聊天界面。我试图让它告诉我基于笔记内容的答案，但是严重受限于 token。尝试使用 GPT4-32k，能有 32,768 个 token，可能体验上会更好吧。
 
 ### 笔记关系
 
-![[_resources/Obsidian 插件：smart-connections 用 AI 查询本地库-Pkmer/d96d8c6efd7d2b921efd43f409c547eb_MD5.png]]
+![d96d8c6efd7d2b921efd43f409c547eb_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9Asmart-connections%20%E7%94%A8%20AI%20%E6%9F%A5%E8%AF%A2%E6%9C%AC%E5%9C%B0%E5%BA%93-Pkmer/d96d8c6efd7d2b921efd43f409c547eb_MD5.webp)
 
 右侧栏自动根据左侧笔记推荐其它能链接的笔记，其相关性以百分数显示。另外还有个小功能是基于笔记关系随机跳转笔记，这个也在命令面板里。
 
@@ -92,7 +92,7 @@ smart connections 的主要功能有：
 
 ### 块嵌入
 
-![[_resources/Obsidian 插件：smart-connections 用 AI 查询本地库-Pkmer/e6c871e5a1186c625ac670731b8b379d_MD5.png]]
+![e6c871e5a1186c625ac670731b8b379d_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9Asmart-connections%20%E7%94%A8%20AI%20%E6%9F%A5%E8%AF%A2%E6%9C%AC%E5%9C%B0%E5%BA%93-Pkmer/e6c871e5a1186c625ac670731b8b379d_MD5.webp)
 
 如图，可以看见，我用一个代码块写了一个问题 `渐进式框架是什么？` 会自动渲染成带有内容的相关笔记的列表图。这个图是动态的，即你笔记库中任意相关的改变，都会动态的在该代码块的渲染中展示。
 

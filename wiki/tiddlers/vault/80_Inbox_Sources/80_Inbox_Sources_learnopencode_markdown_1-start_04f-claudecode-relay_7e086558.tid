@@ -14,7 +14,7 @@ vault-zone: 80_Inbox_Sources
 
 本课核心知识点整理：
 
-![第三方中转（Claude Code 兼容）学霸笔记](../images/1-start/claudecode-relay-notes.mini.jpeg)
+![第三方中转（Claude Code 兼容）学霸笔记](files/80_Inbox_Sources/learnopencode_markdown/images/1-start/claudecode-relay-notes.mini.webp)
 
 这一页只做一件事：把“宣称兼容 Claude Code”的第三方中转，接到 OpenCode 里。
 

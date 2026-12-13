@@ -33,7 +33,7 @@ Hindsight 负责经验记忆与检索基础，PostgreSQL 负责学习与知识�
 
 ### 1.1 架构图
 
-![[基于 Hindsight + PostgreSQL + VectorScale + TimescaleDB 的记忆、知识与持续学习系统设计/93bb74d083ec1e15c691422206a79838_MD5.jpg]]
+![93bb74d083ec1e15c691422206a79838_MD5](files/80_Inbox_Sources/Clippings/%E5%9F%BA%E4%BA%8E%20Hindsight%20%2B%20PostgreSQL%20%2B%20VectorScale%20%2B%20TimescaleDB%20%E7%9A%84%E8%AE%B0%E5%BF%86%E3%80%81%E7%9F%A5%E8%AF%86%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/93bb74d083ec1e15c691422206a79838_MD5.webp)
 
 TimescaleDB：时序分析VectorScale：语义检索PostgreSQL：控制面与权威状态Hindsight：记忆子系统 [Learning Engine](https://zhida.zhihu.com/search?content_id=285748051&content_type=Article&match_order=1&q=Learning+Engine&zhida_source=entity) ：持续学习引擎数据与反馈入口任务、成本、成功率、延迟、回归持续聚合与长期趋势知识、案例与实验语义索引学习目标与任务状态类型化知识与版本证据、来源与冲突实验、测试与评估结果策略版本与决策记录事件 OutboxRetain：记忆写入Recall：记忆检索Reflect：经验综合学习目标生成器知识生成与修订器实验与验证引擎迁移与泛化评估器学习策略优化器能力变化评估器外部资料与文档任务执行轨迹与结果人工反馈与环境反馈定时学习扫描异步事件索引更新
 
@@ -215,7 +215,7 @@ E. 主动探索驱动
 
 初期使用可解释的确定性评分：
 
-![[基于 Hindsight + PostgreSQL + VectorScale + TimescaleDB 的记忆、知识与持续学习系统设计/def25b4224e4f6c4cff5630e80ca7ad8_MD5.jpg]]
+![def25b4224e4f6c4cff5630e80ca7ad8_MD5](files/80_Inbox_Sources/Clippings/%E5%9F%BA%E4%BA%8E%20Hindsight%20%2B%20PostgreSQL%20%2B%20VectorScale%20%2B%20TimescaleDB%20%E7%9A%84%E8%AE%B0%E5%BF%86%E3%80%81%E7%9F%A5%E8%AF%86%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/def25b4224e4f6c4cff5630e80ca7ad8_MD5.webp)
 
 其中：
 

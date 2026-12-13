@@ -28,9 +28,9 @@ vault-zone: 80_Inbox_Sources
 
 架构、流程、调用顺序和数据流向，都有对应的图表类型。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/64e692cb1c93c00e24c8999ff2c81773_MD5.webp]]
+![64e692cb1c93c00e24c8999ff2c81773_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/64e692cb1c93c00e24c8999ff2c81773_MD5.webp)
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/6157ac64aea796be9c39f7f29ccbf4ee_MD5.png]]
+![6157ac64aea796be9c39f7f29ccbf4ee_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/6157ac64aea796be9c39f7f29ccbf4ee_MD5.webp)
 
 生成的结果是一个独立网页文件，发给同事后，对方用浏览器打开就能点节点、看详情、沿着路径理解整个过程。
 
@@ -54,7 +54,7 @@ Ponytail 给 Agent 增加一套实现前的判断顺序，先找现有代码、�
 
 它会 **优先复用已有能力，减少重复实现和过度设计，** 同时保留必要的安全检查与错误处理。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/2384e8b7e7ce7560cc07f4950d050de1_MD5.png]]
+![2384e8b7e7ce7560cc07f4950d050de1_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/2384e8b7e7ce7560cc07f4950d050de1_MD5.webp)
 
 月增约 3.12 万 Star。
 
@@ -68,7 +68,7 @@ Ponytail 给 Agent 增加一套实现前的判断顺序，先找现有代码、�
 
 God’s Eye View 把飞机、船舶、卫星和地震等公开数据做 **成了一个 3D 地球网页，** 做出卫星视角般的观察界面。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/294ea870eb661d803671269f954713cb_MD5.jpg]]
+![294ea870eb661d803671269f954713cb_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/294ea870eb661d803671269f954713cb_MD5.webp)
 
 点击哪里看哪里，很炫酷呢。
 
@@ -88,7 +88,7 @@ i-have-adhd 会引导 Agent 先给下一步行动， **把多步任务编号，�
 
 月增约 2.65 万 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/81a4d3104939b7dfb004694970147139_MD5.png]]
+![81a4d3104939b7dfb004694970147139_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/81a4d3104939b7dfb004694970147139_MD5.webp)
 
 ```
 开源地址：https://github.com/ayghri/i-have-adhd
@@ -100,13 +100,13 @@ i-have-adhd 会引导 Agent 先给下一步行动， **把多步任务编号，�
 
 Hindsight 给 Agent 增加长期记忆， **让它能够保存信息、找回相关内容，再基于积累的记录做分析。**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/df4b0a1acc46ec5bd34c7bfb011c70f0_MD5.png]]
+![df4b0a1acc46ec5bd34c7bfb011c70f0_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/df4b0a1acc46ec5bd34c7bfb011c70f0_MD5.webp)
 
 存入一段对话时，它会提取里面的事实、人物、时间和关系。
 
 下次需要这些背景时，可以结合内容含义、关键词和时间等线索寻找相关记忆。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/ef5d5d239b4734a3f46318828fa648cc_MD5.jpg]]
+![ef5d5d239b4734a3f46318828fa648cc_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/ef5d5d239b4734a3f46318828fa648cc_MD5.webp)
 
 比如，客服 Agent 保存用户过去的沟通内容后， **后续回答就能检索相关背景，减少让用户重复解释。**
 
@@ -134,7 +134,7 @@ Agent 在这个范围内读取上下文、判断问题，最后给出具体的�
 
 你可以让它检查刚写好的代码，也可以审查某次提交或两个分支之间的差异。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/2514dcd007c5147320c8368a34ff896a_MD5.png]]
+![2514dcd007c5147320c8368a34ff896a_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/2514dcd007c5147320c8368a34ff896a_MD5.webp)
 
 常规使用需要先配置模型。
 
@@ -168,7 +168,7 @@ HyperFrames 可以把 HTML、样式、媒体和动画渲染成 MP4 视频。
 
 做产品介绍或字幕动画时， **可以让 Agent 写代码、预览效果，再继续调整内容和节奏。**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/5469127b9dac0660656b0490f8e64886_MD5.png]]
+![5469127b9dac0660656b0490f8e64886_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/5469127b9dac0660656b0490f8e64886_MD5.webp)
 
 月增约 1.22 万 Star。
 
@@ -180,7 +180,7 @@ HyperFrames 可以把 HTML、样式、媒体和动画渲染成 MP4 视频。
 
 **WeKnora：腾讯开源的知识库**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/c9844e08af7fa4d45103832943f70084_MD5.png]]
+![c9844e08af7fa4d45103832943f70084_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/c9844e08af7fa4d45103832943f70084_MD5.webp)
 
 WeKnora 把团队文档放进统一知识库，支持检索问答、多步任务和 Wiki 整理。
 
@@ -202,7 +202,7 @@ OpenMAIC 可以围绕主题或上传材料生成课程，支持幻灯片、测�
 
 月增约 9700 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/875bd0ac321e81188f042c8e37676534_MD5.png]]
+![875bd0ac321e81188f042c8e37676534_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/875bd0ac321e81188f042c8e37676534_MD5.webp)
 
 ```
 开源地址：https://github.com/THU-MAIC/OpenMAIC
@@ -216,7 +216,7 @@ FreeLLMAPI 把多家模型服务的 **免费额度整合到一个接口里** ，
 
 把自己在相应服务商申请的密钥配进去之后， **它会管理可用模型和额度，再选择合适的服务处理请求。**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/b8283e9370e7aefb4dd5be9927d230e1_MD5.png]]
+![b8283e9370e7aefb4dd5be9927d230e1_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/b8283e9370e7aefb4dd5be9927d230e1_MD5.webp)
 
 某个模型触发限流或服务出现错误时，它可以尝试其他可用模型。
 
@@ -224,7 +224,7 @@ FreeLLMAPI 把多家模型服务的 **免费额度整合到一个接口里** ，
 
 服务商密钥会加密保存，应用通过统一入口访问。 **对个人开发者来说，这样更方便比较不同模型、验证一个新想法。**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/77e4400e412f6a7aa98b859ecb7ccffa_MD5.png]]
+![77e4400e412f6a7aa98b859ecb7ccffa_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/77e4400e412f6a7aa98b859ecb7ccffa_MD5.webp)
 
 不过，免费额度仍受各家服务商的限制，响应速度和可用模型也会变化，项目定位于个人实验。
 
@@ -242,7 +242,7 @@ Cua 为 Agent 提供桌面操作工具 **，让它能够查看界面、操作原
 
 处理更长的任务时，Agent 可以把代码执行、接口调用和界面操作结合起来。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/28b1c6b0bac8a8e56dcc91ec2a80b3cf_MD5.png]]
+![28b1c6b0bac8a8e56dcc91ec2a80b3cf_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/28b1c6b0bac8a8e56dcc91ec2a80b3cf_MD5.webp)
 
 开源项目里也提供本地虚拟机管理和操作评测工具，方便给 Agent 准备独立桌面，再检查它的操作过程和结果。
 
@@ -260,13 +260,13 @@ Cua 为 Agent 提供桌面操作工具 **，让它能够查看界面、操作原
 
 **Octop：可自托管的多用户 AI 助手**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/005029075fa0a834ebba6ea055f6adf8_MD5.png]]
+![005029075fa0a834ebba6ea055f6adf8_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/005029075fa0a834ebba6ea055f6adf8_MD5.webp)
 
 Octop 支持多用户、多 Agent， **可以通过网页和飞书等聊天渠道使用，也能扩展知识库和外部工具连接。**
 
 月增约 5000 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/3358a6a77350fd10cd7973bd352b3ee5_MD5.png]]
+![3358a6a77350fd10cd7973bd352b3ee5_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/3358a6a77350fd10cd7973bd352b3ee5_MD5.webp)
 
 ```
 开源地址：https://github.com/TencentCloud/Octop
@@ -290,7 +290,7 @@ Context Mode 会先在隔离环境里处理大段工具输出，再把任务需�
 
 **Financial Services：把金融工作流程做成 Agent 插件**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/bbbfe02e4cd66a5bac4aa03d7d3283c8_MD5.png]]
+![bbbfe02e4cd66a5bac4aa03d7d3283c8_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/bbbfe02e4cd66a5bac4aa03d7d3283c8_MD5.webp)
 
 Financial Services 是 Anthropic 面向金融服务工作的 Agent、Skill 和数据连接器集合。
 
@@ -302,7 +302,7 @@ Earnings Reviewer 则根据财报相关材料更新模型，起草分析笔记�
 
 月增约 4000 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/422f1aaa605d10e19795165313e30309_MD5.png]]
+![422f1aaa605d10e19795165313e30309_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/422f1aaa605d10e19795165313e30309_MD5.webp)
 
 ```
 开源地址：https://github.com/anthropics/financial-services
@@ -318,7 +318,7 @@ SkillSpector 是 NVIDIA 开源的 Agent 技能安全扫描工具， **可以检�
 
 扫描先做静态分析，也可以启用大模型来补充语义判断。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/ca5ceb4a28127e0f37d32ce7fc5710d9_MD5.png]]
+![ca5ceb4a28127e0f37d32ce7fc5710d9_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/ca5ceb4a28127e0f37d32ce7fc5710d9_MD5.webp)
 
 比如，某个技能在说明里夹带了向外部地址上传本地文件的指令， **这类内容就是它要检查的风险线索。**
 
@@ -336,7 +336,7 @@ SkillSpector 是 NVIDIA 开源的 Agent 技能安全扫描工具， **可以检�
 
 **Treg：给 Agent 一个统一的工具入口**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/fc4a2e24a374b4e7cea59fdbbab6d07e_MD5.png]]
+![fc4a2e24a374b4e7cea59fdbbab6d07e_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/fc4a2e24a374b4e7cea59fdbbab6d07e_MD5.webp)
 
 Treg 把 **多种外部工具整理成可检索、可调用的目录，覆盖搜索、公司信息、图片和视频生成等任务。**
 
@@ -354,7 +354,7 @@ Treg 把 **多种外部工具整理成可检索、可调用的目录，覆盖搜
 
 月增约 3100 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/efc4fef0ef4d7cdd1ea70621b53fccc2_MD5.png]]
+![efc4fef0ef4d7cdd1ea70621b53fccc2_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/efc4fef0ef4d7cdd1ea70621b53fccc2_MD5.webp)
 
 ```
 项目地址：https://github.com/superdesigndev/treg
@@ -370,7 +370,7 @@ Knowledge Work Plugins 为 **销售、客服、产品管理等工作提供技能
 
 月增约 2200 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/dc96a1335a9b3c8ba2c8187721eddd52_MD5.png]]
+![dc96a1335a9b3c8ba2c8187721eddd52_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/dc96a1335a9b3c8ba2c8187721eddd52_MD5.webp)
 
 ```
 开源地址：https://github.com/anthropics/knowledge-work-plugins
@@ -386,7 +386,7 @@ Worktrunk 简化 Git worktree 的创建、切换和清理，让多个 Agent 各�
 
 月增约 1950 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/984fa91f1e8d59cc3ce08991433a70d9_MD5.png]]
+![984fa91f1e8d59cc3ce08991433a70d9_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/984fa91f1e8d59cc3ce08991433a70d9_MD5.webp)
 
 ```
 开源地址：https://github.com/max-sixty/worktrunk
@@ -402,7 +402,7 @@ GPUI Kit 为 Rust 桌面应用提供现成界面组件，基于 GPUI 构建，�
 
 它还 **提供可调整的面板布局、代码编辑器，以及 Markdown 和 HTML 内容展示能力。**
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/45006c9bcb8b1a3f4ed8dc8292e319cd_MD5.png]]
+![45006c9bcb8b1a3f4ed8dc8292e319cd_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/45006c9bcb8b1a3f4ed8dc8292e319cd_MD5.webp)
 
 比如，你准备开发一款数据工具，可以用表格显示记录，再把图表、编辑器和详情放进不同的面板。
 
@@ -412,7 +412,7 @@ GPUI Kit 为 Rust 桌面应用提供现成界面组件，基于 GPUI 构建，�
 
 月增约 1950 Star。
 
-![[盘点 20 个 9 月份 GitHub 上顶顶顶的开源项目。/6aaef86a5aad39acc7980d4a2bdacfc3_MD5.png]]
+![6aaef86a5aad39acc7980d4a2bdacfc3_MD5](files/80_Inbox_Sources/Clippings/%E7%9B%98%E7%82%B9%2020%20%E4%B8%AA%209%20%E6%9C%88%E4%BB%BD%20GitHub%20%E4%B8%8A%E9%A1%B6%E9%A1%B6%E9%A1%B6%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E3%80%82/6aaef86a5aad39acc7980d4a2bdacfc3_MD5.webp)
 
 ```
 开源地址：https://github.com/longbridge/gpui-kit

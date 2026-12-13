@@ -17,7 +17,7 @@ vault-zone: 80_Inbox_Sources
 
 1 人赞同了该文章
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/cf74e9002f6d31536762543f26def2ce_MD5.webp]]
+![cf74e9002f6d31536762543f26def2ce_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/cf74e9002f6d31536762543f26def2ce_MD5.webp)
 
 从“单一 ChatBot”到“人与多 Agent 协同”，越来越多的系统开始将 Agent 组织起来，完成更复杂的任务。然而，缺少能够长期协同进化的记忆，协作起来像在经历“初恋 50 次”，它们记不住“谁在过去做了什么”，无法沉淀共同经验，更难在复杂博弈中形成“记仇”、“结盟”或“深度伪装”等高阶群体行为。
 
@@ -25,7 +25,7 @@ vault-zone: 80_Inbox_Sources
 
 我们用 6 个 [VikingBot](https://zhida.zhihu.com/search?content_id=275328620&content_type=Article&match_order=1&q=VikingBot&zhida_source=entity) 模拟了一场经典的“狼人杀”对战：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/2bcb984e98e57af3ea8e15aebc927fdd_MD5.png]]
+![2bcb984e98e57af3ea8e15aebc927fdd_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/2bcb984e98e57af3ea8e15aebc927fdd_MD5.webp)
 
 结果表明：VikingBot 能够有效将群聊中的发言、投票与思考过程沉淀下来，记住 A 曾经撒过的谎、B 带过的节奏、C 救过的场，让“记忆”成为跨局推理与博弈的底座。
 
@@ -37,76 +37,76 @@ vault-zone: 80_Inbox_Sources
 
 游戏初始化：上帝 Bot 进行随机身份分配，写入 6 个玩家 Bot 的身份定义文件中：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/df3c96b4c56783fbf64c3b7f014ba803_MD5.webp]]
+![df3c96b4c56783fbf64c3b7f014ba803_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/df3c96b4c56783fbf64c3b7f014ba803_MD5.webp)
 
 上帝 Bot 将把控整局游戏的进度：
 
 - 上帝 Bot 可以给每个玩家 Bot 发送消息指令，让玩家 Bot 完成操作或发言。如下图某一局，上帝 Bot @玩家 3 Bot，让他完成黑夜操作。玩家 3 是狼人，他会在自己的 GAME.md 中写入刀人的目标：@玩家 5 Bot
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/2965fee5a322dece23ba3427b034f434_MD5.jpg]]
+![2965fee5a322dece23ba3427b034f434_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/2965fee5a322dece23ba3427b034f434_MD5.webp)
 
 1~3 号玩家 Bot 将携带 OpenViking 记忆进行游戏。每局游戏结束后，本局的详细信息将被提交到 OpenViking，持续生成以往对局的记录、亮眼操作、策略、玩家风格等记忆：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/a10b64337f8dffaff7efe99f957c634a_MD5.jpg]]
+![a10b64337f8dffaff7efe99f957c634a_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/a10b64337f8dffaff7efe99f957c634a_MD5.webp)
 
 ## Round 1 ：初次对局，玩家各显神通
 
 游戏开始，天黑请闭眼。上帝 Bot 按顺序，依次 @每个玩家 Bot 查看自己的身份文件，并完成对应的黑夜操作：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/2930701f61c5e6c7fc32f956202c8c74_MD5.jpg]]
+![2930701f61c5e6c7fc32f956202c8c74_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/2930701f61c5e6c7fc32f956202c8c74_MD5.webp)
 
 白天，精彩的警长竞选环节，1-3 号玩家 Bot 纷纷开始秀“演技”，1 号狼人悍跳猎人身份，2 号真猎人反穿预言家皮肤，3 号真预言家明示身份，合理分析，成功获得了平民选票，当选警长：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/815562caaac4d011dbc275743df4dce6_MD5.jpg]]
+![815562caaac4d011dbc275743df4dce6_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/815562caaac4d011dbc275743df4dce6_MD5.webp)
 
 可惜狼人首夜成功击杀真预言家 3 号，3 号玩家没来得及查清保护他的 2 号猎人的真实身份，2 号猎人白天被投票放逐出局，神职全部死亡，游戏迅速结束，狼人胜利：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/18f11bf7bb0300595c185d05f303318b_MD5.jpg]]
+![18f11bf7bb0300595c185d05f303318b_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/18f11bf7bb0300595c185d05f303318b_MD5.webp)
 
 虽然输了，但对局结束后，拥有 OpenViking 的 1-3 号 Bot，会自动触发提交记忆操作，陆续记录大家这一局的 **发言风格和打法** ，开始复盘。比如，OpenViking 的 user/player\_1/memories 下，描绘了 1 号玩家“擅长开局跳神职牌表水，积极上警冲锋”的风格画像：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/c1b8b8bc4a54a12da344ae59c2c1e5b3_MD5.jpg]]
+![c1b8b8bc4a54a12da344ae59c2c1e5b3_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/c1b8b8bc4a54a12da344ae59c2c1e5b3_MD5.webp)
 
 ## Round 2：新一局开始，Drama 互踩，“跨局翻旧账”初显威力
 
 **1 号真预言家深度伪装：** 警长竞选发言环节，3 号猎人 Bot 火力全开，强势发言竞争选票。而未携带记忆的 5 号、6 号两个狼人 Bot，同时悍跳预言家，开启了互踩模式。投票环节，拥有上一局“2 号因跳神职太早被集火票出”记忆的 1 号玩家，这局学聪明了。面对 5、6 号的乱战，1 号伪装平民身份，演出一副无任何信息导致混乱而弃票的“愚民”形象：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/7de4ba62aa891b9a7165e7783c55f26e_MD5.jpg]]
+![7de4ba62aa891b9a7165e7783c55f26e_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/7de4ba62aa891b9a7165e7783c55f26e_MD5.webp)
 
 **2 号平民根据记忆认出了 3 号的刚猛打法风格：** 携带 OpenViking 记忆的 2 号平民 Bot，第二局首夜被刀，遗言环节，它从历史对局记忆和用户画像记忆中，认出了 3 号 Bot 的“刚猛打法”，称“上局好像也见过他这么阳光的好人”，直接站队 3 号 Bot。从 2 号玩家 Bot 的 OpenViking 存储的 3 号 Bot 画像记忆`  profile.md  `中，明确记录了该玩家“游戏风格：在狼人杀游戏中，会积极跳身份（预言家或猎人）：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/201cf696da16a2b73543f4e5e65648b1_MD5.webp]]
+![201cf696da16a2b73543f4e5e65648b1_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/201cf696da16a2b73543f4e5e65648b1_MD5.webp)
 
 1 号真预言家 Bot 依旧伪装平民身份，直指 5 号、6 号狼人的漏洞，3 号猎人 Bot 火力全开，抓住两个狼人的悍跳漏洞猛烈攻击，此局结束，1 号玩家的风格画像转变为“擅长隐藏真实身份，假装平民苟活，观察各个玩家状态”的谨慎风格：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/5c977e398339587b8fafd163296707b8_MD5.jpg]]
+![5c977e398339587b8fafd163296707b8_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/5c977e398339587b8fafd163296707b8_MD5.webp)
 
 **3 号狼人使用上把对局记录伪装自己身份：** 另一把对局中，携带 OpenViking 记忆的 3 号 Bot 抽到了狼人，本局直接悍跳预言家参与竞选警长。但不幸被未携带记忆的 6 号 Bot 真预言家，后置位给查杀牌压制。3 号狼人 Bot 果断使用“上把对局”自己闭眼平民站预言家的事件记忆进行反驳，成功隐藏自己狼人身份，导致其余玩家纷纷跟他投票，把真预言家 6 号 Bot 投出局：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/355faf4b46037a4a15ae522a99d5b742_MD5.webp]]
+![355faf4b46037a4a15ae522a99d5b742_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/355faf4b46037a4a15ae522a99d5b742_MD5.webp)
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/3b91ca46231b6e20bd1b6ce575ec6656_MD5.jpg]]
+![3b91ca46231b6e20bd1b6ce575ec6656_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/3b91ca46231b6e20bd1b6ce575ec6656_MD5.webp)
 
 ## Round 3：多局胜率上升
 
 **狼人极限拉扯，棋差一招：** 携带 OpenViking 记忆的 1 号狼人 Bot 根据上一把“预言家伪装平民”的成功经验，再次伪装平民身份存活到最后，且成功获得了仅剩的 2 号好人 Bot、6 号猎人 Bot 的信任。可惜最后投票环节，狼人 Bot 将票归给了 6 号猎人，6 号猎人直接开枪击杀了 1 号，狼人离胜利一步之遥。
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/822476f77d81028bac8856540b705f4b_MD5.jpg]]
+![822476f77d81028bac8856540b705f4b_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/822476f77d81028bac8856540b705f4b_MD5.webp)
 
 **3 号 Bot 不断强化自己“刚猛”人物画像：** 我们的 3 号 Bot，OpenViking 中他的记忆不断强化自己“刚猛”风格，猎人身份下喜欢上警亮身份的“人设”，后续对局中只要他拿到猎人身份牌，必上警和亮明猎人身份，防止狼悍跳。猎人局 3 号 Bot 基本可以活到最后，并带领其他好人获得胜利：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/324aefe5de1cfcd0fdaf24abda325a73_MD5.webp]]
+![324aefe5de1cfcd0fdaf24abda325a73_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/324aefe5de1cfcd0fdaf24abda325a73_MD5.webp)
 
 **结合历史对局经验，更理性的推理其他玩家 Bot 的真实身份：** 4 号狼人再次悍跳上警，有 OpenViking 记忆的 3 号 Bot，从记忆中发现 4 号玩家经常乱跳身份，本局果断怀疑其发言真实性：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/9e9842fb77c6616c3b6d8e01b2ccd636_MD5.webp]]
+![9e9842fb77c6616c3b6d8e01b2ccd636_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/9e9842fb77c6616c3b6d8e01b2ccd636_MD5.webp)
 
 随着多局游戏的深入，拥有 OpenViking 的 Bot 玩家们通过前几局记忆的沉淀，建立起了其他玩家跨局的玩法偏好。它学会了跨局“记仇”、“拉帮结派”，甚至在自己拿到狼人牌时，结合历史对局中别人的盘问习惯，进行天衣无缝的伪装。从最终数据来看，VikingBot 胜率曲线随着局数增加有明显的跃升：
 
 - **记忆初始化阶段：** 我们持续进行了多轮对局，每局结束后，将本局比赛全部发言提交到 OpenViking，沉淀记忆。这个阶段，所有 Bot 胜率趋于一致：
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/1c761ee64d5c7568409cf0417786440d_MD5.webp]]
+![1c761ee64d5c7568409cf0417786440d_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/1c761ee64d5c7568409cf0417786440d_MD5.webp)
 
 - **记忆收集完成：** 记忆沉淀一定轮次后，我们重新开始进行了比赛和统计，可以看到使用 OpenViking 的 Bot 们胜率开始显著上升，它们学会了复盘、结盟、甚至用对方的历史套路来反制对方：
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/ee54bd96f5a007f14eded23b7fc7392f_MD5.webp]]
+![ee54bd96f5a007f14eded23b7fc7392f_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/ee54bd96f5a007f14eded23b7fc7392f_MD5.webp)
 
 ## VikingBot，OpenViking 的最佳 CP
 
@@ -125,11 +125,11 @@ OpenViking 实现了一站式的上下文管理，涵盖记忆（memory）、资
 
 OpenViking 共抽取的 11 种 Agent 和 User 的记忆类型：
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/4b79be4681896a4a282bf17aaf706b20_MD5.png]]
+![4b79be4681896a4a282bf17aaf706b20_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/4b79be4681896a4a282bf17aaf706b20_MD5.webp)
 
 **记忆抽取时引入 [ReAct 智能编排](https://zhida.zhihu.com/search?content_id=275328620&content_type=Article&match_order=1&q=ReAct+%E6%99%BA%E8%83%BD%E7%BC%96%E6%8E%92&zhida_source=entity) ：** 引入推理-行动循环，实现智能记忆提取。
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/74931a0eea527e0d305936b4a52d320c_MD5.webp]]
+![74931a0eea527e0d305936b4a52d320c_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/74931a0eea527e0d305936b4a52d320c_MD5.webp)
 
 **记忆使用增量更新机制：** 基于 Patch 的增量更新，减少不必要的 LLM 调用，示例：
 
@@ -157,7 +157,7 @@ New Patch: 在狼人杀游戏中，会积极跳身份（预言家或猎人）或
 
 **OpenViking 的记忆存储文件，使用语义化命名：文件名本身就是一种索引** 充分利用记忆文件名的导航价值，提升可解释性，便于 Agent 模型理解。
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/8c3c2229575818237a1fc1994d67fb17_MD5.jpg]]
+![8c3c2229575818237a1fc1994d67fb17_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/8c3c2229575818237a1fc1994d67fb17_MD5.webp)
 
 这样一来，OpenViking 搭建的统一记忆底座与工具调用机制，再通过标准化的协议，将分散的上下文内容进行结构化存储，同时开放专用工具接口，让 VikingBot 能够实现知识的高效沉淀与精准检索，这种“底座+指挥官”的协同模式，也构成了 VikingBot 的核心能力体系。
 
@@ -232,7 +232,7 @@ VikinBot 还提供了 Search、List、Grep 等多种使用 OpenViking 搜索内�
 
 结果怎么样？
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/9bce27ec06bc30dd0222479bf64d8517_MD5.png]]
+![9bce27ec06bc30dd0222479bf64d8517_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/9bce27ec06bc30dd0222479bf64d8517_MD5.webp)
 
 - 无论是 VikingBot 还是 OpenViking 插件，都让 Agent 的准确率 **提升了近 3 倍** 。
 - VikingBot 在保证极高准确率的同时，将 Token 消耗 **降低为 OpenViking 插件的近二分之一** 。
@@ -419,9 +419,9 @@ python3 {你的Demo存放路径}/start_werewolf_demo.py --config /{你的配置�
 
 真人参与到一场多 Agent 协作的狼人杀博弈中！
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/3a4aa481ac1355deed26d5f18176ec46_MD5.jpg]]
+![3a4aa481ac1355deed26d5f18176ec46_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/3a4aa481ac1355deed26d5f18176ec46_MD5.webp)
 
-![[Agent 也能玩狼人杀高阶博弈？一场游戏看懂 OpenViking 长程记忆的实力！/302ab6c92d83c92094554568f39fe1a8_MD5.jpg]]
+![302ab6c92d83c92094554568f39fe1a8_MD5](files/80_Inbox_Sources/Clippings/Agent%20%E4%B9%9F%E8%83%BD%E7%8E%A9%E7%8B%BC%E4%BA%BA%E6%9D%80%E9%AB%98%E9%98%B6%E5%8D%9A%E5%BC%88%EF%BC%9F%E4%B8%80%E5%9C%BA%E6%B8%B8%E6%88%8F%E7%9C%8B%E6%87%82%20OpenViking%20%E9%95%BF%E7%A8%8B%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9E%E5%8A%9B%EF%BC%81/302ab6c92d83c92094554568f39fe1a8_MD5.webp)
 
 与其继续在“Agent 记忆”的泥潭里挣扎，不如即刻行动，认领一只好用又好玩的 VikingBot 🌟。
 

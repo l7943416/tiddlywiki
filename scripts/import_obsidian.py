@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Convert obsidian-vault Markdown notes, structured Bases metadata, ledger, and hot-core images into TiddlyWiki 5."""
+"""Convert obsidian-vault Markdown notes, structured Bases metadata, ledger, and full-vault static images into TiddlyWiki 5."""
 
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import mimetypes
 import os
 import posixpath
 import re
 import shutil
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, unquote
 
 import yaml
+from PIL import Image, ImageOps
 
 VAULT_ROOT = Path("/home/l7943416/Documents/syncthing/obsidian-vault")
 TW_WIKI_DIR = Path("/home/l7943416/Projects/tiddlywiki/wiki")
@@ -45,6 +47,10 @@ SKIP_SUBDIRS = {
 }
 ROOT_INCLUDE_FILES = {"_INDEX.md"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+RASTER_WEBP_EXTS = {".png", ".jpg", ".jpeg"}
+WEBP_QUALITY = 82
+WEBP_METHOD = 4
+WEBP_MAX_DIM = 16383
 STRUCTURAL_STEMS = {"_INDEX", "_index", "index", "_目录", "README", "AGENT"}
 
 BASE_LINK_MAP = {
@@ -64,6 +70,8 @@ MD_IMG_RE = re.compile(r"!\[([^\]]*)\]\(([^)\n]+)\)")
 MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\n]+)\)")
 OB_IMG_EMBED_RE = re.compile(r"!\[\[([^\]\n]+)\]\]")
 OB_WIKILINK_RE = re.compile(r"(?<!!)\[\[([^\]\n]+)\]\]")
+HTML_IMG_SRC_RE = re.compile(r'(<img\s[^>]*?\bsrc=["\'])([^"\']+)(["\'])', re.IGNORECASE)
+WIDTH_SPEC_RE = re.compile(r"^\d+(?:x\d+)?$", re.IGNORECASE)
 
 SECRET_CHECK_PATS = [
     ("PRIVATE_KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
@@ -180,20 +188,187 @@ def collect_markdown_files() -> list[tuple[str, str, Path]]:
     return items
 
 
-def collect_hot_images() -> list[tuple[str, Path]]:
-    imgs: list[tuple[str, Path]] = []
-    for top in sorted(HOT_DIRS):
+def collect_all_images() -> list[tuple[str, str, Path]]:
+    imgs: list[tuple[str, str, Path]] = []
+    for top in sorted(INCLUDE_DIRS):
         base = VAULT_ROOT / top
         if not base.is_dir():
             continue
         for root, dirs, files in os.walk(base):
-            dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+            rel_root = Path(root).relative_to(VAULT_ROOT).as_posix()
+            dirs[:] = sorted(
+                d
+                for d in dirs
+                if not d.startswith(".")
+                and f"{rel_root}/{d}" not in SKIP_SUBDIRS
+            )
             for f in sorted(files):
                 if Path(f).suffix.lower() in IMAGE_EXTS:
                     full = Path(root) / f
                     rel = full.relative_to(VAULT_ROOT).as_posix()
-                    imgs.append((rel, full))
+                    imgs.append((top, rel, full))
     return imgs
+
+
+def convert_to_webp_bytes(src: Path) -> bytes | None:
+    try:
+        with Image.open(src) as im:
+            if getattr(im, "is_animated", False):
+                return None
+            if max(im.size) > WEBP_MAX_DIM:
+                return None
+            im = ImageOps.exif_transpose(im)
+            has_alpha = im.mode in ("RGBA", "LA", "PA") or (
+                im.mode == "P" and "transparency" in im.info
+            )
+            target_mode = "RGBA" if has_alpha else "RGB"
+            if im.mode != target_mode:
+                im = im.convert(target_mode)
+            buf = io.BytesIO()
+            im.save(buf, format="WEBP", quality=WEBP_QUALITY, method=WEBP_METHOD)
+            return buf.getvalue()
+    except Exception:
+        return None
+
+
+def export_and_optimize_images(
+    all_imgs: list[tuple[str, str, Path]],
+    stats: Counter,
+) -> tuple[dict[str, str], dict[str, list[str]], int, int]:
+    """Export all pure vault images into wiki/files/, converting raster PNG/JPG to smaller WebP."""
+    orig_rel_to_out_rel: dict[str, str] = {}
+    img_by_base: dict[str, list[str]] = defaultdict(list)
+
+    # Reserve native non-raster paths first so converted .webp outputs never collide with existing files.
+    used_out_rels: set[str] = {
+        rel for _, rel, src in all_imgs if src.suffix.lower() not in RASTER_WEBP_EXTS
+    }
+    raw_bytes_total = 0
+    out_bytes_total = 0
+
+    for top, rel, src in all_imgs:
+        orig_size = src.stat().st_size
+        raw_bytes_total += orig_size
+        ext = src.suffix.lower()
+        out_rel = rel
+
+        if ext in RASTER_WEBP_EXTS:
+            webp_bytes = convert_to_webp_bytes(src)
+            if webp_bytes is not None and len(webp_bytes) < orig_size:
+                stem_webp = str(Path(rel).with_suffix(".webp").as_posix())
+                if stem_webp not in used_out_rels:
+                    out_rel = stem_webp
+                else:
+                    out_rel = f"{rel}.webp"
+                dst = OUT_FILES_DIR / out_rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(webp_bytes)
+                out_bytes_total += len(webp_bytes)
+                stats["images_webp_converted"] += 1
+            else:
+                if out_rel in used_out_rels:
+                    out_rel = rel
+                dst = OUT_FILES_DIR / out_rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+                out_bytes_total += orig_size
+                if webp_bytes is None:
+                    stats["images_fallback_copy"] += 1
+                else:
+                    stats["images_kept_original"] += 1
+        else:
+            dst = OUT_FILES_DIR / out_rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            out_bytes_total += orig_size
+            stats["images_copied_native"] += 1
+
+        used_out_rels.add(out_rel)
+        orig_rel_to_out_rel[rel] = out_rel
+        img_by_base[src.name].append(rel)
+
+        # Keep _canonical_uri asset tiddlers for hot-core images only (avoid polluting sidebar/index.html)
+        if top in HOT_DIRS:
+            mime = "image/webp" if out_rel.endswith(".webp") else (
+                mimetypes.guess_type(out_rel)[0] or "application/octet-stream"
+            )
+            uri = quote(f"files/{out_rel}", safe="/")
+            img_title = f"assets/{out_rel}"
+            img_tid = OUT_TIDDLERS_DIR / "assets" / safe_disk_filename(out_rel)
+            write_tid_file(
+                img_tid,
+                {
+                    "_canonical_uri": uri,
+                    "tags": format_tw_tags(["热区图片", "obsidian-vault"]),
+                    "title": img_title,
+                    "type": mime,
+                    "vault-path": rel,
+                    "vault-zone": top,
+                },
+                "",
+            )
+            stats["hot_asset_tiddlers"] += 1
+
+    return orig_rel_to_out_rel, img_by_base, raw_bytes_total, out_bytes_total
+
+
+def resolve_image_out_rel(
+    current_rel: str,
+    raw_target: str,
+    orig_rel_to_out_rel: dict[str, str],
+    img_by_base: dict[str, list[str]],
+) -> str | None:
+    target = unquote(raw_target.split("#", 1)[0].split("?", 1)[0].strip().strip("<>"))
+    if not target:
+        return None
+    # Strip optional Markdown title suffix: path/to/img.png "title"
+    if ' "' in target and target.endswith('"'):
+        target = target.rsplit(' "', 1)[0].strip()
+    if target.startswith(("http://", "https://", "data:", "files/")):
+        return None
+
+    cur_dir = posixpath.dirname(current_rel)
+    top = current_rel.split("/", 1)[0]
+
+    # Tier 1: relative to current note directory
+    c1 = posixpath.normpath(posixpath.join(cur_dir, target)).lstrip("./")
+    if c1 in orig_rel_to_out_rel:
+        return orig_rel_to_out_rel[c1]
+
+    # Tier 2: relative to vault root
+    c2 = posixpath.normpath(target).lstrip("./")
+    if c2 in orig_rel_to_out_rel:
+        return orig_rel_to_out_rel[c2]
+
+    # Tier 3: relative to top-level partition (e.g. 70_Recipes/assets/... or 80_Inbox_Sources/_resources/...)
+    c3 = posixpath.normpath(posixpath.join(top, target)).lstrip("./")
+    if c3 in orig_rel_to_out_rel:
+        return orig_rel_to_out_rel[c3]
+
+    # Tier 4: ancestor directory walk-up
+    parts = cur_dir.split("/") if cur_dir else []
+    for i in range(len(parts) - 1, -1, -1):
+        cand = posixpath.normpath(posixpath.join("/".join(parts[:i]), target)).lstrip("./")
+        if cand in orig_rel_to_out_rel:
+            return orig_rel_to_out_rel[cand]
+
+    # Tier 5: unique basename or deterministic disambiguation
+    base = posixpath.basename(target)
+    cands = img_by_base.get(base, [])
+    if len(cands) == 1:
+        return orig_rel_to_out_rel[cands[0]]
+    if len(cands) > 1:
+        cleaned_suffix = target.lstrip("./")
+        for pred in (
+            lambda c: cur_dir and c.startswith(cur_dir + "/"),
+            lambda c: c == cleaned_suffix or c.endswith("/" + cleaned_suffix),
+            lambda c: c.startswith(top + "/"),
+        ):
+            matches = [c for c in cands if pred(c)]
+            if len(matches) == 1:
+                return orig_rel_to_out_rel[matches[0]]
+
+    return None
 
 
 def collect_existing_non_vault_titles() -> set[str]:
@@ -317,47 +492,64 @@ def rewrite_segment(
     all_titles: set[str],
     rel_no_ext_to_title: dict[str, str],
     unique_stem_to_title: dict[str, str],
-    hot_img_by_rel: set[str],
-    hot_img_by_name: dict[str, str],
+    orig_rel_to_out_rel: dict[str, str],
+    img_by_base: dict[str, list[str]],
     stats: Counter,
 ) -> str:
-    # 1. Rewrite Markdown images pointing to hot-core images
+    # 1. Rewrite Markdown images pointing to any vault static image
     def repl_md_img(m: re.Match) -> str:
         alt, raw_target = m.group(1), m.group(2).strip()
-        if raw_target.startswith(("http://", "https://", "data:", "files/")):
+        if raw_target.strip("<>").startswith(("http://", "https://", "data:", "files/")):
+            stats["images_external"] += 1
             return m.group(0)
-        resolved = resolve_relative_path(current_rel, raw_target)
-        if resolved in hot_img_by_rel:
+        out_rel = resolve_image_out_rel(current_rel, raw_target, orig_rel_to_out_rel, img_by_base)
+        if out_rel:
             stats["images_rewritten"] += 1
-            encoded = quote(f"files/{resolved}", safe="/")
+            stats["images_rewritten_md"] += 1
+            encoded = quote(f"files/{out_rel}", safe="/")
             return f"![{alt}]({encoded})"
-        base = posixpath.basename(resolved)
-        if base in hot_img_by_name:
-            stats["images_rewritten"] += 1
-            encoded = quote(f"files/{hot_img_by_name[base]}", safe="/")
-            return f"![{alt}]({encoded})"
+        stats["images_unresolved_md"] += 1
         return m.group(0)
 
     seg = MD_IMG_RE.sub(repl_md_img, seg)
 
-    # 2. Rewrite Obsidian ![[image.png]] embeds for hot-core images
+    # 2. Rewrite Obsidian ![[image.png]] embeds (including |alt, |500 width, and table \| escapes)
     def repl_ob_img(m: re.Match) -> str:
         inner = m.group(1).strip()
-        target_part = inner.split("|", 1)[0].strip()
-        alt = inner.split("|", 1)[1].strip() if "|" in inner else target_part
-        resolved = resolve_relative_path(current_rel, target_part)
-        if resolved in hot_img_by_rel:
+        split_parts = re.split(r"\\?\|", inner, maxsplit=1)
+        target_part = split_parts[0].strip()
+        raw_alt = split_parts[1].strip() if len(split_parts) > 1 else ""
+        ext = Path(target_part.split("#", 1)[0]).suffix.lower()
+        if ext not in IMAGE_EXTS:
+            return m.group(0)
+        out_rel = resolve_image_out_rel(current_rel, target_part, orig_rel_to_out_rel, img_by_base)
+        if out_rel:
             stats["images_rewritten"] += 1
-            encoded = quote(f"files/{resolved}", safe="/")
-            return f"![{alt}]({encoded})"
-        base = posixpath.basename(target_part)
-        if base in hot_img_by_name:
-            stats["images_rewritten"] += 1
-            encoded = quote(f"files/{hot_img_by_name[base]}", safe="/")
-            return f"![{alt}]({encoded})"
+            stats["images_rewritten_ob"] += 1
+            clean_alt = raw_alt.strip().strip('"').replace("|", " ").replace("]", "").strip()
+            if not clean_alt or WIDTH_SPEC_RE.match(clean_alt):
+                clean_alt = Path(posixpath.basename(target_part)).stem
+            encoded = quote(f"files/{out_rel}", safe="/")
+            return f"![{clean_alt}]({encoded})"
+        stats["images_unresolved_ob"] += 1
         return m.group(0)
 
     seg = OB_IMG_EMBED_RE.sub(repl_ob_img, seg)
+
+    # 2b. Rewrite raw HTML <img src="..."> pointing to local vault images
+    def repl_html_img(m: re.Match) -> str:
+        prefix, raw_src, suffix = m.group(1), m.group(2).strip(), m.group(3)
+        if raw_src.startswith(("http://", "https://", "data:", "files/")):
+            return m.group(0)
+        out_rel = resolve_image_out_rel(current_rel, raw_src, orig_rel_to_out_rel, img_by_base)
+        if out_rel:
+            stats["images_rewritten"] += 1
+            stats["images_rewritten_html"] += 1
+            encoded = quote(f"files/{out_rel}", safe="/")
+            return f"{prefix}{encoded}{suffix}"
+        return m.group(0)
+
+    seg = HTML_IMG_SRC_RE.sub(repl_html_img, seg)
 
     # 3. Rewrite relative Markdown links [label](target.md or target.base) -> [[label|TiddlerTitle]]
     def repl_md_link(m: re.Match) -> str:
@@ -444,8 +636,8 @@ def rewrite_markdown_body(
     all_titles: set[str],
     rel_no_ext_to_title: dict[str, str],
     unique_stem_to_title: dict[str, str],
-    hot_img_by_rel: set[str],
-    hot_img_by_name: dict[str, str],
+    orig_rel_to_out_rel: dict[str, str],
+    img_by_base: dict[str, list[str]],
     stats: Counter,
 ) -> str:
     parts = FENCE_SPLIT_RE.split(body)
@@ -457,8 +649,8 @@ def rewrite_markdown_body(
             all_titles,
             rel_no_ext_to_title,
             unique_stem_to_title,
-            hot_img_by_rel,
-            hot_img_by_name,
+            orig_rel_to_out_rel,
+            img_by_base,
             stats,
         )
     return "".join(parts)
@@ -505,43 +697,20 @@ def main() -> None:
     OUT_FILES_DIR.mkdir(parents=True, exist_ok=True)
 
     md_items = collect_markdown_files()
-    hot_imgs = collect_hot_images()
+    all_imgs = collect_all_images()
     reserved_titles = collect_existing_non_vault_titles()
     rel_to_title, rel_no_ext_to_title, unique_stem_to_title = build_title_maps(md_items, reserved_titles)
     all_titles = set(rel_to_title.values()) | set(BASE_LINK_MAP.values())
     ledger_entries = load_clippings_ledger()
 
-    hot_img_by_rel: set[str] = set()
-    hot_img_by_name: dict[str, str] = {}
-    for rel, src in hot_imgs:
-        dst = OUT_FILES_DIR / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
-        hot_img_by_rel.add(rel)
-        hot_img_by_name[src.name] = rel
-
-        mime, _ = mimetypes.guess_type(src.name)
-        mime = mime or "application/octet-stream"
-        uri = quote(f"files/{rel}", safe="/")
-        img_title = f"assets/{rel}"
-        img_tid = OUT_TIDDLERS_DIR / "assets" / safe_disk_filename(rel)
-        write_tid_file(
-            img_tid,
-            {
-                "_canonical_uri": uri,
-                "tags": format_tw_tags(["热区图片", "obsidian-vault"]),
-                "title": img_title,
-                "type": mime,
-                "vault-path": rel,
-                "vault-zone": rel.split("/", 1)[0],
-            },
-            "",
-        )
-
     stats: Counter = Counter()
     zone_counts: Counter = Counter()
     db_counts: Counter = Counter()
     secret_alerts: list[tuple[str, str]] = []
+
+    orig_rel_to_out_rel, img_by_base, raw_img_bytes, out_img_bytes = export_and_optimize_images(
+        all_imgs, stats
+    )
 
     scalar_field_map = {
         "title": "note-title",
@@ -597,8 +766,8 @@ def main() -> None:
             all_titles,
             rel_no_ext_to_title,
             unique_stem_to_title,
-            hot_img_by_rel,
-            hot_img_by_name,
+            orig_rel_to_out_rel,
+            img_by_base,
             stats,
         )
 
@@ -735,13 +904,31 @@ def main() -> None:
     if secret_alerts:
         raise SystemExit(f"ABORTED: Secret pattern detected in {secret_alerts}")
 
+    raw_mb = raw_img_bytes / (1024 * 1024)
+    out_mb = out_img_bytes / (1024 * 1024)
+    saved_pct = (1.0 - out_img_bytes / raw_img_bytes) * 100.0 if raw_img_bytes else 0.0
+
     print(f"Imported notes: {stats['notes_imported']}")
-    print(f"Copied hot images: {len(hot_imgs)}")
+    print(f"Exported static images: {len(all_imgs)} (hot asset tiddlers: {stats['hot_asset_tiddlers']})")
+    print(
+        f"  WebP converted: {stats['images_webp_converted']}, "
+        f"kept original (smaller): {stats['images_kept_original']}, "
+        f"native copied (webp/svg/gif): {stats['images_copied_native']}, "
+        f"fallback copied: {stats['images_fallback_copy']}"
+    )
+    print(f"  Image payload: {raw_mb:.2f} MB -> {out_mb:.2f} MB (-{saved_pct:.1f}%)")
     print(f"MD links rewritten: {stats['md_links_rewritten']}")
     print(f"Base links rewritten: {stats['base_links_rewritten']}")
     print(f"Wikilinks flipped (alias): {stats['wikilinks_flipped']}")
     print(f"Wikilinks resolved: {stats['wikilinks_resolved']}")
-    print(f"Images rewritten: {stats['images_rewritten']}")
+    print(
+        f"Images rewritten: {stats['images_rewritten']} "
+        f"(md: {stats['images_rewritten_md']}, ob: {stats['images_rewritten_ob']}, html: {stats['images_rewritten_html']})"
+    )
+    print(
+        f"Images external (untouched): {stats['images_external']}, "
+        f"unresolved local refs (missing in source vault): md={stats['images_unresolved_md']}, ob={stats['images_unresolved_ob']}"
+    )
     print("Database scope counts:")
     for dbk, c in sorted(db_counts.items()):
         print(f"  {dbk}: {c}")

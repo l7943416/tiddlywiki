@@ -39,7 +39,7 @@ ___
 
 而且这两点是有机统一的。正是 Anthropic 足够相信 Claude 模型的编程能力，他们才敢相信给模型一个 bash 环境，让模型能读/写文件，就能几乎解决所有的问题。
 
-![[Agent Skill 相关资料、笔记和思考/828a635c05e4c8a06e24d3dfaf4cd106_MD5.jpg]]
+![828a635c05e4c8a06e24d3dfaf4cd106_MD5](files/80_Inbox_Sources/Clippings/Agent%20Skill%20%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99%E3%80%81%E7%AC%94%E8%AE%B0%E5%92%8C%E6%80%9D%E8%80%83/828a635c05e4c8a06e24d3dfaf4cd106_MD5.webp)
 
 Agent内部构成（远端 MCP Server）+Agent 运行的虚拟机环境
 
@@ -79,15 +79,15 @@ Skill 最大的改变就在于「渐进式披露」，通过控制本地文件�
 
 具体来说，Agent 最初只加载多个 Skills 的元数据（每个 Skill 占用几百 token）。
 
-![[Agent Skill 相关资料、笔记和思考/88b7bd62bc9c00a1a7ea36425b2ad2a3_MD5.jpg]]
+![88b7bd62bc9c00a1a7ea36425b2ad2a3_MD5](files/80_Inbox_Sources/Clippings/Agent%20Skill%20%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99%E3%80%81%E7%AC%94%E8%AE%B0%E5%92%8C%E6%80%9D%E8%80%83/88b7bd62bc9c00a1a7ea36425b2ad2a3_MD5.webp)
 
 当 Agent 认为需要使用某个具体的 Skill，就会读取这个 Skill.md 说明（几千 token）：
 
-![[Agent Skill 相关资料、笔记和思考/c27b48f973a0ba57853061080015579c_MD5.jpg]]
+![c27b48f973a0ba57853061080015579c_MD5](files/80_Inbox_Sources/Clippings/Agent%20Skill%20%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99%E3%80%81%E7%AC%94%E8%AE%B0%E5%92%8C%E6%80%9D%E8%80%83/c27b48f973a0ba57853061080015579c_MD5.webp)
 
 Skill 里还可以无限嵌套下去，告诉 Agent，想要深入了解某个具体问题，还可以继续读取哪份文件：
 
-![[Agent Skill 相关资料、笔记和思考/8245e4f93ff3ea4f844ff7fae7065522_MD5.jpg]]
+![8245e4f93ff3ea4f844ff7fae7065522_MD5](files/80_Inbox_Sources/Clippings/Agent%20Skill%20%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99%E3%80%81%E7%AC%94%E8%AE%B0%E5%92%8C%E6%80%9D%E8%80%83/8245e4f93ff3ea4f844ff7fae7065522_MD5.webp)
 
 如果 Agent 有必要操作某个工具的话，就会运行相应的预置代码脚本，这个脚本运行在本地电脑的环境里，运行过程不占用模型上下文，最终把运行结果返回给 Agent 即可。
 
@@ -177,7 +177,7 @@ Skill 和 MCP 一样，依赖于模型通过上下文中的「技能描述」「
 
 所以 Skill 并没有解决 Agent 有时会忽略工具（不调用）或者选错工具的现象。
 
-![[Agent Skill 相关资料、笔记和思考/9f65522474fee939e1452369b36497da_MD5.jpg]]
+![9f65522474fee939e1452369b36497da_MD5](files/80_Inbox_Sources/Clippings/Agent%20Skill%20%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99%E3%80%81%E7%AC%94%E8%AE%B0%E5%92%8C%E6%80%9D%E8%80%83/9f65522474fee939e1452369b36497da_MD5.webp)
 
 核心就在这个「decide」，模型根据理解，自己决定读取哪个文件、调用什么工具。
 

@@ -21,7 +21,7 @@ title: 5.19 LSP 服务器 subtitle: 语言服务器协议集成 course: OpenCode
 
 本课核心知识点整理：
 
-![5.19 LSP 服务器学霸笔记](../images/5-advanced/lsp-notes.mini.jpeg)
+![5.19 LSP 服务器学霸笔记](files/80_Inbox_Sources/learnopencode_markdown/images/5-advanced/lsp-notes.mini.webp)
 
 OpenCode 与语言服务器协议（LSP）集成，帮助 LLM 与你的代码库交互。它使用诊断信息向 LLM 提供反馈。
 

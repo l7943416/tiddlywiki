@@ -75,11 +75,11 @@ hermes memory setup
 
 向导会列出几个选项，选择 Hindsight 作为 provider，它会自动配好大部分东西。
 
-![[给 Hermes 装上真记忆：Hindsight 上手指南/9cf9fdb4089f219db94f436dae9d0ceb_MD5.jpg]]
+![9cf9fdb4089f219db94f436dae9d0ceb_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20Hermes%20%E8%A3%85%E4%B8%8A%E7%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AHindsight%20%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97/9cf9fdb4089f219db94f436dae9d0ceb_MD5.webp)
 
 第二步，去 [Hindsight 的注册页面](https://ui.hindsight.vectorize.io/connect) 拿一个免费 [API Key](https://zhida.zhihu.com/search?content_id=275092931&content_type=Article&match_order=1&q=API+Key&zhida_source=entity) 。免费版够日常用。配好 API Key 之后状态会变成已连接：
 
-![[给 Hermes 装上真记忆：Hindsight 上手指南/cdbab9d6147c96bfafeee2aec545de4f_MD5.jpg]]
+![cdbab9d6147c96bfafeee2aec545de4f_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20Hermes%20%E8%A3%85%E4%B8%8A%E7%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AHindsight%20%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97/cdbab9d6147c96bfafeee2aec545de4f_MD5.webp)
 
 第三步，拿到 Key 后验证一下：
 
@@ -91,7 +91,7 @@ hermes memory setup
 
 如果看到 `Status: available`，就成了。
 
-![[给 Hermes 装上真记忆：Hindsight 上手指南/8731e3d7b479ce08b7594baa4e7fd098_MD5.jpg]]
+![8731e3d7b479ce08b7594baa4e7fd098_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20Hermes%20%E8%A3%85%E4%B8%8A%E7%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AHindsight%20%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97/8731e3d7b479ce08b7594baa4e7fd098_MD5.webp)
 
 ## 用起来什么感觉
 

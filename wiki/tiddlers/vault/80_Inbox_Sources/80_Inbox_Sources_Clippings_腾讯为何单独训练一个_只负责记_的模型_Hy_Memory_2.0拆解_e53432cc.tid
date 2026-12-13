@@ -56,7 +56,7 @@ lite → 忽略场景与层级，只存原始记忆
 
 这里的“零 LLM”有明确范围：无工具输入的自动分类可以零调用，lite 写入也不调用 LLM。pro / ultra 的 chat 仍包含模型提取与信息更新，不能把整条 chat 管线都理解成零调用。
 
-![[腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解/e5e55de80feca1d1e51b267219fff579_MD5.jpg]]
+![e5e55de80feca1d1e51b267219fff579_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E4%B8%BA%E4%BD%95%E5%8D%95%E7%8B%AC%E8%AE%AD%E7%BB%83%E4%B8%80%E4%B8%AA%E2%80%9C%E5%8F%AA%E8%B4%9F%E8%B4%A3%E8%AE%B0%E2%80%9D%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%9FHy%20Memory%202.0%E6%8B%86%E8%A7%A3/e5e55de80feca1d1e51b267219fff579_MD5.webp)
 
 官方架构图：chat 的“7-layer”沿用图中文字，层级口径差异见正文；蓝色写入含模型提取，橙色链仅用于 coding。
 
@@ -86,7 +86,7 @@ lite → 忽略场景与层级，只存原始记忆
 
 第二阶段进入强化学习。每个 window 从同一个初始记忆库出发，生成 8 条 rollout，也就是 8 条写入轨迹。检索、答题和裁判组件保持固定，用后续问题检查记忆是否能被找到，以及是否能支持正确回答。
 
-![[腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解/4958f3ae39bfd43c3098262d852b1579_MD5.jpg]]
+![4958f3ae39bfd43c3098262d852b1579_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E4%B8%BA%E4%BD%95%E5%8D%95%E7%8B%AC%E8%AE%AD%E7%BB%83%E4%B8%80%E4%B8%AA%E2%80%9C%E5%8F%AA%E8%B4%9F%E8%B4%A3%E8%AE%B0%E2%80%9D%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%9FHy%20Memory%202.0%E6%8B%86%E8%A7%A3/4958f3ae39bfd43c3098262d852b1579_MD5.webp)
 
 技术报告 Figure 1：左侧为 OPD；右侧在同一 chunk 位置比较轨迹，并将选中的最终记忆库带入下一窗口。
 
@@ -109,7 +109,7 @@ lite → 忽略场景与层级，只存原始记忆
 
 “beats Opus 5”的范围，是这套固定设置下的记忆写手评测。比较只替换 writer，其他组件保持固定，各个写手从空库开始积累记忆。
 
-![[腾讯为何单独训练一个“只负责记”的模型？Hy Memory 2.0拆解/83f8686465ae74757ec9c9f3b528012d_MD5.jpg]]
+![83f8686465ae74757ec9c9f3b528012d_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E4%B8%BA%E4%BD%95%E5%8D%95%E7%8B%AC%E8%AE%AD%E7%BB%83%E4%B8%80%E4%B8%AA%E2%80%9C%E5%8F%AA%E8%B4%9F%E8%B4%A3%E8%AE%B0%E2%80%9D%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%9FHy%20Memory%202.0%E6%8B%86%E8%A7%A3/83f8686465ae74757ec9c9f3b528012d_MD5.webp)
 
 技术报告 Figure 3：固定 20% 子采样，六指标与四框架两级等权；纵轴带断轴，差值请以数字为准。
 

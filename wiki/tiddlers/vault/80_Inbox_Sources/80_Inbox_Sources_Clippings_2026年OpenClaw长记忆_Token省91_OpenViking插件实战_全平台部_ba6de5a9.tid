@@ -16,18 +16,18 @@ vault-zone: 80_Inbox_Sources
 
 “刚给的API密钥转头就忘”“长对话后偏离核心目标”“重复踩同一技能调用的坑”——这是OpenClaw用户在长期使用中最头疼的问题。作为开源AI代理框架，OpenClaw虽能高效执行自动化任务，但原生memory-core模块在长程记忆管理上存在致命短板：记忆碎片化、检索低效、Token成本激增，导致复杂任务完成率仅35.65%，严重制约了其在长周期场景中的落地价值。
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/5175214e33ba6ae04dbc8648d84aeb20_MD5.jpg]]
+![5175214e33ba6ae04dbc8648d84aeb20_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/5175214e33ba6ae04dbc8648d84aeb20_MD5.webp)
 
 2026年，字节跳动技术团队推出的OpenViking插件，彻底破解了这一困局。这款斩获4.5k [Github](https://zhida.zhihu.com/search?content_id=271224467&content_type=Article&match_order=1&q=Github&zhida_source=entity) Star的开源工具，以“虚拟文件系统”范式为OpenClaw提供了轻量高效的“外挂记忆体”，无需修改核心代码，即可实现记忆结构化存储、跨场景流转与Token成本巨幅降低。实测显示，集成OpenViking后，OpenClaw任务完成率提升43%，Token消耗骤降91%，真正从“健忘”变身“过目不忘”。  
 本文基于技术解析与实测数据，补充2026年新手零基础全平台部署流程（阿里云+Windows11/MacOS/Linux本地）、阿里云百炼免费大模型API配置步骤，深度拆解OpenViking插件的安装、核心机制、实战场景及常见问题解答，所有代码命令可直接复制执行，助力用户解锁OpenClaw长程任务处理能力。 **阿里云上OpenClaw极速一键部署最简单，步骤详情** **[访问阿里云OpenClaw一键部署专题页面](https://www.aliyun.com/activity/ecs/clawdbot?userCode=t1dwdo7u)** 了解。
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/ee80f08233e76dec77f11bc21d7d865f_MD5.jpg]]
+![ee80f08233e76dec77f11bc21d7d865f_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/ee80f08233e76dec77f11bc21d7d865f_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/84f8a9eb3e8f051c869f5fd40603f14e_MD5.jpg]]
+![84f8a9eb3e8f051c869f5fd40603f14e_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/84f8a9eb3e8f051c869f5fd40603f14e_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/fdcdcbd1603ed57bd360a795fa2d4c28_MD5.jpg]]
+![fdcdcbd1603ed57bd360a795fa2d4c28_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/fdcdcbd1603ed57bd360a795fa2d4c28_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/7abf58a43a9642236c5a85249fd34d41_MD5.jpg]]
+![7abf58a43a9642236c5a85249fd34d41_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/7abf58a43a9642236c5a85249fd34d41_MD5.webp)
 
 一、核心认知：OpenClaw长记忆困局与OpenViking的破局逻辑  
 （一）OpenClaw原生记忆的四大核心痛点  
@@ -87,15 +87,15 @@ OpenViking作为面向AI Agent的上下文数据库，并非取代OpenClaw原生
 新手零基础阿里云上部署OpenClaw喂饭级步骤流程  
 第一步： **[打开访问阿里云OpenClaw一键部署专题页面](https://www.aliyun.com/activity/ecs/clawdbot?userCode=t1dwdo7u)** ，找到并点击【 **一键购买并部署** 】。
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/ee80f08233e76dec77f11bc21d7d865f_MD5.jpg]]
+![ee80f08233e76dec77f11bc21d7d865f_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/ee80f08233e76dec77f11bc21d7d865f_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/84f8a9eb3e8f051c869f5fd40603f14e_MD5.jpg]]
+![84f8a9eb3e8f051c869f5fd40603f14e_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/84f8a9eb3e8f051c869f5fd40603f14e_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/fdcdcbd1603ed57bd360a795fa2d4c28_MD5.jpg]]
+![fdcdcbd1603ed57bd360a795fa2d4c28_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/fdcdcbd1603ed57bd360a795fa2d4c28_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/7abf58a43a9642236c5a85249fd34d41_MD5.jpg]]
+![7abf58a43a9642236c5a85249fd34d41_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/7abf58a43a9642236c5a85249fd34d41_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/835a7fb4757b4dfbd2ad4e39f5952683_MD5.jpg]]
+![835a7fb4757b4dfbd2ad4e39f5952683_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/835a7fb4757b4dfbd2ad4e39f5952683_MD5.webp)
 
 第二步： **[打开选购阿里云轻量应用服务器](https://www.aliyun.com/product/swas?userCode=t1dwdo7u)** ，配置参考如下：
 
@@ -103,19 +103,19 @@ OpenViking作为面向AI Agent的上下文数据库，并非取代OpenClaw原生
 - 实例：内存必须2GiB及以上。
 - 地域：默认美国（弗吉尼亚），目前中国内地域（除香港）的轻量应用服务器，联网搜索功能受限。
 - 时长：根据自己的需求及预算选择。
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/9d7ccb0ec9ccb19b255ab388150055d3_MD5.jpg]]
+![9d7ccb0ec9ccb19b255ab388150055d3_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/9d7ccb0ec9ccb19b255ab388150055d3_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/7bafae6f2640862d5fc2fed654244c6d_MD5.jpg]]
+![7bafae6f2640862d5fc2fed654244c6d_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/7bafae6f2640862d5fc2fed654244c6d_MD5.webp)
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/f0b94374be1aa183b19a9e894e2b6610_MD5.jpg]]
+![f0b94374be1aa183b19a9e894e2b6610_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/f0b94374be1aa183b19a9e894e2b6610_MD5.webp)
 
 第三步： **[打开访问阿里云百炼大模型控制台](https://bailian.console.aliyun.com/?userCode=t1dwdo7u)** ，找到密钥管理，单击创建API-Key。
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/3ed938fc4c7a2b0e6731cdd6e57209a2_MD5.jpg]]
+![3ed938fc4c7a2b0e6731cdd6e57209a2_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/3ed938fc4c7a2b0e6731cdd6e57209a2_MD5.webp)
 
 **[前往轻量应用服务器控制台](https://www.aliyun.com/product/swas?userCode=t1dwdo7u)** ，找到安装好OpenClaw的实例，进入「应用详情」放行18789端口、配置百炼API-Key、执行命令，生成访问OpenClaw的Token。
 
-![[2026年OpenClaw长记忆 Token省91%：OpenViking插件实战+全平台部署+百炼API配置指南/14ad39a375c35c0177ba5b3b15ce0912_MD5.jpg]]
+![14ad39a375c35c0177ba5b3b15ce0912_MD5](files/80_Inbox_Sources/Clippings/2026%E5%B9%B4OpenClaw%E9%95%BF%E8%AE%B0%E5%BF%86%20Token%E7%9C%8191%25%EF%BC%9AOpenViking%E6%8F%92%E4%BB%B6%E5%AE%9E%E6%88%98%2B%E5%85%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2%2B%E7%99%BE%E7%82%BCAPI%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/14ad39a375c35c0177ba5b3b15ce0912_MD5.webp)
 
 - 端口放通：需要放通对应端口的防火墙，单击一键放通即可。
 - 配置百炼API-Key，单击一键配置，输入百炼的API-Key。单击执行命令，写入API-Key。

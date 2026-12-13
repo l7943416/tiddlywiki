@@ -35,7 +35,7 @@ vault-zone: 80_Inbox_Sources
 
 先把分桶错误和模型能力分开。
 
-![[给客服接 Hy-Memory 2.0：先确认记住的是哪个客户/cd55c1d4a8d1a6e87969f3bd57755e02_MD5.jpg]]
+![cd55c1d4a8d1a6e87969f3bd57755e02_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%E5%AE%A2%E6%9C%8D%E6%8E%A5%20Hy-Memory%202.0%EF%BC%9A%E5%85%88%E7%A1%AE%E8%AE%A4%E8%AE%B0%E4%BD%8F%E7%9A%84%E6%98%AF%E5%93%AA%E4%B8%AA%E5%AE%A2%E6%88%B7/cd55c1d4a8d1a6e87969f3bd57755e02_MD5.webp)
 
 图1：原创应用故障反例。两个租户各查5次，错误应用都返回B记录；弱命中10/10，归属正确5/10。纯规则算例，非Hy-Memory测试结果。
 
@@ -69,7 +69,7 @@ vault-zone: 80_Inbox_Sources
 
 采用记忆前，逐项检查证据。
 
-![[给客服接 Hy-Memory 2.0：先确认记住的是哪个客户/059a220f23aaeac5108095205182797b_MD5.jpg]]
+![059a220f23aaeac5108095205182797b_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%E5%AE%A2%E6%9C%8D%E6%8E%A5%20Hy-Memory%202.0%EF%BC%9A%E5%85%88%E7%A1%AE%E8%AE%A4%E8%AE%B0%E4%BD%8F%E7%9A%84%E6%98%AF%E5%93%AA%E4%B8%AA%E5%AE%A2%E6%88%B7/059a220f23aaeac5108095205182797b_MD5.webp)
 
 图2：原创客服接入验收顺序。先核归属，再核来源与当前状态，最后核业务动作授权；不通过则不采用该记忆。图示为建议流程，不是SDK内置保障或已完成测试。
 

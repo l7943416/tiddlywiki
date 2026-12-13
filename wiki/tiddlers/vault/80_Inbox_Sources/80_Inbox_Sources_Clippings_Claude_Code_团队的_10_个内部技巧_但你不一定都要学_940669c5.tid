@@ -18,7 +18,7 @@ vault-zone: 80_Inbox_Sources
 
 宝玉
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/9335973ee82b66290eea7f9429689b52_MD5.png]]
+![9335973ee82b66290eea7f9429689b52_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/9335973ee82b66290eea7f9429689b52_MD5.webp)
 
 Claude Code 团队分享的 10 条内部技巧，已经很多人分享过了，大部分我还是结合自己经验解读一下。
 
@@ -42,7 +42,7 @@ Boris 本人用的是多个 git checkout 而不是 worktree，但团队大多数
 
 **为什么他们把这排第一？** 因为它改变的是整个工作模式。从“一次做一件事”变成“同时推进多件事”。瓶颈从“等 AI 生成”变成了“我的注意力怎么分配”。
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/6610c52985bf4fdfedbd162463605c99_MD5.jpg]]
+![6610c52985bf4fdfedbd162463605c99_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/6610c52985bf4fdfedbd162463605c99_MD5.webp)
 
 **这个用法不一定适合所有人。**
 
@@ -70,7 +70,7 @@ Plan Mode 的价值不只是“计划”本身，而是强迫你在动手前想�
 
 还有一条重要的补充：事情一旦跑偏，立刻回到 Plan Mode 重新规划。不要硬推，不要让 Claude 在错误的方向上越走越远。有人甚至会在验证步骤时也切换到 Plan Mode，不只是在“做”的阶段。
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/765a0335a5612d5bcb52dc9a0c5752ff_MD5.png]]
+![765a0335a5612d5bcb52dc9a0c5752ff_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/765a0335a5612d5bcb52dc9a0c5752ff_MD5.webp)
 
 ## 【3】投资你的 CLAUDE.md
 
@@ -86,7 +86,7 @@ Boris 的原话是：“Claude is eerily good at writing rules for itself.”（
 
 团队里有个工程师的做法更系统：他为每个项目/任务维护一个 notes 目录，每次 PR 后更新。然后在 CLAUDE.md 里指向这些 notes，相当于给 Claude 建了一个持续更新的知识库。
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/d2093078a29aaf90b417d6feb85fcc90_MD5.png]]
+![d2093078a29aaf90b417d6feb85fcc90_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/d2093078a29aaf90b417d6feb85fcc90_MD5.webp)
 
 这个思路跟我经常提到的 Skills 迭代思路类似。通常一开始规则不够完善，每次遇到问题，基于当前上下文让 Agent 自己去完善是效果最好的。一方面你不需要从头描述问题，另一方面 Agent 很善于归纳总结。
 
@@ -105,11 +105,11 @@ Claude Code 官方项目中 CLAUDE md 文件也就大约 2.5k tokens：
 - UI 与内容设计准则：指导 AI 如何设计界面和编写文案。
 - 核心技术实现流程：教 AI 如何处理状态管理 (State Management)、日志记录 (Logging)、错误处理 (Error Handling)、功能门控 (Gating，即控制特定功能的开启与关闭) 以及调试 (Debugging)。
 - 代码合并请求 (Pull Request) 模板：规范提交代码时的文档格式。
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/ed6ed47bf557108aecca81a0676a68d0_MD5.jpg]]
+![ed6ed47bf557108aecca81a0676a68d0_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/ed6ed47bf557108aecca81a0676a68d0_MD5.webp)
 
 ## 【4】创建自定义技能（Skills）
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/cf55ed798078bdf4aac40ffd93f866ac_MD5.jpg]]
+![cf55ed798078bdf4aac40ffd93f866ac_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/cf55ed798078bdf4aac40ffd93f866ac_MD5.webp)
 
 如果某件事你一天要做两次以上，就值得把它变成一个 skill 或者 slash command。
 
@@ -135,7 +135,7 @@ Skill 的好处是可以提交到 git，跨项目复用。你在一个项目里�
 
 另一个场景：CI 测试挂了。直接告诉 Claude：“Go fix the failing CI tests.”不要微管理它怎么做，让它自己去看日志、找原因、改代码。
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/802cd6351d96cd7361739d012b006a65_MD5.png]]
+![802cd6351d96cd7361739d012b006a65_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/802cd6351d96cd7361739d012b006a65_MD5.webp)
 
 更复杂的场景：分布式系统出问题，把 docker logs 指给 Claude，让它帮你排查。Boris 说 Claude 在这方面“surprisingly capable”（能力出乎意料地强）。
 
@@ -153,7 +153,7 @@ Boris 没说的是，描述 Bug 的时候要清楚：
 
 ## 【6】提升你的 Prompting 技巧
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/17a706438cb8f2ad0f491b284ed43536_MD5.jpg]]
+![17a706438cb8f2ad0f491b284ed43536_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/17a706438cb8f2ad0f491b284ed43536_MD5.webp)
 
 这一部分有几个具体的招数。
 
@@ -193,7 +193,7 @@ Boris 说你的说话速度是打字速度的三倍。更重要的是，用语�
 
 macOS 上按两下 fn 键就能启动语音输入。试试看？
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/57b4f870e2657024a9ad710c43b9fc3c_MD5.jpg]]
+![57b4f870e2657024a9ad710c43b9fc3c_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/57b4f870e2657024a9ad710c43b9fc3c_MD5.webp)
 
 ## 【8】使用 Subagents
 
@@ -209,11 +209,11 @@ Subagents 可以让任务并行，大大节约时间。比如我之前给文章�
 
 > 参考文档： [https://code.claude.com/docs/en/hooks#permissionrequest](https://code.claude.com/docs/en/hooks#permissionrequest)
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/5c45b6c17a1e37c54e22a7d05ee2b744_MD5.png]]
+![5c45b6c17a1e37c54e22a7d05ee2b744_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/5c45b6c17a1e37c54e22a7d05ee2b744_MD5.webp)
 
 ## 【9】用 Claude Code 做数据分析
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/6b74b5debcc2a4a253e72fae0780dab0_MD5.jpg]]
+![6b74b5debcc2a4a253e72fae0780dab0_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/6b74b5debcc2a4a253e72fae0780dab0_MD5.webp)
 
 这个用法可能出乎很多人意料。
 
@@ -225,7 +225,7 @@ Anthropic 团队把 BigQuery 的使用封装成了一个 skill，所有人都可
 
 ## 【10】用 Claude Code 学习
 
-![[Claude Code 团队的 10 个内部技巧，但你不一定都要学/8440e1d2ef387ec869229c38196c7b88_MD5.jpg]]
+![8440e1d2ef387ec869229c38196c7b88_MD5](files/80_Inbox_Sources/Clippings/Claude%20Code%20%E5%9B%A2%E9%98%9F%E7%9A%84%2010%20%E4%B8%AA%E5%86%85%E9%83%A8%E6%8A%80%E5%B7%A7%EF%BC%8C%E4%BD%86%E4%BD%A0%E4%B8%8D%E4%B8%80%E5%AE%9A%E9%83%BD%E8%A6%81%E5%AD%A6/8440e1d2ef387ec869229c38196c7b88_MD5.webp)
 
 最后这个技巧是关于怎么用 Claude Code 来学习新东西。
 

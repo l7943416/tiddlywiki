@@ -27,7 +27,7 @@ vault-zone: 80_Inbox_Sources
 
 无论是ChatGPT、Claude还是Bard，一个合适的Prompt可以极大地提高问题的解答质量与效率。正如一位行业专家所言：“你得到的输出，往往取决于你输入的Prompt。”
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/6afa60a68a14d65d3028b869d28edced_MD5.png]]
+![6afa60a68a14d65d3028b869d28edced_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/6afa60a68a14d65d3028b869d28edced_MD5.webp)
 
 Prompt不仅仅是技巧，它是一种艺术，是AI时代的玛尼玛尼哄。不管你使用哪款AI产品，一个精准、有深度（反应行业know how和SOP）的Prompt都能引导模型给出你期待的答案。这种技能不仅仅局限于ChatGPT，它是各大模型的通用技巧，是每位与AI互动的人都应该掌握的基本功。
 
@@ -37,7 +37,7 @@ Prompt不仅仅是技巧，它是一种艺术，是AI时代的玛尼玛尼哄。
 
 提示词，简单来说，就是一种指导或命令，用于告诉大模型或软件应该执行什么操作。它们可以是简单的单个词，如“画图”或“搜索”，也可以是一整句具体的指示，类似下面这样的：
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/56a39d1c8e39220a05a59ba6706d6578_MD5.png]]
+![56a39d1c8e39220a05a59ba6706d6578_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/56a39d1c8e39220a05a59ba6706d6578_MD5.webp)
 
 **提示词的历史**
 
@@ -55,7 +55,7 @@ APE框架提倡将用户的请求分解为三个主要部分：行动、目的�
 
 **期望 (Expectation)：**陈述期望的结果。在这最后一步，明确表述通过执行特定任务或活动期望实现的具体结果或目标。
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/93d99ad6904ca064a84b3d1d5654bae8_MD5.png]]
+![93d99ad6904ca064a84b3d1d5654bae8_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/93d99ad6904ca064a84b3d1d5654bae8_MD5.webp)
 
 ***示例：***
 
@@ -73,7 +73,7 @@ APE框架提倡将用户的请求分解为三个主要部分：行动、目的�
 
 陈财猫老师的BROKE框架融合了OKR（Objectives and Key Results）方法论，旨在通过GPT设计提示，提高工作效率和质量。这个框架分为五个部分，其中最后一个部分，有比较长远的视角。 
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/5489b50b64d4d709884048712158cd2a_MD5.png]]
+![5489b50b64d4d709884048712158cd2a_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/5489b50b64d4d709884048712158cd2a_MD5.webp)
 
 **背景 (Background):** 提供足够的背景信息，使GPT能够理解问题的上下文。
 
@@ -125,7 +125,7 @@ APE框架提倡将用户的请求分解为三个主要部分：行动、目的�
 
 CHAT框架集中于角色、背景、目标和任务四个核心部分，为用户与大模型的深度交互提供了全面的指导。
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/5c03d964f552acd0311b6fa861817b74_MD5.png]]
+![5c03d964f552acd0311b6fa861817b74_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/5c03d964f552acd0311b6fa861817b74_MD5.webp)
 
 **角色 (Character)**
 
@@ -163,7 +163,7 @@ CHAT框架集中于角色、背景、目标和任务四个核心部分，为用�
 
 详见GitHub - mattnigh/ChatGPT3-Free-Prompt-List: A free guide for learning to create ChatGPT3 Prompts 目前1.8k stars.
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/f5ca521c4491229509ff1bd45d99ff45_MD5.png]]
+![f5ca521c4491229509ff1bd45d99ff45_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/f5ca521c4491229509ff1bd45d99ff45_MD5.webp)
 
 CRISPE是由Matt Nigh创建，它提供了结构和清晰度，将提示创建过程分解为明确和不同的步骤。该框架包括五个主要组成部分：
 
@@ -193,13 +193,13 @@ CRISPE是由Matt Nigh创建，它提供了结构和清晰度，将提示创建�
 
 ***官方示例：***
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/c72ffdaf7db5d9b6af51c7cdcf3ea204_MD5.png]]
+![c72ffdaf7db5d9b6af51c7cdcf3ea204_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/c72ffdaf7db5d9b6af51c7cdcf3ea204_MD5.webp)
 
 ## **5、****CARE****提示词框架**
 
 CARE框架强调四个关键要素：上下文指导、行动、结果和示例。此外，与CARE框架类似的框架还有不少，如CAR (Context, Action, Result)框架、CCAR (Challenge-Context-Action-Result)模型和CARL (Context, Action, Result, Learning)框架。这些框架有着相似的元素和原则。
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/abc410d5468464fa30ceec5c9c604550_MD5.png]]
+![abc410d5468464fa30ceec5c9c604550_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/abc410d5468464fa30ceec5c9c604550_MD5.webp)
 
 **上下文指导**
 
@@ -241,7 +241,7 @@ CARE框架强调四个关键要素：上下文指导、行动、结果和示例�
 
 COAST框架专注于五个核心元素：背景、目标、行动、支持和技术，确保与大模型的交互既明确又具有目的性。
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/151693971390deea1d4afa83160a8973_MD5.png]]
+![151693971390deea1d4afa83160a8973_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/151693971390deea1d4afa83160a8973_MD5.webp)
 
 **背景**
 
@@ -281,7 +281,7 @@ COAST框架专注于五个核心元素：背景、目标、行动、支持和技
 
 "Clarity、Relevant info、Examples、Avoid ambiguity 和 Tinker" 这五个原则构成了一个用于创建和优化提示词（Prompt）的框架。
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/27885d5667683c2bdd8a2bb22d163a5c_MD5.png]]
+![27885d5667683c2bdd8a2bb22d163a5c_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/27885d5667683c2bdd8a2bb22d163a5c_MD5.webp)
 
 **“Clarity”（清晰度）**强调了提示词应当明确地界定任务或者意图，以便接收者能准确地理解并执行。
 
@@ -305,7 +305,7 @@ COAST框架专注于五个核心元素：背景、目标、行动、支持和技
 
 RACE是一个用于创建提示的框架，它旨在提供结构和明确性，以便更有效地与ChatGPT交流。它分解为四个主要步骤，包括：
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/3558491af7e61c641a93284ef6c1fc6c_MD5.png]]
+![3558491af7e61c641a93284ef6c1fc6c_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/3558491af7e61c641a93284ef6c1fc6c_MD5.webp)
 
 **角色 (Role):** 定义场景中人或实体的特定角色或功能。
 
@@ -329,7 +329,7 @@ E 示例：参考Amazon创始人的简介
 
 RISE框架主要包括四个组成部分：
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/3ae5077ec979a4668dda6ab9ab79dcd2_MD5.png]]
+![3ae5077ec979a4668dda6ab9ab79dcd2_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/3ae5077ec979a4668dda6ab9ab79dcd2_MD5.webp)
 
 **角色 (Role):** 定义场景中人或实体的特定角色或功能。
 
@@ -363,7 +363,7 @@ RISE框架主要包括四个组成部分：
 
 ROSES框架是一个用于创建ChatGPT提示的结构化方法，它将交互细分为五个核心部分，以确保清晰、有目的的交流。这五个核心部分包括：
 
-![[_resources/万字长文：人人都能学会的提示词，揭秘18个prompt模版，8个秘诀，助你AIGC从入门到精通，从可用到好用 - 大模型知识库大模型训练开箱即用的企业大模型应用平台智能体开发53AI/42a8afa3898097733cb0abebe4826c5e_MD5.png]]
+![42a8afa3898097733cb0abebe4826c5e_MD5](files/80_Inbox_Sources/Clippings/_resources/%E4%B8%87%E5%AD%97%E9%95%BF%E6%96%87%EF%BC%9A%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E5%AD%A6%E4%BC%9A%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E6%8F%AD%E7%A7%9818%E4%B8%AAprompt%E6%A8%A1%E7%89%88%EF%BC%8C8%E4%B8%AA%E7%A7%98%E8%AF%80%EF%BC%8C%E5%8A%A9%E4%BD%A0AIGC%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%EF%BC%8C%E4%BB%8E%E5%8F%AF%E7%94%A8%E5%88%B0%E5%A5%BD%E7%94%A8%20-%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E7%9A%84%E4%BC%81%E4%B8%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%B9%B3%E5%8F%B0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%9153AI/42a8afa3898097733cb0abebe4826c5e_MD5.webp)
 
 **角色 (Role):** 指定ChatGPT的角色，例如，它应该扮演专家、助手或某个特定领域的顾问。
 

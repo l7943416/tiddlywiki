@@ -14,7 +14,7 @@ vault-zone: 80_Inbox_Sources
 
 本课核心知识点整理：
 
-![Hook 教程学霸笔记](../images/5-advanced/hooks-notes.mini.jpeg)
+![Hook 教程学霸笔记](files/80_Inbox_Sources/learnopencode_markdown/images/5-advanced/hooks-notes.mini.webp)
 
 > 💡 一句话总结：Hook 是 OpenCode 的"扩展接口"，你可以在事件发生时执行逻辑，或在关键流程中拦截并修改数据。
 

@@ -16,7 +16,7 @@ vault-zone: 80_Inbox_Sources
 
 3 人赞同了该文章
 
-![[别再迷信 MEMORY.md，把 Hermes 的记忆接到外部硬盘/2ce836ebdabfee8ddeb810c55ec9ece6_MD5.png]]
+![2ce836ebdabfee8ddeb810c55ec9ece6_MD5](files/80_Inbox_Sources/Clippings/%E5%88%AB%E5%86%8D%E8%BF%B7%E4%BF%A1%20MEMORY.md%EF%BC%8C%E6%8A%8A%20Hermes%20%E7%9A%84%E8%AE%B0%E5%BF%86%E6%8E%A5%E5%88%B0%E5%A4%96%E9%83%A8%E7%A1%AC%E7%9B%98/2ce836ebdabfee8ddeb810c55ec9ece6_MD5.webp)
 
 前两篇文章我们解决的是“别把内置记忆用坏”。
 
@@ -159,7 +159,7 @@ echo"OPENVIKING_ENDPOINT=http://localhost:1933">> ~/.hermes/.env
 
 ## 三、Mem0 能不能本地化？要分清“Mem0 项目”和“Hermes 当前集成”
 
-![[别再迷信 MEMORY.md，把 Hermes 的记忆接到外部硬盘/ae099a408598c26c3f97bc52df7d6546_MD5.png]]
+![ae099a408598c26c3f97bc52df7d6546_MD5](files/80_Inbox_Sources/Clippings/%E5%88%AB%E5%86%8D%E8%BF%B7%E4%BF%A1%20MEMORY.md%EF%BC%8C%E6%8A%8A%20Hermes%20%E7%9A%84%E8%AE%B0%E5%BF%86%E6%8E%A5%E5%88%B0%E5%A4%96%E9%83%A8%E7%A1%AC%E7%9B%98/ae099a408598c26c3f97bc52df7d6546_MD5.webp)
 
 这里必须讲清楚一个容易误导的点。
 
@@ -218,7 +218,7 @@ Holographic / ByteRover 本地模式 / OpenViking 自托管 / Hindsight 本地�
 
 ## 五、推荐三条路线
 
-![[别再迷信 MEMORY.md，把 Hermes 的记忆接到外部硬盘/5667d92c71e29b5b80b4b4980afb463c_MD5.png]]
+![5667d92c71e29b5b80b4b4980afb463c_MD5](files/80_Inbox_Sources/Clippings/%E5%88%AB%E5%86%8D%E8%BF%B7%E4%BF%A1%20MEMORY.md%EF%BC%8C%E6%8A%8A%20Hermes%20%E7%9A%84%E8%AE%B0%E5%BF%86%E6%8E%A5%E5%88%B0%E5%A4%96%E9%83%A8%E7%A1%AC%E7%9B%98/5667d92c71e29b5b80b4b4980afb463c_MD5.webp)
 
 ### 路线 A：个人用户，先上 Holographic
 

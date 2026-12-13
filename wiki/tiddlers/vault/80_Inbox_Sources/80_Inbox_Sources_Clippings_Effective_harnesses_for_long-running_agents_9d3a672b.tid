@@ -86,7 +86,7 @@ One final major failure mode that we observed was Claude’s tendency to mark a 
 In the case of building a web app, Claude mostly did well at verifying features end-to-end once explicitly prompted to use browser automation tools and do all testing as a human user would.  
 在构建 Web 应用程序的过程中，一旦明确要求 Claude 使用浏览器自动化工具并像人类用户一样进行所有测试，Claude 在端到端验证功能方面大多表现良好。
 
-![[Effective harnesses for long-running agents/850431166c94ef15d98fabe9f54fb41d_MD5.gif]]
+![850431166c94ef15d98fabe9f54fb41d_MD5](files/80_Inbox_Sources/Clippings/Effective%20harnesses%20for%20long-running%20agents/850431166c94ef15d98fabe9f54fb41d_MD5.gif)
 
 Screenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone. Claude 通过 Puppeteer MCP 服务器测试 claude.ai 克隆程序时截取的屏幕截图。
 

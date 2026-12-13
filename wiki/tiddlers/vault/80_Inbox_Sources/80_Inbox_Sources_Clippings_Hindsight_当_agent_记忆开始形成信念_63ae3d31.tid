@@ -21,7 +21,7 @@ vault-zone: 80_Inbox_Sources
 
 一周 17,365 星，总星数 43,056，这个叫 Hindsight 的仓库登上了本期 GitHub 周榜第一。它由 [Vectorize.io](http://vectorize.io/) 开源，MIT 协议，去年 10 月底建仓，十一个月做到这个体量。官方的说法是「会学习的 agent 记忆」，这篇拆三件事，它怎么组织记忆，四路召回比单路向量搜索强在哪，以及它的代价和坑写在哪里。
 
-![[Hindsight：当 agent 记忆开始形成信念/895fd43b4c30a3bcbfe0ceefc99a31dd_MD5.jpg]]
+![895fd43b4c30a3bcbfe0ceefc99a31dd_MD5](files/80_Inbox_Sources/Clippings/Hindsight%EF%BC%9A%E5%BD%93%20agent%20%E8%AE%B0%E5%BF%86%E5%BC%80%E5%A7%8B%E5%BD%A2%E6%88%90%E4%BF%A1%E5%BF%B5/895fd43b4c30a3bcbfe0ceefc99a31dd_MD5.webp)
 
 *官方横幅（repo hindsight-docs/static/img）*
 
@@ -29,7 +29,7 @@ vault-zone: 80_Inbox_Sources
 
 Hindsight 是一个独立的 agent 记忆服务（Python，MIT），存储用 PostgreSQL 加 pgvector，部署时内嵌一个叫 pg0 的实例，一条 docker 命令就能起。它解决的问题很具体，多数 agent 的记忆是「把对话日志做语义搜索，再把结果塞回上下文」，短会话能用，时间一长就散架。论文里的对照数字是全上下文基线在 [LongMemEval](https://zhida.zhihu.com/search?content_id=284646004&content_type=Article&match_order=1&q=LongMemEval&zhida_source=entity) 上只有 39.0%，海量上下文硬塞并不等于记得住。
 
-![[Hindsight：当 agent 记忆开始形成信念/7f04105eeab6cebd0a8caa119d90baf5_MD5.jpg]]
+![7f04105eeab6cebd0a8caa119d90baf5_MD5](files/80_Inbox_Sources/Clippings/Hindsight%EF%BC%9A%E5%BD%93%20agent%20%E8%AE%B0%E5%BF%86%E5%BC%80%E5%A7%8B%E5%BD%A2%E6%88%90%E4%BF%A1%E5%BF%B5/7f04105eeab6cebd0a8caa119d90baf5_MD5.webp)
 
 *三个操作与四层记忆网络（官方架构图）*
 
@@ -43,7 +43,7 @@ Hindsight 把记忆拆成四种结构。world facts 存客观事实，experience
 
 查询时四条检索路同时跑，语义向量、BM25 关键词、实体图谱遍历、时间范围过滤。各路结果用倒数排名融合，再过一遍交叉编码器重排，最后按 token 预算裁剪交付。第三方实测里这套机制各自接住了单路向量的典型失误，关键词路捞回精确人名，图谱路把「API 路由任务」和「REST 架构决策」两条不相邻的记忆连着浮出，时间路答对了「昨天分配了什么」。单靠 [余弦相似度](https://zhida.zhihu.com/search?content_id=284646004&content_type=Article&match_order=1&q=%E4%BD%99%E5%BC%A6%E7%9B%B8%E4%BC%BC%E5%BA%A6&zhida_source=entity) 的方案，这三种场景至少漏两种。
 
-![[Hindsight：当 agent 记忆开始形成信念/27d5e155678942e98241549173708c28_MD5.jpg]]
+![27d5e155678942e98241549173708c28_MD5](files/80_Inbox_Sources/Clippings/Hindsight%EF%BC%9A%E5%BD%93%20agent%20%E8%AE%B0%E5%BF%86%E5%BC%80%E5%A7%8B%E5%BD%A2%E6%88%90%E4%BF%A1%E5%BF%B5/27d5e155678942e98241549173708c28_MD5.webp)
 
 *召回管线（官方文档图 recall-operation.webp）*
 
@@ -71,7 +71,7 @@ LongMemEval 榜上 Hindsight 报 94.6%，对照图里 GPT-4o 直接喂全上下�
 
 仓库 [github.com/vectorize-io](https://github.com/vectorize-io/hindsight)
 
-![[Hindsight：当 agent 记忆开始形成信念/64eb0c3ff32ba8544c1e2d06385204c8_MD5.jpg]]
+![64eb0c3ff32ba8544c1e2d06385204c8_MD5](files/80_Inbox_Sources/Clippings/Hindsight%EF%BC%9A%E5%BD%93%20agent%20%E8%AE%B0%E5%BF%86%E5%BC%80%E5%A7%8B%E5%BD%A2%E6%88%90%E4%BF%A1%E5%BF%B5/64eb0c3ff32ba8544c1e2d06385204c8_MD5.webp)
 
 发布于 2026-09-30 12:29・广东・信息来源于 官方网站
 

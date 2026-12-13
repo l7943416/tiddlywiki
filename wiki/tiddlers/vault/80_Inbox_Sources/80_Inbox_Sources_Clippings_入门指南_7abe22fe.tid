@@ -14,13 +14,13 @@ vault-zone: 80_Inbox_Sources
 
 本指南的目的是为初玩者浏览《钢铁雄心4》的界面和机制准备。有关 [用户界面](https://hoi4.parawikis.com/wiki/Interface "Interface") 和 [机制](https://hoi4.parawikis.com/wiki/%E6%9C%BA%E5%88%B6 "机制") 的更多详细信息，包括某些计算背后的详细数学信息，请访问专门针对这些概念的文章进行阅读。
 
-[![[Clippings/_resources/入门指南/6f3f6569b44a000ff395f238c746de63_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Basic_machine_tools.png)
+[![6f3f6569b44a000ff395f238c746de63_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/6f3f6569b44a000ff395f238c746de63_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Basic_machine_tools.png)
 
 ## 开始游戏之前
 
 在点击“开始游戏”按钮之前，先熟悉显示的信息，各种按钮和选项的名称以及这些按钮和选项的功能可能是一个好主意。
 
-[![[Clippings/_resources/入门指南/f5c2d06cba602eaeb4a5d566e1f3fc4f_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Launcher_for_game.png)
+[![f5c2d06cba602eaeb4a5d566e1f3fc4f_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/f5c2d06cba602eaeb4a5d566e1f3fc4f_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Launcher_for_game.png)
 
 1. 游戏版本：目前版本启动器（2022.7.15）与旧版本页面有较大差距，游戏版本号在启动器下方的新闻区的右上角，目前为1.11.12。已保存的游戏将被设置为当前正在玩的游戏版本和 [校验码](https://hoi4.parawikis.com/wiki/Patches#Checksum_and_mods "Patches") 。如果保存的游戏版本和校验码与游戏版本和校验码不匹配，则保存的游戏将无法工作。请注意，游戏通常是自动更新的，在 [炮手就位](https://hoi4.parawikis.com/wiki/%E7%82%AE%E6%89%8B%E5%B0%B1%E4%BD%8D "炮手就位") (1.9版本)发布后，1.8版本将不会工作，除非游戏回滚到匹配的版本（在1.11“巴巴罗萨”版本发布后，由于游戏文件改动相当大，相当一部分旧mod会失效）。 [回滚操作流程](https://forum.paradoxplaza.com/forum/threads/how-to-roll-back-your-game-version.1121392/) 可以在Paradox论坛上找到。请注意，这个过程需要为每个拥有的游戏分支提供一个游戏代码，并且需要一个Paradox Interactive帐户来查看这些代码以输入到Steam。
 2. 设置：点击左侧 **“游戏设置”** 可以打开设置菜单。此菜单有2大条目： **游戏设置** 和 **启动器设置** 。游戏设置菜单可分为：图形、系统、游戏三类。
@@ -28,13 +28,13 @@ vault-zone: 80_Inbox_Sources
 4. 系统：在此您可以选择您需要的 **语言** 种类，如果您想体验中文游戏，请选择 **English** 。
 5. 清除用户目录按钮：单击此按钮将清除您《钢铁雄心4》的用户目录。只有当你遇到游戏崩溃时才点击这个按钮。
 6. 启动器设置：在此您可以选择是否开启 **“选择退出个性化内容”** 。
-  [![[Clippings/_resources/入门指南/a5183cc12bc9421b8a321d009c4970b2_MD5.png]]](https://hoi4.parawikis.com/wiki/File:%E5%90%AF%E5%8A%A8%E5%99%A8%E6%92%AD%E6%94%BE%E9%9B%86%E7%95%8C%E9%9D%A2.png)
+  [![a5183cc12bc9421b8a321d009c4970b2_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/a5183cc12bc9421b8a321d009c4970b2_MD5.webp)](https://hoi4.parawikis.com/wiki/File:%E5%90%AF%E5%8A%A8%E5%99%A8%E6%92%AD%E6%94%BE%E9%9B%86%E7%95%8C%E9%9D%A2.png)
 7. 创建帐户按钮：此按钮目前在界面右上角。点击此按钮创建一个Paradox Interactive帐户。建议您创建一个帐号，这样您就可以在游戏出现问题时获得技术支持。若想登录Paradox Interactive网站，还需要一个Paradox Interactive账户来访问每个游戏之前拥有的分支代码。这是由于《通用数据保护条例》的颁布。其他好处还包括访问错误报告，游戏建议，等等。
 8. DLC选项栏：点击DLC选项栏 **“DLC”** 将显示为这个游戏购买的所有可下载内容。每一个DLC旁边将放置一个按钮，如果显示 **绿色** 表明它已经被启用，相反，没有显示绿色则表示该DLC没有被启用。
 9. 播放集选项栏：当前版本启动器拥有“播放集”功能。默认存在一个“Initial Player“播放集。启动器主页中央可以切换不同播放集，无需像之前那样单独启动或关闭mod。“播放集”页面右上角同样可以切换播放集 **，但这只是用来修改播放集内容的，如果只在此处切换了播放集而没有在主页切换，这并不会改变进入游戏时加载的播放集。** 点击切换卡右侧的三个点可以对该播放集进行“重命名”“删除”等操作。“添加更多mod”可以将已安装的mod添加到该播放集中。每一个mod旁边将放置一个按钮，如果显示 **绿色** 表明它已经被启用，相反，没有显示绿色则表示该mod没有被启用。鼠标放到mod上会浮现一个叉号，点击可以将该mod从播放集中删除（但是不会卸载mod）。注意，在使用大型mod，特别是对地图进行了改动的mod（如kr，tno）时，最好关闭52汉化mod，因为游戏加载mod时可能mod内容会被汉化覆盖，导致福建地区出现科索沃的奇景。
 10. “所有已安装mod”选项栏：mod可以从Steam内的创意工坊下载。需要注意的是，有些mod会在游戏过程中关闭获取成就的功能，而有些mod没有为最新版本的游戏进行更新，这可能会导致系统崩溃。阅读作者关于他们的mod的描述通常会写明这个mod是否与成就兼容，以及他们的mod更新到了什么版本。此外，原本的mod创建工具也移动至此界面，点击“上传mod”后即可按照原流程创建mod。
 
-[![[Clippings/_resources/入门指南/6f3f6569b44a000ff395f238c746de63_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Basic_machine_tools.png)
+[![6f3f6569b44a000ff395f238c746de63_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/6f3f6569b44a000ff395f238c746de63_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Basic_machine_tools.png)
 
 ## 排除游戏故障
 
@@ -72,7 +72,7 @@ vault-zone: 80_Inbox_Sources
 
 1936年的剧本从1936年1月1日开始。1936年的剧本最有可能改变第二次世界大战的走向，因为它从更少的联盟或战争开始。要想在战争开始前完成经济的组织和计划，就必须从1936年开始。这是为军队和战争计划奠定的基础，以 [生产](https://hoi4.parawikis.com/wiki/Production "Production") 、 [科研](https://hoi4.parawikis.com/wiki/Research "Research") 和 [外交](https://hoi4.parawikis.com/wiki/Diplomacy "Diplomacy") 为重点的剧本。
 
-[![[Clippings/_resources/入门指南/84b2cf9fc61f9f41f268291ffc783316_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Generic_morale_bonus.png)
+[![84b2cf9fc61f9f41f268291ffc783316_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/84b2cf9fc61f9f41f268291ffc783316_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Generic_morale_bonus.png)
 
 ### 选择一个国家
 
@@ -80,7 +80,7 @@ vault-zone: 80_Inbox_Sources
 
 无论选择哪一个国家，都会显示一幅世界地图，以允许多种选择。玩家可以选择他们想要游玩的任何国家，但应该意识到像 [不丹](https://hoi4.parawikis.com/wiki/%E4%B8%8D%E4%B8%B9 "不丹") 这样的国家可能不是最适合作为新人第一次游玩的国 家。我们推荐任何您认为您最了解的国家，或者最有趣的国家!
 
-[![[Clippings/_resources/入门指南/6f3f6569b44a000ff395f238c746de63_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Basic_machine_tools.png)
+[![6f3f6569b44a000ff395f238c746de63_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/6f3f6569b44a000ff395f238c746de63_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Basic_machine_tools.png)
 
 ### 游戏设置
 
@@ -92,7 +92,7 @@ vault-zone: 80_Inbox_Sources
 
 玩家可以选择不同的难度，不同难度下将全局性地对自己和/或AI进行加强/削弱。 此外，玩家还可以对七个主要国家/地区进行调整，从而仅对一个实体及其所玩的战线进行加强/削弱。
 
-[![[Clippings/_resources/入门指南/c475e832fc29746275a979b3612c1b64_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Province_buildings.png)
+[![c475e832fc29746275a979b3612c1b64_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/c475e832fc29746275a979b3612c1b64_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Province_buildings.png)
 
 ## 界面
 
@@ -104,7 +104,7 @@ vault-zone: 80_Inbox_Sources
 
 以下信息框从左到右排列为：
 
-- [![[Clippings/_resources/入门指南/08249de529abdff9f30fbc6d50544902_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Toprow.png)
+- [![08249de529abdff9f30fbc6d50544902_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/08249de529abdff9f30fbc6d50544902_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Toprow.png)
 
 [政治点数](https://hoi4.parawikis.com/wiki/%E6%94%BF%E5%BA%9C#%E6%94%BF%E6%B2%BB%E7%82%B9%E6%95%B0 "政府")
 
@@ -176,7 +176,7 @@ vault-zone: 80_Inbox_Sources
 
 ### 国家信息与发展
 
-[![[Clippings/_resources/入门指南/c21ed73da279416db087a0bebae63e90_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Political_screen.png)
+[![c21ed73da279416db087a0bebae63e90_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/c21ed73da279416db087a0bebae63e90_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Political_screen.png)
 
 屏幕的最左边是国旗。点击这面国旗可以查看国家状态，其中包括国家领导人的肖像、政治制度和四种不同 [意识形态](https://hoi4.parawikis.com/wiki/%E6%84%8F%E8%AF%86%E5%BD%A2%E6%80%81 "意识形态") 的支持度、现在启用的 [民族精神](https://hoi4.parawikis.com/wiki/National_spirit "National spirit") 和三排可以通过花费 [政治点数](https://hoi4.parawikis.com/wiki/%E6%94%BF%E6%B2%BB%E7%82%B9%E6%95%B0 "政治点数") 进行变更的按钮，其中包括管理 [占领区](https://hoi4.parawikis.com/wiki/%E5%8D%A0%E9%A2%86%E5%8C%BA "占领区") ，流亡政府和 [傀儡国](https://hoi4.parawikis.com/wiki/%E5%82%80%E5%84%A1%E5%9B%BD "傀儡国") 按钮。
 
@@ -214,19 +214,19 @@ vault-zone: 80_Inbox_Sources
 
 游戏界面顶部带有眼睛的灰色按钮（）可以打开 [情报机构](https://hoi4.parawikis.com/wiki/%E6%83%85%E6%8A%A5%E6%9C%BA%E6%9E%84 "情报机构") 菜单。国家建立情报机构后可以招募特工（间谍）、扩大情报能力并开展情报行动（间谍任务）。
 
-[![[Clippings/_resources/入门指南/01061f4e749446a52ca551c2c8042d6a_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Atomic_Research.png)
+[![01061f4e749446a52ca551c2c8042d6a_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/01061f4e749446a52ca551c2c8042d6a_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Atomic_Research.png)
 
 ### 科研
 
 **主条目： [科研](https://hoi4.parawikis.com/wiki/%E7%A7%91%E7%A0%94 "科研")**
 
-[![[Clippings/_resources/入门指南/d0f1017da31485d87ec00a65fe8bebc2_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Research_screen.png)
+[![d0f1017da31485d87ec00a65fe8bebc2_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/d0f1017da31485d87ec00a65fe8bebc2_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Research_screen.png)
 
 游戏界面顶部带有烧瓶的灰色按钮（）可以打开 [科研](https://hoi4.parawikis.com/wiki/%E7%A7%91%E7%A0%94 "科研") 菜单。一般情况下，一个国家有3或4个科研槽可用于研究特定科技，但是通过完成特定国策，国家可以获得额外的科研槽，通常最多为5个。
 
 游戏中共有11类科研项目。每个国家都根据情况从历史上所拥有的适当的科技和学说入手。所有科研树（ [学说](https://hoi4.parawikis.com/wiki/%E7%A7%91%E7%A0%94#%E5%AD%A6%E8%AF%B4 "科研") 除外）均沿历史时间轴标记。提前研发科技或单位所花费的时间要比在历史时间轴所标记时间年份或之后进行科研的时间长。通过完成某些 [国策](https://hoi4.parawikis.com/wiki/%E5%9B%BD%E7%AD%96 "国策") 可以减少这种惩罚。
 
-[![[Clippings/_resources/入门指南/c849086ae8002fc99b21db0b5ccf2ebb_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Technology_screen.jpg)
+[![c849086ae8002fc99b21db0b5ccf2ebb_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/c849086ae8002fc99b21db0b5ccf2ebb_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Technology_screen.jpg)
 
 [步兵](https://hoi4.parawikis.com/wiki/%E6%AD%A5%E5%85%B5%E7%A7%91%E6%8A%80 "步兵科技") ：研发更好的步兵武器和不同类型的步兵师。在这里可以解锁机动步兵、伞兵、海军陆战队、山地步兵等。
 
@@ -236,7 +236,7 @@ vault-zone: 80_Inbox_Sources
 
 [火炮](https://hoi4.parawikis.com/wiki/%E7%81%AB%E7%82%AE%E7%A7%91%E6%8A%80 "火炮科技") ：研发防空炮、火炮、反坦克炮和火箭炮。
 
-[![[Clippings/_resources/入门指南/27b93c2c9c2ccf185491a3a1dbbfe33f_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Land_doctrine_screen.jpg)
+[![27b93c2c9c2ccf185491a3a1dbbfe33f_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/27b93c2c9c2ccf185491a3a1dbbfe33f_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Land_doctrine_screen.jpg)
 
 [陆军学说](https://hoi4.parawikis.com/wiki/%E9%99%86%E5%86%9B%E5%AD%A6%E8%AF%B4 "陆军学说") ：通过提供加成以增强 [陆战](https://hoi4.parawikis.com/wiki/%E9%99%86%E6%88%98 "陆战") 中的单位。所有大国开始时获得的初始陆军学说来自4个学说树之一：机动作战、优势火力、决战计划或人海突击。学说路线可以改变，但各个路线是互斥的。
 
@@ -266,7 +266,7 @@ vault-zone: 80_Inbox_Sources
 
 **主条目： [贸易](https://hoi4.parawikis.com/wiki/%E8%B4%B8%E6%98%93 "贸易")**
 
-[![[Clippings/_resources/入门指南/31ee9e6a4cdb5570039acd55cde09c73_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Trade_screen.png)
+[![31ee9e6a4cdb5570039acd55cde09c73_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/31ee9e6a4cdb5570039acd55cde09c73_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Trade_screen.png)
 
 游戏界面顶部带有弯曲的交换箭头的灰色按钮（）可以打开 [贸易](https://hoi4.parawikis.com/wiki/%E8%B4%B8%E6%98%93 "贸易") 菜单。玩家将看到许多选项和国家序列，列出了可用于贸易的战略资源数，所需的战略资源数以及可能的贸易伙伴。
 
@@ -284,13 +284,13 @@ vault-zone: 80_Inbox_Sources
 
 [民用工厂](https://hoi4.parawikis.com/wiki/%E6%B0%91%E7%94%A8%E5%B7%A5%E5%8E%82 "民用工厂") 可以对某个 [地区](https://hoi4.parawikis.com/wiki/%E5%9C%B0%E5%8C%BA "地区") 进行建设。可用于建设的工厂数量取决于国家大小、用于为国家提供消费品（经济法案）的工厂数量、以及用于贸易的工厂数量。玩家可以通过建造来增加民用工厂的数量，但是要小心，因为每个省份只能建造一定数量的建筑。最多只能有15个民用工厂同时用于建造同一个建筑，剩下的民用工厂将用于建造队列中的下一项建筑。
 
-[![[Clippings/_resources/入门指南/962111d4449ef6dcfeea3a78ba31ac92_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Constructions_screen.jpg)
+[![962111d4449ef6dcfeea3a78ba31ac92_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/962111d4449ef6dcfeea3a78ba31ac92_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Constructions_screen.jpg)
 
 可以使用民用工厂建造的建筑分为以下三类。
 
 #### 地区建筑
 
-这些 [![[Clippings/_resources/入门指南/748481322cc6566b2f8b19e1e891dcf1_MD5.png]]](https://hoi4.parawikis.com/wiki/File:State_buildings.png) 地区建筑建造在某个地区，而不会占用该地区的建筑槽位。但是，这里的每种类型的建筑都有其自己的等级和最大建造数值。
+这些 [![748481322cc6566b2f8b19e1e891dcf1_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/748481322cc6566b2f8b19e1e891dcf1_MD5.webp)](https://hoi4.parawikis.com/wiki/File:State_buildings.png) 地区建筑建造在某个地区，而不会占用该地区的建筑槽位。但是，这里的每种类型的建筑都有其自己的等级和最大建造数值。
 
 - [基础设施](https://hoi4.parawikis.com/wiki/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD "基础设施") ：每个地区都有基础设施等级，该等级决定了在该地区军队的移动速度快慢、补给地区内单位的难度，工业建筑建造速度以及战略资源产出量。
 - [空军基地](https://hoi4.parawikis.com/wiki/%E7%A9%BA%E5%86%9B%E5%9F%BA%E5%9C%B0 "空军基地") ：空军基地的等级越高，容量越大，越能有效部署、维修、停靠更多的空军单位。
@@ -300,7 +300,7 @@ vault-zone: 80_Inbox_Sources
 
 #### 工业建筑
 
-可以建造的 [![[Clippings/_resources/入门指南/6852526792b6f0d4a329bc9a48a6a614_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Shared_buildings.png) 工业建筑数量受该地区可用建筑槽位的数量限制。可通过科研工业的科技来增加建筑槽位数量。一些国家的国策在特定地区也增加了额外的建筑槽位。
+可以建造的 [![6852526792b6f0d4a329bc9a48a6a614_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/6852526792b6f0d4a329bc9a48a6a614_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Shared_buildings.png) 工业建筑数量受该地区可用建筑槽位的数量限制。可通过科研工业的科技来增加建筑槽位数量。一些国家的国策在特定地区也增加了额外的建筑槽位。
 
 - [军用工厂](https://hoi4.parawikis.com/wiki/%E5%86%9B%E7%94%A8%E5%B7%A5%E5%8E%82 "军用工厂") ：用于生产 [装备](https://hoi4.parawikis.com/wiki/%E8%A3%85%E5%A4%87 "装备") (包括武器、空军单位和载具)。
 - [民用工厂](https://hoi4.parawikis.com/wiki/%E6%B0%91%E7%94%A8%E5%B7%A5%E5%8E%82 "民用工厂") ：生产消费品并且能够建造其他工业建筑，或用来交换 [战略资源](https://hoi4.parawikis.com/wiki/%E7%94%9F%E4%BA%A7#%E6%88%98%E7%95%A5%E8%B5%84%E6%BA%90 "生产") ，以提高一个国家的军事/工业能力。
@@ -312,7 +312,7 @@ vault-zone: 80_Inbox_Sources
 
 #### 省份建筑
 
-[![[Clippings/_resources/入门指南/c475e832fc29746275a979b3612c1b64_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Province_buildings.png) 省份建筑建造在钢铁雄心4最小的地理分区单位—— [省份](https://hoi4.parawikis.com/wiki/%E7%9C%81%E4%BB%BD "省份") 上。
+[![c475e832fc29746275a979b3612c1b64_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/c475e832fc29746275a979b3612c1b64_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Province_buildings.png) 省份建筑建造在钢铁雄心4最小的地理分区单位—— [省份](https://hoi4.parawikis.com/wiki/%E7%9C%81%E4%BB%BD "省份") 上。
 
 - [海军基地](https://hoi4.parawikis.com/index.php?title=%E6%B5%B7%E5%86%9B%E5%9F%BA%E5%9C%B0&action=edit&redlink=1 "海军基地（页面不存在）") ：停泊和修理 [海军单位](https://hoi4.parawikis.com/wiki/%E6%B5%B7%E5%86%9B%E5%8D%95%E4%BD%8D "海军单位") ，并可以通过运输船进口和出口 [战略资源](https://hoi4.parawikis.com/wiki/%E7%94%9F%E4%BA%A7#%E6%88%98%E7%95%A5%E8%B5%84%E6%BA%90 "生产") 。每个海军基地等级都会增加运输容量和运输吞吐量。停泊在此海军单位，还可以通过运输船接收补给。
 - [陆上要塞](https://hoi4.parawikis.com/index.php?title=%E9%99%86%E4%B8%8A%E8%A6%81%E5%A1%9E&action=edit&redlink=1 "陆上要塞（页面不存在）") ：在战斗中对进攻方造成基于要塞等级每级 **\-15％** 的进攻惩罚，多方向进攻将降低要塞效果。
@@ -332,7 +332,7 @@ vault-zone: 80_Inbox_Sources
 
 游戏界面顶部带有坦克的灰色按钮（）可以打开 [陆军计划](https://hoi4.parawikis.com/wiki/%E9%99%86%E5%86%9B%E8%AE%A1%E5%88%92 "陆军计划") 菜单，以训练和部署新的 [陆军师](https://hoi4.parawikis.com/wiki/%E9%99%86%E5%86%9B%E5%B8%88 "陆军师") ，这是决定要训练哪种类型的 [陆军师](https://hoi4.parawikis.com/wiki/%E9%99%86%E5%86%9B%E5%B8%88 "陆军师") 的地方。这些陆军师所需武器将由 [生产](https://hoi4.parawikis.com/wiki/%E7%94%9F%E4%BA%A7 "生产") 菜单中军用工厂生产的装备和载具来填补。 将鼠标悬停在绿色进度条上可以显示完成一个新陆军师所需的条件和进度。
 
-[![[Clippings/_resources/入门指南/862e0a910a75521ac89d8f947dc4a1b6_MD5.png]]](https://hoi4.parawikis.com/wiki/File:Recruitment_screen.png)
+[![862e0a910a75521ac89d8f947dc4a1b6_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/862e0a910a75521ac89d8f947dc4a1b6_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Recruitment_screen.png)
 
 一国在开局时拥有一些默认的陆军师编制，而 [陆军经验](https://hoi4.parawikis.com/wiki/%E7%BB%8F%E9%AA%8C#%E9%99%86%E5%86%9B%E7%BB%8F%E9%AA%8C "经验") 可以用于设计新的 [陆军师编制](https://hoi4.parawikis.com/wiki/%E9%99%86%E5%86%9B%E5%B8%88#%E5%B8%88%E7%BC%96%E5%88%B6 "陆军师") 或编辑已存在的编制。
 
@@ -391,7 +391,7 @@ vault-zone: 80_Inbox_Sources
 
 玩家可以花费经验来晋升将军，使其能领导更多军队，或者在 [生产](https://hoi4.parawikis.com/wiki/%E7%94%9F%E4%BA%A7 "生产") 菜单中创建和编辑新的编制类型。
 
-[![[Clippings/_resources/入门指南/53bfc72d5b0539d005382e9b5a34264a_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Division_designer.jpg)
+[![53bfc72d5b0539d005382e9b5a34264a_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/53bfc72d5b0539d005382e9b5a34264a_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Division_designer.jpg)
 
 对陆军集团可以像任何其他单位集团一样指挥，只需点击右键发出移动到目的地的命令。但如果他们被分配“ [作战计划](https://hoi4.parawikis.com/wiki/%E4%BD%9C%E6%88%98%E8%AE%A1%E5%88%92 "作战计划") ”——沿着前线协调前进或防御的将军命令，就能有更强的战斗能力。
 
@@ -405,7 +405,7 @@ vault-zone: 80_Inbox_Sources
 
 [陆战](https://hoi4.parawikis.com/wiki/%E9%99%86%E6%88%98 "陆战") ：要为进攻陆地作战制定 [作战计划](https://hoi4.parawikis.com/wiki/%E4%BD%9C%E6%88%98%E8%AE%A1%E5%88%92 "作战计划") ，玩家必须先定义其前线——陆军集团开始行动的位置。选中前线按钮，并在地图上画线以表示陆军集团的出发点。（许多情况下，前线是国家边境的一部分或当前划分敌方陆军的分界线）。然后，点击进攻线按钮（一条带箭头的线）并将其画到陆军应前进到的位置。
 
-[![[Clippings/_resources/入门指南/17f9b373245499d4995c08f5705a8b10_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Battleplan_screenshot.jpg)
+[![17f9b373245499d4995c08f5705a8b10_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/17f9b373245499d4995c08f5705a8b10_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Battleplan_screenshot.jpg)
 
 陆军集团将沿着前线部署。当他们已经就位且玩家准备开始时，点击屏幕下方将军头像上的绿色箭头，其指挥的军队将开始执行计划。
 
@@ -417,7 +417,7 @@ vault-zone: 80_Inbox_Sources
 
 提供点击肖像轮廓并选择可用的海军将领，可以为舰队指派 [指挥官](https://hoi4.parawikis.com/wiki/%E6%8C%87%E6%8C%A5%E5%AE%98 "指挥官") 。你可以为舰队招募新的海军将领。类似陆军将领，海军将领可能有能够在特定战况中或在指挥特定种类舰船时发挥作用的技能。海军将领通常可以指挥最多10艘舰船。
 
-[![[Clippings/_resources/入门指南/fb9aa2cc11f2a12d277b28e271f8da59_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Navy_screenshot.jpg)
+[![fb9aa2cc11f2a12d277b28e271f8da59_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/fb9aa2cc11f2a12d277b28e271f8da59_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Navy_screenshot.jpg)
 
 如果舰队被选中，一排不同的命令会在其上方出现，从简单的巡逻任务到护航任务。为舰队选择一项任务（例如潜艇最适合用于阻挠护航船队），然后在最多三个毗邻的海域上右击，即可使舰队在这些海域执行相应任务。玩家可以时舰队返回港口并分配新任务，从而移除先前的命令。
 
@@ -431,7 +431,7 @@ vault-zone: 80_Inbox_Sources
 
 类似 [海军单位](https://hoi4.parawikis.com/wiki/%E6%B5%B7%E5%86%9B%E5%8D%95%E4%BD%8D "海军单位") ，空军单位在区域中行动并被分配与飞机类型相关的特定任务。战斗机能够夺取制空权或拦截，战略轰炸机能够瞄准工业或基础设施，战术轰炸机能够近地支援，等等。要将空军联队指派到区域执行任务，需先点击机场，这将打开空军信息地图模式。
 
-[![[Clippings/_resources/入门指南/dae8beb7841aaa8bdb6b7bf8eb159ba8_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Airforce_screenshot.jpg)
+[![dae8beb7841aaa8bdb6b7bf8eb159ba8_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/dae8beb7841aaa8bdb6b7bf8eb159ba8_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Airforce_screenshot.jpg)
 
 左键点击空军联队再右键点击它要行动的区域。玩家可以决定它将执行什么任务。飞机的航程有限，取决于类型（战略轰炸机的航程大于拦截机）和设计（取决于科研技术或编辑飞机能力花费的经验）。
 
@@ -439,7 +439,7 @@ vault-zone: 80_Inbox_Sources
 
 战场上的军队将需要补给以保持战斗状态。一支没有 [补给](https://hoi4.parawikis.com/wiki/Supply "Supply") 的军队根本不能采取任何进攻行动，包括简单的移动，即使没有遭到防御。补给是根据领土（可能大于单个国家）确定的，其中每个领土能够支持特定数量的部队。但是，单位的最终补给价值会受到单位所在州的基础设施的影响。如果一块领土可以轻松支持 10 个单位，但军队位于基础设施非常差或损坏严重的省份，供应瓶颈就会出现，因此该军队中的每个单位都无法获得所需的资源。
 
-[![[Clippings/_resources/入门指南/7d0d2d040f64ec2f1154f435bf2bc8a2_MD5.jpg]]](https://hoi4.parawikis.com/wiki/File:Supply_screenshot.jpg)
+[![7d0d2d040f64ec2f1154f435bf2bc8a2_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/7d0d2d040f64ec2f1154f435bf2bc8a2_MD5.webp)](https://hoi4.parawikis.com/wiki/File:Supply_screenshot.jpg)
 
 来自陆地的补给也由相邻领土提供——如果首都领土不在自己的控制范围内，它会形成一条返回首都或替代领土的供应线。这就是为什么保持和保卫本土与前线之间的毗连地区尤为重要。
 

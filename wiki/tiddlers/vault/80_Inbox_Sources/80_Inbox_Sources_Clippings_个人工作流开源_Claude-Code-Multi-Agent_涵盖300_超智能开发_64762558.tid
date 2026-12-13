@@ -35,9 +35,9 @@ vault-zone: 80_Inbox_Sources
 > **这不是一个插件生态，而是一个 Claude Code 的专属工作空间**  
 > 你需要将仓库克隆后，将你的项目（或初始化项目）放在此文件夹中，即可享受智能 Hooks 定义以及 300+ Skills 方案。
 
-[![[【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优/9e235915f7fef461c9eaaa43fa030447_MD5.png]]](https://linux.do/uploads/default/original/4X/1/6/4/164185706c5a30debbed0287b814154035d594b6.png "实际运行页面")
+[![9e235915f7fef461c9eaaa43fa030447_MD5](files/80_Inbox_Sources/Clippings/%E3%80%90%E4%B8%AA%E4%BA%BA%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%BC%80%E6%BA%90%E3%80%91Claude-Code-Multi-Agent%20%E6%B6%B5%E7%9B%96300%2B%20%E8%B6%85%E6%99%BA%E8%83%BD%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98%E4%B8%93%E5%AE%B6%EF%BC%8C%E5%AE%8C%E6%95%B4%E7%9A%84Hooks%E8%B0%83%E4%BC%98%E7%B3%BB%E7%BB%9F%20-%20%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98/9e235915f7fef461c9eaaa43fa030447_MD5.webp)](https://linux.do/uploads/default/original/4X/1/6/4/164185706c5a30debbed0287b814154035d594b6.png "实际运行页面")
 
-[![[【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优/27440136c601fbd3f125e833a0badfc9_MD5.jpg]]](https://linux.do/uploads/default/original/4X/a/c/2/ac267d0597d25b56b871a3303706142f812e12fe.jpeg "一句话生成的成品")
+[![27440136c601fbd3f125e833a0badfc9_MD5](files/80_Inbox_Sources/Clippings/%E3%80%90%E4%B8%AA%E4%BA%BA%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%BC%80%E6%BA%90%E3%80%91Claude-Code-Multi-Agent%20%E6%B6%B5%E7%9B%96300%2B%20%E8%B6%85%E6%99%BA%E8%83%BD%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98%E4%B8%93%E5%AE%B6%EF%BC%8C%E5%AE%8C%E6%95%B4%E7%9A%84Hooks%E8%B0%83%E4%BC%98%E7%B3%BB%E7%BB%9F%20-%20%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98/27440136c601fbd3f125e833a0badfc9_MD5.webp)](https://linux.do/uploads/default/original/4X/a/c/2/ac267d0597d25b56b871a3303706142f812e12fe.jpeg "一句话生成的成品")
 
 ---
 
@@ -294,9 +294,9 @@ uv 是 Rust 编写的超快 Python 包管理器，本项目用它来：
 
 > **为什么不用 pip？** uv 会自动创建隔离环境，避免污染全局 Python 环境，且速度快 10 倍以上。
 
-[![[【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优/6e88955791239b5b4989820d56f1aa13_MD5.png]]](https://linux.do/u/gpl "gpl")
+[![6e88955791239b5b4989820d56f1aa13_MD5](files/80_Inbox_Sources/Clippings/%E3%80%90%E4%B8%AA%E4%BA%BA%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%BC%80%E6%BA%90%E3%80%91Claude-Code-Multi-Agent%20%E6%B6%B5%E7%9B%96300%2B%20%E8%B6%85%E6%99%BA%E8%83%BD%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98%E4%B8%93%E5%AE%B6%EF%BC%8C%E5%AE%8C%E6%95%B4%E7%9A%84Hooks%E8%B0%83%E4%BC%98%E7%B3%BB%E7%BB%9F%20-%20%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98/6e88955791239b5b4989820d56f1aa13_MD5.webp)](https://linux.do/u/gpl "gpl")
 
-[![[【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优/48128807f2d6ef0321577ae3846ca81a_MD5.png]]](https://linux.do/u/Prorise "Prorise")
+[![48128807f2d6ef0321577ae3846ca81a_MD5](files/80_Inbox_Sources/Clippings/%E3%80%90%E4%B8%AA%E4%BA%BA%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%BC%80%E6%BA%90%E3%80%91Claude-Code-Multi-Agent%20%E6%B6%B5%E7%9B%96300%2B%20%E8%B6%85%E6%99%BA%E8%83%BD%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98%E4%B8%93%E5%AE%B6%EF%BC%8C%E5%AE%8C%E6%95%B4%E7%9A%84Hooks%E8%B0%83%E4%BC%98%E7%B3%BB%E7%BB%9F%20-%20%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98/48128807f2d6ef0321577ae3846ca81a_MD5.webp)](https://linux.do/u/Prorise "Prorise")
 
 ## 由 gpl 发布于 23 小时前
 
@@ -328,7 +328,7 @@ uv 是 Rust 编写的超快 Python 包管理器，本项目用它来：
 
 ## 由 8527 发布于 39 分钟前
 
-[![[【个人工作流开源】Claude-Code-Multi-Agent 涵盖300+ 超智能开发调优专家，完整的Hooks调优系统 - 开发调优/98bf0a51be85d588771cbcce0c03c9db_MD5.png]]](https://linux.do/u/8527)
+[![98bf0a51be85d588771cbcce0c03c9db_MD5](files/80_Inbox_Sources/Clippings/%E3%80%90%E4%B8%AA%E4%BA%BA%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%BC%80%E6%BA%90%E3%80%91Claude-Code-Multi-Agent%20%E6%B6%B5%E7%9B%96300%2B%20%E8%B6%85%E6%99%BA%E8%83%BD%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98%E4%B8%93%E5%AE%B6%EF%BC%8C%E5%AE%8C%E6%95%B4%E7%9A%84Hooks%E8%B0%83%E4%BC%98%E7%B3%BB%E7%BB%9F%20-%20%E5%BC%80%E5%8F%91%E8%B0%83%E4%BC%98/98bf0a51be85d588771cbcce0c03c9db_MD5.webp)](https://linux.do/u/8527)
 
 [去去毒](https://linux.do/u/8527) [8527](https://linux.do/u/8527)
 

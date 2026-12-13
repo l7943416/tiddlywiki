@@ -13,7 +13,7 @@ vault-zone: 80_Inbox_Sources
 
 > 前段时间 OpenAI 发布了针对复杂推理问题的大模型——o1，也就是草莓模型。这款大模型一经发布就引起巨大的关注，但基本上都是关于使用和测评的。这篇文章，我们就来看看，o1模型的背后，其创新、原理分别是什么。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/ff5e6a6b0bec93b373ea52ecb8fae65f_MD5.jpg]]
+![ff5e6a6b0bec93b373ea52ecb8fae65f_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/ff5e6a6b0bec93b373ea52ecb8fae65f_MD5.webp)
 
 ### 60s速读
 
@@ -37,13 +37,13 @@ vault-zone: 80_Inbox_Sources
 
 目前来说，OpenAI订阅的商业模式很难称得上是一个好的变现手段，更无法与广告这一互联网时代最佳商业模式相提并论。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/2952be423cd6a3ed1f0db6ddf94cac6e_MD5.jpg]]
+![2952be423cd6a3ed1f0db6ddf94cac6e_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/2952be423cd6a3ed1f0db6ddf94cac6e_MD5.webp)
 
 （OpenAI营收变化趋势，来源：tooltester）
 
 在营收构成上，C端用户订阅、企业用户、API和ChatGPT Team业务分别占营收的55%、21%、15%和8%。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/dc711e0d0226bba2bde330b597ba157c_MD5.png]]
+![dc711e0d0226bba2bde330b597ba157c_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/dc711e0d0226bba2bde330b597ba157c_MD5.png)
 
 （OpenAI营收构成，来源：tooltester）
 
@@ -55,7 +55,7 @@ vault-zone: 80_Inbox_Sources
 
 如下图所示，OpenAI自2022年11月ChatGPT发布以来的流量增长已经几乎停滞。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/c76b80d58760156b16c3a5c727101710_MD5.jpg]]
+![c76b80d58760156b16c3a5c727101710_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/c76b80d58760156b16c3a5c727101710_MD5.webp)
 
 （ChatGPT访问量变化趋势，来源：tooltester）
 
@@ -63,13 +63,13 @@ vault-zone: 80_Inbox_Sources
 
 一级市场方面，VC资金对AI初创公司投资占比在持续上升，占比接近30%，但是在金额上已经回落到2020年的水平，降幅明显。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/04d98faa5e2fa83e38b5f66710480936_MD5.jpg]]
+![04d98faa5e2fa83e38b5f66710480936_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/04d98faa5e2fa83e38b5f66710480936_MD5.webp)
 
 （VC对AI初创公司的投资金额和占比，来源：硅谷科技评论）
 
 二级市场上，投资者的AI抱团追涨行情开始有了瓦解的迹象，以英伟达等公司为代表的美股AGIX指数从高点开始回落，几乎回到了半年前的水平。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/1720b1191a45bea6512d66f241b3ace5_MD5.jpg]]
+![1720b1191a45bea6512d66f241b3ace5_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/1720b1191a45bea6512d66f241b3ace5_MD5.webp)
 
 （AGI指数，来源：海外独角兽）
 
@@ -81,7 +81,7 @@ vault-zone: 80_Inbox_Sources
 
 作为OpenAI in 2023年GPT4发布以来最重要的模型更新，o1在数学、代码等方面推理能力显著提升。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/09a66d6471afd04d8be9e8371c07e644_MD5.jpg]]
+![09a66d6471afd04d8be9e8371c07e644_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/09a66d6471afd04d8be9e8371c07e644_MD5.webp)
 
 （OpenAI的主要大模型及其发布时间，来源：tooltester）
 
@@ -93,7 +93,7 @@ vault-zone: 80_Inbox_Sources
 
 2.3 在博士级别的科学问题(GPQA Diamond)，GPT4o是56.1%，o1则超越人类博士69.7%，达到了恐怖的78%。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/69721de41d0cccb57e19c5f38a487c68_MD5.jpg]]
+![69721de41d0cccb57e19c5f38a487c68_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/69721de41d0cccb57e19c5f38a487c68_MD5.webp)
 
 （o1与gpt4o的对比，来源：OpenAI官网）
 
@@ -101,7 +101,7 @@ vault-zone: 80_Inbox_Sources
 
 2.5 在IOI（国际信息学奥林匹克竞赛）中在每题 50 次提交的条件下取得了第 49%/213分。在每题10,000次提交的情况下，该模型的得分达到了362，超过了金牌门槛。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/1bc8d5079b13bca6d4cf7e8c63031ae9_MD5.png]]
+![1bc8d5079b13bca6d4cf7e8c63031ae9_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/1bc8d5079b13bca6d4cf7e8c63031ae9_MD5.webp)
 
 （o1与gpt4o的对比，来源：OpenAI官网）
 
@@ -121,7 +121,7 @@ vault-zone: 80_Inbox_Sources
 
 o1的性能随着更多的强化学习（训练时间计算）和更多的思考时间（测试时间计算）而持续提高。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/ec65d63f5b15626b044db0f484de74a9_MD5.jpg]]
+![ec65d63f5b15626b044db0f484de74a9_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/ec65d63f5b15626b044db0f484de74a9_MD5.webp)
 
 （o1 性能随着训练时间和测试时间计算而平稳提升，来源：OpenAI官网）
 
@@ -145,7 +145,7 @@ o1的性能随着更多的强化学习（训练时间计算）和更多的思考
 >
 > 这种思维模式需要有意识的努力和思考，用于解决复杂问题或做出深思熟虑的决策。例如，解决数学题或计划长期目标时，我们会调动系统 2 的思维。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/c13226a41ff91b41015e5f12c3602b62_MD5.jpg]]
+![c13226a41ff91b41015e5f12c3602b62_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/c13226a41ff91b41015e5f12c3602b62_MD5.webp)
 
 （系统1与系统2的对比，来源：简书）
 
@@ -153,11 +153,11 @@ o1的性能随着更多的强化学习（训练时间计算）和更多的思考
 
 案例网上很多，这里只简单提下“草莓”这个最经典的案例。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/590c75354bc966c22cc0fbe99befa8d7_MD5.jpg]]
+![590c75354bc966c22cc0fbe99befa8d7_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/590c75354bc966c22cc0fbe99befa8d7_MD5.webp)
 
 草莓的梗最初是因为人们测试GPT系列的时候，发现了模型无法数对草莓这个单词里面的r的数量。而OpenAI的新模型可以通过self-play的方式提升模型Reasoning的能力，从而数对r的数量。于是这个名叫草莓的模型就开始在网上不断发酵，并在Sam各种有意无意的暗示中升温。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/7d5305375ebbe97434d957e1b4b811bb_MD5.png]]
+![7d5305375ebbe97434d957e1b4b811bb_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/7d5305375ebbe97434d957e1b4b811bb_MD5.webp)
 
 ### 6\. 业界关于o1模型的正负面观点
 
@@ -167,7 +167,7 @@ o1的性能随着更多的强化学习（训练时间计算）和更多的思考
 
 “通过将复杂步骤分解为更简单的步骤、识别和纠正错误，以及尝试不同的方法，o1 的表现完全令人惊叹，游戏规则已经被彻底重新定义。”
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/ee5829ab90af016600bedb83606056bd_MD5.png]]
+![ee5829ab90af016600bedb83606056bd_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/ee5829ab90af016600bedb83606056bd_MD5.webp)
 
 **杨植麟，Kimi创始人：**
 
@@ -213,7 +213,7 @@ ChatGPT Plus和Team用户从9月12日可以开始在ChatGPT中访问o1模型。o
 
 Cursor已经支持了最新的o1模型，没有ChatGPT会员权限的可以通过这个产品进行体验。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/9cbf5f9220910480a8630dad5849279d_MD5.png]]
+![9cbf5f9220910480a8630dad5849279d_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/9cbf5f9220910480a8630dad5849279d_MD5.webp)
 
 ### 8\. 影响和意义
 
@@ -221,7 +221,7 @@ Cursor已经支持了最新的o1模型，没有ChatGPT会员权限的可以通�
 
 新的Scaling Laws —— Post-Training Scaling Laws（后训练扩展定律）已经出现，并可能引发行业对于算力分配、后训练能力的重新思考。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/f0720669e11805aadd4a24b3e2d9bf58_MD5.png]]
+![f0720669e11805aadd4a24b3e2d9bf58_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/f0720669e11805aadd4a24b3e2d9bf58_MD5.webp)
 
 o1 模型的发布，意味着 AI 能力的提升不再局限于预训练阶段，还可以通过在 Post-Training 阶段中提升 RL 训练的探索时间和增加模型推理思考时间来实现性能提升，即 Post-Training Scaling Laws。
 
@@ -231,7 +231,7 @@ o1 模型的发布，意味着 AI 能力的提升不再局限于预训练阶段�
 
 AI开始具备推理能力，且复杂问题的解决能力可以与人类相媲美，这意味着AI从仅能利用工具和规则的 Level 1 水平开始进化到了 Level 2 的阶段，并向第3阶段开始探索。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/860652375c5323e60c1232388bc33012_MD5.png]]
+![860652375c5323e60c1232388bc33012_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/860652375c5323e60c1232388bc33012_MD5.webp)
 
 （5 Levels Of AI Agents，来源：cobusgreyling）
 
@@ -265,7 +265,7 @@ o1模型发布后，强化学习的重要性大大提高，其在大模型领域
 
 机器学习算法主要分为监督学习、无监督学习和强化学习三类。无监督学习相当于学生自学，没有任何老师指导，完全依靠学生自己琢磨；监督学习相当于有老师指导，有明确对错的学习；强化学习则是做对题目有奖励，做错题目有惩罚的学习。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/dd9fda37f2dadfe2d6fa3d22a66242ed_MD5.png]]
+![dd9fda37f2dadfe2d6fa3d22a66242ed_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/dd9fda37f2dadfe2d6fa3d22a66242ed_MD5.webp)
 
 > 强化学习（Reinforcement Learning，RL）是一种基于反馈的学习方法，对算法执行的正确和不正确行为分别进行奖励和惩罚的制度，目的是使算法获得最大的累积奖励，从而学会在特定环境下做出最佳决策。“强化”一词来自于心理学，心理学中的“强化”就是通过提供一种刺激手段来建立或者鼓励一种行为模式。这种“强化”具体分为两种：
 >
@@ -301,7 +301,7 @@ Self-play 是 AlphaZero 等强化学习算法的合成数据方法，最早可�
 
 4）强化学习不是一个模型，而是一整套的系统，其中包含了很多因素，第一，强化学习包括了智能体，其中的 agent 就是模型。第二，包括了环境，环境可能是狗主人的家，也可能是编程环境，也可能是垂直领域。第三，包括了动作，是狗坐下，还是一些其他模态的输出。第四，包括了奖励模型，这也很重要。最重要的两个因素是环境和智能体。智能体的目标是得到更多奖励。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/ea1bb5bd28b70e99aaad3cc79cf21505_MD5.png]]
+![ea1bb5bd28b70e99aaad3cc79cf21505_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/ea1bb5bd28b70e99aaad3cc79cf21505_MD5.webp)
 
 （强化学习构成，来源：海外独角兽）
 
@@ -353,7 +353,7 @@ o1 模型引入了推理标记。模型使用这些推理标记进行“思考�
 
 以下是用户与助手之间多步骤对话的示例。每个步骤的输入和输出标记都会被保留，而推理标记则会被丢弃。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/c92d18e4480de7116221d3a095f773c9_MD5.png]]
+![c92d18e4480de7116221d3a095f773c9_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/c92d18e4480de7116221d3a095f773c9_MD5.webp)
 
 （推理是如何进行的，OpenAI官网）
 
@@ -389,7 +389,7 @@ Token 级别的节点：每个节点对应生成序列中的一个 Token。通�
 
 主要内容：通过一系列中间推理步骤，能显著提高大型语言模型执行复杂推理的能力，提出了一种名为“chain of thought prompting”的方法，通过提供几个思维链条示例，无需对模型进行微调，就能自然地激发大型语言模型的推理能力，实验结果表明该方法在算术、常识和符号推理任务上显著提高了三种大型语言模型的表现。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/abc333c03613dab950f5932c578b8d49_MD5.png]]
+![abc333c03613dab950f5932c578b8d49_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/abc333c03613dab950f5932c578b8d49_MD5.webp)
 
 链式思维推理能力的涌现：链式思维推理能力并非所有模型都具备，而是随着模型规模的扩大而逐渐涌现。对于需要多步推理的任务，链式思维提示能够显著提升模型性能，尤其是在大型语言模型上表现尤为突出。
 
@@ -401,7 +401,7 @@ CoT 通过分步推理的方式，要求模型在生成最终答案之前，先�
 
 **3.2 Ilya等人的Let’s Verify Step by Step**
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/d14cfdcfe48a276c341022b749fc908e_MD5.jpg]]
+![d14cfdcfe48a276c341022b749fc908e_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/d14cfdcfe48a276c341022b749fc908e_MD5.webp)
 
 主要内容：比较了两种训练大型语言模型进行复杂推理的方法：结果监督和过程监督，并得出以下主要贡献：
 
@@ -433,7 +433,7 @@ STaR 的核心思路是利用 LLM 已有的推理能力，迭代式的 Bootstrap
 
 迭代：重复这一过程，且每次获得一个新的数据集，都从原始的模型开始进行 Fine-tune 从而防止过拟合。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/486bae57d06146f6dc568dea322c3964_MD5.png]]
+![486bae57d06146f6dc568dea322c3964_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/486bae57d06146f6dc568dea322c3964_MD5.webp)
 
 2）创新点
 
@@ -557,7 +557,7 @@ C. 最终轨迹选择:
 
 3.6 Google Deep Mind 的Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/712a8a8c04d76f51132719d8ca13df53_MD5.png]]
+![712a8a8c04d76f51132719d8ca13df53_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/712a8a8c04d76f51132719d8ca13df53_MD5.webp)
 
 针对现有 LLM 推理能力有限的不足，提出了以下创新方法和策略：
 
@@ -587,7 +587,7 @@ Google在研究中提到了从简单到复杂的三种方案，直接在多个�
 
 ### 4\. 可能的“逆向工程”
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/cca586d4456c3c8451de367e80b33c07_MD5.jpg]]
+![cca586d4456c3c8451de367e80b33c07_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/cca586d4456c3c8451de367e80b33c07_MD5.webp)
 
 （o1可能的架构图，来源：<https://www.reddit.com/r/LocalLLaMA/comments/1fgr244/reverse\_engineering\_o1\_architecture\_with\_a\_little/）>
 
@@ -654,7 +654,7 @@ CoT生成和微调，根据链式思维生成并微调结果。
 
 21个Foundational贡献者资料明细
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/3eff92b83afed9b9ab4e344e9bf539c1_MD5.png]]
+![3eff92b83afed9b9ab4e344e9bf539c1_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/3eff92b83afed9b9ab4e344e9bf539c1_MD5.webp)
 
 ## 五、相关名词解释
 
@@ -680,7 +680,7 @@ CoT生成和微调，根据链式思维生成并微调结果。
 
 3）并行化：模拟步骤可以独立进行，因此MCTS很容易并行化，这使得它在多核处理器上特别有效。
 
-![[_resources/全网最全 OpenAI o1 万字综述：创新、原理和团队 – 人人都是产品经理/6f759e54be8dbc164639a0832fb90e8a_MD5.png]]
+![6f759e54be8dbc164639a0832fb90e8a_MD5](files/80_Inbox_Sources/_resources/%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%20OpenAI%20o1%20%E4%B8%87%E5%AD%97%E7%BB%BC%E8%BF%B0%EF%BC%9A%E5%88%9B%E6%96%B0%E3%80%81%E5%8E%9F%E7%90%86%E5%92%8C%E5%9B%A2%E9%98%9F%20%E2%80%93%20%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/6f759e54be8dbc164639a0832fb90e8a_MD5.webp)
 
 **1.4 Beam Search、Lookahead Search、MCTS对比**
 

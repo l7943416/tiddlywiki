@@ -23,7 +23,7 @@ vault-zone: 80_Inbox_Sources
 
 DSH 的插件化架构提供了接入记忆能力的位置：通过 [生命周期接入](https://zhida.zhihu.com/search?content_id=286065598&content_type=Article&match_order=1&q=%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%8E%A5%E5%85%A5&zhida_source=entity) 或显式工具，让 Agent 读取相关信息，并将筛选后的内容写入记忆层。具体触发时机、自动化范围和注入方式取决于插件版本。聊天记录由此可以成为项目知识和经验的材料，是否适合进一步整理为 Skill，还需要检查适用条件。
 
-![[给 DeepSeek Harness 装上长期记忆：OpenViking、Hindsight 与 MemSearch 架构拆解/90f4900752f04bcde2d99c463dd623c9_MD5.jpg]]
+![90f4900752f04bcde2d99c463dd623c9_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20DeepSeek%20Harness%20%E8%A3%85%E4%B8%8A%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AOpenViking%E3%80%81Hindsight%20%E4%B8%8E%20MemSearch%20%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3/90f4900752f04bcde2d99c463dd623c9_MD5.webp)
 
 ### 记忆不是聊天记录的回放
 
@@ -38,7 +38,7 @@ DSH 的插件化架构提供了接入记忆能力的位置：通过 [生命周�
 
 因此，记忆插件的核心不是“存得多”，而是“在合适的时机给出合适的内容”。
 
-![[给 DeepSeek Harness 装上长期记忆：OpenViking、Hindsight 与 MemSearch 架构拆解/1c237d4714c97cb0ee861b32bbaa60bf_MD5.jpg]]
+![1c237d4714c97cb0ee861b32bbaa60bf_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20DeepSeek%20Harness%20%E8%A3%85%E4%B8%8A%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AOpenViking%E3%80%81Hindsight%20%E4%B8%8E%20MemSearch%20%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3/1c237d4714c97cb0ee861b32bbaa60bf_MD5.webp)
 
 先看职责边界，再看调用顺序
 
@@ -68,7 +68,7 @@ OpenViking 插件通过 `viking://` URI 组织记忆资源，让记忆不只是�
 
 ### 总体架构：接入插件与资源化记忆服务
 
-![[给 DeepSeek Harness 装上长期记忆：OpenViking、Hindsight 与 MemSearch 架构拆解/57bdac4b197836b2d03288d0e05cc938_MD5.jpg]]
+![57bdac4b197836b2d03288d0e05cc938_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20DeepSeek%20Harness%20%E8%A3%85%E4%B8%8A%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AOpenViking%E3%80%81Hindsight%20%E4%B8%8E%20MemSearch%20%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3/57bdac4b197836b2d03288d0e05cc938_MD5.webp)
 
 OpenViking 的关键分工，是将 **DSH 的任务生命周期接入** 与 **记忆资源的管理** 分开。安装在 DSH 侧的插件负责把当前任务和记忆能力接起来；服务端承担资源组织与持久化职责。以下划分依据已有接入说明归纳，不表示源码中存在同名类或独立微服务。
 
@@ -113,7 +113,7 @@ Hindsight 的集成说明强调按项目或仓库组织记忆，目标是减少�
 
 ### 总体架构：仓库接入与记忆银行
 
-![[给 DeepSeek Harness 装上长期记忆：OpenViking、Hindsight 与 MemSearch 架构拆解/ea63d9c5fb6b11673ffc9ac8c68f241a_MD5.jpg]]
+![ea63d9c5fb6b11673ffc9ac8c68f241a_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20DeepSeek%20Harness%20%E8%A3%85%E4%B8%8A%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AOpenViking%E3%80%81Hindsight%20%E4%B8%8E%20MemSearch%20%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3/ea63d9c5fb6b11673ffc9ac8c68f241a_MD5.webp)
 
 理解 Hindsight 时，可以把 **编程 Agent 的接入适配、记忆银行和经验加工能力** 分开看。仓库作用范围决定去哪里读写；记忆银行承接内容组织；召回、保存和反思则是围绕内容工作的能力。它们之间有协作关系，不应被画成每次必定全部执行的一条流水线。
 
@@ -158,7 +158,7 @@ MemSearch 把记忆捕获、搜索召回和审阅结合起来，开发者可以�
 
 ### 总体架构：文档内容、搜索索引与人工维护
 
-![[给 DeepSeek Harness 装上长期记忆：OpenViking、Hindsight 与 MemSearch 架构拆解/0823a3c72f230a9e9d1e4c1e45af1b5c_MD5.jpg]]
+![0823a3c72f230a9e9d1e4c1e45af1b5c_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20DeepSeek%20Harness%20%E8%A3%85%E4%B8%8A%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AOpenViking%E3%80%81Hindsight%20%E4%B8%8E%20MemSearch%20%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3/0823a3c72f230a9e9d1e4c1e45af1b5c_MD5.webp)
 
 MemSearch 的架构重点是 **把可编辑的记忆内容与负责查找的索引分开** 。Markdown 承载人能直接审阅的文本，搜索能力负责从中找到相关内容，DSH 插件负责连接任务与搜索结果。文档、索引和对话上下文因此具有不同的更新与检查方式。
 
@@ -209,7 +209,7 @@ Markdown 并不自动等于安全。文件中同样可能出现密钥、内部�
 
 不建议一开始同时启用多个自动写入插件。多个系统同时捕获同一会话，可能造成重复记忆、召回冲突和权限边界不清。更稳妥的方式是先选一个插件，在单个项目里验证召回质量，再决定是否引入第二个系统承担不同职责。
 
-![[给 DeepSeek Harness 装上长期记忆：OpenViking、Hindsight 与 MemSearch 架构拆解/b02070588c47d0ed1bb32503447829f6_MD5.jpg]]
+![b02070588c47d0ed1bb32503447829f6_MD5](files/80_Inbox_Sources/Clippings/%E7%BB%99%20DeepSeek%20Harness%20%E8%A3%85%E4%B8%8A%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%9AOpenViking%E3%80%81Hindsight%20%E4%B8%8E%20MemSearch%20%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3/b02070588c47d0ed1bb32503447829f6_MD5.webp)
 
 ### 记忆系统的工程治理
 

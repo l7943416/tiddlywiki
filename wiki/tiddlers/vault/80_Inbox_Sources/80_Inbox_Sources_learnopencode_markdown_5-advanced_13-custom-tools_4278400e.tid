@@ -14,7 +14,7 @@ vault-zone: 80_Inbox_Sources
 
 本课核心知识点整理：
 
-![5.13 自定义工具学霸笔记](../images/5-advanced/13-custom-tools-notes.mini.jpeg)
+![5.13 自定义工具学霸笔记](files/80_Inbox_Sources/learnopencode_markdown/images/5-advanced/13-custom-tools-notes.mini.webp)
 
 自定义工具是你创建的函数，LLM 可以在对话中调用它们。它们与 OpenCode 的内置工具（如 `read`、`write`、`bash`）并行工作。
 

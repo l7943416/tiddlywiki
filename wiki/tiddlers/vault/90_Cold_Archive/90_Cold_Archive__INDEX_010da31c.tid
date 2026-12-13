@@ -1,7 +1,7 @@
-created: 20261213034419000
+created: 20261213034621000
 domain: meta-governance
 kind: index
-modified: 20261213034419000
+modified: 20261213034621000
 note-title: 90_Cold_Archive 冷归档、淘汰墓碑与历史遗留索引
 status: active
 tags: obsidian-vault 冷区归档 90_Cold_Archive
@@ -27,7 +27,7 @@ vault-zone: 90_Cold_Archive
 | [[Kubuntu_2604_本机实盘基线与排障总纲]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | `2026-12-02` 本机原地无损转换至 Ubuntu 26.04.1 LTS (GNOME 50) |
 | [[2026 Linux 主力桌面发行版全景决选（旧稿）|2026 Linux 主力桌面发行版全景决选、长挂机调优与实战防毒全案（Bazzite vs Ubuntu 26.04 vs Kubuntu）]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | 旧版全景决选草稿已由现行实盘基线取代 |
 | [[本机硬件深度适配与存储调优全案（旧稿）|本机硬件（5800X3D + RX 9060 XT + Optane）深度适配发行版与存储调优全案]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | 2026-10-17 旧磁盘与系统规划已更新 |
-| [Bazzite + Arch 双系统方案（旧稿）](./superseded/Bazzite%20(KDE)%20+%20Arch%20(GNOME)%20双系统物理隔离分区与%20Btrfs%20去重共享%20Home%20终极方案.md) | [[Ubuntu_2604_本机实盘基线与排障总纲]] | 旧双系统架构已淘汰 |
+| [[Bazzite + Arch 双系统方案（旧稿）|Bazzite (KDE) + Arch (GNOME) 双系统物理隔离分区与 Btrfs 去重共享 Home 终极方案]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | 旧双系统架构已淘汰 |
 | [[Bazzite + Homebrew 安装 Syncthing 笔记|Bazzite + Homebrew 安装 Syncthing 与 systemd（user）自启动笔记]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | Bazzite 旧笔记已淘汰 |
 | [[Linux 桌面安全纵深与 GNOME Software 指南|Linux 桌面安全纵深、本机隐患加固与 Ubuntu GNOME Software 全量接管指南（2026 实证续篇）]] | [[Ubuntu_2604_本机实盘基线与排障总纲]] | GNOME Software 路线已淘汰 |
 | [[Google_Antigravity_用户手册]] | [[Google_Antigravity_完整用户手册]] | 合并入完整用户手册 |

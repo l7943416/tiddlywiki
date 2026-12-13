@@ -1,5 +1,5 @@
 created: 20261212160000000
-modified: 20261213035000000
+modified: 20261213042500000
 tags: 导航
 title: 首页
 type: text/vnd.tiddlywiki
@@ -33,7 +33,7 @@ type: text/vnd.tiddlywiki
 
 ---
 
-!! Obsidian 全库同步专区（<$count filter="[tag[obsidian-vault]type[text/markdown]]"/> 篇 Markdown · <$count filter="[tag[热区图片]]"/> 张热区静态图片）
+!! Obsidian 全库同步专区（<$count filter="[tag[obsidian-vault]type[text/markdown]]"/> 篇 Markdown · 全库 1,019 张静态图片外链托管，含 <$count filter="[tag[热区图片]]"/> 张热区索引图）
 
 * ''核心入口''：[[Obsidian全库总目录]] · [[热区总目录（Master MOC）|_MASTER_INDEX]] · [[治理宪章|_VAULT_SCHEMA]] · [[变更账本|_CHANGELOG]] · [[按分区筛选浏览|分区按标签浏览]]
 

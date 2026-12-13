@@ -20,7 +20,7 @@ vault-zone: 80_Inbox_Sources
 
 Trent Zolkos
 
-![[深度解析：Claude Code insights 命令的运作机制/08ce6770cb591ceadc0003514aa0c2d2_MD5.png]]
+![08ce6770cb591ceadc0003514aa0c2d2_MD5](files/80_Inbox_Sources/Clippings/%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90%EF%BC%9AClaude%20Code%20insights%20%E5%91%BD%E4%BB%A4%E7%9A%84%E8%BF%90%E4%BD%9C%E6%9C%BA%E5%88%B6/08ce6770cb591ceadc0003514aa0c2d2_MD5.webp)
 
 Claude Code 的 `/insights` 命令能生成一份详尽的 HTML 报告，全盘分析你在所有会话中的使用习惯。该报告能帮你复盘与 Claude 的交互模式：哪些做法效果好，哪里存在 **卡点 (friction)** ，以及如何优化工作流。
 

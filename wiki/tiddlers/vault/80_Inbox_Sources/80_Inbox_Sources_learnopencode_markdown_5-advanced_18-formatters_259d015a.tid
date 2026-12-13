@@ -14,7 +14,7 @@ vault-zone: 80_Inbox_Sources
 
 本课核心知识点整理：
 
-![5.18 代码格式化器学霸笔记](../images/5-advanced/formatters-notes.mini.jpeg)
+![5.18 代码格式化器学霸笔记](files/80_Inbox_Sources/learnopencode_markdown/images/5-advanced/formatters-notes.mini.webp)
 
 OpenCode 在文件写入或编辑后自动使用语言特定的格式化器进行格式化。这确保生成的代码遵循项目的代码风格。
 

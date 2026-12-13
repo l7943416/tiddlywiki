@@ -70,18 +70,18 @@ Obsidian插件用于清理未使用的图片，帮助用户节省空间。插件
 
 - 移动到 Obsidian 的 垃圾回收站（.Trash）。和其他删除的文件混在一起，如果你默认开启删除笔记也是放到 OB 自己的回收站的话。
 - 移动到操作系统的回收站。和其他操作系统的删除文件混在一起。
-- 直接删除：不经过任何回收站，直接从电脑上删除，你可能无法找回。 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/cd9bc9a2dcafa5027646f5269258058c_MD5.png]]
+- 直接删除：不经过任何回收站，直接从电脑上删除，你可能无法找回。 ![cd9bc9a2dcafa5027646f5269258058c_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9AClear%20unused%20images%20%E5%BF%AB%E9%80%9F%E5%88%A0%E9%99%A4%E6%97%A0%E7%94%A8%E7%9A%84%E5%9B%BE%E7%89%87-Pkmer/cd9bc9a2dcafa5027646f5269258058c_MD5.webp)
 
 ### 排除文件夹
 
 您可以排除需要扫描期的文件夹，如果你不希望删除这些文件夹内的图片。
 
 - 当需要排除多个文件夹时，可以用“，”分隔。
-- 请确保在保险库中提供完整的路径。 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/92e5df2a46f22c0518408e4de029106d_MD5.png]]
+- 请确保在保险库中提供完整的路径。 ![92e5df2a46f22c0518408e4de029106d_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9AClear%20unused%20images%20%E5%BF%AB%E9%80%9F%E5%88%A0%E9%99%A4%E6%97%A0%E7%94%A8%E7%9A%84%E5%9B%BE%E7%89%87-Pkmer/92e5df2a46f22c0518408e4de029106d_MD5.webp)
 
 也可以排除上面提供的文件夹路径下的所有子文件夹：
 
-![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/eda79848ae9a5dc2ab7e1577611657a2_MD5.png]]
+![eda79848ae9a5dc2ab7e1577611657a2_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9AClear%20unused%20images%20%E5%BF%AB%E9%80%9F%E5%88%A0%E9%99%A4%E6%97%A0%E7%94%A8%E7%9A%84%E5%9B%BE%E7%89%87-Pkmer/eda79848ae9a5dc2ab7e1577611657a2_MD5.webp)
 
 ## 使用方法
 
@@ -92,22 +92,22 @@ Obsidian插件用于清理未使用的图片，帮助用户节省空间。插件
 ### 功能更按钮
 
 1. 开启插件后
-2. 从插件设置中激活功能区（Ribbon）图标，并从左侧功能区单击图标以运行清理 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/ca4f8424a8a50e0fa2b3f0e0dab393d3_MD5.png]]
+2. 从插件设置中激活功能区（Ribbon）图标，并从左侧功能区单击图标以运行清理 ![ca4f8424a8a50e0fa2b3f0e0dab393d3_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9AClear%20unused%20images%20%E5%BF%AB%E9%80%9F%E5%88%A0%E9%99%A4%E6%97%A0%E7%94%A8%E7%9A%84%E5%9B%BE%E7%89%87-Pkmer/ca4f8424a8a50e0fa2b3f0e0dab393d3_MD5.webp)
 
 ### 命令面板
 
-1. 打开命令面板（使用 Ctrl/Cmd+P）运行“清除未使用的图像”。【 “Clear Unused Images”】 ![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/3f6846ce5c34513c2d8f7a563c1bd14a_MD5.png]]
+1. 打开命令面板（使用 Ctrl/Cmd+P）运行“清除未使用的图像”。【 “Clear Unused Images”】 ![3f6846ce5c34513c2d8f7a563c1bd14a_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9AClear%20unused%20images%20%E5%BF%AB%E9%80%9F%E5%88%A0%E9%99%A4%E6%97%A0%E7%94%A8%E7%9A%84%E5%9B%BE%E7%89%87-Pkmer/3f6846ce5c34513c2d8f7a563c1bd14a_MD5.webp)
 2. 当然你也可以给这个命令增加 快捷键。
 
 ### 删除日志
 
 如果你在插件设置中打开了“删除日志”选项，你会看到一个弹出的模式，显示哪些图片从你的数据库中已经删除了。
 
-![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/b80695996596303fbc58146d618b71c1_MD5.png]]
+![b80695996596303fbc58146d618b71c1_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9AClear%20unused%20images%20%E5%BF%AB%E9%80%9F%E5%88%A0%E9%99%A4%E6%97%A0%E7%94%A8%E7%9A%84%E5%9B%BE%E7%89%87-Pkmer/b80695996596303fbc58146d618b71c1_MD5.webp)
 
 - 如果所有图像都被使用了，你将会看到以下通知：
 
-![[_resources/Obsidian 插件：Clear unused images 快速删除无用的图片-Pkmer/f096c077aa02bf1cfeebcd1a6ab584f9_MD5.png]]
+![f096c077aa02bf1cfeebcd1a6ab584f9_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9AClear%20unused%20images%20%E5%BF%AB%E9%80%9F%E5%88%A0%E9%99%A4%E6%97%A0%E7%94%A8%E7%9A%84%E5%9B%BE%E7%89%87-Pkmer/f096c077aa02bf1cfeebcd1a6ab584f9_MD5.webp)
 
 > **相关推荐**
 >

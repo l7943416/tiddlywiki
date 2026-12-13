@@ -13,7 +13,7 @@ valid-as-of: 2026-11-25
 vault-path: 10_AI_Engineering/Google_Antigravity_完整用户手册.md
 vault-zone: 10_AI_Engineering
 
-![Google Antigravity 平台界面概览](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/antigravity_interface.png)
+![Google Antigravity 平台界面概览](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/antigravity_interface.webp)
 
 > [!NOTE]
 > **版本对齐与修订说明**：本手册已于 **2026 年 11 月 25 日**基于 Google Antigravity 官方在线文档（`antigravity.google/docs`）、官方变更日志、Gemini API 文档及本地实测环境完成全面勘误与升级，对齐 **Antigravity App `v2.35.1`**、**Antigravity CLI (`agy`) `v1.5.16`**、**Antigravity IDE `v2.8.0`**、**Antigravity IDE Extensions `v1.13.0`** 与 **Antigravity Python SDK `v0.1.24`**。
@@ -116,7 +116,7 @@ Google Antigravity 最初于 2025 年 11 月 18 日首次发布，是由 Google 
 | **Antigravity IDE** | `v2.8.0` | 基于 VS Code 构建的独立 AI 编辑器 | 个人开发者一体化编码、Tab 超级补全与行内指令（不支持企业版登录） |
 | **Antigravity SDK** | `v0.1.24` | Python 3.10+ 异步编程接口（`google-antigravity`） | 构建自定义代理管线、结构化输出测试与设备端离线 `LiteRT` 模型运行 |
 
-![Agent Manager 与多代理协同界面展示](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/agent_manager_view.png)
+![Agent Manager 与多代理协同界面展示](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/agent_manager_view.webp)
 
 图 1-1：由早期 Agent Manager 演进而来的 Antigravity 桌面指挥中心界面，支持多会话、子代理、终端、Artifacts 与浏览器分栏联动。
 
@@ -145,7 +145,7 @@ Google Antigravity 最初于 2025 年 11 月 18 日首次发布，是由 Google 
 - **Software Engineering（软件工程布局，默认）**：完整展示 Git 分支与 Worktree 隔离模式选择、文件变更审查、独立终端及开发向侧边栏面板。
 - **Knowledge Work（知识工作布局）**：面向研究、设计、数据分析与综合办公场景，支持直接从主页发起对话并在项目目录中原地协作，无需每次创建 Git Worktree。
 
-![代码差异视图 Artifact 示例](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/code_diff_artifact.png)
+![代码差异视图 Artifact 示例](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/code_diff_artifact.webp)
 
 图 1-2：代理在任务执行与验证阶段生成的可审查代码差异与交付物视图。
 
@@ -172,7 +172,7 @@ Google Antigravity 最初于 2025 年 11 月 18 日首次发布，是由 Google 
 3. **Prompts（提示模板）**：由服务端预定义的可复用指令模板。
 4. **MCP Apps（交互式界面，`v2.34.0+`）**：遵循开放规范 `io.modelcontextprotocol/ui` 与扩展命名空间 `com.google.antigravity/ui`，允许工具关联 `ui://` HTML 资源，在 Antigravity App 的对话流内嵌卡片、右侧辅助面板（`aux_pane`）、左侧全屏插件页（`global`）或自定义文件查看器（`file`）中渲染交互界面；而在 `agy` CLI 等非图形界面中，同一工具会自动回退使用纯文本 `content` 输出。
 
-![MCP 架构示意图](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/mcp_architecture.png)
+![MCP 架构示意图](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/mcp_architecture.webp)
 
 图 2-1：Antigravity 通过 MCP 客户端连接本地 `stdio` 子进程与远程 `Streamable HTTP` 服务。
 
@@ -493,7 +493,7 @@ description: "编写、修改或审查 PostgreSQL 数据库迁移脚本与索引
 | `<repo>/AGENTS.md` | 项目仓库根目录 | 跨 AI 编程工具通用的项目机器可读说明书（构建、测试、目录职责、架构边界） |
 | `<repo>/.agents/rules/*.md` | 项目工作区定制层 | 带 `trigger` 条件的模块化规则，避免单文件突破 `24 KB` 或挤占常驻预算 |
 
-![在编辑器中维护全局 GEMINI.md 配置文件](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/gemini_config_file.png)
+![在编辑器中维护全局 GEMINI.md 配置文件](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/gemini_config_file.webp)
 
 图 4-1：通过全局 `GEMINI.md` 定义跨所有工作区持久生效的个人工程指令。
 
@@ -580,7 +580,7 @@ description: 运行完整的类型检查、单元测试与生产构建体积校�
 | **Nano Banana Pro** | `gemini-3-pro-image` | 启用深度推理（Thinking）解析复杂构图指令、严格品牌视觉一致性与高保真排版 | 复杂商业海报、精细 UI 视觉稿与严苛文字排版任务 |
 | **Nano Banana（初代）** | `gemini-2.5-flash-image` | 早期 `1024×1024` 基础图像生成模型 | **遗留旧模型**，官方建议迁移至 `Nano Banana 2.1` 或 `2 Lite` |
 
-![Nano Banana 图像生成能力展示](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/nanobanana_showcase.png)
+![Nano Banana 图像生成能力展示](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/nanobanana_showcase.webp)
 
 图 5-1：Nano Banana 系列原生集成多模态指令遵循、精准文字渲染与多轮对话式局部编辑能力。
 
@@ -688,7 +688,7 @@ Antigravity 支持根据任务复杂度在直接执行与前置规划之间灵�
 | `default`（`""`） | 每次创建或修改文件前渲染语法高亮 Diff 供确认 | 终端命令默认提示确认（`request-review`） | 生产核心代码微调与高敏感目录审查 |
 | `plan` | 自动为提示词附加 `/plan` 前缀，只读分析代码库 | 在计划获批前不执行破坏性写入操作 | 陌生大型仓库调研、跨模块架构重构与数据库迁移 |
 
-![AI 代理规划模式工作流程](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/planning_mode_workflow.png)
+![AI 代理规划模式工作流程](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/planning_mode_workflow.webp)
 
 图 6-1：规划模式通过探索分析、需求访谈、计划交付物评审与分步验证闭环保障复杂变更质量。
 
@@ -737,7 +737,7 @@ Antigravity 支持根据任务复杂度在直接执行与前置规划之间灵�
 | **浏览器越权操作与下载** | 浏览器子代理被重定向至敏感后台或自动触发可执行文件下载 | `execute_url` 与 `download_url` 独立于 `read_url`，按 `localhost:port` 隔离并拦截高危后缀 |
 | **恶意工作区定制污染** | 克隆不可信外部仓库后自动加载其中的 `.agents/hooks.json` 或 `mcp_config.json` | 首次打开工作区信任确认 + `Deny > Ask > Allow` 全局否决规则兜底 |
 
-![安全与权限预设配置面板示意图](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/security_settings.png)
+![安全与权限预设配置面板示意图](files/10_AI_Engineering/Google_Antigravity_%E6%89%8B%E5%86%8C_assets/security_settings.webp)
 
 图 7-1：通过全局与项目级权限预设结合 `action(target)` 细粒度访问控制列表构建安全边界。
 

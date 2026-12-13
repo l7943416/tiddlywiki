@@ -22,7 +22,7 @@ vault-zone: 80_Inbox_Sources
 
 发布的东西不少，包括面向三种场景的记忆框架 Hy-Memory、专门训练的记忆模型 [Hy-Memory-30B-A3B](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Hy-Memory-30B-A3B&zhida_source=entity) ，以及跨 AI 工具共享记忆的 [MemHub](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=MemHub&zhida_source=entity) 。
 
-![[腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验/bf24038fffd997373e4b398be318d784_MD5.jpg]]
+![bf24038fffd997373e4b398be318d784_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E5%BC%80%E6%BA%90%20Hy-Memory%202.0%EF%BC%9A%E4%BB%8E%E8%AE%B0%E4%BD%8F%E5%AF%B9%E8%AF%9D%EF%BC%8C%E5%88%B0%E8%AE%B0%E4%BD%8F%E7%BB%8F%E9%AA%8C/bf24038fffd997373e4b398be318d784_MD5.webp)
 
 看完整个项目，感觉混元开始把 Agent 的记忆从「信息存储」推进到「工作经验积累」。
 
@@ -66,7 +66,7 @@ Hy-Memory 2.0 的设计正是围绕这些问题展开的。
 
 Hy-Memory 将记忆分成 Chat、Working、Coding 三种场景，分别使用不同的处理逻辑。
 
-![[腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验/ea25b169f9b0de6ae12e7b84e9a05fdf_MD5.jpg]]
+![ea25b169f9b0de6ae12e7b84e9a05fdf_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E5%BC%80%E6%BA%90%20Hy-Memory%202.0%EF%BC%9A%E4%BB%8E%E8%AE%B0%E4%BD%8F%E5%AF%B9%E8%AF%9D%EF%BC%8C%E5%88%B0%E8%AE%B0%E4%BD%8F%E7%BB%8F%E9%AA%8C/ea25b169f9b0de6ae12e7b84e9a05fdf_MD5.webp)
 
 1\. [Chat Memory](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=Chat+Memory&zhida_source=entity) ：从事实走向认知
 
@@ -160,7 +160,7 @@ LLM 负责提炼语义层面的事实与经验，确定性的工程工具负责�
 
 Hy-Memory-30B-A3B 的训练分成两个阶段。
 
-![[腾讯开源 Hy-Memory 2.0：从记住对话，到记住经验/73956eff0e60e2e6263acbaa27ea7d56_MD5.jpg]]
+![73956eff0e60e2e6263acbaa27ea7d56_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E5%BC%80%E6%BA%90%20Hy-Memory%202.0%EF%BC%9A%E4%BB%8E%E8%AE%B0%E4%BD%8F%E5%AF%B9%E8%AF%9D%EF%BC%8C%E5%88%B0%E8%AE%B0%E4%BD%8F%E7%BB%8F%E9%AA%8C/73956eff0e60e2e6263acbaa27ea7d56_MD5.webp)
 
 第一阶段： [On-Policy Distillation](https://zhida.zhihu.com/search?content_id=285679569&content_type=Article&match_order=1&q=On-Policy+Distillation&zhida_source=entity) ，学会操作记忆系统
 

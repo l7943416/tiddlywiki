@@ -31,19 +31,19 @@ vault-zone: 80_Inbox_Sources
 
 OpenClaw 本身有一个叫「梦境」的功能，就是在你晚上睡觉的时候用来处理「记忆」这件事儿的，但用过的人都知道，它的表现并不稳定。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/7c6654f6dbfce9dfd7a5a7901c24a581_MD5.png]]
+![7c6654f6dbfce9dfd7a5a7901c24a581_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/7c6654f6dbfce9dfd7a5a7901c24a581_MD5.webp)
 
 这不是 OpenClaw 一家的问题，几乎所有 AI Agent 到今天都没有真正解决「 **记忆持久化** 」这件事儿。
 
 而就在两天前， [腾讯混元](https://zhida.zhihu.com/search?content_id=276181584&content_type=Article&match_order=2&q=%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83&zhida_source=entity) 公布了一款叫「 **Hy-Memory** 」的插件，专门是为 OpenClaw 这类长期协作 Agent 设计的，定位是 Agent 真正的「 **第二大脑** 」。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/7c4c95ba5b88ef431c46bf33a9d78e7d_MD5.png]]
+![7c4c95ba5b88ef431c46bf33a9d78e7d_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/7c4c95ba5b88ef431c46bf33a9d78e7d_MD5.webp)
 
 这个赛道上其实已经有人在做类似的事儿了，先说两个有代表性的。
 
 一个是 **[Claude-Mem](https://zhida.zhihu.com/search?content_id=276181584&content_type=Article&match_order=1&q=Claude-Mem&zhida_source=entity)** 。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/3bb158bc8de3a5320ebf56244612bd31_MD5.png]]
+![3bb158bc8de3a5320ebf56244612bd31_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/3bb158bc8de3a5320ebf56244612bd31_MD5.webp)
 
 常用 Claude Code 的用户可能知道它，这是一个专门为 Claude Code 构建的第三方「 **记忆插件** 」，用另一个 AI 在旁边旁观你的编程会话，自动把每一个决策、每一次 bug 修复、每一个新功能都记下来，生成可搜索的开发日志。
 
@@ -51,15 +51,15 @@ OpenClaw 本身有一个叫「梦境」的功能，就是在你晚上睡觉的�
 
 另一个我认为与 [Hy-Memory](https://zhida.zhihu.com/search?content_id=276181584&content_type=Article&match_order=3&q=Hy-Memory&zhida_source=entity) 的定位更接近的，叫「 **[Mem0](https://zhida.zhihu.com/search?content_id=276181584&content_type=Article&match_order=1&q=Mem0&zhida_source=entity)** 」。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/0ca83dad9a1b3acb151f9cc624804349_MD5.png]]
+![0ca83dad9a1b3acb151f9cc624804349_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/0ca83dad9a1b3acb151f9cc624804349_MD5.webp)
 
 它是专门给 AI Agent 提供通用记忆层的服务，已经有超过 9 万名开发者在用，既有开源版本也有云端托管版本，覆盖医疗、教育、电商、客服等各种场景。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/e720e849c5017b2df90afe3fd5530ef7_MD5.png]]
+![e720e849c5017b2df90afe3fd5530ef7_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/e720e849c5017b2df90afe3fd5530ef7_MD5.webp)
 
 官方给 Hy-Memory 的宣传语是「 **记住一次，随处同行** 」。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/a82a4770dc39f7aa375ef27cc8931147_MD5.png]]
+![a82a4770dc39f7aa375ef27cc8931147_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/a82a4770dc39f7aa375ef27cc8931147_MD5.webp)
 
 它想做的事儿用一句话描述就是： **把你这个人的长期偏好、重要事实、身份画像和行为意图，沉淀成一份儿可以跨会话、跨 Agent 共享的记忆资产** 。
 
@@ -79,7 +79,7 @@ OpenClaw 本身有基础的对话记忆，但那只是当前会话的线性追�
 
 Hy-Memory 的核心创新叫「 **演化链** 」，用了一种叫 supersedes 指针的机制，让每一条记忆都跟它的前一条挂钩，形成一根因果链条。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/cc764f37e2a3eb273cd2e15351c7753c_MD5.png]]
+![cc764f37e2a3eb273cd2e15351c7753c_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/cc764f37e2a3eb273cd2e15351c7753c_MD5.webp)
 
 新信息不是简单堆在旧信息上面，而是明确告诉系统「这条记忆取代了那条记忆，原因是什么」。
 
@@ -89,7 +89,7 @@ Hy-Memory 的核心创新叫「 **演化链** 」，用了一种叫 supersedes �
 
 用户在对话里随口提了一句喜欢吃寿司，Hy-Memory 拿到这条原始对话，先把它提炼成一个原子事实「用户喜欢寿司」，然后跟已有的食物偏好信息合并，检查有没有冲突，最终把它沉淀进用户的身份画像里，变成「偏好日式料理」。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/c2707a94d60595e84f818758f3654434_MD5.png]]
+![c2707a94d60595e84f818758f3654434_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/c2707a94d60595e84f818758f3654434_MD5.webp)
 
 这只是一句随口的话，但五步之后它却成为了一个人物特征。下次用户提到要去日本旅游，Agent 会主动想到这一层，而不用用户再多说一个字。
 
@@ -99,7 +99,7 @@ Hy-Memory 的核心创新叫「 **演化链** 」，用了一种叫 supersedes �
 
 在这个过程里，如果记忆系统用的是「 **覆盖删除** 」的策略，旧的喜好被新的直接替换掉，系统永远不知道这个人经历了什么样的转变；如果用的是「 **散落堆积** 」策略，三个阶段的记忆则都会保留，但检索时旧的和新的权重又一样，系统可能又会分不清楚现在的他更像谁。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/9496e80df8781776045e420c4e8c503c_MD5.png]]
+![9496e80df8781776045e420c4e8c503c_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/9496e80df8781776045e420c4e8c503c_MD5.webp)
 
 只有演化链的方式，每一步转变都通过 supersedes 指针串联在一起，系统能看到完整的因果历程，知道从「流行乐→民谣→独立创作人」是一条演化路径，而不是三个相互矛盾的人格。
 
@@ -111,7 +111,7 @@ Hy-Memory 的核心创新叫「 **演化链** 」，用了一种叫 supersedes �
 
 原始对话痕迹、提炼出的原子事实、身份画像、会话摘要，这四层在对话进行的时候就已经实时写入，毫秒级的响应。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/937ac1b38633c1e78371cdd943e5f864_MD5.png]]
+![937ac1b38633c1e78371cdd943e5f864_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/937ac1b38633c1e78371cdd943e5f864_MD5.webp)
 
 L5 和 L6 是 System2 后台异步处理的。
 
@@ -128,19 +128,19 @@ L5 和 L6 是 System2 后台异步处理的。
 
 在 [LongMemEval](https://zhida.zhihu.com/search?content_id=276181584&content_type=Article&match_order=1&q=LongMemEval&zhida_source=entity) 这个专门测试 AI 长期记忆能力的评测集上，Hy-Memory 拿了 85.2% 的总分，Mem0 是 47%， [Graphiti](https://zhida.zhihu.com/search?content_id=276181584&content_type=Article&match_order=1&q=Graphiti&zhida_source=entity) 是 68.3%。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/b036a0c1be913cc5012bfef5600662bb_MD5.png]]
+![b036a0c1be913cc5012bfef5600662bb_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/b036a0c1be913cc5012bfef5600662bb_MD5.webp)
 
 在另一个叫 [PersonaMem](https://zhida.zhihu.com/search?content_id=276181584&content_type=Article&match_order=1&q=PersonaMem&zhida_source=entity) 的评测集上，Hy-Memory 是 76.9%，同类框架里排第一。13 个题型类别，Hy-Memory 全部胜出，没有一个输掉的。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/a19b4eefcdc79060345090f603154d8e_MD5.png]]
+![a19b4eefcdc79060345090f603154d8e_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/a19b4eefcdc79060345090f603154d8e_MD5.webp)
 
 而写入速度方面，Hy-Memory 比 Graphiti 快 8 倍。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/e5e0c329ff3f1a03404e713b8dcc3745_MD5.png]]
+![e5e0c329ff3f1a03404e713b8dcc3745_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/e5e0c329ff3f1a03404e713b8dcc3745_MD5.webp)
 
 最反直觉的一组数据是记忆条数和信息密度的对比。Hy-Memory 平均每个用户只存了 82 条记忆，而 Mem0 是 309 条，Graphiti 是 362 条。存的最少，但准确率最高。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/c11b714432113752715f50ac1d588b05_MD5.png]]
+![c11b714432113752715f50ac1d588b05_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/c11b714432113752715f50ac1d588b05_MD5.webp)
 
 原因在于单条记忆的信息密度，Hy-Memory 每条记忆平均有 130 个 token，Mem0 是 52，Graphiti 是 89。同样的信息，Hy-Memory 压缩得更精准，而不是把所有原始文本一股脑塞进去，质量打败了数量。
 
@@ -227,7 +227,7 @@ HY Memory Server: http://127.0.0.1:19527
 
 另外 Hy-Memory 提供了三个档位可以按需选择。
 
-![[腾讯混元给 OpenClaw 装了个「第二大脑」/af4d13c5bd765ecf73ffcc99db14bcea_MD5.png]]
+![af4d13c5bd765ecf73ffcc99db14bcea_MD5](files/80_Inbox_Sources/Clippings/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E7%BB%99%20OpenClaw%20%E8%A3%85%E4%BA%86%E4%B8%AA%E3%80%8C%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91%E3%80%8D/af4d13c5bd765ecf73ffcc99db14bcea_MD5.webp)
 
 ◆ **Lite 档** 最轻量，只用向量检索，不需要 LLM 参与，零额外成本，适合想先感受一下效果的用户。  
 ◆ **Pro 档** 加上了 MemAgent 做同步整理，对话结束后会帮你把记忆归纳好。  

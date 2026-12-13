@@ -43,7 +43,7 @@ Obsidian日历插件是一个简单的日历小部件，用于可视化和导航
 
 ## 特性&效果
 
-![[_resources/Obsidian 插件：Calendar 简单使用的阅历和任务管理方式-Pkmer/79600a10435cf5fdfed89a7d7be99692_MD5.png]]
+![79600a10435cf5fdfed89a7d7be99692_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9ACalendar%20%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E7%9A%84%E9%98%85%E5%8E%86%E5%92%8C%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E6%96%B9%E5%BC%8F-Pkmer/79600a10435cf5fdfed89a7d7be99692_MD5.webp)
 
 - 轻松跳转到任何**每日笔记**。
 - 为没有笔记的日期创建新的每日笔记。（这对于需要补充旧笔记或者提前计划未来笔记非常有帮助！这将使用您当前的**每日笔记**模板！）
@@ -56,7 +56,7 @@ Obsidian日历插件是一个简单的日历小部件，用于可视化和导航
 
 日历视图上单击对应的日期，在对话框中点击（create），就会显示当天的日记。
 
-![[_resources/Obsidian 插件：Calendar 简单使用的阅历和任务管理方式-Pkmer/9610cabfd7cfd64646a77ceb3a1afb83_MD5.png]]
+![9610cabfd7cfd64646a77ceb3a1afb83_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9ACalendar%20%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E7%9A%84%E9%98%85%E5%8E%86%E5%92%8C%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E6%96%B9%E5%BC%8F-Pkmer/9610cabfd7cfd64646a77ceb3a1afb83_MD5.webp)
 
 #### 日记的格式
 
@@ -64,7 +64,7 @@ Calendar 中生成的日记，**就是按照核心插件中的日记模式生成
 
 如果你想要用 Calendar 生成日记的日期格式、存放位置，甚至是日记模板做控制，就直接在核心插件【日记】中设置即可！
 
-![[_resources/Obsidian 插件：Calendar 简单使用的阅历和任务管理方式-Pkmer/d45977ba8ee35e8d70481fa054702df6_MD5.png]]
+![d45977ba8ee35e8d70481fa054702df6_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9ACalendar%20%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E7%9A%84%E9%98%85%E5%8E%86%E5%92%8C%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E6%96%B9%E5%BC%8F-Pkmer/d45977ba8ee35e8d70481fa054702df6_MD5.webp)
 
 > **提示**
 >
@@ -76,7 +76,7 @@ Calendar 中生成的日记，**就是按照核心插件中的日记模式生成
 
 - show week number：这样你的日历视图就会多出来一栏，用于显示月历中当前【周数】
 
-![[_resources/Obsidian 插件：Calendar 简单使用的阅历和任务管理方式-Pkmer/40712330322cca61fee155df958a585c_MD5.png]]
+![40712330322cca61fee155df958a585c_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9ACalendar%20%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E7%9A%84%E9%98%85%E5%8E%86%E5%92%8C%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E6%96%B9%E5%BC%8F-Pkmer/40712330322cca61fee155df958a585c_MD5.webp)
 
 和日记一样，单击【周数】就可以创建属于你的周复盘啦：
 
@@ -84,7 +84,7 @@ Calendar 中生成的日记，**就是按照核心插件中的日记模式生成
 
 依赖：
 
-![[_resources/Obsidian 插件：Calendar 简单使用的阅历和任务管理方式-Pkmer/a71eb1babdae80ca07af2b7d8b9bdb82_MD5.png]]
+![a71eb1babdae80ca07af2b7d8b9bdb82_MD5](files/80_Inbox_Sources/Obsidian/_resources/Obsidian%20%E6%8F%92%E4%BB%B6%EF%BC%9ACalendar%20%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E7%9A%84%E9%98%85%E5%8E%86%E5%92%8C%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E6%96%B9%E5%BC%8F-Pkmer/a71eb1babdae80ca07af2b7d8b9bdb82_MD5.webp)
 
 - **Weekly note format**
 

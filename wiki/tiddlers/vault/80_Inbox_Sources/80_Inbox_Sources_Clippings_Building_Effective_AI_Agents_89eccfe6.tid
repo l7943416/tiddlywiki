@@ -77,7 +77,7 @@ In this section, we’ll explore the common patterns for agentic systems we’ve
 The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory. Our current models can actively use these capabilities—generating their own search queries, selecting appropriate tools, and determining what information to retain.  
 智能体系统的基本构建模块是逻辑学习模型（LLM），并辅以检索、工具和记忆等增强功能。我们目前的模型能够主动利用这些功能——生成自身的搜索查询、选择合适的工具以及确定要保留哪些信息。
 
-![[Building Effective AI Agents/f58aedb9c99227ca6673e35d04112905_MD5.webp]]
+![f58aedb9c99227ca6673e35d04112905_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/f58aedb9c99227ca6673e35d04112905_MD5.webp)
 
 The augmented LLM 增强型 LLM
 
@@ -92,7 +92,7 @@ For the remainder of this post, we'll assume each LLM call has access to these a
 Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one. You can add programmatic checks (see "gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.  
 提示链将任务分解为一系列步骤，其中每个 LLM 调用都会处理前一个调用的输出。您可以对任何中间步骤添加程序化检查（参见下图中的“门”），以确保流程仍在按计划进行。
 
-![[Building Effective AI Agents/490235832c9cd47640a3e84c0fdffc59_MD5.webp]]
+![490235832c9cd47640a3e84c0fdffc59_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/490235832c9cd47640a3e84c0fdffc59_MD5.webp)
 
 The prompt chaining workflow 提示链工作流程
 
@@ -112,7 +112,7 @@ The prompt chaining workflow 提示链工作流程
 Routing classifies an input and directs it to a specialized followup task. This workflow allows for separation of concerns, and building more specialized prompts. Without this workflow, optimizing for one kind of input can hurt performance on other inputs.  
 路由机制对输入进行分类，并将其导向特定的后续任务。这种工作流程实现了关注点分离，并能构建更具针对性的提示。如果没有这种工作流程，针对一种输入进行优化可能会影响对其他输入的性能。
 
-![[Building Effective AI Agents/d3fbf2420c178ed3472499effa45505e_MD5.webp]]
+![d3fbf2420c178ed3472499effa45505e_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/d3fbf2420c178ed3472499effa45505e_MD5.webp)
 
 The routing workflow 路由工作流程
 
@@ -137,7 +137,7 @@ LLMs can sometimes work simultaneously on a task and have their outputs aggregat
 - **Voting:** Running the same task multiple times to get diverse outputs.  
  **投票法：** 多次运行同一任务以获得不同的输出结果。
 
-![[Building Effective AI Agents/1bfb3092e61bde28c61a0f61a4306f2c_MD5.webp]]
+![1bfb3092e61bde28c61a0f61a4306f2c_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/1bfb3092e61bde28c61a0f61a4306f2c_MD5.webp)
 
 The parallelization workflow 并行化工作流程
 
@@ -164,7 +164,7 @@ The parallelization workflow 并行化工作流程
 In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.  
 在协调器-工作者工作流程中，中央 LLM 动态地分解任务，将任务委派给工作者 LLM，并综合它们的结果。
 
-![[Building Effective AI Agents/1728d05e0b6e9cb9cd23cc33020fb82c_MD5.webp]]
+![1728d05e0b6e9cb9cd23cc33020fb82c_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/1728d05e0b6e9cb9cd23cc33020fb82c_MD5.webp)
 
 The orchestrator-workers workflow 协调器-工作者工作流程
 
@@ -184,7 +184,7 @@ The orchestrator-workers workflow 协调器-工作者工作流程
 In the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.  
 在评估器-优化器工作流程中，一个 LLM 调用生成响应，而另一个调用则提供评估和反馈，形成一个循环。
 
-![[Building Effective AI Agents/4e67fc6ac74bae4f2ab5d3ec62c1d8d6_MD5.webp]]
+![4e67fc6ac74bae4f2ab5d3ec62c1d8d6_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/4e67fc6ac74bae4f2ab5d3ec62c1d8d6_MD5.webp)
 
 The evaluator-optimizer workflow 评估器-优化器工作流程
 
@@ -207,7 +207,7 @@ Agents are emerging in production as LLMs mature in key capabilities—understan
 Agents can handle sophisticated tasks, but their implementation is often straightforward. They are typically just LLMs using tools based on environmental feedback in a loop. It is therefore crucial to design toolsets and their documentation clearly and thoughtfully. We expand on best practices for tool development in Appendix 2 ("Prompt Engineering your Tools").  
 智能体可以处理复杂的任务，但它们的实现通常很简单。它们通常只是基于环境反馈循环使用工具的逻辑逻辑模型（LLM）。因此，清晰周全地设计工具集及其文档至关重要。我们在附录 2（“快速设计工具”）中详细阐述了工具开发的最佳实践。
 
-![[Building Effective AI Agents/b37f65c63f05a63ef73b5cd237e729fd_MD5.webp]]
+![b37f65c63f05a63ef73b5cd237e729fd_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/b37f65c63f05a63ef73b5cd237e729fd_MD5.webp)
 
 Autonomous agent 自主代理
 
@@ -228,7 +228,7 @@ The following examples are from our own implementations:
 - Our [“computer use” reference implementation](https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo), where Claude uses a computer to accomplish tasks.  
  我们的 [“计算机使用”参考实现](https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo) ，其中 Claude 使用计算机来完成任务。
 
-![[Building Effective AI Agents/813e40d499cc397878a03e01045c11e2_MD5.webp]]
+![813e40d499cc397878a03e01045c11e2_MD5](files/80_Inbox_Sources/Clippings/Building%20Effective%20AI%20Agents/813e40d499cc397878a03e01045c11e2_MD5.webp)
 
 High-level flow of a coding agent 编码代理的高级流程
 

@@ -38,7 +38,7 @@ HER这篇文章还给出了多种 **启发式的relabeling goal采样的方式**
 
 最后文章进行了多次实验认为future这种goal采样方式是平均表现最好的。
 
-![[强化学习Hindsight Relabeling的三层境界/31b089278ee49dae7d61f3adcc42d1a7_MD5.png]]
+![31b089278ee49dae7d61f3adcc42d1a7_MD5](files/80_Inbox_Sources/Clippings/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0Hindsight%20Relabeling%E7%9A%84%E4%B8%89%E5%B1%82%E5%A2%83%E7%95%8C/31b089278ee49dae7d61f3adcc42d1a7_MD5.webp)
 
 启发式的hindsight relabeling方法HER就介绍完了，但是HER给我们留下了以下可以思考的问题：
 
@@ -67,7 +67,7 @@ RL的目标是给定奖励函数去学习最大化累积奖励的策略；相反
 
 最后实验的结果：AIR（不减去值函数V），Advantage（减去值函数V）均比HER（future）、IU（随机采样）表现更好。
 
-![[强化学习Hindsight Relabeling的三层境界/d27c4cdbd250a77259317afb57ff5203_MD5.png]]
+![d27c4cdbd250a77259317afb57ff5203_MD5](files/80_Inbox_Sources/Clippings/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0Hindsight%20Relabeling%E7%9A%84%E4%B8%89%E5%B1%82%E5%A2%83%E7%95%8C/d27c4cdbd250a77259317afb57ff5203_MD5.webp)
 
 ## 3\. 境界三：最优分布
 
@@ -91,11 +91,11 @@ MaxEnt RL与MaxEnt inverse RL可以看作优化相同的目标函数，但是优
 
 上式的计算需要整个trajectory， **论文还给出了使用单个transition进行task relabeling的方法** （利用到了soft Q值函数的定义，证明方法类似）：
 
-![[强化学习Hindsight Relabeling的三层境界/f93e45dfffff69abdb9ca4c6fd45cf70_MD5.png]]
+![f93e45dfffff69abdb9ca4c6fd45cf70_MD5](files/80_Inbox_Sources/Clippings/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0Hindsight%20Relabeling%E7%9A%84%E4%B8%89%E5%B1%82%E5%A2%83%E7%95%8C/f93e45dfffff69abdb9ca4c6fd45cf70_MD5.webp)
 
 实验结果如下，相比于HER的各种采样方式提升很大：
 
-![[强化学习Hindsight Relabeling的三层境界/ec7ec5e4f5d43762250110ddf06e4e04_MD5.png]]
+![ec7ec5e4f5d43762250110ddf06e4e04_MD5](files/80_Inbox_Sources/Clippings/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0Hindsight%20Relabeling%E7%9A%84%E4%B8%89%E5%B1%82%E5%A2%83%E7%95%8C/ec7ec5e4f5d43762250110ddf06e4e04_MD5.webp)
 
 ## 4\. 总结
 

@@ -19,11 +19,11 @@ vault-zone: 80_Inbox_Sources
 
 宝玉
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/3322bde44f5681c4724245c094fb17ce_MD5.png]]
+![3322bde44f5681c4724245c094fb17ce_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/3322bde44f5681c4724245c094fb17ce_MD5.webp)
 
 Sebastian Raschka 和 Nathan Lambert 坐在 Lex Fridman 的播客里，聊了整整 4 个小时。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/1353046fe27c3e62b8dae276c44b1265_MD5.jpg]]
+![1353046fe27c3e62b8dae276c44b1265_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/1353046fe27c3e62b8dae276c44b1265_MD5.webp)
 
 Sebastian 是《从零构建大语言模型》一书的作者，那本书教你从零开始写一个 GPT-2。Nathan 是艾伦人工智能研究所（AI2）的后训练负责人，写了业界最权威的 RLHF（基于人类反馈的强化学习）书籍。两个人都是真正在一线做研究、训练模型的人。
 
@@ -49,7 +49,7 @@ Nathan 的判断是：至少几年。中国公司很清楚，美国顶级科技�
 
 "他们对此非常现实，而且正在奏效。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/d27777a42c3de04412480b4e29ffdd13_MD5.jpg]]
+![d27777a42c3de04412480b4e29ffdd13_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/d27777a42c3de04412480b4e29ffdd13_MD5.webp)
 
 ## ChatGPT、Claude、Gemini、Grok：谁更强？
 
@@ -77,7 +77,7 @@ Sebastian 认为这是平台和模型的脱节——中国开源模型更多是�
 
 "简单说，美国模型目前更好，我们就用它们。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/15205f6feb59fc68adbeed79d8369cc3_MD5.jpg]]
+![15205f6feb59fc68adbeed79d8369cc3_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/15205f6feb59fc68adbeed79d8369cc3_MD5.webp)
 
 ## 最佳编程 AI
 
@@ -95,7 +95,7 @@ Sebastian 提了一个值得思考的问题：如果大语言模型随时可用�
 
 资深开发者用 AI 更多，可能是因为他们更会用、更会审查。但新人如果从不经历挣扎，怎么成为专家？"我是通过自己尝试来学习的。如果大语言模型一直在那儿，你还会愿意挣扎吗？"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/5177d3112523892883fd7530c21b20be_MD5.jpg]]
+![5177d3112523892883fd7530c21b20be_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/5177d3112523892883fd7530c21b20be_MD5.webp)
 
 ## 开源与闭源大模型
 
@@ -120,7 +120,7 @@ Sebastian 指出中国模型许可证的优势：几乎无限制。而 Llama、G
 
 Sebastian 补充：开源还解决了教育和人才问题。如果只有闭源模型，你只能加入公司后才能学习，但怎么识别和招聘人才呢？"开源是培养下一代研究者的唯一方式。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/5ac24087be316e0ec7d6f4bc6a1fb097_MD5.jpg]]
+![5ac24087be316e0ec7d6f4bc6a1fb097_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/5ac24087be316e0ec7d6f4bc6a1fb097_MD5.webp)
 
 ## Transformer 架构：从 2019 年到现在的演进
 
@@ -149,7 +149,7 @@ Nathan 补充了另一个变化维度：系统层面。FP8、FP4 训练（低精
 
 Sebastian 提到一些替代架构正在冒头：文本扩散模型、Mamba（状态空间模型）。但它们有各自的权衡取舍。如果追求最先进的效果，自回归 Transformer 仍然是首选。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/0f7efa57e2eeb18922e5d4f1186d54a1_MD5.jpg]]
+![0f7efa57e2eeb18922e5d4f1186d54a1_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/0f7efa57e2eeb18922e5d4f1186d54a1_MD5.webp)
 
 ## 规模定律：死了还是活着？
 
@@ -175,7 +175,7 @@ GPT-4.5 就是一个例子：预训练一个更大的模型，性价比不如用
 
 Nathan 预测 2026 年会出现 2000 美元/月的订阅服务——是现在 200 美元的 10 倍。新的 Blackwell 计算集群正在上线，实验室会有更多训练计算资源。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/7bafb0f6b657684d5a8bad73517cb2e9_MD5.jpg]]
+![7bafb0f6b657684d5a8bad73517cb2e9_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/7bafb0f6b657684d5a8bad73517cb2e9_MD5.webp)
 
 ## 训练流程详解：预训练、中训、后训练
 
@@ -193,7 +193,7 @@ Nathan 补充了数据规模的概念：小型模型的预训练数据集是 5-1
 
 关于合成数据，两人都强调：这不等于"AI 编造的数据"。它包括光学字符识别提取、格式转换、数据清洗——很多是技术处理而非凭空生成。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/e30f54b16beb1c446a9d314a287c9e5c_MD5.jpg]]
+![e30f54b16beb1c446a9d314a287c9e5c_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/e30f54b16beb1c446a9d314a287c9e5c_MD5.webp)
 
 ## 后训练前沿：RLVR 与 RLHF
 
@@ -225,7 +225,7 @@ Nathan：RLHF 有天然上限。偏好是主观的、可平均的，训练到一
 
 这将定义这个领域。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/0e71ab7a5853cbfe64fd678fc5376d8e_MD5.jpg]]
+![0e71ab7a5853cbfe64fd678fc5376d8e_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/0e71ab7a5853cbfe64fd678fc5376d8e_MD5.webp)
 
 ## 入行建议：如何进入 AI 研发
 
@@ -251,7 +251,7 @@ Nathan 的建议更偏向职业路径：
 
 "花哨的算法工作是最性感的想法，但大多数贡献是让数据更好，或让基础设施更好。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/9802f88da0b138dfcc2d83f910673c7f_MD5.jpg]]
+![9802f88da0b138dfcc2d83f910673c7f_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/9802f88da0b138dfcc2d83f910673c7f_MD5.webp)
 
 ## AI 工作文化：996 与幸福感
 
@@ -273,7 +273,7 @@ Nathan 提到帕特里克·麦基的书《苹果在中国》：苹果在中国�
 
 Sebastian 补充：很多时候不是被强迫的，是太热爱这件事了。他自己也有过过度工作导致的身体问题——背痛、颈椎问题。"不是因为有人逼我，是因为我想工作，因为这东西太激动人心了。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/b2c6a6f276d52169128925fb36be16d3_MD5.jpg]]
+![b2c6a6f276d52169128925fb36be16d3_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/b2c6a6f276d52169128925fb36be16d3_MD5.webp)
 
 ## 硅谷泡沫
 
@@ -289,7 +289,7 @@ Nathan 提到伯恩·霍巴特的泡沫分类：金融投机型（坏的）和�
 
 Lex 的建议：如果你要进入这个泡沫——它确实有价值——也要出来。读历史书，读文学，去世界其他地方看看。推特和 Substack 不是整个世界。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/641a81b5599eedd76e7d7a06574c9bc3_MD5.jpg]]
+![641a81b5599eedd76e7d7a06574c9bc3_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/641a81b5599eedd76e7d7a06574c9bc3_MD5.webp)
 
 ## 新研究方向：文本扩散模型
 
@@ -305,7 +305,7 @@ Nathan 提到一个实际用例：代码创业公司用文本扩散生成超长�
 
 Sebastian 的判断：文本扩散不会取代自回归 Transformer，但会成为"廉价快速选项"——也许是免费层级的选择。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/adbd986fad8f93f579b33e879499b93b_MD5.jpg]]
+![adbd986fad8f93f579b33e879499b93b_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/adbd986fad8f93f579b33e879499b93b_MD5.webp)
 
 ## 工具使用
 
@@ -325,7 +325,7 @@ Sebastian 提到一篇 2024 年底的论文《递归语言模型》：将长上�
 
 "你不是把所有东西塞进一个长上下文，而是分解成多个小调用。这样节省内存，准确率还更高。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/66e469878f778daec081b2de7497ecac_MD5.jpg]]
+![66e469878f778daec081b2de7497ecac_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/66e469878f778daec081b2de7497ecac_MD5.webp)
 
 ## 持续学习
 
@@ -345,7 +345,7 @@ Sebastian 补充了障碍：为每个用户更新权重太昂贵了。即使是 
 
 可能的突破口是设备端模型，比如苹果智能，成本由消费者的硬件承担。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/40457d4ac5d36a44b9aa6a3f53547e6e_MD5.jpg]]
+![40457d4ac5d36a44b9aa6a3f53547e6e_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/40457d4ac5d36a44b9aa6a3f53547e6e_MD5.webp)
 
 ## 长上下文
 
@@ -361,7 +361,7 @@ Claude 用户都知道"压缩"的痛苦，当对话太长时，Claude 会把整�
 
 Sebastian 提到 DeepSeek-V3 的稀疏注意力机制，用轻量级索引器选择"实际需要注意的词元"，而不是注意全部。这是在全注意力和压缩之间寻找平衡。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/0da6e2246c7aa7de8bee02ffe5e4d6ab_MD5.jpg]]
+![0da6e2246c7aa7de8bee02ffe5e4d6ab_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/0da6e2246c7aa7de8bee02ffe5e4d6ab_MD5.webp)
 
 ## 机器人
 
@@ -379,7 +379,7 @@ Lex 提了一个几乎没人讨论的问题：安全。
 
 "学习机器人的所有有趣复杂性，我们讨论的所有失败模式，在大语言模型领域这都是好玩的。但在机器人领域，在人们家里，在数百万分钟和数十亿次交互中，你几乎不允许任何失败。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/098c497d0c2c00d00ba54e9e32da8ce4_MD5.jpg]]
+![098c497d0c2c00d00ba54e9e32da8ce4_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/098c497d0c2c00d00ba54e9e32da8ce4_MD5.webp)
 
 ## AGI 时间线
 
@@ -397,7 +397,7 @@ Nathan 的核心论点是 AI 能力是"锯齿状的"，某些事情非常擅长�
 
 "到今年年底，被自动化的软件量将非常高。但像用多组 GPU 通信训练强化学习模型这样的事仍然很难，可能一两年后会容易很多。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/c8245cbff8c27bf232ba41e6894d5de7_MD5.jpg]]
+![c8245cbff8c27bf232ba41e6894d5de7_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/c8245cbff8c27bf232ba41e6894d5de7_MD5.webp)
 
 ## 程序员会被取代吗？
 
@@ -417,7 +417,7 @@ Lex 认为这是人类技能问题。很多程序员对 AI 工具持怀疑态度
 
 Nathan 补充：失败模式目前很蠢。"Claude，你试了 14 次我没装的命令行工具，然后我发给你要运行的命令。"从建模角度看，这是可修复的问题。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/51c698e9b7010d5b42662cfc5d21fd29_MD5.jpg]]
+![51c698e9b7010d5b42662cfc5d21fd29_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/51c698e9b7010d5b42662cfc5d21fd29_MD5.webp)
 
 ## AGI 梦想是否在死去？
 
@@ -433,7 +433,7 @@ Sebastian 同意但提了一个反问：那这真的是 AGI 吗？"我们正在�
 
 他认为真正的突破是有了"基础模型可以专业化"——这是新的。但如果 AGI 的实现方式是一堆专用系统的组合，那这个词的含义需要重新思考。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/17387a45289e7fd543e5d9883de6ee80_MD5.jpg]]
+![17387a45289e7fd543e5d9883de6ee80_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/17387a45289e7fd543e5d9883de6ee80_MD5.webp)
 
 ## AI 如何赚钱？
 
@@ -449,7 +449,7 @@ Nathan 说问题是竞争，只要有一家不放广告，用户就会流向那�
 
 他预测 10 年后的格局：靠广告收入可以补贴更好的研发、训练更好的模型。YouTube 就是这个逻辑，广告收入让它主导视频市场。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/eb4a1ce8087be49374b7c201b5d6a4b0_MD5.jpg]]
+![eb4a1ce8087be49374b7c201b5d6a4b0_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/eb4a1ce8087be49374b7c201b5d6a4b0_MD5.webp)
 
 ## 2026 年大收购
 
@@ -461,7 +461,7 @@ Nathan 预计 200 亿美元级别的收购会变得常见。Groq 被收购（传
 
 关于首次公开募股：只要融资容易，这些公司不会上市。公开市场会带来压力。但 MiniMax 和智谱 AI 已经在中国提交了上市申请。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/8579068bc52184f2e45bbed1ecb018ef_MD5.jpg]]
+![8579068bc52184f2e45bbed1ecb018ef_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/8579068bc52184f2e45bbed1ecb018ef_MD5.webp)
 
 ## 各大公司前景
 
@@ -489,7 +489,7 @@ Nathan 发起了 ATOM（美国真正开放模型），目标是让美国建立�
 
 但他强调：任何开源模型都是有价值的模型。他不是要"禁止中国模型"，而是要美国在开源领域有竞争力。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/d7fa8ccf2ba35afd7ebaeaf09acd9c33_MD5.jpg]]
+![d7fa8ccf2ba35afd7ebaeaf09acd9c33_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/d7fa8ccf2ba35afd7ebaeaf09acd9c33_MD5.webp)
 
 ## AI 曼哈顿计划
 
@@ -503,7 +503,7 @@ Nathan 提了一个有趣的反向思路：开源模型的"曼哈顿计划"成�
 
 "一亿美元左右就能训一个前沿开源模型。对这些公司来说这不算什么。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/35b34e09e42a94472a52c6ff62fe7030_MD5.jpg]]
+![35b34e09e42a94472a52c6ff62fe7030_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/35b34e09e42a94472a52c6ff62fe7030_MD5.webp)
 
 ## 英伟达与计算未来
 
@@ -515,7 +515,7 @@ Nathan 说只要黄仁勋还这么深度参与运营，英伟达就会持续创�
 
 关于太空数据中心的想法：问题不是能源（太阳能充足），是散热，太空没有空气散热，还会接收太阳辐射。但有大量空间可以放集群，工程上可能可以解决。
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/8da9e012f5e4bd0721fe5c139a38ecf6_MD5.jpg]]
+![8da9e012f5e4bd0721fe5c139a38ecf6_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/8da9e012f5e4bd0721fe5c139a38ecf6_MD5.webp)
 
 ## 人类文明的未来
 
@@ -551,7 +551,7 @@ Lex 的结尾：
 
 "如果是人类和机器的后奇点、后末日战争，我认为人类会赢。我们太聪明了。很难解释我们怎么会想出办法，但我们会的。而且我们可能会用本地大语言模型、开源大语言模型来帮助对抗机器。"
 
-![[栏目对话和访谈：Sebastian Raschka 和 Nathan Lambert 在 Lex Fridman 播客深度解读 AI 现状：中美竞争、模型对比、规模定律、AGI 时间线。/9f28c374834ebfebac9d72cb4dd58e35_MD5.jpg]]
+![9f28c374834ebfebac9d72cb4dd58e35_MD5](files/80_Inbox_Sources/Clippings/%E6%A0%8F%E7%9B%AE%E5%AF%B9%E8%AF%9D%E5%92%8C%E8%AE%BF%E8%B0%88%EF%BC%9ASebastian%20Raschka%20%E5%92%8C%20Nathan%20Lambert%20%E5%9C%A8%20Lex%20Fridman%20%E6%92%AD%E5%AE%A2%E6%B7%B1%E5%BA%A6%E8%A7%A3%E8%AF%BB%20AI%20%E7%8E%B0%E7%8A%B6%EF%BC%9A%E4%B8%AD%E7%BE%8E%E7%AB%9E%E4%BA%89%E3%80%81%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94%E3%80%81%E8%A7%84%E6%A8%A1%E5%AE%9A%E5%BE%8B%E3%80%81AGI%20%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%82/9f28c374834ebfebac9d72cb4dd58e35_MD5.webp)
 
 ---
 

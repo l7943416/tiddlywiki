@@ -14,7 +14,7 @@ vault-zone: 80_Inbox_Sources
 
 本课核心知识点整理：
 
-![5.17 内置工具学霸笔记](../images/5-advanced/tools-notes.mini.jpeg)
+![5.17 内置工具学霸笔记](files/80_Inbox_Sources/learnopencode_markdown/images/5-advanced/tools-notes.mini.webp)
 
 工具允许 LLM 在你的代码库中执行操作。OpenCode 内置了一组工具，你也可以通过 [自定义工具](/5-advanced/13-custom-tools.html) 或 [MCP 服务器](/5-advanced/07a-mcp-basics.html) 扩展。
 

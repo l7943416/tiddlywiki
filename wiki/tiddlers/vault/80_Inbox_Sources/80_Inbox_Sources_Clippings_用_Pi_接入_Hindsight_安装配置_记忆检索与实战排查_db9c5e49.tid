@@ -82,13 +82,13 @@ hindsight configure
 hindsight health
 hindsight bank list
 ```
-![[用 Pi 接入 Hindsight：安装配置、记忆检索与实战排查/2733bdc9a972261eedc8c40562e7434f_MD5.jpg]]
+![2733bdc9a972261eedc8c40562e7434f_MD5](files/80_Inbox_Sources/Clippings/%E7%94%A8%20Pi%20%E6%8E%A5%E5%85%A5%20Hindsight%EF%BC%9A%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E3%80%81%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2%E4%B8%8E%E5%AE%9E%E6%88%98%E6%8E%92%E6%9F%A5/2733bdc9a972261eedc8c40562e7434f_MD5.webp)
 
 截图取自本机 `http://localhost:9999/dashboard`，其中 bank 名称和活动信息已模糊处理。
 
 ### 侧边栏八个菜单，写代码时分别看什么
 
-![[用 Pi 接入 Hindsight：安装配置、记忆检索与实战排查/f54d079d02dd03754166d23d81bcac20_MD5.jpg]]
+![f54d079d02dd03754166d23d81bcac20_MD5](files/80_Inbox_Sources/Clippings/%E7%94%A8%20Pi%20%E6%8E%A5%E5%85%A5%20Hindsight%EF%BC%9A%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E3%80%81%E8%AE%B0%E5%BF%86%E6%A3%80%E7%B4%A2%E4%B8%8E%E5%AE%9E%E6%88%98%E6%8E%92%E6%9F%A5/f54d079d02dd03754166d23d81bcac20_MD5.webp)
 
 示例 URL 中的 `coding-agent%3A%3Aclaude-session-viewer` 解码后是 bank ID `coding-agent::claude-session-viewer`。确认顶部选中的 bank 后，下面八个菜单都用于查看或管理它。切换菜单时，URL 的 `view` 参数也会变化，可用来直接打开对应页面。
 

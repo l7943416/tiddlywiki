@@ -13,7 +13,7 @@ type: text/markdown
 vault-path: 80_Inbox_Sources/Clippings/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具.md
 vault-zone: 80_Inbox_Sources
 
-![[Clippings/_resources/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具/5f49778cb544c80c202f1d51637e27bb_MD5.jpg]]
+![5f49778cb544c80c202f1d51637e27bb_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%EF%BC%9A%E7%84%A1%E8%B3%87%E5%B7%A5%E8%83%8C%E6%99%AF%E7%9A%84%E9%AB%98%E8%81%B7%E8%80%81%E5%B8%AB%E5%A6%82%E4%BD%95%E7%94%A8%20ChatGPT%20%E6%89%93%E9%80%A0%20%E3%80%8C%E5%B0%8F%E8%AB%96%E6%96%87%E6%A0%BC%E5%BC%8F%E8%87%AA%E6%AA%A2%E3%80%8D%E8%BC%94%E5%8A%A9%E6%95%99%E5%AD%B8%E5%B7%A5%E5%85%B7/5f49778cb544c80c202f1d51637e27bb_MD5.webp)
 
 (本文為讀者投稿， 作者為阿澤老師，本名林鈺澤。阿澤老師任教於 屏東縣國立佳冬高農農場經營科，今年暑假與 ChatGPT 合作開發了一套「 [高中職小論文格式自檢系統](https://r91628120.github.io/thesis-checker) 」，協助學生在繳交前自動檢查格式規範。目前系統仍在優化階段，但已可實際使用。 《T客邦》歡迎各路好手針對擅長主題投稿或是針對數位議題發表自身意見， [詳情以及方式請見徵稿頁面](https://www.techbang.com/posts/58412-t-state-long-term-plan) 。）
 
@@ -54,7 +54,7 @@ vault-zone: 80_Inbox_Sources
 
 答案是： **真的可以，而且我也做出來了。**
 
-**![[Clippings/_resources/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具/1f155dec9de1d9b63f5673295479ada1_MD5.jpg]]**
+**![1f155dec9de1d9b63f5673295479ada1_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%EF%BC%9A%E7%84%A1%E8%B3%87%E5%B7%A5%E8%83%8C%E6%99%AF%E7%9A%84%E9%AB%98%E8%81%B7%E8%80%81%E5%B8%AB%E5%A6%82%E4%BD%95%E7%94%A8%20ChatGPT%20%E6%89%93%E9%80%A0%20%E3%80%8C%E5%B0%8F%E8%AB%96%E6%96%87%E6%A0%BC%E5%BC%8F%E8%87%AA%E6%AA%A2%E3%80%8D%E8%BC%94%E5%8A%A9%E6%95%99%E5%AD%B8%E5%B7%A5%E5%85%B7/1f155dec9de1d9b63f5673295479ada1_MD5.webp)**
 
 ## 一個沒排到研習的暑假，反而變成開發起點
 
@@ -104,9 +104,9 @@ vault-zone: 80_Inbox_Sources
 
 我就想，那我就乾脆當那個「把 AI 引進教學流程」的人。
 
-![[Clippings/_resources/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具/29aebb4c8db99a32b623b3a08160f8b4_MD5.jpg]]
+![29aebb4c8db99a32b623b3a08160f8b4_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%EF%BC%9A%E7%84%A1%E8%B3%87%E5%B7%A5%E8%83%8C%E6%99%AF%E7%9A%84%E9%AB%98%E8%81%B7%E8%80%81%E5%B8%AB%E5%A6%82%E4%BD%95%E7%94%A8%20ChatGPT%20%E6%89%93%E9%80%A0%20%E3%80%8C%E5%B0%8F%E8%AB%96%E6%96%87%E6%A0%BC%E5%BC%8F%E8%87%AA%E6%AA%A2%E3%80%8D%E8%BC%94%E5%8A%A9%E6%95%99%E5%AD%B8%E5%B7%A5%E5%85%B7/29aebb4c8db99a32b623b3a08160f8b4_MD5.webp)
 
-![[Clippings/_resources/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具/675cd7788bc4805d969ef055f5604d82_MD5.jpg]]
+![675cd7788bc4805d969ef055f5604d82_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%EF%BC%9A%E7%84%A1%E8%B3%87%E5%B7%A5%E8%83%8C%E6%99%AF%E7%9A%84%E9%AB%98%E8%81%B7%E8%80%81%E5%B8%AB%E5%A6%82%E4%BD%95%E7%94%A8%20ChatGPT%20%E6%89%93%E9%80%A0%20%E3%80%8C%E5%B0%8F%E8%AB%96%E6%96%87%E6%A0%BC%E5%BC%8F%E8%87%AA%E6%AA%A2%E3%80%8D%E8%BC%94%E5%8A%A9%E6%95%99%E5%AD%B8%E5%B7%A5%E5%85%B7/675cd7788bc4805d969ef055f5604d82_MD5.webp)
 
 ## 我怎麼從不會寫程式，到做出「能公開給大家用」的版本？
 
@@ -150,7 +150,7 @@ vault-zone: 80_Inbox_Sources
 - 老師可以一次檢多份
 - 系統變成一個能展示的教學作品，而不是電腦裡的檔案
 
-![[Clippings/_resources/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具/5dcb08c7129cc45f272c52ac1e93ad0f_MD5.jpg]]
+![5dcb08c7129cc45f272c52ac1e93ad0f_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%EF%BC%9A%E7%84%A1%E8%B3%87%E5%B7%A5%E8%83%8C%E6%99%AF%E7%9A%84%E9%AB%98%E8%81%B7%E8%80%81%E5%B8%AB%E5%A6%82%E4%BD%95%E7%94%A8%20ChatGPT%20%E6%89%93%E9%80%A0%20%E3%80%8C%E5%B0%8F%E8%AB%96%E6%96%87%E6%A0%BC%E5%BC%8F%E8%87%AA%E6%AA%A2%E3%80%8D%E8%BC%94%E5%8A%A9%E6%95%99%E5%AD%B8%E5%B7%A5%E5%85%B7/5dcb08c7129cc45f272c52ac1e93ad0f_MD5.webp)
 
 ## 系統怎麼回報？（給非技術背景老師看的）
 
@@ -170,7 +170,7 @@ vault-zone: 80_Inbox_Sources
 
 這不只是網頁，而是 **結合教學現場、隱私宣導、學生自學流程** 的 AI 工具。
 
-![[Clippings/_resources/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具/be8b8699897534ca57b716ee7d3b65e8_MD5.jpg]]
+![be8b8699897534ca57b716ee7d3b65e8_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%EF%BC%9A%E7%84%A1%E8%B3%87%E5%B7%A5%E8%83%8C%E6%99%AF%E7%9A%84%E9%AB%98%E8%81%B7%E8%80%81%E5%B8%AB%E5%A6%82%E4%BD%95%E7%94%A8%20ChatGPT%20%E6%89%93%E9%80%A0%20%E3%80%8C%E5%B0%8F%E8%AB%96%E6%96%87%E6%A0%BC%E5%BC%8F%E8%87%AA%E6%AA%A2%E3%80%8D%E8%BC%94%E5%8A%A9%E6%95%99%E5%AD%B8%E5%B7%A5%E5%85%B7/be8b8699897534ca57b716ee7d3b65e8_MD5.webp)
 
 ## 結語：我證明了一件事，「不會寫程式」真的不是理由
 
@@ -184,4 +184,4 @@ vault-zone: 80_Inbox_Sources
 
 我不是資工老師，但我做到了。你，也一定可以。
 
-[送【10個ChatGPT的好工具】電子書 ![[Clippings/_resources/從零開始：無資工背景的高職老師如何用 ChatGPT 打造 「小論文格式自檢」輔助教學工具/ac76027c83a32151c50a51c62b8bba33_MD5.png]]](https://lin.ee/7m0Thwg)
+[送【10個ChatGPT的好工具】電子書 ![ac76027c83a32151c50a51c62b8bba33_MD5](files/80_Inbox_Sources/Clippings/_resources/%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%EF%BC%9A%E7%84%A1%E8%B3%87%E5%B7%A5%E8%83%8C%E6%99%AF%E7%9A%84%E9%AB%98%E8%81%B7%E8%80%81%E5%B8%AB%E5%A6%82%E4%BD%95%E7%94%A8%20ChatGPT%20%E6%89%93%E9%80%A0%20%E3%80%8C%E5%B0%8F%E8%AB%96%E6%96%87%E6%A0%BC%E5%BC%8F%E8%87%AA%E6%AA%A2%E3%80%8D%E8%BC%94%E5%8A%A9%E6%95%99%E5%AD%B8%E5%B7%A5%E5%85%B7/ac76027c83a32151c50a51c62b8bba33_MD5.webp)](https://lin.ee/7m0Thwg)

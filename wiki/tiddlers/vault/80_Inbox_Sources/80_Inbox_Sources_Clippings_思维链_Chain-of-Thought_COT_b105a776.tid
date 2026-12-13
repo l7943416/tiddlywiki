@@ -29,7 +29,7 @@ vault-zone: 80_Inbox_Sources
 
 人是如何解决问题的？在这里我给定一个标准流程以供参考引出后续
 
-![[Clippings/_resources/思维链（Chain-of-Thought, COT)/ad15dd22e7c7651ae79638923ce7a8a3_MD5.webp]]
+![ad15dd22e7c7651ae79638923ce7a8a3_MD5](files/80_Inbox_Sources/Clippings/_resources/%E6%80%9D%E7%BB%B4%E9%93%BE%EF%BC%88Chain-of-Thought%2C%20COT%29/ad15dd22e7c7651ae79638923ce7a8a3_MD5.webp)
 
 是什么：  
 对prompt进行改造的技术。  
@@ -46,7 +46,7 @@ CoT的实现很简单，就改下prompt就行了。
 1） 少样本思维链 few-Shot-Cot：在prompt中提供带有逻辑推理过程的样本示例（即，样本示例多了中间的推理步骤）  
 示例：
 
-![[Clippings/_resources/思维链（Chain-of-Thought, COT)/9410a34ae98a213b23ff4835454c60b6_MD5.webp]]
+![9410a34ae98a213b23ff4835454c60b6_MD5](files/80_Inbox_Sources/Clippings/_resources/%E6%80%9D%E7%BB%B4%E9%93%BE%EF%BC%88Chain-of-Thought%2C%20COT%29/9410a34ae98a213b23ff4835454c60b6_MD5.webp)
 
 2） 零样本思维链 Zero-shot CoT：在prompt末尾增加特定语句，例如“Let'sthink step by step”（让我们一步一步思考）。  
 示例：  
@@ -65,7 +65,7 @@ prompt with CoT （输入）LLM（输出）
 rationale + answer （构造） prompt （输入）  
 LLM（输出） answer
 
-![[Clippings/_resources/思维链（Chain-of-Thought, COT)/220046adfd32fb6d5a31ab2e08e59b17_MD5.webp]]
+![220046adfd32fb6d5a31ab2e08e59b17_MD5](files/80_Inbox_Sources/Clippings/_resources/%E6%80%9D%E7%BB%B4%E9%93%BE%EF%BC%88Chain-of-Thought%2C%20COT%29/220046adfd32fb6d5a31ab2e08e59b17_MD5.webp)
 
 扩展：  
 1） Self-consistency：对同一问题独立多次使用思维链，然后选择最一致的答案作为最终答案。  
