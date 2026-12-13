@@ -1,0 +1,27 @@
+caption: Linux 桌面与游戏生态突破：Epic 推出 EAC Linux v2 让《堡垒之夜》通过 Proton 登陆 Linux，微软在 Xbox 试验性采用 Mesa ACO
+created: 20261203133000000
+modified: 20261203133000000
+note-title: Linux 桌面与游戏生态突破：Epic 推出 EAC Linux v2 让《堡垒之夜》通过 Proton 登陆 Linux，微软在 Xbox 试验性采用 Mesa ACO
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-03-04
+tr-char-count: 1523
+tr-daily-ref: TrendRadar/日报/2026-12-03
+tr-date: 2026-12-03
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-03 日报全文|TrendRadar/日报/2026-12-03]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-03]]
+
+# Linux 桌面与游戏生态突破：Epic 推出 `EAC Linux v2` 让《堡垒之夜》通过 `Proton` 登陆 Linux，微软在 Xbox 试验性采用 Mesa `ACO`
+
+- **归档日期**：`2026-12-03` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-03]]
+
+- **一手已核实事实**：
+  1. **《堡垒之夜》正式登陆 Linux（Beta）**：据 [Epic Online Services 官方公告](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta)（12 月 2 日发布）及 [Solidot](https://www.solidot.org/story?sid=86064) 报道，依托 **Easy Anti-Cheat (EAC) for Linux v2**，《堡垒之夜（Fortnite）》Windows 版本即日起通过 `Proton` 兼容层支持在 Linux 上运行（需通过 Epic Games Launcher 启动）。技术实现上，EAC Linux v2 **不安装也不加载任何 Linux 内核模块**，而是完全基于主流 Linux 内核内建安全特性、Epic 自研 **eBPF** 逻辑以及仅在游戏运行时启动的系统服务，并要求系统开启识别签名密钥的 **Secure Boot**。目前已验证支持的发行版包括 **Ubuntu**、Fedora、Bazzite、CachyOS 与 Omarchy；但 **Steam Deck 与 Steam Machine 暂不支持**，因当前缺乏相应的 BIOS Secure Boot 支持与 SteamOS 签名，Epic 原话称“球现在在 Valve 那边了”。
+  2. **微软 Xbox 试验性引入 Mesa `ACO` 编译器**：据 [Phoronix](https://www.phoronix.com/news/Mesa-ACO-Xbox) 引述微软 [Game Dev Blog](https://developer.microsoft.com/en-us/games/articles/2026/12/aco-shader-compiler-for-xbox-series-x-s/) 报道，微软已从 2026 年 10 月版 Xbox GDK 起，将最初由 Valve 工程师为 Linux `RADV` Vulkan 驱动开发的 Mesa **ACO** 着色器编译器作为 Xbox Series X|S 的实验性选项。微软内部测试显示，采用 ACO 后编译速度与运行性能**平均提升约 8%，峰值提升约 20%**。
+- **影响及趋势研判**：
+  - **内核安全范式对齐与图形栈反向反哺**：这两条新闻构成了罕见的“双向技术破壁”：一方面，内核级反作弊长期是阻挡头部竞技网游登陆 Linux 的最大障碍，Epic 用 `主线内核安全特性 + eBPF + Secure Boot` 替代侵入式内核驱动（`.ko`），为反作弊与 Linux 桌面安全模型确立了可接受的妥协方案（值得关注的是 Ubuntu 已被列为首批官方验证发行版，但对需要启用 Secure Boot 的双系统或自定义内核用户会带来签名配置要求）；另一方面，Valve 投入多年资助 Mesa/RADV/ACO 开源图形栈的工程红利，如今性能反超微软原有闭源/LLVM 编译管线并被 Xbox 官方采纳，将进一步巩固 AMD RDNA 架构在 Linux 开源驱动栈上的优化优先级。
+  - **后续观察节点**：Valve 是否为 SteamOS / Steam Deck 补齐 Secure Boot 签名支持以解锁 EAC Linux v2；EAC v2 何时向第三方游戏开发者全面开放。

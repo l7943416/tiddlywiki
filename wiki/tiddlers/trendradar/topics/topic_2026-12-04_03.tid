@@ -1,0 +1,35 @@
+caption: 黄仁勋美国参院 3 小时听证会：安全许可未申报争议、Megaspeed 芯片流向与特朗普态度反转风险
+created: 20261204133000000
+modified: 20261204133000000
+note-title: 黄仁勋美国参院 3 小时听证会：安全许可未申报争议、Megaspeed 芯片流向与特朗普态度反转风险
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-12
+title: TrendRadar/深度议题/2026-12-04-03
+tr-char-count: 2383
+tr-daily-ref: TrendRadar/日报/2026-12-04
+tr-date: 2026-12-04
+tr-domain: 芯片管制与宏观财经
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 5
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-04 日报全文|TrendRadar/日报/2026-12-04]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-04]]
+
+# 黄仁勋美国参院 3 小时听证会：安全许可未申报争议、Megaspeed 芯片流向与特朗普态度反转风险
+
+- **归档日期**：`2026-12-04` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-12-04]]
+
+- **一手已核实事实**：
+  - **听证会背景与核心质询**：当地时间 12 月 3 日，NVIDIA CEO 黄仁勋出席美国参议院银行委员会长达 3 小时的公开听证会（据 [數位時代](https://www.bnext.com.tw/article/93353/jensen-huang-senate-hearing-security-clearance) 综合《纽约时报》与《华尔街日报》报道，亦为头条、百度、微博、凤凰网、BBC、The Register 等全网共振焦点）。黄仁勋此前于 11 月 8 日因承认与前 Megaspeed 高管黄乐（Alice Huang）及直属下属存在婚外情而短暂辞职，随后在特朗普两度致电与副总统范斯背书下于不到两周内复职。
+  - **关键证词与交锋**：
+    - **安全许可申报疑点**：黄仁勋首度公开承认曾持有美国联邦安全许可（security clearance），且 2024 年下半年至 2026 年初与黄乐交往期间未向政府申报“与外国人的密切持续接触”，辩称“律师告知不必申报”；但民主党参议员 Ruben Gallego 追问下，黄承认是在今年 10 月《纽约时报》曝光国安疑虑后“最近”才向律师咨询，且其部分旧手机与电脑在交往期间曾处于无人看管状态（现已更换并交由 NVIDIA 保管）。
+    - **Megaspeed 芯片走私调查**：据参议员披露，美国商务部自 2024 年起调查新加坡关联公司 Megaspeed 是否违反出口管制，该公司曾向 NVIDIA 采购逾 **46 亿美元**芯片；2025 年 6 月 NVIDIA 因对方拒绝货箱检查将其列入禁售名单，同月黄乐在新加坡因芯片走私调查遭警方拘留。听证会上黄仁勋承认“相信有搭载 NVIDIA 芯片的电脑遭到走私”，但仍称不认为 Megaspeed 将芯片转运至中国；对参议员 Elizabeth Warren 引述其 10 月《彭博》专访中“每一颗芯片我都数过”的言论及出口许可申请文件措辞，黄多次以“不记得”“需与团队确认”回应。
+    - **后续追责程序**：民主党参议员 Raphael Warnock 要求其永久辞职，共和党参议员 Pete Ricketts 提议传唤 NVIDIA 全體董事；委员会投票授权若商务部长卢特尼克（Howard Lutnick）未如期于 **12 月 17 日**出席作证，主席可发出传票；参议员书面质询截止时间为 **12 月 10 日中午**（黄须在 30 日内书面回复）。听证会期间特朗普发帖力挺黄仁勋专注经营公司，但 [法广（RFI）](https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261204-%E4%BF%9D%E4%B8%8D%E4%BF%9D%E9%BB%84%E4%BB%81%E5%8B%8B-%E7%89%B9%E6%9C%97%E6%99%AE%E8%AF%B4%E4%BB%96%E9%9D%9E%E5%B8%B8%E5%AE%B9%E6%98%93%E6%94%B9%E5%8F%98%E4%B8%BB%E6%84%8F) 指出特朗普同时表示“自己非常容易改变主意”。
+- **核心拆解与影响研判**：
+  - **从技术商业博弈转向公司治理与东南亚转口审查**：参议院银行委员会两党议员（包含共和党籍 John Kennedy、Pete Ricketts 与 Katie Britt）罕见一致质疑黄仁勋在合规流程与董事会治理上的诚实度，焦点直指东南亚节点（新加坡 Megaspeed 46 亿美元订单）的终端流向核查漏洞。
+  - **算力地缘格局的外溢压力**：听证会重创的不仅是个人声誉，更将倒逼美国商务部（BIS）收紧对东南亚数据中心与经销商的逐箱物理审计与远程算力/许可核查；而同日头版亦出现“DeepSeek 联手华为昇腾”与“美国会拟就永久禁止中国联网汽车法案投票”等消息，显示算力与供应链脱钩正在从芯片本身向东南亚中转节点、车端芯片与云端租赁全面延伸。
+- **与个人关注域关联及后续观察**：
+  - 直接触及东南亚算力供应链与消费级/数据中心 GPU 出口管制预期；重点盯防 **12 月 10 日**书面质询提交及 **12 月 17 日**美商务部长作证是否触发更严苛的东南亚 GPU 核查新规或 NVIDIA 董事会人事震荡。
+- **原文链接**：[數位時代：黄仁勋国会 3 小时听证 5 大交锋实录](https://www.bnext.com.tw/article/93353/jensen-huang-senate-hearing-security-clearance) · [The Register：Senate Roasting](https://www.theregister.com/legal/2026/12/04/jensen-huang-did-not-wear-a-leather-jacket-for-his-senate-roasting/5314486) · [RFI：特朗普称很容易改变主意](https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261204-%E4%BF%9D%E4%B8%8D%E4%BF%9D%E9%BB%84%E4%BB%81%E5%8B%8B-%E7%89%B9%E6%9C%97%E6%99%AE%E8%AF%B4%E4%BB%96%E9%9D%9E%E5%B8%B8%E5%AE%B9%E6%98%93%E6%94%B9%E5%8F%98%E4%B8%BB%E6%84%8F)
+
+---

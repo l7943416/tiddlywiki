@@ -1,0 +1,196 @@
+caption: 2026-12-05 Antigravity 解读
+created: 20261205133000000
+modified: 20261205133000000
+note-title: 2026-12-05 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经
+title: TrendRadar/日报/2026-12-05
+tr-char-count: 24055
+tr-date: 2026-12-05
+tr-events-count: 5
+tr-highlights: 英伟达推迟 Q3 FY27 季报并披露财务内控“重大缺陷”，东南亚算力供应链；公钥信任根切换与传闻踩踏：ECDSA P-256 淘汰明确，叠加 P=BQP；美国 11 月非农意外负增长与台积电亚利桑那再扩产 1,000 亿美元 等 5 项
+tr-hotlist-count: 268
+tr-hotlist-ref: TrendRadar/热榜/2026-12-05
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 95
+tr-word-k: 24.1 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-04）|TrendRadar/日报/2026-12-04]] · [[下一期（2026-12-06）|TrendRadar/日报/2026-12-06]] · [[当日全平台热榜（268 条）|TrendRadar/热榜/2026-12-05]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[芯片管制与宏观财经]` [[英伟达推迟 Q3 FY27 季报并披露财务内控“重大缺陷”，东南亚算力供应链合规审查升温|TrendRadar/深度议题/2026-12-05-01]]
+- `[AI 工程与大模型]` [[公钥信任根切换与传闻踩踏：ECDSA P-256 淘汰明确，叠加 P=BQP 谣言引爆加密市场闪崩|TrendRadar/深度议题/2026-12-05-02]]
+- `[芯片管制与宏观财经]` [[美国 11 月非农意外负增长与台积电亚利桑那再扩产 1,000 亿美元|TrendRadar/深度议题/2026-12-05-03]]
+- `[AI 工程与大模型]` [[前沿 AI 治理与路线分化：Anthropic 公布 Loss 曲线反驳限速、OpenAI 拓扑论文存疑且转向“拼营收”、Antigravity 支持港澳并收紧 Ultra 配额|TrendRadar/深度议题/2026-12-05-04]]
+- `[Linux 与开源系统]` [[国产算力软硬件栈密集落地与 Linux 游戏安全门槛分化|TrendRadar/深度议题/2026-12-05-05]]
+
+---
+以下为 **2026-12-05**（`Asia/Kuala_Lumpur`）TrendRadar 每日热点采集、核验与深度解读报告。
+
+---
+
+## 一、数据覆盖与抓取状态
+
+- **时间基准与执行偏差说明**：核对时段为本地时间 `2026-12-05 21:30–21:41 +08:00`。经检查 `trendradar.service` 日志，原定 `20:30` 批次并未在该时刻运行，当日抓取实际于 `2026-12-05 21:29:03 +08` 启动并于 `2026-12-05 21:35:05 +08` 完成。会话初段（`21:30:47`）调用 `get_rss_feeds_status` 时受 RSS 正在写入及 15 分钟状态缓存影响曾显示最新为 `2026-12-04`；待 `21:35:05` 落盘后重查，当日新闻与 RSS 库均已完整入库（`trendradar` 系统状态显示健康，总存储 `97.88 MB`，未配置远程云存储）。
+- **当日热榜（News DB）**：`2026-12-05.db`（`TrendRadar/output/news/2026-12-05.db`） 共 `268` 条，覆盖 `12` 个平台（快照时间 `2026-12-05 21:29:41`），其中 `github-trending-today` 共 `14` 条，其余中文热榜涵盖百度热搜（`30`）、bilibili 热搜（`30`）、抖音（`30`）、贴吧（`29`）、今日头条（`30`）、微博（`30`）、澎湃新闻（`20`）、知乎（`20`）、财联社热门（`13`）、凤凰网（`12`）、华尔街见闻（`10`）。热点关键词统计显示高频词集中于 `AI`、`BLG`、`OpenAI`、`GTA6`、`比特币跌破`/`万美元`、`mcp`、`ELK`。
+- **当日 RSS（RSS DB）**：`2026-12-05.db`（`TrendRadar/output/rss/2026-12-05.db`） 于 `2026-12-05 21:35:05` 完成抓取，共 `1,665` 条，**`79` 个订阅源成功，`9` 个订阅源失败**，其中包括 `github-trending-daily`（`16` 条，含项目简介与趋势摘要）。
+- **抓取缺口清单（9 个失败 RSS 源）**：`触乐`（`IncompleteRead`）、`Planet Ubuntu`（`HTTP 404`）、`LINUX DO - 使用人工智能标记的话题`（`HTTP 403`）、`Ubuntu: Linux for Human Beings`（`HTTP 404`）、`Linux中国 - 我们的Linux中文社区`（`linux.cn` DNS 解析失败）、`港都狼窩 WolfLSI's Den`（`HTTP 403`）、`虎嗅网`（15 秒超时）、`超能网`（`HTTP 444`）、`電腦領域 HKEPC Hardware`（`HTTP 403`）。
+- **筛选口径**：严格依据个人兴趣配置文件 [[ai_interests.txt|TrendRadar/兴趣基线配置]] 的 6 个优先级域进行去重归类，剔除标题党、软文导购、明星八卦、社会奇闻，以及纯收集/合集类 GitHub 仓库。
+
+---
+
+## 二、重点事件深度解读
+
+### 1. 英伟达推迟 Q3 FY27 季报并披露财务内控“重大缺陷”，东南亚算力供应链合规审查升温
+- **涉及跨平台共振**：华尔街见闻 `#1` / `#5`、财联社 `#4` / `#6` / `#8`、凤凰网 `#1` / `#2`、TechCrunch、RFI（CBS 调查报道）
+- **【一手已核实事实】**：
+  - 美东时间 12 月 4 日晚，Nvidia 未能在常规截止日前提交截至 2026 年 10 月 25 日的 Q3 FY27 Form 10-Q，并向美国证券交易委员会提交 Form 12b-25 延迟提交声明，将截止日延后至 **2026 年 12 月 9 日**（与美联储 FOMC 会议同日）。
+  - Nvidia 在文件中承认其财务报告内部控制（`ICFR`）及信息披露控制存在**重大缺陷（material weaknesses）**：高管层未能树立恰当的合规基调（`tone at the top`），未按规定披露或上报利益冲突，且涉及前高管的 Speak Up 热线举报未被有效升级处理。
+  - 独立董事调查涉及三大事项：（1）CEO 黄仁勋（Jensen Huang）与新加坡客户 `Megaspeed International Pte. Ltd.` 前高管的私人关系（该公司涉嫌向中国走私受控芯片；黄仁勋此前于 11 月短暂辞职 11 天并于 11 月 23 日复职，12 月 1 日与 3 日出席国会听证会，众议院情报委员会已要求于 **12 月 9 日**举行闭门简报）；（2）前全球销售负责人 `Ajay K. Puri` 与 `Super Micro` 前销售高管的婚姻/关联关系；（3）公司正重新评估在**台湾地区**的受控产品出货是否违反美国出口管制条例，并撤销此前 2026 财年多份 10-K/10-Q 中关于内控有效的结论（连带影响 `PwC` 对其内控的审计意见；公司暂未重述历史财务数据，但提示存在误报风险）。
+  - 受此影响，NVDA 周五收跌 **7.8%**（几乎抹去 11 月 23 日黄仁勋复职以来的涨幅），费城半导体指数（SOX）下跌 **6.3%**，Cerebras 股价盘中一度下跌 **17%**。此外，CBS 于 12 月 4 日发布的调查报道点名总部位于香港、在新加坡/菲律宾/泰国/印尼运营的分销商**伟仕佳杰（`VSTECS`）**，指其具备国有背景股权并与华为保持长期合作，而其菲律宾子公司今年曾公开宣传 Nvidia `Blackwell` 芯片（CBS 明确说明尚未掌握其违反美国出口管制的直接证据）。
+- **【影响及趋势研判】**：
+  - 短期内，事件性质已从“个人高管声誉争议”升级为**审计内控合规风险与台湾/东南亚跨境出货审计**；12 月 9 日能否按期提交无重大财务重述的 10-Q 将决定市场对 AI 算力资本开支板块的风险定价。
+  - 对亚太及马来西亚本地 AI 基础设施建设而言，新加坡—马来西亚—菲律宾一线的 GPU 渠道分销（包含 `Blackwell` 机柜落地与云算力采购）预计将面临更严格的 KYC、最终用户核查与合规留痕要求，间接扩大华为 `Ascend` 等国产算力栈在国内推理与训练生态中的实际替代空间。
+- **原文链接**：[TechCrunch（SEC Form 12b-25 与调查详情）](https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/) · [华尔街见闻（10-Q 延迟与市场反应）](https://wallstreetcn.com/articles/3787396) · [RFI（CBS 针对 VSTECS 的东南亚渠道调查）](https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261204-cbs%E8%B0%83%E6%9F%A5-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E4%B8%9C%E5%8D%97%E4%BA%9A%E6%A0%B8%E5%BF%83%E4%BC%99%E4%BC%B4%E4%B8%8E%E4%B8%AD%E5%9B%BD%E5%AE%98%E6%96%B9%E5%8F%8A%E5%86%9B%E6%96%B9%E6%9C%89%E5%85%B3%E8%81%94) · [凤凰网（特朗普表态）](https://news.ifeng.com/c/8ybOXOg39Tg)
+
+### 2. 公钥信任根切换与传闻踩踏：`ECDSA P-256` 淘汰明确，叠加 `P=BQP` 谣言引爆加密市场闪崩
+- **涉及跨平台共振**：华尔街见闻 `#3` / `#5` / `#8`、财联社 `#9` / `#11`、The Register、Phoronix
+- **【一手已核实事实】**：
+  - 12 月 2 日 NSA 发布加密预警，随后英国 NCSC 首席技术官确认“至少一种广泛部署的非对称密码体制遭遇经典密码分析层面的未公开突破”。12 月 3–4 日，**Google（`Chrome`）** 与 **Mozilla（`Firefox`）** 先后宣布加速淘汰 `ECDSA P-256`：`Chrome` 将自 **2027 年 3 月 15 日**起对依赖 `ECDSA P-256` 根/中间证书的站点展示全屏拦截警告，并建议迁移至 `CNSA 1.0`（`ECDSA P-384` 或 `RSA-3072+`）以及混合后量子密钥交换 `X25519MLKEM768`；Mozilla 同步公布弃用与 `PQC` 迁移计划。
+  - Linux 网络层方面，`WireGuard` 作者 `Jason Donenfeld` 也在邮件列表确认已启动 **`WireGuard v2`** 协议研发，以替换长期依赖椭圆曲线原语的加密套件并应对 AI 辅助密码分析进展；他同时提醒现阶段用户可启用离线安全分发的 **256-bit pre-shared key（预共享密钥）** 增强前向防御。
+  - 在上述监管与浏览器厂商动作叠加的敏感窗口期，前对冲基金经理 `Martin Shkreli` 于 12 月 4 日在 Godel Terminal 发文声称 OpenAI 内部已证明 `P=BQP` 且“以近乎实用的代价攻破了 `P-256`”。该说法内部存在自相矛盾（其自身又称之为复杂度远超 `10^15` 操作的“galactic”级攻击），随即遭 OpenAI 研究员（`Dan Roberts`、`Will Depue`、`Roon`）公开否认，`Shkreli` 随后亦收回消息来源并称仅作为市场参考。尽管传闻迅速证伪，加密市场仍因恐慌叠加高杠杆发生剧烈踩踏：**Bitcoin 盘中最多暴跌 22%，一度下探 41,985 美元**（创 2024 年 1 月以来新低），24 小时全网爆仓超 **30 亿美元**，加密货币总市值跌破 **2 万亿美元**。
+- **【影响及趋势研判】**：
+  - `P=BQP` 谣言本身已被一线研究者否认，但 NSA 预警与浏览器厂商设下硬性退场截止日（2027-03-15）属于**真实落地的基础设施迁移指令**。
+  - 对 Linux 运维、自托管服务（Caddy/Nginx/ACME、VPN、SSH/Git 密钥）与日常开发环境而言，2027 年 Q1 前需把 TLS 证书栈从默认 `P-256` 逐步核对迁移至 `P-384` / `ML-KEM` 混合套件，并在自建 `WireGuard` 节点上补齐 `PSK` 配置。
+- **原文链接**：[The Register（Chrome/Mozilla 弃用 P-256 细节）](https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707) · [Phoronix（WireGuard v2 研发确认）](https://www.phoronix.com/news/WireGuard-v2-Development) · [WireGuard 邮件列表原文](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) · [华尔街见闻（P=BQP 传闻与 OpenAI 否认始末）](https://wallstreetcn.com/articles/3787425)
+
+### 3. 美国 11 月非农意外负增长与台积电亚利桑那再扩产 1,000 亿美元
+- **涉及跨平台共振**：财联社 `#1` / `#10`、华尔街见闻 `#2` / `#4`、凤凰网 `#4`
+- **【一手已核实事实】**：
+  - **美国非农就业爆冷**：美国劳工统计局（BLS）公布 2026 年 11 月非农就业人数意外**减少 6,000 人**（市场预期 `+90,000`，为 7 月以来首次转负），且 9 月（`+60,000 → +3,000`）与 10 月（`+165,000 → +144,000`）合计大幅下修 **78,000 人**。失业率微降至 **4.0%**（劳动参与率由 `61.9%` 降至 `61.8%`），平均时薪环比 `+0.2%`、同比 **`+3.0%`**（2021 年以来最低增速）。数据公布后，市场基本取消对下周 `FOMC` 加息 `50bp` 的定价，美债收益率下行，现货黄金重返 **`3,800 美元`** 上方。
+  - **台积电美国再追加千亿美元**：12 月 4 日亚利桑那州 Phase 5 动工仪式上，TSMC 董事长兼 CEO 魏哲家宣布**额外追加 1,000 亿美元**投资，使其美国累计投资总额达到 **`3,650 亿美元`**（2020 年起原计划 650 亿 → 2025 年 3 月追加 1,000 亿 → 2026 年 7 月追加 1,000 亿 → 2026 年 12 月再追加 1,000 亿），规划建设 12 座晶圆/封装设施及 1 座大型研发中心；其中 Fab 1 已量产，Fab 2 目标 2027 年 Q3 投产。魏哲家直言当前“没有多余晶圆”（no spare wafers）；现场站台的 Apple CEO `Tim Cook` 承诺 2026 年自亚利桑那采购逾 **1 亿颗**先进芯片，AMD CEO `Lisa Su` 则透露已有数百万颗亚利桑那制造的 `EPYC` 服务器处理器出货。
+- **【影响及趋势研判】**：
+  - 非农疲软降低了美联储下周激进收紧货币政策的斜率，但 `Nick Timiraos` 等分析指出通胀仍是核心约束，AI 科技股仍更受内控与估值挤压主导而非单纯利率驱动。
+  - 台积电在亚利桑那的“千亿级连环加码”叠加 Apple 与 AMD 的产能绑定，显示先进制程地缘冗余的真实成本正在向头部芯片设计商集中，也意味着未来消费级与服务器 Zen/RDNA 芯片的北美本地供应链份额继续抬升，晶圆供给紧张短期难解。
+- **原文链接**：[华尔街见闻（11 月非农与修正细节）](https://wallstreetcn.com/articles/3787395) · [财联社（非农与美联储加息预期）](https://www.cls.cn/detail/2553616) · [凤凰网（台积电亚利桑那 3,650 亿美元版图）](https://news.ifeng.com/c/8ybIpmQNNZl)
+
+### 4. 前沿 AI 治理与路线分化：`Anthropic` 公布 Loss 曲线反驳限速、`OpenAI` 拓扑论文存疑且转向“拼营收”、`Antigravity` 支持港澳并收紧 Ultra 配额
+- **涉及跨平台共振**：知乎 `#11` / `#12` / `#16`、华尔街见闻 `#9`、Anthropic 官网、MLQ.AI、Android Authority、Google Antigravity FAQ
+- **【一手已核实事实】**：
+  - **Anthropic 公开预训练 Loss 曲线**：12 月 4 日，Anthropic 联合创始人 `Jared Kaplan` 发文直接回应 OpenAI 首席科学家 `Jakub Pachocki` 此前关于按预训练 Loss 协调“前沿 AI 限速”的提议。Anthropic 披露其 2026 年大多数前沿 Claude 模型均处于 **`< 1e26 FLOPs`** 区间，并列举对比数据：从 `GPT-4o → o1 → o3`，预训练 Loss 曲线几乎持平，但由强化学习（RL）驱动的能力指数（AECI）从 `127 → 142.5 → 149`；`Claude 3.5 / 3.6 / 3.7 Sonnet` 亦以近似预训练规模将 AECI 推升至 `130 → 133 → 140`（文中亦提及 `Claude Haiku/Sonnet/Opus 5.5`、`Fable 5.1/5.2`、`Mythos 5.1/5.2` 的内部趋势对比）。Anthropic 警告单设预训练门槛既对后训练 RL 跃迁“失明”、易引发 Goodhart 指标博弈，又可能把前沿竞争挤向安全研究更不充分的大规模 RL 阶段。
+  - **OpenAI 否定四维光滑庞加莱猜想手稿存验证缺口**：OpenAI 在 [github.com/openai/math](https://github.com/openai/math) 公开 `family-381` 共 6 篇未同行评审手稿（主论文 177 页，通过 Khovanov 同调构造反例），称由未发布模型配合约 3 小时思考预算生成。但关键事实在于：配套 `Lean` 形式化代码（`smooth_dimension_four_false`）采用的是**不同于主论文的证明路径**，且 PR #7 明确注明在提交前**未完整运行 `Lean` 与 `Comparator` 检查**；截至 12 月 5 日上午，尚无独立拓扑学者完成同行评审确认。
+  - **OpenAI IPO 前收紧商业化指标**：据《The Information》及华尔街见闻转引内部备忘录，`Greg Brockman` 要求将核心北极星指标从用户周活（当前约 `12 亿 WAU`、`1 亿付费用户`）全面切换为以 6 个月为窗口的“时间折现营收（`time-discounted revenue`）”。OpenAI 11 月下旬年化营收已破 **`500 亿美元`**，但仍较 Q4 内部目标低约 `20%`；公司目前已关停 `Sora`，并在筹备 IPO 前将新一轮至多 `200 亿美元` 融资估值目标由 `1.4 万亿` 下调至 **`1.25 万亿美元`**。
+  - **Google Antigravity 与 AI Ultra 配额调整**：Google 于 12 月 3 日更新 `Antigravity` 官方 FAQ，将亚洲支持地区从 `42` 扩至 **`44` 个**，正式纳入**中国香港与中国澳门**（与马来西亚、新加坡同列，中国大陆仍不在支持列表；账号归属地与出口 IP 须同时满足支持地区要求）。同时 FAQ 明确服务条款（ToS）禁止第三方工具绕过鉴权或劫持 OAuth，但允许使用未修改的原版 `agy -p` 及标准 `ACP` 调用。另一方面，多家 `Google AI Ultra` 订阅用户反馈 12 月 1 日后周配额下调约 **`40%`**（如 20x 档由约 `2,200` 单位降至约 `1,300` 单位，5x 档降至 `325` 单位），且平台下线 `Gemini 3.8 Flash/Argon`，使开发工作流转向 token 消耗更高的 `Gemini 4 Carbon` / `Gemini 4 Neon`。
+- **【影响及趋势研判】**：
+  - 前沿实验室正在公开承认两件事：一是能力增长重心已从预训练转向后训练 `RL + Agentic` 工具调用；二是高算力订阅和推理补贴正在承压（OpenAI 切营收、Google 缩配额、停更高消耗低价档位）。
+  - 对本地 AI Coding 工作流而言，`Antigravity` 对原生 `agy -p` / `ACP` 与第三方 OAuth 代理的合规边界已经写明（切勿使用下文 GitHub 榜中的“免费代理薅额度”项目）；配额收缩背景下，合理把常规轻量任务分流至本地小参数模型或按需路由将更有实际收益。
+- **原文链接**：[Anthropic 研究博客](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) · [MLQ.AI（OpenAI 拓扑手稿核查）](https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/) · [华尔街见闻（OpenAI 指标切换）](https://wallstreetcn.com/articles/3787413) · [Google Antigravity FAQ](https://antigravity.google/docs/faq/) · [IPNet.coffee（港澳支持机制分析）](https://ipnet.coffee/en/news/antigravity-hong-kong-macau-supported) · [Android Authority（Google AI Ultra 配额下调）](https://www.androidauthority.com/gemini-ai-ultra-usage-reduction-3743159/)
+
+### 5. 国产算力软硬件栈密集落地与 Linux 游戏安全门槛分化
+- **涉及跨平台共振**：知乎 `#17`、量子位、MiniMax 官网、Soft4fun、The Register、GamingOnLinux、Phoronix
+- **【一手已核实事实】**：
+  - **国产模型与异构芯片栈**：`MiniMax M4` 于 12 月 4 日正式发布（`2.74T` 总参数 / `66B` 激活 `MoE`、原生多模态、`1M` 上下文），采用 `MSA2` 与 `MFlashKV`（支持 2 层预取的 `SSD` 卸载 KV Cache），完整基于**华为 `Ascend 950DT`** 与**平头哥 `Zhenwu M890`** 超节点完成训练与部署，官方宣称单用户输出达 `100 TPS`，API 定价 `$0.80 / $3.10`（每百万输入/输出 tokens），计划完成安全评测后开源权重。同日开源的 `Qwen4-35B-A3B`（`Apache 2.0`、`35B` 总参 / `3B` 激活 + 磁盘常驻 `20B` n-gram 嵌入表）在 `Q4_K_M` 下仅需 `21.9 GB` 内存即可跑满 `1M` 上下文，且获得 `llama.cpp` / `MLX` / `vLLM` / `SGLang` 首日支持；清华大学与 UCSD 团队联合提出针对 `DeepSeek V4.1-Flash` 的 `Loop Transformer` + 上下文编码器解码（`CED`），在保持 4 层循环预填充精度 `>99%` 的同时将全局 KV Cache 压缩 **`36.8×`**；国产微内核 **`EwokOS`**（8 年研发、约 60 万行代码）开源自研 GPU 兼容层 **`KUDA`**（`Apache-2.0`），宣称在 `Jetson Orin Nano Super 8GB` 上整机常驻内存约 `330 MB` 并运行主流端侧推理框架（其宣称的 `1.10–1.48×` 性能领先尚待第三方复测）。
+  - **Linux 游戏生态安全分化**：Epic 正式推出面向 Linux 的 `Fortnite` Beta 测试版（基于升级后的 `EAC Linux v2` + `Proton`），但强制要求终端具备 **`UEFI Secure Boot + TPM2 + IOMMU + 内核与模块签名 + Kernel Lockdown + 禁用 kexec + LSM eBPF`** 全套硬件级信任链。这导致当前未默认启用 `Secure Boot` 与对应安全栈的 **`Steam Deck / SteamOS`** 被明确排除在支持范围之外；相反，以不可变系统见长的 **`Bazzite Linux`** 已迅速发布 `Fortnite Update` 完成适配。底层的图形与架构侧，`Linux 7.5` 末批 `AMDGPU/AMDKFD` 拉取请求继续推进新一代 **`GFX13 (RDNA5)`** 的 CWSR 陷阱处理、`DCN6` 显示模块与 `MES 13` 调度支持，同时 `VKD3D-Proton 3.2` 发布并默认启用 `Descriptor Heap` 与重构后的 `dxil-spirv`。
+- **【影响及趋势研判】**：
+  - 国产 AI 工程的竞争焦点正从单一榜单刷分转向**长上下文内存/SSD 卸载（`MFlashKV`、`Qwen4` 磁盘嵌入表、`CED` KV 压缩）**与**脱离 Nvidia CUDA 栈的实际规模化训练推理**。
+  - 在 Linux 桌面与游戏端，`EAC v2` 的落地意味着反作弊不再只是“开启 Proton 兼容开关”的问题，而开始深度绑定主板固件安全链（`Secure Boot` + `TPM2` + 签名模块）。对于正在使用 Ubuntu/Fedora 系桌面的玩家与开发者，这是兼顾双系统与安全内核签名维护的新工程约束；而 `Linux 7.5` 的 `GFX13/DCN6` 铺垫则对未来 AMD RDNA5 显卡首发日可用性具有长期意义。
+- **原文链接**：[MiniMax M4 官方博客](https://www.minimax.io/blog/m4) · [Soft4fun（Qwen4-35B-A3B 本地部署细节）](https://www.soft4fun.net/tech/news/qwen4-35b-a3b-open-weight-model-apache-2-local-mac.htm) · [量子位（DeepSeek V4.1-Flash 循环压榨 KV）](https://www.qbitai.com/2026/12/515552.html) · [量子位（EwokOS + KUDA）](https://www.qbitai.com/2026/12/515097.html) · [The Register（Fortnite EAC Linux v2 安全门槛）](https://www.theregister.com/os-platforms/2026/12/04/good-news-everyone-fortnite-on-linux-is-in-beta/5314701) · [GamingOnLinux（Bazzite 适配）](https://www.gamingonlinux.com/2026/12/bazzite-linux-gets-a-quick-fortnite-update-release-to-support-easy-anti-cheat-v2/) · [GamingOnLinux（VKD3D-Proton 3.2）](https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/) · [Phoronix（Linux 7.5 AMDGPU RDNA5）](https://www.phoronix.com/news/Linux-7.5-Last-AMDGPU)
+
+---
+
+## 三、按 6 大兴趣域分类的当日热点精选清单
+
+### 1. AI 工程、Agent 生态与大模型前沿
+- **[Anthropic 公开预训练 Loss 曲线回应 OpenAI 限速提案](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)**（知乎 `#11` | [知乎讨论](https://www.zhihu.com/question/2112449829460824701)）——揭示预训练算力与 RL 能力之间的解耦现象。
+- **[OpenAI 发布否定四维光滑庞加莱猜想手稿](https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/)**（知乎 `#12` | [知乎讨论](https://www.zhihu.com/question/2112495874643342726)）——6 篇未审手稿、`Lean` 路径不一致与 PR 检查缺失的工程事实。
+- **[OpenAI IPO 前切换指标至“时间折现营收”](https://wallstreetcn.com/articles/3787413)**（华尔街见闻 `#9`）——年化 500 亿美元仍低于 Q4 目标，关停 `Sora` 并下调估值预期至 1.25 万亿美元。
+- **[Google Antigravity 亚洲支持新增香港与澳门](https://antigravity.google/docs/faq/)**（知乎 `#16` | [区域策略分析](https://ipnet.coffee/en/news/antigravity-hong-kong-macau-supported)）——账号地与出口 IP 双校验，并重申禁止第三方 OAuth 代理。
+- **[Google AI Ultra 周配额 12 月起下调约 40%](https://www.androidauthority.com/gemini-ai-ultra-usage-reduction-3743159/)**（Android Authority RSS）——`Gemini 3.8 Flash/Argon` 下线，高算力模型使用额度收紧。
+- **[MiniMax 发布 2.74T 旗舰 M4 并全面适配华为 Ascend 950DT](https://www.minimax.io/blog/m4)**（知乎 `#17` | [极客公园早报](http://www.geekpark.net/news/374873)）——`MFlashKV` SSD 卸载方案落地国产超节点。
+- **[Qwen4-35B-A3B Apache 2.0 开源](https://www.soft4fun.net/tech/news/qwen4-35b-a3b-open-weight-model-apache-2-local-mac.htm)**（RSS 精选）——3B 激活 + 20B 磁盘查表实现 21.9 GB 内存跑 1M 上下文。
+- **[DeepSeek V4.1-Flash 循环 Transformer 压降 36.8× KV 缓存](https://www.qbitai.com/2026/12/515552.html)**（量子位 RSS）——面向长文本推理内存墙的 `CED` 架构改进。
+- **[英伟达与谷歌生物制药大模型推进，湿实验仍是硬门槛](https://www.cls.cn/detail/2553335)**（财联社 `#12`）——AI 制药模型层加速，但数据闭环仍受限于实体实验吞吐。
+
+### 2. Linux 系统、开源桌面与 AMD 显卡/芯片生态
+- **[Chrome 定档 2027-03-15 弃用 `ECDSA P-256`，WireGuard v2 启动抗量子重构](https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707)**（The Register + [Phoronix](https://www.phoronix.com/news/WireGuard-v2-Development)）——基础设施 TLS 与 VPN 密钥栈升级窗口开启。
+- **[Linux 7.5 末批 AMDGPU 合入 `GFX13 (RDNA5)`、`DCN6` 与 `MES 13`](https://www.phoronix.com/news/Linux-7.5-Last-AMDGPU)**（Phoronix RSS）——持续完善下一代 AMD 显卡内建显示与异构计算支持。
+- **[KDE Plasma 6.9 合入系统托盘图标手动拖拽排序与关机阻塞定位](https://www.phoronix.com/news/KDE-Plasma-6.9-System-Tray)**（Phoronix RSS）——同步推进 `Breeze GTK` 跟随 `Adwaita` 配色及 `Kwi` 终端开发，计划 2027 年 2 月下旬发布。
+- **[Ultramarine 45 正式发布（基于 Fedora 45 / Linux 7.3 / KDE Plasma 6.8）](https://9to5linux.com/ultramarine-45-is-out-based-on-fedora-linux-45-linux-7-3-and-kde-plasma-6-8)**（9to5Linux RSS）——面向开箱体验的 Fedora 衍生版同步跟进最新桌面栈。
+- **[systemd 263-rc2 改进 Thunderbolt / USB4 外设兼容性](https://www.phoronix.com/news/systemd-263-rc2)**（Phoronix RSS）——修正高带宽外设授权与状态切换问题。
+- **[国产微内核 EwokOS 开源兼容层 KUDA](https://www.qbitai.com/2026/12/515097.html)**（量子位 RSS | [GitHub](https://github.com/MisaZhu/ewokos)）——尝试在用户态驱动架构下复用 CUDA 生态至嵌入式芯片。
+
+### 3. GitHub 高价值开源项目（见第四节专表与详析）
+- 今日由 `Infisical/infisical`（`#1`）、`jundot/omlx`（`#2`）、`unslothai/unsloth`（`#3`）、`Niko1221/Strata`（`#6`）、`cursor/plugins`（`#8`）领衔；详情见第四节合并去重列表。
+
+### 4. 硬核/独立游戏与 Steam / Linux 游戏生态
+- **[Fortnite 借 `EAC Linux v2` 开启 Linux Beta，Bazzite 迅速跟进支持而 SteamOS 暂缺](https://www.theregister.com/os-platforms/2026/12/04/good-news-everyone-fortnite-on-linux-is-in-beta/5314701)**（The Register + [Bazzite 适配说明](https://www.gamingonlinux.com/2026/12/bazzite-linux-gets-a-quick-fortnite-update-release-to-support-easy-anti-cheat-v2/)）——内核安全基线成为 Linux 在线多人游戏准入关键变量。
+- **[VKD3D-Proton 3.2 发布：默认开启 Descriptor Heap 并重构 DXIL-SPIRV](https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/)**（GamingOnLinux RSS）——提升 D3D12 新游在 Linux + Vulkan（含 AMD 驱动）下的即开即玩率。
+- **[Wine 12.0-rc1 与 Heroic Games Launcher 3.0 Beta 2 同步发布](https://www.phoronix.com/news/Wine-12.0-rc1-Released)**（Phoronix + [Heroic 更新日志](https://www.gamingonlinux.com/2026/12/heroic-games-launcher-3-0-beta-2-is-another-feature-filled-update/)）——Wine 年度大版本进入候选阶段。
+- **[GTA 6 补丁 `01.003.000` 推送并预告 TGA 现场演出](https://www.pushsquare.com/guides/gta-6-patch-notes)**（bilibili 热搜 `#4` / `#7` / `#12` | Push Square RSS）——11 月 19 日发售后持续稳定修复（PS5 版约 `1.178 GB`），中文视频社区热度维持高位。
+- **[《仙剑奇侠传四》重制版公布新 PV 并定档 2027 年 5 月 28 日](https://www.gcores.com/articles/223186)**（bilibili 热搜 `#11` | 机核 RSS）——虚幻引擎 5 打造，标准版定价 198 元人民币。
+- **[《怪物猎人 荒野》Switch 2 版评测及发售](https://www.gcores.com/articles/222977)**（机核 RSS）——掌机版本正式登陆 NS2；另有 **[《维多利亚 3》中国主题包“百年激荡”定档 2027 年 3 月](https://www.gcores.com/articles/223134)** 与 **[《监狱建筑师 2》定档 2027 年春季](https://www.gcores.com/articles/223137)**。
+
+### 5. 芯片出口管制、算力基建与宏观财经
+- **[Nvidia Form 12b-25 延迟提交季报及 ICFR 重大缺陷调查](https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/)**（华尔街见闻 `#1` / `#5` · 财联社 `#4` / `#8` · 凤凰网 `#1` / `#2` · [RFI CBS 报道](https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261204-cbs%E8%B0%83%E6%9F%A5-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E4%B8%9C%E5%8D%97%E4%BA%9A%E6%A0%B8%E5%BF%83%E4%BC%99%E4%BC%B4%E4%B8%8E%E4%B8%AD%E5%9B%BD%E5%AE%98%E6%96%B9%E5%8F%8A%E5%86%9B%E6%96%B9%E6%9C%89%E5%85%B3%E8%81%94)）
+- **[美国 11 月非农就业意外减少 6,000 人，黄金重返 3,800 美元](https://wallstreetcn.com/articles/3787395)**（财联社 `#1` / `#10` · 华尔街见闻 `#2` / `#4` · [黄金走势](https://www.cls.cn/detail/2553793)）
+- **[台积电亚利桑那再投 1,000 亿美元，累计 3,650 亿美元绑定 Apple/AMD 产能](https://news.ifeng.com/c/8ybIpmQNNZl)**（凤凰网 `#4`）
+- **[美股下周起迈入“23 小时交易时代”](https://www.cls.cn/detail/2553320)**（财联社 `#3`）——显著扩大亚洲盘时段与美股科技权重的盘中价格联动。
+- **[证监会拟立规内幕交易最高十倍罚款，并将程序化交易“抄算法/模型”纳入老鼠仓规制](https://www.cls.cn/detail/2553332)**（财联社 `#2` · [程序化交易新规](https://www.cls.cn/detail/2553348)）——强化量化策略模型合规边界。
+- **[长鑫科技披露新股东名单，中东长线资金首次进入前十大](https://www.cls.cn/detail/2553480)**（财联社 `#13`）——外资结构化加仓中国国产存储制造产能。
+
+### 6. 马来西亚本地科技、交通基建与政策动向
+- **[ECRL 东海岸铁路今日 12:01 开售 12 月 12 日通车车票：首月七折低至 RM88](https://cn.soyacincau.com/2026/12/05/ecrl-tickets-now-on-sale-from-rm88-opening-day-schedule-online-queue-skg/)**（SoyaCincau 中文版）——首期开通 Gombak 至 Kota Bharu 共 16 站（快车约 4 小时原价 RM147 起、普通车 RM125 起；12 月 12 日–1 月 12 日大马成人公民享 30% 折扣至 RM88），开售触发 Cloudflare 排队约 3.5 小时，目前已开放预订至 2027 年 2 月 2 日。
+- **[首个 Proton e.MAS CAS 与 DC Handal 联名 200kW 充电枢纽现身 Bamboo Hills](https://cn.soyacincau.com/2026/12/05/proton-emas-cas-ev-charging-hub-bamboo-hills-skg/)**（SoyaCincau 中文版）——配备 4 个快充车位，使用 Proton e.MAS App 享 RM1.21/kWh（常规价 RM1.30/kWh）。
+- **[MCMC 宣布 MySiren 全国早期预警系统测试达标：1 分钟内触达率 96%–99%](https://cn.soyacincau.com/2026/12/05/mcmc-mysiren-early-warning-system-now-ready-for-emergency-use-skg/)**（SoyaCincau 中文版 · [Lowyat.NET](https://www.lowyat.net/2026/410902/mcmc-says-mysiren-is-ready/)）——已就绪接入 NADMA、METMalaysia、JPS 与地方市政厅使用（覆盖约 4,000 万终端设备）。
+- **[继 SOCAR 退场后，共享租车平台 TREVO 宣布 2027 年 1 月 3 日停运](https://www.lowyat.net/2026/410884/trevo-also-shuts-down-after-socar/)**（Lowyat.NET）——自 12 月 5 日起停止接受新订单。
+- **[金融部门逐步接入 MyDigital ID 核验反欺诈；选委会明年启动 i-Voting 可行性研究](https://www.lowyat.net/2026/410919/govt-mydigital-id-financial-sector/)**（Lowyat.NET · [MDROID i-Voting](https://mdroid.my/cn/2026/12/04/malaysia-online-voting-ivoting-feasibility-study-2027/)）
+- **[AirAsia 2027 年 1 月 15 日起对国际航班征收碳附加费；12 月 11 日雪兰莪州公共假期提醒](https://www.lowyat.net/2026/410927/airasia-carbon-surcharge-int-flights/)**（Lowyat.NET · [雪州假期提醒](https://www.winrayland.com/2026/12/selangor-holiday.html)）
+
+---
+
+## 四、每日 GitHub 趋势精选（合并去重）
+
+> **去重与过滤说明**：本次已将实时榜 `github-trending-today`（`14` 项）与 RSS 摘要榜 `github-trending-daily`（`16` 项）合并并移除重复项 `cursor/plugins`。严格按规则剔除纯导航/列表合集 `VoltAgent/awesome-design-md`（原 `#13`）及纯文档指南 `figma/mcp-server-guide`（原 `#11`）；对 **`Alishahryar1/free-claude-code`**（原 `#10`）特别提示：其通过代理/复用方式接入 `Claude Code`、`Antigravity` 等多 Harness，已触及 Google `Antigravity` 最新 FAQ 明令禁止的第三方 OAuth 代理与鉴权篡改红线，仅供安全/架构研究知悉，切勿接入主力开发账号。
+
+| 排名/来源 | 仓库名称 | 技术栈/星标 | 核心能力与技术栈关联 |
+| :--- | :--- | :--- | :--- |
+| 实时 `#1` | [Infisical/infisical](https://github.com/Infisical/infisical) | TypeScript / 31,651 | 开源密钥、证书与 AI Agent 凭证管理平台，适配自托管环境凭证隔离 |
+| 实时 `#2` | [jundot/omlx](https://github.com/jundot/omlx) | Python / 24,330 | 面向 Apple Silicon 的 `MLX` 推理服务，支持连续批处理与 SSD KV 缓存 |
+| 实时 `#3` | [unslothai/unsloth](https://github.com/unslothai/unsloth) | Python / 80,994 | 本地训练与推理 UI，已兼容 `GGUF`、`MLX`、`Qwen4`、`DeepSeek-V4.1` 等 |
+| 实时 `#4` | [mattpocock/skills](https://github.com/mattpocock/skills) | Shell / 340,058 | 工程化 `.agents` Agent Skills 实践集合，可直接参考其工作流设计 |
+| 实时 `#5` | [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) | C++ / 91,190 | Bitcoin Core 官方仓库；今日受 `P=BQP` 传闻与币圈波动带动关注上升 |
+| 实时 `#6` | [Niko1221/Strata](https://github.com/Niko1221/Strata) | C++ / 51,526 | 跨 Linux/Windows/macOS 推理引擎，统一支持 AMD/Intel/Nvidia/Apple 硬件 |
+| 实时 `#7` | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | C++ / 137,435 | 核心本地推理引擎，已于今日同步落地 `Qwen4-35B-A3B` 首日量化支持 |
+| `#8` + RSS | [cursor/plugins](https://github.com/cursor/plugins) | 规范+官方插件 | 官方 `.cursor-plugin/plugin.json` 插件规范仓库，便于对比跨 Harness 封装标准 |
+| 实时 `#9` | [thesysdev/openui](https://github.com/thesysdev/openui) | TypeScript / 17,759 | 开源 Generative UI 开放标准，适合对照构建流式 Agent 前端渲染层 |
+| 实时 `#12` | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | TypeScript / 60,807 | 面向 Coding Agent 的官方 Chrome DevTools MCP，契合本机浏览器调试自动化 |
+| 实时 `#14` | [ArnasDon/wacrm](https://github.com/ArnasDon/wacrm) | TypeScript / 3,094 | 可自托管的 WhatsApp CRM 模板（共享收件箱、线索管线、无代码自动化），具教培客服场景参考价值 |
+| RSS 每日 | [obra/superpowers](https://github.com/obra/superpowers) | Agent 框架 | 支持 `Antigravity`、`Codex`、`OpenCode`、`Claude Code` 的软件研发规范与 Skill 体系 |
+| RSS 每日 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 85 Skills / 红队 | 内置 24 类漏洞与 681 个披露模式的自动化代码审计与安全狩猎插件包 |
+| RSS 每日 | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) | CLI-Hub | `pip install cli-anything-hub`，把桌面/常规软件统一包装为 Agent 原生 CLI 接口 |
+| RSS 每日 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | Agent 爬虫基础设施 | 近日 Rust 重写实现约 550ms 抓取 100 页，可对照本机 `webclaw` 抓取流水线优化 |
+| RSS 每日 | [Tracer-Cloud/opensre](https://github.com/Tracer-Cloud/opensre) | 自托管 SRE Agent | 本地诊断 CI/CD 流水线失败原因并自动生成修复 PR，支持 BYO 模型 |
+| RSS 每日 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Agent Skills | 面向 Google Stitch MCP 的官方设计生成 Skills，原生适配 `Antigravity` 与 `Codex` |
+| RSS 每日 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | HTML+SVG Skill | 生成 54 类独立 `HTML+SVG` 技术图表，作为减少弱结构图表的参考方案 |
+| RSS 每日 | [jingyaogong/minimind](https://github.com/jingyaogong/minimind) | PyTorch 教学实战 | 约 2 小时从零训练 `64M` 模型全链路（MoE/SFT/DPO/GRPO/CISPO/Agentic RL） |
+| RSS 每日 | [toeverything/AFFiNE](https://github.com/toeverything/AFFiNE) | 本地优先知识库 | 隐私优先的开源 Notion + 白板替代方案，适合本地知识工作流参考 |
+
+*(其余 `github-trending-daily` 常规基础设施仓库如 `nginx/nginx`、`openvinotoolkit/openvino`、`mvanhorn/last30days-skill`、`mjmirza/app-store-compliance`、`XiaoYouChR/Ghost-Downloader-3`、`zhouxiaoka/autoclip` 已收录入池，按相关性略述于此。)*
+
+---
+
+## 五、跨日趋势信号与明日关注点
+
+### 1. 昨日（12-04）→ 今日（12-05）演化脉络
+- **半导体事件连续升级**：昨日中文热榜仅停留在“黄仁勋国会听证会遭炮轰”（百度 `#5`/`#7`、头条 `#2`、凤凰 `#5`/`#6`），今日迅速演化为 SEC `Form 12b-25` 延迟季报、`ICFR` 重大缺陷声明、`Megaspeed` / `VSTECS` / 台湾出货合规审计的多线金融危机（跃升至华尔街见闻 `#1` 与财联社 `#4`/`#8`）。
+- **风险偏好与加密叙事叠加爆发**：昨日贴吧 `#5` 已出现“比特币等加密货币暴跌”苗头，今日在 Chrome/Mozilla 淘汰 `P-256` 的真实安全议程与 `P=BQP` 谣言催化下升级为全市场杠杆清算；同日昨日预热的“11 月非农报告”（抖音 `#2`）今日落地为 `-6,000` 负增长并直接改写下周加息定价与黄金反弹。
+- **国产开源 AI 热度具连续性**：`MiniMax M4`（昨日知乎 `#2` → 今日 `#17`）与 `Qwen4-35B-A3B`（昨日知乎 `#7` → 今日工具链首日全面适配）热度延续两日，讨论重点从“发布跑分”转向“国产算力适配”与“消费级端侧部署”。
+- **GitHub 基础设施层向安全与多端兼容收敛**：对比 12 月 4 日榜单，`Infisical/infisical` 从 `#7` 跃居今日 **`#1`**（Agent 凭证治理需求持续上升），`cursor/plugins` 连续两日稳居 `#8`，而支持 AMD/Linux 跨硬件部署的 `Niko1221/Strata`（`#6`）与 `llama.cpp`（`#7`）今日集中上榜。
+- **A 股/中概制度变化持续发酵**：“美股下周迈入 23 小时交易时代”（财联社昨日 `#6` → 今日 `#3`）及“证监会最高十倍内幕交易罚款/程序化模型老鼠仓规制”（财联社 `#4`/`#5` → 今日 `#2`/`#5`）连续两日居于财经榜前列。
+
+### 2. 明日及近期关键观察节点
+1. **2026-12-09（下周三）三重密集风险点**：① Nvidia Form 12b-25 延长期最终提交 10-Q 截止日（关注审计师 PwC 是否附加保留意见及历史数据是否调整）；② 美国众议院情报委员会针对 Nvidia 的闭门简报动态；③ 美联储年内关键 **FOMC 利率决议**。
+2. **下周（12-07 晚/12-08 起）美股交易制切换**：观察纳斯达克“23 小时交易制”首周在亚洲日盘时段对半导体与中概科技股波动率及盘口深度的真实影响。
+3. **OpenAI 4D 光滑庞加莱手稿与 MiniMax M4 开源兑现**：追踪独立拓扑学界对 `github.com/openai/math` 手稿及 `Lean` 验证修复的同行评议结果，以及 MiniMax M4 完成安全测评后的实际权重发布时间。
+4. **本地与日常日程提醒**：**12 月 10 日** TGA 典礼（含 GTA 6 相关演示），**12 月 11 日**雪兰莪苏丹华诞公假，**12 月 12 日**大马 `ECRL` 首期正式载客通车。同时建议复查 TrendRadar 今日 `20:30` 未触发而延迟至 `21:29` 才运行的原因，并核查 `Linux中国`、`LINUX DO` 与 `HKEPC` 等 9 个 RSS 源的长期失效/反爬拦截策略。

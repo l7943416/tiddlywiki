@@ -1,0 +1,30 @@
+caption: Paradox《十字军之王 3》因 AI 文本事故引爆玩家差评，叠加 Valve Steam 反垄断案敲定 2027 年 5 月开庭
+created: 20261208133000000
+modified: 20261208133000000
+note-title: Paradox《十字军之王 3》因 AI 文本事故引爆玩家差评，叠加 Valve Steam 反垄断案敲定 2027 年 5 月开庭
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 硬核游戏与模拟生态 2026-12
+title: TrendRadar/深度议题/2026-12-08-04
+tr-char-count: 1418
+tr-daily-ref: TrendRadar/日报/2026-12-08
+tr-date: 2026-12-08
+tr-domain: 硬核游戏与模拟生态
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-08 日报全文|TrendRadar/日报/2026-12-08]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-08]]
+
+# Paradox《十字军之王 3》因 AI 文本事故引爆玩家差评，叠加 Valve Steam 反垄断案敲定 2027 年 5 月开庭
+
+- **归档日期**：`2026-12-08` · **兴趣域**：`硬核游戏与模拟生态` · **来源**：[[TrendRadar/日报/2026-12-08]]
+
+- **一手已核实事实**：
+  - **CK3 DLC 事故与官方致歉**：《十字军之王 3》（Crusader Kings III）新扩展包 **《Silk & Silver》** 在 Steam 上跌至 **「多半差评」（Mostly Negative）**。游戏总监 **Alexander Oltner** 在 Paradox 官方论坛发帖公开致歉，承认扩展包中一批由其亲自编写的事件文本使用了 AI 辅助构思与措辞；由于其总监权限拥有最终签发权，该批内容绕过了正常的第二设计师复审环节，导致带有明显公式化 AI 腔调的低质文本直接上线。Oltner 同时证实，Paradox 已在 CK3 开发中广泛使用 AI 进行引擎代码编写、自动化测试、追踪 Bug 与联机不同步（OOS）排查及早期原型验证，承诺将在**圣诞节前通过更新重写涉事事件文本**。
+  - **Valve Steam 反垄断案排期**：美国华盛顿西区联邦地区法院法官 Jamal N. Whitehead 于 12 月 1 日签署裁定，将由 Wolfire Games 发起、现已扩大为开发者与发行商集体诉讼的 **Valve Steam 反垄断案** 陪审团审理日期定于 **2027 年 5 月 17 日**（预计持续约三周，审前会议 5 月 3 日、陪审团遴选 5 月 14 日）。诉讼核心直指 Steam 30% 抽成及「平台最惠国条款」（PMFN，限制开发者在其他商店以更低价格销售）。法院明确本次排期仅涵盖开发者/发行商诉求，消费者集体诉讼将另案排期。
+- **影响及趋势研判**：
+  - 同日叙事策略游戏《Suzerain》总监亦因 DLC 使用 AI 遭抗议而道歉。这清晰划出了硬核策略玩家的接受红线：玩家普遍容忍甚至欢迎 AI 用于底层的代码重构、性能与 OOS 调试，但对叙事、事件文本与美术等核心创意资产的「AI 罐头化」容忍度极低，且 Steam 现有的 AI 披露标签在执行层面已显失灵。另一方面，Steam 反垄断案进入明确庭审倒计时，若 2027 年判决削弱 PMFN 或迫使抽成机制调整，将对 PC 数字发行定价与独立/策略游戏生态产生长期结构性影响。
+  - **后续观察节点**：Paradox 圣诞前 CK3《Silk & Silver》重写补丁的实际文本质量与口碑修复情况，以及 Valve 是否在 2027 年 5 月前寻求庭外和解。
+- **原文链接**：[GamingOnLinux: CK3 Silk & Silver AI slop text controversy](https://www.gamingonlinux.com/2026/12/trouble-in-paradox-land-as-ai-slop-text-makes-its-way-into-crusader-kings-iii-silk-silver/) | [GamingOnLinux: Valve's Steam antitrust lawsuit heads to trial on May 17, 2027](https://www.gamingonlinux.com/2026/12/valves-steam-antitrust-lawsuit-heads-to-trial-on-may-17-2027/)
+
+---

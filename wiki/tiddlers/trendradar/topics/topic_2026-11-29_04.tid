@@ -1,0 +1,28 @@
+caption: 【Linux 系统与游戏生态】Linux 内核 SquashFS 遭 AI 噪音冲击，NixOS 26.11 与 Wine-Staging 11.23 发布；《丝之歌》首部 DLC 定档
+created: 20261129133000000
+modified: 20261129133000000
+note-title: 【Linux 系统与游戏生态】Linux 内核 SquashFS 遭 AI 噪音冲击，NixOS 26.11 与 Wine-Staging 11.23 发布；《丝之歌》首部 DLC 定档
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-11
+title: TrendRadar/深度议题/2026-11-29-04
+tr-char-count: 1723
+tr-daily-ref: TrendRadar/日报/2026-11-29
+tr-date: 2026-11-29
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2026-11
+tr-urls-count: 6
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-11-29 日报全文|TrendRadar/日报/2026-11-29]] · [[当日全平台热榜|TrendRadar/热榜/2026-11-29]]
+
+# 【Linux 系统与游戏生态】Linux 内核 SquashFS 遭 AI 噪音冲击，NixOS 26.11 与 Wine-Staging 11.23 发布；《丝之歌》首部 DLC 定档
+
+- **归档日期**：`2026-11-29` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-11-29]]
+
+- **一手已核实事实**：
+  - **Linux 内核维护者与 AI 审校冲突公开化**：据 [Phoronix 报道](https://www.phoronix.com/news/SquashFS-AI-Patches)，SquashFS 只读文件系统原作者及维护者 Phillip Lougher 近期提交了大型补丁系列（其中 4 个直接修复 AI 报告的整数溢出/符号性/磁盘校验缺陷，第 18–20 号补丁限制超大镜像下的过度内存分配上限 4 MiB–64 MiB，另单独提交补丁以降低 `Sashiko AI` 噪音）。但长期内核开发者 Andrew Morton 将这批补丁喂给 `Claude Fable` 进行 AI 审校并反复质疑，引发 Lougher 在邮件列表强烈反弹，直指 AI 脱离上下文“无休止挑刺”已令其濒临辞任维护者。
+  - **发行版与游戏兼容层更新**：[NixOS 26.11 “Zokor” 正式发布](https://9to5linux.com/nixos-26-11-zokor-released-with-gnome-51-kde-plasma-6-8-and-linux-7-3)（综合 [LinuxCompatible 发行摘要](https://www.linuxcompatible.org/story/nixos-2611-zokor-ships-with-linux-73-gcc-16-and-postquantum-ssh-keys) 交叉验证），同时提供 `Linux 6.18 LTS` 与 `Linux 7.3` 内核选项，集成 `GNOME 51`、`KDE Plasma 6.8`、`GCC 16`、`Nix 2.35`，并在 OpenSSH 中默认启用抗量子混合主机密钥 `ML-DSA 44/Ed25519`。同期 [Wine-Staging 11.23 发布](https://www.phoronix.com/news/Wine-Staging-11.23)（在 Wine 11.23 上叠加 272 个补丁），通过 `win32u` MR 12800 修复 Steam 回归缺陷 Bug 60642（Windows 版 Steam 退出游戏后仍显示“正在运行”导致无法停止），并更新最新 VKD3D。
+  - **重点游戏节点与数据**：Team Cherry 正式公布《空洞骑士：丝之歌》首个扩展包“悲恸之海（Sea of Sorrow）”将于 **2026 年 12 月 11 日**全平台免费上线，主打航海主题新区域、Boss 与工具（[超能网核实](http://www.expreview.com/109793.html)）。此外，11 月 19 日首发的《GTA 6》据 TechPowerUp 统计首周销量突破 **5,300 万份**（PS5 占 75.7% 约 4,000 万份，Xbox Series X|S 约 1,300 万份），总销售额约 **47 亿美元**（[超能网核实](http://www.expreview.com/109792.html)）。
+- **核心拆解与影响研判**：
+  - **生态趋势**：AI 自动扫洞与 AI 审校在提升浅层边界检查覆盖率的同时，正实质性消耗上游核心维护者的精力与情绪耐心（本周 Linus Torvalds 刚就 EXT4 AI 问题发声，SquashFS 冲突紧随其后）。桌面与发行版侧，`Plasma 6.8`（Manjaro 测试分支亦已推至 `Plasma 6.8.3` 与 `COSMIC 1.12.0`）与后量子 SSH 密钥已成新基准；`Wine-Staging 11.23` 修复 Steam 进程退出状态对 Linux 侧非原生/混合启动器排查有直接参考意义。
+  - **观察点**：留意 Kubuntu/上游 PPA 对 `Plasma 6.8` 系列更新节奏及 Proton 对 `win32u` 该修复的合入；《丝之歌》“悲恸之海”12 月 11 日上线。

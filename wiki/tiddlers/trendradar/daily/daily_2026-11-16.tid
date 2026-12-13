@@ -1,0 +1,213 @@
+caption: 2026-11-16 Goose 巡检
+created: 20261116133000000
+modified: 20261116133000000
+note-title: 2026-11-16 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Goose巡检 2026-11
+title: TrendRadar/日报/2026-11-16
+tr-char-count: 30674
+tr-date: 2026-11-16
+tr-events-count: 5
+tr-highlights: 中方正式确认中俄美三国元首将于 11 月 19 日在深圳会晤（APEC 会议；A 股算力成长板块重挫与红利资产抱团新高；国家统计局发布 10 月国民经济运行与 70 城房价一手数据 等 5 项
+tr-hotlist-count: 255
+tr-hotlist-ref: TrendRadar/热榜/2026-11-16
+tr-month: 2026-11
+tr-source: Goose 巡检
+tr-urls-count: 93
+tr-word-k: 30.7 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-11-15）|TrendRadar/日报/2026-11-15]] · [[下一期（2026-11-18）|TrendRadar/日报/2026-11-18]] · [[当日全平台热榜（255 条）|TrendRadar/热榜/2026-11-16]]
+# 中文热点与新趋势巡检报告｜2026-11-16
+
+## 一、生成时间与数据覆盖
+
+生成时间：**2026-11-16 21:27:37 +0800（Asia/Kuala_Lumpur）**。本轮首次核对系统真实时间为 `2026-11-16 20:30:46 +0800`；单次采集命令 `~/.local/bin/trendradar` 于日志时刻 `21:01:52` 启动，多平台热榜批次 `21-02` 于 `21:02:13` 写入本地 SQLite，RSS 全量结果于 `21:07` 入库并生成当日快照 `output/html/2026-11-16/21-07.html`，进程于 `21:07:50` 正常退出（退出码 `0`）。默认统计窗口为本地今日 `00:00` 至生成截止时刻；跨时区发布、近期政策发酵及未附发帖时间戳的社区当前热帖均单独标明时间边界。
+
+| 来源层 | 配置与本轮实测覆盖 | 时效与统计边界 |
+| --- | --- | --- |
+| 多平台中文热榜 | 11/11 平台成功，共 255 条入库；50 条命中预设关注词，全量审阅 255 条 | 2 平台标最新、9 平台标上游缓存；仅单次快照（21-02），不代表全天累计热榜 |
+| 已配置 RSS 订阅 | 89 源配置、87 源启用（86 个 Inoreader 源 + HN）；78 成功、9 失败，入库 1745 条 | 规范化 URL 去重后 1676 条；新鲜度过滤（`days=1`）保留 539 条（194 条命中词） |
+| RSS 日期与分组核验 | 433 条原始日期以 `2026-11-16` 开头（去重 394 条）；按 78 活跃源分 8 批查询 | 每批 ≤ 402 条未触发 `limit=500` 截断；未提供点赞或回复的条目统一标为未提供 |
+| Reddit 目标社区 | `RimWorld`、`Stellaris`、`linux`、`opensource`、`LocalLLaMA` 各 15 条 `hot`（共 75 条） | 另调用详情工具深读 16 个重点帖正文与高赞评论；未含创建时刻者标为当前热帖 |
+| 贴吧 / NGA 重点版块 | 4 个目标版块均未配置专属 RSS ID，逐一执行 `webclaw` 直抓与 `ddgs`（`-m 20`）检索 | 3 页返回 `HTTP 403`、`stellaris吧` 返回 316 字节空壳；两贴吧获今日索引线索 |
+
+- **平台新鲜度与快照边界**：抓取日志显示，仅华尔街见闻（`wallstreetcn-hot`）、澎湃新闻（`thepaper`）2 个平台标为 `最新数据`；今日头条（`toutiao`）、百度热搜（`baidu`）、bilibili 热搜（`bilibili-hot-search`）、财联社热门（`cls-hot`）、凤凰网（`ifeng`）、贴吧热议（`tieba`）、微博（`weibo`）、抖音（`douyin`）、知乎（`zhihu`）9 个平台标为 `缓存数据`（上游未提供缓存生成时间）。因今日仅执行一次爬取，`get_latest_news(limit=80)` 与 `get_news_by_date(date_range="today", limit=200)` 读取同一批次数据，完整 255 条已结合 `output/news/2026-11-16.db` 全量核对。
+- **同源合并与工具计数核对**：已启用 RSS 中含 `T客邦`（2 源）、`极客公园`（2 源）、`焦点新闻 - Google 新闻`（2 源）、`喷嚏网`（2 源）及 `SoyaCincau` 中英双站（2 源），下文均按独立事件去重，不把重复订阅计作多源共振。此外，TrendRadar MCP `get_rss_feeds_status()` 汇总今日 78 个有数据活跃源共 `1741 条`，较抓取日志及 SQLite 实存 `1745 条`少 4 条（差异分布于 `openSUSE News` `8 vs 10`、`量子位` `9 vs 10`、`喷嚏网` `49 vs 50`），分析以 SQLite 全量导出为准并保留双方记录。
+- **本轮本地取证入口**：单次采集日志见 `crawl-20261116-210148.log`（`TrendRadar/output/reports/crawl-20261116-210148.log`），逐源状态表见 `rss-coverage.csv`（`TrendRadar/output/reports/evidence-20261116-2030/rss-coverage.csv`），日期与时区审计见 `rss-date-audit.json`（`TrendRadar/output/reports/evidence-20261116-2030/rss-date-audit.json`），四日同口径热榜对比见 `hot-comparison.json`（`TrendRadar/output/reports/evidence-20261116-2030/hot-comparison.json`）。
+
+---
+
+## 二、全网核心热点 Top 10
+
+以下排序综合跨平台在榜密度、相对前两日变化幅度及国际科技财经权重编排，不合成虚构的统一热度分；榜单排名仅反映传播关注度，事实结论均以已核验的官方公报或媒体正文为准。
+
+| 排名 | 核心议题 | 跨平台传播与互动样本 | 核验等级与关键边界 |
+| --- | --- | --- | --- |
+| 1 | 中方官宣中俄美元首 11 月 19 日深圳会晤 | 覆盖 9 平台；百度/B站/抖音/澎湃/头条/微博/知乎均居 #1 | 外交部发言人官宣已核实；双边与三方衔接细节区分中外信源 |
+| 2 | 创业板跌 4.37% 创阶段新低，资金逆势抱团银行红利股 | 热榜 7 条覆盖 3 平台；财联社 #1/#5/#6/#7、华尔街见闻 #6/#7 | 财联社收评正文已核实；美股盘前与早先暗盘涨跌须区分时段 |
+| 3 | 国家统计局发布 10 月经济与 70 城房价数据 | 澎湃 #2、华尔街见闻 #10；Google 新闻聚合多篇央媒解读 | 国家统计局官网一手公报已核实；区分同比、环比与新旧口径 |
+| 4 | 英伟达帅位博弈升级：传黄仁勋探路复职，美财长促外聘新帅 | 同口径 8 条 / 4 平台；华尔街见闻 #1、凤凰 #1/#2、财联社 #9 | 贝森特受访与 Megaspeed 声明已核实；复职战情室系匿名爆料 |
+| 5 | 阿里巴巴正式发布 `Qwen4-Max`（2.4T 总参激活 71B） | HN 热帖 620 分 / 268 评；知乎 #18；`LocalLLaMA` 热帖 633 分 | 量子位与雷锋网正文已核实；当前上线 API，中小尺寸后续开源 |
+| 6 | 华为云发布并宣布开源昇腾原生具身世界模型 `CloudRobo-WM1.2` | 财联社热榜 #2；开源中国同步刊发消息 | 科创板日报发布会正文已核实；评测榜首成绩为官方披露口径 |
+| 7 | S16 夺冠长尾转向商业及 AI 拉票争议，哈利波特手游官宣停服 | 电竞同口径 22 条 / 6 平台；知乎 #6；贴吧 #15 曝停服安排 | 机核停服正文已核实：2027 年 3 月 3 日停服，非今日已关服 |
+| 8 | DeepSeek 长对话设限讨论与工信部 `700` 隐私号段试点发酵 | 头条 #8、知乎 #7（DeepSeek）；知乎 #8（`700` 号段防骚扰） | 工信部 11 月 10—11 日批复原文已核实；DeepSeek 暂无独立官宣 |
+| 9 | 微软 M365 大宕机归因 7 月网关锁竞争缺陷并致德酒店氯气事故 | The Register、Solidot、Android Authority 等多源同步披露 | 微软初步 PIR 与德媒 WDR 转述已核实；完整报告预计 11 月 20 日 |
+| 10 | 美 ULA 火神火箭失利毁 40 颗亚马逊卫星；uBlock Origin 曝 uXSS | The Register 与 Solidot 报道航天失利；HN 热帖 434 分 / 124 评 | 媒体报道与安全研究员一手披露已核实；uBO 漏洞上游已修复 |
+
+### 逐项事实核验与边界说明
+
+1. **中方正式确认中俄美三国元首将于 11 月 19 日在深圳会晤（APEC 会议周全面升温）**：昨日报告明确指出三方会晤尚处美俄单方披露、中方未回应状态；今日迎来决定性进展，成为全网最大共振焦点（百度 #1、B 站 #1、抖音 #1、澎湃 #1、今日头条 #1、微博 #1、知乎 #1、华尔街见闻 #2、财联社 #3；单 `APEC` 词条由前两日 `2 条` → `8 条` 跃升至 **`14 条 / 7 平台`**，合并元首会晤词条达 **24 条以上、覆盖 9 平台**）。已交叉核验 [澎湃转新华社 11 月 16 日 09:01 快讯](https://www.thepaper.cn/newsDetail_forward_34488263) 与 [财联社转央视外交部例行记者会实录](https://www.cls.cn/detail/2535386)：外交部发言人宣布，国家主席习近平将于 **11 月 19 日**在深圳同俄罗斯总统普京、美国总统特朗普举行中俄美元首会晤；发言人毛宁指出，这是中俄美三国元首**历史上首次面对面会晤**，将围绕维护世界和平、促进大国关系战略稳定深入交换意见。外媒侧，[法广中文引述白宫行程安排](https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261116-%E7%89%B9%E6%9C%97%E6%99%AE%E5%91%A8%E5%9B%9B%E9%A2%84%E8%AE%A1%E5%88%9D%E4%BC%9A%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%90%8E%E4%B8%BE%E8%A1%8C%E7%BE%8E%E4%B8%AD%E4%BF%84%E5%B3%B0%E4%BC%9A-%E6%B7%B1%E5%9C%B3%E5%8A%A0%E5%BC%BA%E5%AE%89%E4%BF%9D%E6%8E%AA%E6%96%BD) 称特朗普将于马尼拉出席东盟及 Quad 会议后赴深，预计 19 日午后先举行中美元首双边会谈，随后普京加入举行三方会谈（外媒提及的深圳具体场地及安保细节未见中方公报，按外媒行程转述记录）；[BBC 中文前瞻稿](https://www.bbc.com/zhongwen/articles/c6wy4373q50go/trad) 另引述 APEC 秘书处执行主任强调 APEC 本身属非约束性经济对话平台。
+2. **A 股算力成长板块重挫与红利资产抱团新高**：财联社 #6 [《每日收评》已核实正文](https://www.cls.cn/detail/2535524) 显示，11 月 16 日沪指收跌 `0.87%` 险守 3600 点，深成指跌 `2.53%`，创业板指跌 **`4.37%`** 创阶段新低；沪深两市成交额 `1.48 万亿元`（较前一日缩量 1712 亿元），全市场超 4300 只个股下跌。盘面呈极端哑铃分化：算力硬件领跌（中际旭创跌超 10%、剑桥科技跌停，头条 #14 聚焦“易中天”市值回撤），而工商银行、建设银行、南京银行、杭州银行、长江电力（财联社 #5）及美的集团逆势创历史新高。**时段防混淆说明**：知乎 #13 提问提及“美股芯片股暗盘大涨，英伟达一度涨超 4%”对应周末复职传闻初出时的早盘/暗盘异动，而晚间 36 氪美股盘前快讯（`4072429560959877`，摘要级线索）及华尔街见闻 #6 则反映周一盘前科技股转跌（英伟达盘前一度跌超 3%、纳指期货跌 1.7%），不可将不同时段行情混为一谈。
+3. **国家统计局发布 10 月国民经济运行与 70 城房价一手数据**：已直接核验 [国家统计局官网 11 月 16 日 10:00 正式公报](https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html) 与 [澎湃转国家统计局 70 城房价解读](https://www.thepaper.cn/newsDetail_forward_34488425)（澎湃 #2、华尔街见闻 #10）：① **工业与外贸强劲**：10 月全国规上工业增加值同比增长 `4.8%`，其中高技术制造业增长 **`17.6%`**、装备制造业增长 `10.6%`（3D 打印设备产量 `+85.9%`、锂电池 `+30.0%`、工业机器人 `+26.0%`）；10 月货物进出口总额 `48683 亿元`，同比大增 **`31.2%`**（出口 `+28.7%`、进口 `+34.7%`）。② **消费与物价分化**：10 月社会消费品零售总额 `46463 亿元`，同比增长 `0.4%`（1—10 月服务零售额增长 `4.9%`）；CPI 同比上涨 `0.7%`，PPI 同比上涨 `5.7%`，全国城镇调查失业率降至 `5.1%`。③ **投资与地产**：1—10 月全国固定资产投资（不含农户）同比下降 `8.1%`（房地产开发投资下降 `21.6%`，而知识产权产品投资增长 `9.2%`）；10 月一线城市新建商品住宅价格环比持平（上海 `+0.2%`、深圳 `+0.1%`、北京 `-0.1%`）、二手住宅环比上涨 **`0.2%`**，二三线新房及二手房环比仍降（`-0.1%` 至 `-0.3%`），但各线城市同比降幅均继续收窄。
+4. **英伟达治理博弈升级：复职游说、美财长外聘表态与三季度机构持仓分化**：同口径热榜条数由昨日 `4 条 / 3 平台` 回升至 **`8 条 / 4 平台`**（华尔街见闻 #1/#5/#6/#9、凤凰 #1/#2、财联社 #9、知乎 #13）。已交叉核验 [凤凰科技编译稿](https://tech.ifeng.com/c/8y6K7vIGp2A)、[凤凰深度稿](https://news.ifeng.com/c/8y6JvrzphiL) 与 [BBC 中文报道](https://www.bbc.com/zhongwen/articles/cw8dvqp5z412o/trad)：① **官方与企业公开动作**：美国财政部长贝森特（Scott Bessent）在福克斯新闻受访时明确要求英伟达董事会“必须从公司外部寻找新领导人并进行彻底改革”，Unwire 摘要另转述美媒称贝森特要求董事会 10 天内交代高端芯片是否流入中国；涉事新加坡云服务商 Megaspeed 周日发正式声明，称前高管黄乐已于 **2025 年 8 月**离职且无现任职务，并已聘请外部法律顾问展开合规自查（但华盛顿分析机构 C4ADS 仍对媒体质疑其幕后影响力）；台湾科技界今晚集资在台北 101 点灯声援（[數位時代报道](https://www.bnext.com.tw/article/93083/taipei-101-lights-up-support-jensen-huang)）。② **匿名信源与历史持仓边界**：路透社与《金融时报》引述匿名知情人士称黄仁勋正与硅谷盟友组建“战情室”探讨复职可能，但尚未获董事会回应；[财联社核实的私募持仓报道](https://www.cls.cn/detail/2535649)（高毅三季度清仓 8 万股英伟达并减持半数台积电、景林重新买入 11.84 万股英伟达、文艺复兴减持超 99% 转买美光）均源自**截至 9 月 30 日的美股 13F 申报文件**，反映三季度末调仓而非本周换帅后的实时交易。
+5. **阿里巴巴正式发布 `Qwen4-Max` 基座模型**：Hacker News 热帖 [Qwen4-Max](https://news.ycombinator.com/item?id=50513215) 录得 **`620 points / 268 comments`**，知乎 #18 同步上榜，`r/LocalLLaMA` 热帖 [1xxlich](https://www.reddit.com/r/LocalLLaMA/comments/1xxlich/the_beginning_of_the_becoming_of_the_beginning/) 达 **`633 分 / 169 评论`**。因官方博客 `qwen.ai/blog?id=qwen4-max` 前端渲染未返回可读正文，已交叉核验 [量子位报道](https://www.qbitai.com/2026/11/510486.html) 与 [雷锋网全文](https://www.leiphone.com/category/industrynews/TRw4D5Bw5HsTmC1G.html)：`Qwen4-Max` 采用基于 Qwen 稀疏注意力（QSA）的全新 MoE 架构，**总参数 2.4T、单 Token 激活 71B**（较上代减少 25%），具备原生视觉与 1M 上下文；在 `Terminal-Bench 4.0`（Xhigh 档）平均 Token 消耗较 `Qwen3.8-Max` 降低近 50%（`289K → 151K`）、得分升至 `48.5`，前端盲测 `CodeArena` 居全球第 6，官方称单任务平均成本下降 `58%`（缓存命中低至 0.5 元/百万 Tokens）。**核验边界**：今日上线的是千问平台商业 API 与办公套件（千问办公同日接入 Kimi-K3.1、GLM-5.3 等共 10 款模型），**中小尺寸模型属“后续陆续开源”而非今日已放出 `Qwen4-Max` 权重**，这也是 `r/LocalLLaMA` 评论区热议何时放出本地 GGUF 的原因。
+6. **华为云发布并宣布开源昇腾原生具身世界模型 `CloudRobo-WM1.2`**：位列财联社热榜 #2。已核验 [财联社 / 科创板日报发布会正文](https://www.cls.cn/detail/2535409)：华为云具身产品线总裁吴小东今日发布首款完全基于国产昇腾算力训练的具身世界模型 `CloudRobo-WM1.2`，采用共享世界模型骨干网络与原生 `DualAct` 动作生成架构，宣布开放**模型权重、推理与代码开源**，并为立项项目提供最高 100 万元昇腾云算力支持。报道引述官方数据称其在 `RoboTwin 2.0` 与 `LiberoPro 2.0` 评测中居首，平台开发者超 1.65 万人（属厂商发布会披露口径，本轮未独立复测基准）。
+7. **S16 夺冠长尾回落与 AI 拉票争议，《哈利波特：魔法觉醒》官宣停服时间表**：严格同口径电竞热榜条数在连续三日攀升后首次回落（`6 条` → `29 条` → `43 条` → 今日 **`22 条 / 6 平台`**；含决赛对手词由 `45 条` 降至 **`27 条 / 7 平台`**），议题从赛果本身转向庆功宴（贴吧 #4）、100 万美元奖金（百度 #22、微博 #28）及知乎 #6 热议的“Bin 冠军皮肤投票出现大量 AI 生成格温图拉票”。游戏圈另一热点为贴吧 #15“哈利波特魔法觉醒宣布停服”，已核验 [机核网正文](https://www.gcores.com/articles/222407)：网易公告因授权协议即将到期，该作将于 **2026 年 12 月 21 日**停止充值及新用户注册并全平台下架，**2027 年 3 月 3 日**正式停服（注意系提前三个半月发布停运日程，并非今日已关停服务器）。
+8. **DeepSeek 长对话限制与工信部 `700` 隐私号段试点解读**：今日头条 #8 与知乎 #7 关注 DeepSeek 对长对话及文档页数设限，已核验 [Unwire 引述《科创板日报》及用户反馈正文](https://unwire.hk/2026/11/16/deepseek-long-chat-7-day-daily-quota-limits/ai/)：多名用户在网页与 App 端收到“因算力不足，不再支持超过 7 天不活跃的长对话”提示，且反映单次输入上限缩减至约 4 万字或阅读前 20 页，旧对话仍可查看导出；但**截至目前 DeepSeek 官方尚未发布独立限流公告**，具体触发阈值未经官方确认。针对知乎 #8 热议的工信部试点 `700` 号段防骚扰，已直接核验 [工信部官网正式公文](https://www.miit.gov.cn/jgsj/xgj/gzdt/art/2026/art_fc026f6482d84ba0846e6f04cfaf80b6.html)：工信部系于 **11 月 10—11 日**批复中电信数智、中移互联网、阿里云、腾讯云等 10 家企业启用 **15 位 `700` 专用中间号段**，优先在外卖、网约车场景实现双向隐藏真实号码与接通前场景播报；今日属政策落地后的舆论讨论延续。
+9. **微软 M365 全球大宕机根因查明与德国酒店泳池氯气泄漏次生事故**：已交叉核验 [The Register 技术复盘](https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026) 与 [Android Authority 引述德国公共广播 WDR 报道](https://www.androidauthority.com/microsoft-outage-phantasialand-chlorine-hotel-3735460/)（互动数据未提供）：微软 11 月 15 日发布的初步事后报告披露，根因系**今年 7 月**部署至 M365 网络网关的修复补丁存在 Windows 内部进程锁竞争缺陷（当时仅在低核数旧硬件压测未暴露，而在多核新服务器上恶化）；11 月 12 日 Teams 故障切换叠加 14% 网关维护触发连锁雪崩，峰值逾 **80% 服务器无响应**，因缺陷潜伏数月无法直接回滚，工程团队耗时逾 15 小时编写逆向补丁才逐步恢复（完整最终报告将于 **11 月 20 日**发布）。更严峻的物理世界教训发生在德国科隆附近布吕尔（Brühl）的梦幻乐园（Phantasialand）：旗下 Hotel Ling Bao 泳池自动加氯装置于 11 月 13 日故障过量注氯，安全监控系统发出的告警邮件因 Outlook 全球宕机未能送达工作人员，直至住客呼吸困难才被发觉，最终出动约 40 名救援人员，**15 名住客接受医疗分诊、其中 4 人送医**。
+10. **商业航天反差与浏览器扩展高危漏洞复盘**：① **ULA `Vulcan` 火箭发射失利**：已核验 [The Register 报道](https://www.theregister.com/networks/2026/11/16/amazon-loses-first-batch-of-broadband-satellites-launched-on-custom-rocket/5310000) 与 [Solidot 快讯](https://www.solidot.org/story?sid=85900)，联合发射联盟（ULA）专为亚马逊星座定制的六助推器 `Vulcan VC6L` 火箭执行首次任务 `LV-01` 时，升空约 10 分钟后上面级 `Centaur V` 点火阶段出现异常，导致搭载的 **40 颗 `Amazon Leo` 宽带卫星**未能入轨，与昨日 SpaceX 星舰第 15 次试飞成功捕获上面级飞船形成强烈对比。② **uBlock Origin 通用跨站脚本（uXSS）披露**：Hacker News 热帖 [50513160](https://news.ycombinator.com/item?id=50513160) 获 **`434 points / 124 comments`**；已核验安全研究员一手披露 [Universal XSS in uBlock Origin](https://iter.ca/post/ubo-uxss/)，恶意网页可通过拦截默认规则 XHR 获取 Firefox 扩展随机 UUID，嵌入透明元素选择器 iframe 并经 `postMessage` 换行注入受信任脚本规则（`GHSA-cmqw-9r2w-6wv2`）。研究者明确说明漏洞核心链路由 `GPT-5.6 Sol` 协助定位、`Claude` 辅助编写 PoC，且**目前上游已完成修复发布**，非未修补在野零日漏洞。
+
+- **国内民生监督与辟谣补充**：① 澎湃 #3 [央视《财经调查》正文已核实](https://www.thepaper.cn/newsDetail_forward_34486451)，曝光辽宁海城老尖山等地建筑垃圾非法倾倒侵占林地与基本农田、部分点位整改一月仍原封未动；② 澎湃 #9 [河北滦南官方通报已核实](https://www.thepaper.cn/newsDetail_forward_34489676)，针对媒体反映“800 万建污水处理厂 4 年未启用”，滦南县联合调查组 11 月 16 日通报启动全面核查（尚处核查阶段）；③ 百度 #11、今日头条 #11、抖音 #13 同步辟谣“沈阳中考英语听力口语改革”传言不实。
+
+---
+
+## 三、RimWorld、Stellaris 与贴吧 / NGA 社区追踪
+
+当前安装未配置 `tieba-rimworld`、`tieba-stellaris`、`nga-414`、`nga--447601` 或 `reddit-hot` 等 RSS 源。以下 Reddit 数据全部经本机固定版本 Reddit MCP 实时拉取（5 个社区各 15 条 `hot` 共 75 条，并对 16 个代表性热帖调用 `fetch_reddit_post_content` 深读正文及前排评论；列表不含发帖时间戳，除帖内明示日期外均标注为“当前热帖，发布日期未核验”，所有链接已清理重复域名前缀）；贴吧与 NGA 均经 `webclaw` 直抓与 `ddgs`（`-m 20`）实测核对。
+
+### 1. Reddit `r/RimWorld` 与 `r/Stellaris` 动态
+
+| 社区与方向 | 重点热帖与当前实测互动 | 正文与评论核验结论及边界 |
+| --- | --- | --- |
+| `r/RimWorld` 本地模组管理 | [RimStack 1.2 支持工坊浏览与模组内搜索](https://www.reddit.com/r/RimWorld/comments/1xx9622/rimstack_12_now_browses_the_workshop_searches/)（335 分、79 评） | 已读详情：紧接昨日删库风波上榜，玩家聚焦损坏排查、合集导入与退订 |
+| `r/RimWorld` 玩法与萌新求助 | [灵能骷髅改造怪兽](https://www.reddit.com/r/RimWorld/comments/1xx3f8u/i_created_a_monster/)（1575 分）；[远古威胁求助](https://www.reddit.com/r/RimWorld/comments/1xx3r5y/i_got_a_warning_called_ancient_danger_after_my/)（1288 分） | 已读详情：前者利用长生种族刷时间灵能；后者高赞献策宣称墙体引海盗破墙 |
+| `r/RimWorld` 模组架构与版规 | [Wayfarers 访客重构征询](https://www.reddit.com/r/RimWorld/comments/1xxjs96/need_feedback_on_hospitality_to_help_me_design_an/)（42 分、21 评） | 已读详情：评论警示 Harmony 全局接管事件易随更新坏档；Rule 9 维持 841 评 |
+| `r/Stellaris` 机制反差热帖 | [理想城抹除次元门](https://www.reddit.com/r/Stellaris/comments/1xx0aag/its_kinda_funny_that_the_arcology_project_can/)（350 分）；[辛迪加自关分部](https://www.reddit.com/r/Stellaris/comments/1xxjg0n/we_have_investigated_ourselves_and_found/)（308 分） | 已读详情：调侃“地狱门上建太空沃尔玛”及犯罪建筑提供执法官自毁分部的设计悖论 |
+| `r/Stellaris` 觉醒与交易限制 | [堕落帝国单月觉醒](https://www.reddit.com/r/Stellaris/comments/1xx08am/they_woke_up_in_1_month/)（330 分）；[送星系遭拒](https://www.reddit.com/r/Stellaris/comments/1xwwps4/why_do_they_reject_my_great_and_benevolent_offer/)（118 分） | 已读详情：前排解析炸圣地强制觉醒，以及官方防“人口炸弹”硬编码禁 AI 星系交易 |
+| `r/Stellaris` 补丁与特质实测 | [Photoadaptive 上限测试](https://www.reddit.com/r/Stellaris/comments/1xxoq2w/some_details_about_the_photoadaptive_trait/)（5 分）；[4.5.4 成就修复](https://www.reddit.com/r/Stellaris/comments/1xxczge/fyi_for_the_achievement_hunters_tend_the_garden/)（10 分） | 列表全文已核：三恒星系效率加成封顶 `+15%`；`Tend the Garden` 成就确认可触发 |
+
+- **`r/RimWorld` 连续性观察**：昨日引爆千评的 Ponpeco 年底删库与空贴图坏档两帖今日已自然轮换出 `hot` 前 15，既有版规帖 [Rule 9 AI flairs](https://www.reddit.com/r/RimWorld/comments/1xd6bet/rules_update_rule_9_and_more_ai_flairs/) 得分 `1258→1260`、评论维持 `841` 不变；但社区需求明显向本地工具迁移——开源模组管理器 [RimStack 1.2](https://www.reddit.com/r/RimWorld/comments/1xx9622/rimstack_12_now_browses_the_workshop_searches/) 登上热榜前排，前排高赞用户特别称赞其“定位损坏模组”能力，并询问如何导出 GitHub 可读配置清单及一键批量取消 Steam 订阅。美术创作与建造贴如 [@NickliesCat 未完成物品插画](https://www.reddit.com/r/RimWorld/comments/1xwxfh4/unfinished_item_by_nickliescat/)（`1879 分 / 52 评论`）与 [地下掩体展示](https://www.reddit.com/r/RimWorld/comments/1xx63cu/my_underground_bunker/)（`457 分 / 44 评论`）保持高互动。
+- **`r/Stellaris` 连续性观察**：置顶帖仍为早先发布的 [Dev Diary #418（Season 10 与 Nomads 预告）](https://www.reddit.com/r/Stellaris/comments/1syyo6v/stellaris_dev_diary_418_announcing_nomads_and/)（`723 分 / 276 评论`），今日无新官方开发日志。讨论重心集中于老机制边界吐槽与 `4.5.4` 补丁细节验证：在 [犯罪辛迪加分部帖](https://www.reddit.com/r/Stellaris/comments/1xxjg0n/we_have_investigated_ourselves_and_found/) 中，发帖者与高赞回复指出高难度下 AI 享有 `+100%` 岗位产出加成，使辛迪加建筑自带的 100 名执法官反而加速清零犯罪度并关闭自身分部，呼吁未来内政重做时重构犯罪博弈机制（属玩家机制反馈，非官方改动承诺）。
+
+### 2. 指定贴吧与 NGA 重点版块巡检
+
+本轮对 4 个目标版块逐一执行 `webclaw` 页面直抓与 `ddgs`（`-m 20`）定向搜索，遇到 `HTTP 403` 即如实记录停止，绝不绕过反爬，亦不拿全站大众 `tieba` 热议榜冒充游戏专吧结果：
+
+| 目标版块 | `webclaw` 列表直抓结果 | `ddgs` 检索核验与实际覆盖边界 |
+| --- | --- | --- |
+| [rimworld吧](https://tieba.baidu.com/f?kw=rimworld) | 返回 `HTTP 403 Forbidden` | 按日检索获 **7 条今日索引线索**；抽检单帖正文返回 `HTTP 403` |
+| [stellaris吧](https://tieba.baidu.com/f?kw=stellaris) | 退出码 `0`，但仅返回 316 字节静态底栏空壳 | 按日检索 7 条中剔除 1 条 2016 年旧帖，确认 **6 条今日活跃线索**；单帖 `403` |
+| [NGA fid=414](https://bbs.nga.cn/thread.php?fid=414) | 返回 `HTTP 403 Forbidden` | 搜索确认版块标题为**游戏综合讨论**；按日/按周检索均无今日帖子列表 |
+| [NGA fid=-447601](https://bbs.nga.cn/thread.php?fid=-447601) | 返回 `HTTP 403 Forbidden` | 按日无结果；按周字符串命中 4—6 天前鸣潮区旧帖且单帖 `403`，未获今日列表 |
+
+- **贴吧搜索索引级线索（证据等级：搜索引擎摘要级，未获完整楼层与真实总回复数）**：
+  - **`rimworld吧`（7 条今日索引线索，摘要显示吧关注 `311,148`）**：紧扣 `1.7` 过渡期与存档安全，包括 [《Rimarcho 1.1 更新预告》](https://tieba.baidu.com/p/11202185058)（摘要提及正在开发“去掉这 mod 存档还能不能加载”的存档依赖分析功能，与 Reddit `RimStack` 呼应；直抓返回 `HTTP 403`）、模组报错求助 [《大佬们帮帮忙吧》](https://tieba.baidu.com/p/11199979841)（提及模组不适配 `1.7` 导致闪退）、版本询问 [《各位老大现在1.7正式版出了么》](https://tieba.baidu.com/p/11201661411) 及美术贴图视角讨论 [《环的贴图是存在一定仰俯角的吗》](https://tieba.baidu.com/p/11201850895)。
+  - **`stellaris吧`（6 条今日有效线索，已人工剔除重抓的 2016-05-08 旧帖 `p/4534383813`）**：聚焦新游牧机制与 `4.5` 版本配装，包括 [《话说游牧的合约有点超模吧》](https://tieba.baidu.com/p/11200855145)（讨论游牧合约奖励随完成次数倍增；直抓返回 `HTTP 403`）、今日上午活跃回复的 [《大佬们求普政轮椅》](https://tieba.baidu.com/p/11200421433)（`2026-11-16 10:07/11:01` 楼层讨论繁荣一统 + 劳工合作社 + 克隆飞升 + 星河卫士）、下午新帖 [《请问我这个档要怎么产科研》](https://tieba.baidu.com/p/11201375740)（`14:19/15:04` 讨论 `4.5` 默认地联科研产出）及 [《这个作战AI是不是哪里不对》](https://tieba.baidu.com/p/11200548635)（战列舰线列 AI 与护卫舰蜂拥 AI 走位异常）。
+
+---
+
+## 四、Linux、开源与数码硬件
+
+| 细分领域 | 核心动态与已核实来源 | 关键技术边界与状态 |
+| --- | --- | --- |
+| 发行版与云底座 | 微软发布基于 Fedora 的 `Azure Linux 4.0`；`Fwupd 2.1.10` 发布 | Azure 云上免额外授权费；`Linux 7.5` 排入现代 NTFS `O_TMPFILE` 支持 |
+| 内核安全与网络抗D | `GrapheneOS` 批 Linux 宏内核引激辩；Tor 发布 `0.4.9.17` 抗 DDoS | Tor 版本原发于 11 月 13 日；Debian `6.1.0-55` 卡死报告页受反爬拦截 |
+| 开源生态与硬件探索 | `r/opensource` 热议 AI 冲击开源美感；Purism 预告 RISC-V `Librem 5 v2` | Asahi 转 GPL 暂仅见中文摘要线索；`Librem 5 v2` 拟用 SpacemiT K1 |
+| 存储光子互连与穿戴 | Marvell 推光子内存池化设备；三星 × Gentle Monster 眼镜 12 月开售 | 光子内存设备预计 2027 下半年面世；三星 AI 眼镜 395 美元起、大马暂不发售 |
+
+- **Linux 发行版、内核驱动与安全热议**：
+  - **微软 `Azure Linux 4.0` 转向 Fedora 底座**：已核验 [The Register 11 月 16 日报道](https://www.theregister.com/os-platforms/2026/11/16/microsofts-azure-linux-dons-fedora-to-dress-itself-up-for-mainstream-workloads/5310016)（互动数据未提供），微软正式推出首次改以 Fedora 为上游基础的 `Azure Linux 4.0`（搭载经 Hyper-V 调优的 `Linux 6.18 LTS` 内核），定位从早期容器专用扩展至通用虚拟机与 AI/ML 负载，且在 Azure 云上免收额外 OS 许可费。
+  - **上游驱动与固件更新**：已核验 Phoronix 今日三篇正文——红帽工程师发布 [Fwupd 2.1.10](https://www.phoronix.com/news/Fwupd-2.1.10-Released)，新增 Synaptics 96F1 触控板支持并修复多处含 LLM 辅助检出的代码缺陷；麒麟软件工程师为现代内核 NTFS 驱动提交的 [`O_TMPFILE` 匿名临时文件支持](https://www.phoronix.com/news/Linux-7.5-NTFS-TMPFILE) 已排入 **Linux 7.5** 队列；昨日在榜的 [20 年前 Radeon HD 2000/3000 视频硬解修复帖](https://www.reddit.com/r/linux/comments/1xwpt6w/amd_radeon_hd_2000_and_hd_3000_gpus_receive_linux/) 在 `r/linux` 由 `258 分 / 9 评论` 翻倍升至 **`599 分 / 16 评论`**。另开源中国摘要提及 [deepin 25.3.0 发布](https://www.oschina.net/news/503580)（正文页提取为空，按摘要级版本线索记录）。
+  - **内核架构论战与安全更新边界**：`r/linux` 今日头号新热帖为 [GrapheneOS 澄清其在 X 上对 Linux 的批评](https://www.reddit.com/r/linux/comments/1xxlbr8/grapheneos_clarifies_their_statement_on_linux/)（`395→406 分 / 159 评论`，已读详情），源于 GrapheneOS 官方账号称 Linux 宏内核缺乏内部隔离且由内存不安全代码编写，评论区一边肯定其在 AOSP 中利用强 SELinux 缩减内核攻击面的技术事实，一边批评其社媒沟通方式易激化对立；长尾热帖 [《Linux 之年不会到来》](https://www.reddit.com/r/linux/comments/1xvjaa4/the_year_of_linux_isnt_coming/) 由昨日 `3306 分 / 1273 评论` 继续升至 **`3816 分 / 1413 评论`**。网络与稳定版侧，已核验 [Tor 官方安全公告](https://forum.torproject.org/t/security-release-0-4-9-17/22454)（HN [50512441](https://news.ycombinator.com/item?id=50512441) `172 points / 50 comments`）：`Tor 0.4.9.17` 针对持续困扰多数中继节点的 IPv6 DoS 洪泛攻击发布紧急防御更新，注意官方公告实际发布于 **11 月 13 日晚**，今日属 HN 与中文媒体（[Solidot](https://www.solidot.org/story?sid=85896)）跟进扩散；而 HN 热帖 [Debian 更新 6.1.0-55 内核后无响应 `#1154101`](https://news.ycombinator.com/item?id=50514180)（`126 points / 50 comments`）对应的 `bugs.debian.org` 原页返回反爬 JavaScript 拦截提示，本轮仅确认社区已集中上报该回归线索，不擅自推断受影响硬件范围。
+- **开源社区 AI 焦虑与许可证线索核查**：
+  - **`r/opensource` 聚焦 AI 时代的维护者倦怠**：新热帖 [《对我而言，开源软件似乎失去了原本的美感》](https://www.reddit.com/r/opensource/comments/1xxiek3/for_me_open_source_software_has_kinda_lost_the/)（`184 分 / 84 评论`，已读详情）引发广泛共鸣，前排高赞评论既担忧爬虫压垮小型托管站、GPL 代码训练闭源模型的版权争议，也指出大量“5 分钟生成却无人长期维护”的抛弃式仓库增加了筛选成本；同版昨日延续帖 [《GitHub 项目寿命是否变短》](https://www.reddit.com/r/opensource/comments/1xwp3xx/are_github_projects_becoming_more_shortlived/) 互动升至 `26 分 / 28 评论`。与之对照，`r/linux` 新发布的 Rust 编写桌面组件 [xdg-desktop-portal-gtk4](https://www.reddit.com/r/linux/comments/1xx2c48/a_gtk4_alternative_to_xdgdesktopportalgtk/)（`23 分 / 6 评论`，已读详情）主动在帖内透明披露“借助 AI 编码助手完成初步移植并经人工逐行调试与集成测试”，获得社区理性技术反馈。
+  - **Asahi Linux 许可证变更线索降级标注**：开源中国今日 RSS 摘要 [《Asahi Linux 许可证从 MIT 换成 GPL，因为有人拿 AI 洗了它的代码》](https://www.oschina.net/news/503588/asahi-linux-drops-mit-for-gpl) 引发关注；但本轮实测开源中国正文页返回空内容，且实时核查 [Asahi Linux 官方博客](https://asahilinux.org/blog/) 最新文章仍为 11 月 7 日的 [Linux 7.3 进展报告](https://asahilinux.org/2026/11/progress-report-7-3/)（通篇谈 M3 默认开放安装与雷电驱动邮件列表，未涉许可证变更），故严格列为**待核实上游仓库提交的媒体摘要线索**。
+- **数码硬件、存储池化与开源硬件进展**：
+  - **光子内存池化应对“RAM 危机”**：已核验 [The Register 深度报道](https://www.theregister.com/systems/2026/11/16/marvell-and-penguin-solutions-aim-to-end-the-rampocalypse-with-photonic-memory-fabric/5309921)，Marvell 基于今年 2 月以 35 亿美元收购的 Celestial AI 硅光中介层技术，联合 Penguin Solutions 推出光子内存扩展设备，单机可向最多 16 台服务器共享池化最高 **16TB DDR5 与 1TB HBM3e**（总双向带宽 57.6 Tbps），旨在缓解长上下文 AI 推理 KV Cache 对单机昂贵内存的挤占；首代系统**预计 2027 年下半年交付**，尚非现货产品。
+  - **三星 × Gentle Monster / Warby Parker AI 眼镜定档与 RISC-V 手机预告**：已核验 [MDROID 中文站正文](https://mdroid.my/cn/2026/11/16/samsung-intelligent-eyewear-december-10-price-gemini/) 与 [T客邦报道](https://www.techbang.com/posts/134885-gentle-monster-google-samsung-intelligent-eyewear-gemini)，三星联合 Google（内置 Gemini）及两大眼镜品牌推出的 `Intelligent Eyewear`（骁龙 AR1 Gen 1、12MP 相机、参考重约 41g）定于 **2026 年 12 月 10 日**在美韩首批开售，起售价 **395 美元**（大马官网已注明暂不在马来西亚发售）；与此同时，多源媒体转述匿名爆料称苹果代号 `N50` 的无屏幕 Siri 智能眼镜瞄准 2027 年 WWDC（属早期传闻）。开源硬件方面，[Phoronix 报道](https://www.phoronix.com/news/Librem-5-v2-Announced) Purism 宣布筹划改用国产进迭时空八核 RISC-V 芯片 `SpacemiT K1`（RVA22 规范，配 8GB RAM + 128GB 存储）的 `Librem 5 v2` 手机，鉴于初代延期历史，媒体与社区均持审慎观望态度。此外，超能网摘要引述 Mercury Research 数据称 2026Q3 英特尔凭桌面端表现自 2025Q2 以来首度夺回部分 x86 整体份额（超能网正文页提取为空，按摘要线索记录）。
+
+---
+
+## 五、AI、开发与科技商业
+
+| 议题方向 | 核心动态与本轮核验来源 | 事实层级与防误读说明 |
+| --- | --- | --- |
+| 混元与千问新品 | 阿里巴巴上线 `Qwen4-Max`；腾讯上线 `Hy4 flash`（224B 总参 / 12B 激活） | `Hy4 flash` 已接入 WorkBuddy，**开源权重系后续计划尚未放出** |
+| 本地推理与魔改硬件 | `CMP 170HX` 电压毛刺解锁 80GB 显存；`tandem.cpp v0.3.0` 提速 | 矿卡硬件破解具损坏风险，非普适方案；`tandem.cpp` 限 Linux 环境 |
+| AI 代理支付与算力预期 | OpenAI 推 `ChatGPT Wallet`；SemiAnalysis 传下修远期算力开支 | `ChatGPT Wallet` 首波仅限美国年满 18 岁 Pro 用户；预测下修为快讯摘要 |
+| 服务可用性与超算安全 | `claude.ai` 实时状态为 `Partial Outage`；传日本“富岳”超算遭非法访问 | Claude 状态页已实时直抓核实；理研主站暂未见富岳公报，列为媒体线索 |
+
+- **腾讯混元 `Hy4 flash` 架构讨论与权重状态核正**：今日国内科技媒体（人人都是产品经理、爱范儿）集中报道腾讯混元 `Hy4 flash` 上线并首发接入 WorkBuddy（总参 224B、激活 12B，输入低至 0.5 元/百万 Tokens）；而深读 `r/LocalLLaMA` 热帖 [Introducing Hy4 flash](https://www.reddit.com/r/LocalLLaMA/comments/1xxlgpb/introducing_hy4_flash/)（`164→168 分 / 61 评论`）可见两项关键工程细节：① 官方原文仅表示“计划作为开放权重模型发布（plan to release as an open-weight model）”，**截至今日尚未公开模型权重**；② 社区开发者拆解指出其与 `Qwen3.8-FN` 均采用了占总参数约 `28.5%` 的 `Engram`（n-gram 查找表，约 160B 主干 + 64B Engram）设计，但即便 4-bit 量化总权重仍近 110GB，本地运行需 128GB 级系统内存配合显卡。
+- **本地大模型硬件魔改与超大模型溢出推理引擎**：在消费级高显存显卡稀缺背景下（昨日 T客邦已传 `RTX 5080 24GB` 搁置，今日 [T客邦新稿](https://www.techbang.com/posts/134589-rtx-5080-24gb-delayed-january-launch) 再传因板卡厂未获设计文件而延期），`r/LocalLLaMA` 头号硬件热帖 [CMP 170HX 电压毛刺破解解锁 80GB VRAM + 126 SM](https://www.reddit.com/r/LocalLLaMA/comments/1xwxzgj/i_finally_succeed_the_cmp_170hx_voltage_glitch/) 高达 **`691→694 分 / 185 评论`**（已读详情）：发帖者利用硬件电压毛刺绕过熔丝限制，将原厂屏蔽至 8GB 的矿卡还原为接近 A100 规格的 80GB 显存卡，评论区同时提醒焊接与显存坏块风险极高，绝非常规消费级方案。软件侧，针对模型体积远超“显存 + 内存”之和的场景，社区发布仅支持 Linux 的 [`tandem.cpp v0.3.0`](https://www.reddit.com/r/LocalLLaMA/comments/1xxo0f5/tandemcpp_v030_prefill_speed_improved_project/)（`9 分 / 1 评论`），通过 4096-token 批次临时借用显存将长提示词预填充提速 2—6 倍；另见可视化对比不同量化模型逐 Token 分叉点的开源观测工具帖 [1xx7qbf](https://www.reddit.com/r/LocalLLaMA/comments/1xx7qbf/i_have_created_a_tool_to_observe_what_happens/)（`352 分 / 36 评论`）。
+- **AI 代理支付落地与算力资本开支预期分歧**：
+  - **OpenAI 推出 `ChatGPT Wallet`**：已核验 [T客邦报道正文](https://www.techbang.com/posts/134889-openai-chatgpt-wallet-ai-shopping)，OpenAI 联合 Visa、Mastercard 与美国运通推出面向 AI 代理网购的支付工具 `ChatGPT Wallet`，采用支付令牌化（Tokenization）隔离真实卡号，并在每笔扣款前强制要求用户审阅明细及通过 Face ID / 指纹完成生物识别授权；**适用边界**：首波仅面向美国年满 18 岁、持合资格美国信用卡的 **ChatGPT Pro** 用户开放，而同期银行业者亦在媒体警告自动化代购潜藏新型钓鱼风险。
+  - **数据中心重资产交易与远期预测下修并存**：36 氪快讯摘要（网页触发安全验证，按摘要级线索记录）同日披露两组反向信号——一方面，黑石数字基础设施信托（BXDC）宣布以 **50 亿美元**估值收购亚马逊旗下印第安纳与密西西比州 13 座数据中心（647MW）75.1% 控股权并由亚马逊回租 12 年，百度 Q3 电话会亦披露其 AI 云基础设施收入同比增 `94%`（GPU 云同比增 `191%`）；另一方面，研究机构 SemiAnalysis 在最新模型中将 **2028 年全球 AI 加速器资本开支预测下调 28%，2029—2030 年下调约 40%**。
+- **Claude 服务实时状态与日本“富岳”超算安全线索**：
+  - **Claude 官方状态实时复核**：本轮专门绕过本地旧缓存实时直抓 [Claude 官方状态页](https://status.claude.com/)，确认当前 `claude.ai` 状态由昨日的 `Degraded Performance` 变为 **`Partial Outage`（部分中断）**，而 `Claude Console`、`Claude API`、`Claude Code` 与 `Claude Cowork` 均显示 `Operational`（正常）；自 11 月 14 日起的 iOS 端 `Sign in with Apple` 新用户注册故障仍处 `Investigating`。
+  - **日本超算“富岳”遭非法访问报道**：Google 新闻聚合多条科技媒体报道（IT之家、凤凰网科技等）称日本最尖端超级计算机“富岳”相关系统遭黑客非法访问，用户信息是否外泄仍在调查；本轮实时核查日本理化学研究所官网日英双语新闻页（[riken.jp](https://www.riken.jp/pr/news/2026/index.html)）暂未见独立事故公报，故严格按媒体转述线索记录，不确认已发生企业机密实质泄露。
+
+---
+
+## 六、国际财经与马来西亚本地观察
+
+| 区域与领域 | 核心事项与核验来源 | 事实口径与政策阶段 |
+| --- | --- | --- |
+| 中国货币与资本操作 | 央行 11 月 16 日 2000 亿元买断式逆回购到期执行；多企披露回购 | 新华网公告确认 6 个月期操作；业内测算 11 月买断式合计净回笼 |
+| 国际商业与地缘动态 | 巴菲特转换并捐赠约 922.5 万股伯克希尔 B 股；霍尔木兹与乌东战讯 | 捐赠与黑石交易为快讯摘要线索；地缘冲突各方战报严格标明单方信源 |
+| 大马汽车与支付生态 | Bermaz 即日起终止小鹏汽车大马总代理；Samsung Wallet 拟接 ShopeePay | 大马交易所公告报道已核实：系分销重组而非撤出大马；扫码未来数月上线 |
+| 大马公共服务与民生 | 大马卫生部证实某设施文件分享平台遭未授权访问；`MyKomuter50` 今日开售 | 卫生部声明确认主医疗库未加密、看诊照常；月票限 34 站且 12 月 1 日启用 |
+
+- **昨日预告跟踪：央行 2000 亿元买断式逆回购进入操作日与国际财经快讯**：针对前两日报告持续追踪的央行流动性安排，已核对新华网及央广网引述的央行公开市场业务操作室公告，**2026 年 11 月 16 日**以固定数量、利率招标、多重价位中标方式开展 **2000 亿元、期限 6 个月（180 天）**买断式逆回购操作；宏观分析师指出结合月初 3 个月期缩量操作，11 月买断式逆回购整体呈中期资金适度净回笼态势，不宜误读为大水漫灌。国际商业方面，36 氪快讯摘要记录沃伦·巴菲特将 6150 股伯克希尔 A 类股转换为 **922.5 万股 B 类股**捐赠予四家家族基金会，礼来拟以最高 **15 亿美元**现金收购 Calytrix Bio；地缘方面，财联社 #11 与 [法广报道](https://www.rfi.fr/cn/%E6%AC%A7%E6%B4%B2/20261116-%E4%B9%8C%E5%86%9B%E5%AF%B9%E4%BF%84%E5%86%8D%E5%8F%91%E5%A4%A7%E8%A7%84%E6%A8%A1%E6%97%A0%E4%BA%BA%E6%9C%BA%E8%A2%AD%E5%87%BB%EF%BC%8C%E5%85%8B%E7%BD%97%E7%B1%B3%E4%BA%9A%E5%A4%A7%E6%A1%A5%E5%86%8D%E6%88%90%E7%9B%AE%E6%A0%87) 引述俄国防部单方通报称拦截大规模乌军无人机且克里米亚大桥交通一度受限，Google 新闻另引述伊朗方面称霍尔木兹海峡有油轮触雷推动油价盘中异动（均属当事方单方军事通报，未获独立第三方核查）。
+- **马来西亚本地科技、商业与公共服务核验**：
+  - **Bermaz Auto 宣布即日起停止小鹏汽车（XPeng）大马分销业务**：因 SoyaCincau 英文站同题页返回 1 字节空内容，本轮通过 `ddgs` 交叉检索并核验 [Automachi 引述马来西亚交易所（Bursa Malaysia）公告全文](https://www.automachi.com/2026/11/bermaz-auto-terminates-xpeng-malaysia-distributorship-2026/)：Bermaz Auto 持股 85% 的子公司 `Bermaz Xpeng Sdn Bhd` 自 **2026 年 11 月 16 日**起停止大马 XPeng 分销营运（原协议本于 2027 年 3 月届满），主因系小鹏汽车决定重组马来西亚本地分销网络。**关键边界**：公告明确涉及代理权终止与过渡交接，**并非小鹏汽车退出马来西亚市场**，接替模式与新代理名单尚待官方后续公布。此外，SoyaCincau 与 [Lowyat](https://www.lowyat.net/2026/409835/govt-accelerating-ev-charging-rollout/) 均关注贸工部（MITI）在国会回应 2030 年建成 3 万个公共充电桩目标的推进措施。
+  - **大马卫生部（MOH）证实辅助文件分享平台发生安全事件**：已核验 [MDROID 中文站引述马新社（Bernama）与卫生部声明正文](https://mdroid.my/cn/2026/11/16/moh-malaysia-cybersecurity-file-sharing-platform-november-2026/)：卫生部确认于 11 月 12 日侦测到旗下某医疗设施的一套**辅助文件储存及分享平台**遭未经授权访问，目前已封锁公众访问、重置密码并强制启用多因素认证（MFA）。**事实边界**：初步调查确认**主要医疗运营数据库未被勒索加密，全国医院看诊与预约照常运作**（且与今年 6 月官网事件无涉），但官方尚未披露是否有具体文件被读取或复制。
+  - **支付、交通月票与公积金三季报**：① 已核验 [SoyaCincau 中文站正文](https://cn.soyacincau.com/2026/11/16/261116-samsung-wallet-shopee-pay-qr-2-skg/)，三星宣布扩大与 ShopeePay 合作，马来西亚 Galaxy 用户预计在**未来数月**可直接通过 `Samsung Wallet` 扫描 ShopeePay 二维码付款（新加坡与越南已先行上线，大马尚未即日开通）；② 跟进 11 月 14 日报告提及的铁路月票线索，[圓夢地帶引述 KTMB 资料](https://www.winrayland.com/2026/11/mykomuter50.html) 确认 `MyKomuter50`（RM50 月票）已于**今日（11 月 16 日）正式开售，2026 年 12 月 1 日起生效**，且仅限指定的 34 个站点使用；③ [圓夢地帶引述雇员公积金局（KWSP）数据](https://www.winrayland.com/2026/11/kwsp.html) 显示，2026 年第三季度 KWSP 投资收入录得 **258.2 亿令吉**，同比增速放缓至 `2.99%`（前三季度累计 833.2 亿令吉，同比增 `30%`）；④ 本地导航应用 `TuJu` 下载破百万后遭开具 30 万令吉地图导航账单（[Lowyat 报道](https://www.lowyat.net/2026/409854/tuju-developers-slapped-with-rm300000-navigation-bill/)）。
+
+---
+
+## 七、新趋势信号与历史对照
+
+本节严格对照本地最近两份历史报告 [[2026-11-15.md|TrendRadar/日报/2026-11-15]] 与 [[2026-11-14.md|TrendRadar/日报/2026-11-14]]（跳过 `latest.md` 避免自比），并对 `2026-11-13` 至 `2026-11-16` 四份本地热榜 SQLite 快照（每日均为 255 条）执行完全一致的正则复核（明细见 `hot-comparison.json`（`TrendRadar/output/reports/evidence-20261116-2030/hot-comparison.json`））：
+
+| 信号分类 | 代表议题 | 四日同口径数据或跨日演变 | 性质判定与后续追踪点 |
+| --- | --- | --- | --- |
+| **继续上涨** | 深圳 APEC 峰会与中俄美元首会晤官宣 | `APEC`：`4` → `2` → `8` → **`14条/7平台`**；叠加会晤覆盖 9 平台榜首 | **来源已报道**中方正式官宣；周四（19 日）跟踪双边与三方会谈公报 |
+| **继续上涨** | 英伟达帅位博弈与财报前夕多空交锋 | 热榜：`19` → `9` → `4` → **`8条/4平台`**（止跌回升，政商公开角力） | **来源已报道**贝森特促外聘与盟友游说；紧盯本周财报及董事会调查 |
+| **继续上涨** | Linux 桌面门槛争论与老显卡驱动修复 | `r/linux` 门槛帖：`1952` → `3306` → **`3816分`**；老 A 卡修复翻倍至 `599分` | 社区讨论跨日延烧；叠加今日 `GrapheneOS` 宏内核安全性论战 |
+| **首次出现** | 国产大模型转向“Token 效率与单任务降本” | `Qwen4-Max`（HN `620分`、知乎 #18）与腾讯 `Hy4 flash` 同日登场 | **首次在本地报告出现**；关注后续中小尺寸与 `Hy4 flash` 开源权重兑现 |
+| **首次出现** | 云故障物理外溢与浏览器扩展 AI 挖洞 | M365 7 月锁竞争致德酒店 15 人氯气分诊；`uBO` 曝 AI 辅助挖掘 uXSS | **首次在本地报告出现**；印证基础设施单点邮件告警与扩展通信风险 |
+| **首次出现** | 马来西亚小鹏汽车代理权生变与卫生部网安通报 | Bermaz 即日起停运 XPeng 分销；大马卫生部通报辅助平台未授权访问 | **首次在本地报告出现**；跟踪 XPeng 大马售后交接与卫生部最终调查 |
+| **回落或转化** | S16 电竞夺冠、星舰试飞、美停飞与医保目录 | 电竞严口径：`6` → `29` → `43` → **`22条`**；星舰/停飞/医保热榜均归 `0` | 符合昨日“周一起向商业长尾回落”预期；航空余波仅留国际媒体跟踪 |
+| **单一或待核信号** | DeepSeek 算力限流阈值、Asahi 转 GPL、富岳遭袭 | 分别缺官方独立公告、缺上游博客印证或理研主站未见公报 | **单一来源 / 摘要级待核信号**；严禁升级为已获官方定性的既定事实 |
+
+- **跨领域综合研判（明确区分“来源已报道”与“分析推断”）**：
+  1. **大模型竞争主轴正从“峰值参数军备”切换至“单任务 Token 经济学与内存墙突围”**：**来源已报道**阿里 `Qwen4-Max` 主打每次尝试 Token 减半与单任务成本降 `58%`、腾讯 `Hy4 flash` 以 12B 激活参数压低推理单价、DeepSeek 因算力负载收紧长对话闲置窗口，同时硬件侧出现 Marvell 光子内存池化方案、`tandem.cpp` 借用显存优化溢出预填充及 `CMP 170HX` 80GB 显存破解热潮。**分析推断**：随着长周期 Agent 与代码生成成为主力消耗场景，上游模型架构（稀疏注意力、`Engram` 词表分流）与下游系统层（KV Cache 外部池化、NVMe/显存分层）正在围绕“单位复杂任务的显存与带宽成本”展开协同重构。
+  2. **软件供应链与创作者生态进入“AI 攻防与本地自治”实操期**：**来源已报道**安全研究员利用前沿模型定位 `uBlock Origin` 元素选择器 uXSS、微软因多核硬件锁竞争缺陷引发全球邮件断联并导致德国酒店物理安全告警失效，而 `RimWorld` 社区在经历昨日作者反 AI 删贴图坏档风波后，今日迅速将本地模组管理工具 `RimStack 1.2` 与贴吧存档依赖分析插件推上前排。**分析推断**：无论是关键物理设施剥离对单一云邮件告警的强依赖，还是开源与模组社区推进本地版本锁定与自动化安全审计，去中心化冗余备份正从极客偏好变为刚性防御需求。
+
+---
+
+## 八、失败来源与覆盖缺口
+
+### 1. 本轮失败的 9 个已配置 RSS 源
+
+本轮 87 个启用 RSS 源中 **78 个抓取成功、9 个抓取失败**（昨日为 79 成功、8 失败；无成功但返回 `0 条` 的源）。与昨日相比，AnyFeeder 镜像源 `BBC`（`inoreader-4cf2ea2f003f`）与 `數位時代 BusinessNext`（`inoreader-dea1cec81699`，昨日 `0 条`、今日 `12 条`）恢复正常，而 `PanSci 泛科學`（`HTTP 503`）与 `游戏大观 GameLook`（读取超时）今日新增失败：
+
+| 源 ID | 订阅源名称 | 本轮失败原因（源自抓取日志） |
+| --- | --- | --- |
+| `inoreader-9f1bc622e48e` | PanSci 泛科學 | `HTTP 503 Service Unavailable` |
+| `inoreader-c63a0938dfc9` | 游戏大观 GameLook | 连接读取超时（`Read timed out`） |
+| `inoreader-ca6338470e33` | 触乐 | 连接中断 `IncompleteRead(6000 bytes read, 4240 more expected)` |
+| `inoreader-474be11f7ea4` | Planet Ubuntu | `HTTP 404 Not Found` |
+| `inoreader-4cfeb4694fc3` | LINUX DO - 人工智能标签 | `HTTP 403 Forbidden` |
+| `inoreader-0d6131464870` | Linux中国 | DNS 解析失败（`Failed to resolve 'linux.cn'`） |
+| `inoreader-e35366215ceb` | 港都狼窩 PIXNET | `HTTP 403 Forbidden` |
+| `inoreader-6aed78871acc` | 虎嗅网 | 请求超时（`15s`） |
+| `inoreader-b34cf0570160` | 電腦領域 HKEPC Hardware | `HTTP 403 Forbidden` |
+
+### 2. 日期字段异常与正文抓取缺口说明
+
+- **RSS 原始日期与时区审计**：入库 1745 条记录（去重 URL 1676 条）中，原始 `published_at` 以本地今日 `2026-11-16` 开头者 **433 条**（去重 394 条）、`2026-11-15` 开头者 **169 条**、`2026-11-14` 开头者 **115 条**、`2026-11-13` 开头者 **211 条**；另有 **37 条**无发布时间、**12 条**为 `1970-01-01` 占位符（Bangumi 番组计划）、**9 条**为 `2024-09-09` 旧条目（NixOS 视频源）；时区字段上，**1658 条**无时区偏移标识，**50 条**（超能网）带异常 `+00:08` 偏移。所有缺日期及往年陈旧条目均已在筛选中剔除，贴吧搜索混入的 2016 年旧帖亦已人工核除。
+- **页面级访问受限与替代核实清单（均未尝试绕过反爬、登录墙或验证码）**：
+  - **`HTTP 403` 拒绝访问**：`rimworld吧` 列表页、`NGA fid=414` 列表页、`NGA fid=-447601` 列表页、抽检的贴吧与 NGA 单帖（`p/11202185058`、`p/11200855145`、`tid=47903205` 等）以及台湾 `INSIDE` 单篇页（`42923`，已改用 BBC 中文同题正文核实）。
+  - **反爬挑战、空壳或前端动态空内容**：`stellaris吧` 列表页仅返回 316 字节静态底栏；Debian 缺陷页 `bugs.debian.org/1154101` 返回反 AI 爬虫 JavaScript 验证提示；`qwen.ai/blog`、华尔街见闻单篇页（`3785975`、`3785988`）、部分开源中国新闻页（`503602`、`503588`、`503580`）、超能网单篇页（`109511`）及 `soyacincau.com` 英文站单篇页返回空正文（其中 `Qwen4-Max`、英伟达、10 月社零、华为云 `CloudRobo` 与大马 XPeng 代理权均已分别通过量子位/雷锋网、凤凰/BBC、国家统计局官网、财联社及 Automachi 交易所公告报道完成完整正文核实；无替代全文者均已降级标注为摘要线索）；财联社单篇 `2535595` 超出 24 秒抓取预算（已由同站收评 `2535524` 完整覆盖）。
+- **本地完整取证归档**：本轮所有 MCP 原始响应、SQLite 导出、Reddit 75 条列表与 16 帖详情、社区搜索 JSON 及数十篇核验正文快照均归档于 `evidence-20261116-2030`（`TrendRadar/output/reports/evidence-20261116-2030`）。

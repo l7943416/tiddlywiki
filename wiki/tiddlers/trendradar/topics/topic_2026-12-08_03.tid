@@ -1,0 +1,31 @@
+caption: Linux 内核年度安全修复暴增 500%、Alpine 放宽 AI 代码政策，叠加 HashiCorp CI 系统遭入侵（HCSEC-2026-64）
+created: 20261208133000000
+modified: 20261208133000000
+note-title: Linux 内核年度安全修复暴增 500%、Alpine 放宽 AI 代码政策，叠加 HashiCorp CI 系统遭入侵（HCSEC-2026-64）
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-08-03
+tr-char-count: 1714
+tr-daily-ref: TrendRadar/日报/2026-12-08
+tr-date: 2026-12-08
+tr-domain: Linux 与开源系统
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-08 日报全文|TrendRadar/日报/2026-12-08]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-08]]
+
+# Linux 内核年度安全修复暴增 500%、Alpine 放宽 AI 代码政策，叠加 HashiCorp CI 系统遭入侵（`HCSEC-2026-64`）
+
+- **归档日期**：`2026-12-08` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-08]]
+
+- **一手已核实事实**：
+  - **Linux 内核维护承压**：Linux 稳定版首席维护者 **Greg Kroah-Hartman** 在东京 Open-Source Summit Japan 演讲（主题《Linux in the Land of LLMs》）前夕公布 2026 年度统计数据：内核合入变更量同比增长 **+40%**，Bug 修复增长 **+200%**，**安全修复暴增 +500%**。Greg 直言 2026 年对内核维护者是「艰难的一年」，AI/LLM 驱动的自动化漏洞挖掘与补丁提交正令维护团队承受显著压力。同日开源中国报道 Linux 内核曝出非特权用户可接管 TCP 端口的劫持漏洞。
+  - **Alpine Linux 3.25 与 AI 代码准入政策**：**Alpine Linux 3.25** 发布并同步上线 `aports/AI-policy.md`，正式**允许 AI 辅助代码贡献**，但明确规定不得在提交信息中通过 `Co-authored-by` 或 `Assisted-by` 署名 AI 工具。该政策在社区引发激烈分歧（下游发行版 Nura 及反 AI 阵营 AlpineBSD 维持禁令）。
+  - **HashiCorp 供应链安全通告（`HCSEC-2026-64`）**：HashiCorp 于 12 月 7 日发布公告，确认 **12 月 5 日**在持续集成（CI）系统中发现疑似恶意活动，正在排查构建、签名与分发凭证是否遭未授权访问，并已冻结/限制新版本发布、轮换受影响凭证。官方称**目前尚未发现已发布的社区版或企业版产品遭篡改**，但公开了 5 项入侵指标（IoC：`154.192.25[.]245`、`32.197.127[.]15`、`84.75.40[.]249`、`euploading[.]com`、`app.lhr[.]life`），建议用户**锁定 Terraform 依赖锁文件并暂停自动升级**。
+- **影响及趋势研判**：
+  - 开源底层基础设施正在经历「AI 自动化审计导致漏洞披露井喷」与「CI/CD 供应链攻击常态化」的双重考验。对 Linux 桌面与开发工作站用户而言，近期内核与容器基础镜像的安全更新频率将维持高位；若本地开发或运维环境依赖 Terraform、Vault、Packer 等 HashiCorp 工具链，应立即检查依赖锁文件并暂缓非必要的自动升级，直至 HashiCorp 完成签名密钥轮换与最终定性。
+  - **后续观察节点**：Greg Kroah-Hartman 明日（12 月 9 日周三）在 OSS Japan 的完整演讲细节，以及 HashiCorp 对 `HCSEC-2026-64` 签名密钥是否外泄的最终结论。
+- **原文链接**：[Phoronix: Linux Kernel Security Fixes Are Up 500%](https://www.phoronix.com/news/Linux-500p-Security-Fixes) | [The Register: Alpine Linux lets AI-assisted code climb aboard](https://www.theregister.com/os-platforms/2026/12/08/alpine-linux-lets-ai-assisted-code-climb-aboard/5315100) | [HashiCorp 官方公告 HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) | [开源中国: Linux 内核 TCP 端口劫持漏洞](https://www.oschina.net/news/504142/linux-kernel-tcp-port-hijack)
+
+---

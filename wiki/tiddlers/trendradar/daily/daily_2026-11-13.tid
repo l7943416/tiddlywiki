@@ -1,0 +1,150 @@
+caption: 2026-11-13 Goose 巡检
+created: 20261113133000000
+modified: 20261113133000000
+note-title: 2026-11-13 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Goose巡检 2026-11
+title: TrendRadar/日报/2026-11-13
+tr-char-count: 12960
+tr-date: 2026-11-13
+tr-events-count: 0
+tr-hotlist-count: 255
+tr-hotlist-ref: TrendRadar/热榜/2026-11-13
+tr-month: 2026-11
+tr-source: Goose 巡检
+tr-urls-count: 50
+tr-word-k: 13.0 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-11-12）|TrendRadar/日报/2026-11-12]] · [[下一期（2026-11-14）|TrendRadar/日报/2026-11-14]] · [[当日全平台热榜（255 条）|TrendRadar/热榜/2026-11-13]]
+# 中文热点与新趋势巡检报告｜2026-11-13
+
+生成时间：**2026-11-13 20:41:13 +0800（Asia/Kuala_Lumpur）**。任务按系统真实时间于20:30启动；热榜快照时间20:31:14，RSS于20:37:35写入，抓取进程正常退出。默认新闻窗口为本地11月13日00:00至采集截止；另标注近期背景、旧闻延续及当前社区热帖。
+
+|来源层|配置与实际覆盖|时效与完整性边界|
+|---|---|---|
+|多平台热榜|11/11成功，共255条，55条命中预设关注词；本报告查看完整255条后选题|头条、百度、财联社、贴吧为上游缓存，其余7个平台标为最新；上游缓存生成时间未提供。只有本轮快照，不能当作全天全量榜单。|
+|RSS|启用87源：86个Inoreader导入源+Hacker News；80成功、7失败，入库1787条，原始URL去重后1717条|新鲜度过滤跳过1121条，余666条，其中270条命中关注词。入库总数不代表今日文章数；本报告没有只用关键词匹配子集。|
+|RSS日期核查|420条原始日期字段以2026-11-13开头；37条无发布时间、1689条无时区偏移、50条超能网记录带异常+00:08偏移|420仅为字符串日期统计，不能等同于统一时区后的今日文章数。MCP状态汇总为80源1783条，与日志/数据库1787条差4，未查明差异，采用数据库逐条记录作为总量依据。|
+|Reddit|RimWorld、Stellaris、linux、opensource、LocalLLaMA各15条hot，共75条；另读取5帖详情及评论|当前抽样，不是全站普查；大部分发帖时间未核验。另有已配置Ubuntu RSS内容，未计入75条MCP样本。|
+|贴吧/NGA指定版块|4个目标均尝试直抓并执行ddgs补检；未取得有效完整主题列表|3个列表页403，rimworld吧返回页面外壳；不可把全站贴吧热榜替代指定吧内容。|
+
+逐源清单：`rss-coverage.csv`（本地归档 `evidence-20261113-2030/rss-coverage.csv`）；原始日期审计：`rss-date-audit.json`（本地归档 `evidence-20261113-2030/rss-date-audit.json`）。Inoreader为已导入订阅地址的刷新，不涉及账户未读状态或账户内尚未导入的新订阅。
+
+
+今晚最明显的变化是：英伟达议题从昨日的董事会调查推进到媒体报道的管理层交接；中文大众榜关注反腐通报、AI 造假与公共服务；技术社区同时讨论软件安全、推理基础设施版本更新和旧硬件价值。以下排序综合本轮榜位、跨平台覆盖和配置中的科技兴趣，是编辑排序，没有统一的“全网热度分”。
+
+## 核心热点 Top 10
+
+|序号|议题与本轮传播证据|正文核验、时间与边界|
+|---|---|---|
+|1|英伟达管理层交接与算力生态预期：华尔街见闻前九条均涉及该事件，凤凰 #1/#2；LocalLLaMA 多帖过千分。|[美联社直播报道](https://apnews.com/live/nvidia-ceo-jensen-huang-resignation-news-updates-11-12-2026)与[卫报正文](https://www.theguardian.com/technology/2026/nov/12/nvidia-ceo-jensen-huang-resigns)报道，黄仁勋于美国当地11月12日辞去CEO等职务，CFO Colette Kress出任临时CEO。属于当地昨日、亚洲今日持续传播的事件。搜索命中[NVIDIA公告页](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)，但该页正文为空，故本报告以已读取的媒体正文交叉支撑。库克属于被提议的人选，不能写成已获任命；涉间谍等指控也不能当作司法定论。|
+|2|王忠林被查：头条 #1、微博 #1、百度 #4、抖音 #4、澎湃 #7。|[澎湃11月13日18:01报道](https://www.thepaper.cn/newsDetail_forward_34468448)引述中央纪委国家监委消息，王忠林涉嫌严重违纪违法，接受纪律审查和监察调查。报道所列现职是全国人大环境与资源保护委员会副主任委员；属于调查阶段。|
+|3|AI伪造和平饭店账单：头条 #2、澎湃 #5、微博 #30。|[澎湃13:58正文](https://www.thepaper.cn/newsDetail_forward_34466609)引述警方通报：酒类销售公司人员组织篡改账单并传播虚假视频，15人被抓，其中4人被采取刑事强制措施、11人被行政处罚。不能将15人统称为已判刑。**分析推断**：AI造假正与商业营销、账号代发形成更直接的治理交点。|
+|4|微软办公服务中断及AI连接器连带故障：财联社 #6、头条 #24。|[财联社12:56报道](https://www.cls.cn/detail/2533607)记录邮件、协作服务中断；[Claude官方事故页](https://status.claude.com/incidents/sqn3fg1l96dl)明确Microsoft 365供应商事故影响邮件、日历与搜索工具，最新可见更新为11月12日22:23 UTC，即本地13日06:23，未见恢复通知。另一次[Claude自身服务事故](https://status.claude.com/incidents/nn11wk485zfn)已于本地13日19:58宣布解决。两起事故应分别追踪，不能概括为所有AI服务仍全面宕机。|
+|5|“十五五”新型储能方案：财联社 #1。|[财联社正文](https://www.cls.cn/detail/2533753)报道两部门印发方案，2030年新型储能装机目标为3亿千瓦、平均储能时长约3小时，并推动多种技术商业应用。这里是规划目标，并非当前已建成规模；本轮未取得部委原文，保留媒体转述层级。|
+|6|10月金融数据：财联社 #4。|[财联社17:13报道](https://www.cls.cn/detail/2533957)引述央行数据：10月末社融存量469.16万亿元，同比增长7.2%；前10个月社融增量28.61万亿元、企业债券净融资3.1万亿元。存量、累计增量和同比增速口径不同，不能混算为单月新增。|
+|7|A股科技硬件调整与AI内容题材分化：财联社 #7/#8，港股相关见 #9。|[财联社16:51收评](https://www.cls.cn/detail/2533898)记录创业板指跌3.32%、沪指跌0.59%，全市场超4700股下跌；算力硬件走弱，AI漫剧、部分银行股活跃。**分析推断**：同属AI叙事的硬件与内容应用出现当日分化；单日行情不能证明长期资金转向，也不能把所有下跌归因于英伟达事件。|
+|8|卫健委就地下代孕发声：微博 #10、百度 #13、头条 #14、澎湃 #16。|[央视消息经澎湃15:44发布](https://www.thepaper.cn/newsDetail_forward_34467284)，记录卫健委发布会对地下代孕及其风险的回应。这是今日发布会表态，不据此声称今日新增一项法律。|
+|9|APEC前夕中美多渠道沟通：澎湃 #15，B站与抖音各有APEC主题高位条目。|[澎湃综述](https://www.thepaper.cn/newsDetail_forward_34460049)发表于11月12日20:42，回顾外交、经贸、安全和人文沟通及AI安全议题。属于昨日报道今日延续，未据此确认峰会最终协议或尚未发生的访问。|
+|10|llama.cpp v1.0.0：LocalLLaMA 当前帖97分、15评论，详情读取时101分。|[官方GitHub发布页](https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0)已存在，页面显示13 Nov 10:20，并说明更多信息将在15:00 CET公布；后者对应本地22:00，晚于本轮截止。可以确认版本标签和发布页，不能提前描述尚未公布的后续内容，也不把“1.0”自动等同于性能跃升。[社区讨论](https://www.reddit.com/r/LocalLLaMA/comments/1xv3cyt/llamacpp_bump_version_to_100_by_ggerganov_pull/)也在区分版本编号与实际变化。|
+
+补充热度线索：“飞秒手术要降价了”位于百度 #2、微博 #5、头条 #6；2027考研报名人数议题位于B站 #6、抖音 #8、知乎 #6。本轮定向ddgs未返回可用结果，尚未取得相应权威正文，因此仅记录榜单关注度，不背书具体价格、人数及其解释。
+
+## RimWorld、Stellaris与重点版块
+
+Reddit均为当前hot抽样；工具未提供创建时间戳，除明确日期的帖子外，发布日期未核验。列表得分会浮动，不能视为精确点赞数。已读取5个重点帖的正文与实际返回的前排评论；其余只依据列表正文和元数据，不臆测评论共识。
+
+|社区与直接来源|互动快照|观察与判断|
+|---|---|---|
+|[RimWorld 1.7不稳定分支体验](https://www.reddit.com/r/RimWorld/comments/1xv2kha/can_we_get_tynan_to_show_bethesda_how_to_update_a/)|75分、54评论|原帖赞赏升级兼容性；已读评论中也有玩家指出部分模组确实损坏、需要作者修复。适合追踪测试分支的存档与模组迁移，不能宣传为所有模组无损兼容或稳定版已发布。|
+|[RimWorld宴会模组2.0展示](https://www.reddit.com/r/RimWorld/comments/1xuipju/i_made_a_mod_where_your_colony_gets_real_feasts/)|892分、52评论|作者发布帖获得较多互动；未独立安装验证，也未读取评论，不评价功能稳定性。另有[漫画二创](https://www.reddit.com/r/RimWorld/comments/1xue1yi/comic_rimside_tales_12_joy_and_other_addictions/)1746分、54评论，说明本轮高位仍有大量创作内容。|
+|[RimWorld AI标签规则](https://www.reddit.com/r/RimWorld/comments/1xd6bet/rules_update_rule_9_and_more_ai_flairs/)|1251分、839评论|昨日报告同帖839评论，本轮未增加；规则区分AI辅助、AI编码和生成资产，并针对部分AI编码模组设置社区宣传条件。这是既有治理基线，不能列为今晚新规。|
+|[Stellaris开发日志#440](https://www.reddit.com/r/Stellaris/comments/1xuayfb/stellaris_dev_diary_440_the_inquisitor_shipset/)|列表236分、75评论；详情239分|已读全文，介绍Inquisitor舰船、Galactic Halls及Megacity相关理念。前排既赞赏美术，也有对bug与AI表现的批评。昨日同帖11评论，本轮75，增加64；支持该帖讨论延续，不证明社区整体增长。官网原帖仅返回浏览器验证页，正文依据开发团队账号的Reddit同步全文。|
+|[Stellaris单一/双舰种编队讨论](https://www.reddit.com/r/Stellaris/comments/1xu5c2z/why_are_single_or_dual_ship_fleets_more_common/)|183分、85评论|昨日同帖41评论，本轮增加44，说明舰队构成讨论继续获得互动。本轮未重读其评论，不把昨日意见自动扩写为新增共识。|
+
+Stellaris置顶#418仍在讲第十赛季与Q2内容，RimWorld置顶教程明确为11月10日，均不作为今日新公告。
+
+|重点版块|本轮实际访问|补充检索及缺口|
+|---|---|---|
+|[rimworld吧](https://tieba.baidu.com/f?kw=rimworld)|webclaw返回图片、导航和脚本版权等页面外壳，没有主题列表|ddgs按日检索无结果。页面返回成功不等于巡检取得有效帖子。|
+|[stellaris吧](https://tieba.baidu.com/f?kw=stellaris)|HTTP 403|ddgs检出若干索引，其中[灰风小助手MOD管理器发布帖](https://tieba.baidu.com/p/11191923609)片段提及冲突分析、排序、备份及联机分享；原帖正文同样403。仅列为待核工具线索，不确认功能、发布日期或热度。|
+|[NGA fid=414](https://bbs.nga.cn/thread.php?fid=414)|HTTP 403|搜索混入财富数值414等无关匹配，未取得能证明属于该版块的今日帖子。|
+|[NGA fid=-447601](https://bbs.nga.cn/thread.php?fid=-447601)|HTTP 403|搜索出现带该参数的历史长帖和旧日期，未取得可靠今日主题列表，也无法从本轮页面确认版块名称。|
+
+全站贴吧热榜成功与指定两个吧巡检成功是不同概念；本轮不使用不存在的自定义RSS ID补齐数据。
+
+## Linux、开源与数码硬件
+
+- **Apache安全事件继续传播。** [Apache官方安全页](https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-119618)确认CVE-2026-119618影响2.4.55—2.4.70的mod_http2，可导致远程代码执行，2.4.71于11月11日发布修复。官方还列出Anthropic OSS Scanner与Google研究员的报告。它是近期修复事件，并非今日首次披露。[r/linux帖子](https://www.reddit.com/r/linux/comments/1xupmx5/critical_remote_vulnerability_in_apache2/)310分、42评论；评论列出的发行版修复状态未逐一对照发行版公告，故不直接采信该清单，也不采信“旧版没有mod_http2”等泛化说法。
+- **Linux桌面旧话题仍有互动。** [Firefox 160帖子](https://www.reddit.com/r/linux/comments/1xt7u3k/firefox_1600_release_notes/)由昨日60评论增至68，[Neonova恶意壁纸插件帖](https://www.reddit.com/r/linux/comments/1xtrfsx/malware_found_disguised_as_3rd_party_plasma/)本轮273分、45评论。这里确认的是相关帖继续处于hot样本；本轮没有重新核验插件分析正文，不新增恶意行为细节。
+- **旧硬件与推理成本出现价格讨论。** [A100价格帖](https://www.reddit.com/r/LocalLLaMA/comments/1xuxbeb/a100_prices_down_2030_since_my_post_about_them/)列表211分、112评论，作者声称价格下跌20%—30%；已读评论讨论卡龄、bf16及爱好者需求。没有报价样本、市场范围和成交数据，不把该数字当市场指数，也不将作者“A100不能做推理”的说法作为技术结论。
+- **开源项目曝光规则继续调整。** [r/opensource项目展示集中帖调整](https://www.reddit.com/r/opensource/comments/1xu9dar/adjustment_new_project_showcase_recurring_thread/)15分、12评论，[协作者匹配安排](https://www.reddit.com/r/opensource/comments/1xpb4ny/adjustment_scheduled_post_for_contributors_and/)28分、20评论。它们是样本内社区组织方式信号，不代表全部开源社区采用同一政策。
+
+## Inoreader RSS：AI、开发与科技商业
+
+配置中的Inoreader来源是OPML导入后直接抓取的86个订阅地址，并非登录Inoreader账户读取未读列表；另有Hacker News。下面结合RSS摘要选题，再对重点链接提取正文。所有RSS文章默认没有点赞或回复字段，统一视为未提供；Hacker News摘要自带互动值也不与Reddit分数混排。
+
+- **Gemini 4 Hydrogen与动态模型协作是本轮新增重点。** T客邦、數位時代、MDROID、Hacker News等订阅同时出现相关内容，重复的T客邦订阅只算一个媒体来源。[Google官方公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)页面日期为11月12日，确认面向日常编码与代理工作流推出Hydrogen，并进入API、应用与搜索等渠道；不能写为11月13日全球首次发布。[Antigravity官方说明](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/)介绍Orchestrator在任务过程中切换Carbon与Hydrogen，遇到执行障碍时可交回规划模型。**分析推断**：模型竞争正在向任务分工、延迟和资源消耗的综合优化延伸。两篇官方文章对于同一组Orchestrator收益所列Terminal-Bench版本分别为4.0和4.1，本报告不直接合并其跑分，不把厂商自测当作独立复现。
+- **制造业流程插件进一步具体化。** 硬是要學RSS引出[Claude官方制造业公告](https://claude.com/resources/articles/claude-for-manufacturing)，正文确认17项技能和Autodesk Fusion、Infor、Microsoft 365、Oracle NetSuite连接器，覆盖报价草稿、品检调查、维修资料归纳等，流程止于责任人审阅批准。已核验的是产品公布的能力与边界，尚无本轮客户效益实测；不把文件分析等同于直接控制设备。
+- **AI组织与工作方式仍是科技商业选题。** [极客公园关于AI组织的文章](http://www.geekpark.net/news/373937)、[少数派科研综述写作实践](https://sspai.com/post/118153)、[Inside关于LangChain融资的报道](https://www.inside.com.tw/article/42907-ai-startup-langchain-more-than-doubles-its-valuation-to-3-billion)进入今日RSS日期字段。此处为摘要级线索，未逐篇核验正文，不将观点、个人流程体验或融资估值转写为行业共识。
+
+## RSS补充：Linux、硬件与游戏
+
+|主题|本轮来源与证据等级|值得追踪的变化|
+|---|---|---|
+|Manjaro社区治理|[官方论坛公告全文](https://forum.manjaro.org/t/the-manjaro-project-e-v-is-now-official/191197)，RSS与正文均为11月13日|公告称Manjaro Project e.V.已在德国正式登记为非营利组织，独立于商业公司，并说明维护连续性及基础设施工作。属于公告自身的陈述，本轮没有独立查验登记档案；可继续追踪团队权限与基础设施交接。|
+|Fedora桌面AI客户端|[Fedora Magazine正文](https://fedoramagazine.org/installing-the-official-claude-desktop-linux-beta-on-fedora-linux/)，11月13日|文章介绍通过社区MIT脚本安装官方.deb Linux beta，并验证签名和校验值。官方应用与社区安装脚本是两件事；本轮未安装或运行，不代表Anthropic已提供官方RPM包。|
+|openSUSE基础设施与桌面栈|[官方Planet News Roundup正文](https://news.opensuse.org/2026/11/13/planet-roundup/)，今日发布、汇总11月6—12日|汇总Agama迁移、Packman维护接续、桌面更新及恶意壁纸告警。周报发布日期不等于各项事件今日发生；新趋势更偏维护与迁移持续推进。|
+|驱动与嵌入式硬件|[Lowyat AMD驱动修复条目](https://www.lowyat.net/2026/409742/amd-adrenalin-26-11-1-driver-fix/)；[CNX ESP32风扇控制器条目](https://www.cnx-software.com/2026/11/13/home-assistant-compatible-esp32-4-channel-pwm-fan-controller-is-designed-for-server-racks-and-nas-systems/)|前者RSS摘要称Adrenalin 26.11.1处理过量SSD写入，正文提取为空，按摘要级收录；后者也是摘要级硬件线索，不背书兼容性或性能。|
+|游戏更新与开发者活动|[GamingOnLinux的The Universim更新](https://www.gamingonlinux.com/2026/11/massive-scale-god-sim-the-universim-gets-a-big-surprise-update/)、[indienova CiGADC日程](https://indienova.com/indie-game-news/2026-cigadc-schedule/)|均为本轮RSS摘要线索，补充游戏更新与开发活动视角；未取得可比较互动量，不能称为全网爆款。|
+
+## 国际财经与马来西亚观察
+
+- **马来西亚电动车月度注册增长放缓。** [SoyaCincau中文正文](https://cn.soyacincau.com/2026/11/13/malaysia-jpj-ev-registration-october-2026-skg/)引述JPJ数据，10月纯电动车注册4592辆，同比增5.7%、环比降23.8%；Proton e.MAS占当月纯电注册约61.3%。截至10月累计同比增85.9%，因此不能用单月回落推导全年需求收缩。中英文稿件属于同一媒体，不能算两家独立佐证；本轮未重新计算官方原始数据。
+- **数据中心合规仍是本地政策观察点。** [Lowyat的MITI回应](https://www.lowyat.net/2026/409729/miti-megaspeed-and-speedmatrix-was-never-given-the-all-clear-in-malaysia/)与[MDROID数据中心立法报道](https://mdroid.my/cn/2026/11/13/malaysia-data-centre-law-gpu-nvidia-speedmatrix/)出现在订阅摘要中。仅按报道线索追踪，不把拟议监管写成已生效法律，也不据此断言相关企业已被定罪。
+- **气候与人道援助具有独立关注价值。** [联合国11月13日子午播报](https://news.un.org/zh/story/2026/11/1143191)正文列出气候大会、加沙过冬援助和世界糖尿病日主题。本轮可读内容是节目导语，未取得完整视频转录，故不补写具体援助规模或会议成果。
+
+在英伟达、金融数据和A股部分，事实摘要见前文；RSS中的评论文章与“泡沫是否破裂”等设问仅反映讨论方向，不能视为已发生的经济结果。
+
+
+## 新趋势与历史对照
+
+对照本地[[11月12日报告|TrendRadar/日报/2026-11-12]]及[[11月11日报告|TrendRadar/日报/2026-11-11]]。“新增”仅指这两份基线中的相对变化，不代表全网首次出现。
+
+|信号|证据与变化|分析推断及下次观察点|
+|---|---|---|
+|动态模型协作成为产品能力|Hydrogen、Orchestrator在Google官方文章中公开，RSS有多媒体传播；在所查两日本地报告未见这两个选题|**本地报告新增信号**：从只比单模型跑分转向任务中动态分工。需要观察实际成本和失败恢复，不以厂商基准替代实测。|
+|开源治理与行业插件更具体|Manjaro登记公告与Claude制造业插件均有可读正文，所查两日报告未见对应选题|属于不同方向的新增事件，分别跟踪维护权责与企业流程接入；不推断两者存在因果关系。|
+|英伟达议题从调查转为交接|昨日正文还停留董事会讨论，本轮美联社与卫报均报道辞职及临时CEO；LocalLLaMA出现回归请愿与开源AI担忧帖|**事件阶段变化较明确**；对开源生态和资本开支的实际影响仍待公司正式政策与业绩材料。社区“被阴谋打压”的解释属于观点，不列为事实。|
+|AI工作流的上游依赖成为可见风险|Microsoft 365事故与Claude官方连接器事故相互对应，同时Claude另一起认证事故已单独解决|**分析推断**：连接器依赖会使办公平台故障传导到AI工作流。下轮跟踪恢复通知及事后报告；不从一次事故推出供应商总体可靠性排名。|
+|游戏更新焦点转向兼容性与具体设计|RimWorld 1.7测试反馈出现；Stellaris#440评论11→75，舰队讨论41→85|前者是本轮新增选题，后两者是同帖延续；下轮核对稳定版公告、模组修复和开发回复，不把玩家体验替代兼容性测试。|
+|开源基础设施进入可审查交付讨论|llama.cpp发布页出现v1.0.0；Apache官方列出AI扫描器报告并给出修复版本|**分析推断**：关注点同时涵盖版本交付、安全发现和修复证据；两个项目不能据此证明整个行业进入统一“成熟期”。|
+|AI内容商业化与真实性治理并行|今日AI账单造假通报、AI漫剧题材行情；既有RimWorld AI披露规则持续可见|**分析推断**：商业传播收益与内容来源责任正在同时受到关注。版规帖评论数没有增加，不以此证明AI争议再度爆发。|
+|硬件投入回报讨论继续细化|A100单帖112评论，中文财经榜密集讨论英伟达及算力链|仅构成成本与资本配置的观察方向。价格跌幅和融资收缩仍需市场数据；本报告不作买卖建议。|
+
+## 失败来源、证据等级与复核方式
+
+本轮RSS失败7源如下，完整错误来自抓取日志；数据库中的error_message为空，未据空字段判断为无错误。
+
+|来源|实际失败|
+|---|---|
+|GameLook|HTTP 502|
+|Planet Ubuntu|HTTP 404|
+|LINUX DO人工智能标签|HTTP 403|
+|Linux中国|DNS解析失败|
+|港都狼窝PIXNET|HTTP 403|
+|虎嗅|15秒请求超时|
+|HKEPC|HTTP 403|
+
+与昨日81成功/6失败相比，本轮80成功/7失败；这反映本轮可访问性，不代表订阅内容质量下降。成功源也可能只有旧文章：两个忘川博客最新原始日期分别为2015/2016年，NixOS为2024年，BBC通用源为2026年10月；Bangumi有1970年时间字段，另有来源全无日期。以上内容不作为今日突发新闻。
+
+正文核验阶段，NVIDIA公告页和Lowyat驱动页返回空正文，微软状态首页仅有JavaScript提示，Paradox论坛返回浏览器验证页；指定贴吧帖子也返回403。分别保留为空正文、脚本外壳、验证页或访问拒绝，没有将退出码0当作正文核验成功。部分财联社页面初次请求失败，后续取得的可读正文才用于摘要。
+
+MCP热榜255条与本地数据库一致；RSS初始查询120条，另按核对后的feed ID查询Linux/游戏组及科技/马来西亚组，同时导出本地全量RSS，以分源日期筛选和标题、摘要抽样选题。正文仅针对重点材料抽样核验。`rss-all.json`（本地归档 `evidence-20261113-2030/rss-all.json`）保留本轮1787条完整元数据。自动关键词工具的stable与weight_score=0不作为热度稳定的结论；趋势只采用明确事件进展、同帖评论变化和来源交叉。
+
+
+事实层级：官方原文可直接支撑公告或技术状态；媒体正文支撑“该媒体已报道”；RSS仅有摘要时明确标为摘要级；Reddit正文支撑发帖者陈述与社区观点；搜索片段只能作为候选。搜索“无结果”不证明事件不存在，HTTP 200和进程退出0也不证明取得有效正文。
+
+本轮ddgs各查询请求深度为20，实际结果数可能不足20；部分查询返回No results found。webclaw均使用--cache，正文与错误日志保存在`evidence-20261113-2030`（本地归档 `evidence-20261113-2030/`），持久缓存位于~/.cache/webclaw。缓存页面的提取时刻不能替代原始发布时间。正文已按事件合并，未把同一媒体的重复订阅视为独立交叉证据。
+
+热榜原始255条见`hotlist.json`（本地归档 `evidence-20261113-2030/hotlist.json`），Reddit完整75条样本见`reddit-sample.json`（本地归档 `evidence-20261113-2030/reddit-sample.json`），全量刷新日志见`crawl-20261113-2030.log`（本地归档 `crawl-20261113-2030.log`）。报告不声称覆盖整个互联网、所有帖子或所有文章正文。

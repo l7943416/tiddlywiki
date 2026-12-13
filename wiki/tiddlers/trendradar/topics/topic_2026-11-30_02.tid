@@ -1,0 +1,36 @@
+caption: “AI 攻破 RSA-2048”传闻证伪与 Lean 4 形式化数学证明的实际边界
+created: 20261130133000000
+modified: 20261130133000000
+note-title: “AI 攻破 RSA-2048”传闻证伪与 Lean 4 形式化数学证明的实际边界
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-11
+title: TrendRadar/深度议题/2026-11-30-02
+tr-char-count: 2345
+tr-daily-ref: TrendRadar/日报/2026-11-30
+tr-date: 2026-11-30
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-11
+tr-urls-count: 7
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-11-30 日报全文|TrendRadar/日报/2026-11-30]] · [[当日全平台热榜|TrendRadar/热榜/2026-11-30]]
+
+# “AI 攻破 `RSA-2048`”传闻证伪与 `Lean 4` 形式化数学证明的实际边界
+
+- **归档日期**：`2026-11-30` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-11-30]]
+
+- **一手已核实事实**：
+  - **加密破译传闻已遭一线学者辟谣**：今日中文财经与科技社区热炒“OpenAI/Anthropic 攻破 `RSA-2048`”，起因包括马斯克称“从多处有所耳闻”，以及 `Anthropic` 工程师 `Steve Weis`（师从 `RSA` 发明人之一 `Ron Rivest`）转发独立密码学应急审查小组 `CIRG`（`cirg.org`，由 21 名密码学家组成）主页链接。随后量子计算与复杂性学者 `Scott Aaronson` 于 11 月 27 日明确发文指出，其掌握的具体信息涉及一项即将公布的理论密码分析突破，**不会对任何现行已部署密码系统造成迫在眉睫的威胁**，且关于 `RSA` 被破译没有任何可证实的具体证据；`MIT` 教授兼 `CIRG` 成员 `Vinod Vaikuntanathan` 亦直言网络传言“部分夸大、部分完全错误”；`Steve Weis` 也澄清转发仅为介绍 `CIRG` 这一民间志愿者审查机制，并非 `Anthropic` 的破译声明。
+  - **已核实的形式化数学与复杂性理论进展**：本轮真正引发学界震动的成果集中在理论界与形式化验证：
+    1. 11 月 20 日，`Levent Alpöge` 借助 `Claude` 在 `Lean` 中完成关于狄利克雷 `L`-函数广义黎曼猜想（`GRH`）的形式化证明（初版 `175,187` 个文件、约 `1,700` 万行），`Anthropic` 的 `Luke Sernau` 于 11 月 25 日将其精简至约 `7.6` 万行（`lsernau/grh-lean`）。滑铁卢大学 `Michael Rubinstein` 与 `MIT` `Andrew Sutherland` 已使用 `nanoda`、`lean4lean`、`con-leche`、`con-ron` 等 6 个独立 `Lean` 内核及 `lake comparator --paranoid` 完成交叉核验。
+    2. 11 月 24–25 日，OpenAI 与 Anthropic 分别推进了 `VP ≠ VNP`（属于保护而非摧毁密码学复杂性假设的方向）、矩阵乘法指数下界 `ω = 9/4`、`FFT` 线性门复杂度及 `QIP(2) = PSPACE`（`Yupan Liu`，`arXiv:2611.31236`）等突破。
+    3. 11 月 29–30 日，华裔创业者 `Carina Hong`（洪乐潼）创办的 `Axiom Math` 开源基于 `Lean 4` 的拓展黎曼猜想（`ERH`）部分数域（全实域与 `CM` 域）证明仓库（`AxiomMath/erh-totally-real`，约 `133` 万行）及广义拉马努金-彼得森猜想证明。**需要严正指出的关键前提**：该 `ERH` 证明为**条件性证明**，将 3 篇已发表论文定理（`Yuan–Zhang 2018`、`Dasgupta–Kakde 2023`、`Dasgupta–Kakde–Silliman–Wang 2023`）直接以公理（`axiom`）形式引入，且**尚未通过 `Lean`/`Mathlib` 社区独立核验**。
+- **核心拆解**：
+  - 公众舆论将“AI 在高度受限/条件前提下的形式化数论证明”与“存在尚未公开的理论密码分析论文”，错误拼接成了“现网 `RSA` 公钥加密即刻失效”的恐慌叙事。
+  - 工程层面上，真正被验证的生产力跃迁在于：**`LLM` 能够生成百万行级 `Lean 4` 证明草稿并压缩至可审计规模，配合外部多内核校验器消除幻觉**，使“自动生成 + 机械验证”闭环在纯数学与复杂性领域跑通。
+- **影响及趋势研判**：
+  - **领域关联（AI 工程）**：现阶段无需因 `RSA` 谣言对本地 SSH/TLS 或项目密钥体系进行恐慌性紧急重构，但应关注形式化验证（`Lean 4` 等定理证明器）作为下一代代码正确性与安全审计基座的工程价值。
+  - **后续观察节点**：`CIRG` 针对近期密码学预印本的正式公告；`Mathlib` 与独立学者对 `AxiomMath/erh-totally-real` 的去公理化及内核复核结论。
+- **参考来源**：[Scott Aaronson 博客（11-27 澄清）](https://scottaaronson.blog/?p=10387)、[Scott Aaronson 博客（复杂性理论进展）](https://scottaaronson.blog/?p=10379)、[量子位（RSA 反转）](https://www.qbitai.com/2026/11/513838.html)、[滑铁卢大学 GRH 验证记录](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)、[MLQ.ai（Axiom ERH 细节）](https://mlq.ai/news/axiom-posts-a-lean-proof-of-the-extended-riemann-hypothesis-for-some-number-fields/)、[量子位（Axiom Math）](https://www.qbitai.com/2026/11/513824.html)、[华尔街见闻](https://wallstreetcn.com/articles/3786944)。
+
+---

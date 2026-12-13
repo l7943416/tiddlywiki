@@ -1,0 +1,33 @@
+caption: Google Antigravity 周活突破 500 万：全员重置 Gemini 配额，云端 Remote Agents 补齐核心工程能力
+created: 20261206133000000
+modified: 20261206133000000
+note-title: Google Antigravity 周活突破 500 万：全员重置 Gemini 配额，云端 Remote Agents 补齐核心工程能力
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-06-02
+tr-char-count: 1253
+tr-daily-ref: TrendRadar/日报/2026-12-06
+tr-date: 2026-12-06
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-06 日报全文|TrendRadar/日报/2026-12-06]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-06]]
+
+# Google Antigravity 周活突破 500 万：全员重置 Gemini 配额，云端 Remote Agents 补齐核心工程能力
+
+- **归档日期**：`2026-12-06` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-06]]
+
+- **一手已核实事实**：
+  - Google 于 12 月 5 日宣布，AI Agent 工作台 **Antigravity** 周活跃用户（WAU）突破 **500 万**，日活跃用户（DAU）近期增幅超 60%；自 10 月发布 Gemini 4 家族以来，Google AI Ultra 付费订阅量翻倍以上，Gemini 4 Neon API 累计用量突破 **100 万亿（100 兆）tokens**（达标速度较前代快 50%）。
+  - 为庆祝该里程碑，Google 已面向全部用户**重置 Gemini 配额**。
+  - Antigravity 同步向云端 **Remote Agents** 下放了与本地 Agent 对齐的完整工具链，包括：云端多智能体协作 `/swarm`、云端沙盒交互式终端（Terminal）、内置 Git 源码控制与直推 GitHub、仓库/项目级启动脚本（Setup script）、支持上传个人 `Customizations > Skills`、沙盒内置浏览器（Browser use）、80+ 新插件（含 Firebase、Flutter 等）、基于代理注入的网络密钥托管（BYOC），以及离线可运行的云端定时自动化（Scheduled automations）。
+- **核心拆解与实际影响**：
+  - **研判**：Antigravity 正从“本地 IDE 增强工具”演进为“本地 + 云端对等架构的自主工程平台”。将 Skills、`/swarm`、交互式终端和定时任务完整迁移至云端沙盒，直接解决了长周期后台研发与定时巡检依赖本机在线的痛点，也提高了开发者工作流对 `SKILL.md` 与插件生态的绑定度。
+  - **与个人技术栈关联**：直接命中当前主力使用的 Antigravity 工作台；可即刻核查账户内重置后的 Gemini 额度，并评估将个人高频 Skills 与周期性监控脚本迁移至云端 Scheduled automations 的可行性。
+- **原文链接**：
+  - [9to5Google: Google Antigravity resets Gemini quota & upgrades remote agents, now has 5M users](https://9to5google.com/2026/12/05/google-antigravity-5-million-users/)
+  - [Unwire.hk: Google 称 Gemini 4 Neon API 用量破 100 兆 tokens](https://unwire.hk/2026/12/06/google-gemini-4-neon-api-usage/ai/?utm_source=rss&utm_medium=rss&utm_campaign=google-gemini-4-neon-api-usage)
+
+---

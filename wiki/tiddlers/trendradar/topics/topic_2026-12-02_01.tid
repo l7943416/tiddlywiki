@@ -1,0 +1,34 @@
+caption: DeepSeek 开源生产级昇腾推理框架 DeepInfer 与中国大厂算力转单
+created: 20261202133000000
+modified: 20261202133000000
+note-title: DeepSeek 开源生产级昇腾推理框架 DeepInfer 与中国大厂算力转单
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-12
+title: TrendRadar/深度议题/2026-12-02-01
+tr-char-count: 2698
+tr-daily-ref: TrendRadar/日报/2026-12-02
+tr-date: 2026-12-02
+tr-domain: 芯片管制与宏观财经
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 9
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-02 日报全文|TrendRadar/日报/2026-12-02]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-02]]
+
+# DeepSeek 开源生产级昇腾推理框架 `DeepInfer` 与中国大厂算力转单
+
+- **归档日期**：`2026-12-02` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-12-02]]
+
+- **一手已核实事实**：
+  1. DeepSeek 于 GitHub 以 `Apache-2.0` 协议开源生产级大规模推理框架 [`DeepInfer`](https://github.com/deepseek-ai/DeepInfer/)，支持 `DeepSeek-V4.1-Flash` 模型，兼容硬件明确为 `NVIDIA SM100 GPUs`（需要 `CUDA >= 13.2`）与华为 `Ascend 950 NPUs`（`aarch64` 主机 + `CANN 9.3`）。11 月 28 日的更新针对华为 `Ascend 950DT` NPU 加入融合注意力、Mega Gate、Mega-MHC、FP8 einsum 输出、原生 DeepSelect、批不变推理（batch-invariant inference）与确定性采样等系统级优化，并通过 UDMA 优化 EPLB 专家路由与大页内存（hugepages）KV cache 分配。
+  2. 据[华尔街见闻援引《财经》报道](https://wallstreetcn.com/articles/3787164)及技术文档披露，在相同生产流量下（平均输入长度约 9.8 万 Token、缓存命中率 97.2%），`Ascend 950DT` 单卡预填充（Prefill）吞吐为竞品 `SM100`（文档显示 Decode 运行于 64–128 卡 NVLink 超节点，即 `GB200 NVL72` / `B200` 体系）的 **33%**，解码（Decode）吞吐为 **42%**，单用户输出速度为 **138 Token/秒**（竞品为 239 Token/秒）；按闲时定价折算，单卡每小时收入分别为 17.6 美元与 47.5 美元（约 **37%**）。
+  3. 市场定价方面，`Ascend 950DT` 96 卡超节点售价约 6,000 万–8,000 万元人民币，整机月租约 9 万元；而转运市场 8 卡 `B200` 服务器价格由 2026 年 5 月前的低于 500 万元涨至 1,800 万元（国际市场约 300 万–370 万元），月租约 33.5 万元（价差约 3.7 倍）。受需求激增影响，近期新增 `Ascend 950DT` 订单交期已排至 2027 年下半年。
+  4. 同日，[法广援引路透社报道](https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261202-%E8%85%BE%E8%AE%AF-%E9%98%BF%E9%87%8C%E5%92%8C%E5%AD%97%E8%8A%82%E6%AD%A3%E5%B0%86%E5%8E%9F%E5%AE%9A%E4%BA%8E%E9%87%87%E8%B4%AD%E8%8B%B1%E4%BC%9F%E8%BE%BE%E4%BA%A7%E5%93%81%E7%9A%84%E9%83%A8%E5%88%86%E9%A2%84%E7%AE%97%E8%BD%AC%E5%90%91%E5%9B%BD%E4%BA%A7%E6%96%B9%E6%A1%88)称，腾讯、阿里巴巴与字节跳动正将原定 2027 年采购/租赁 NVIDIA 芯片的部分预算（腾讯原计划至少 300 亿元人民币，正评估将至多半数转向国产方案）分流至华为、燧原科技（Enflame）、平头哥（T-Head）及寒武纪；[The Register](https://www.theregister.com/off-prem/2026/12/02/huawei-cloud-starts-renting-its-flagship-gpu-clusters-to-the-world/5313893) 亦证实华为云轮值董事长徐直军向《上海证券报》披露，灵衢 `Ascend 950` 超节点（单节点最高 8,192 卡）已开始向少数存在强需求且寻求供应链多元化的海外国家限量开放推理算力租赁。
+- **核心拆解与影响研判**：
+  - **工程与经济性拐点**：`DeepInfer` 公开实测的意义在于首次用大规模生产流量给出了“跨代硬件经济账”——当转运渠道的 `B200` 价格暴涨至国际价约 5 倍、且缺乏原厂售后保修时，单卡推理效率 37%–42% 的 `Ascend 950DT` 在单位 Token 硬件成本上已与走私/转运 `B200` 持平甚至略优，且具备原厂集群维保，解决了大规模 MoE 专家并行下“单卡故障即整实例不可用”的运维痛点。
+  - **行业瓶颈转移**：推理软件栈与 Day-0 模型适配（DeepSeek、智谱 GLM、腾讯 Hy4 Flash 等）正快速追平，真正的约束已从“能不能跑、划不划算”转向“晶圆先进制程产能与 HBM 供给”，这一制约将在 2026–2027 年持续主导中美 AI 算力分化。
+  - **与关注领域关联**：直接关联 **AI 工程推理优化** 与 **芯片出口管制/算力基建**。对于开源推理工程师而言，`DeepInfer` 仓库的 EPLB、UDMA 通信优化及 `batch-invariant` 实现具备直接的工程参考价值。
+  - **后续观察节点**：跟踪 `DeepInfer` 后续是否补齐分布式 KV cache 与 PD 分离调度组件；关注 A 股华为算力链高位标的（今日[财联社复盘](https://www.cls.cn/detail/2550901)显示证通电子 6 连板、常山北明/拓维信息 5 连板）在监管异动提示下的承接力度与业绩兑现节奏。
+- **原文链接**：[GitHub - deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer/) | [华尔街见闻 / 财经](https://wallstreetcn.com/articles/3787164) | [财联社焦点复盘](https://www.cls.cn/detail/2550901) | [The Register](https://www.theregister.com/off-prem/2026/12/02/huawei-cloud-starts-renting-its-flagship-gpu-clusters-to-the-world/5313893)
+
+---

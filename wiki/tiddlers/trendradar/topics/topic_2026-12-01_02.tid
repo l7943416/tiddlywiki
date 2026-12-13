@@ -1,0 +1,36 @@
+caption: Anthropic 格密码量子算法研究引发舆论震荡，密码学界与 Cloudflare 实证澄清“现有加密仍安全”
+created: 20261201133000000
+modified: 20261201133000000
+note-title: Anthropic 格密码量子算法研究引发舆论震荡，密码学界与 Cloudflare 实证澄清“现有加密仍安全”
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-01-02
+tr-char-count: 1528
+tr-daily-ref: TrendRadar/日报/2026-12-01
+tr-date: 2026-12-01
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-01 日报全文|TrendRadar/日报/2026-12-01]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-01]]
+
+# Anthropic 格密码量子算法研究引发舆论震荡，密码学界与 Cloudflare 实证澄清“现有加密仍安全”
+
+- **归档日期**：`2026-12-01` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-01]]
+
+- **一手已核实事实**：
+  - **研究成果内容**：11 月 30 日，Anthropic 公开 4 篇数学论文及对应 Lean 形式化证明（代码库 `anthropics/formal-math`，早在 11 月 16 日已向密码学事件审查组 CIRG 负责任披露）。核心论文针对基于模格（`Module-LWE` 与 `Module-SIS`）的代数结构，提出了一种在 2 的幂次分圆环次数 $n$ 增长时、针对特定参数的量子拟多项式时间（`quasi-polynomial-time`，$n^{\text{poly}(k)\log n}$）算法。
+  - **密码学界与 Cloudflare 核验结论**：CIRG 与 Cloudflare 博客于 11 月 30 日至 12 月 1 日相继发布技术评估，明确指出该成果**对当前已部署的 NIST 后量子标准（`ML-KEM` / `ML-DSA`）及比特币、TLS 等现网加密不构成任何现实威胁**，原因有三：
+    1. **属于“银河系算法”（Galactic Algorithm）**：NIST `ML-KEM` 与 `ML-DSA` 通过固定 $n=256$、放大秩 $k$ 来提升安全等级，在此缩放方式下新算法复杂度依然是指数级的；即便针对最小参数集（`ML-KEM-512`、`ML-DSA-44`），其量子操作量也远高于 $2^{1000}$，比已知最优经典攻击慢出多个数量级。
+    2. **硬件条件不存在**：实现该算法需要数十亿个逻辑量子比特（`logical qubits`）的容错量子计算机，而当前物理硬件仍停留在千比特级别（且破译 RSA / ECC 所需的扩展门槛比格密码低得多）。
+    3. **部分结论反而加固非结构化格**：Anthropic 未能改进任何主流经典攻击算法，也未改进针对非结构化格（`unstructured lattices`）的量子攻击，部分定理反而为其安全性提供了更强理论支撑。
+- **核心拆解**：中文自媒体与部分财经快讯将“理论渐近复杂度突破”演绎为“AI 破解抗量子密码/密码学大地震”，混淆了数学上的渐近改进（Asymptotic）与密码学工程意义上的现实可攻破性。真正值得工程界重视的是“AI + Lean 形式化验证”作为跨领域文献连接器，在密码分析自动化上的加速潜力。
+- **影响及趋势研判**：
+  - **对关注领域**：关乎兴趣域 1（前沿 AI 的科学发现与形式化推理能力边界）。现阶段互联网基础设施（Cloudflare 已实现 `73%` 人类流量 PQC 加密）与个人/机构密文无需恐慌或暂停向 PQC 迁移，反而应按 CIRG 建议坚持 PQC 迁移、采用混合密钥协商（Hybrid）并保持密码敏捷性（Crypto-agility）。
+  - **后续观察节点**：密码学界是否基于 Anthropic 论文思路进一步压缩该算法的常数项或降低适用参数门槛；NIST 是否加快非格类替代公钥算法的标准化进程。
+- **原始链接**：
+  - [Cloudflare Blog — Post-quantum cryptography is still safe](https://blog.cloudflare.com/pq-is-still-safe/)
+  - [CIRG — Initial Assessment of Anthropic’s Findings on Lattice Cryptography](https://cirg.org/statements/1/)
+
+---

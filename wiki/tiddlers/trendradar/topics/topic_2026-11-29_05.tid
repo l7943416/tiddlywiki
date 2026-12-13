@@ -1,0 +1,29 @@
+caption: 【马来西亚本地】MySiren 首次全国 Cell Broadcast 警报演练落地，Petronas KLIA 2 现身疑似大马首个 BYD 1.5MW 闪充枢纽
+created: 20261129133000000
+modified: 20261129133000000
+note-title: 【马来西亚本地】MySiren 首次全国 Cell Broadcast 警报演练落地，Petronas KLIA 2 现身疑似大马首个 BYD 1.5MW 闪充枢纽
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-11
+title: TrendRadar/深度议题/2026-11-29-05
+tr-char-count: 1506
+tr-daily-ref: TrendRadar/日报/2026-11-29
+tr-date: 2026-11-29
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-11
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-11-29 日报全文|TrendRadar/日报/2026-11-29]] · [[当日全平台热榜|TrendRadar/热榜/2026-11-29]]
+
+# 【马来西亚本地】MySiren 首次全国 Cell Broadcast 警报演练落地，Petronas KLIA 2 现身疑似大马首个 BYD 1.5MW 闪充枢纽
+
+- **归档日期**：`2026-11-29` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-11-29]]
+
+- **一手已核实事实**：
+  - **MySiren 全国首测完成与盲区排查**：据 [Lowyat.NET](https://www.lowyat.net/2026/410568/mysiren-goes-off-first-nationwide-test/) 与 [MDROID 中文版](https://mdroid.my/cn/2026/11/29/mysiren-first-nationwide-test-no-alert-iphone-android-settings-guide/) 核实，马来西亚通讯及多媒体委员会（MCMC）于今日（11 月 29 日）**10:10–10:30 AM** 进行国家早期预警系统 `MySiren` 首次全国测试，推送双语测试讯息（“MySiren UJIAN / TEST”）。该系统基于 4G/5G 基站小区广播（CBS），支持 8 类警报，其中仅 **National Alert** 与 **Extreme Alert** 强制推送且穿透静音/勿扰模式，**Active Shooter Alert** 则采用无声无震动模式。MCMC 列明基础系统门槛为 **iPhone 11 及以上（`iOS 27.2+`）**、**`Android 12+`**、**Huawei `EMUI 16+`**，未达标设备继续沿用 NADMA 短信预警。
+  - **BYD 1.5MW 闪充站现身 Petronas KLIA 2**：据 [SoyaCincau 现场实拍报道](https://soyacincau.com/2026/11/29/petronas-klia-2-the-1st-byd-flash-charging-hub-malaysia/)，雪邦 Petronas KLIA 2 加油站（Gentari 此前公告关闭至 11 月 30 日升级，前身为 2025 年 7 月起禁用的 NGV 加气站）已安装 **6 根 BYD Flash Charging 闪充桩**（每桩服务 2 车，最多同时充 12 车），有望成为马来西亚首个 BYD 闪充中心。该技术单桩峰值功率达 **1.5MW（1,500kW）**（官方指标 10%→70% 约 5 分钟、10%→97% 约 9 分钟），每套机柜内置 185kWh 电池储能（单站双柜合计 370kWh BESS，平峰期以 100–560kW 向电网缓充）以避开局部电网过载。目前巴生谷仅 3 家 Denza 展厅站点启用（暂限 Denza Z9 GT 与 D9 Prestige AWD），预计 **12 月**随专用 App 上线后向全品牌 EV 开放；BYD 马来西亚目标为 2026 年底前投运 12 个站点、2027 年底扩至 130 个站点。
+- **核心拆解与影响研判**：
+  - **民生与基础设施意义**：`MySiren` 首测暴露了旧系统版本或关闭“无线紧急警报”开关造成的接收断层，且需注意官方提示**防诈骗红线**（无需点击链接、无需提供 OTP 或付费开通）。而 `Petronas KLIA 2` 的“储能缓冲 + 兆瓦级闪充”模式，对于马来西亚机场高速走廊电网扩容受限站点具有示范效应，直接缓解纯电长途补能排队瓶颈。
+  - **观察点**：**11 月 30 日** Petronas KLIA 2 站点解封后 Gentari 与 BYD 的正式投运公告与费率标准；下月 BYD Flash Charging App 开放全品牌车型接入的实际兼容性。
+
+---

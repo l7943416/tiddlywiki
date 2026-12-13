@@ -1,0 +1,28 @@
+caption: 【AI 工程】agy / Gemini 生态突发双重告警：ACP 自定义 Agent 四倍配额消耗与第三方调用整号封禁
+created: 20261129133000000
+modified: 20261129133000000
+note-title: 【AI 工程】agy / Gemini 生态突发双重告警：ACP 自定义 Agent 四倍配额消耗与第三方调用整号封禁
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-11
+title: TrendRadar/深度议题/2026-11-29-01
+tr-char-count: 1985
+tr-daily-ref: TrendRadar/日报/2026-11-29
+tr-date: 2026-11-29
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2026-11
+tr-urls-count: 5
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-11-29 日报全文|TrendRadar/日报/2026-11-29]] · [[当日全平台热榜|TrendRadar/热榜/2026-11-29]]
+
+# 【AI 工程】`agy` / Gemini 生态突发双重告警：ACP 自定义 Agent 四倍配额消耗与第三方调用整号封禁
+
+- **归档日期**：`2026-11-29` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-11-29]]
+
+- **一手已核实事实**：
+  - **ACP 配额 4 倍消耗回归**：据 [antigravity-cli Issue #1890](https://github.com/google-antigravity/antigravity-cli/issues/1890) 实测，自 `agy` `1.5.17` 起，运行 `agy acp --agent <custom-agent>`（即 `agentScript=true`）在 `Gemini 4 Neon (XHigh)` 下消耗的每周及 5 小时配额为 `1.5.16` 版本的 **4.001 倍**（每 1 个周配额百分点对应 API 等价用量从 `$6.0022` 骤降至 `$1.5001`）；同期默认代理 `agy acp`（不带 `--agent`）在 `1.5.16` 与 `1.5.17` 中均为 1.00 倍（`$5.9999`–`$6.0001`）。该 Issue 同时关联到 `1.5.17` 中已存在的安全检查 HTTP 429 升级消耗约 2.6 倍配额（#1886）及并发启动自动恢复活跃会话（#1872/#1884）问题。
+  - **第三方工具绑定引发整号封禁**：据 [Android Headlines 核实报道](https://www.androidheadlines.com/2026/11/using-gemini-subscriptions-in-third-party-coding-tools-can-get-your-entire-google-account-banned.html) 与 [Hacker News 讨论源帖](https://twitter.com/complex_maths/status/2126864616538165581)，多名开发者（包括 `@itsnoahd`）通过 `OpenCode`、`T3Code` 或外部包装器调用 Google AI / Gemini 订阅后，不仅 AI 权限被停，其整个 Google 账号（含 Gmail、Google Drive）被一并封禁。Google DeepMind 的 Logan Kilpatrick 已在 X 公开回应承诺团队将修复该问题，但尚未给出具体方案与解封细则。
+  - **IPv6 隧道触发区域封锁与规则清理建议**：[Gea-Suan Lin 实证日志](https://blog.gslin.org/archives/2026/11/29/13398/%e7%94%a8-agy-%e6%99%82%e9%81%87%e5%88%b0%e5%9c%b0%e5%8d%80%e9%99%90%e5%88%b6%e7%9a%84%e5%95%8f%e9%a1%8c/) 确认，Linux 主机挂载 HE IPv6 tunnel 时，由于 `getaddrinfo` / Happy Eyeballs 随机走 IPv6 出口，会间歇性触发 `agy` 返回 `FAILED_PRECONDITION (code 400): User location is not supported for the API use`，关闭 tunnel 后故障消失。此外，Google DeepMind Staff Engineer Philipp Schmid 在 [量子位整理的实践分享](https://www.qbitai.com/2026/11/513555.html) 中指出，面向 `Gemini 4 Neon` 应删除过时且相互冲突的旧全局规则，减少模型在规则冲突上耗费推理 Token。
+- **核心拆解与影响研判**：
+  - **影响**：直接命中个人核心 AI 工程栈（`agy`、`OpenCode`、`GEMINI.md`）。Google 当前对消费者 OAuth 订阅与开发者运行时之间缺少账密隔离：一旦风控判定违反服务条款（ToS），惩罚面波及主账号全系个人服务；同时 `1.5.17` 的自定义 Agent 4 倍配额系数（若属实且未回滚）会显著缩短重度编排工作流的可用额度窗口。
+  - **实操建议与观察点**：严格禁止将主力 Google 账号的 Gemini 订阅通过第三方包装器或非官方 OAuth 代理接入 `OpenCode` 等工具；测试新工具或高并发脚本务必使用独立隔离账号；检查本地 `agy` 版本与自定义 `--agent` 配额损耗，并精简相互冲突的 `GEMINI.md` 约束；关注 Issue #1890 官方定性（Bug 还是未公开计费策略）以及 Logan Kilpatrick 后续公布的账号隔离/解封方案。

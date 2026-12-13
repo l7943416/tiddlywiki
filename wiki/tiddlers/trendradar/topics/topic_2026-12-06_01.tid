@@ -1,0 +1,37 @@
+caption: OpenAI 与 Anthropic 罕见联合确认“发现互联网密码学底层弱点”，全球加速后量子迁移
+created: 20261206133000000
+modified: 20261206133000000
+note-title: OpenAI 与 Anthropic 罕见联合确认“发现互联网密码学底层弱点”，全球加速后量子迁移
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-06-01
+tr-char-count: 1507
+tr-daily-ref: TrendRadar/日报/2026-12-06
+tr-date: 2026-12-06
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-06 日报全文|TrendRadar/日报/2026-12-06]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-06]]
+
+# OpenAI 与 Anthropic 罕见联合确认“发现互联网密码学底层弱点”，全球加速后量子迁移
+
+- **归档日期**：`2026-12-06` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-06]]
+
+- **一手已核实事实**：
+  - 2026 年 12 月 5 日，Anthropic 与 OpenAI 发布联合声明，确认双方研究人员在测试**未发布前沿模型**期间，各自独立发现保护互联网的现有部分密码学算法存在**底层数学弱点**（此前已存在，而非新引入漏洞）。
+  - 声明明确指出：该弱点**不影响 NIST 后量子密码（PQC）标准**，也与 Anthropic 近期公开的格密码（lattice cryptography）论文无关，目前不对公众构成即时威胁；两家公司已向美国政府通报并封存研究方法与发现时间线，同时将自身系统的 PQC 迁移计划从数年提前至 **2027 年上半年**（核心系统更早完成）。
+  - 此前 12 月 2 日 NSA 已发布紧急通告敦促加速向 PQC 过渡；密码学家 Bruce Schneier 援引可靠信源称 **ECC P-256** 存在密码学意义上的“削弱”（注：未公开具体攻击复杂度）。
+  - 基础设施侧已出现密集联动：OpenSSH 已将 `ssh-keygen` 默认密钥从 `Ed25519` 改为 `ECDSA P-384`，并于 12 月 6 日合入复合签名 `ML-DSA-87 / ECDSA P-384` 支持；Chrome 安全团队计划于 **2027 年 3 月 15 日**起不再信任 P-256 CA 密钥；Let's Encrypt 建议客户端默认改用 P-384 或 RSA-3072，目标 2027 年 2 月初提供 ML-DSA 证书。
+  - 金融市场层面，受加密安全恐慌叠加过去 3 天约 12 亿美元沉睡超 7 年的早期比特币异动影响，比特币跌破 5 万美元并一度下探 4.1 万美元区间。
+- **核心拆解与实际影响**：
+  - **研判**：此次事件标志着前沿 AI 的数学推理能力首次实质性触及商用密码学安全边界。即便当前属于“理论复杂度削弱”（little-b break）而非“即时可破”（big-B break），但由于主流浏览器、CA 机构与 OpenSSH 均已给出 2027 Q1–Q2 的硬性淘汰/迁移时间窗，密码学基础设施升级周期已被大幅压缩。
+  - **与个人技术栈关联**：日常 Linux 服务器运维、Git/SSH 密钥管理及自托管服务 TLS 证书配置需提前排查 P-256 / Ed25519 依赖，优先跟进 OpenSSH 复合后量子算法与 Let's Encrypt 的 P-384 / ML-DSA 路线。
+- **原文链接**：
+  - [Anthropic & OpenAI 官方联合声明](https://www.anthropic.com/news/joint-statement-cryptography)
+  - [int08h 技术复盘：Yes, P-256 is probably cooked](https://www.int08h.com/post/how-cooked-are-your-keys/)
+  - [OpenSSH 复合 ML-DSA 87 / ECDSA P-384 提交记录](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94)
+  - [华尔街见闻：OpenAI 和 Anthropic 罕见联合确认](https://wallstreetcn.com/articles/3787441)
+
+---

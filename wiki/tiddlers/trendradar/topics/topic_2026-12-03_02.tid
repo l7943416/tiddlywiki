@@ -1,0 +1,29 @@
+caption: 黄仁勋国会听证风暴与涉华芯片流向调查发酵，合规冲击直接传导至马来西亚数据中心供应链
+created: 20261203133000000
+modified: 20261203133000000
+note-title: 黄仁勋国会听证风暴与涉华芯片流向调查发酵，合规冲击直接传导至马来西亚数据中心供应链
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-12
+title: TrendRadar/深度议题/2026-12-03-02
+tr-char-count: 1884
+tr-daily-ref: TrendRadar/日报/2026-12-03
+tr-date: 2026-12-03
+tr-domain: 芯片管制与宏观财经
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 6
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-03 日报全文|TrendRadar/日报/2026-12-03]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-03]]
+
+# 黄仁勋国会听证风暴与涉华芯片流向调查发酵，合规冲击直接传导至马来西亚数据中心供应链
+
+- **归档日期**：`2026-12-03` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-12-03]]
+
+- **一手已核实事实**：
+  1. **美国国会听证与内部证词矛盾**：据 [AP News](https://apnews.com/article/jensen-huang-nvidia-congress-e590c3898a1126c8bdd5f3ecacbaf9df) 与[华尔街见闻](https://wallstreetcn.com/articles/3787214)报道，英伟达 CEO 黄仁勋于 12 月 1 日接受众议院外事委员会与对华问题特别委员会约 12 小时的闭门质询，12 月 3 日出席参议院银行委员会公开听证；期间重点涉及前 Megaspeed 高管 Alice Huang 疑似与中方情报关联及芯片去向问题。众议员 Gregory Meeks 称，黄仁勋首次承认部分芯片（未必直接来自英伟达）流入中国，且英伟达总法律顾问 Tim Teter 的证词与黄仁勋存在矛盾（Teter 否认自己负责出口管制合规，并披露 Alice Huang 曾在 5 月随访期间向黄仁勋谋求中国政府事务职位），令议员质疑英伟达出口合规“无人真正负责”。
+  2. **行政与立法博弈**：美国商务部长卢特尼克原定 12 月 10 日出席参议院公开听证，在白宫被曝一度叫停且参院共和党威胁传唤后，改期至 **12 月 17 日**接受闭门宣誓问询（[华尔街见闻](https://wallstreetcn.com/articles/3787224)）；美国国会正推动《Chip Security Act》与《AI Overwatch Act》等强化出口监管法案，中国外交部发言人毛宁 12 月 3 日回应称具体情况不了解，但对美对华芯片出口管制的立场是一贯的（[华尔街见闻](https://wallstreetcn.com/articles/3787274)）。
+  3. **英伟达技术与市场对冲，以及中国大厂预算转向**：听证间隙黄仁勋意外现身华盛顿 GTC，展示与 SpaceX 合作的 `Kyber Galaxy` 太空计算系统（基于 `Vera Rubin NVL72`，72 颗 Rubin GPU + 36 颗 Vera CPU，计划 2027 年入轨）以及富士康将在休斯敦生产的 `DSX POD` 模块化 AI 工厂；但英伟达周三仍收跌 `3%`（报 `151.72` 美元）。同时据[雷锋网](https://www.leiphone.com/category/zaobao/H7YrHIpu2DioWTLG.html)引述知情人士报道，受美国收紧限制影响，腾讯、阿里、字节跳动正考虑将 2027 年原计划用于英伟达芯片及算力服务的部分预算（三家合计体量或达千亿元级）转向国产替代。
+  4. **直接波及马来西亚数据中心生态**：据 [Lowyat.NET](https://www.lowyat.net/2026/410828/dayone-cut-ties-with-speedmatrix/)（引述 The Edge Malaysia）12 月 3 日报道，总部位于新加坡、在柔佛重仓扩张（此前宣布 2026 年底前在马投资超 69.6 亿美元）的超大规模数据中心运营商 **DayOne Data Centers** 已于 11 月 24 日通知贷款方，将在 90 天内终止与 **Speedmatrix**（即涉案企业 Megaspeed 的马来西亚子公司）的 **18MW** 数据中心容量租约；此前美国政府上月已将 Megaspeed 及其大马子公司 Speedmatrix 列入实体清单，马来西亚投贸部（MITI）与投资发展局（MIDA）亦提醒本地数据中心运营商避免为这 7 家被美拉黑实体提供托管与租赁服务。
+- **影响及趋势研判**：
+  - **芯片监管与东南亚节点的双重绑定**：此次风波把“芯片走私审查”从离岸贸易延伸到了东南亚本地数据中心机柜的最终租户穿透（KYC/KYCC）层面。柔佛与马来西亚数据中心产业在承接国际云厂与主权 AI 算力投资时，将面临更严格的合规清洗成本；同时，美方若推进《Chip Security Act》一类的片上追踪/位置验证（及英伟达面向非美新云厂商的 GPUzilla 库存监管），硬件供应链与区域算力租赁模式都将被迫合规化。
+  - **后续观察节点**：12 月 3 日参议院公开听证后续发酵、12 月 17 日商务部长卢特尼克闭门作证、美国国会年底前涉芯片立法动向。

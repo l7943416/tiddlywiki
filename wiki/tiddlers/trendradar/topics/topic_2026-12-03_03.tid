@@ -1,0 +1,28 @@
+caption: 开源大模型与 Agent 工程多点突破：DeepInfer 昇腾代码开源、混元日调用破百亿级、Amazon Ergo 开源与 ext 的 eBPF 式 Harness 架构
+created: 20261203133000000
+modified: 20261203133000000
+note-title: 开源大模型与 Agent 工程多点突破：DeepInfer 昇腾代码开源、混元日调用破百亿级、Amazon Ergo 开源与 ext 的 eBPF 式 Harness 架构
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-03-03
+tr-char-count: 2235
+tr-daily-ref: TrendRadar/日报/2026-12-03
+tr-date: 2026-12-03
+tr-domain: AI 工程与大模型
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 6
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-03 日报全文|TrendRadar/日报/2026-12-03]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-03]]
+
+# 开源大模型与 Agent 工程多点突破：`DeepInfer` 昇腾代码开源、混元日调用破百亿级、`Amazon Ergo` 开源与 `ext` 的 eBPF 式 Harness 架构
+
+- **归档日期**：`2026-12-03` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-03]]
+
+- **一手已核实事实**：
+  1. **DeepSeek 开源昇腾生产推理代码**：DeepSeek 在 [GitHub: deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer)（Apache-2.0）正式开源面向 `DeepSeek-V4.1-Flash` 的生产级离线推理引擎 `DeepInfer`，同时支持 NVIDIA `SM100` GPU 与华为 `Ascend 950 / 950DT` NPU（基于 `Linux`、`GCC >= 13.0`、`Python 3.12`、`CANN 9.3`）。据项目 `2026.11.28` 更新记录，针对 Ascend 950DT 引入融合注意力、`Mega Gate`、`Mega-MHC`、`FP8 einsum` 输出、原生 `DeepSelect`、批不变推理（`DEEPINFER_BATCH_INVARIANT=1`）、确定性采样及 `UDMA` 优化的 EPLB 与 `hugepages` KV 缓存，并给出了 `8 NPU` prefill / `64 NPU` decode 的昇腾 950 基准测试。但[《科创板日报》12 月 3 日产业链调研](https://www.cls.cn/detail/2552266)显示，昇腾超节点虽带动上游 224G/448G 高速互联与先进封装订单，但多数企业仍受限于产能爬坡与 6 个月左右的验证周期，中游如深圳华强 AI 算力综合服务占总营收尚不足 `0.4%`，商业化业绩兑现仍处早期。
+  2. **腾讯混元 Hy4 与开源模型生态**：据[澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34615244)报道，12 月 2 日腾讯混元 `Hy4` 系列单日 Tokens 调用量首次突破 **100 万亿（100T）**；其中轻量版 `Hy4flash` 定价为输入 0.5 元/输出 2 元每百万 Tokens（缓存命中 0.02 元），在 `OpenCode` 平台两周内（11 月 16–30 日）累计处理 `125T` Tokens、独立试用用户 `16.48` 万；两款模型均已开源，并通过 `AngelSlim` 开源 `GGUF` 量化权重（最小版本约为原版 30%）。
+  3. **亚马逊开源 1.1T 智能体模型 `Amazon Ergo`**：据 [AWS 官方产品页与文档](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)及[开源中国](https://www.oschina.net/news/504039/amazon-ergo)，AWS 在 re:Invent 推出开放权重 MoE 模型 `Amazon Ergo-1.0`（总参数 `1.1 万亿`，每 token 激活 `55B`），专攻长时程软件工程与企业 Agent 任务。
+  4. **`ext`：用 eBPF 思想重构 Agent Harness**：UT Austin 研究团队发布的 [Agent Harnesses Need Their eBPF](https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/)（12 月 1 日发表、今日登上 Hacker News）实证了让模型直接持有上下文仪表盘会引发“上下文焦虑”（长任务成功率从 92% 跌至 52%），而让 Agent 自由修改自身 Harness 代码（如 Exo）在 7 次预算防护测试中全部绕过或失效。该研究提出 **`ext`**：借鉴 Linux eBPF 模型，将上下文压缩（`PreCompact`）、工具输出裁剪（`PostToolUse`）、推理力度与停止检查（`Stop`）抽象为受限无循环 Python 子集策略，加载前由 **Z3 SMT 验证器**（约 24ms）形式化证明其不违反内建不变量与预算硬约束，可在**不修改 `Claude Code` 源码**的前提下通过原生 Hooks 与本地 HTTP 代理外挂运行，在 550+ 次测试中实现 **0 规则违规**，并在 100K 上下文预算下显著缓解压缩抖动（Compaction Thrashing）。
+- **影响及趋势研判**：
+  - **对 AI 工程工作台的直接启发**：从模型层（`DeepInfer` 的批不变推理与确定性采样、`Hy4flash` 的 0.02 元缓存命中定价、`Ergo` 的 55B 激活大 MoE）到运行框架层（`ext` 把 Harness 策略与不可信执行核心解耦，用 Z3 静态验证 Hook 策略），AI 工程的重心正在从“堆砌模型提示词”转向“确定性系统工程 + 可验证的 Harness 控制面”。对本地使用 `Antigravity`/`Claude Code`/`OpenCode` 的开发者而言，`Hy4flash` GGUF 量化权重及 `ext` 的 Hook+Proxy 架构极具参考与实测价值。

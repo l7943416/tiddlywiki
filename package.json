@@ -10,7 +10,8 @@
     "dev": "tiddlywiki wiki --listen port=8080",
     "build": "tiddlywiki wiki --build index && rm -rf wiki/output/files && cp -r wiki/files wiki/output/files",
     "build:static": "tiddlywiki wiki --build static && rm -rf wiki/output/files && cp -r wiki/files wiki/output/files",
-    "sync:obsidian": "uv run --with pillow --with pyyaml python3 scripts/import_obsidian.py"
+    "sync:obsidian": "uv run --with pillow --with pyyaml python3 scripts/import_obsidian.py",
+    "sync:trendradar": "python3 scripts/import_trendradar.py"
   },
   "dependencies": {
     "tiddlywiki": "^5.4.1"

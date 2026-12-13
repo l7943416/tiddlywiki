@@ -1,0 +1,31 @@
+caption: 前沿 AI 治理与路线分化：Anthropic 公布 Loss 曲线反驳限速、OpenAI 拓扑论文存疑且转向“拼营收”、Antigravity 支持港澳并收紧 Ultra 配额
+created: 20261205133000000
+modified: 20261205133000000
+note-title: 前沿 AI 治理与路线分化：Anthropic 公布 Loss 曲线反驳限速、OpenAI 拓扑论文存疑且转向“拼营收”、Antigravity 支持港澳并收紧 Ultra 配额
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-05-04
+tr-char-count: 2585
+tr-daily-ref: TrendRadar/日报/2026-12-05
+tr-date: 2026-12-05
+tr-domain: AI 工程与大模型
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 7
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-05 日报全文|TrendRadar/日报/2026-12-05]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-05]]
+
+# 前沿 AI 治理与路线分化：`Anthropic` 公布 Loss 曲线反驳限速、`OpenAI` 拓扑论文存疑且转向“拼营收”、`Antigravity` 支持港澳并收紧 Ultra 配额
+
+- **归档日期**：`2026-12-05` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-05]]
+
+- **涉及跨平台共振**：知乎 `#11` / `#12` / `#16`、华尔街见闻 `#9`、Anthropic 官网、MLQ.AI、Android Authority、Google Antigravity FAQ
+- **【一手已核实事实】**：
+  - **Anthropic 公开预训练 Loss 曲线**：12 月 4 日，Anthropic 联合创始人 `Jared Kaplan` 发文直接回应 OpenAI 首席科学家 `Jakub Pachocki` 此前关于按预训练 Loss 协调“前沿 AI 限速”的提议。Anthropic 披露其 2026 年大多数前沿 Claude 模型均处于 **`< 1e26 FLOPs`** 区间，并列举对比数据：从 `GPT-4o → o1 → o3`，预训练 Loss 曲线几乎持平，但由强化学习（RL）驱动的能力指数（AECI）从 `127 → 142.5 → 149`；`Claude 3.5 / 3.6 / 3.7 Sonnet` 亦以近似预训练规模将 AECI 推升至 `130 → 133 → 140`（文中亦提及 `Claude Haiku/Sonnet/Opus 5.5`、`Fable 5.1/5.2`、`Mythos 5.1/5.2` 的内部趋势对比）。Anthropic 警告单设预训练门槛既对后训练 RL 跃迁“失明”、易引发 Goodhart 指标博弈，又可能把前沿竞争挤向安全研究更不充分的大规模 RL 阶段。
+  - **OpenAI 否定四维光滑庞加莱猜想手稿存验证缺口**：OpenAI 在 [github.com/openai/math](https://github.com/openai/math) 公开 `family-381` 共 6 篇未同行评审手稿（主论文 177 页，通过 Khovanov 同调构造反例），称由未发布模型配合约 3 小时思考预算生成。但关键事实在于：配套 `Lean` 形式化代码（`smooth_dimension_four_false`）采用的是**不同于主论文的证明路径**，且 PR #7 明确注明在提交前**未完整运行 `Lean` 与 `Comparator` 检查**；截至 12 月 5 日上午，尚无独立拓扑学者完成同行评审确认。
+  - **OpenAI IPO 前收紧商业化指标**：据《The Information》及华尔街见闻转引内部备忘录，`Greg Brockman` 要求将核心北极星指标从用户周活（当前约 `12 亿 WAU`、`1 亿付费用户`）全面切换为以 6 个月为窗口的“时间折现营收（`time-discounted revenue`）”。OpenAI 11 月下旬年化营收已破 **`500 亿美元`**，但仍较 Q4 内部目标低约 `20%`；公司目前已关停 `Sora`，并在筹备 IPO 前将新一轮至多 `200 亿美元` 融资估值目标由 `1.4 万亿` 下调至 **`1.25 万亿美元`**。
+  - **Google Antigravity 与 AI Ultra 配额调整**：Google 于 12 月 3 日更新 `Antigravity` 官方 FAQ，将亚洲支持地区从 `42` 扩至 **`44` 个**，正式纳入**中国香港与中国澳门**（与马来西亚、新加坡同列，中国大陆仍不在支持列表；账号归属地与出口 IP 须同时满足支持地区要求）。同时 FAQ 明确服务条款（ToS）禁止第三方工具绕过鉴权或劫持 OAuth，但允许使用未修改的原版 `agy -p` 及标准 `ACP` 调用。另一方面，多家 `Google AI Ultra` 订阅用户反馈 12 月 1 日后周配额下调约 **`40%`**（如 20x 档由约 `2,200` 单位降至约 `1,300` 单位，5x 档降至 `325` 单位），且平台下线 `Gemini 3.8 Flash/Argon`，使开发工作流转向 token 消耗更高的 `Gemini 4 Carbon` / `Gemini 4 Neon`。
+- **【影响及趋势研判】**：
+  - 前沿实验室正在公开承认两件事：一是能力增长重心已从预训练转向后训练 `RL + Agentic` 工具调用；二是高算力订阅和推理补贴正在承压（OpenAI 切营收、Google 缩配额、停更高消耗低价档位）。
+  - 对本地 AI Coding 工作流而言，`Antigravity` 对原生 `agy -p` / `ACP` 与第三方 OAuth 代理的合规边界已经写明（切勿使用下文 GitHub 榜中的“免费代理薅额度”项目）；配额收缩背景下，合理把常规轻量任务分流至本地小参数模型或按需路由将更有实际收益。
+- **原文链接**：[Anthropic 研究博客](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) · [MLQ.AI（OpenAI 拓扑手稿核查）](https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/) · [华尔街见闻（OpenAI 指标切换）](https://wallstreetcn.com/articles/3787413) · [Google Antigravity FAQ](https://antigravity.google/docs/faq/) · [IPNet.coffee（港澳支持机制分析）](https://ipnet.coffee/en/news/antigravity-hong-kong-macau-supported) · [Android Authority（Google AI Ultra 配额下调）](https://www.androidauthority.com/gemini-ai-ultra-usage-reduction-3743159/)

@@ -1,0 +1,33 @@
+caption: 亚马逊首推 1.1T 开放权重模型 Amazon Ergo 对撞高盛“Token 支出停滞”预警
+created: 20261202133000000
+modified: 20261202133000000
+note-title: 亚马逊首推 1.1T 开放权重模型 Amazon Ergo 对撞高盛“Token 支出停滞”预警
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-02-03
+tr-char-count: 1917
+tr-daily-ref: TrendRadar/日报/2026-12-02
+tr-date: 2026-12-02
+tr-domain: AI 工程与大模型
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-02 日报全文|TrendRadar/日报/2026-12-02]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-02]]
+
+# 亚马逊首推 1.1T 开放权重模型 `Amazon Ergo` 对撞高盛“Token 支出停滞”预警
+
+- **归档日期**：`2026-12-02` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-02]]
+
+- **一手已核实事实**：
+  1. 据[亚马逊官方技术公告](https://www.aboutamazon.com/amazon-ergo)（2026-12-01 发布），亚马逊前沿模型研究团队（FMR）正式推出开放权重代理推理模型 **`Amazon Ergo`**。该模型采用 MoE 架构，总参数 **1.1T**、单 Token 激活 **55B**，支持 **1M** 上下文窗口与 **128K** 最大输出，权重已以 `Amazon Ergo Open-Weights License` 上传 Hugging Face，首日支持 `SGLang` 与 `vLLM` 部署，并适配 `Claude Code`、`Codex`、`OpenCode` 与 `Kiro`。
+  2. 性能与成本方面，官方公布 `Ergo` 在 `DeepSWE` 取得 `74.2%`、`FrontierSWE v2` 取得 `31.5`、`Terminal-Bench 4.0` 取得 `46.2%`；在 Amazon Bedrock 上依托 `AWS Trainium3` 运行，输出速度超过 **400 Token/秒**，定价为输入 **1 美元 / 百万 Token**（缓存输入 0.03 美元）、输出 **3 美元 / 百万 Token**；而在搭配专用 SRAM 芯片的 `Trainium3SR`“Turbo 模式”有限预览中，生成速度可达 **2,200 Token/秒**。
+  3. 与此同时，[高盛周末宏观电话会纪要](https://wallstreetcn.com/articles/3787139)（华尔街见闻报道）释放出截然相反的产业冷水信号：高盛 FICC 联席主管 Anshul Sehgal 指出，此前维持约 10% 月度增速的 AI **Token 支出**在过去 6 周“趋于停滞”。具体高频证据包括：企业支出平台 Ramp 显示 Token 支出在 7 月激增 42% 后，8–9 月合计增速骤降至 **1.5%**；聚合平台 OpenRouter 过去 4 周 Token 消耗量飙升 **39%**，但总支出增速近乎为零；Silicon Data 的 Token 价格指数已从 5 月的逾 2.0 跌至 **0.71**。
+  4. 财务剪刀差正在扩大：高盛统计 Meta、微软、亚马逊、苹果、Alphabet 与甲骨文六大巨头季度资本支出高达 **2,330 亿美元**，而同期折旧规模仅约 **550 亿美元**；年初至今全球 AI 相关发债达 **7,050 亿美元**。卖方分析师已将 2027 年 AI 资本开支预测下调约 10%，远期预测下调 30%–40%。
+- **核心拆解与影响研判**：
+  - **“杰文斯悖论”短期失效的本质**：过去两年支撑数千亿美元算力 CapEx 的核心假设是“单位推理降价 → 用量指数放大 → 厂商总收入扩表”。但当前 `Amazon Ergo` 依托自研 `Trainium3`/`Trainium3SR` 将 1.1T 级编程模型的定价打到 `$1 / $3` 且实现 400–2200 tok/s，叠加国产开源模型与推理优化竞争，导致 Token 价格跌幅远超实际付费调用量的增量（OpenRouter 用量 +39% 但收入持平）。
+  - **软件冷与硬件热的背离**：高盛报告同时揭示了一个反直觉现象——云上 Token 收入增速停滞的同时，Prysmian 低压电缆（订单排至 2027 年底）与 Rolls-Royce 备用电源（订单排至 2028 年）等物理电力/基建订单依然饱满。这意味着已开工的数据中心物理建设具有长周期刚性，但二级市场对高估值算力股及 AI 信用债利差（美国 CCC 级高收益债利差已走阔至 1,200 bp 以上）的定价逻辑正由“算力无上限扩张”转向“折旧与商业化 ROI 审计”。
+  - **后续观察节点**：观察 `Amazon Ergo` 在独立第三方编程榜单（而非自测 held-out 集）的真实口碑与开源社区量化微调生态；追踪美联储 12 月 8–9 日议息会议及科技企业债利差动向。
+- **原文链接**：[Introducing Amazon Ergo（官方原文）](https://www.aboutamazon.com/amazon-ergo) | [华尔街见闻（高盛电话会）](https://wallstreetcn.com/articles/3787139)
+
+---

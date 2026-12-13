@@ -1,0 +1,29 @@
+caption: DeepSeek 撤下三级开源风险管理政策，与 Maxwell 在 B200 上将 DeepSeek-V4.1-Flash 推理加速至超越 GB300
+created: 20261207133000000
+modified: 20261207133000000
+note-title: DeepSeek 撤下三级开源风险管理政策，与 Maxwell 在 B200 上将 DeepSeek-V4.1-Flash 推理加速至超越 GB300
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-07-02
+tr-char-count: 1220
+tr-daily-ref: TrendRadar/日报/2026-12-07
+tr-date: 2026-12-07
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-07 日报全文|TrendRadar/日报/2026-12-07]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-07]]
+
+# DeepSeek 撤下三级开源风险管理政策，与 Maxwell 在 B200 上将 DeepSeek-V4.1-Flash 推理加速至超越 GB300
+
+- **归档日期**：`2026-12-07` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-07]]
+
+- **一手已核实事实**：
+  - 据财闻 12 月 5 日报道及第三方变更监控项目 DeepSeek Monitor Archive 记录，DeepSeek 于 12 月 3 日在官网透明度中心上线《DeepSeek AI 系统性风险管理政策摘要》，但于 12 月 4 日凌晨 00:13 的快照中被监测到已悄然移除中英文入口及 PDF 链接，截至目前官方未发布任何下架说明或替代声明。
+  - 原政策文件曾为开放权重（open weights）划定 L1–L3 三级门槛：低于最强开源模型的 L1 可直接发布；追平/超越最强开源模型的 L2 须经红线分析、风险缓解与委员会批准；追平/超越整体前沿模型的 L3 须记录到足够安全余裕方可公开权重。政策撤下后，其下一代旗舰模型的开放权重承诺重新处于无公开文本约束状态。
+  - 另一方面，在开源模型推理工程侧，DoubleAI 团队公布代码执行优化模型 Maxwell 对 `DeepSeek-V4.1-Flash` 在 NVIDIA B200 硬件上的全栈推理优化结果：在超过 100 路并发智能体会话场景下，B200 上的端到端服务性能不仅达到 vLLM 峰值吞吐量的 3 倍、单用户响应提速 2 倍（128 并发时单智能体延迟约为 vLLM 的一半，单路延迟较最佳公开配置快约 30%），而且整体吞吐与延迟表现**超过了已公开的同类 NVIDIA GB300 配置**。
+- **影响及趋势研判**：
+  - **开源权重治理不确定性上升**：在中美监管与 EU AI Act 合规压力交织下，头部开放权重厂商的发布边界正处于动态博弈期。依赖 DeepSeek 系列自托管的工程团队需保留多模型路由弹性（如同步兼容 Qwen4、Gemma 4 等权重），切勿假定未来旗舰版本必然延续无条件开放。
+  - **软件栈优化重塑算力性价比**：Maxwell 的实证表明，在多轮工具调用（multi-turn tool calls）主导的 Agentic 负载中，端到端延迟与并发调度优化可以跨越一代硬件代差（B200 追平并反超 GB300）。结合今日 GitHub 趋势榜密集涌现的本地异构推理引擎（`Strata`、`magnitude`、`basalt`、`omlx`），2026 年底 AI 工程重心正明显向“推理效率与本地硬件榨干”倾斜。
+- **原文链接**：[硬是要学（DeepSeek 撤下政策）](https://www.soft4fun.net/tech/news/deepseek-removes-ai-risk-management-policy-open-weights.htm) ｜ [DoubleAI Maxwell 工程报告](https://www.doubleai.com/research/gb300-speed-on-b200-hardware)

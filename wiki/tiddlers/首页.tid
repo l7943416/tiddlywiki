@@ -1,5 +1,5 @@
 created: 20261212160000000
-modified: 20261213042500000
+modified: 20261213043500000
 tags: 导航
 title: 首页
 type: text/vnd.tiddlywiki
@@ -30,6 +30,21 @@ type: text/vnd.tiddlywiki
 |''[[文艺春秋数据库]]'' |<$count filter="[tag[db-lit-sinchew]]"/> 篇副刊 |时间轴 · 按专栏分组 · 花踪专题 · 按年份 · 长篇深度 · 新诗专辑 |
 |''[[作者数据库]]'' |<$count filter="[tag[db-lit-author]]"/> 位规范作者 |核心高频 · 单行本作家 · 文艺春秋高产榜 · 全表 · 卡片墙 · 圈层看板 |
 |''[[剪藏蒸馏账本数据库]]'' |<$count filter="[tag[db-clippings-ledger]]"/> 篇剪藏 |全量账本 · 按蒸馏状态分组 · 纠偏警示清单 |
+|''[[TrendRadar 热门话题数据库]]'' |<$count filter="[tag[db-trendradar-daily]]"/> 篇报告 · <$count filter="[tag[db-trendradar-topic]]"/> 篇议题 · <$count filter="[tag[db-trendradar-hotlist]]"/> 日热榜 |每日解读时间轴 · 重点事件深度库 · 6 大兴趣域分组 · 全平台原始热榜 · GitHub 趋势榜 |
+
+<!-- TRENDRADAR-PORTAL-START -->
+---
+
+!! TrendRadar 热门话题与全网热榜专区（<$count filter="[tag[db-trendradar-hotlist]]"/> 天 · <$count filter="[tag[db-trendradar-daily]]"/> 篇报告 · <$count filter="[tag[db-trendradar-topic]]"/> 篇原子深度议题）
+
+* ''核心入口''：[[TrendRadar 热门话题数据库]] · [[跨日高频话题统计|TrendRadar/跨日高频话题统计]] · [[GitHub 每日趋势汇总|TrendRadar/GitHub每日趋势汇总]] · [[兴趣基线配置|TrendRadar/兴趣基线配置]]
+
+!!! 最新每日深度解读（近 7 期）
+
+<$list filter="[tag[db-trendradar-daily]!sort[tr-date]!sort[title]limit[7]]">
+* ''<$text text={{!!tr-date}}/>'' · <$link><$text text={{{ [{!!note-title}!is[blank]else{!!title}] }}}/></$link>（<$text text={{!!tr-source}}/>） — <$text text={{!!tr-highlights}}/>
+</$list>
+<!-- TRENDRADAR-PORTAL-END -->
 
 ---
 

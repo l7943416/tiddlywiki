@@ -1,0 +1,198 @@
+caption: 2026-12-01 Antigravity 解读
+created: 20261201133000000
+modified: 20261201133000000
+note-title: 2026-12-01 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经
+title: TrendRadar/日报/2026-12-01
+tr-char-count: 22714
+tr-date: 2026-12-01
+tr-events-count: 5
+tr-highlights: 美国算力管制向东南亚外溢：NVIDIA 强制硬件追踪、GPU 租金下挫与马来；Anthropic 格密码量子算法研究引发舆论震荡，密码学界与 Cloudf；Google 更新 Antigravity 服务条款：解绑 Google 主 等 5 项
+tr-hotlist-count: 255
+tr-hotlist-ref: TrendRadar/热榜/2026-12-01
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 90
+tr-word-k: 22.7 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-11-30）|TrendRadar/日报/2026-11-30]] · [[下一期（2026-12-02）|TrendRadar/日报/2026-12-02]] · [[当日全平台热榜（255 条）|TrendRadar/热榜/2026-12-01]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[芯片管制与宏观财经]` [[美国算力管制向东南亚外溢：NVIDIA 强制硬件追踪、GPU 租金下挫与马来西亚政府回应|TrendRadar/深度议题/2026-12-01-01]]
+- `[AI 工程与大模型]` [[Anthropic 格密码量子算法研究引发舆论震荡，密码学界与 Cloudflare 实证澄清“现有加密仍安全”|TrendRadar/深度议题/2026-12-01-02]]
+- `[AI 工程与大模型]` [[Google 更新 Antigravity 服务条款：解绑 Google 主账号封禁风险，明确“受支持接口”合规边界|TrendRadar/深度议题/2026-12-01-03]]
+- `[芯片管制与宏观财经]` [[国产算力软硬协同提速：DeepSeek 开源昇腾生产级推理代码，华为昇腾 950DT 公布训练进展|TrendRadar/深度议题/2026-12-01-04]]
+- `[Linux 与开源系统]` [[AI“低质内容洪流”双向冲击软件与分发平台：Valve 取消明年 2 月新品节，Linux 内核 5.10/5.15 EOL 与 usb2shell 披露|TrendRadar/深度议题/2026-12-01-05]]
+
+---
+### 一、数据覆盖与抓取状态
+
+- **时间基准（`Asia/Kuala_Lumpur`）**：当前本地时间为 `2026-12-01 21:30:01 +08:00`。
+- **当日 20:30 批次抓取核验**：
+  - `trendradar.timer` 触发 `trendradar.service` 执行完毕并正常退出（`status=0/SUCCESS`，完成时间为 `2026-12-01 21:12:21 +08`），已生成 `2026-12-01.db（news）`（`TrendRadar/output/news/2026-12-01.db`） 与 `2026-12-01.db（rss）`（`TrendRadar/output/rss/2026-12-01.db`），最新批次抓取时间戳为 `2026-12-01 21:07:28`。
+  - 系统状态健康（`total_storage`: `86.08 MB`）；本地可用日期共 11 天（`2026-11-11` 至 `2026-11-19`、`2026-11-29` 至 `2026-12-01`，其中 `11-20` 至 `11-28` 存在历史断档，远程存储未配置）。
+- **热榜与 RSS 命中及口径说明**：
+  - **热榜**：`get_latest_news(limit=260)` 返回 `255` 条实时榜单数据，覆盖 `11` 个中文平台（百度热搜、bilibili 热搜、抖音、今日头条、微博各 30 条，澎湃新闻、知乎各 20 条，贴吧 30 条，财联社热门 13 条，凤凰网 12 条，华尔街见闻 10 条）。
+  - **RSS**：`get_rss_feeds_status` 显示今日共配置/有数据的订阅源 `79` 个。标准 `get_latest_rss(days=1, limit=250)` 因全局上限截断仅覆盖 `41` 个源；为避免遗漏重点技术与本地源，已按兴趣域对核心 RSS 源补充定向拉取（`limit=500`），合计去重获取 `905` 条记录（覆盖 `56` 个源）。部分源（如 NixOS YouTube、Endeavour OS、Arch Linux）虽在今日库中有存量条目，但发布时间早于本次统计窗口，已在精选清单中过滤。
+  - **兴趣筛选口径**：严格依据 [[ai_interests.txt|TrendRadar/兴趣基线配置]] 的 5 大优先级顺序归类，并剔除标题党、促销导购及娱乐八卦。
+
+---
+
+### 二、重点事件深度解读
+
+#### 1. 美国算力管制向东南亚外溢：NVIDIA 强制硬件追踪、GPU 租金下挫与马来西亚政府回应
+- **一手已核实事实**：
+  - **出口新规落地**：根据《华尔街见闻》援引 The Information 及 Lowyat.NET 报道，美国商务部于 11 月中旬（11 月 16 日公布 / 11 月 19 日生效）实施新规，将马来西亚、新加坡、泰国、印尼与巴西纳入先进 AI 芯片出口许可范围；持有超过 `700` 块 `H200` 或超过 `300` 块 `Blackwell` 芯片的境外数据中心，向特定客户（含受限主体直接/间接控制实体）提供算力须事先获美方批准，且规则具追溯效力。
+  - **硬件追踪与合规扩容**：11 月 30 日（美东时间），NVIDIA 宣布强制所有非美国 `Neocloud` 提供商部署 `Fleet Intelligence` 服务。The Register 核实该服务并非“物理定位芯片”，而是结合 `attestation SDK` 在运行时读取设备签名度量并回传远程验证（目前主要支持 `Blackwell`、`Rubin` 及更新架构，已覆盖超 `10 万` 颗数据中心 GPU），供美国 BIS 审计核验；同时 NVIDIA 增设直报 CEO 与董事会的 `Chief Compliance Officer`、`Chief Security Officer` 及全球情报与国家安全副总裁职位。此前彭博与 Gigabyte 均已确认，曾有经马来西亚客户转运至上海数据中心的 `Blackwell` 服务器案例。
+  - **算力库存积压与价格回调**：受 Dell、Supermicro、Gigabyte 暂停向东南亚四国出货及客户退订影响，APAC Compute 披露过去两周已有两家马来西亚数据中心寻求转让原预留的 `B300` 租约；部分 `B200`/`B300` 多年期租赁报价在数周内下跌 `30%–40%`（Ornn 数据显示 11 月 8–24 日 `B200` 按需小时费率跌 `8.8%`，SemiAnalysis 指 SpaceX `Blackwell` 现货价跌约 `30%`），厂商向云商主动报价频次由每月 1–2 次升至每周 8–10 次，`Vera Rubin` 最早交货期从 7 月提前至次年 2 月。
+  - **马来西亚官方表态**：12 月 1 日，马来西亚首相 Anwar Ibrahim 在国会下议院（Dewan Rakyat）明确表示，大马不会接受美国限制中国及其他非美企业在马投资和本地制造半导体的要求，但愿在符合投资协议的前提下配合美企芯片回流美国的要求；MITI 部长 Johari Abdul Ghani 则强调新规仅限 NVIDIA 高端 GPU，不影响其他来源芯片，并要求美方提供进口涉事 NVIDIA GPU 的本地企业与数据中心清单以便配合监管（同时指出大马对美出口去年达 `RM233 billion`，今年前九个月已超去年全年）。
+- **核心拆解**：美国监管正从单纯的“硬件禁运”升级为“芯片远程证明（Attestation）+ 境外远程算力访问（Remote Access）+ 属地数据中心尽调”的三重约束；而合规摩擦直接打断了东南亚作为中转/外包算力枢纽的短期变现路径，引发一级停运与二级算力抛压。
+- **影响及趋势研判**：
+  - **对关注领域**：直接冲击兴趣域 4（算力供应链重定价）与兴趣域 5（马来西亚正处于“中美半导体投资平衡”与“柔佛/雪兰莪 AI 数据中心算力转售合规”的双重窗口期）。短期内 `B200`/`B300` 租赁市场出现罕见买方折价窗口，但中长期非美 `Neocloud` 运营成本与审计合规门槛将系统性抬升。
+  - **后续观察节点**：美方是否向 MITI 交付具体进口企业清单；NVIDIA CEO 黄仁勋国会听证进展及董事会改组传闻落地情况。
+- **原始链接**：
+  - [Lowyat.NET — Anwar: Malaysia Won’t Accept US Chip Curbs](https://www.lowyat.net/2026/410672/malaysia-chip-curbs-non-us-investments/)
+  - [Lowyat.NET — NVIDIA Expands Export Control Measures](https://www.lowyat.net/2026/410637/nvidia-expands-export-control-measures/)
+  - [The Register — Nvidia cracks down on Chinese chip smuggling](https://www.theregister.com/public-sector/2026/11/30/nvidia-cracks-down-on-chinese-chip-smuggling-with-new-gpu-tracking-mandate/5313464)
+  - [华尔街见闻 — 出口管制引发英伟达GPU现货积压，租金价格两周内跌逾30%](https://wallstreetcn.com/articles/3787038)
+
+---
+
+#### 2. Anthropic 格密码量子算法研究引发舆论震荡，密码学界与 Cloudflare 实证澄清“现有加密仍安全”
+- **一手已核实事实**：
+  - **研究成果内容**：11 月 30 日，Anthropic 公开 4 篇数学论文及对应 Lean 形式化证明（代码库 `anthropics/formal-math`，早在 11 月 16 日已向密码学事件审查组 CIRG 负责任披露）。核心论文针对基于模格（`Module-LWE` 与 `Module-SIS`）的代数结构，提出了一种在 2 的幂次分圆环次数 $n$ 增长时、针对特定参数的量子拟多项式时间（`quasi-polynomial-time`，$n^{\text{poly}(k)\log n}$）算法。
+  - **密码学界与 Cloudflare 核验结论**：CIRG 与 Cloudflare 博客于 11 月 30 日至 12 月 1 日相继发布技术评估，明确指出该成果**对当前已部署的 NIST 后量子标准（`ML-KEM` / `ML-DSA`）及比特币、TLS 等现网加密不构成任何现实威胁**，原因有三：
+    1. **属于“银河系算法”（Galactic Algorithm）**：NIST `ML-KEM` 与 `ML-DSA` 通过固定 $n=256$、放大秩 $k$ 来提升安全等级，在此缩放方式下新算法复杂度依然是指数级的；即便针对最小参数集（`ML-KEM-512`、`ML-DSA-44`），其量子操作量也远高于 $2^{1000}$，比已知最优经典攻击慢出多个数量级。
+    2. **硬件条件不存在**：实现该算法需要数十亿个逻辑量子比特（`logical qubits`）的容错量子计算机，而当前物理硬件仍停留在千比特级别（且破译 RSA / ECC 所需的扩展门槛比格密码低得多）。
+    3. **部分结论反而加固非结构化格**：Anthropic 未能改进任何主流经典攻击算法，也未改进针对非结构化格（`unstructured lattices`）的量子攻击，部分定理反而为其安全性提供了更强理论支撑。
+- **核心拆解**：中文自媒体与部分财经快讯将“理论渐近复杂度突破”演绎为“AI 破解抗量子密码/密码学大地震”，混淆了数学上的渐近改进（Asymptotic）与密码学工程意义上的现实可攻破性。真正值得工程界重视的是“AI + Lean 形式化验证”作为跨领域文献连接器，在密码分析自动化上的加速潜力。
+- **影响及趋势研判**：
+  - **对关注领域**：关乎兴趣域 1（前沿 AI 的科学发现与形式化推理能力边界）。现阶段互联网基础设施（Cloudflare 已实现 `73%` 人类流量 PQC 加密）与个人/机构密文无需恐慌或暂停向 PQC 迁移，反而应按 CIRG 建议坚持 PQC 迁移、采用混合密钥协商（Hybrid）并保持密码敏捷性（Crypto-agility）。
+  - **后续观察节点**：密码学界是否基于 Anthropic 论文思路进一步压缩该算法的常数项或降低适用参数门槛；NIST 是否加快非格类替代公钥算法的标准化进程。
+- **原始链接**：
+  - [Cloudflare Blog — Post-quantum cryptography is still safe](https://blog.cloudflare.com/pq-is-still-safe/)
+  - [CIRG — Initial Assessment of Anthropic’s Findings on Lattice Cryptography](https://cirg.org/statements/1/)
+
+---
+
+#### 3. Google 更新 Antigravity 服务条款：解绑 Google 主账号封禁风险，明确“受支持接口”合规边界
+- **一手已核实事实**：
+  - **触发背景**：上周末 X 平台曝光有开发者在使用 Google `Antigravity`（`agy`）期间遭遇整个 Google 账号被封禁的案例（连带影响 Gmail 等核心服务），引发开发者社区担忧。Google 先是宣布大幅扩展短信验证以减少误封，随后由 Varun Mohan 推动更新 `Antigravity` 服务条款（`antigravity.google/terms/` 第 6 条）。
+  - **核心条款变更**：
+    1. **惩罚隔离**：旧版条款写明违规可能导致“暂停或终止 Antigravity 及/或 Gemini CLI 账号”；新版条款明确违规仅会导致 `Antigravity` 访问权限被暂停（且提供申诉恢复路径），**“对您更广泛的 Google 账号不产生影响”**（Your Gmail is safe）。
+    2. **严禁越界用法**：明确禁止 (a) 将 `Antigravity` 提供的凭证或 `OAuth token` 直接提取至官方运行时之外的第三方软件/服务；(b) 修改或绕过 `Antigravity` 运行时，或将 `Antigravity harness` 改造为外部 Agent 循环或推理后端的纯模型代理（raw model proxy）；(c) 多人共享、拼接（pooling）或转售个人配额。
+    3. **明确合法集成接口**：首次白纸黑字允许通过“未修改的 Antigravity harness”及其受支持接口进行扩展——包括通过第三方 UI 包装（如 `Agent Client Protocol` / `ACP`）、从其他 harness 将其作为工具或 `subagent` 调用、使用 `Antigravity CLI` 的 headless 模式，以及通过受支持机制（custom agents、MCP servers、skills、rules、hooks、plugins）进行配置。
+- **核心拆解**：Google 正在对 AI Coding/Agent 工作台的配额商业化与生态开放划出清晰“红线”：封堵“抽 OAuth Token 当免费/低价 API 中转站”的灰产行为，同时保住 `ACP`、Headless CLI、MCP 与 Skills 等标准多智能体互操作生态，并消除主账号连坐的心理门槛。
+- **影响及趋势研判**：
+  - **对关注领域**：直接命中兴趣域 1 中对 `Antigravity (agy)`、`MCP / ACP / SKILL.md` 协议及配额策略的核心关注。开发者在多 Harness 协同（如通过 ACP 或 headless CLI 调用 `agy`）时获得明确的条款护城河，但务必严禁提取 OAuth Token 接入第三方转发工具。
+  - **后续观察节点**：Gemini CLI 及其他 AI 编程工作台是否同步跟进类似“凭证隔离”与 `ACP` 合法化条款。
+- **原始链接**：
+  - [9to5Google — Google updates Antigravity terms to prevent account bans, allow ‘supported interfaces’](https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/)
+  - [Android Authority — Google makes an important promise after account ban controversy: Your Gmail is safe](https://www.androidauthority.com/google-antigravity-terms-changes-account-ban-3741555/)
+
+---
+
+#### 4. 国产算力软硬协同提速：DeepSeek 开源昇腾生产级推理代码，华为昇腾 950DT 公布训练进展
+- **一手已核实事实**：
+  - **DeepSeek 开源 Ascend 推理引擎**：12 月 1 日，DeepSeek 宣布正式开源 `DeepInfer` 在华为昇腾（Ascend）平台上的生产级推理代码，对核心算子、通信与内存管理、推理流程及任务调度进行了系统级优化。
+  - **华为昇腾最新商用与产能披露**：11 月 30 日，华为云“灵衢昇腾 950 智算集群服务”面向全球商用上线（推理场景 Token 吞吐提升 `20%`，训练支持 40 天稳态运行与五级 10 分钟内恢复）。华为轮值董事长徐直军在媒体圆桌披露：`昇腾 910C` 超节点已部署超 `1,000` 套；`昇腾 950` 目前先上市推理向 `PR` 版本，训练向 `950DT` 测试表现“非常不错”，预计今年底或明年初规模供货；单芯片设计与多卡互联（灵衢 + NPO 光引擎的 `960` 超节点）已打通，核心瓶颈在于**国内制造工艺与供应链产能**，预计全球 AI 算力供需平衡要到 `2029` 年才有望缓解（中国或略晚）。徐直军同时估算昇腾在国内市场份额已超过英伟达，当前优先满足国内急需算力客户，无全面海外扩张计划。
+  - **纯国产硬件训练开源模型验证**：The Register 同日报道，中国移动星辰大模型团队（Xingchen AGI）开源 `Xing4.1 Preview`（285B 总参数 / 17B 激活 MoE，1M 上下文窗口），官方技术报告显示其完全基于 `8,192` 颗昇腾 `910C` 芯片与华为 `MindSpore` 框架完成训练，采用“超节点内分片、超节点间复制”的混合并行策略消除流水线气泡。
+- **核心拆解**：在美国封堵英伟达东南亚转运与高端 GPU 出口的背景下，国内大模型与电信/云厂商正在跳过单纯的“参数对标”，转向在国产硬件栈上压榨 `MFU`（模型浮点算力利用率）与推理吞吐。`DeepSeek` 将生产级昇腾推理代码开源，相当于替国产算力生态补齐了最稀缺的高性能软件栈工程参考。
+- **影响及趋势研判**：
+  - **对关注领域**：横跨兴趣域 1（开源推理栈与 DeepSeek 动态）与兴趣域 4（国产算力芯片与光互联/PCB 产业链）。对于本地/企业端推理部署而言，昇腾生态正从“可跑通”转向“开源社区可复用优化算子”阶段；但受限于先进制程产能，2027 年国内高阶训练卡仍将维持结构性紧平衡。
+  - **后续观察节点**：`DeepInfer` 在 GitHub 社区的实际性能复现与算子适配范围；`昇腾 950DT` 明年初实际放量节奏。
+- **原始链接**：
+  - [36氪 — DeepSeek开源生产级昇腾推理代码](https://36kr.com/newsflashes/4093652279902724?f=rss)
+  - [华尔街见闻 / 上海证券报 — 华为算力大动作！徐直军：昇腾950DT训练表现“非常不错”](https://wallstreetcn.com/articles/3787053)
+  - [The Register — Chinese giants reveal best open-weight model they've made with only local hardware](https://www.theregister.com/ai-and-ml/2026/11/30/chinese-giants-reveal-best-open-weight-model-theyve-made-with-only-local-hardware/5313239)
+
+---
+
+#### 5. AI“低质内容洪流”双向冲击软件与分发平台：Valve 取消明年 2 月新品节，Linux 内核 5.10/5.15 EOL 与 `usb2shell` 披露
+- **一手已核实事实**：
+  - **游戏分发侧（Valve 取消 2027 年 2 月 Steam Next Fest）**：Valve 今日在 Steamworks 公告中宣布直接取消 2027 年 2 月 Steam 新品节且不设替代活动。官方给出三点原因：Steam 上游游戏、Demo 与 DLC 提交量暴涨导致审核严重积压；参与新品节的游戏数量激增迫使 Valve 必须重构活动机制与推荐分发；Steam Direct 新合作伙伴入驻排队时间大幅拉长。GamingOnLinux、Solidot 与机核均指出，近期生成式 AI 粗制滥造游戏（`AI slop`）大量涌入是核心推手；Valve 计划后续引入更强个性化推荐与受控随机性并扩充审核团队。
+  - **Linux 生态侧（内核 EOL、物理 USB 提权漏洞与桌面更新）**：
+    - **Linux 5.10 / 5.15 LTS 正式 EOL**：12 月 1 日，Greg Kroah-Hartman 正式将 `Linux 5.10 LTS`（2020）与 `5.15 LTS`（2021）标记为停止维护（EOL），指出最终版 `5.10.276` 与 `5.15.227` 树中仍分别存在 `2,366` 个与 `2,264` 个未修复 CVE，敦促用户迁移至 `6.1` / `6.6 LTS`（将于 2027 年 12 月 EOL）或更高版本（今年新 LTS 预计为 `7.3`）。
+    - **`usb2shell`（`CVE-2026-98232`）**：Drivesec 团队公开 Linux SCSI 核心 `scsi_cdl_enable()` 栈越界漏洞细节。受影响内核为 `Linux ≥ 6.5`（已在 `6.6.158`、`6.12.112`、`6.18.54`、`7.2.8` 及 `7.3` 修复）。攻击者只需将特制 USB 存储设备插入暴露端口，无需登录或挂载，即可在内核自动扫描阶段泄漏最多 64 字节内核栈（绕过 KASLR）并覆盖 1 字节栈数据，在标准 Debian `6.12.22` 上实测实现 `root` 命令执行（Android GKI 仅受信息泄漏影响）。官方披露 `Sashiko AI Review` 曾率先在 `linux-scsi` 报告该缺陷，同时 Phoronix 与 The Register 也报道了 AI 工具生成的海量漏洞报告与低质量 PR（如 SquashFS AI 补丁清理、Raspberry Pi OS 被迫切为每日 ISO 构建）正在剧烈消耗开源维护者精力。
+    - **桌面与游戏兼容层更新**：`KDE Plasma 6.8.4` 今日发布，修复 GPU 重置后的 KWin 崩溃、部分登录崩溃、Busy 设备拔出时的 Device Notifier 崩溃及 Wayland 色彩管理与 XWayland 关闭竞争问题；`Linux Mint 27 "Adrien"` Beta 发布并使 Cinnamon 6.8.4 的 Wayland 会话正式转正（默认仍为 X.org）；`GE-Proton 11-16` 同日发布，修复 11-15 引入的 `dxbc-spirv` 着色器编译错误与 Wine-Wayland 全屏切出问题，并新增 `FSR4_MODEL`（`fp8`/`int8`/`int8_lite`/`int8_rdna2`）环境变量选择。
+- **核心拆解**：无论在 Steam 商店还是在 Linux 内核/发行版维护前线，“生成成本趋近于零”的 AI 正在打破过去依靠“制作/提交门槛”建立的信任与人工审核平衡——商店端通过取消周期性大促自救，内核与开源端则一方面受益于 AI 辅助查洞（如 `Sashiko`），另一方面被迫应对审阅过载与高频安全发版压力。
+- **影响及趋势研判**：
+  - **对关注领域**：直接关联兴趣域 2（检查本机与嵌入式/路由器设备内核版本，避免停留在 5.10/5.15 及未打 `CVE-2026-98232` 补丁的内核；Kubuntu / KDE 用户可关注 Plasma 6.8.4 KWin 稳定性修复）与兴趣域 3（`GE-Proton 11-16` 对 `FSR 4` 模型参数的精细控制利好 AMD RDNA 4 显卡用户；Steam 新品节取消则将倒逼中小独立游戏依赖其他曝光渠道）。
+  - **后续观察节点**：Valve 是否提高 `Steam Direct` 上架保证金或强制 AI 披露分级；各 Linux 发行版对 `CVE-2026-98232` 的向后移植（Backport）补丁状态。
+- **原始链接**：
+  - [GamingOnLinux — Valve cancel the February 2027 Next Fest Steam event](https://www.gamingonlinux.com/2026/12/valve-cancel-the-february-2027-next-fest-steam-event/)
+  - [GamingOnLinux — GE-Proton 11-16](https://www.gamingonlinux.com/2026/12/ge-proton-11-16-brings-upgrades-for-dxvk-vkd3d-proton-and-more-wayland-fixes/)
+  - [Phoronix — Linux 5.10 LTS & 5.15 LTS Kernels Reach End Of Life](https://www.phoronix.com/news/Linux-5.10-5.15-LTS-EOL)
+  - [Phoronix — KDE Plasma 6.8.4 Released](https://www.phoronix.com/news/KDE-Plasma-6.8.4-Released)
+  - [Drivesec — usb2shell: Root on Linux from a USB Plug-In (CVE-2026-98232)](https://usb2shell.com/)
+  - [The Register — AI won't kill open source. It'll just work the maintainers into the ground](https://www.theregister.com/columnists/2026/12/01/ai-wont-kill-open-source-itll-just-work-the-maintainers-into-the-ground/5313261)
+
+---
+
+### 三、按 5 大兴趣域分类的当日热点精选清单
+
+#### 1. AI 工程、智能体生态与大语言模型
+- **Anthropic 推迟下一代 Claude 模型预训练至少六周**；Dario Amodei 公开模型训练后等待期机制（内部 14 天、建议立法 60–90 天）以应对递归自我改进风险 | 华尔街见闻 #8 / 澎湃新闻 #10 / Android Authority / Inside / 开源中国 | [华尔街见闻](https://wallstreetcn.com/articles/3787010) · [Android Authority](https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/)
+- **Anthropic Claude Dispatch 行动指挥功能将于 12 月 7 日停用**，分阶段由新版 Projects 接手 | Inside | [Inside 原文](https://www.inside.com.tw/article/43058-anthropic-retiring-claude-dispatch-december-7-projects-beta-copy-download-data)
+- **Cursor 正式改名为 Grok Build**，重写版本速度提升，整合五大产品线并支持手机端远程操控 | 开源中国 / T客邦 | [开源中国](https://www.oschina.net/news/503953/cursor-is-now-grok-build) · [T客邦](https://www.techbang.com/posts/135307-cursor-renamed-grok-build-faster-ai-agents)
+- **TRAE 个人开发助理 2.0 发布**：上线移动端和云端电脑，支持自动化任务主动接管 | 雷锋网 | [雷锋网](https://www.leiphone.com/category/industrynews/IIqY1nQBwRTDSkWU.html)
+- **阶跃星辰发布新一代旗舰模型 Step 5**，定位 1T 参数以下高效能与低成本 | 开源中国 / 量子位 | [开源中国](https://www.oschina.net/news/503949) · [量子位](https://www.qbitai.com/2026/12/514193.html)
+- **百度开源文心 Unlimited SVG（0.5B 参数）**：支持本地一键运行的矢量图形生成模型 | 量子位 / 雷锋网 | [量子位](https://www.qbitai.com/2026/12/514133.html) · [雷锋网](https://www.leiphone.com/category/industrynews/gu8oO7GkK7kxTTHG.html)
+- **Cloudflare 开源结构化信息抽取模型 Clairic System One** | Hacker News | [Cloudflare Blog](https://blog.cloudflare.com/open-clairic/)
+- **Hetzner 推出 Inference API 服务**，切入欧洲性价比托管推理 | Hacker News | [Hetzner](https://www.hetzner.com/ai/inference-api/)
+- **同态加密运行 Llama 3.1 8B 达到 1.7 tokens/s** | Hacker News | [Belfort Labs](https://bel.belfortlabs.com/)
+- **uya-agent 1.0.0 发布**，引入内置 `tmux` 与真 `tty` 支持终端 Agent | 开源中国 | [开源中国](https://www.oschina.net/news/503959)
+- **腾讯发布 AI 原生语音助手 Chatterfly**；字节跳动发布音频创作模型 `Seed Audio 1.5` 与语音合成 `Seed TTS 3.0` | 开源中国 / 雷锋网 | [开源中国](https://www.oschina.net/news/503925) · [雷锋网 Seed Audio](https://www.leiphone.com/category/industrynews/Xz3Mj9s06wsmwweM.html)
+- **Microsoft Agent Framework 因恶意软件问题继续保持下线**；OpenAI 联合创始人倡导“AI 对齐去中心化” | The Register / 喷嚏网财经 | [The Register](https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365)
+
+#### 2. Linux 系统工程、发行版与桌面/图形生态
+- **Linux 7.5 研发动态**：引入 `slab_tiny` 启动选项服务极低内存设备、新增 `SHA-512` AVX2 优化、Tenstorrent Atlantis 平台支持、PCIe 初始化提速约 20% 补丁待合入 | Phoronix | [SHA-512](https://www.phoronix.com/news/Linux-7.5-SHA-512-More-AVX2) · [PCIe](https://www.phoronix.com/news/Linux-PCI-Init-Use-MMCONFIG) · [slab_tiny](https://www.phoronix.com/news/Linux-7.5-Slab-Tiny)
+- **Linux Mint 27 "Adrien" Beta 发布**：基于 Ubuntu 26.04，Cinnamon 6.8.4 Wayland 会话转正并恢复休眠支持 | The Register | [The Register](https://www.theregister.com/software/2026/12/01/fancy-a-taste-of-mint-27-its-just-gone-into-testing-and-its-wayland-session-has-graduated/5313426)
+- **JetBrains IDE 在 Wayland 上默认启用 GPU 渲染**；**Miracle-wm 0.12** 新增基于 Rust 的 Wobbly Windows 支持 | OMG! Ubuntu! / Phoronix | [JetBrains](https://www.omgubuntu.co.uk/2026/11/jetbrains-gpu-rendering-on-wayland) · [Miracle-wm](https://www.phoronix.com/news/Miracle-WM-0.12)
+- **SquashFS 集中修复大量 AI 风格与 AI 质量补丁**；**Raspberry Pi OS** 因 AI 生成安全漏洞频发切换至每日 ISO 发布 | Hacker News / Phoronix | [LKML](https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html) · [RPi OS](https://www.phoronix.com/news/Raspberry-Pi-OS-Daily-ISOs)
+- **Git 2.98-rc0 发布**，逼近长期规划的 Git 3.0 里程碑 | Phoronix | [Phoronix](https://www.phoronix.com/news/Git-2.98-rc0)
+- **openSUSE 即将接入 SUSEID 统一登录**；**Slax Linux 2026.12**、**Armbian 26.11**、**Omarchy 4.6-rc2**（默认全盘加密与游戏优化）发布 | openSUSE / 9to5Linux / Phoronix | [openSUSE](https://news.opensuse.org/2026/11/30/os-to-get-new-login/) · [Armbian](https://9to5linux.com/armbian-26-11-released-with-debian-trixie-build-base-bootable-uefi-live-isos) · [Omarchy](https://www.phoronix.com/news/Omarchy-4.6-rc2)
+- **GEEKOM A5 2027（Ryzen 7 7730U）运行 Ubuntu 26.04 实测**；**Geniatech APC3588-V2** 边缘 AI 盒子（RK3588 + RK1828 LLM 加速卡）| CNXSoft | [GEEKOM](https://www.cnx-software.com/2026/12/01/geekom-a5-2027-edition-review-part-3-ubuntu-26-04-on-an-amd-ryzen-7-7730u-mini-pc/) · [Geniatech](https://www.cnx-software.com/2026/12/01/geniatech-apc3588-v2-edge-ai-box-combines-rockchip-rk3588-soc-and-rk1828-llm-accelerator-card/)
+- **开源项目 File Browser 宣布停止原分支，转向社区版 File Browser Quantum** | 小众软件 | [小众软件](https://www.appinn.com/file-browser-quantum/)
+
+#### 3. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+- **《战锤 40K：战争黎明 4》（Warhammer 40,000: Dawn of War IV）开启指挥官版抢先体验**：GamingOnLinux 在 Fedora KDE 45 + RX 9070 XT 上实测虽标为 SteamOS Unsupported 但可开箱运行（1440p 高画质约 100 FPS），不过联机 Last Stand 结算与长局遭遇战后存在掉至 20 FPS 以下的严重性能衰减 Bug | 机核 / GamingOnLinux | [机核](https://www.gcores.com/articles/222923) · [GamingOnLinux](https://www.gamingonlinux.com/2026/12/early-report-warhammer-40-000-dawn-of-war-iv-on-linux/)
+- **《GTA 6》多平台运行问题与市场影响**：部分 PS5 玩家遭遇持续崩溃获索尼酌情退款（贴吧与 T 客邦亦热议主机散热/供电压力及“民间移植”进展）| 机核 / T客邦 / 贴吧 #4, #24 | [机核](https://www.gcores.com/articles/222933) · [T客邦](https://www.techbang.com/posts/135282-gta6-next-gen-killer-xbox-bricking-ps5-thermal-issues)
+- **《空洞骑士：丝之歌》DLC《Sea of Sorrow》定档 12 月 11 日**（贴吧热议延续）；**Team Cherry 成立独立游戏发行品牌**，首批三款新作将登陆 Linux | 贴吧 #19 / GamingOnLinux | [贴吧](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E4%B8%9D%E4%B9%8B%E6%AD%8CDLC%E7%9C%9F%E5%AE%9A%E6%A1%A3%E4%BA%86&topic_id=28370485) · [GamingOnLinux](https://www.gamingonlinux.com/2026/11/team-cherry-hollow-knight-launches-a-publishing-label-with-three-new-games-coming-to-linux/)
+- **Pocket Native 工具可将 3DS 游戏静态重编译/移植至 Android 与廉价 Linux 掌机**；**PS3 模拟器 ARMSX3 专访**披露非骁龙芯片适配与 ARMSX4 路线图；**PS2 模拟器 ARMSX2** 新增原生 PS2 界面模式 | Android Authority | [Pocket Native](https://www.androidauthority.com/pocket-native-recompile-3ds-games-on-android-3741674/) · [ARMSX3](https://www.androidauthority.com/armsx3-interview-ps3-emulator-android-3727315/)
+- **2026 年 11 月 Steam Deck 热门前 50、最佳原生 Linux 游戏与已验证榜单汇总**；**《Minecraft Dungeons II》获 Steam Deck 与 Steam Machine 验证** | GamingOnLinux | [Top 50 Deck](https://www.gamingonlinux.com/2026/12/heres-the-top-50-most-played-steam-deck-games-for-november-2026/) · [Native Linux](https://www.gamingonlinux.com/2026/12/check-out-the-top-native-linux-game-releases-for-november-2026/)
+- **TGA 2026「玩家之声」30 款提名公布**（含《原神》《影之刃零》《鸣潮》3 款国产作品）| 知乎 #16 / 机核 | [知乎](https://www.zhihu.com/question/2111016887014406079) · [机核](https://www.gcores.com/articles/222942)
+- **《饥困荒野》发行制作人专访**与**《星布谷地》主创对话**（生活模拟赛道）| 触乐 / 36氪 | [触乐](http://www.chuapp.com/article/291804.html) · [36氪](https://36kr.com/p/4093515614880514?f=rss)
+
+#### 4. 芯片出口管制、算力基建与宏观财经
+- **黄仁勋美国国会听证前众院情报委员会被移出问询名单**；市场关注 NVIDIA 董事会改组及 5000 亿美元算力基建推进 | 华尔街见闻 #1, #2 / 财联社 #5 | [华尔街见闻 3787020](https://wallstreetcn.com/articles/3787020) · [华尔街见闻 3787021](https://wallstreetcn.com/articles/3787021) · [财联社](https://www.cls.cn/detail/2549835)
+- **NVIDIA 在以色列部署逾 20 万颗 Blackwell 与 Rubin GPU**（联手 Crusoe、Nebius 等 4 家构建 AI 工厂）；**韩国智库研判如何在中企追赶下维持存储芯片主导地位**；**美光在韩挖角三星/SK 海力士 HBM 研发人员** | Inside / The Register / 36氪 | [Inside](https://www.inside.com.tw/article/43056-nvidia-israel-ai-factories-200000-blackwell-rubin-gpus) · [The Register](https://www.theregister.com/systems/2026/12/01/south-korean-think-tank-plots-how-to-preserve-memory-dominance-as-chinese-tech-catches-up/5313545) · [36氪](https://36kr.com/newsflashes/4093644830491394?f=rss)
+- **前 Apple/Nuvia/Qualcomm 班底创立 Nuvacore 完成 2 亿美元融资**，探索弱化指令集（ISA）绑定的 CPU 研发路径 | The Register | [The Register](https://www.theregister.com/systems/2026/11/30/nuvacore-200m-funding-round-putting-isa-on-the-back-burner/5313515)
+- **后摩智能企业级存算一体芯片论文入选 ISSCC 2027**；**富士胶片台湾湖口新厂落成**，切入台积电 2nm 材料在地研发 | 雷锋网 / 數位時代 | [雷锋网](https://www.leiphone.com/category/industrynews/X3G25FrBHrzCAVI2.html) · [數位時代](https://www.bnext.com.tw/article/93292/fujifilm-hukou-plant-tsmc-materials)
+- **中国商务部、海关总署将部分腿式机器人（主要为四足机器狗）相关物项纳入两用物项出口管制清单** | 澎湃新闻 #16 / 今日头条 #24 | [澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34594074)
+- **全球铜流向大逆转（美国铜运往中国套利）**：因美精炼铜关税预期落空及纽约铜价回调近 20%，洋山铜溢价抬升带动跨太平洋反运 | 财联社 #2 / 百度 #14 / 今日头条 #2 | [财联社](https://www.cls.cn/detail/2549310)
+- **A 股两融余额重回 2.2 万亿元，但今日科创 50 跌超 3.5%、创业板指跌 2.88%（华为算力链高位分化）**；**A 股违规减持处罚新规今日正式施行**；**11 月银行理财规模或缩水近万亿** | 财联社 #1, #3, #8, #9, #11 | [两融](https://www.cls.cn/detail/2549335) · [减持新规](https://www.cls.cn/detail/2549641) · [复盘](https://www.cls.cn/detail/2549672)
+- **美联储 10 月 FOMC 纪要指向 12 月存在至少加息 25bp 指引**（需注意核对宏观定价分歧），金银铜日内承压；**纳斯达克“全天 23 小时交易”进入上线倒计时** | 喷嚏网财经 / 知乎 #7 | [喷嚏网](https://www.dapenti.com/blog/more.asp?name=caijing&id=196861) · [知乎](https://www.zhihu.com/question/2110823753009714918)
+
+#### 5. 马来西亚本地科技、新能源与生活政策动态
+- **TM 正式接手 RM27 亿东西马海底光缆（SALAM 第一部分）**：12 月 15 日启动，实施期 36 个月，总长约 `5,582` 公里设 `10` 个登陆站，TM Tech 在最后配套投入服务（RFS）后负责 25 年营运维护 | Lowyat.NET / MDROID中文版 | [Lowyat.NET](https://www.lowyat.net/2026/410634/tm-salam-submarine-cable-25-years/) · [MDROID](https://mdroid.my/cn/2026/12/01/tm-salam-submarine-cable-december-15-2026-25-year-operation/)
+- **马来西亚 2027 年 1 月 1 日起强制海外电商平台（如拼多多、Temu）落实电子发票与 TIN 税务注册，不再延期**：下议院已于 11 月 30 日通过《2026 年税务征收、行政及执法措施法案》，开票法定责任归属平台方 | MDROID中文版 | [MDROID](https://mdroid.my/cn/2026/12/01/malaysia-foreign-ecommerce-temu-e-invoice-tin-january-2027/)
+- **TNB 公布 12 月份电费燃料成本调整（AFA）为每千瓦时征收 `3.79` 仙**（11 月为 `3.60` 仙）| 圓夢地帶 Dream Land | [圓夢地帶](https://www.winrayland.com/2026/12/December-AFA.html)
+- **MITI 拟提高外国车商入马门槛**：研究要求本地伙伴参股及更高资本门槛；同日**新款 Zeekr 009 登马**（811hp AWD、800V/560kW 快充，售 `RM359,800` 起）、**2027 Proton S70 RS 发布**；此前传出 **Petronas KLIA 2 或成大马首个 BYD 闪充枢纽** | MDROID中文版 / Lowyat.NET / SoyaCincau | [MITI 新门槛](https://mdroid.my/cn/2026/12/01/malaysia-miti-foreign-car-distributors-local-partners-equity-proposal/) · [Zeekr 009](https://soyacincau.com/2026/11/30/new-zeekr-009-800v-malaysia-official-price-specs/) · [KLIA2 BYD](https://cn.soyacincau.com/2026/11/30/petronas-klia-2-the-1st-byd-flash-charging-hub-malaysia-skg/)
+- **Samsung Wallet 在马正式支持 ShopeePay QR 支付（含 SPayLater）**；**TM 与 AGIBOT、Swancor 达成先进机器人合作**；**MySiren 国家预警系统 10 年耗资 RM2.35 亿资金机制披露** | SoyaCincau / Lowyat.NET | [Samsung Wallet](https://cn.soyacincau.com/2026/12/01/samsung-wallet-supports-shopeepay-qr-spaylater-malaysia-skg/) · [TM 机器人](https://www.lowyat.net/2026/410664/tm-agibot-swancor-advanced-robotics/) · [MySiren](https://soyacincau.com/2026/11/30/mysiren-rm235m-early-warning-system-cbs-mcmc-funding-contract-project-award/)
+- **金融日常**：Maybank 及 16 家银行 12 月定期存款促销汇总 | 圓夢地帶 Dream Land | [16 家银行定存](https://www.winrayland.com/2026/12/December-Fixed-Deposit.html)
+
+---
+
+### 四、跨日趋势信号与明日关注点
+
+1. **跨日趋势对比（`2026-11-30` → `2026-12-01`）**：
+   - 基于 TrendRadar `compare_periods(topic_shift)`：昨日全网仍停留在“Anthropic/OpenAI 传闻破解 RSA/加密”的恐慌期（昨日热词 `RSA`、`英伟达将推两款新芯片` 在今日热榜回落），今日已快速切换为“**算力管制实地冲击（GPU 租金暴跌、硬件追踪、大马反制表态）**”与“**国产算力闭环验证（昇腾 950DT + DeepSeek DeepInfer）**”；国际地缘主线则从昨日“金正恩将访华”演进至今日“金正恩抵京国事访问并举行会谈”。
+   - 技术社区侧，“AI 生成物对基础设施与人工审核体系的反噬”成为跨领域主线——从 Linux 内核/SquashFS 清理 AI 补丁、Raspberry Pi OS 切至每日 ISO，到今日 Valve 直接取消 2027 年 2 月 Steam 新品节，平台治理规则正在集中收紧。
+
+2. **明日及近期重点关注节点**：
+   - **美方对马芯片进口清单与 NVIDIA 听证动态**：观察美国商务部是否回应 MITI 部长提出的“提供进口 NVIDIA 高端芯片本地企业名单”要求，以及黄仁勋在剔除情报委员会后的听证安排。
+   - **AI 模型安全与开发者工作台治理**：关注 12 月 7 日 `Claude Dispatch` 下线过渡细节、Anthropic 格密码论文后续同侪评议，以及开发者对 `Antigravity` 新版第 6 条（ACP / Headless CLI 合法化）的适配反馈。
+   - **Linux 生态安全维护**：检查常用设备及容器/虚拟机宿主内核是否已包含 `CVE-2026-98232`（`usb2shell`）修复补丁（`≥ 6.18.54 / 7.2.8 / 7.3` 或发行版对应 backport）。
+   - **宏观与行业事件**：12 月 3 日《战锤 40K：战争黎明 4》全面发售后的 Proton 性能修复补丁；12 月中旬美联储议息会议前的市场流动性博弈（关注 A 股算力链分歧与大宗铜价反运持续性）。

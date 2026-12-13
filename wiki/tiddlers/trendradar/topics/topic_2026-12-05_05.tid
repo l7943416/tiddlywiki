@@ -1,0 +1,31 @@
+caption: 国产算力软硬件栈密集落地与 Linux 游戏安全门槛分化
+created: 20261205133000000
+modified: 20261205133000000
+note-title: 国产算力软硬件栈密集落地与 Linux 游戏安全门槛分化
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-05-05
+tr-char-count: 2609
+tr-daily-ref: TrendRadar/日报/2026-12-05
+tr-date: 2026-12-05
+tr-domain: Linux 与开源系统
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 8
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-05 日报全文|TrendRadar/日报/2026-12-05]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-05]]
+
+# 国产算力软硬件栈密集落地与 Linux 游戏安全门槛分化
+
+- **归档日期**：`2026-12-05` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-05]]
+
+- **涉及跨平台共振**：知乎 `#17`、量子位、MiniMax 官网、Soft4fun、The Register、GamingOnLinux、Phoronix
+- **【一手已核实事实】**：
+  - **国产模型与异构芯片栈**：`MiniMax M4` 于 12 月 4 日正式发布（`2.74T` 总参数 / `66B` 激活 `MoE`、原生多模态、`1M` 上下文），采用 `MSA2` 与 `MFlashKV`（支持 2 层预取的 `SSD` 卸载 KV Cache），完整基于**华为 `Ascend 950DT`** 与**平头哥 `Zhenwu M890`** 超节点完成训练与部署，官方宣称单用户输出达 `100 TPS`，API 定价 `$0.80 / $3.10`（每百万输入/输出 tokens），计划完成安全评测后开源权重。同日开源的 `Qwen4-35B-A3B`（`Apache 2.0`、`35B` 总参 / `3B` 激活 + 磁盘常驻 `20B` n-gram 嵌入表）在 `Q4_K_M` 下仅需 `21.9 GB` 内存即可跑满 `1M` 上下文，且获得 `llama.cpp` / `MLX` / `vLLM` / `SGLang` 首日支持；清华大学与 UCSD 团队联合提出针对 `DeepSeek V4.1-Flash` 的 `Loop Transformer` + 上下文编码器解码（`CED`），在保持 4 层循环预填充精度 `>99%` 的同时将全局 KV Cache 压缩 **`36.8×`**；国产微内核 **`EwokOS`**（8 年研发、约 60 万行代码）开源自研 GPU 兼容层 **`KUDA`**（`Apache-2.0`），宣称在 `Jetson Orin Nano Super 8GB` 上整机常驻内存约 `330 MB` 并运行主流端侧推理框架（其宣称的 `1.10–1.48×` 性能领先尚待第三方复测）。
+  - **Linux 游戏生态安全分化**：Epic 正式推出面向 Linux 的 `Fortnite` Beta 测试版（基于升级后的 `EAC Linux v2` + `Proton`），但强制要求终端具备 **`UEFI Secure Boot + TPM2 + IOMMU + 内核与模块签名 + Kernel Lockdown + 禁用 kexec + LSM eBPF`** 全套硬件级信任链。这导致当前未默认启用 `Secure Boot` 与对应安全栈的 **`Steam Deck / SteamOS`** 被明确排除在支持范围之外；相反，以不可变系统见长的 **`Bazzite Linux`** 已迅速发布 `Fortnite Update` 完成适配。底层的图形与架构侧，`Linux 7.5` 末批 `AMDGPU/AMDKFD` 拉取请求继续推进新一代 **`GFX13 (RDNA5)`** 的 CWSR 陷阱处理、`DCN6` 显示模块与 `MES 13` 调度支持，同时 `VKD3D-Proton 3.2` 发布并默认启用 `Descriptor Heap` 与重构后的 `dxil-spirv`。
+- **【影响及趋势研判】**：
+  - 国产 AI 工程的竞争焦点正从单一榜单刷分转向**长上下文内存/SSD 卸载（`MFlashKV`、`Qwen4` 磁盘嵌入表、`CED` KV 压缩）**与**脱离 Nvidia CUDA 栈的实际规模化训练推理**。
+  - 在 Linux 桌面与游戏端，`EAC v2` 的落地意味着反作弊不再只是“开启 Proton 兼容开关”的问题，而开始深度绑定主板固件安全链（`Secure Boot` + `TPM2` + 签名模块）。对于正在使用 Ubuntu/Fedora 系桌面的玩家与开发者，这是兼顾双系统与安全内核签名维护的新工程约束；而 `Linux 7.5` 的 `GFX13/DCN6` 铺垫则对未来 AMD RDNA5 显卡首发日可用性具有长期意义。
+- **原文链接**：[MiniMax M4 官方博客](https://www.minimax.io/blog/m4) · [Soft4fun（Qwen4-35B-A3B 本地部署细节）](https://www.soft4fun.net/tech/news/qwen4-35b-a3b-open-weight-model-apache-2-local-mac.htm) · [量子位（DeepSeek V4.1-Flash 循环压榨 KV）](https://www.qbitai.com/2026/12/515552.html) · [量子位（EwokOS + KUDA）](https://www.qbitai.com/2026/12/515097.html) · [The Register（Fortnite EAC Linux v2 安全门槛）](https://www.theregister.com/os-platforms/2026/12/04/good-news-everyone-fortnite-on-linux-is-in-beta/5314701) · [GamingOnLinux（Bazzite 适配）](https://www.gamingonlinux.com/2026/12/bazzite-linux-gets-a-quick-fortnite-update-release-to-support-easy-anti-cheat-v2/) · [GamingOnLinux（VKD3D-Proton 3.2）](https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/) · [Phoronix（Linux 7.5 AMDGPU RDNA5）](https://www.phoronix.com/news/Linux-7.5-Last-AMDGPU)
+
+---

@@ -1,0 +1,205 @@
+caption: 2026-11-18 Goose 巡检
+created: 20261118133000000
+modified: 20261118133000000
+note-title: 2026-11-18 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Goose巡检 2026-11
+title: TrendRadar/日报/2026-11-18
+tr-char-count: 30454
+tr-date: 2026-11-18
+tr-events-count: 5
+tr-highlights: 深圳 APEC 峰会全面启幕：工商峰会倡议湾区联盟、中俄元首年内第四晤、46；英伟达 FY2027 Q3 单季营收首破千亿美元，新任董事长明确拒绝黄仁勋复；美国一周内基础设施故障频发引发“国家级网攻”恐慌，白宫辟谣“90 天大停电” 等 5 项
+tr-hotlist-count: 255
+tr-hotlist-ref: TrendRadar/热榜/2026-11-18
+tr-month: 2026-11
+tr-source: Goose 巡检
+tr-urls-count: 93
+tr-word-k: 30.5 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-11-16）|TrendRadar/日报/2026-11-16]] · [[下一期（2026-11-19）|TrendRadar/日报/2026-11-19]] · [[当日全平台热榜（255 条）|TrendRadar/热榜/2026-11-18]]
+# 中文热点与新趋势巡检报告｜2026-11-18
+
+## 一、生成时间与数据覆盖
+
+生成时间：**2026-11-18 21:16:02 +0800（Asia/Kuala_Lumpur）**。本轮巡检于本地真实时间 `2026-11-18 20:57:04 +0800` 启动并完成时间基准对齐；单次全量采集命令 `~/.local/bin/trendradar` 于日志时刻 `21:00:09` 启动，多平台热榜批次 `21-00`（数据库记录时刻 `21:00:43`）写入本地 SQLite，RSS 顺序抓取于 `21:07` 完成入库并生成当日快照 `21-07.html`（`TrendRadar/output/html/2026-11-18/21-07.html`），进程于 `21:07:49` 正常退出（退出码 `0`）。默认统计窗口为本地今日 `00:00` 至生成截止时刻；鉴于 `2026-11-17` 本机未执行巡检，凡涉及 11 月 17 日夜间美股财报、跨时区安全公告或未附创建时间戳的社区当前热帖，下文均逐项标明真实发布时间边界（TrendRadar 的 `days=1` 按本地自然日过滤，并不等同于滚动过去 24 小时）。
+
+| 来源层 | 配置与本轮实测覆盖 | 时效与统计边界 |
+| --- | --- | --- |
+| 多平台中文热榜 | 11/11 平台成功，共 255 条入库；48 条命中预设关注词，全量审阅 255 条 | 2 平台标最新、9 平台标上游缓存；仅单次快照（21-00），不代表全天累计热榜 |
+| 已配置 RSS 订阅 | 89 源配置、87 源启用（86 个 Inoreader 源 + HN）；79 成功、8 失败，入库 1712 条 | 规范化 URL 去重后 1642 条；新鲜度过滤（`days=1`）保留 617 条（223 条命中词） |
+| RSS 日期与分组核验 | 402 条原始日期以 `2026-11-18` 开头（去重 362 条），352 条为 `2026-11-17` | 按 79 活跃源分 9 批查询，单批最高 348 条未触发 `limit=500` 截断；缺互动标未提供 |
+| Reddit 目标社区 | `RimWorld`、`Stellaris`、`linux`、`opensource`、`LocalLLaMA` 各 15 条 `hot`（共 75 条） | 另调用详情工具深读 22 个重点帖正文与前排评论；未含创建时刻者标为当前热帖 |
+| 贴吧 / NGA 重点版块 | 4 个目标版块均未配置专属 RSS ID，逐一执行 `webclaw` 直抓与 `ddgs`（`-m 20`）检索 | 3 页返回 `HTTP 403`、`rimworld吧` 返回 315 字节空壳；两贴吧获今日索引线索 |
+
+- **平台新鲜度与快照边界**：抓取日志显示，仅华尔街见闻（`wallstreetcn-hot`）、澎湃新闻（`thepaper`）2 个平台标为 `最新数据`；今日头条（`toutiao`）、百度热搜（`baidu`）、bilibili 热搜（`bilibili-hot-search`）、财联社热门（`cls-hot`）、凤凰网（`ifeng`）、贴吧热议（`tieba`）、微博（`weibo`）、抖音（`douyin`）、知乎（`zhihu`）9 个平台标为 `缓存数据`（上游未暴露缓存生成时刻）。因今日仅执行一次采集，`get_latest_news(limit=80)` 与 `get_news_by_date(date_range="today", limit=200)` 读取同一批次 `21-00`，完整 255 条已结合本地 SQLite 全量复核。
+- **同源去重与工具计数核对**：已启用 RSS 中存在 `T客邦`（2 源）、`极客公园`（2 源）、`焦点新闻 - Google 新闻`（2 源）、`喷嚏网`（2 源）及 `SoyaCincau` 中英双站（2 源），下文统一按规范化 URL 与独立事件合并去重，不将重复订阅计作多源共振。此外，采集完成后新启动的 TrendRadar MCP `get_rss_feeds_status()` 汇总 79 个活跃源共 `1710 条`，较抓取日志及 SQLite 实存 `1712 条`少 2 条（差异位于 `openSUSE News` `9 vs 10`、`雷锋网` `19 vs 20`），分析以 SQLite 全量记录为准并保留双方口径。
+- **本轮本地取证入口**：单次采集日志见 `crawl-20261118-210004.log`（`TrendRadar/output/reports/crawl-20261118-210004.log`），逐源状态表见 `rss-coverage.csv`（`TrendRadar/output/reports/evidence-20261118-2056/rss-coverage.csv`），日期与时区审计见 `rss-date-audit.json`（`TrendRadar/output/reports/evidence-20261118-2056/rss-date-audit.json`），跨日同口径热榜对比见 `hot-comparison.json`（`TrendRadar/output/reports/evidence-20261118-2056/hot-comparison.json`）。
+
+---
+
+## 二、全网核心热点 Top 10
+
+以下排序综合跨平台在榜密度、相对前序报告的跃升幅度及全球科技财经与安全影响力编排，不捏造合成热度分；榜单排名仅代表传播热度，所有事实定性均建立在已核验的官方公报、安全披露或权威媒体全文之上。
+
+| 排名 | 核心议题 | 跨平台传播与互动样本 | 核验等级与关键边界 |
+| --- | --- | --- | --- |
+| 1 | 深圳 APEC 峰会开幕：中俄元首会见，习近平亲赴机场迎接特朗普 | 宽口径 64 条覆盖 10 平台；8 大平台均居 #1 | 新华社通稿与外媒现场稿已交叉核实；三方会晤定于明日（19 日） |
+| 2 | 英伟达单季营收首破千亿美元，董事会拒黄仁勋回归并停供对华 H200 | 热榜 11 条 / 5 平台；财联社 #1、`LocalLLaMA` 1997 分 | 法说会拆解与外交部回应已核实；国会听证日期存 12 月 1 日与 3 日两说 |
+| 3 | 美国基础设施故障频发引恐慌，官方辟谣“90 天大停电”并曝 AI 补丁洪峰 | 华尔街见闻 #1、凤凰 #9/#10；美媒与 Solidot 同步跟进 | 白宫与万斯辟谣已核实；高管简报指密集修补 AI 检出漏洞拖垮旧系统 |
+| 4 | OpenJDK 曝 9.2 分 `Java4Shell` 远程执行漏洞，Codeberg 与微软仓库异常 | HN 头条 983 分 / 253 评；Codeberg 帖 243 分、ONNX 帖 369 分 | 研究机构一手披露已核实（限 x86 AVX-512）；微软仓库 404 暂无官方声明 |
+| 5 | 《GTA 6》媒体评分解禁获 M 站 99 分，TGA 2026《影之刃零》入围年度游戏 | 热榜 9 条 / 6 平台；B站 #10/#30、贴吧 #3/#8、知乎 #15 | 机核与 TGA 名单已核实：**主机版明日（19 日）发售**，非今日全量上线 |
+| 6 | 前沿与开源模型齐发：OpenAI 推 `GPT-6.2`，微软发 7 模型，混元放开源权重 | 數位時代、Android Authority 报道；`Hy4-flash` 帖 270 分 | Hugging Face 仓库已实时核实兑现开源；`GPT-6.2` 编程代理表现引争议 |
+| 7 | 腾讯 Q3 资本开支飙至 814 亿元，`WorkBuddy` 破千万日活，DeepSeek 免服务端搜索费 | 华尔街见闻 #8、微博 #19、B站 #7、贴吧 #17；Anthropic 拟上限价 IPO | 财报与 DeepSeek 官网计费页已核实：**独立 Search API 仍按次收费** |
+| 8 | A 股缩量至 16 个月地量探底回升，中际旭创拟最高 40 亿回购，巨头合投 Genesis | 财联社 #2/#3/#5/#7/#12；科创 50 涨超 2%、成交 1.37 万亿 | 财联社收评与回购公告已核实；证监会辟谣要求基金上报 AI 敞口传闻 |
+| 9 | 旅行者 1 号正式突破距地“一光日”里程碑；火神火箭调查转向芯一级欠推 | 果壳网与 NASA 专题；The Register 引述 ULA 最新通报 | 格林尼治 10:16（北京时间 18:16）达标已核实；推翻此前上面级主因初判 |
+| 10 | 无畏契约康康离队 EDG；官方辟谣“缴满 15 年即退休”；手机 Q3 出货跌 22% | B站 #5、微博 #14、抖音 #17；百度 #11、头条 #11 | 俱乐部官宣、政策辟谣与机构出货报告已核实；存储涨价正重塑终端供应链 |
+
+### 逐项事实核验与边界说明
+
+1. **深圳 APEC 峰会全面启幕：工商峰会倡议湾区联盟、中俄元首年内第四晤、46 年来首次机场亲迎外国元首**：相关词条由 11 月 16 日的 `30 条 / 10 平台` 翻倍跃升至 **`64 条 / 10 平台`**（严格含 `APEC` 词条由 `14 条` 升至 **`19 条 / 7 平台`**），包揽百度、B 站、抖音、凤凰网、澎湃新闻、今日头条、微博、知乎 8 大平台榜首。已交叉核验三份新华社权威通稿及外媒现场报道：① **工商峰会主旨演讲**（[澎湃 #1](https://www.thepaper.cn/newsDetail_forward_34502089)）：国家主席习近平披露今年前三季度中国 GDP 同比增长 `4.6%`，宣布支持成立**世界湾区经济合作联盟**，并推动粤港澳大湾区规则衔接与亚太自贸区建设；② **中俄元首双边会见**（[澎湃 #2](https://www.thepaper.cn/newsDetail_forward_34503686)、财联社 #11）：系今年第四次会晤暨中俄战略协作伙伴关系建立 30 周年，普京重申俄中“背靠背”战略协作并到访深圳高校发表演讲（抖音 #12、头条 #13）；③ **机场迎接美国总统特朗普**（[澎湃 #3](https://www.thepaper.cn/newsDetail_forward_34504062)、[BBC 中文现场稿](https://www.bbc.com/zhongwen/articles/cjy5xkw9g1zpo/trad)）：16 时 42 分许特朗普乘专机抵深，中国空军八一飞行表演队拉彩烟致意（凤凰 #1、百度 #6），习近平亲赴深圳宝安国际机场迎接，对应今年 9 月访美时特朗普亲赴机场迎接的对等礼遇，外媒指出这是 **1980 年以来中国最高领导人首次亲赴机场迎接外国元首**；马斯克亦现身美方随行大巴（微博 #2、头条 #4、百度 #16）。**明日（11 月 19 日）议程边界**：上午举行 APEC 领导人非正式会议，下午移师深圳麒麟山庄依次举行中美元首会谈与**历史上首次中俄美元首三方会晤**（[BBC 中文前瞻](https://www.bbc.com/zhongwen/articles/cqn0dy4ppxp7o/trad) 引述外交消息源称三方在具体议程权重上仍存温差，按外媒转述记录）。
+2. **英伟达 FY2027 Q3 单季营收首破千亿美元，新任董事长明确拒绝黄仁勋复职，并证实停供对华 H200**：同口径热榜由前两日 `4 条` → `8 条` 继续升至 **`11 条 / 5 平台`**（财联社 #1、华尔街见闻 #1/#2/#3/#6/#9、凤凰 #5/#6、今日头条 #5、知乎 #13），`r/LocalLLaMA` 热帖 [1xyqwqo](https://www.reddit.com/r/LocalLLaMA/comments/1xyqwqo/jensen_huang_breaks_silence/) 飙至 **`1997 分 / 691 评论`**。已交叉核验 [數位時代法說會完整拆解](https://www.bnext.com.tw/article/93100/nvidia-q3-fy2027-earnings-jensen-huang)、[T客邦报道](https://www.techbang.com/posts/134963-nvidia-no-plans-for-jensen-huang-ceo-return) 与 [财联社外交部记者会实录](https://www.cls.cn/detail/2537828)：① **业绩与毛利结构**：Q3 营收达 **1158 亿美元**（同比 `+103%`、环比 `+20%`，史上首次单季破千亿），净利润 **653 亿美元**（同比 `+105%`），数据中心收入 **1076 亿美元**（占比 `93%`）；新一代 `Vera Rubin` 首季即贡献约 200 亿美元；Q4 营收指引高达 **1300 亿美元（±3%）**，并将 2028 财年增速预期由 `70%` 上调至 **`75%`**。但受 Rubin 初期爬坡与存储等供应链涨价拖累，GAAP 毛利率降至 `74.8%`，Q4 毛利率指引进一步下探至 **`71%—72%`**，供应链采购承诺环比激增 40% 至 **3900 亿美元**（含数十亿美元投资矽品精密及协助景硕扩产 3.5 倍 ABF 载板）。② **治理定局与听证日期核校**：黄仁勋 11 月 17 日在 X 平台首度打破沉默，承认个人行为过失并表示“若董事会希望仍愿回归服务”；但新任董事长 **Harvey C. Jones** 在财报电话会上明确表态，董事会已一致接受辞呈，**“不打算请回黄仁勋”**，已聘请光辉国际与海德思哲猎头（Heidrick & Struggles）在全球内外部遴选继任者，由临时 CEO 兼 CFO Colette Kress 留任过渡，并新设常设“国家安全与出口管制监督委员会”（由前高盛副董事长 Suzanne Nora Johnson 主持）。注意华尔街见闻 #6 标题称黄仁勋将于 `12 月 1 日` 出席国会听证（正文页为空），而此前 BBC 中文报道参议院银行委员会函件要求日期为 `12 月 3 日`，两处日期并列存证。③ **对华 H200 停供**：紧随美国商务部工业与安全局（BIS）11 月 16 日出台远程算力与合规新规，Kress 确认已**停止向中国发运此前获批的 Hopper 架构芯片（含 H200，Q3 曾录得约 24 亿美元收入）**，Q4 指引对华数据中心算力收入按 **0 美元**计入；中国外交部发言人郭嘉昆今日在例行记者会上回应敦促美方停止将经贸科技问题泛安全化。
+3. **美国一周内基础设施故障频发引发“国家级网攻”恐慌，白宫辟谣“90 天大停电”，高管简报指向 AI 漏洞补丁洪峰**：位列华尔街见闻 #1、凤凰网 #9/#10。已交叉核验 [9to5Mac 综合报道](https://9to5mac.com/2026/11/18/banks-faa-microsoft-apple-no-systemic-attack-on-the-us-says-white-house/)、[凤凰网报道](https://news.ifeng.com/c/8y9w0ZCQKhx)、[T客邦 FAA 事故复盘](https://www.techbang.com/posts/134948-faa-router-failure-self-ddos-grounds-us-flights) 与 [Solidot 引述美媒报道](https://www.solidot.org/story?sid=85918)：继 11 月 12 日微软 M365 全球大宕机、11 月 13 日美国联邦航空局（FAA）全国停飞（现已查明系新换装路由器与 1990 年代老旧基础设施不兼容触发“自我 DDoS”，美交通部已叫停后续换装）之后，11 月 16—17 日摩根大通银行业务、苹果 iCloud 与零售内网、Google Gmail、万豪酒店预订系统乃至美国国家安全局（NSA）内部网络先后出现短暂中断；叠加 11 月 17 日 FEMA 与 FCC 执行 1 分钟例行全国紧急警报测试，社媒疯传“90 天全国电网停电”谣言。美国国务卿鲁比奥、国土安全部长穆林与参议院情报委员会民主党领袖马克·华纳一致确认**无任何证据表明遭受敌对国家协同网络攻击**，副总统万斯与 FEMA 亦公开辟谣囤粮传言。最具趋势警示的是，Solidot 转述知情人士披露，华尔街高管与国安官员在向国会议员简报时指出，近期部分故障的真实诱因是**各大机构正以前所未有的密度一次性推送海量补丁，以封堵前沿 AI 模型高速挖掘出的软件漏洞，结果反而令老旧系统超载崩溃**。
+4. **OpenJDK 曝 9.2 分高危漏洞 `Java4Shell`（`CVE-2026-114938`），开源托管与微软核心仓库同日现异常**：Hacker News 头条 [Java4Shell](https://news.ycombinator.com/item?id=50539675) 高达 **`983 points / 253 comments`**。已直接核验安全团队一手技术报告 [Calif.io Java4Shell](https://calif.io/java4shell/) 与 [The Register 深度报道](https://www.theregister.com/security/2026/11/18/oracle-reveals-fix-this-asap-grade-java4shell-bug-that-allows-attacks-on-many-third-party-apps/5310661)：漏洞位于 OpenJDK `17.0.6` 及以上版本 `java.util.Base64` 手写 **x86-64 AVX-512 VBMI 汇编加速路径**中（传入特定长度如 64 个 `A` 加填充符 `=` 即可触发堆内存越界损坏，CVSS 4.0 评分 **9.2**），可在默认配置的 Keycloak、Jira、Confluence、Artifactory、Jenkins、PingFederate 等大量企业中间件上实现**免认证远程代码执行（RCE）**。研究者披露从借助 AI 模型定位缺陷到完成武器化利用仅耗时 **3 小时、消耗不到 200 美元 Token**；Oracle 已发布 11 月紧急补丁且 CISA 发出高优警报（临时缓解可禁用 JVM AVX-512 指令集；仅影响支持 AVX-512 VBMI 的 x86 服务器，ARM 架构不受影响，思科 Talos 称暂未见在野大规模利用，但补丁前曾出现小范围信息外泄）。同日开发者基础设施另有三起震动：① 欧洲开源托管站 **`Codeberg.org` 遭域名注册商 NameSilo 突然挂起（Domain on Hold）**（HN [50544261](https://news.ycombinator.com/item?id=50544261) `243 分 / 232 评`、`r/opensource` [1xzc4wm](https://www.reddit.com/r/opensource/comments/1xzc4wm/codebergorg_down_domain_on_hold_forgejo_security/) `83 分`），导致 Forgejo 安全修复版本一度推迟发布，经交涉后域名现已恢复；② **`github.com/microsoft/onnxruntime` 与 `microsoft/agent-framework` 突发返回 `HTTP 404`**（HN [50539610](https://news.ycombinator.com/item?id=50539610) `369 分 / 78 评`；本轮实测直抓确为 `404`），评论区分别指向早先 Socket.dev 披露的 `agent-framework` PyPI 供应链投毒事件与 Ignite 大会仓库整合，**截至发稿微软官方尚未发布原因说明**；③ 网页优化服务商 **Optimizely** 遭攻击者借语音钓鱼（`OPTIMJACK`）入侵，向 BBC、CNN、Zoom、汇丰等至少 178 家大型网站注入恶意脚本（[Solidot](https://www.solidot.org/story?sid=85920)）。
+5. **《GTA 6》媒体评分解禁斩获 M 站 99 分，TGA 2026《影之刃零》入围年度游戏，母公司旗下 Firaxis 却裁员三分之一**：热榜由前日 `2 条` 跃升至 **`9 条 / 6 平台`**（B 站 #10/#23/#24/#30、贴吧 #3/#8、知乎 #15、抖音 #21/#28、百度 #24、微博 #27）。**发售时间严格勘误**：尽管抖音 #21 词条写作“GTA6正式上线”，但经交叉核验 [机核媒体评分汇总](https://www.gcores.com/articles/222493) 与 [36 氪报道](https://36kr.com/p/4074910832137347?f=rss)，**《GTA 6》全球主机版（PS5、Xbox Series X/S）正式解锁发售日为明日（2026 年 11 月 19 日）**，今日实为全球媒体评测解禁（及主机玩家讨论切换新西兰时区抢先解锁）；PS5 版 Metacritic 汇集 98 家媒体开出 **99 分**（80 家满分，IGN 与 GameSpot 均给 10/10；扣分项如 Noisy Pixel 给 9/10，指出基础版 PS5 后期高密度场景偶有掉帧），索尼亦专门推送强制固件 `PS5 14.23` 护航（[机核](https://www.gcores.com/articles/222495)）。同日公布的 **TGA 2026 提名名单**（颁奖礼定于美东 12 月 10 日 / 北京时间 12 月 11 日，[GamingOnLinux 全名单](https://www.gamingonlinux.com/2026/11/heres-all-of-the-game-awards-2026-nominees/)）中，《GTA 6》以 8 项提名领跑，国产动作游戏 **《影之刃零》（Phantom Blade Zero）一举斩获包括“年度最佳游戏（GOTY）”在内的 5 项大奖提名**（贴吧 #8）。行业冷暖反差鲜明：同属 Take-Two 旗下的策略老厂 **Firaxis Games**（《文明》《幽浮》开发商）今日证实裁员约 **60 人（占员工总数约三分之一）**，工作室负责人 Heather Hazen 同步离职（[机核](https://www.gcores.com/articles/222466)）。
+6. **前沿与开源模型同日密集交锋：OpenAI 发布 `GPT-6.2 Astra/Sol`、微软亮出 7 款自研 `MAI` 模型、腾讯兑现 `Hy4-flash` 开源权重**：① **OpenAI `GPT-6.2 Astra & Sol`**（[數位時代](https://www.bnext.com.tw/article/93103/openai-gpt-6-2-astra-sol-launch)、[Android Authority](https://www.androidauthority.com/openai-gpt-6-2-astra-sol-3736420/)）：`Astra` API 定价下调 20%（每百万输入/输出分别为 8 美元 / 40 美元），在 Artificial Analysis 综合智能榜升至全球第 2（仅次于 `Claude Fable 5.2`）、3D 空间生成居首，且成为 OpenAI 首款在内部“AI 自我改进”风险评估中触及 `High` 等级的公开模型；但其在编程代理基准上几乎停滞（轻量版 `Sol` 反降 3 分），知名开发者 Theo Browne 发文批评其在长周期代理任务中易陷入数小时停滞，实测编程仍不及 `Claude Opus 5.5`。② **微软 Ignite 发布 7 款自研 `MAI` 模型**（[數位時代](https://www.bnext.com.tw/article/93105/microsoft-mai-seven-models-ignite-2026)）：其中 `MAI Code 2` 已接入 GitHub Copilot，微软宣称其在四项企业编码基准上以 **5% 的推理成本**达到 `Claude Opus 5.5` 约 **96%** 的水平（属厂商自选基准口径）。③ **前序报告缺口兑现——腾讯 `Hy4-flash` 正式开源权重**：11 月 16 日报告曾核正当时 `Hy4-flash` 仅上线 API 未放权重；本轮实时核验 [Hugging Face `tencent/Hy4-flash` 仓库](https://huggingface.co/tencent/Hy4-flash) 与 `r/LocalLLaMA` 热帖 [1xz5tym](https://www.reddit.com/r/LocalLLaMA/comments/1xz5tym/tencenthy4flash_hugging_face/)（`270 分 / 62 评论`），腾讯今日已正式开源完整权重（总参 **220B**：含 155.5B MoE 主干 + 63.5B `Engram` 查找表 + 0.43B 视觉编码器 + 0.85B `DFly2` 投机解码草稿头，单 Token 激活 **12B**，支持 1M 上下文），官方量化版 `AngelSlim/Hy4-flash-GGUF` 同步上线（`Q4_K_M` 主干 105GB 外加 63.4GB Engram 分片）。
+7. **互联网巨头 AI 账本公开：腾讯单季资本开支破 814 亿元、`WorkBuddy` 日活过千万，DeepSeek 调整服务端搜索计费，Anthropic 冲击创纪录 IPO**：① **腾讯 2026Q3 财报**（华尔街见闻 #8、微博 #19，多源媒体交叉核实）：营收 `2073.4 亿元`（同比 `+8%`），单季资本开支飙升至 **`814.33 亿元`**（环比 `+54%`、同比增逾 5.3 倍，叠加约 860 亿元算力预付款致自由现金流转负），同时披露 AI 办公助手 **`WorkBuddy` 日活突破 1000 万、日均处理超 100 万亿 Tokens**；字节跳动同日亦宣布“豆包工作”日活破 800 万、企业版 ARR 超 20 亿元（36 氪快讯）。② **DeepSeek 免费传闻精准勘误**（B 站 #7“DeepSeek宣布搜索抓取免费” vs 贴吧 #17“DeepSeek限额吧友心态崩了”）：已直接抓取 [DeepSeek 官方 API 定价文档](https://api-docs.deepseek.com/zh-cn/quick_start/pricing) 核实，自北京时间 **2026 年 11 月 18 日 12:00** 起，**仅模型对话期间由服务端触发的内置联网工具（`web_search` 搜索与抓取）免收原 5 元/千次请求费**（仅按模型 Token 计费），而**独立的 `Search API` 与 `Fetch API` 仍维持 5 元/千次收费**，且网页/App 端免费用户的对话限额吐槽仍在持续，切勿误读为全线 API 或爬虫接口免费。③ **Anthropic IPO 定价前夜**（华尔街见闻 #10、B 站 #9、百度 #22）：36 氪引述彭博与福布斯报道，Anthropic 拟发行 8.25 亿股（招股价区间 70—78 美元），获 **6—7 倍超额认购**，预计美东时间今晚（11 月 18 日）以区间上限 78 美元或更高定价，对应完全稀释估值约 **1.4 万亿美元**，即将以代码 `ANT` 登陆纳斯达克。
+8. **A 股成交缩至 16 个月地量后探底回升，中际旭创抛 20—40 亿元回购，英伟达与 AMD 罕见联手投资机器人独角兽 Genesis**：已核验 [财联社《每日收评》](https://www.cls.cn/detail/2537925) 与 [中际旭创回购报道](https://www.cls.cn/detail/2538121)（财联社 #3/#7/#12）：今日沪深两市成交额缩至 **`1.37 万亿元`**（年内首次跌破 1.4 万亿，创 16 个月地量），科创 50 逆势涨超 `2%`、创业板指探底回升涨 `0.85%`，但全市场仍有超 4100 只个股下跌；受对华 H200 停供消息催化，华为昇腾与算力租赁板块全线爆发，证监会同日正式辟谣“要求公募基金上报 AI 风险敞口”的市场传言。股价较年内逾 800 元高点腰斩至 `396.30 元` 的光模块龙头**中际旭创**晚间提议开启第二轮 **20 亿—40 亿元**股份回购。一级市场侧，已核验 [科创板日报正文](https://www.cls.cn/detail/2537598)（财联社 #5）：通用具身智能独角兽 **Genesis AI** 完成 **5 亿美元 A 轮融资**，投后估值达 **35 亿美元**，罕见集齐 **英伟达（NVentures）、AMD Ventures 与三星（Samsung Next）** 同轮参投；AMD 同日还宣布完成对硬连线推理芯片初创公司 **Taalas** 的收购（[超能网](http://www.expreview.com/109556.html)），且 36 氪与爱范儿早报披露李飞飞（World Labs）加入 AMD 向苏姿丰汇报。
+9. **旅行者 1 号正式跨越“一光日”人类深空里程碑，ULA 火神火箭失利调查出现关键反转**：① **11 月 15 日前瞻闭环**：已交叉核验 [果壳网深度稿](https://www.guokr.com/article/470732/) 与 [NASA 官方纪念页](https://science.nasa.gov/mission/voyager/voyager-1/shine-bright-for-voyagers-light-day/)，在发射升空 49 年 2 个月零 11 天后，**旅行者 1 号于北京时间今日（2026 年 11 月 18 日）18:16:07 正式突破距地球 1 光日距离（约 259 亿公里，单程无线电信号光行时达 24 小时）**，成为人类历史上首个抵达一光日尺度的造物。② **11 月 16 日事故追踪反转**：针对两日前导致 40 颗亚马逊宽带卫星损毁的 ULA `Vulcan VC6L` 发射失利，[The Register 引述 ULA 最新工程通报](https://www.theregister.com/science/2026/11/18/ula-says-vulcan-lacked-the-oomph-to-get-amazon-satellites-to-orbit/5310712) 确认，6 枚固体助推器及此前外界怀疑的 `Centaur V` 上面级 RL10 发动机均工作正常，真正根因转向**火箭升空后不久液体芯一级（搭载蓝色起源 BE-4 发动机）出现推力不足**，上面级拼尽推进剂仍未能弥补入轨速度缺口。
+10. **国内电竞转会震动、民生养老辟谣与全球手机供应链寒潮**：① **无畏契约冠军五人组谢幕**：EDG 俱乐部官宣明星选手 **郑永康（ZmjjKK / 康康）正式离队**（B 站 #5、微博 #14、抖音 #17），结束自 2024 全球冠军赛夺冠阵容以来的 `1586 天` 征程；② **民生政策辟谣**：百度 #11 与今日头条 #11 集中辟谣“养老保险缴满 15 年就能坐等退休”，重申自 2030 年起最低缴费年限将按法定节奏逐步提高至 20 年；③ **存储涨价重创终端出货**：已核验 [數位時代报道](https://www.bnext.com.tw/article/93116/q3-2026-global-smartphone-shipments-decline) 与 [超能网报道](http://www.expreview.com/109564.html)，受 AI 挤占产能引发的内存与闪存价格暴涨冲击，**2026Q3 全球智能手机出货量同比暴跌 22% 至 2.55 亿部**（创 2013 年以来最差第三季度），苹果更被迫与三星商谈长达 4—5 年的 DRAM 长约，罕见放弃短期议价优势以锁定供应配额。
+
+---
+
+## 三、RimWorld、Stellaris 与贴吧 / NGA 社区追踪
+
+当前安装未配置 `tieba-rimworld`、`tieba-stellaris`、`nga-414`、`nga--447601` 或 `reddit-hot` 等 RSS 源。以下 Reddit 数据均由本机固定版本 Reddit MCP 实时拉取（5 个社区各 15 条 `hot` 共 75 条，并对 **22 个重点帖**调用 `fetch_reddit_post_content` 深读正文及前排评论；列表不含发帖时间戳，除帖内明示日期外均标为“当前热帖，发布日期未核验”，所有链接已清理重复域名前缀）；贴吧与 NGA 均经 `webclaw` 直抓与 `ddgs`（`-m 20`）逐项实测。
+
+### 1. Reddit `r/RimWorld` 与 `r/Stellaris` 动态
+
+| 社区与方向 | 重点热帖与当前实测互动 | 正文与评论核验结论及边界 |
+| --- | --- | --- |
+| `r/RimWorld` 视觉梗与种族争论 | [殖民者长腿恶搞](https://www.reddit.com/r/RimWorld/comments/1xyih3u/yeah_this_is_getting_out_of_hand/)（1580 分）；[伊姆皮德涂鸦](https://www.reddit.com/r/RimWorld/comments/1xzbb8n/impid_doodles_2/)（568 分） | 已读详情：围绕火焰喷吐种族 `Impid` 强度与二创刷屏展开欢乐阵营对垒（[1xzb8ki](https://www.reddit.com/r/RimWorld/comments/1xzb8ki/the_state_of_rrimworld_in_regards_to_impids/) 207 分） |
+| `r/RimWorld` 萌新救援与血族同化 | [爆炸鼠/爆炸羊灭门求助](https://www.reddit.com/r/RimWorld/comments/1xyxak9/new_player_here_how_do_i_stop_the_boomalope_and/)（196 分、147 评）；[血族转化](https://www.reddit.com/r/RimWorld/comments/1xzcdt2/how_to_deal_with_newcomers_with_a_totally/)（16 分、22 评） | 已读详情：高赞教雨天狩猎与石墙防火带；血族帖详解先囚禁传教再植基因流程 |
+| `r/RimWorld` 仓储控制与版规延续 | [求指定物品库存上限模组](https://www.reddit.com/r/RimWorld/comments/1xzckvd/is_there_a_mod_to_set_a_specific_desired_amount/)（63 分、16 评）；[Rule 9 版规帖](https://www.reddit.com/r/RimWorld/comments/1xd6bet/rules_update_rule_9_and_more_ai_flairs/) | 已读详情：评论一致推荐 `Stack Gap` 与 `KanbanStockpile`；版规帖升至 1263 分 / 841 评 |
+| `r/Stellaris` 词条溢出与巨构二创 | [AI 帝国 165 个最高级前缀国名](https://www.reddit.com/r/Stellaris/comments/1xyoxku/they_certainly_chose_a_simple_name/)（851 分）；[突触凝炼机插画](https://www.reddit.com/r/Stellaris/comments/1xyil98/under_new_mandate/)（612 分） | 已读详情：随机帝国名叠词 Bug 引发群嘲；插画展现战败母星人口送入科研巨构的暗黑叙事 |
+| `r/Stellaris` 游牧噬星事故与神明配装 | [2248 年提前触发天堂之战](https://www.reddit.com/r/Stellaris/comments/1xyvv3e/oops_2248_war_in_heaven/)（160 分）；[游牧灵能神明选择](https://www.reddit.com/r/Stellaris/comments/1xz9azi/for_nomadic_empires_composers_lesser_power_alone/)（9 分、12 评） | 已读详情：游牧噬星蜂群误食圣地引爆全银河混战；玩家争辩生命编织者造盖亚 vs 渴求之器风暴舞者 |
+| `r/Stellaris` 能源设定与附庸外交 | [零点反应堆与能量币设定思辨](https://www.reddit.com/r/Stellaris/comments/1xyvv97/i_just_realized_after_tier_5_reactors_energy/)（211 分、34 评）；[游牧附庸投票权](https://www.reddit.com/r/Stellaris/comments/1xz4rzf/do_my_vassals_get_to_vote_independently_in_the/)（12 分） | 已读详情：前排从热力学熵增解释能量币稀缺性；确认受限外交附庸自动跟随宗主星海共同体投票 |
+
+- **`r/RimWorld` 连续性观察**：对照 11 月 16 日报告，前两日的删库风波与模组管理器抢修帖已完全退潮，社区回归高互动二创（如 [Choose Your Fighter](https://www.reddit.com/r/RimWorld/comments/1xyg36v/choose_your_fighter/) 获 `1071 分 / 40 评论`）与实用机制教学。在 [爆炸动物求助帖](https://www.reddit.com/r/RimWorld/comments/1xyxak9/new_player_here_how_do_i_stop_the_boomalope_and/) 的 147 条回复中，老玩家系统梳理了“禁止自动反击猎杀、等待降雨天气集中清理、驯养产化合燃料后运往敌对派系空投送礼”三套进阶解法。
+- **`r/Stellaris` 连续性观察**：置顶帖仍维持 [Dev Diary #418（Season 10 与 Nomads 预告）](https://www.reddit.com/r/Stellaris/comments/1syyo6v/stellaris_dev_diary_418_announcing_nomads_and/)（`722 分 / 276 评论`），今日无新开发日志；实战流派讨论已深入游牧（Nomadic）政体细节——在 [灵能契约帖](https://www.reddit.com/r/Stellaris/comments/1xz9azi/for_nomadic_empires_composers_lesser_power_alone/) 中，玩家实测指出游牧帝国无法直接使用常规星球改造，但借助“生命编织者（Composer of Strands）”次级神力将宜居球转化为盖亚星球，即可触发游牧专属盖亚采集事件获取高额产出，而回复区亦有流派拥护“渴求之器（Instrument of Desire）”的风暴舞者岗位加成。
+
+### 2. 指定贴吧与 NGA 重点版块巡检
+
+本轮对 4 个指定版块逐一执行 `webclaw` 直抓与 `ddgs`（`-m 20`）分时间窗检索，遇到 `HTTP 403` 或静态空壳即如实记录，绝不强行绕过反爬，亦不拿百度全站大众 `tieba` 热议榜冒充专吧内容：
+
+| 目标版块 | `webclaw` 列表直抓结果 | `ddgs` 检索核验与实际覆盖边界 |
+| --- | --- | --- |
+| [rimworld吧](https://tieba.baidu.com/f?kw=rimworld) | 退出码 `0`，仅返回 315 字节静态底栏空壳 | 按日检索剔除 1 条跨吧帖后，确认 **6 条今日（11-18）专吧索引线索**；单帖 `403` |
+| [stellaris吧](https://tieba.baidu.com/f?kw=stellaris) | 返回 `HTTP 403 Forbidden` | 按日检索确认 **7 条今日（11-18）专吧索引线索**；单帖正文直抓返回 `403` |
+| [NGA fid=414](https://bbs.nga.cn/thread.php?fid=414) | 返回 `HTTP 403 Forbidden` | 版块名为**游戏综合讨论**；按日与按周检索均未获今日帖子索引 |
+| [NGA fid=-447601](https://bbs.nga.cn/thread.php?fid=-447601) | 返回 `HTTP 403 Forbidden` | 版块名为**二次元国家地理**；按日无结果，按周仅见 11 月 12 日旧帖，无今日列表 |
+
+- **贴吧搜索索引级线索（证据等级：搜索引擎摘要级，未获完整楼层与总回复数）**：
+  - **`rimworld吧`（6 条今日真专吧线索，摘要显示吧关注升至 `311,291`；已人工剔除混入的 `深空当铺吧` 帖 `p/11205913052`）**：集中反映 Steam 自动推送 **`1.7` 正式版更新后的模组兼容性阵痛**，包括 [《难受，steam自动更新了1.7，mod爆了一堆红字》](https://tieba.baidu.com/p/11207191284)（求助如何在测试分支回退 `1.6` 旧版）、[《更新1.7后小人下方按钮消失与输入法卡死》](https://tieba.baidu.com/p/11207285149)、种族模组修复异常 [《艾波娜修复包Bug求助》](https://tieba.baidu.com/p/11206357525) 及低人口高难战报 [《CE少人档记录》](https://tieba.baidu.com/p/11207855832)。注意这与 11 月 16 日吧友尚在询问“1.7 正式版出了么”形成明确版本推进印证。
+  - **`stellaris吧`（7 条今日专吧线索，摘要显示吧关注升至 `323,538`）**：最引人瞩目的新趋势帖为 [《烧了一亿多 GPT 与 DeepSeek Token 写群星大型 Mod》](https://tieba.baidu.com/p/11207927184)（探讨用大模型辅助编写 Paradox 脚本的上下文污染与排错经验），其余热议集中在当前版本机制缺陷，如 [《已被吞并、0球0人口的附庸仍在每月进贡》](https://tieba.baidu.com/p/11208165720)、[《全面战争占领星系归属判定Bug》](https://tieba.baidu.com/p/11206104390) 以及新版本舰队战损与经济曲线讨论（[p/11206877382](https://tieba.baidu.com/p/11206877382)、[p/11206987826](https://tieba.baidu.com/p/11206987826)）。
+
+---
+
+## 四、Linux、开源与数码硬件
+
+| 细分领域 | 核心动态与已核实来源 | 关键技术边界与状态 |
+| --- | --- | --- |
+| 内核图形与存储补丁 | Valve 提交 `AMDGPU` 显式同步 v2；Rust 版 `RBRD` 内存盘驱动测试 | Valve 补丁改善 Steam Play 卡顿；`RBRD` 安全性提升但大块写慢 19%—22% |
+| 内核AI治理与审查工具 | `Btrfs` 收紧新手与 AI 补丁规范；Google 发布 `Sashiko 0.9.4` | `Sashiko` 新增 `--design` 架构级评估；`Btrfs` 强调拒绝低质 AI 生成补丁 |
+| 发行版安全与自由固件 | `AlmaLinux 10.3/9.9` 修补 `NoisyTCP`；`Libreboot 26.11` 扩支持 | AlmaLinux 公告发于 11 月 16 日；Libreboot 正文发于 11 月 12 日及 17 日 |
+| 开源生态与便携硬件 | `Flipper One` 众筹 12 小时破千万美元；开源维护者热议代码审查瓶颈 | `Flipper One` 搭载 `RK3576 + RP2350`，预计 **2027 年 7 月**出货 |
+
+- **Linux 内核驱动、手柄适配与 AI 补丁治理双轨演进**：
+  - **图形同步与外设支持**：已核验 Phoronix 与 `r/linux` 多篇报道——Valve 图形团队提交第 2 版 `AMDGPU` 显式同步（Explicit Sync）内核补丁以减少 Steam Play / Proton 游戏帧率微卡顿（`r/linux` [1xyvpx0](https://www.reddit.com/r/linux/comments/1xyvpx0/new_amdgpu_linux_patches_from_valve_aim_to_reduce/) `188 分 / 24 评论`，已读详情）；[SDL 提交 Nintendo Switch 2 手柄映射更新](https://www.phoronix.com/news/SDL-Nintendo-Switch-2-Linux) 以配合即将到来的 `Linux 7.4` 原生驱动；内核开发者另发布 [Rust 编写的 `RBRD` 内存块设备驱动对比数据](https://www.phoronix.com/news/RBRD-Rust-Linux-RAM-Driver)，读性能与 C 语言原版 `brd` 持平，但高队列大块写入仍存在约 `19%—22%` 性能开销。
+  - **内核维护者如何应对 AI 潮**：一边是 `Btrfs` 文件系统维护团队拟定更严格的贡献指南以遏制未经验证的 AI 补丁与盲目刷提交行为（`r/linux` [1xyvp2e](https://www.reddit.com/r/linux/comments/1xyvp2e/btrfs_seeks_to_deal_with_ai_newbies_without/) `183 分 / 38 评论`）；另一边是 Google 工程师主导的 AI 辅助内核补丁集审查工具发布 [Sashiko 0.9.4](https://www.phoronix.com/news/Sashiko-0.9.4-Released)，新增 `--design` 模式在逐行挑错前先评估整组补丁系列的架构设计合理性。
+  - **发行版与自由固件时间边界核查**：[AlmaLinux 官方博客](https://almalinux.org/blog/) 披露 `AlmaLinux 10.3`、`9.9` 及针对 Linux 内核旁路漏洞 `NoisyTCP`（`CVE-2026-99288`）的修复，注意原帖发布于 **11 月 16 日**；[Libreboot 新闻页](https://libreboot.org/news/) 的 `Libreboot 26.11` 正式版发布于 **11 月 12 日**，而 11 月 17 日新发文章实为宣布与 Chrultrabook 深化 Chromebook 自由固件合作，避免误作今日新发版本。
+- **开源社区维护者倦怠、代码审查瓶颈与搜索流量塌方**：
+  - **跨日热帖暴涨与学术印证**：11 月 16 日报告追踪的 `r/opensource` 热帖 [《开源软件似乎失去了原本的美感》](https://www.reddit.com/r/opensource/comments/1xxiek3/for_me_open_source_software_has_kinda_lost_the/) 得分由 `184 分 / 84 评` 暴涨近四倍至 **`699 分 / 284 评论`**，同版新帖 [《维护者不需要更多 AI 漏洞报告，而需要真实使用过软件的人》](https://www.reddit.com/r/opensource/comments/1xz0mhx/maintainers_dont_need_more_ai_bug_reports_they/)（`40 分 / 12 评论`，已读详情）直指虚假 AI 赏金报告泛滥（与前文 `Java4Shell` 真高危漏洞形成两极分化）；Hacker News 同步热议哈佛商学院工作论文 [《生成式 AI 时代的代码审查瓶颈》](https://news.ycombinator.com/item?id=50538303)（`207 分 / 287 评论`），指出 AI 大幅拉低代码生成成本后，资深工程师的人工审查精力成为全行业最紧缺资源。
+  - **独立内容站流量危机**：HN 两篇高赞帖聚焦搜索引擎 AI 摘要对开放网络的抽血——行业报告指 [Google AI Overviews 导致自然搜索点击率下滑约 40%](https://news.ycombinator.com/item?id=50540178)（`459 分 / 339 评论`），知名独立指南站作者亦撰文复盘 [《All About Berlin 流量断崖下跌实录》](https://news.ycombinator.com/item?id=50542705)（`429 分 / 403 评论`）。
+- **开源便携硬件爆款 `Flipper One`**：已核验 [CNX Software 硬件拆解报道](https://www.cnx-software.com/2026/11/18/flipper-one-a-rockchip-rk3576-powered-portable-arm-linux-computer-and-networking-multi-tool/)（互动数据未提供），Flipper Devices 正式发布升级为完整便携式 ARM Linux 掌上电脑与网络多功能工具的 **`Flipper One`**，采用瑞芯微 **`RK3576`** 主控搭配树莓派 **`RP2350`** 实时协处理器（内置 Sub-GHz、NFC、双频 Wi-Fi 6、千兆网口及模块化 GPIO），Kickstarter 众筹上线约 12 小时即揽获近 **1000 万美元**认购；**交付边界**：官方预计 **2027 年 7 月**方才发货，属远期众筹硬件。
+
+---
+
+## 五、AI、开发与科技商业
+
+| 议题方向 | 核心动态与本轮核验来源 | 事实层级与防误读说明 |
+| --- | --- | --- |
+| 前沿闭源模型迭代 | OpenAI 发 `GPT-6.2 Astra/Sol`；微软发 7 款 `MAI` 自研模型 | `Astra` 降价 20% 但代理编码滞涨；微软 `5% 成本达 96%` 为厂商自测口径 |
+| 开放权重兑现与本地部署 | 腾讯 `Hy4-flash` 权重上线 HF；社区发布 `GGUF` 量化分片 | 兑现 11 月 16 日承诺；`Q4_K_M` 主干 105GB + `Engram` 63.4GB 仍需大内存 |
+| 国内办公 Agent 与 API | 腾讯 `WorkBuddy` 破千万日活；DeepSeek 免除内置服务端搜索请求费 | 字节“豆包工作”日活破 800 万；DeepSeek 独立 `Search/Fetch API` 仍收费 |
+| 巨头上市与服务可用性 | Anthropic 今晚拟上限价定档 IPO；`claude.ai` 实时状态为性能降级 | 已绕过旧缓存实时直抓状态页：`claude.ai` 为 `Degraded Performance` |
+
+- **腾讯 `Hy4-flash` 开放权重技术细节与本地部署门槛**：深读 [Hugging Face 模型卡](https://huggingface.co/tencent/Hy4-flash) 与 `r/LocalLLaMA` 评论区可见，实际开源权重总参数标定为 **220B**（此前媒体宣传稿泛称 224B），由 155.5B MoE 主干、63.5B `Engram` 静态查找表、0.43B ViT 视觉模块及 0.85B `DFly2` 投机解码头组成，激活参数仅 **12B**。社区实测讨论指出，由于 63.5B `Engram` 表可通过 `mmap` 映射驻留系统内存甚至高速 NVMe，只需将 MoE 主干放入显存/统一内存即可高速推理，显著改善了百亿激活级以下模型的知识容量瓶颈。
+- **Claude 官方服务实时状态复核（规避本地旧缓存陷阱）**：本轮巡检发现 `webclaw --cache` 初次读取 `status.claude.com` 命中了 11 月 12 日历史缓存，随即**强制禁用缓存重新实时直抓 [Claude 官方状态页](https://status.claude.com/)**，确认截至今日晚间：`claude.ai` 网页端已由 11 月 16 日的 `Partial Outage（部分中断）` 缓和为 **`Degraded Performance（性能降级）`**，而 `Claude API`、`Claude Code`、`Claude Console` 与 `Claude Cowork` 四大开发者及企业组件全部处于 **`Operational（正常运行）`** 状态。
+- **学术出版与 AI 检测争议**：澎湃热榜 #4 [《马上评：AI检测不透明，别又成了知网的一门生意》](https://www.thepaper.cn/newsDetail_forward_34494042) 引发国内高校群体关注，评论直指当前高校论文 AIGC 检测算法黑箱化、不同平台结果悬殊且按次高价收费的乱象。
+
+---
+
+## 六、国际财经与马来西亚本地观察
+
+| 区域与领域 | 核心事项与核验来源 | 事实口径与政策阶段 |
+| --- | --- | --- |
+| 中外经贸与芯片监管 | 加拿大总理卡尼在深达成扩围降税协议；新加坡愿协助美方核查芯片流向 | 纽时与法广正文已核实：卡尼协议引发加国内保守派反弹；黄循财表态属合作意愿 |
+| 全球宏观与大宗风向 | 传奇投资人德鲁肯米勒称“离开股市、做空铜”；国内金价回调引热议 | 华尔街见闻 #4、百度 #21、微博 #4；属机构观点与零售金饰波动 |
+| 大马海缆基建与汽车工业 | MCMC 批准最高 **27 亿令吉** `SALAM` 海底光缆；宝腾创 24 年月产新高 | MDROID 与 SoyaCincau 已核实：海缆 2030Q1 竣工；宝腾 10 月产 23,006 辆 |
+| 大马旗舰新机与跨境出行 | 小米 18 Pro 系列大马发布；Kummute 联手 CDG Zig 推马新跨境召车 | 预购促销 **3999 令吉起**（原价 4799 起）；跨境合作刚签协议待后续上线 |
+
+- **APEC 场边经贸与半导体监管外交核验**：
+  - **加拿大对华关税减免扩围**：已交叉核验 [纽约时报中文网](https://cn.nytimes.com/world/20261118/carney-china-xi-trade-apec/) 与 [法广中文报道](https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261118-%E5%8D%A1%E5%B0%BC-%E7%94%A8%E4%B8%AD%E5%9B%BD%E7%89%8C%E5%88%B6%E8%A1%A1%E7%BE%8E%E5%9B%BD-%E5%BC%95%E5%8F%91%E5%9B%BD%E5%86%85%E5%BC%BA%E7%83%88%E5%8F%8D%E5%BC%B9)，加拿大总理马克·卡尼（Mark Carney）在深圳 APEC 期间宣布扩大中加贸易与农产品关税减免安排（涉及约 2.8 亿美元出口规模），试图对冲美加贸易摩擦，但已在加拿大国内引发反对党围绕对美协调立场的激烈批评；与之对比，菲律宾官方今日澄清马尼拉期间并未与美方签署任何正式贸易协定文件（凤凰 #8）。
+  - **新加坡主动提议协助芯片终端核查**：在 Megaspeed 风波余震下，[法广报道](https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261118-%E6%96%B0%E5%8A%A0%E5%9D%A1-%E6%84%BF%E5%8D%8F%E5%8A%A9%E7%BE%8E%E5%9B%BD%E5%8A%A0%E5%BC%BA%E5%85%88%E8%BF%9B%E8%8A%AF%E7%89%87%E7%9B%91%E7%AE%A1) 披露新加坡总理黄循财表示愿与美国商务部合作加强对经新加坡流转先进 AI 芯片的最终用途核查，以维护本地数据中心枢纽信誉。
+- **马来西亚本地基础设施、制造业与数码消费核验**：
+  - **最高 27 亿令吉 `SALAM` 国内海底光缆获批**：已核验 [MDROID 中文站正文](https://mdroid.my/cn/2026/11/18/tm-salam-submarine-cable-rm2-7-billion-malaysia-approval/)，大马通讯及多媒体委员会（MCMC）正式批准由马电讯旗下 `TM Technology Services` 承建全长约 **5500 公里**、设 10 座登陆站连接西马半岛、砂拉越与沙巴的新一代海底光缆系统 **`SALAM`**（替代服役逾十年的旧海缆），最高拨款预算 **27 亿令吉**；项目定于 **2026 年 12 月 15 日启动，预计 2030 年第一季度竣工**。
+  - **小米 18 Pro / Pro Max 登陆大马市场**：已核验 [SoyaCincau 中文站发布报道](https://cn.soyacincau.com/2026/11/18/xiaomi-18-pro-and-18-pro-max-malaysia-launch-price-specs-skg/)，新机搭载 2nm 骁龙 8 Elite Gen 6、硬件级防窥屏（Privacy Display）及机背副屏，官方建议零售价分别为 **4799 令吉**与 **5999 令吉**，11 月 18—26 日预购期享立减后最低 **3999 令吉起**。
+  - **宝腾（Proton）月产量创 24 年新高与马新跨境出行合作**：[SoyaCincau 中文站](https://cn.soyacincau.com/2026/11/18/proton-hits-highest-monthly-output-in-24-years-skg/) 核实宝腾丹绒马林基地带动下 10 月整车产量达 **23,006 辆**（创 2002 年以来单月最高纪录，年内累计出口突破 1 万辆）；英文站 [SoyaCincau 报道](https://soyacincau.com/2026/11/18/kummute-cdg-zig-enhance-malaysia-singapore-cross-border-rides/) 大马出行平台 Kummute 与新加坡康福德高（CDG Zig）达成合作提升马新陆路跨境包车与拼车衔接。
+
+---
+
+## 七、新趋势信号与历史对照
+
+本节严格对照本机最近两份有日期的历史报告 [[2026-11-16.md|TrendRadar/日报/2026-11-16]] 与 [[2026-11-15.md|TrendRadar/日报/2026-11-15]]（跳过 `latest.md` 防止自比；`2026-11-17` 本机未运行巡检），并对 `11-13`、`11-14`、`11-15`、`11-16`、`11-18` 五份本地热榜 SQLite 快照（每日均为 255 条）执行完全一致的正则复核（剔除误匹配后的明细见 `hot-comparison.json`（`TrendRadar/output/reports/evidence-20261118-2056/hot-comparison.json`））：
+
+| 信号分类 | 代表议题 | 五次快照同口径演变与社区对照 | 性质判定与后续追踪点 |
+| --- | --- | --- | --- |
+| **继续上涨** | 深圳 APEC 开幕与元首外交 | 宽口径：`10` → `6` → `11` → `30` → **`64条/10平台`**；8 榜居 #1 | **来源已报道**中俄会见与机场迎特朗普；明日（19 日）紧盯中美与中俄美会晤公报 |
+| **继续上涨** | 英伟达千亿财报、帅位定局与 H200 停供 | 热榜：`19` → `9` → `4` → `8` → **`11条/5平台`**；`LocalLLaMA` 1997 分 | **来源已报道**董事会拒请回黄仁勋及停供对华 H200；跟踪 12 月初国会听证与毛利率 |
+| **继续上涨** | 开源社区 AI 冲击与代码审查瓶颈 | `r/opensource` 反思帖 `184分` → **`699分`**；HN 审查论文 `287评` | 跨日加速扩散，并延伸至 `Btrfs` 收紧补丁门槛与 Google `Sashiko` 架构审查工具 |
+| **首次出现** | `Java4Shell` 9.2 分漏洞与 AI 补丁洪峰致宕机 | HN 头条 `983分`；美高管简报指密集修补 AI 检出漏洞冲垮旧系统 | **首次在本地报告出现**；关注企业中间件紧急打补丁进度与遗留系统变更限流 |
+| **首次出现** | 《GTA 6》99 分解禁、《影之刃零》争年度大奖 | 热榜：`1` → `0` → `0` → `2` → **`9条/6平台`** | **首次在本地报告出现**规模破圈；明日跟踪《GTA 6》主机解锁实机表现，12 月看 TGA |
+| **预告兑现与反转** | 混元 `Hy4-flash` 开源、旅行者 1 号一光日、火神火箭 | 兑现 11-16 权重承诺与 11-15 一光日预告；火神由上面级转向芯一级欠推 | 前期跟踪闭环落地；`RimWorld` 贴吧亦确认 Steam `1.7` 已推送并引发模组报错 |
+| **回落或转化** | S16 夺冠长尾退潮，转向无畏契约康康离队 EDG | S16 严口径：`6` → `29` → `43` → `22` → **`6条/3平台`**（全电竞真值 `10条`） | 赛事热度按预期自然消退，电竞话题切换至冬季转会期核心选手流动 |
+| **单一或待核信号** | 微软 `onnxruntime` 等仓库 404、国会听证具体日 | GitHub 实测返回 `404` 但缺微软官方公告；听证存 `12月1日` 与 `3日` 两说 | **待核实官方声明信号**；严禁将社区对供应链投毒的猜测直接定性为官方结论 |
+
+- **跨领域综合研判（严格区分“来源已报道”与“分析推断”）**：
+  1. **网络安全已跨入“低成本 AI 秒级挖洞”与“遗留基础设施打补丁过载”的非对称错配期**：**来源已报道**安全研究员仅用不到 200 美元 Token 与 3 小时即在 OpenJDK 手写 AVX-512 汇编中挖出并武器化 `Java4Shell`（`CVE-2026-114938`），同时华尔街与美国安官员向国会简报称近期多起银行及机构系统中断源于集中推送海量 AI 检出漏洞补丁压垮老旧系统，而 `Btrfs` 与 `r/opensource` 维护者亦深陷审查瓶颈。**分析推断**：防御方的最大短板已不再是“发现漏洞的速度”，而是“高并发补丁回归验证、灰度发布能力与老旧紧耦合系统的变更承载极限”；未来企业运维与内核社区都将被迫引入类似 `Sashiko` 的架构级自动预审与更严格的变更熔断机制。
+  2. **AI 商业化呈现“云端巨头负现金流抢算力、终端硬件被存储涨价反噬、模型层靠稀疏词表降本”的三重张力**：**来源已报道**英伟达单季营收破 1158 亿美元但 Q4 毛利率因供应链与存储成本下探至 71%—72%、腾讯单季砸 814 亿元资本开支致自由现金流转负、全球 Q3 智能手机因存储暴涨大跌 22% 且苹果被迫签长约锁产能，而模型侧腾讯开源的 `Hy4-flash` 通过将 63.5B `Engram` 表剥离出高价显存实现 12B 轻量激活。**分析推断**：上游高带宽内存与 DRAM 的物理产能争夺正在向消费电子与云厂商毛利率双向挤压，能否通过架构解耦降低单请求对昂贵显存的占用，将直接决定 2027 年 AI 应用的毛利生死线。
+
+---
+
+## 八、失败来源与覆盖缺口
+
+### 1. 本轮失败的 8 个已配置 RSS 源
+
+本轮 87 个已启用 RSS 源中 **79 个抓取成功、8 个抓取失败**（无成功但返回 `0 条` 的源）。与 11 月 16 日的 9 个失败源相比，`PanSci 泛科學`（`inoreader-9f1bc622e48e`，今日恢复入库 `10 条`）与 `游戏大观 GameLook`（`inoreader-c63a0938dfc9`，今日恢复入库 `31 条`）已恢复正常；新增失败源为 `Ubuntu: Linux for Human Beings`（Reddit `/r/Ubuntu/.rss` 返回 `HTTP 404`）：
+
+| 源 ID | 订阅源名称 | 本轮失败原因（源自抓取日志） |
+| --- | --- | --- |
+| `inoreader-ca6338470e33` | 触乐 | 连接中断 `IncompleteRead(7666 bytes read, 2574 more expected)` |
+| `inoreader-474be11f7ea4` | Planet Ubuntu | `HTTP 404 Not Found`（`planet.ubuntu.com/rss20.xml`） |
+| `inoreader-4cfeb4694fc3` | LINUX DO - 人工智能标签 | `HTTP 403 Forbidden`（`linux.do`） |
+| `inoreader-1efe13c1d1f8` | Ubuntu: Linux for Human Beings | `HTTP 404 Not Found`（`reddit.com/r/Ubuntu/.rss`，本轮新增失败） |
+| `inoreader-0d6131464870` | Linux中国 | DNS 解析失败（`Failed to resolve 'linux.cn'`） |
+| `inoreader-e35366215ceb` | 港都狼窩 PIXNET | `HTTP 403 Forbidden`（`feed.pixnet.net`） |
+| `inoreader-6aed78871acc` | 虎嗅网 | 请求超时（`15s`） |
+| `inoreader-b34cf0570160` | 電腦領域 HKEPC Hardware | `HTTP 403 Forbidden`（`hkepc.com/feed`） |
+
+### 2. 日期字段异常与正文抓取缺口说明
+
+- **RSS 原始日期与时区审计**：入库 `1712 条`记录（规范化去重 `1642 条`）中，原始 `published_at` 以本地今日 `2026-11-18` 开头者 **402 条**（去重 `362 条`）、`2026-11-17` 开头者 **352 条**（有效补齐昨日未运行窗口的隔夜美股与国际动态）、`2026-11-16` 开头者 **166 条**；另有 **37 条**无发布时间、**12 条**为 `1970-01-01` 占位符（Bangumi 番组计划）、**9 条**为 `2024-09-09` 往年视频条目（NixOS）。时区字段上，**1612 条**缺失时区偏移标识，**50 条**（超能网）携带异常 `+00:08` 偏移，仅 **13 条**（喷嚏网）带标准 `+08:00`。所有缺日期及陈旧条目均已剔除，贴吧按日搜索混入的跨吧帖 `p/11205913052` 与 `hot-comparison.json` 中 `Genesis` 对电竞词 `GEN` 的 1 条大小写误命中均已人工核除。
+- **页面级访问受限与缓存纠偏记录（全程未尝试绕过反爬、登录墙或验证码）**：
+  - **`HTTP 403` / `HTTP 404` 响应**：`stellaris吧` 列表页、`NGA fid=414` 列表页、`NGA fid=-447601` 列表页及抽检的贴吧单帖（`p/11207191284`、`p/11207927184` 等）返回 `HTTP 403`；微软 `github.com/microsoft/onnxruntime` 实测返回 `HTTP 404`（属今日真实线上状态异常）。
+  - **静态空壳、动态空正文与旧缓存刷新**：`rimworld吧` 列表页仅返回 315 字节静态底栏；华尔街见闻单篇页（`3786136`、`3786122`、`3786186`）、开源中国单篇页（`503644`）、超能网部分页（`109553`）及 Mastodon 实例页（`social.anoxinon.de`）返回空正文（涉及英伟达、腾讯财报与 Codeberg 事件均已改由數位時代、T客邦、财联社、HN 与 `r/opensource` 一手讨论完成交叉核实）；`status.claude.com` 初次命中 11 月 12 日持久化缓存后已立即无缓存重抓纠偏。
+- **本地完整取证归档**：本轮全部 MCP 原始 JSON、SQLite 导出、Reddit 75 条热帖列表与 22 帖详情、社区检索记录及 45+ 篇核验网页正文快照均完整保存于 `evidence-20261118-2056`（`TrendRadar/output/reports/evidence-20261118-2056`）。

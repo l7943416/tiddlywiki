@@ -1,0 +1,220 @@
+caption: 2026-12-03 Antigravity 解读
+created: 20261203133000000
+modified: 20261203133000000
+note-title: 2026-12-03 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经
+title: TrendRadar/日报/2026-12-03
+tr-char-count: 20322
+tr-date: 2026-12-03
+tr-events-count: 5
+tr-highlights: 八大科技巨头与美安全机构联合警示 AI 动摇传统密码学，全网加速向 NIST；黄仁勋国会听证风暴与涉华芯片流向调查发酵，合规冲击直接传导至马来西亚数据中心；开源大模型与 Agent 工程多点突破：DeepInfer 昇腾代码开源、混 等 5 项
+tr-hotlist-count: 318
+tr-hotlist-ref: TrendRadar/热榜/2026-12-03
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 81
+tr-word-k: 20.3 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-02）|TrendRadar/日报/2026-12-02]] · [[下一期（2026-12-04）|TrendRadar/日报/2026-12-04]] · [[当日全平台热榜（318 条）|TrendRadar/热榜/2026-12-03]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[AI 工程与大模型]` [[八大科技巨头与美安全机构联合警示 AI 动摇传统密码学，全网加速向 NIST PQC 迁移并引发加密市场剧震|TrendRadar/深度议题/2026-12-03-01]]
+- `[芯片管制与宏观财经]` [[黄仁勋国会听证风暴与涉华芯片流向调查发酵，合规冲击直接传导至马来西亚数据中心供应链|TrendRadar/深度议题/2026-12-03-02]]
+- `[AI 工程与大模型]` [[开源大模型与 Agent 工程多点突破：DeepInfer 昇腾代码开源、混元日调用破百亿级、Amazon Ergo 开源与 ext 的 eBPF 式 Harness 架构|TrendRadar/深度议题/2026-12-03-03]]
+- `[Linux 与开源系统]` [[Linux 桌面与游戏生态突破：Epic 推出 EAC Linux v2 让《堡垒之夜》通过 Proton 登陆 Linux，微软在 Xbox 试验性采用 Mesa ACO|TrendRadar/深度议题/2026-12-03-04]]
+- `[芯片管制与宏观财经]` [[美联储“零实际利率”陷阱与下周 FOMC 加息预期升温，压制科技股折现估值|TrendRadar/深度议题/2026-12-03-05]]
+
+---
+已完成 `2026-12-03`（`Asia/Kuala_Lumpur`）每日 TrendRadar 热门话题与 RSS 抓取核验、兴趣过滤与一手原文交叉分析。本次报告严格依据 [[ai_interests.txt|TrendRadar/兴趣基线配置]]（v1.1.0）定义的五大兴趣域优先级与降噪规则编制。
+
+---
+
+### 一、数据覆盖与抓取状态
+
+- **时间基准**：本地时间 `2026-12-03T21:31:17+08:00`（`Asia/Kuala_Lumpur`）。
+- **20:30 批次状态与实际落盘时间**：
+  - 本地 `20:30` 原定批次未在 `20:30` 完成，宿主机 `trendradar-once` 容器实际于 **`21:30`** 启动执行：
+    - 热榜库 `2026-12-03.db（news）`（`TrendRadar/output/news/2026-12-03.db`） 于 **`21:31:13`** 落盘（共 `255` 条热榜，覆盖 `toutiao`、`baidu`、`wallstreetcn-hot`、`thepaper`、`bilibili-hot-search`、`cls-hot`、`ifeng`、`tieba`、`weibo`、`douyin`、`zhihu` 共 11 个平台）。
+    - 初始 `21:31` 检查时当日 RSS 尚未入库（当时最新可用 RSS 为 `2026-12-02`）；容器于 **`21:36:46`** 完成 RSS 抓取并落盘 `2026-12-03.db（rss）`（`TrendRadar/output/rss/2026-12-03.db`），随后通过 `list_available_dates` 与 `get_latest_rss(days=1, limit=250)` 确认当日 `250` 条 RSS 快照已可用。（注：`get_rss_feeds_status` MCP 接口返回 `21:31:37` 生成的缓存快照，故其 `today_feeds` 仍显示为空，但本地数据库与 `get_latest_rss` 已确认 `2026-12-03` 数据完整。）
+- **高频话题与源级缺口**：
+  - `get_trending_topics(mode="current", extract_mode="auto_extract", top_n=25)` 共提取 `502` 个关键词，科技与宏观聚焦度最高的关键词为 `AI`（11 次）、`GTA6`（3 次）、`DeepSeek`（3 次）、`比特币重挫`（2 次）、`美元`（2 次）。
+  - 本轮 RSS 抓取中 4 个订阅源报错未能采集：`LINUX DO - 使用人工智能标记的话题`（HTTP 403）、`r/Ubuntu`（HTTP 404）、`linux.cn`（DNS 解析失败）与`港都狼窩`（HTTP 403）；其余核心源（`Hacker News`、`Phoronix`、`The Register`、`CNXSoft`、`Solidot`、`openSUSE News`、`GamingOnLinux`、`Lowyat.NET`、`SoyaCincau`、`MDROID中文版`、`36氪`、`量子位`、`开源中国`等）均正常入库。
+- **降噪剔除**：已剔除娱乐/明星舆论、猎奇医疗/社会个案、体育八卦及电商促销导购（如 `9to5Mac` MacBook 折扣、`GG.deals` 促销合集等）。
+
+---
+
+### 二、重点事件深度解读（5 篇）
+
+#### 1. 八大科技巨头与美安全机构联合警示 AI 动摇传统密码学，全网加速向 NIST PQC 迁移并引发加密市场剧震
+
+- **一手已核实事实**：
+  1. **两条独立但时间重合的事件线**：
+     - **Anthropic 理论密码学披露（12 月 1 日）**：据 [CNBC](https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html) 核实，Anthropic 披露其内部未发布的 Claude 模型协助发现了一种理论量子算法，可更高效地求解美国后量子密码标准 `ML-KEM` 与 `ML-DSA` 背后的格密码（Module-Lattice）数学问题；但多方（包括外部密码学家组织 CIRG 与 Valory CTO）确认该攻击在当前参数下计算成本极高、无即时威胁，CIRG 呼吁继续向 PQC 迁移。
+     - **ONCD / NSA / CISA 联合声明与科技巨头响应（12 月 2–3 日）**：美国国家网络总监办公室（ONCD）、国家安全局（NSA）与网络安全和基础设施安全局（CISA）发布[联合声明](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)指出，美国前沿超级智能（SI）模型已展现出求解此前未解复杂数学难题的能力，部分科技公司私下披露了影响现行部分加密技术安全性的发现；官方评估目前尚未构成“即时且广泛的威胁”，但已基于 6 月签署的第 14412 号行政命令加速全网 PQC 迁移。随后 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发布[联合声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)力挺 NIST PQC 标准迁移。
+     - **Cloudflare 路线图提前与事件澄清**：Cloudflare CEO Matthew Prince 公开确认业界收到的非公开简报“是一件大事”，并明确澄清该简报与 Anthropic 近期的格密码论文“不是同一件事”；Cloudflare 宣布 [Project Quantum Leap](https://blog.cloudflare.com/project-quantum-leap/) 将全面后量子化时间表从原定 2029 年大幅提前至 **2027 年**（目前 73% 浏览器连接已启用后量子加密，计划 2027 Q1 签发后量子 Merkle Tree Certificates，2027 Q2 实现内部及对外接口的 PQ JWT、TLS 与 SSH 全覆盖）。
+  2. **市场连锁反应**：加密市场因担忧比特币/以太坊所依赖的椭圆曲线签名（`secp256k1`）安全性而出现剧烈抛售。据[华尔街见闻](https://wallstreetcn.com/articles/3787285)与[美股盘前综述](https://wallstreetcn.com/articles/3787263)数据，比特币 24 小时跌幅一度超 `13%` 跌破 `51,000` 美元，全网 24 小时超 `20.86` 万人爆仓、金额达 `17.61` 亿美元；量子计算与网安概念美股盘前普涨（Cloudflare 涨近 10%、IonQ 涨超 9%），A 股量子科技概念同步走强。马斯克转发 Grok 评估称“比特币是安全的（暂时）”，并称因紧急会议错过将 SpaceX 列入联合声明。
+- **影响及趋势研判**：
+  - **对 AI 工程与系统安全的影响**：本次事件的核心工程意义不在于“RSA-2048 或比特币明天就被破解”，而在于 **AI 辅助数学发现显著压缩了密码算法生命周期的安全冗余**。此前“先加密通信、后处理身份认证”的渐进策略已被打破——TLS 密钥交换（ML-KEM）虽已铺开，但 WebPKI 证书、SSH 主机/用户密钥、JWT 签名及代码签名仍广泛依赖传统 ECC/RSA，2027 年将成为服务端与开源工具链（含 WireGuard、OpenSSH、OpenSSL、Browsers）集中重构 PQ 认证的一年。
+  - **后续观察节点**：Cloudflare 2027 Q1 MTCs 正式签发进展、主流公链（Bitcoin/Ethereum）围绕抗量子签名升级（软/硬分叉与遗留丢失私钥地址处置）的治理提案。
+
+#### 2. 黄仁勋国会听证风暴与涉华芯片流向调查发酵，合规冲击直接传导至马来西亚数据中心供应链
+
+- **一手已核实事实**：
+  1. **美国国会听证与内部证词矛盾**：据 [AP News](https://apnews.com/article/jensen-huang-nvidia-congress-e590c3898a1126c8bdd5f3ecacbaf9df) 与[华尔街见闻](https://wallstreetcn.com/articles/3787214)报道，英伟达 CEO 黄仁勋于 12 月 1 日接受众议院外事委员会与对华问题特别委员会约 12 小时的闭门质询，12 月 3 日出席参议院银行委员会公开听证；期间重点涉及前 Megaspeed 高管 Alice Huang 疑似与中方情报关联及芯片去向问题。众议员 Gregory Meeks 称，黄仁勋首次承认部分芯片（未必直接来自英伟达）流入中国，且英伟达总法律顾问 Tim Teter 的证词与黄仁勋存在矛盾（Teter 否认自己负责出口管制合规，并披露 Alice Huang 曾在 5 月随访期间向黄仁勋谋求中国政府事务职位），令议员质疑英伟达出口合规“无人真正负责”。
+  2. **行政与立法博弈**：美国商务部长卢特尼克原定 12 月 10 日出席参议院公开听证，在白宫被曝一度叫停且参院共和党威胁传唤后，改期至 **12 月 17 日**接受闭门宣誓问询（[华尔街见闻](https://wallstreetcn.com/articles/3787224)）；美国国会正推动《Chip Security Act》与《AI Overwatch Act》等强化出口监管法案，中国外交部发言人毛宁 12 月 3 日回应称具体情况不了解，但对美对华芯片出口管制的立场是一贯的（[华尔街见闻](https://wallstreetcn.com/articles/3787274)）。
+  3. **英伟达技术与市场对冲，以及中国大厂预算转向**：听证间隙黄仁勋意外现身华盛顿 GTC，展示与 SpaceX 合作的 `Kyber Galaxy` 太空计算系统（基于 `Vera Rubin NVL72`，72 颗 Rubin GPU + 36 颗 Vera CPU，计划 2027 年入轨）以及富士康将在休斯敦生产的 `DSX POD` 模块化 AI 工厂；但英伟达周三仍收跌 `3%`（报 `151.72` 美元）。同时据[雷锋网](https://www.leiphone.com/category/zaobao/H7YrHIpu2DioWTLG.html)引述知情人士报道，受美国收紧限制影响，腾讯、阿里、字节跳动正考虑将 2027 年原计划用于英伟达芯片及算力服务的部分预算（三家合计体量或达千亿元级）转向国产替代。
+  4. **直接波及马来西亚数据中心生态**：据 [Lowyat.NET](https://www.lowyat.net/2026/410828/dayone-cut-ties-with-speedmatrix/)（引述 The Edge Malaysia）12 月 3 日报道，总部位于新加坡、在柔佛重仓扩张（此前宣布 2026 年底前在马投资超 69.6 亿美元）的超大规模数据中心运营商 **DayOne Data Centers** 已于 11 月 24 日通知贷款方，将在 90 天内终止与 **Speedmatrix**（即涉案企业 Megaspeed 的马来西亚子公司）的 **18MW** 数据中心容量租约；此前美国政府上月已将 Megaspeed 及其大马子公司 Speedmatrix 列入实体清单，马来西亚投贸部（MITI）与投资发展局（MIDA）亦提醒本地数据中心运营商避免为这 7 家被美拉黑实体提供托管与租赁服务。
+- **影响及趋势研判**：
+  - **芯片监管与东南亚节点的双重绑定**：此次风波把“芯片走私审查”从离岸贸易延伸到了东南亚本地数据中心机柜的最终租户穿透（KYC/KYCC）层面。柔佛与马来西亚数据中心产业在承接国际云厂与主权 AI 算力投资时，将面临更严格的合规清洗成本；同时，美方若推进《Chip Security Act》一类的片上追踪/位置验证（及英伟达面向非美新云厂商的 GPUzilla 库存监管），硬件供应链与区域算力租赁模式都将被迫合规化。
+  - **后续观察节点**：12 月 3 日参议院公开听证后续发酵、12 月 17 日商务部长卢特尼克闭门作证、美国国会年底前涉芯片立法动向。
+
+#### 3. 开源大模型与 Agent 工程多点突破：`DeepInfer` 昇腾代码开源、混元日调用破百亿级、`Amazon Ergo` 开源与 `ext` 的 eBPF 式 Harness 架构
+
+- **一手已核实事实**：
+  1. **DeepSeek 开源昇腾生产推理代码**：DeepSeek 在 [GitHub: deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer)（Apache-2.0）正式开源面向 `DeepSeek-V4.1-Flash` 的生产级离线推理引擎 `DeepInfer`，同时支持 NVIDIA `SM100` GPU 与华为 `Ascend 950 / 950DT` NPU（基于 `Linux`、`GCC >= 13.0`、`Python 3.12`、`CANN 9.3`）。据项目 `2026.11.28` 更新记录，针对 Ascend 950DT 引入融合注意力、`Mega Gate`、`Mega-MHC`、`FP8 einsum` 输出、原生 `DeepSelect`、批不变推理（`DEEPINFER_BATCH_INVARIANT=1`）、确定性采样及 `UDMA` 优化的 EPLB 与 `hugepages` KV 缓存，并给出了 `8 NPU` prefill / `64 NPU` decode 的昇腾 950 基准测试。但[《科创板日报》12 月 3 日产业链调研](https://www.cls.cn/detail/2552266)显示，昇腾超节点虽带动上游 224G/448G 高速互联与先进封装订单，但多数企业仍受限于产能爬坡与 6 个月左右的验证周期，中游如深圳华强 AI 算力综合服务占总营收尚不足 `0.4%`，商业化业绩兑现仍处早期。
+  2. **腾讯混元 Hy4 与开源模型生态**：据[澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34615244)报道，12 月 2 日腾讯混元 `Hy4` 系列单日 Tokens 调用量首次突破 **100 万亿（100T）**；其中轻量版 `Hy4flash` 定价为输入 0.5 元/输出 2 元每百万 Tokens（缓存命中 0.02 元），在 `OpenCode` 平台两周内（11 月 16–30 日）累计处理 `125T` Tokens、独立试用用户 `16.48` 万；两款模型均已开源，并通过 `AngelSlim` 开源 `GGUF` 量化权重（最小版本约为原版 30%）。
+  3. **亚马逊开源 1.1T 智能体模型 `Amazon Ergo`**：据 [AWS 官方产品页与文档](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)及[开源中国](https://www.oschina.net/news/504039/amazon-ergo)，AWS 在 re:Invent 推出开放权重 MoE 模型 `Amazon Ergo-1.0`（总参数 `1.1 万亿`，每 token 激活 `55B`），专攻长时程软件工程与企业 Agent 任务。
+  4. **`ext`：用 eBPF 思想重构 Agent Harness**：UT Austin 研究团队发布的 [Agent Harnesses Need Their eBPF](https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/)（12 月 1 日发表、今日登上 Hacker News）实证了让模型直接持有上下文仪表盘会引发“上下文焦虑”（长任务成功率从 92% 跌至 52%），而让 Agent 自由修改自身 Harness 代码（如 Exo）在 7 次预算防护测试中全部绕过或失效。该研究提出 **`ext`**：借鉴 Linux eBPF 模型，将上下文压缩（`PreCompact`）、工具输出裁剪（`PostToolUse`）、推理力度与停止检查（`Stop`）抽象为受限无循环 Python 子集策略，加载前由 **Z3 SMT 验证器**（约 24ms）形式化证明其不违反内建不变量与预算硬约束，可在**不修改 `Claude Code` 源码**的前提下通过原生 Hooks 与本地 HTTP 代理外挂运行，在 550+ 次测试中实现 **0 规则违规**，并在 100K 上下文预算下显著缓解压缩抖动（Compaction Thrashing）。
+- **影响及趋势研判**：
+  - **对 AI 工程工作台的直接启发**：从模型层（`DeepInfer` 的批不变推理与确定性采样、`Hy4flash` 的 0.02 元缓存命中定价、`Ergo` 的 55B 激活大 MoE）到运行框架层（`ext` 把 Harness 策略与不可信执行核心解耦，用 Z3 静态验证 Hook 策略），AI 工程的重心正在从“堆砌模型提示词”转向“确定性系统工程 + 可验证的 Harness 控制面”。对本地使用 `Antigravity`/`Claude Code`/`OpenCode` 的开发者而言，`Hy4flash` GGUF 量化权重及 `ext` 的 Hook+Proxy 架构极具参考与实测价值。
+
+#### 4. Linux 桌面与游戏生态突破：Epic 推出 `EAC Linux v2` 让《堡垒之夜》通过 `Proton` 登陆 Linux，微软在 Xbox 试验性采用 Mesa `ACO`
+
+- **一手已核实事实**：
+  1. **《堡垒之夜》正式登陆 Linux（Beta）**：据 [Epic Online Services 官方公告](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta)（12 月 2 日发布）及 [Solidot](https://www.solidot.org/story?sid=86064) 报道，依托 **Easy Anti-Cheat (EAC) for Linux v2**，《堡垒之夜（Fortnite）》Windows 版本即日起通过 `Proton` 兼容层支持在 Linux 上运行（需通过 Epic Games Launcher 启动）。技术实现上，EAC Linux v2 **不安装也不加载任何 Linux 内核模块**，而是完全基于主流 Linux 内核内建安全特性、Epic 自研 **eBPF** 逻辑以及仅在游戏运行时启动的系统服务，并要求系统开启识别签名密钥的 **Secure Boot**。目前已验证支持的发行版包括 **Ubuntu**、Fedora、Bazzite、CachyOS 与 Omarchy；但 **Steam Deck 与 Steam Machine 暂不支持**，因当前缺乏相应的 BIOS Secure Boot 支持与 SteamOS 签名，Epic 原话称“球现在在 Valve 那边了”。
+  2. **微软 Xbox 试验性引入 Mesa `ACO` 编译器**：据 [Phoronix](https://www.phoronix.com/news/Mesa-ACO-Xbox) 引述微软 [Game Dev Blog](https://developer.microsoft.com/en-us/games/articles/2026/12/aco-shader-compiler-for-xbox-series-x-s/) 报道，微软已从 2026 年 10 月版 Xbox GDK 起，将最初由 Valve 工程师为 Linux `RADV` Vulkan 驱动开发的 Mesa **ACO** 着色器编译器作为 Xbox Series X|S 的实验性选项。微软内部测试显示，采用 ACO 后编译速度与运行性能**平均提升约 8%，峰值提升约 20%**。
+- **影响及趋势研判**：
+  - **内核安全范式对齐与图形栈反向反哺**：这两条新闻构成了罕见的“双向技术破壁”：一方面，内核级反作弊长期是阻挡头部竞技网游登陆 Linux 的最大障碍，Epic 用 `主线内核安全特性 + eBPF + Secure Boot` 替代侵入式内核驱动（`.ko`），为反作弊与 Linux 桌面安全模型确立了可接受的妥协方案（值得关注的是 Ubuntu 已被列为首批官方验证发行版，但对需要启用 Secure Boot 的双系统或自定义内核用户会带来签名配置要求）；另一方面，Valve 投入多年资助 Mesa/RADV/ACO 开源图形栈的工程红利，如今性能反超微软原有闭源/LLVM 编译管线并被 Xbox 官方采纳，将进一步巩固 AMD RDNA 架构在 Linux 开源驱动栈上的优化优先级。
+  - **后续观察节点**：Valve 是否为 SteamOS / Steam Deck 补齐 Secure Boot 签名支持以解锁 EAC Linux v2；EAC v2 何时向第三方游戏开发者全面开放。
+
+#### 5. 美联储“零实际利率”陷阱与下周 FOMC 加息预期升温，压制科技股折现估值
+
+- **一手已核实事实**：
+  1. **通胀反弹与实际政策利率归零**：据[财联社深度分析](https://www.cls.cn/detail/2551800)核实，受加征关税、中东局势引发的能源震荡及 AI 资本开支推动，美国 10 月整体 PCE 物价指数同比上涨 **`3.8%`**，核心 PCE 年率为 **`3.3%`**；对照当前 `3.75%–4.00%` 的联邦基金利率目标区间，经通胀调整后的实际政策利率已接近归零。
+  2. **增长韧性与鹰派路径**：美国 Q3 实际年化 GDP 增速达 `4.3%`，11 月 ADP 私营就业新增 `7.6` 万人（10 月下修至 `6.7` 万）。美债 10 年期名义收益率报约 `5.07%`（2 年期实际收益率创本轮周期新高），利率期货市场已基本计入下周（**12 月 8–9 日**）FOMC 会议加息 `25` 个基点至 `4.00%–4.25%`；圣路易斯联储主席阿尔贝托·穆萨莱姆此前明确提出到明年春季实际政策利率应达到 `2%–2.5%` 区间，暗示 12 月及明年 1、3、4 月存在连续加息可能。与此同时，现货黄金日内一度冲高至 `3,770.42` 美元/盎司（涨幅近 3%），布伦特原油约 `94.55` 美元/桶（[华尔街见闻](https://wallstreetcn.com/articles/3787263)）。
+- **影响及趋势研判**：
+  - **对科技股与 AI 基建资本开支的宏观约束**：高企的实际无风险利率与偏高的资本成本，会放大市场对 AI 巨额 CAPEX 回报周期的审视（例如昨日美股盘后 Salesforce 跌 14%、C3.ai 重挫 16% 撤回全年指引，与 Snowflake 涨超 10% 形成剧烈分化）。若本周五非农数据与下周 FOMC 点阵图进一步强化“Higher for Longer + 继续加息”路径，高估值算力与软件板块年底仍面临估值折现压力。
+
+---
+
+### 三、按 5 大兴趣域分类的当日热点精选清单
+
+> 按 [[ai_interests.txt|TrendRadar/兴趣基线配置]] 优先级 1 → 5 排序，已跨平台去重并剔除低价值内容。
+
+#### 域 1：AI 工程、智能体生态与大语言模型
+1. **八大科技巨头（Amazon/Anthropic/Apple/Cloudflare/Google/Microsoft/OpenAI/Oracle）联合响应美政府，呼吁紧急迁移至 NIST PQC 标准**
+   - 来源：财联社热门 #1 / 华尔街见闻 #4 / 知乎 #4 / Anthropic 官方 / CISA 官方 / Hacker News
+   - 链接：[CISA 联合声明](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) ｜ [Anthropic 声明](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) ｜ [华尔街见闻](https://wallstreetcn.com/articles/3787256) ｜ [Cloudflare 2027 路线图](https://blog.cloudflare.com/project-quantum-leap/)
+2. **DeepSeek 开源 `DeepInfer` 华为昇腾 `Ascend 950DT` 生产级推理代码（Apache-2.0，`CANN 9.3`）**
+   - 来源：财联社热门 #12 / GitHub
+   - 链接：[GitHub: deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) ｜ [财联社产业链调研](https://www.cls.cn/detail/2552266)
+3. **腾讯混元 `Hy4` 系列单日 Tokens 调用量突破 100 万亿，`Hy4flash` 通过 `AngelSlim` 开源 GGUF 量化权重**
+   - 来源：澎湃新闻 #8
+   - 链接：[澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34615244)
+4. **UT Austin 提出 `ext`：用 eBPF 与 Z3 形式化验证解决 `Claude Code` 等 Agent Harness 的上下文压缩抖动与预算越界**
+   - 来源：Hacker News（RSS）
+   - 链接：[UT InfraAI Blog](https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/)
+5. **Amazon 发布 `1.1 万亿` 参数开放权重 MoE 智能体推理模型 `Amazon Ergo-1.0`（激活 55B）**
+   - 来源：开源中国（RSS）/ AWS Docs
+   - 链接：[AWS 文档](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) ｜ [开源中国](https://www.oschina.net/news/504039/amazon-ergo)
+6. **Anthropic 宣布先进模型 14 天自举等待期，下一代模型预训练延后至 2027 年 1 月**
+   - 来源：INSIDE（RSS）/ CNBC
+   - 链接：[CNBC](https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html) ｜ [INSIDE](https://www.inside.com.tw/article/43083-anthropic-14-day-waiting-period-delays-next-model-pretraining-january-amodei-rsi)
+7. **Google 推出 `Gemini 4 Live`（0.39 秒低延迟语音）与 `Gemini 4 Neon`，并将于 12 月 10 日搭载至智能眼镜；另据报封禁涉嫌蒸馏 Gemini 4 的可疑账户**
+   - 来源：9to5Google / INSIDE / UNWIRE.HK（RSS）
+   - 链接：[9to5Google](https://9to5google.com/2026/12/03/gemini-4-neon-has-google-going-from-cooked-to-cooking/) ｜ [INSIDE](https://www.inside.com.tw/article/43085-gemini-4-live-translate-0-39-second-latency-70-languages-eyewear-december-10) ｜ [UNWIRE.HK](https://unwire.hk/2026/12/03/google-gemini-4-china-ai-model-distillation/ai/)
+8. **两支华人社区团队通过分散式 Agent 协作与 Lean 4 形式化验证推进哥德巴赫猜想研究（引发“1+2”讨论）**
+   - 来源：知乎 #1
+   - 链接：[知乎讨论](https://www.zhihu.com/question/2111218798225253899) ｜ [新智元报道](https://www.163.com/dy/article/LD7GC4JT0511ABV6.html)
+9. **MiniMax `M4`（内部代号 `M78`）开启审核制内测，港股单日大涨；DeepSeek V4.1 体验波动引知乎热议**
+   - 来源：知乎 #12、#19
+   - 链接：[知乎 M4 讨论](https://www.zhihu.com/question/2111840738552047329) ｜ [知乎 V4.1 讨论](https://www.zhihu.com/question/2111413163124171968)
+10. **AI4S 公司 `Discovery Loop` 种子轮融资 `12` 亿美元（热榜议题，原链接 HTTP 422 未能读取正文，仅列标题线索）**
+    - 来源：财联社热门 #13
+    - 链接：[财联社](https://www.cls.cn/detail/2551690)
+
+#### 域 2：Linux 系统工程、发行版与桌面/图形生态
+1. **微软在 Xbox Series X|S（2026 年 10 月 GDK）试验性引入 Valve/Mesa 的 `ACO` 着色器编译器，平均提速 8%、峰值 20%**
+   - 来源：Phoronix（RSS）
+   - 链接：[Phoronix](https://www.phoronix.com/news/Mesa-ACO-Xbox) ｜ [Microsoft Game Dev Blog](https://developer.microsoft.com/en-us/games/articles/2026/12/aco-shader-compiler-for-xbox-series-x-s/)
+2. **Google 工程师探索 Linux `Extmem` 机制，实现基于 NUMA 拓扑感知的启动内存切分**
+   - 来源：Phoronix（RSS）
+   - 链接：[Phoronix](https://www.phoronix.com/news/Linux-Extmem)
+3. **高通 `Snapdragon X2 Plus` 笔记本（HP OmniBook X 14-kr1xxx）获得首批 Linux 内核补丁**
+   - 来源：Phoronix（RSS）
+   - 链接：[Phoronix](https://www.phoronix.com/news/HP-OmniBook-Linux-14-kr1xxx)
+4. **openSUSE 发布 `Tumbleweed` 2026 年 11 月月度更新汇总**
+   - 来源：openSUSE News（RSS）
+   - 链接：[openSUSE News](https://news.opensuse.org/2026/12/03/tw-monthly-update-november/)
+5. **XNU Linux：利用 AI 辅助将苹果开源 `XNU` 内核编译为 `xnu.ko` 模块，在 Arm64 Ubuntu 上直接运行 macOS 27 桌面（目前仅软件渲染，无 GPU 加速）**
+   - 来源：The Register（RSS）
+   - 链接：[The Register](https://www.theregister.com/applications/2026/12/03/xnu-linux-macos-running-under-arm64-linux/5313707)
+6. **开源工具与底层软件：`OpenMouse` 发布跨平台桌面版（支持 Linux 键鼠调校）；`misa77` 开源（宣称解压速度较 `zstd` 快最高 3 倍）；`WireGuard v2` 启动抗量子规划**
+   - 来源：T客邦 / Hacker News / 开源中国（RSS）
+   - 链接：[OpenMouse (T客邦)](https://www.techbang.com/posts/135342-openmouse-native-desktop-app-released) ｜ [misa77 (GitHub)](https://github.com/welcome-to-the-sunny-side/misa77/tree/main) ｜ [WireGuard v2 报道](https://www.oschina.net/news/504011)
+
+#### 域 3：硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+1. **Epic Games 发布 `EAC Linux v2`（无内核模块，基于主线内核安全特性 + eBPF + Secure Boot），《堡垒之夜》通过 Proton 登陆 Linux（含 Ubuntu）**
+   - 来源：Solidot（RSS）/ Epic Online Services 官方
+   - 链接：[Epic 官方公告](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) ｜ [Solidot](https://www.solidot.org/story?sid=86064)
+2. **`Tabletop Simulator 2.0 Beta` 全面重构，新增针对 Steam Deck / Steam Machine / Steam Frame 的支持**
+   - 来源：GamingOnLinux（RSS）
+   - 链接：[GamingOnLinux](https://www.gamingonlinux.com/2026/12/tabletop-simulator-2-0-beta-overhauls-everything-bringing-support-for-steam-deck-steam-machine-and-steam-frame/)
+3. **Steam 11 月新游中 `55.5%`（6,081 款中的 3,374 款）披露使用生成式 AI，单月数量超过 2024 年全年**
+   - 来源：Solidot（RSS）
+   - 链接：[Solidot](https://www.solidot.org/story?sid=86066)
+4. **《都市：天际线 2》（Cities: Skylines II）新扩展包《公园探险》今日发售；《天外世界 2》首个剧情 DLC《确保副作用》上线**
+   - 来源：机核（RSS）
+   - 链接：[都市：天际线 2](https://www.gcores.com/articles/223083) ｜ [天外世界 2](https://www.gcores.com/articles/223080)
+5. **《GTA 6》1.003.000 更新上线（修复 117 项问题），同时游戏中现“青天白日满地红”旗帜标识在中文社区引发热议**
+   - 来源：微博 #9 / 百度热搜 #25 / 贴吧 #17
+   - 链接：[贴吧讨论](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=GTA6%E9%87%8D%E5%A4%A7%E6%9B%B4%E6%96%B0%E6%9D%A5%E4%BA%86&topic_id=28370717) ｜ [微博话题](https://s.weibo.com/weibo?q=%23GTA6%E6%8A%8A%E5%8F%B0%E6%B9%BE%E5%9C%B0%E5%8C%BA%E6%97%97%E5%B8%9C%E6%B7%B7%E8%BF%9B%E4%B8%BB%E6%9D%83%E5%9B%BD%E5%AE%B6%23)
+6. **其他端游/主机新作：`State of Decay 3` 定档 2027 年 3 月抢先体验；库洛新作《不完全燃烧》首曝 PV**
+   - 来源：GamingOnLinux / 机核 / B站 #14
+   - 链接：[GamingOnLinux](https://www.gamingonlinux.com/2026/12/state-of-decay-3-comes-to-early-access-in-march-2027/) ｜ [机核](https://www.gcores.com/articles/223094)
+
+#### 域 4：芯片出口管制、算力基建与宏观财经
+1. **黄仁勋国会听证与涉华芯片流向调查持续，美商务部长卢特尼克改期 12 月 17 日闭门作证；中企（腾讯/阿里/字节）拟将部分 2027 年英伟达预算转向国产芯片**
+   - 来源：华尔街见闻 #1、#2、#5、#8、#10 / AP News / 雷锋网
+   - 链接：[AP News](https://apnews.com/article/jensen-huang-nvidia-congress-e590c3898a1126c8bdd5f3ecacbaf9df) ｜ [华尔街见闻(GTC与听证)](https://wallstreetcn.com/articles/3787214) ｜ [华尔街见闻(卢特尼克)](https://wallstreetcn.com/articles/3787224) ｜ [华尔街见闻(外交部回应)](https://wallstreetcn.com/articles/3787274)
+2. **存储与制造链瓶颈：AMD CTO 警告内存供应紧张或持续至 2030 年；IDC 预计 2027 年智能手机均价受内存短缺推高 16.5%；日本 Rapidus 推迟部分尖端芯片量产；丰田传暂缓采用联发科×电装 3nm 车用芯片**
+   - 来源：雷锋网 / MDROID / 36氪 / 數位時代（RSS）
+   - 链接：[MDROID (IDC报告)](https://mdroid.my/cn/2026/12/03/idc-2027-smartphone-average-price-rise-16-5-memory-shortage-2028/) ｜ [36氪 (Rapidus)](https://36kr.com/newsflashes/4096454003229961?f=rss) ｜ [數位時代 (联发科)](https://www.bnext.com.tw/article/93341/mediatek-denso-auto-chip-toyota-holds-back)
+3. **美联储“零实际利率”陷阱与下周 FOMC 加息 25bps 预期；比特币跌破 5.2 万美元、黄金重上 3,770 美元；中国央行将开展 8,000 亿买断式逆回购**
+   - 来源：财联社 #3 / 华尔街见闻 #6、#7 / 今日头条 #26 / 36氪
+   - 链接：[财联社(美联储)](https://www.cls.cn/detail/2551800) ｜ [华尔街见闻(比特币暴跌)](https://wallstreetcn.com/articles/3787285) ｜ [今日头条(央行逆回购)](https://www.toutiao.com/trending/7714177530017841674/)
+4. **消费级显卡行情：`RTX 5070 Ti` 国内售价跌破万元大关引发装机性价比讨论**
+   - 来源：知乎 #20
+   - 链接：[知乎](https://www.zhihu.com/question/2111252385414882359)
+
+#### 域 5：马来西亚本地科技、新能源与生活政策动态
+1. **新加坡数据中心巨头 `DayOne` 据报正与被美列入实体清单的 Megaspeed 大马子公司 `Speedmatrix` 解约（涉及 18MW 容量），MITI/MIDA 同步警示本地 DC 合规风险**
+   - 来源：Lowyat.NET（RSS）
+   - 链接：[Lowyat.NET](https://www.lowyat.net/2026/410828/dayone-cut-ties-with-speedmatrix/)
+2. **东海岸铁路（ECRL）车票将于 `12 月 5 日` 12:01 PM 起公开发售，`12 月 12 日` 正式投入商业运营（首月普通票享 30% 折扣）**
+   - 来源：Lowyat.NET（RSS）
+   - 链接：[Lowyat.NET](https://www.lowyat.net/2026/410825/ecrl-tickets-sale-starting-5-december/)
+3. **通讯部长 Fahmi Fadzil 表示马来西亚应考虑参照澳洲立法制定社交媒体算法监管法案，赋权用户绕过推荐算法**
+   - 来源：Lowyat.NET（RSS）
+   - 链接：[Lowyat.NET](https://www.lowyat.net/2026/410831/malaysia-consider-law-social-media-algo/)
+4. **本地新能源与出行：`DC Handal` 在双威金河广场（Sungei Wang Plaza）增设 9 个 AC/DC 电动车充电车位；`BMW iX3 40L` 确认 2027 年登陆大马；`Honda Civic e:HEV RS` 2027 小改款大马发布（RM167,900 不加价）；`Grab Malaysia` 发布支持司机与外送伙伴的 8 项承诺**
+   - 来源：SoyaCincau 中文版 / Lowyat.NET / MDROID 中文版（RSS）
+   - 链接：[SoyaCincau (DC Handal)](https://cn.soyacincau.com/2026/12/03/dc-handal-ev-charger-plaza-sungei-wang-ac-dc-skg/) ｜ [SoyaCincau (BMW iX3 40L)](https://cn.soyacincau.com/2026/12/03/bmw-ix3-40l-confirmed-malaysia-2027-will-it-be-cheaper-skg/) ｜ [MDROID (Civic e:HEV)](https://mdroid.my/cn/2026/12/03/2027-honda-civic-ehev-rs-malaysia-price-s-plus-shift-bose/) ｜ [Lowyat.NET (Grab)](https://www.lowyat.net/2026/410833/grab-malaysia-pledge-better-support/)
+
+---
+
+### 四、跨日趋势信号与明日关注点
+
+1. **跨日趋势共振信号**：
+   - **AI 安全与底层基础设施重构全面加速**：从“黑十月”AI 开发平台遇袭、Agent 自动化攻击飙升，到本周 Anthropic 披露格密码研究 + ONCD/NSA/CISA 联合警告 + 八巨头签署 PQC 声明 + Cloudflare 提前两年至 2027 年全量切换，安全威胁已实质性倒逼 TLS/SSH/JWT 与区块链签名机制加速换代。
+   - **中美算力脱钩与东南亚合规外溢同步深化**：美国国会听证直指 Megaspeed/英伟达芯片流向，结果不仅催化了 `DeepSeek DeepInfer` 在昇腾 950DT 上的开源与国内大厂 2027 预算重分配，更直接触发马来西亚柔佛等东南亚数据中心集群（如 DayOne 对 Speedmatrix 的切割）进入强合规审查周期。
+   - **Linux 与开源基础软件向主流商业平台反向渗透**：无论是 Epic 选择 eBPF + Secure Boot 替代内核反作弊模块并把 Ubuntu 列入首批认证，还是微软 Xbox 采用 Valve/Mesa `ACO` 着色器编译器，均表明 Linux 主线生态工具链已具备行业标杆级的工程竞争力。
+
+2. **明日及近期关键观察节点**：
+   - **12 月 4 日（周五）**：美国 11 月非农就业报告发布（直接决定下周美联储议息会议鹰派程度）；参议院银行委员会关于黄仁勋公开听证的后续反应及英伟达股价表现；加密市场在跌破 5.1 万美元后的杠杆清算企稳情况。
+   - **12 月 5 日**：马来西亚 **ECRL** 东海岸铁路 `12:01 PM` 正式开票（`12 月 12 日` 商业首航）。
+   - **12 月 8–9 日**：美联储 12 月 FOMC 议息会议（市场高度定价加息 25bps 至 `4.00%–4.25%`）。
+   - **12 月 10 日**：Google 搭载 `Gemini 4 Live` 的新一代智能眼镜生态发布节点。
+   - **12 月 17 日**：美国商务部长卢特尼克就英伟达出口管制合规问题出席参议院银行委员会闭门宣誓作证。
+   - **本地运维建议**：当前宿主机 `trendradar-once` 实测于 `21:30` 运行且 RSS 于 `21:36` 才写盘完成，建议核查定时任务配置是否由 `20:30` 漂移至 `21:30`，以及清理/替换 `LINUX DO`、`r/Ubuntu`、`linux.cn` 等 4 个已失效的 RSS 源。

@@ -1,0 +1,37 @@
+caption: 美国算力管制向东南亚外溢：NVIDIA 强制硬件追踪、GPU 租金下挫与马来西亚政府回应
+created: 20261201133000000
+modified: 20261201133000000
+note-title: 美国算力管制向东南亚外溢：NVIDIA 强制硬件追踪、GPU 租金下挫与马来西亚政府回应
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-12
+title: TrendRadar/深度议题/2026-12-01-01
+tr-char-count: 2191
+tr-daily-ref: TrendRadar/日报/2026-12-01
+tr-date: 2026-12-01
+tr-domain: 芯片管制与宏观财经
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-01 日报全文|TrendRadar/日报/2026-12-01]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-01]]
+
+# 美国算力管制向东南亚外溢：NVIDIA 强制硬件追踪、GPU 租金下挫与马来西亚政府回应
+
+- **归档日期**：`2026-12-01` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-12-01]]
+
+- **一手已核实事实**：
+  - **出口新规落地**：根据《华尔街见闻》援引 The Information 及 Lowyat.NET 报道，美国商务部于 11 月中旬（11 月 16 日公布 / 11 月 19 日生效）实施新规，将马来西亚、新加坡、泰国、印尼与巴西纳入先进 AI 芯片出口许可范围；持有超过 `700` 块 `H200` 或超过 `300` 块 `Blackwell` 芯片的境外数据中心，向特定客户（含受限主体直接/间接控制实体）提供算力须事先获美方批准，且规则具追溯效力。
+  - **硬件追踪与合规扩容**：11 月 30 日（美东时间），NVIDIA 宣布强制所有非美国 `Neocloud` 提供商部署 `Fleet Intelligence` 服务。The Register 核实该服务并非“物理定位芯片”，而是结合 `attestation SDK` 在运行时读取设备签名度量并回传远程验证（目前主要支持 `Blackwell`、`Rubin` 及更新架构，已覆盖超 `10 万` 颗数据中心 GPU），供美国 BIS 审计核验；同时 NVIDIA 增设直报 CEO 与董事会的 `Chief Compliance Officer`、`Chief Security Officer` 及全球情报与国家安全副总裁职位。此前彭博与 Gigabyte 均已确认，曾有经马来西亚客户转运至上海数据中心的 `Blackwell` 服务器案例。
+  - **算力库存积压与价格回调**：受 Dell、Supermicro、Gigabyte 暂停向东南亚四国出货及客户退订影响，APAC Compute 披露过去两周已有两家马来西亚数据中心寻求转让原预留的 `B300` 租约；部分 `B200`/`B300` 多年期租赁报价在数周内下跌 `30%–40%`（Ornn 数据显示 11 月 8–24 日 `B200` 按需小时费率跌 `8.8%`，SemiAnalysis 指 SpaceX `Blackwell` 现货价跌约 `30%`），厂商向云商主动报价频次由每月 1–2 次升至每周 8–10 次，`Vera Rubin` 最早交货期从 7 月提前至次年 2 月。
+  - **马来西亚官方表态**：12 月 1 日，马来西亚首相 Anwar Ibrahim 在国会下议院（Dewan Rakyat）明确表示，大马不会接受美国限制中国及其他非美企业在马投资和本地制造半导体的要求，但愿在符合投资协议的前提下配合美企芯片回流美国的要求；MITI 部长 Johari Abdul Ghani 则强调新规仅限 NVIDIA 高端 GPU，不影响其他来源芯片，并要求美方提供进口涉事 NVIDIA GPU 的本地企业与数据中心清单以便配合监管（同时指出大马对美出口去年达 `RM233 billion`，今年前九个月已超去年全年）。
+- **核心拆解**：美国监管正从单纯的“硬件禁运”升级为“芯片远程证明（Attestation）+ 境外远程算力访问（Remote Access）+ 属地数据中心尽调”的三重约束；而合规摩擦直接打断了东南亚作为中转/外包算力枢纽的短期变现路径，引发一级停运与二级算力抛压。
+- **影响及趋势研判**：
+  - **对关注领域**：直接冲击兴趣域 4（算力供应链重定价）与兴趣域 5（马来西亚正处于“中美半导体投资平衡”与“柔佛/雪兰莪 AI 数据中心算力转售合规”的双重窗口期）。短期内 `B200`/`B300` 租赁市场出现罕见买方折价窗口，但中长期非美 `Neocloud` 运营成本与审计合规门槛将系统性抬升。
+  - **后续观察节点**：美方是否向 MITI 交付具体进口企业清单；NVIDIA CEO 黄仁勋国会听证进展及董事会改组传闻落地情况。
+- **原始链接**：
+  - [Lowyat.NET — Anwar: Malaysia Won’t Accept US Chip Curbs](https://www.lowyat.net/2026/410672/malaysia-chip-curbs-non-us-investments/)
+  - [Lowyat.NET — NVIDIA Expands Export Control Measures](https://www.lowyat.net/2026/410637/nvidia-expands-export-control-measures/)
+  - [The Register — Nvidia cracks down on Chinese chip smuggling](https://www.theregister.com/public-sector/2026/11/30/nvidia-cracks-down-on-chinese-chip-smuggling-with-new-gpu-tracking-mandate/5313464)
+  - [华尔街见闻 — 出口管制引发英伟达GPU现货积压，租金价格两周内跌逾30%](https://wallstreetcn.com/articles/3787038)
+
+---

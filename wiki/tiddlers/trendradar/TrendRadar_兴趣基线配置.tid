@@ -1,0 +1,41 @@
+created: 20261213043742000
+modified: 20261213043742000
+note-title: TrendRadar 个人兴趣基线配置
+tags: TrendRadar TrendRadar配置
+title: TrendRadar/兴趣基线配置
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[跨日高频话题统计|TrendRadar/跨日高频话题统计]]
+
+# TrendRadar 个人兴趣基线配置（`ai_interests.txt`）
+
+以下为每日 `TrendRadar` 热门话题筛选、优先级排序与降噪过滤所使用的口径说明：
+
+```text
+# ═══════════════════════════════════════════════════════════════
+#                    TrendRadar AI 兴趣描述文件
+#                         Version: 1.1.0
+# ═══════════════════════════════════════════════════════════════
+# 用自然语言描述你关注的话题，AI 会自动提取标签并对新闻进行分类
+# 修改此文件后，下次运行时自动生效（旧分类会被标记废弃，重新分类）
+
+
+下面是我要关注的内容：
+# 重要性排序说明：从上到下优先级递减，越靠前越重要。
+# 如果一条新闻同时可能匹配多个方向，请优先归入更靠前的方向。
+
+1. AI 工程、智能体生态与大语言模型：重点关注 Antigravity（agy）、Codex、OpenCode、Claude Code、Goose 等 AI Agent 工作台与 MCP / ACP / SKILL.md 协议生态，本地记忆与知识库架构（Obsidian、OpenKnowledge、本地 RAG），以及 Gemini、Claude、OpenAI / GPT、DeepSeek、Qwen、Kimi 等前沿与开源模型的能力演进、本地量化推理、安全漏洞、配额策略与工程实证。
+2. Linux 系统工程、发行版与桌面/图形生态：重点关注 Kubuntu / Ubuntu、Debian、Arch Linux、Fedora、openSUSE、NixOS、Pop!_OS 等发行版更新与维护动态，KDE Plasma、GNOME、COSMIC 与 Wayland 协议演进，Linux 内核、Mesa / Vulkan / ROCm 与 AMD 显卡驱动（含 RDNA 4 / RX 9000 系列），以及 Btrfs / Timeshift、Flatpak / Podman 与高价值开源系统及效率工具。
+3. GitHub 每日趋势与高价值开源项目：重点关注 GitHub Trending Daily 榜单上高增速、具备真实工程落地价值的开源仓库，涵盖 AI Agent 框架与技能插件、CLI / 终端效率工具、本地化知识管理与开发者基建、系统级语言（Rust / Go / C++ / Python）工具，以及自托管与跨平台桌面软件；优先筛选架构清晰、代码活跃且可直接融入个人工作流的项目。
+4. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态：重点关注《边缘世界》（RimWorld）、《群星》（Stellaris）、《十字军之王 3》（CK3）、《觅长生》、《鬼谷八荒》等重度策略/模拟游戏及 Mod 生态，高质量独立游戏与重点 PC/主机大作（如《空洞骑士：丝之歌》、GTA VI、战锤等），以及 Steam / Proton / Wine Linux 游戏兼容层、Switch / Switch 2 模拟器（Ryujinx、Eden）与掌机硬件动态。
+5. 芯片出口管制、算力基建与宏观财经：重点关注 Nvidia、AMD、Intel、台积电（TSMC）、ASML 及国产算力芯片的技术路线、供应链、对华及东南亚出口管制与远程算力监管；以及美联储/各国央行利率路径、A 股与美股重大制度及流动性变化、大型银行与能源/地缘局势对科技产业的实质影响。
+6. 马来西亚本地科技、新能源与生活政策动态：重点关注马来西亚本土科技资讯、网络与移动安全（如 Lowyat.NET、SoyaCincau、MySiren），电动车与充电基础设施（BYD、Petronas 及本地新能源车型），公共服务与民生金融政策（TNB 电价、SARA 援助金、主流银行公告与学校假期安排），以及影响马来西亚的东南亚区域经贸与科技政策。
+
+
+# 标题质量要求（即使匹配了上面的标签，符合以下特征的标题也请跳过）
+# 可自由增删改，按你的偏好来
+- 不要标题党/震惊体（如"震惊！"、"太可怕了！"、"竟然..."、"刚刚！"）
+- 不要营销软文、广告推广、常规电商/黑五凑单导购类标题
+- 不要娱乐八卦、影视综艺炒作与无公共价值的社会奇闻
+- 不要无实质代码的 GitHub 刷榜引流仓库（如纯 Awesome 链接合集、面试八股文、套壳模板或营销推广页）
+```

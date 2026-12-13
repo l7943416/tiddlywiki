@@ -1,0 +1,36 @@
+caption: Google 更新 Antigravity 服务条款：解绑 Google 主账号封禁风险，明确“受支持接口”合规边界
+created: 20261201133000000
+modified: 20261201133000000
+note-title: Google 更新 Antigravity 服务条款：解绑 Google 主账号封禁风险，明确“受支持接口”合规边界
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-01-03
+tr-char-count: 1684
+tr-daily-ref: TrendRadar/日报/2026-12-01
+tr-date: 2026-12-01
+tr-domain: AI 工程与大模型
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-01 日报全文|TrendRadar/日报/2026-12-01]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-01]]
+
+# Google 更新 Antigravity 服务条款：解绑 Google 主账号封禁风险，明确“受支持接口”合规边界
+
+- **归档日期**：`2026-12-01` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-01]]
+
+- **一手已核实事实**：
+  - **触发背景**：上周末 X 平台曝光有开发者在使用 Google `Antigravity`（`agy`）期间遭遇整个 Google 账号被封禁的案例（连带影响 Gmail 等核心服务），引发开发者社区担忧。Google 先是宣布大幅扩展短信验证以减少误封，随后由 Varun Mohan 推动更新 `Antigravity` 服务条款（`antigravity.google/terms/` 第 6 条）。
+  - **核心条款变更**：
+    1. **惩罚隔离**：旧版条款写明违规可能导致“暂停或终止 Antigravity 及/或 Gemini CLI 账号”；新版条款明确违规仅会导致 `Antigravity` 访问权限被暂停（且提供申诉恢复路径），**“对您更广泛的 Google 账号不产生影响”**（Your Gmail is safe）。
+    2. **严禁越界用法**：明确禁止 (a) 将 `Antigravity` 提供的凭证或 `OAuth token` 直接提取至官方运行时之外的第三方软件/服务；(b) 修改或绕过 `Antigravity` 运行时，或将 `Antigravity harness` 改造为外部 Agent 循环或推理后端的纯模型代理（raw model proxy）；(c) 多人共享、拼接（pooling）或转售个人配额。
+    3. **明确合法集成接口**：首次白纸黑字允许通过“未修改的 Antigravity harness”及其受支持接口进行扩展——包括通过第三方 UI 包装（如 `Agent Client Protocol` / `ACP`）、从其他 harness 将其作为工具或 `subagent` 调用、使用 `Antigravity CLI` 的 headless 模式，以及通过受支持机制（custom agents、MCP servers、skills、rules、hooks、plugins）进行配置。
+- **核心拆解**：Google 正在对 AI Coding/Agent 工作台的配额商业化与生态开放划出清晰“红线”：封堵“抽 OAuth Token 当免费/低价 API 中转站”的灰产行为，同时保住 `ACP`、Headless CLI、MCP 与 Skills 等标准多智能体互操作生态，并消除主账号连坐的心理门槛。
+- **影响及趋势研判**：
+  - **对关注领域**：直接命中兴趣域 1 中对 `Antigravity (agy)`、`MCP / ACP / SKILL.md` 协议及配额策略的核心关注。开发者在多 Harness 协同（如通过 ACP 或 headless CLI 调用 `agy`）时获得明确的条款护城河，但务必严禁提取 OAuth Token 接入第三方转发工具。
+  - **后续观察节点**：Gemini CLI 及其他 AI 编程工作台是否同步跟进类似“凭证隔离”与 `ACP` 合法化条款。
+- **原始链接**：
+  - [9to5Google — Google updates Antigravity terms to prevent account bans, allow ‘supported interfaces’](https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/)
+  - [Android Authority — Google makes an important promise after account ban controversy: Your Gmail is safe](https://www.androidauthority.com/google-antigravity-terms-changes-account-ban-3741555/)
+
+---

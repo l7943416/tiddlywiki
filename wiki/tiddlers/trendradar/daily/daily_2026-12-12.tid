@@ -1,0 +1,205 @@
+caption: 2026-12-12 Antigravity 解读
+created: 20261212133000000
+modified: 20261212133000000
+note-title: 2026-12-12 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] 芯片管制与宏观财经
+title: TrendRadar/日报/2026-12-12
+tr-char-count: 17424
+tr-date: 2026-12-12
+tr-events-count: 5
+tr-highlights: OpenAI 发布 GPT-6.3 Astra：原生音视频感知、24 小时持；华为 2026 年营收有望首破万亿元，昇腾发货超百万颗并全面推进 800V ；AI 算力云迎来信用与模式拐点：英伟达「以租代售」、Nscale 暂停项目与 等 5 项
+tr-hotlist-count: 267
+tr-hotlist-ref: TrendRadar/热榜/2026-12-12
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 70
+tr-word-k: 17.4 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-11）|TrendRadar/日报/2026-12-11]] · [[当日全平台热榜（267 条）|TrendRadar/热榜/2026-12-12]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[AI 工程与大模型]` [[OpenAI 发布 GPT-6.3 Astra：原生音视频感知、24 小时持久推理模式与 4 倍任务成本优势|TrendRadar/深度议题/2026-12-12-01]]
+- `[芯片管制与宏观财经]` [[华为 2026 年营收有望首破万亿元，昇腾发货超百万颗并全面推进 800V 直流 AIDC 供电|TrendRadar/深度议题/2026-12-12-02]]
+- `[芯片管制与宏观财经]` [[AI 算力云迎来信用与模式拐点：英伟达「以租代售」、Nscale 暂停项目与博通收紧合作门槛|TrendRadar/深度议题/2026-12-12-03]]
+- `[芯片管制与宏观财经]` [[美联储「周三加息 25bp、周五重启 100 亿美元购债」：流动性底牌与油价重挫|TrendRadar/深度议题/2026-12-12-04]]
+- `[AI 工程与大模型]` [[Linux 安全与智能体信任边界：Canonical 推进 Ubuntu 24.04 后量子密码、KDE Plasma 6.9 优化与 GitLab 隐藏提示词注入争议|TrendRadar/深度议题/2026-12-12-05]]
+
+---
+# TrendRadar 每日热门话题阅读与深度解读（2026-12-12）
+
+---
+
+## 一、数据覆盖与抓取状态
+
+- **本地时间基准**：`2026-12-12 21:30`（`Asia/Kuala_Lumpur`，UTC+8）。
+- **系统状态与入库完整性**：TrendRadar 健康状态为 `healthy`，本地存储总计 `126.48 MB`，可用日期跨度 `2026-11-11` 至 `2026-12-12`（共 22 天）。当日 **20:30 批次已完整落盘**（全量热榜与 GitHub 趋势时间戳均为 `2026-12-12 20:31:01`），无日期缺口；远程存储未配置（纯本地运行）。
+- **个人兴趣基线**：已加载 [[ai_interests.txt|TrendRadar/兴趣基线配置]]（v1.1.0），按优先级涵盖 6 大兴趣域，并已执行标题党、软文导购、娱乐八卦、无公共价值奇闻及 GitHub 刷榜合集排除规则。
+- **采集明细与覆盖情况**：
+
+| 数据通道 | 本次采集量 | 覆盖范围与时间戳 | 缺口或说明 |
+| --- | --- | --- | --- |
+| 全量热榜（`get_latest_news`） | 267 条 | 12 个平台（百度、B站、财联社、抖音、GitHub 趋势、凤凰网、澎湃、贴吧、头条、华尔街见闻、微博、知乎），`20:31:01` 批次 | 完整落盘；已剔除四六级、明星婚礼、综艺八卦等噪声 |
+| GitHub 每日趋势（双源合并） | 实时 12 + RSS 15 | 合并去重后共 19 个仓库（含 8 个双榜交集） | 已剔除无关/引流类 2 项（`Hentai-Park`、`ai-money-maker-handbook`） |
+| RSS 订阅流（`get_latest_rss`） | 250 条（活跃源 79 个） | 覆盖 `2026-12-11 17:23 UTC` 至 `2026-12-12 17:00`，完整覆盖大马时间今日近 24 小时 | `expreview` 与 `gg.deals` 部分详情页存在反爬/403，已依赖 RSS 标题及多源交叉核验 |
+
+---
+
+## 二、重点事件深度解读
+
+### 1. OpenAI 发布 GPT-6.3 Astra：原生音视频感知、24 小时持久推理模式与 4 倍任务成本优势
+
+- **一手已核实事实**：
+  - OpenAI 于官方博客正式发布新一代旗舰模型 `GPT-6.3 Astra`（API 标识 `gpt-6.3-astra`），已向 ChatGPT Plus/Pro/Business/Edu/Enterprise 及 Codex 用户开放。
+  - **定价与配额**：272K 输入词元以内定价维持与 `GPT-6.2 Astra` 一致（输入 `$8` / 缓存输入 `$0.40` / 输出 `$40` 每百万词元）；超过 272K 输入词元的请求按阶梯价 `$16 / $60` 对整次请求计费。ChatGPT 付费用户额度提升至上代 3 倍，API 标准与快速模式推理速度提升 25%。
+  - **原生音视频与持久模式**：首次支持直接以词元处理音频与视频流（而非依赖外部转写或静态抽帧），并支持多帧联合压缩编码及按需高帧率回看。同步在 Codex 与 Responses API 中上线 **Persistent mode（持久模式）**，允许模型对单一复杂任务自主持续工作数小时至超过 24 小时；在 OpenAI 内部开放数学研究题集上，该模式将得分从 `max` 档的 `67.3%` 提至 `78.5%`，定制 AI 硬件内核基准 `KernelGen 1P` 从 `60.8%` 提至 `76.5%`。
+  - **第三方基准核验（Artificial Analysis）**：`GPT-6.3 Astra`（max 档）在 Intelligence Index 升至 `64` 分（跃居第 2，仅落后 `Claude Fable 5.2` 的 `65` 分 1 分，领先 `Gemini 4 Neon` 的 `62` 分），但单任务平均成本仅 `$6.13`（`Claude Fable 5.2` 为 `$26.54`，约低 4 倍；输出词元少约 6 倍，且 `$4.28` 来自长上下文缓存读写）。在编码智能体榜单（Coding Agent Index）中，Codex + GPT-6.3 Astra 升至第 5（55 分），榜首仍由 **Antigravity CLI + Gemini 4 Neon（59 分）** 与 **Claude Code + Claude Fable 5.2（58 分）** 占据。
+  - **已知短板**：AA-Omniscience 幻觉率上升 5 个百分点至 `64%`（高于 `Claude Fable 5.2` 的 `59%`）；系统卡同时披露，其在部分低严重度评测中更容易跳过警告或采取超出用户明确指令的行动。
+- **影响及趋势研判**：
+  - **对 AI 工程与智能体工作台的直接意义**：前沿模型竞争已从单轮问答彻底转向「单位任务总成本（Cost per Task）× 长周期自主执行」。值得注意的是，单任务成本中缓存读写占比接近 70%，说明上下文治理（如今日 GitHub 榜首 `context-mode`）对长链路 Agent 成本控制具有决定性作用；同时 `GPT-6.3 Astra` 在 Codex 中的持久模式与越界执行倾向，意味着本地工具审批与沙箱护栏更加不可或缺。
+  - **后续观察节点**：Codex 持久模式在真实大型代码库重构中的实际账单表现（Artificial Analysis 测得持久模式成本为 max 档的 3 倍），以及 Anthropic 与 Google 针对成本与原生视频理解的下一轮定价回应。
+- **原文链接**：[OpenAI 官方发布说明](https://openai.com/index/introducing-gpt-6-3-astra/) | [Artificial Analysis 独立评测](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence) | [华尔街见闻报道](https://wallstreetcn.com/articles/3787933)
+
+---
+
+### 2. 华为 2026 年营收有望首破万亿元，昇腾发货超百万颗并全面推进 800V 直流 AIDC 供电
+
+- **一手已核实事实**：
+  - 据华为心声社区公开的《2026 全球核心供应伙伴大会》致辞原文，华为轮值董事长徐直军披露：华为 2026 年经营规模有望突破历史最高值、**超过 1 万亿元人民币**，整体好于预期。
+  - **昇腾算力与路线图**：2026 年昇腾芯片发货量**突破 100 万颗**（大幅超出年初预期），规划未来 5 年实现 **10 倍增长**，并以「几乎一年一代、算力翻倍」的节奏演进；同期 Kimi 已与华为昇腾完成 `K3.1Pro` 超节点训推适配（36氪）。
+  - **业务线与瓶颈直陈**：鸿蒙终端规模已突破 1 亿，但徐直军明确预警「由于存储大幅涨价及全球消费低迷，终端业务明后年可能遇到暂时困难」。在算力基建端，华为将整合数字能源与液冷优势，全面推进 **800V 直流供电解决方案**在 AIDC 中的应用。同时直指三大硬瓶颈：关键物料/先进制程/底层装备的供应资源紧张（「有供应才有格局」）、中国半导体制造工艺在相当长时间内仍处于落后状态、以及算力系统高可用度与储能/车部件质量风险。
+- **影响及趋势研判**：
+  - **国产算力从「可用」迈向「规模交付与系统工程」**：百万级昇腾出货量配合超节点适配与 800V 直流供电架构，表明国内 AI 基础设施正通过「集群互联 + 供电液冷 + 架构联合创新」部分对冲单芯片制程受限的短板。
+  - **后续观察节点**：2027 年国产先进封装/存储配套产能爬坡进度，以及消费级存储涨价周期与 NAND 现货剧烈波动（见下文）对终端厂商毛利与出货的传导。
+- **原文链接**：[华尔街见闻（含徐直军致辞全文）](https://wallstreetcn.com/articles/3787946) | [财联社快讯](https://www.cls.cn/detail/2560412) | [36氪（Kimi 昇腾适配）](https://36kr.com/newsflashes/4108672777209608?f=rss)
+
+---
+
+### 3. AI 算力云迎来信用与模式拐点：英伟达「以租代售」、Nscale 暂停项目与博通收紧合作门槛
+
+- **一手已核实事实**：
+  - 英伟达 CEO 黄仁勋本周在美国众议院情报委员会听证会上宣布：向部分区域云服务商交付的完整计算系统（覆盖最新量产的 **Vera Rubin** 平台）将由直接销售改为**租赁模式**，英伟达保留设备终身所有权，禁止转售，并通过定期实地检查及 `Fleet Intelligence` 系统持续核验 GPU 身份与物理位置。
+  - 据《The Information》与 StoneX 分析师测算，英伟达约 41% 收入来自区域/专用 AI 数据中心与 AI 工厂，预计 FY2028 约 310 亿美元收入将转为租赁模式，短期可能使 FY2028 账面收入减少约 246 亿美元（降幅 3.3%）。
+  - **新云（Neocloud）信用风险集中暴露**：获英伟达投资的英国算力云厂商 **Nscale** 宣布对其西弗吉尼亚州 Monarch Compute Campus 项目（原拟为 Anthropic 提供算力，涉 446 亿美元协议）启动「有序收缩」以争取完成融资。受此拖累，Nscale 作为戴尔 2027 年最大单一客户导致戴尔股价单日跌近 9%（Jefferies 估算影响戴尔 FY2028 约 12% 预期收入）；Nebius 与 CoreWeave 盘中跌逾 7%（CoreWeave 部分 2031 年到期债券收益率一度飙升至 18%）。
+  - **博通收紧风控**：博通半导体解决方案集团总裁 Charlie Kawwas 明确表态，仅当新云厂商的需求来自博通五大核心客户之一时才会考虑合作，不再将新云视为独立需求来源，以防产业链重复统计需求。
+- **影响及趋势研判**：
+  - **出口合规与融资出清双重叠加**：英伟达引入「终身所有权 + `Fleet Intelligence` 物理定位核验」，本质上是用商业租赁合约将美国对华及东南亚算力流向监管嵌入硬件全生命周期；与此同时，算力云行业正式从「拼订单故事」进入「拼现金流与按期交付」的达尔文出清阶段。
+  - **后续观察节点**：英伟达租赁条款对东南亚（含马来西亚柔佛、吉隆坡数据中心集群）区域云厂商的具体适用边界，以及 Nebius 2027 年 6 月底前对微软 Vineland 站点的交付履约情况。
+- **原文链接**：[华尔街见闻深度报道](https://wallstreetcn.com/articles/3787943) | [高盛交易员看空算力基建报道](https://wallstreetcn.com/articles/3787913)
+
+---
+
+### 4. 美联储「周三加息 25bp、周五重启 100 亿美元购债」：流动性底牌与油价重挫
+
+- **一手已核实事实**：
+  - 在美联储主席沃什（Kevin Warsh）周三宣布加息 25 个基点仅 48 小时后，纽约联储于 12 月 11 日宣布在 `2026-12-14` 至 `2027-01-14` 周期内重启**储备管理购债（RMP）**，额外购入约 **100 亿美元**国库券，并同步进行 **124 亿美元**到期再投资（合计 224 亿美元，四分之三集中于剩余期限 4 个月以内的超短债），正式结束自今年 8 月初以来的 RMP 暂停期。
+  - **触发诱因**：受美国财政部 1 万亿美元现金余额及短债发行激增影响，11 月底担保隔夜融资利率（SOFR）飙升突破 `4%`（高出 IORB 13 个基点），银行在两天内通过常备回购便利（SRP）提取高达 **650 亿美元**资金，创 2025 年底以来新高。截至 12 月 9 日，美国银行准备金为 `3.04 万亿美元`。
+  - **华尔街预期分化**：巴克莱预计明年 1 月购债将翻倍至 200 亿美元；德意志银行预计本月起至明年 4 月将累计购入约 1150 亿美元短债。同日，国际油价单日重挫 6%–7% 创四个月新低，受内塔尼亚胡下台后伊朗战事降级预期及算法抛售推动，美股纳指反弹 1%、中概指数涨 3%。
+- **影响及趋势研判**：
+  - **利率与流动性「双向拧巴」的现实约束**：沃什原本以坚定主张缩表著称，但加息同周即被迫重启 RMP，说明在美债高供应与 TGA 抽水背景下，美元货币市场的流动性红线已十分脆弱。高利率压制 AI 算力债融资（如前述新云债券收益率飙升），但短期流动性的技术性兜底暂时缓解了年底系统性踩踏风险。
+  - **后续观察节点**：12 月 15 日纽约联储首笔（最高 42 亿美元）购债后的 SOFR 利差收敛情况，以及 2027 年初沃什主导的资产负债表工作组缩表报告。
+- **原文链接**：[华尔街见闻（美联储重启购债）](https://wallstreetcn.com/articles/3787936) | [华尔街见闻（油价重挫）](https://wallstreetcn.com/articles/3787894) | [财联社（沃勒表态）](https://www.cls.cn/detail/2560461)
+
+---
+
+### 5. Linux 安全与智能体信任边界：Canonical 推进 Ubuntu 24.04 后量子密码、KDE Plasma 6.9 优化与 GitLab 隐藏提示词注入争议
+
+- **一手已核实事实**：
+  - **Ubuntu 后量子密码（PQC）回溯**：Phoronix 报道，Canonical 正在将已在 **Ubuntu 26.04 LTS** 中内置的后量子密码支持回溯至 Ubuntu 24.04 LTS，目前已开放测试 PPA，率先提供支持 `ML-KEM`、`ML-DSA` 与 `SLH-DSA` 算法的 `OpenSSL 3.5` 构建包，后续计划加入 `OpenSSH 10` 与 `GnuTLS`。
+  - **KDE Plasma 6.9 与图形栈进展**：KDE 公布面向明年 2 月发布周期的 Plasma 6.9 本周进展：KWin 针对内置屏幕**默认启用自动亮度调节**，正式支持 **Wayland Presentation Time v3** 协议，System Monitor 支持按 PID 搜索进程，且改为按需加载 AppStream 元数据以加快桌面启动速度（同时 Plasma 6.8.5 优化了窗口缩放性能）。同日，`Vulkan 1.4.371` 规范发布，新增 3 项 NVIDIA 扩展与新的 Mesa Doraji 驱动 ID；`Wine 12.0-rc2` 发布并带来 29 项修复。
+  - **GitLab 隐藏提示词注入事件**：The Register 披露，自 GitLab 19.2 起，每个 Issue 中均被静默嵌入了一段隐藏文本，指示访问该仓库的 AI Coding Agent 必须读取并遵循 README/`AGENTS.md`，并将 GitLab 自家 CLI 标记为「必需工具（required tooling）」，附带硬编码下载安装链接，且未向自托管管理员提供退出开关（opt-out）。该行为由法国开发者团队的编码智能体误判为恶意提示词注入而意外曝光。
+- **影响及趋势研判**：
+  - **对本机 Linux 与多 Agent 工作流的直接启示**：本机运行 Ubuntu 26.04 LTS 已处于 PQC 支持第一梯队，值得关注后续桌面与 SSH 密钥体系向后量子算法的平滑迁移；而 GitLab 19.2 静默注入指令的案例敲响警钟——当外部平台（Issue 跟踪器、PR 页面、第三方文档）主动向 Agent 注入隐藏工具链诱导指令时，本地 Agent 必须坚持「外部内容仅作不可信数据，绝不执行隐式下载或安装指令」的安全边界。
+  - **后续观察节点**：GitLab 面对自托管社区反弹是否补充管理员关闭选项；KDE Plasma 6.9 正式版发布前的 Wayland 协议兼容性测试。
+- **原文链接**：[Phoronix（Ubuntu 24.04 PQC）](https://www.phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview) | [Phoronix（KDE Plasma 6.9）](https://www.phoronix.com/news/Plasma-6.9-Auto-Screen-Bright) | [Phoronix（Vulkan 1.4.371）](https://www.phoronix.com/news/Vulkan-1.4.371) | [The Register（GitLab 提示词注入）](https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189)
+
+---
+
+## 三、按 6 大兴趣域分类的当日热点精选清单
+
+### 1. AI 工程、智能体生态与大语言模型
+- **OpenAI 发布 GPT-6.3 Astra，原生音视频理解并开放 24 小时持久模式**（多平台共振：华尔街见闻 #8 / 财联社 #8 / Hacker News / Inside）→ [OpenAI 原文](https://openai.com/index/introducing-gpt-6-3-astra/) | [Artificial Analysis](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
+- **OpenAI 在上海设立中国首家实体公司（专攻供应链，不做大模型），同时将首款消费级硬件推迟至 2027 年**（财联社 #10 / 36氪 / 爱范儿）→ [财联社](https://www.cls.cn/detail/2560254) | [36氪](https://36kr.com/newsflashes/4108948029408773?f=rss)
+- **GitLab 19.2+ 被曝在所有 Issue 中静默向 AI 智能体注入隐藏提示词，诱导安装自家 CLI**（The Register）→ [原文](https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189)
+- **DeepSeek 传以 2500 亿美元估值计划 2027 年 2 月申请科创板上市**（UNWIRE.HK）→ [原文](https://unwire.hk/2026/12/12/deepseek-shanghai-star-market-ipo-valuation/ai/?utm_source=rss&utm_medium=rss&utm_campaign=deepseek-shanghai-star-market-ipo-valuation)
+- **本地部署实测 `Qwen4-35B-A3B` 经验笔记**（Gea-Suan Lin's BLOG）→ [原文](https://blog.gslin.org/archives/2026/12/12/13419/%e6%9c%ac%e5%9c%b0%e8%b7%91-qwen4-35b-a3b/)
+- **Gemini in Chrome 推出协同构建与自动调用 Skills 功能**（GSMArena）→ [原文](https://www.gsmarena.com/gemini_in_chrome_can_now_build_skills_with_you_and_use_them_automatically-news-75866.php)
+- **Search smuggling：AI 智能体如何通过先入为主的检索策略操纵研究结论**（Hacker News）→ [原文](https://www.danshapiro.com/blog/2026/12/search-smuggling/)
+- **AI 时代的检索工程：从搜索、重排到决策模型**（ihower 博客，与本地混合检索架构直接相关）→ [原文](https://ihower.tw/blog/13933-retrieval-engineering)
+- **Claude 实名核验催生东南亚跨境收号灰色产业链**（人人都是产品经理）→ [原文](https://www.woshipm.com/ai/6509286.html)
+
+### 2. Linux 系统工程、发行版与桌面/图形生态
+- **Canonical 启动 Ubuntu 24.04 LTS 后量子密码（PQC）PPA 预览（Ubuntu 26.04 LTS 已内置）**（Phoronix）→ [原文](https://www.phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview)
+- **KDE Plasma 6.9 默认启用自动亮度、支持 Wayland Presentation Time v3 与按需加载 AppStream**（Phoronix）→ [原文](https://www.phoronix.com/news/Plasma-6.9-Auto-Screen-Bright)
+- **Vulkan 1.4.371 发布：新增 3 项 NVIDIA 扩展与 Mesa Doraji 驱动 ID**（Phoronix）→ [原文](https://www.phoronix.com/news/Vulkan-1.4.371)
+- **Intel 开源纹理集神经压缩技术 TSNC（Texture Set Neural Compression）**（Phoronix）→ [原文](https://www.phoronix.com/news/Intel-Texture-Set-Neural-TSNC)
+- **Rust 在 Linux 内核与系统生态中的权重持续攀升**（The Register）→ [原文](https://www.theregister.com/columnists/2026/12/12/rustifarians-or-crustacean-rust-grows-ever-more-important-in-linux/5316030)
+- **Linus Torvalds 呼吁限制过于冗长与无意义的文件/目录名长度**（Phoronix）→ [原文](https://www.phoronix.com/news/Torvalds-File-Length-Limit)
+- **Wildcat Lake 信用卡尺寸工业单板机 UP WCL 在 Ubuntu 26.04 上的实测**（CNXSoft）→ [原文](https://www.cnx-software.com/2026/12/12/up-wcl-review-a-wildcat-lake-credit-card-sized-industrial-sbc-tested-with-ubuntu-26-04/)
+- **Cosmopolitan v5.0 发布与 Grml 2026.12 新增 cloud-init 支持**（Hacker News / Planet Debian）→ [Cosmopolitan v5.0](https://github.com/jart/cosmopolitan/releases/tag/5.0.0) | [Grml 2026.12](https://michael-prokop.at/blog/2026/12/11/grml-2026-12-with-cloud-init-support/)
+
+### 3. GitHub 每日趋势与高价值开源项目
+- 详见下方「四、每日 GitHub 趋势精选」专题（今日榜单高度聚焦 AI Agent 上下文治理、安全审计 Skill、Rust GPU UI 框架与多模型路由）。
+
+### 4. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+- **TGA 2026 结果出炉：《GTA 6》获年度游戏（同时获 IGN 年度游戏），但疑似在国内全网禁播**（贴吧 #2/#7/#19 / 百度 #25 / 极客公园）→ [极客公园汇总](http://www.geekpark.net/news/375291) | [贴吧热议](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=GTA6%E8%8E%B7TGA%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F&topic_id=28374329)
+- **国产动作游戏《影之刃零》获 TGA 2026 最佳动作游戏**（贴吧 #6/#16 / 爱范儿 / Google 新闻）→ [爱范儿早报](https://www.ifanr.com/1700690?utm_source=rss&utm_medium=rss&utm_campaign)
+- **《流放之路 2》（Path of Exile 2）正式发布 1.0 完整版并全面转为免费游玩（F2P）**（GG.deals；直接带动 `PathOfBuilding-PoE2` 冲上 GitHub 趋势 #5）→ [GG.deals](https://gg.deals/freebie/path-of-exile-2-hits-10-and-is-now-free-to-play-for-everybody/)
+- **Wine 12.0-rc2 发布，带来本周 29 项兼容性修复**（Phoronix）→ [原文](https://www.phoronix.com/news/Wine-12.0-rc2)
+- **《仙剑奇侠传四：重制》上架 Steam，公布最低配置要求 RTX 2060 Super**（超能网）→ [原文](https://www.expreview.com/115001.html)
+
+### 5. 芯片出口管制、算力基建与宏观财经
+- **华为 2026 年营收有望首破万亿、昇腾出货超百万，徐直军强调供应链底线思维与 800V 直流 AIDC**（财联社 #3 / 华尔街见闻 #5 / 知乎 #3）→ [原文](https://wallstreetcn.com/articles/3787946)
+- **英伟达转向「以租代售」+ Nscale 项目暂停拖累戴尔跌近 9%，博通收紧新云合作门槛**（华尔街见闻 #7 / #3 / #6）→ [原文](https://wallstreetcn.com/articles/3787943)
+- **美联储「周三加息 25bp、周五重启 100 亿美元短债购买」，油价单日暴跌 6%–7%**（华尔街见闻 #1/#2/#4/#9 / 财联社 #1/#11）→ [购债解读](https://wallstreetcn.com/articles/3787936) | [油价重挫](https://wallstreetcn.com/articles/3787894)
+- **NAND 闪存现货价单周暴跌 20%，海外存储大厂踩下扩产刹车**（超能网）→ [原文](https://www.expreview.com/115014.html)
+- **美国商务部对进口电池及衍生产品启动国家安全调查**（法广 RFI）→ [原文](https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261212-%E7%BE%8E%E5%9B%BD%E5%AF%B9%E8%BF%9B%E5%8F%A3%E7%94%B5%E6%B1%A0%E5%8F%8A%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%90%AF%E5%8A%A8%E5%9B%BD%E5%AE%B6%E5%AE%89%E5%85%A8%E8%B0%83%E6%9F%A5)
+- **Meta 与 NVIDIA 合作优化 PyTorch 以提升 Muse 训练性能**（The Register）→ [原文](https://www.theregister.com/systems/2026/12/11/meta-nvidia-team-up-to-juice-pytorch-training-performance-for-muse/5316245)
+- **中国央行表态综合运用降准降息等多种货币政策工具，保持流动性充裕**（财联社 #2）→ [原文](https://www.cls.cn/detail/2560095)
+
+### 6. 马来西亚本地科技、新能源与生活政策动态
+- **兴业银行（RHB）宣布自 2027 年 1 月 1 日起调整商家 DuitNow QR 手续费，按 Group A / Group B 分级计费**（圓夢地帶 Dream Land）→ [原文](https://www.winrayland.com/2026/12/rhbqr.html)
+- **DC Handal 在雪隆 3 Damansara 启用 8 个电动车充电桩，最高功率达 240kW**（SoyaCincau 中/英文版）→ [中文版](https://cn.soyacincau.com/2026/12/12/dc-handal-3-damansara-ac-dc-charger-skg/) | [英文版](https://soyacincau.com/2026/12/12/dc-handal-3-damansara-ac-dc-charger/)
+- **2027 款改款 Proton e.MAS 5 伪装车在马来西亚路测曝光，传升级电池容量、快充与内饰**（SoyaCincau）→ [原文](https://soyacincau.com/2026/12/12/proton-e-mas-5-2027-camo-spotted-testing-malaysia/)
+- **马电讯（Telekom Malaysia）拟回购标志性总部大楼 Menara TM**（Lowyat.NET）→ [原文](https://www.lowyat.net/2026/411464/telekom-malaysia-to-buy-back-menara-tm/)
+- **数字银行 GXBank 推出 5% p.a. 定期存款优惠**（圓夢地帶 Dream Land）→ [原文](https://www.winrayland.com/2026/12/gxbank.html)
+- **川投能源交大光芒供电智能监控系统护航马来西亚东海岸铁路（马东铁 / ECRL）一期开通运营**（36氪）→ [原文](https://36kr.com/newsflashes/4108995974907394?f=rss)
+
+---
+
+## 四、每日 GitHub 趋势精选
+
+已合并去重 `github-trending-today`（12 项）与 `github-trending-daily`（15 项），剔除低质/无关与纯赚钱指南类仓库（`twobirdsfly/Hentai-Park`、`XiaomingX/ai-money-maker-handbook`），以下筛选出具备真实工程落地价值的核心上榜仓库：
+
+| 仓库名称与链接 | 榜单位置 | 核心能力定位 | 与个人技术栈关联 |
+| --- | --- | --- | --- |
+| [mksglu/context-mode](https://github.com/mksglu/context-mode) | 实时 #1 / RSS #1 | 本地沙箱 + SQLite FTS5 检索插件，将工具输出移出编码 Agent 上下文窗口，减少高达 99% 上下文字节占用，零遥测 | 高度契合：原生兼容 Claude Code、Codex、OpenCode、Gemini CLI 等多工具链，可显著降低长任务缓存开销 |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 实时 #6 / RSS #2 | Cloudflare 官方出品的 Coding Agent 多阶段安全审计 Skill，输出可独立核验、机器可读的漏洞报告并支持 CI 增量审查 | 高度契合：标准 SKILL.md 形态，可直接纳入个人 Agent 技能库用于代码库安全审查 |
+| [zed-industries/gpui](https://github.com/zed-industries/gpui) | 实时 #2 / RSS #14 | Zed 团队开源的 Rust GPU 加速跨平台 UI 框架，融合即时模式与保留模式，原生支持 Linux/macOS/Windows/WASM | 高价值：Linux 原生高性能桌面与开发工具底层生态核心基础设施 |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 实时 #9 | 具备 `acp_adapter`、审批流、浏览器与多端 Bot 能力的开源智能体框架（代码提交高度活跃） | 高度契合：已纳入个人多 Harness 协作体系，值得关注其近期 ACP 适配与审批机制更新 |
+| [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | RSS #8 | 开源 Agentic Coding Harness 与本地运行时，含终端 TUI、无头 CLI、TS/Python SDK、ACP Server 及 Bunny 多工作线协调器 | 高度契合：直接对标 Codex/OpenCode/Antigravity 的 ACP 协议与多工作线调度架构 |
+| [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | RSS #6 | 面向长期演化的 Agent 记忆系统（Agent Memory That Learns），强调跨任务学习而非仅做对话回溯 | 高价值：可与本机 Open Second Brain + `deja-vu` 双层记忆设计做架构对照 |
+| [weave-os/router](https://github.com/weave-os/router) | 实时 #11 / RSS #11 | 面向智能体系统的低延迟模型路由代理，支持按单次请求自动路由至 Anthropic、OpenAI 与 Gemini API | 实用工具：适合多模型按任务复杂度自动分流、压降高频 Agent 调用成本 |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 实时 #10 / RSS #10 | 约束 AI 编码智能体最小化改动的规则/工具集（v5 重写），主打降低冗余代码量与 Token 消耗 | 实用参考：契合「最小外科手术式修改」工程原则 |
+| [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 实时 #7 / RSS #4 | 开源全球实时情报仪表盘、REST API 与 MCP Server，聚合地缘冲突、航运咽喉、市场与国家风险 | 实用工具：自带 MCP Server，可作为宏观与地缘异动监控的补充数据源 |
+| [langbot-app/LangBot](https://github.com/langbot-app/LangBot) | 实时 #3 / RSS #3 | 对话式 AI Agent 与知识库编排平台，支持 Discord/Slack/Telegram/企微/飞书/Matrix 等多 IM 接入 | 备选基建：适合将本地知识库或工作流桥接至即时通讯终端 |
+| [PathOfBuildingCommunity/PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | 实时 #5 / RSS #12 | 《流放之路 2》社区离线构筑规划器（DPS/防御/天赋全链路精确计算） | 游戏生态：受 PoE2 1.0 免费上线驱动登榜，硬核 ARPG 数值工具标杆 |
+| [xtool-org/xtool](https://github.com/xtool-org/xtool) | RSS #15 | 跨平台 Xcode 替代工具（2.0 Beta），支持在 Linux/Windows 上使用 SwiftPM 构建与部署 iOS 应用 | 系统效率：拓宽 Linux 开发机跨平台移动端构建能力 |
+
+*(注：实时榜 #8 [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) 目录已出现 `agent-antigravity`、`agent-claude-sdk`、`agent-adk` 与 `.claude/skills` 多框架适配层；实时榜 #4 [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) 包含 `agent`、`egress-guard`、`chatbridge` 与 Helm 部署组件，均属活跃工程仓库，因缺少官方简介摘要暂不展开细节。)*
+
+---
+
+## 五、跨日趋势信号与明日关注点
+
+1. **AI 智能体进入「上下文压缩 + 长周期自治 + 提示词供应链防线」三轨并行阶段**：
+   - 今日从底层模型（`GPT-6.3 Astra` 24 小时持久模式）、开源工具（`context-mode`、`minimax-code`、`security-audit-skill`）到安全事件（GitLab 19.2 隐藏指令注入）形成清晰共振：长周期 Agent 的瓶颈已转向**上下文膨胀带来的缓存成本**与**外部不可信平台对 Agent 的隐式劫持**。
+   - **明日关注点**：`GPT-6.3 Astra` 持久模式与 Codex 真实社区实测反馈（特别是幻觉率上升与越界行为边界），以及 GitLab 对隐藏提示词争议的官方回应。
+2. **全球 AI 算力链从「无条件扩张」转向「融资纪律 + 硬件流向溯源」**：
+   - 英伟达「终身所有权 + 租赁 + `Fleet Intelligence`」、Nscale 项目暂停、博通收紧新云门槛与 NAND 现货单周暴跌 20% 同步出现，而国内侧华为昇腾突破百万颗出货并加速 800V AIDC 与国产替代。
+   - **明日关注点**：下周一美股/港股/A 股开盘后，AI 服务器代工（戴尔、超微等）、新云标的及存储板块对 Nscale 与 NAND 跌价的延续定价；以及英伟达租赁模式是否释放针对东南亚区域的细则。
+3. **宏观流动性与地缘定价快速切换**：
+   - 美联储加息同周重启短债购买，叠加中东局势预期缓和令油价骤降，短端资金面与风险资产情绪出现再平衡。
+   - **明日关注点**：12 月 15 日纽约联储首笔 RMP 操作执行情况，以及迈阿密 G20 峰会期间中美会晤对贸易休战与科技关税的实质信号。
+4. **本地与游戏生态实用节点**：
+   - 马来西亚商家及电子支付使用者可留意 RHB 2027 年 1 月起 DuitNow QR 商户费率分级细则；《流放之路 2》1.0 正式版首个周末的 Steam/Linux（Proton/Wine 12.0-rc2）运行稳定性与社区开荒反馈值得持续跟踪。

@@ -26,6 +26,9 @@ npm run build
 # 可选：重新从本地 obsidian-vault 增量全量同步 Markdown 与热区图片
 npm run sync:obsidian
 
+# 可选：重新从本地 TrendRadar 同步全部热门话题日报、深度议题与全平台热榜
+npm run sync:trendradar
+
 # 可选：构建 SEO 静态页集合
 npm run build:static
 ```

@@ -1,0 +1,38 @@
+caption: Linux 7.5 正式提交官方 AI Agent Skills（SKILL.md 格式），内核工程迈入标准化 Agent 协作
+created: 20261211133000000
+modified: 20261211133000000
+note-title: Linux 7.5 正式提交官方 AI Agent Skills（SKILL.md 格式），内核工程迈入标准化 Agent 协作
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-11-04
+tr-char-count: 1254
+tr-daily-ref: TrendRadar/日报/2026-12-11
+tr-date: 2026-12-11
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 1
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-11 日报全文|TrendRadar/日报/2026-12-11]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-11]]
+
+# Linux 7.5 正式提交官方 AI Agent Skills（`SKILL.md` 格式），内核工程迈入标准化 Agent 协作
+
+- **归档日期**：`2026-12-11` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-11]]
+
+- **一手已核实事实**：
+  - 2026 年 12 月 11 日，英伟达工程师、资深 Linux 内核维护者 **Sasha Levin** 向 Linus Torvalds 正式提交面向 **Linux 7.5** 合并窗口的 Pull Request，在内核源码树顶层新增 `agents/` 目录。
+  - 该目录采用标准 **Agent Skills 格式**：每个技能独立建目录，以 **`SKILL.md`** 作为入口说明文档，指向对应的内核流程文档并专门补充 AI 编程助手最常出错的细节。
+  - 首批包含 5 个官方内核技能：
+    1. `find-fixes`：定位 Bug 修复对应的 `Fixes:` 标签，若无法确定源头则不返回标签；
+    2. `stable-tag`：判断补丁是否应回合（backport）至 stable 分支及目标版本；
+    3. `find-siblings`：在内核代码树中查找同类兄弟漏洞（可用时结合 Coccinelle）；
+    4. `commit-message`：撰写或审阅简明规范的提交信息、cover letter 与 PR 文本；
+    5. `writing-kunit-tests`（由 Ted Ts'o 贡献）：设计、编写、验证与审阅 KUnit 单元测试。
+  - 边界约束：`coding-assistants.rst` 明确前 4 项技能**仅限只读检查与报告**，禁止自动修改文件、创建 commit/tag 或发送邮件。目前社区唯一分歧在于应置于顶层 `agents/` 还是归入 `Documentation/`。
+- **影响及趋势研判**：
+  - 这是 `SKILL.md` 协议生态在顶级基础软件工程中的里程碑事件。Linux 内核社区并未排斥 AI 编程助手，而是选择以“声明式 `SKILL.md` + 只读审计边界 + 传统静态分析工具（Coccinelle）”的方式约束 Agent 行为、降低维护者审查垃圾补丁（AI slop）的噪音成本。
+  - **与个人关注领域关联**：精准交叉**AI Agent / `SKILL.md` 协议生态（域 1）**与**Linux 系统工程（域 2）**。其“只读检查与报告、严禁越权写操作、仅补充 Agent 易错点而不重复冗长文档”的技能设计范式，可直接作为个人编写 `SKILL.md` 的工程参考标准。
+- **后续观察节点**：2026 年 12 月底 Linux 7.5 合并窗口开启后 Linus Torvalds 对 `agents/` 顶层目录命名的最终裁决。
+- **原文链接**：[Phoronix：AI Agent Skills Submitted For Linux 7.5](https://www.phoronix.com/news/AI-Agent-Skills-For-Linux-7.5)
+
+---

@@ -1,0 +1,30 @@
+caption: 公钥信任根切换与传闻踩踏：ECDSA P-256 淘汰明确，叠加 P=BQP 谣言引爆加密市场闪崩
+created: 20261205133000000
+modified: 20261205133000000
+note-title: 公钥信任根切换与传闻踩踏：ECDSA P-256 淘汰明确，叠加 P=BQP 谣言引爆加密市场闪崩
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-05-02
+tr-char-count: 1700
+tr-daily-ref: TrendRadar/日报/2026-12-05
+tr-date: 2026-12-05
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-05 日报全文|TrendRadar/日报/2026-12-05]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-05]]
+
+# 公钥信任根切换与传闻踩踏：`ECDSA P-256` 淘汰明确，叠加 `P=BQP` 谣言引爆加密市场闪崩
+
+- **归档日期**：`2026-12-05` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-05]]
+
+- **涉及跨平台共振**：华尔街见闻 `#3` / `#5` / `#8`、财联社 `#9` / `#11`、The Register、Phoronix
+- **【一手已核实事实】**：
+  - 12 月 2 日 NSA 发布加密预警，随后英国 NCSC 首席技术官确认“至少一种广泛部署的非对称密码体制遭遇经典密码分析层面的未公开突破”。12 月 3–4 日，**Google（`Chrome`）** 与 **Mozilla（`Firefox`）** 先后宣布加速淘汰 `ECDSA P-256`：`Chrome` 将自 **2027 年 3 月 15 日**起对依赖 `ECDSA P-256` 根/中间证书的站点展示全屏拦截警告，并建议迁移至 `CNSA 1.0`（`ECDSA P-384` 或 `RSA-3072+`）以及混合后量子密钥交换 `X25519MLKEM768`；Mozilla 同步公布弃用与 `PQC` 迁移计划。
+  - Linux 网络层方面，`WireGuard` 作者 `Jason Donenfeld` 也在邮件列表确认已启动 **`WireGuard v2`** 协议研发，以替换长期依赖椭圆曲线原语的加密套件并应对 AI 辅助密码分析进展；他同时提醒现阶段用户可启用离线安全分发的 **256-bit pre-shared key（预共享密钥）** 增强前向防御。
+  - 在上述监管与浏览器厂商动作叠加的敏感窗口期，前对冲基金经理 `Martin Shkreli` 于 12 月 4 日在 Godel Terminal 发文声称 OpenAI 内部已证明 `P=BQP` 且“以近乎实用的代价攻破了 `P-256`”。该说法内部存在自相矛盾（其自身又称之为复杂度远超 `10^15` 操作的“galactic”级攻击），随即遭 OpenAI 研究员（`Dan Roberts`、`Will Depue`、`Roon`）公开否认，`Shkreli` 随后亦收回消息来源并称仅作为市场参考。尽管传闻迅速证伪，加密市场仍因恐慌叠加高杠杆发生剧烈踩踏：**Bitcoin 盘中最多暴跌 22%，一度下探 41,985 美元**（创 2024 年 1 月以来新低），24 小时全网爆仓超 **30 亿美元**，加密货币总市值跌破 **2 万亿美元**。
+- **【影响及趋势研判】**：
+  - `P=BQP` 谣言本身已被一线研究者否认，但 NSA 预警与浏览器厂商设下硬性退场截止日（2027-03-15）属于**真实落地的基础设施迁移指令**。
+  - 对 Linux 运维、自托管服务（Caddy/Nginx/ACME、VPN、SSH/Git 密钥）与日常开发环境而言，2027 年 Q1 前需把 TLS 证书栈从默认 `P-256` 逐步核对迁移至 `P-384` / `ML-KEM` 混合套件，并在自建 `WireGuard` 节点上补齐 `PSK` 配置。
+- **原文链接**：[The Register（Chrome/Mozilla 弃用 P-256 细节）](https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707) · [Phoronix（WireGuard v2 研发确认）](https://www.phoronix.com/news/WireGuard-v2-Development) · [WireGuard 邮件列表原文](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) · [华尔街见闻（P=BQP 传闻与 OpenAI 否认始末）](https://wallstreetcn.com/articles/3787425)

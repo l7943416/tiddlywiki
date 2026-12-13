@@ -1,0 +1,35 @@
+caption: 美国 BIS 远程算力出口管制与大马服务器流向溯源，叠加中国机器人出口反制及国产算力进展
+created: 20261130133000000
+modified: 20261130133000000
+note-title: 美国 BIS 远程算力出口管制与大马服务器流向溯源，叠加中国机器人出口反制及国产算力进展
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-11
+title: TrendRadar/深度议题/2026-11-30-01
+tr-char-count: 3017
+tr-daily-ref: TrendRadar/日报/2026-11-30
+tr-date: 2026-11-30
+tr-domain: 芯片管制与宏观财经
+tr-index: 01
+tr-month: 2026-11
+tr-urls-count: 10
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-11-30 日报全文|TrendRadar/日报/2026-11-30]] · [[当日全平台热榜|TrendRadar/热榜/2026-11-30]]
+
+# 美国 `BIS` 远程算力出口管制与大马服务器流向溯源，叠加中国机器人出口反制及国产算力进展
+
+- **归档日期**：`2026-11-30` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-11-30]]
+
+- **一手已核实事实**：
+  - **美国 `BIS` 临时最终规则生效**：美国商务部工业与安全局（`BIS`）于 11 月 16 日公布并在 11 月 19 日正式生效临时最终规则（`Federal Register 2026-23529`，`15 C.F.R. § 742.6(a)(6)(iii)(A)`），撤销此前拜登时期《AI 扩散规则》，同时对运往**马来西亚、新加坡、印度尼西亚、泰国和巴西**的先进计算芯片新增目的地许可证要求，并限制境外数据中心向中国、澳门及 `D:5` 组别实体提供超过 `1,200` 万总处理性能（`TPP`）的远程算力访问（既有合同设 `90` 天过渡期）。
+  - **上海 `Blackwell` 机柜序列号回溯至马来西亚**：据《海峡时报》/彭博社 11 月 28 日及路透社/`Lowyat.NET` 11 月 30 日披露，中国贷款抵押监管文件显示上海“长三角项目”现场出现技嘉（`Gigabyte`）组装的 `Nvidia GB300 NVL72` 整机柜及 `GB200`、`H200` 服务器，相关运营方指向 `Alice Huang` 与已被美国列入黑名单的新加坡公司 `Megaspeed`。技嘉发言人 `Vincent Liu` 于 11 月 30 日确认，通过序列号核查，该批 `GB300` 交付对象为 **2025 年底某未具名马来西亚客户**。
+  - **马来西亚 `MITI` 公开施压与合规收紧**：马来西亚投资、贸易与工业部（`MITI`）部长 `Johari Abdul Ghani` 于 11 月 30 日敦促 `Nvidia` 公开说明其企业合作伙伴与终端流向，同时警告全马 `117` 座数据中心（其中至少 `55` 座已运营，今年 7 月单批核准 `27` 项总值 `RM225.97B` 的项目，主要集中于柔佛州）严禁与已被美方制裁的实体合作，并点名在大马注册的 `Speedmatrix Sdn Bhd` 与 `MSFusion Sdn Bhd`。大马自身亦通过《2010 年战略贸易法》（`STA 2010`）实施提前 30 天申报 `AICA Form` 许可及 `GPU`/功耗强制申报。
+  - **中国商务部出口反制与本土算力进展**：中国商务部与海关总署于 11 月 30 日公告（12 月 29 日生效），对部分重型高机动腿式/轮腿式机器人实施两用物项出口管制（`2B905.a`/`.b`、`2D905`、`2E905`，涵盖含电池 ≥`80 kg` 或不含电池 ≥`65 kg`、移动速度 ≥`20 km/h`、工作温域 `-30°C~55°C` 等指标及配套控制/仿真/训练软件，排除不可组合的纯单足/双足构型）。同日，中国移动九天/星辰团队发布完全基于 **`8,192` 颗华为 `Ascend 910C` 与 `MindSpore`** 训练的 `285B`（激活 `17B`、`1M` 上下文）开源模型 `Xing4.1-Preview`；华为云亦在海外推出 `Ascend 950` 集群，其采用 `4,096-bit` 五层晶圆键合方案的自研 `HBM` 论文入选 `ISSCC 2027` 日程草案（对应 `Ascend 960DT`）；`ASML` 首席执行官 `Christophe Fouquet` 接受 `Semafor` 专访时警告，若美方对华实施全面光刻设备禁令，将抹除目前受控维持的 10 年以上代差。
+- **核心拆解**：
+  - 美方监管焦点已从单纯的物理货运口岸，全面转向**“东南亚中转目的地许可 + 云端远程算力阈值拦截 + 硬件序列号溯源”**三线并进。
+  - 对照之下，中国一方面将具身智能与高机动腿式机器人硬件及工具链纳入出口管制，另一方面通过“全栈纯国产千卡集群训推开源模型 + 自研高带宽内存架构”加速绕开 `Nvidia` 生态。
+- **影响及趋势研判**：
+  - **领域关联（芯片宏观与马来西亚本地）**：马来西亚（尤其是柔佛州）数据中心集群将长期处于美马双重合规审计之下，本地合规成本与尽调门槛抬升；对于关注 `AMD`/`Nvidia`/国产算力生态的开发者而言，海外云端算力租赁与跨境模型微调服务的 `KYC` 审查将显著趋严。
+  - **后续观察节点**：本周二及周四 `Nvidia` 首席执行官黄仁勋赴美国国会众议院与参议院银行委员会闭门质询后的口径流出（叠加特朗普近期公开称 `Nvidia` 将推两款性能超越 `Blackwell` 的新芯片）；中国机器人新规 12 月 29 日生效前的海外订单交付节奏。
+- **参考来源**：[Federal Register 2026-23529](https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors)、[Skrine 法律简报](https://www.skrine.com/insights/alerts/november-2026/united-states-tightens-export-controls-on-advanced)、[The Straits Times](https://www.straitstimes.com/asia/east-asia/nvidia-blackwell-tech-used-at-china-site-tied-to-alice-huang)、[Lowyat.NET（技嘉溯源）](https://www.lowyat.net/2026/410592/gigabyte-nvidia-servers-china/)、[Lowyat.NET（MITI 表态）](https://www.lowyat.net/2026/410619/transparency-nvidia-corporate-partners/)、[财联社（机器人管制）](https://www.cls.cn/detail/2548604)、[The Register（Xing4.1）](https://www.theregister.com/ai-and-ml/2026/11/30/chinese-giants-use-only-local-tech-on-best-open-weight-model-to-date/5313239)、[UNWIRE.HK（华为 HBM）](https://unwire.hk/2026/11/30/huawei-hbm-isscc-2027-ascend-960dt-bandwidth/ai/)、[Semafor（ASML）](https://www.semafor.com/article/11/25/2026/asml-makes-the-case-for-selling-chips-to-china)、[华尔街见闻（Nvidia 新芯片与听证）](https://wallstreetcn.com/articles/3786965)。
+
+---

@@ -1,0 +1,33 @@
+caption: Linux 内核 AI 补丁噪点治理、Pop!_OS 26.04 发布，以及 Proton 11.0-3 / 《丝之歌》 / 《GTA 6》生态动态
+created: 20261130133000000
+modified: 20261130133000000
+note-title: Linux 内核 AI 补丁噪点治理、Pop!_OS 26.04 发布，以及 Proton 11.0-3 / 《丝之歌》 / 《GTA 6》生态动态
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 硬核游戏与模拟生态 2026-11
+title: TrendRadar/深度议题/2026-11-30-04
+tr-char-count: 3145
+tr-daily-ref: TrendRadar/日报/2026-11-30
+tr-date: 2026-11-30
+tr-domain: 硬核游戏与模拟生态
+tr-index: 04
+tr-month: 2026-11
+tr-urls-count: 10
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-11-30 日报全文|TrendRadar/日报/2026-11-30]] · [[当日全平台热榜|TrendRadar/热榜/2026-11-30]]
+
+# Linux 内核 AI 补丁噪点治理、`Pop!_OS 26.04` 发布，以及 `Proton 11.0-3` / 《丝之歌》 / 《GTA 6》生态动态
+
+- **归档日期**：`2026-11-30` · **兴趣域**：`硬核游戏与模拟生态` · **来源**：[[TrendRadar/日报/2026-11-30]]
+
+- **一手已核实事实**：
+  - **Linux 内核与桌面发行版动态**：`Linus Torvalds` 发布了体积异常庞大的 **`Linux 7.4-rc5`**，主要受 `LLM` 自动漏洞挖掘及大规模补丁提交潮推动——包括 `ext4` 新增约 4 万行测试代码引发 `Linus` 公开抱怨但最终合入、清理 `vme_user` 等受低质 AI 补丁困扰的旧子系统，以及重写内核安全漏洞提报文档；`Linux 7.5` 也已排期合入 `Tenstorrent Atlantis` 平台支持与针对极低内存设备的 `slab_tiny` 启动参数。桌面端，`System76` 正式发布基于 `Ubuntu 26.04` 与 **`COSMIC 1.11.0`** 的 **`Pop!_OS 26.04 LTS`**（面向 `24.04` 的图形化升级通道推迟至下月，命令行 `pop-upgrade release upgrade -f` 已可用，需严格满足 `UEFI` 与较大 `ESP` 分区要求）；`NixOS 26.11 "Zokor"` 同步发布（内置 `GNOME 51`、`KDE Plasma 6.8`、`Linux 7.3`）；`JetBrains IDE` 默认开启 `Wayland` 原生 `GPU` 渲染；开源界还出现了完全由 AI 逆向生成的净室 Rust 版 Nvidia 内核驱动雏形 `QuixiAI/nvdriver v0.1`。
+  - **`Proton` 与硬核/独立游戏进展**：`Valve` 推出 **`Proton 11.0-3`**，新增 15 款原生支持游戏、加入实验性 `32-bit OpenXR`（`PROTON_USE_WOW64=1`）、**修复 `KDE Plasma Wayland` 桌面下的内存泄漏与全屏窗口问题**、改进 `AMD cpuid_fault`/GPU 兼容性并更新 `FEX 2610`；社区版 **`GE-Proton 11-15`**（集成 `DXVK 3.2`）与 **`Wine 11.23`**（集成 `vkd3d 2.2`）也已更新。游戏作品方面，`Team Cherry` 于 11 月 27 日正式定档《空洞骑士：丝之歌》（`Hollow Knight: Silksong`）首个大型免费扩展 **`Sea of Sorrow`** 于 **2026 年 12 月 11 日** 上线（同步支持原生 `Linux` 与 `Switch`/`Switch 2`，新增 `Pharloom Bay` 海域及钓鱼玩法，并宣布成立游戏发行厂牌支持三款登录 Linux 的新作）。
+  - **《GTA 6》Xbox 构建泄露后的移植乱象**：11 月 19 日在主机端发售的《GTA 6》于 11 月 23 日传出 `Xbox` 构建遭 `Cyberleek` 泄露，随后涌现出借助 AI 辅助移植的非官方 `PC` 与 `Android` 工程（如 `ScarlettPort`、`XCL`、`Belobug`、`CGBJ`），引发 `Take-Two` 发出超过 `3,000` 份 `GitHub DMCA` 下架通知，且相关工程基本处于无法游玩或充斥恶意虚假安装包状态。
+- **核心拆解**：
+  - **AI 代码生成正在从“应用层”倒灌至“系统基础设施层”**：一方面 `Linux` 内核与 `SquashFS` 维护者不得不投入大量精力甄别机器生成的微调补丁并强化安全报告准入门槛；另一方面，AI 辅助逆向工程已开始触及专有显卡驱动（`nvdriver`）和游戏二进制移植的灰色地带，版权与恶意软件风险剧增。
+- **影响及趋势研判**：
+  - **领域关联（Linux 系统 + 硬核游戏）**：对于使用 `Kubuntu 26.04`（`KDE Plasma` + `Wayland`）与 `AMD` 显卡环境的桌面玩家，`Proton 11.0-3` 对 `KDE Wayland` 内存泄漏和 `AMD` 兼容性的修复具有直接实操价值；同时切勿尝试下载网络上流传的所谓“GTA 6 PC/Android 移植整合包”，规避木马风险。
+  - **后续观察节点**：12 月 11 日《丝之歌：Sea of Sorrow》Linux 原生版实装表现；下月 `Pop!_OS 24.04 → 26.04` 图形化升级通道开放情况；`Linux 7.4` 正式版是否进一步收紧对 AI 自动提交 PR 的流程规范。
+- **参考来源**：[Phoronix（Linux 7.4-rc5）](https://www.phoronix.com/news/Linux-7.4-rc5-Released)、[The Register（Pop!_OS 26.04）](https://www.theregister.com/os-platforms/2026/11/30/pop_os-2604-is-here-for-new-installs-anyway/5312349)、[9to5Linux（NixOS 26.11）](https://9to5linux.com/nixos-26-11-zokor-released-with-gnome-51-kde-plasma-6-8-and-linux-7-3)、[OMG! Ubuntu!（JetBrains Wayland）](https://www.omgubuntu.co.uk/2026/11/jetbrains-gpu-rendering-on-wayland)、[Phoronix（nvdriver v0.1）](https://www.phoronix.com/news/NVDRIVER-0.1)、[Linux Journal（Proton 11.0-3）](https://www.linuxjournal.com/content/valves-proton-110-3-brings-15-more-games-linux-better-vr-controller-and-graphics-support)、[GamingOnLinux（GE-Proton 11-15）](https://www.gamingonlinux.com/2026/11/ge-proton-11-15-out-with-dxvk-v3-2-and-numerous-bug-fixes-for-windows-games-on-steamos-linux/)、[PowerUpGaming（丝之歌 DLC）](https://powerupgaming.co.uk/2026/11/27/hollow-knight-silksong-sea-of-sorrow-dlc-gets-official-december-2026-release-date/)、[Polygon（GTA 6 非官方移植）](https://www.polygon.com/gta-6-pc-port-update-progress-unofficial-cyberleek-leak/)、[Android Authority（GTA 6 Android）](https://www.androidauthority.com/gta-6-android-port-boots-up-unplayable-3741188/)。
+
+---

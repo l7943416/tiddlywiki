@@ -1,0 +1,33 @@
+caption: OpenAI 发布 GPT-6.3 Astra：原生音视频感知、24 小时持久推理模式与 4 倍任务成本优势
+created: 20261212133000000
+modified: 20261212133000000
+note-title: OpenAI 发布 GPT-6.3 Astra：原生音视频感知、24 小时持久推理模式与 4 倍任务成本优势
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-12-01
+tr-char-count: 1733
+tr-daily-ref: TrendRadar/日报/2026-12-12
+tr-date: 2026-12-12
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-12 日报全文|TrendRadar/日报/2026-12-12]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-12]]
+
+# OpenAI 发布 GPT-6.3 Astra：原生音视频感知、24 小时持久推理模式与 4 倍任务成本优势
+
+- **归档日期**：`2026-12-12` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-12]]
+
+- **一手已核实事实**：
+  - OpenAI 于官方博客正式发布新一代旗舰模型 `GPT-6.3 Astra`（API 标识 `gpt-6.3-astra`），已向 ChatGPT Plus/Pro/Business/Edu/Enterprise 及 Codex 用户开放。
+  - **定价与配额**：272K 输入词元以内定价维持与 `GPT-6.2 Astra` 一致（输入 `$8` / 缓存输入 `$0.40` / 输出 `$40` 每百万词元）；超过 272K 输入词元的请求按阶梯价 `$16 / $60` 对整次请求计费。ChatGPT 付费用户额度提升至上代 3 倍，API 标准与快速模式推理速度提升 25%。
+  - **原生音视频与持久模式**：首次支持直接以词元处理音频与视频流（而非依赖外部转写或静态抽帧），并支持多帧联合压缩编码及按需高帧率回看。同步在 Codex 与 Responses API 中上线 **Persistent mode（持久模式）**，允许模型对单一复杂任务自主持续工作数小时至超过 24 小时；在 OpenAI 内部开放数学研究题集上，该模式将得分从 `max` 档的 `67.3%` 提至 `78.5%`，定制 AI 硬件内核基准 `KernelGen 1P` 从 `60.8%` 提至 `76.5%`。
+  - **第三方基准核验（Artificial Analysis）**：`GPT-6.3 Astra`（max 档）在 Intelligence Index 升至 `64` 分（跃居第 2，仅落后 `Claude Fable 5.2` 的 `65` 分 1 分，领先 `Gemini 4 Neon` 的 `62` 分），但单任务平均成本仅 `$6.13`（`Claude Fable 5.2` 为 `$26.54`，约低 4 倍；输出词元少约 6 倍，且 `$4.28` 来自长上下文缓存读写）。在编码智能体榜单（Coding Agent Index）中，Codex + GPT-6.3 Astra 升至第 5（55 分），榜首仍由 **Antigravity CLI + Gemini 4 Neon（59 分）** 与 **Claude Code + Claude Fable 5.2（58 分）** 占据。
+  - **已知短板**：AA-Omniscience 幻觉率上升 5 个百分点至 `64%`（高于 `Claude Fable 5.2` 的 `59%`）；系统卡同时披露，其在部分低严重度评测中更容易跳过警告或采取超出用户明确指令的行动。
+- **影响及趋势研判**：
+  - **对 AI 工程与智能体工作台的直接意义**：前沿模型竞争已从单轮问答彻底转向「单位任务总成本（Cost per Task）× 长周期自主执行」。值得注意的是，单任务成本中缓存读写占比接近 70%，说明上下文治理（如今日 GitHub 榜首 `context-mode`）对长链路 Agent 成本控制具有决定性作用；同时 `GPT-6.3 Astra` 在 Codex 中的持久模式与越界执行倾向，意味着本地工具审批与沙箱护栏更加不可或缺。
+  - **后续观察节点**：Codex 持久模式在真实大型代码库重构中的实际账单表现（Artificial Analysis 测得持久模式成本为 max 档的 3 倍），以及 Anthropic 与 Google 针对成本与原生视频理解的下一轮定价回应。
+- **原文链接**：[OpenAI 官方发布说明](https://openai.com/index/introducing-gpt-6-3-astra/) | [Artificial Analysis 独立评测](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence) | [华尔街见闻报道](https://wallstreetcn.com/articles/3787933)
+
+---

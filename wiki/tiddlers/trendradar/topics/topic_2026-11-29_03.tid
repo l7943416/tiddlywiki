@@ -1,0 +1,27 @@
+caption: 【芯片出口管制与马来西亚关联】上海关联数据中心现身 NVIDIA Blackwell 机柜，黄仁勋迎“国会听证撞车 GTC”关键周
+created: 20261129133000000
+modified: 20261129133000000
+note-title: 【芯片出口管制与马来西亚关联】上海关联数据中心现身 NVIDIA Blackwell 机柜，黄仁勋迎“国会听证撞车 GTC”关键周
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-11
+title: TrendRadar/深度议题/2026-11-29-03
+tr-char-count: 1276
+tr-daily-ref: TrendRadar/日报/2026-11-29
+tr-date: 2026-11-29
+tr-domain: 芯片管制与宏观财经
+tr-index: 03
+tr-month: 2026-11
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-11-29 日报全文|TrendRadar/日报/2026-11-29]] · [[当日全平台热榜|TrendRadar/热榜/2026-11-29]]
+
+# 【芯片出口管制与马来西亚关联】上海关联数据中心现身 NVIDIA Blackwell 机柜，黄仁勋迎“国会听证撞车 GTC”关键周
+
+- **归档日期**：`2026-11-29` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-11-29]]
+
+- **一手已核实事实**：
+  - **监管文件披露 Blackwell 现身上海设施**：据 [Lowyat.NET 转引彭博社报道](https://www.lowyat.net/2026/410577/nvidia-blackwell-chinese-data-centre/)（法广同源共振），中国监管融资文件显示，位于上海“长三角项目”数据中心内出现受美国出口管制的 NVIDIA Blackwell 硬件。其中 **Shanghai Shuoyao** 以一台搭载 72 颗 Blackwell Ultra GPU 的 `NVIDIA GB300 NVL72` 机柜（序列号关联台湾厂商 Gigabyte）作为抵押，从上海创新银行获得 9,600 万人民币贷款；**Shanghai Kezhan** 则以设施内一台 `GB200` 服务器从上海地方国资全资融资租赁公司获得 9,000 万人民币贷款。报道将相关设施关联至 Alice Huang 与 **Megaspeed**，同时明确指出尚无直接证据证明是 Megaspeed 本身实施了硬件转运，Megaspeed 此前亦否认违规，但美国已将 Megaspeed 及包括 `Speedmatrix` 在内的多家马来西亚实体列入贸易黑名单。
+  - **GTC DC 主题演讲让位国会质询**：据 [CNBC 披露日程](https://www.cnbc.com/2026/11/24/jensen-huang-nvidia-congress-gtc.html)（华尔街见闻 #2/#7 共振），刚刚复任 NVIDIA CEO 的黄仁勋面临华盛顿密集调查：原定于 **12 月 1 日**在华盛顿 GTC 大会发表主题演讲的他，将由超大规模与高性能计算副总裁 Ian Buck 顶替演讲时段；黄仁勋本人同日须出席美国众议院外交事务、对华战略竞争及情报三个委员会的闭门笔录质询，并将于 **12 月 3 日**作为唯一证人出席参议院银行委员会公开听证会（主题为“Oversight of U.S. Export Controls”），同时还面临美国司法部、SEC 及加州总检察长的多项调查。
+- **核心拆解与影响研判**：
+  - **区域与产业关联**：该事件同时击中“芯片出口管制”与“马来西亚本地科技监管”两大关注域。重逾 1,500 公斤的整机柜级 `GB300 NVL72` 仍绕道落入受限区域并进入金融抵押登记，意味着美国政府对东南亚（尤其是马来西亚、新加坡）数据中心算力中转、服务器 OEM 序列号追踪及海外算力税收/核查的执法将进一步加码；对在马本地推进的数据中心投资与合规审查（如 MITI 对 Megaspeed/Speedmatrix 的表态）构成直接政策压力。
+  - **观察点**：紧盯 **12 月 1 日** GTC DC 实际出席与产品发布节奏，以及 **12 月 3 日** 参议院公开听证会中针对东南亚转运路径与硬件地理围栏/遥测追溯的立法动向。
