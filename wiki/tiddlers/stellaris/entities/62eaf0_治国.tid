@@ -1,16 +1,46 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Statecraft
 entity-ids: tradition_statecraft
-modified: 20261213020258000
+entity-summary: 强大的内阁让我们的帝国的反应更加敏锐。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 治国
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 强大的内阁让我们的帝国的反应更加敏锐。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_statecraft`）
+
+* ''源码位置''：`common/tradition_categories/00_statecraft.txt:L1-L40`
+* ''所需扩展包''：[[至臻完人]]
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''科技流'' |''S''（1–2 槽） |
+|''凝聚力 / 飞升速冲'' |''S''（1–2 槽） |
+|''精铺 / 铁乌龟'' |''S''（1–2 槽） |
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''综合评级'' |''S'' |
+|''征服 / 天灾'' |''A''（2–4 槽） |
+|''核心战法定位'' |议程速 `+25%`、爆发经验、`-5%` 帝国规模 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

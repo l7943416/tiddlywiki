@@ -1,16 +1,30 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Absolute Commodifiers
 entity-ids: civic_caravaneer_fleet3
-modified: 20261213020258000
+entity-summary: 在这个社会的看来，一切都是商品。所有人都有个价钱，所有东西都可以卖掉。包括垃圾。尤其是垃圾。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 绝对商品化者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在这个社会的看来，一切都是商品。所有人都有个价钱，所有东西都可以卖掉。包括垃圾。尤其是垃圾。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_caravaneer_fleet3`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L727-L736`
+* ''可见/前置条件关联''：[[格式塔意识]] (`ethic_gestalt_consciousness`)
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 飞升天赋
 entity-en: Imperial Prerogative
 entity-ids: ap_imperial_prerogative
-modified: 20261213020258000
+entity-summary: 随着我们文明不断的成长，文明的心脏地带也需要进一步的扩张。更多的星系将被置于中央政府的直接控制之下。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 中央特权
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 随着我们文明不断的成长，文明的心脏地带也需要进一步的扩张。更多的星系将被置于中央政府的直接控制之下。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_imperial_prerogative`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2017-L2060`
+* ''实装修正''：殖民地产生的帝国规模 `-25%`；行政官上限 `+2`；岗位效率 `+15%`
+* ''可见/前置条件关联''：[[中央特权]] (`ap_imperial_prerogative`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''A'' |
+|''前置 / 互斥条件'' |禁巨企（`is_megacorp = no`） |
+|''精确修正与 `file:line`'' |行政官上限 `+2`；定居殖民地帝国规模 `-25%`；游牧改为统治者岗位效率 `+15%` |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_imperial_prerogative |
+|''说明'' |飞升天赋 |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Death Cult
 entity-ids: civic_death_cult
-modified: 20261213020258000
+entity-summary: 该团体的宗教建立在周期性的祭献秘仪之上。自愿奉献的先行者花费整整十年全身心地投入到研习之中，然后在仪式中舍身赴死，他们的死亡使得整个群体的文化繁荣昌盛。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 死亡教团
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该团体的宗教建立在周期性的祭献秘仪之上。自愿奉献的先行者花费整整十年全身心地投入到研习之中，然后在仪式中舍身赴死，他们的死亡使得整个群体的文化繁荣昌盛。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_death_cult`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L2067-L2135`
+* ''所需扩展包''：[[死灵族]]
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[死亡教企]] (`civic_death_cult_corporate`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[纵火本能]] (`civic_hive_scorched_earth`)、[[内圣之道]] (`civic_inwards_perfection`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[纯粹唯心主义]] (`ethic_absolute_spiritualist`)、[[极端唯心主义]] (`ethic_fanatic_spiritualist`)、[[唯心主义]] (`ethic_spiritualist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；全兼容；需唯心；禁噬尸/洁癖/内圣/炙热 |
+|''核心机制与修正摘要'' |祭献法令全局人口增速/幸福/凝聚加成（且联动《自我之道》5 层） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_death_cult`（死亡先知 / 官员 / 祭献法令效果 `+2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

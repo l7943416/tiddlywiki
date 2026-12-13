@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Arkship Preference
 entity-ids: trait_pc_ark_preference
-modified: 20261213020258000
+entity-summary: 气候偏好由亿万年来的进化、设计，或是人工基因操纵所决定。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 方舟偏好
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 气候偏好由亿万年来的进化、设计，或是人工基因操纵所决定。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_pc_ark_preference`）
+
+* ''源码位置''：`common/traits/01_species_traits_habitability.txt:L931-L984`
+* ''适用物种原型''：生物物种、前智物种、石质物种、机械智能、机器人
+* ''互斥条目''：[[快速复原]] (`trait_resilient`)、遗传记忆 (`trait_genetic_memory`)、安土重迁 (`trait_sedentary`)
+* ''实装修正''：方舟宜居性 `+50%`；人口维护费 `+100%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 原型'' |`0` / 全可玩原型 |
+|''互斥 / 限制'' |互斥：`快速复原`, `genetic_memory`, `安土重迁` |
+|''核心效果与源码行号'' |`pc_ark_habitability = 50%` + 信条联动 |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

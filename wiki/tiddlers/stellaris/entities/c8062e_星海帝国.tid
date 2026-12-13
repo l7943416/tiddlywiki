@@ -1,18 +1,33 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 核心机制术语 / 联邦法律
 entity-category: 核心机制术语
 entity-en: Galactic Imperium
 entity-ids: centralization_imperial_loyalists, galactic_imperium
 entity-summary: 这一联邦组建在星海帝国麾下。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
 title: 星海帝国
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这一联邦组建在星海帝国麾下。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''所属类目与集权前置'' |联邦集权 · 无集权门槛 |
+|''凝聚力影响'' |0 |
+|''精确修正与制度效果'' |这一联邦组建在星海帝国麾下。 |
 
 !! 核心定义与主要出处
 
 * [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁席位
 entity-en: Chief of Personnel
 entity-ids: councilor_civic_warmongers
 entity-summary: 负责我们普通成员的福祉与凝聚力，确保我们的士兵能够以最高效能运作。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁席位 Stellaris v4.6.1 agent-inbox
 title: 人事总长
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 负责我们普通成员的福祉与凝聚力，确保我们的士兵能够以最高效能运作。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁席位实装参数（`councilor_civic_warmongers`）
+
+* ''适用职业''：行政官、指挥官
+* ''前置国策''：[[战争贩子]] (`civic_warmongers`)
+* ''实装修正''：的岗位效率 `+2%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |战争贩子 `civic_warmongers` |
+|''允许职业'' |行政官、指挥官 |
+|''每级技能加成与特殊机制'' |每级：士兵的岗位效率 +2% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

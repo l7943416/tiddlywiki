@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Ashar
 entity-ids: NAME_nomadic_sage
 entity-summary: 亚夏尔在星际间漫游，教导世人：真正的智慧如同星光，在虚空中静静流淌。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 亚夏尔
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 亚夏尔在星际间漫游，教导世人：真正的智慧如同星光，在虚空中静静流淌。
+> //无一物者，担万物。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_nomadic_sage`）
+
+* ''级别与职业''：著名英杰 · 行政官 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[和平主义]] (`ethic_pacifist`)
+* ''自带领袖特质''：国务顾问 (`subclass_official_economy_councilor`)、知识分子 (`leader_trait_intellectual`)、文宣专精 (`leader_trait_cultural_focus`)、友善 (`leader_trait_irenic`)、声名显赫 (`leader_trait_venerated`)、无重引导 (`leader_trait_nomadic_sage`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 行政官 · 和平 · Lv4 |
+|''初始核心特质（含 ID）'' |国务顾问 `subclass_official_economy_councilor`、知识分子 `leader_trait_intellectual`、文宣专精 `leader_trait_cultural_focus`、友善 `leader_trait_irenic`、声名显赫 `leader_trait_venerated`、无重引导 `leader_trait_nomadic_sage` |
+|''触发条件与配装评析'' |''A''｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（限游牧）；游牧内阁顾问，稳定凝聚力与文化焦点 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Pyromanic Instinct
 entity-ids: civic_hive_scorched_earth
-modified: 20261213020258000
+entity-summary: 我们的炙热星球是行星进化巅峰。我们将点燃星系，并在火焰中生生不息！
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 纵火本能
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们的炙热星球是行星进化巅峰。我们将点燃星系，并在火焰中生生不息！
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_hive_scorched_earth`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L1308-L1377`
+* ''所需扩展包''：[[地狱物种包]]
+* ''实装修正''：管控节点经验获得 `+0.25`；舰船武器射程 `+15%`；装甲值 `+15%`；舰船建造速度 `+15%`；海军容量 `+50%`；陆军生命值 `+0.4`；研究速度（材料学） `+50%`
+* ''可见/前置条件关联''：[[蜂巢思维]] (`auth_hive_mind`)
+* ''选取/互斥条件关联''：[[星间创世科技]] (`civic_corporate_guided_sapience`)、[[企业守护领]] (`civic_corporate_sovereign_guardianship`)、[[死亡教团]] (`civic_death_cult`)、[[创世向导]] (`civic_guided_sapience`)、[[寄生兽]] (`civic_hive_bodysnatcher`)、[[噬杀蜂群]] (`civic_hive_devouring_swarm`)、[[心有灵犀]] (`civic_hive_empath`)、[[如镜中面]] (`civic_hive_familiar_face`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''不可改革''；全兼容；限`嗜热者`（`INF`）；禁噬杀/监护/创世等 |
+|''核心机制与修正摘要'' |射程/护甲/造船 `+15%`、舰容 `+50%`、陆军血 `+40%`、材料科研 `+50%` |
+|''节点经验 / 荒野替换'' |调控 `+25%` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

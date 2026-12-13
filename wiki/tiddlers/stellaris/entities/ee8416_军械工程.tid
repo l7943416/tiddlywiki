@@ -1,17 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 区划
 entity-en: Ordnance Engineering
 entity-ids: district_ark_military_engineering, district_ark_military_industrial, district_ark_military
 entity-summary: 这些装甲工程区段里居住着工程专家，负责维护方舟武备、防御系统和船体完整性。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/区划 Stellaris v4.6.1 agent-inbox
 title: 军械工程
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这些装甲工程区段里居住着工程专家，负责维护方舟武备、防御系统和船体完整性。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 区划实装参数（`district_ark_military`）
+
+* ''建造工期''：`240` 天
+* ''建造成本''：150 合金
+* ''月度维护''：1 能量币
+* ''前置科技''：[[行星防御]] (`tech_planetary_defenses`)
+* ''实装修正''：住房 `+200`；星球：岗位 `+200`；住房 `+100`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价与维护'' |造价:无/特例｜维护:0 |
+|''效果与岗位'' |这些装甲工程区段里居住着工程专家，负责维护方舟武备、防御系统和船体完整性。 |
+|''特化槽与前提'' |特化槽:slot_empty |
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价与维护'' |造价:150 合金；240天｜维护:1 能量 |
+|''效果与岗位'' |(荒野)+200 住房；+200 士兵岗位；+200 战仆岗位；+200 骑士岗位 等6项 |
+|''特化槽与前提'' |特化槽:slot_ark_military · 科技:行星防御 · forever_cruise/nomad |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

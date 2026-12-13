@@ -1,16 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Augmented MegaChurch
 entity-ids: gov_cyber_creed_megachurch
-modified: 20261213020258000
+entity-summary: 该政府是一个同时注重商业和科技-唯心主义的混合体，大主教和企业首脑被融合成了同一个职位。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 强化体教会商团
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该政府是一个同时注重商业和科技-唯心主义的混合体，大主教和企业首脑被融合成了同一个职位。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_cyber_creed_megachurch`）
+
+* ''源码位置''：`common/governments/04_machine_age_governments.txt:L318-L350`
+* ''选取/互斥条件关联''：[[企业国度]] (`civic_corporate_dominion`)、[[崇高圣职]] (`civic_exalted_priesthood`)、[[百姓福音]] (`civic_gospel_of_the_masses`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:318-350`；教团+企业福音/企业圣职 → `auth_cyber_creed_corporate` |
+|''核心正负修正与专属机制'' |唯心思潮吸引 `+20%`、义体幸福 `+15%`、非义体 `−15%`、派系 `+10%`、研究速度 `+5%`（配《义体信条》极强） |
+|''评级'' |''A'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

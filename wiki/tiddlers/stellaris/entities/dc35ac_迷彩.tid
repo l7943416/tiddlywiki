@@ -1,20 +1,77 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
 entity-category: 甲盾与辅件
 entity-en: Camouflage
 entity-ids: CAMOUFLAGE_1, CAMOUFLAGE_1_SMALL, CAMOUFLAGE_1_MEDIUM, CAMOUFLAGE_1_LARGE, CAMOUFLAGE_1_EXTRA_LARGE, camouflage_1
 entity-summary: 表皮上的一层薄薄的变色晶体赋予生物隐形的能力。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 迷彩
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 表皮上的一层薄薄的变色晶体赋予生物隐形的能力。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CAMOUFLAGE_1_SMALL` |特殊核心/生物器官 / S 槽 |`0` |造:1 食物、1 矿物、4.5 异星天然气｜维:0.5 能量币 |隐形强度 `+1`；护盾无效化 `+100%` |
+|`CAMOUFLAGE_1_MEDIUM` |特殊核心/生物器官 / M 槽 |`0` |造:1 食物、1 矿物、4.5 异星天然气｜维:0.5 能量币 |隐形强度 `+1`；护盾无效化 `+100%` |
+|`CAMOUFLAGE_1_LARGE` |特殊核心/生物器官 / L 槽 |`0` |造:1 食物、1 矿物、4.5 异星天然气｜维:0.5 能量币 |隐形强度 `+1`；护盾无效化 `+100%` |
+|`CAMOUFLAGE_1_EXTRA_LARGE` |特殊核心/生物器官 / X 槽 |`0` |造:1 食物、1 矿物、4.5 异星天然气｜维:0.5 能量币 |隐形强度 `+1`；护盾无效化 `+100%` |
+
+* ''前置科技''：[[基础隐形场]] (`tech_cloaking_1`)
+* ''升级去向''：[[先进迷彩]] (`CAMOUFLAGE_2_SMALL`)、[[先进迷彩]] (`CAMOUFLAGE_2_MEDIUM`)、[[先进迷彩]] (`CAMOUFLAGE_2_LARGE`)、[[先进迷彩]] (`CAMOUFLAGE_2_EXTRA_LARGE`)
+
+!!! 太空兽群变异实装参数（`camouflage_1`）
+
+* ''前置科技''：[[基础隐形场]] (`tech_cloaking_1`)
+* ''升级去向''：[[先进迷彩]] (`camouflage_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:隐形强度 +1 ／ M:隐形强度 +1 ／ L:隐形强度 +1 ／ X:隐形强度 +1 · 电力 S:0/M:0/L:0/X:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：食物 1 + 矿物 1 + 异星天然气 4.5 · 词条：隐形强度 +1；隐身时护盾削减 100% |
+|''评级与解锁科技'' |''B'' · 基础隐形场 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 异星天然气4.5 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_cloaking_strength_add=1 |
+|''前置科技与光环'' |tech_cloaking_1 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 异星天然气4.5 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_cloaking_strength_add=1 |
+|''前置科技与光环'' |tech_cloaking_1 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 异星天然气4.5 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_cloaking_strength_add=1 |
+|''前置科技与光环'' |tech_cloaking_1 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

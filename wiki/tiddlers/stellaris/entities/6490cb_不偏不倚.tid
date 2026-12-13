@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星海共同体议案
 entity-en: Balance in the Middle
 entity-ids: resolution_greatergood_balance_in_the_middle
 entity-summary: 我们必须消除一切形式的不平等，不惜一切必要的手段创造公平，绝不允许朱门酒肉臭，路有冻死骨的情况发生。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星海共同体议案 Stellaris v4.6.1 agent-inbox
 title: 不偏不倚
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们必须消除一切形式的不平等，不惜一切必要的手段创造公平，绝不允许朱门酒肉臭，路有冻死骨的情况发生。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星海共同体议案实装参数（`resolution_greatergood_balance_in_the_middle`）
+
+* ''所需扩展包''：[[纵横捭阖]]
+* ''建造成本''：250 影响力
+* ''实装修正''：工人权宪章 `+1`；五年计划 `+1`；自我升华 `+1`；不偏不倚 `+1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''所属类目 · 阶位 · 提案费'' |上上善道 · L4 · `250` 影响 |
+|''违约红线／特殊前置'' |触发违约制裁 · Federations |
+|''评级与核心修正／效果'' |''A''｜工人权宪章 +1、五年计划 +1、自我升华 +1、不偏不倚 +1 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

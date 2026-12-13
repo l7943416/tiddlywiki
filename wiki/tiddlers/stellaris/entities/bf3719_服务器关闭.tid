@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球决议
 entity-en: Server Shut Down
 entity-ids: decision_server_shut_down
 entity-summary: 这个殖民地已经失去了它的用途，启动完全关闭进程。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球决议 Stellaris v4.6.1 agent-inbox
 title: 服务器关闭
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个殖民地已经失去了它的用途，启动完全关闭进程。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球决议实装参数（`decision_server_shut_down`）
+
+* ''建造成本''：200 凝聚力
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗费与工期'' |200 凝聚力；30天 |
+|''效果与说明'' |这个殖民地已经失去了它的用途，启动完全关闭进程。 |
+|''前提与 DLC'' |无前置 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

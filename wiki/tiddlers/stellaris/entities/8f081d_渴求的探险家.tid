@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Eager Explorers
 entity-ids: civic_eager_explorers
-modified: 20261213020258000
+entity-summary: 警告：具有挑战性的国民理念出于对星空的渴望，这个文明在好几个发展阶段都加速了进程，比大多数国家更早地达到了探索星海的时代。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 渴求的探险家
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：具有挑战性的国民理念出于对星空的渴望，这个文明在好几个发展阶段都加速了进程，比大多数国家更早地达到了探索星海的时代。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_eager_explorers`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L2864-L2970`
+* ''所需扩展包''：[[首次接触]]
+* ''实装修正''：亚光速航速 `+15%`；`science_ship_survey_speed` `+0.2`；异常现象发现机会 `+5%`；宇航技术研究选项的概率 `+50%`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[强制重置]] (`origin_unplugged`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；有亚空间引擎可加、跃迁科技可卸；全兼容；禁强制重置 |
+|''核心机制与修正摘要'' |航速 `+15%`、调查 `+20%`、异常 `+5%`、虚空工程抽取 `+50%`、裂隙速度 `+5%`（开局少科技与人口换跳星引擎） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_eager_explorers`（探索部长 / 科学家 / 异常与考古 `+5%`、跳跃范围 `+3%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

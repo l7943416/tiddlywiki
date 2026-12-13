@@ -1,19 +1,52 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质 / 传统条目
 entity-category: 物种特质
 entity-en: Insider Trading
 entity-ids: leader_trait_insider_trading, tr_mercantile_insider_trading
 entity-summary: 这位领袖会采用一些不是那么合法的贸易方式来中饱私囊。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 内幕交易
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖会采用一些不是那么合法的贸易方式来中饱私囊。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_insider_trading`）
+
+* ''源码位置''：`common/traits/00_governor_traits.txt:L2994-L3033`
+* ''适用领袖职业''：指挥官、行政官、科学家
+* ''互斥条目''：投资者 (`trait_ruler_investor`)、投资者 II (`trait_ruler_investor_2`)、投资者 III (`trait_ruler_investor_3`)、商贸专精 (`leader_trait_trade_focus`)、商贸专精 II (`leader_trait_trade_focus_2`)
+* ''实装修正''：星球：岗位产出的贸易值 贸易 `-10%`；星球：岗位产出的资源 `-5%`；岗位产出的贸易值 贸易 `-5%`；岗位产出的资源 `-2.5%`
+
+!!! 传统条目实装参数（`tr_mercantile_insider_trading`）
+
+* ''源码位置''：`common/traditions/00_mercantile.txt:L134-L146`
+* ''实装修正''：市场中介费 `-0.1`
+
+!!! 领袖特质实装参数（`leader_trait_insider_trading`）
+
+* ''适用职业''：指挥官、行政官、科学家
+* ''实装修正''：星球：岗位产出的贸易值 贸易 `-10%`；星球：岗位产出的资源 `-5%`；岗位产出的贸易值 贸易 `-5%`；岗位产出的资源 `-2.5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥／行政／科学 · 负面 · T1 |
+|''评级与精确效果'' |''负''｜[行星/非格式塔]岗位贸易产值 -10%；[行星/格式塔]岗位全产出 -5%；[星域/非格式塔]岗位贸易产值 -5%；[星域/格式塔]岗位全产出 -2.5% |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

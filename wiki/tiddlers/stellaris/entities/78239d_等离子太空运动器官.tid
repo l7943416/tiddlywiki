@@ -1,15 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: BIO_SHIP_THRUSTER_3, DESTROYER_BIO_SHIP_THRUSTER_3, CRUISER_BIO_SHIP_THRUSTER_3, BATTLESHIP_BIO_SHIP_THRUSTER_3, TITAN_BIO_SHIP_THRUSTER_3, COLOSSUS_BIO_SHIP_THRUSTER_3
-modified: 20261213020258000
+entity-summary: 推进器官电力系统经过全面升级后，在亚光速航行状态下不仅能达到更高的速度，还能实现更灵活的机动操控。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 等离子太空运动器官
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 推进器官电力系统经过全面升级后，在亚光速航行状态下不仅能达到更高的速度，还能实现更灵活的机动操控。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`BIO_SHIP_THRUSTER_3` |推进器 / S 槽 |`-20` |造:31.5 食物｜维:— |基础舰船速度 `+50%`；闪避概率 `+1000%` |
+|`DESTROYER_BIO_SHIP_THRUSTER_3` |推进器 / S 槽 |`-40` |造:63 食物｜维:— |基础舰船速度 `+50%`；闪避概率 `+800%` |
+|`CRUISER_BIO_SHIP_THRUSTER_3` |推进器 / S 槽 |`-80` |造:126 食物｜维:— |基础舰船速度 `+50%`；闪避概率 `+600%` |
+|`BATTLESHIP_BIO_SHIP_THRUSTER_3` |推进器 / S 槽 |`-160` |造:252 食物｜维:— |基础舰船速度 `+50%`；闪避概率 `+400%` |
+|`TITAN_BIO_SHIP_THRUSTER_3` |推进器 / S 槽 |`-320` |造:504 食物｜维:— |基础舰船速度 `+50%`；闪避概率 `+200%` |
+|`COLOSSUS_BIO_SHIP_THRUSTER_3` |推进器 / S 槽 |`-400` |造:630 食物｜维:— |基础舰船速度 `+50%` |
+
+* ''前置科技''：[[等离子推进器]] (`tech_thrusters_3`)
+* ''升级去向''：[[脉冲太空运动器官]] (`BIO_SHIP_THRUSTER_4`)、[[脉冲太空运动器官]] (`DESTROYER_BIO_SHIP_THRUSTER_4`)、[[脉冲太空运动器官]] (`CRUISER_BIO_SHIP_THRUSTER_4`)、[[脉冲太空运动器官]] (`BATTLESHIP_BIO_SHIP_THRUSTER_4`)、[[脉冲太空运动器官]] (`TITAN_BIO_SHIP_THRUSTER_4`)、[[脉冲太空运动器官]] (`COLOSSUS_BIO_SHIP_THRUSTER_4`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/thruster/bioship |
+|''电力·基础造价'' |电-20｜粮31.5 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_base_speed_mult=0.5；ship_evasion_add=10 |
+|''前置科技与光环'' |tech_thrusters_3 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

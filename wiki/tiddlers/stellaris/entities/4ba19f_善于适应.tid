@@ -1,19 +1,73 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Adaptable
 entity-ids: leader_trait_adaptable, trait_adaptive, trait_adaptive_lithoid
 entity-summary: 这位领袖乐意接受更加优越的新方法或新思想。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 善于适应
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖乐意接受更加优越的新方法或新思想。
+> 这个物种可以很好地适应一个陌生的环境。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_adaptable`）
+
+* ''源码位置''：`common/traits/00_generic_leader_traits.txt:L134-L152`
+* ''适用领袖职业''：指挥官、科学家、行政官
+* ''互斥条目''：顽固 (`leader_trait_stubborn`)、顽固 II (`leader_trait_stubborn_2`)
+* ''实装修正''：`species_leader_exp_gain` `+0.2`
+
+!!! 物种特质实装参数（`trait_adaptive`）
+
+* ''源码位置''：`common/traits/04_species_traits.txt:L349-L370`
+* ''特质/选取点数''：`2`
+* ''适用物种原型''：生物物种
+* ''互斥条目''：水土不服 (`trait_nonadaptive`)、极易适应 (`trait_extremely_adaptive`)、强健 (`trait_robust`)、[[善于适应]] (`trait_adaptive_lithoid`)、[[有壳]] (`trait_shelled`)、透水皮肤 (`trait_permeable_skin`)、恐地症 (`trait_terraphobic`)
+* ''实装修正''：宜居性 `+0.1`
+
+!!! 物种特质实装参数（`trait_adaptive_lithoid`）
+
+* ''源码位置''：`common/traits/09_ascension_traits.txt:L3-L32`
+* ''特质/选取点数''：`2`
+* ''适用物种原型''：石质物种
+* ''互斥条目''：水土不服 (`trait_nonadaptive`)、极易适应 (`trait_extremely_adaptive`)、强健 (`trait_robust`)、[[善于适应]] (`trait_adaptive`)、[[有壳]] (`trait_shelled`)
+* ''实装修正''：宜居性 `+0.1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥／科学／行政 · 常规 · T1 |
+|''评级与精确效果'' |''S''｜[自身]物种领袖经验获取 +20% |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 类别 / 原型'' |`2` / 常规 / 生物 |
+|''互斥 / 限制'' |互斥适应类/有壳/透水/恐地 7 项 |
+|''核心效果与源码行号'' |宜居 `+10%` |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 原型'' |`2` / 石质 |
+|''互斥 / 限制'' |互斥适应类 5 项 |
+|''核心效果与源码行号'' |宜居 `+10%` |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球决议
 entity-en: Restore Ecumenopolis
 entity-ids: decision_arcology_project_relic
 entity-summary: 这颗行星曾经是一颗充满生机的都市星球。重建星球的任务十分艰巨，但我们可以恢复其往日的辉煌。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球决议 Stellaris v4.6.1 agent-inbox
 title: 重建都市星球
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这颗行星曾经是一颗充满生机的都市星球。重建星球的任务十分艰巨，但我们可以恢复其往日的辉煌。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球决议实装参数（`decision_arcology_project_relic`）
+
+* ''建造成本''：200 影响力、10000 合金
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗费与工期'' |200 影响力、10000 合金(×帝国：max(0, 1 + 修正〈理想城计划花费〉))；3600(有条件修正)天 |
+|''效果与说明'' |这颗行星曾经是一颗充满生机的都市星球。重建星球的任务十分艰巨，但我们可以恢复其往日的辉煌。 |
+|''前提与 DLC'' |常规/machine_servitor/relic |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

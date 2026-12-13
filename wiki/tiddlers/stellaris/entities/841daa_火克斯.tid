@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Hox
 entity-ids: NAME_hox
 entity-summary: 一位充满激情的官僚，对集权权威充满坚定的承诺。其因为对行政效率的无情手段而令人畏惧和钦佩。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 火克斯
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一位充满激情的官僚，对集权权威充满坚定的承诺。其因为对行政效率的无情手段而令人畏惧和钦佩。
+> //无瑕疵的官僚体制是国家隐藏的光荣。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_hox`）
+
+* ''级别与职业''：著名英杰 · 行政官 · 初始 `Lv5` · 有限寿命
+* ''归属思潮''：[[威权主义]] (`ethic_authoritarian`)
+* ''自带领袖特质''：[[产业专员]] (`subclass_official_governor`)、[[求知若渴]] (`leader_trait_eager`)、正义凌然 (`leader_trait_righteous`)、建筑学爱好者 (`leader_trait_architectural_interest`)、资源分发规划 (`leader_trait_distribution_lines`)、统一行政 (`leader_trait_unitary_admin`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 行政官 · 威权 · Lv5 |
+|''初始核心特质（含 ID）'' |产业专员 `subclass_official_governor`、求知若渴 `leader_trait_eager`、正义凌然 `leader_trait_righteous`、建筑学爱好者 `leader_trait_architectural_interest`、资源分发规划 `leader_trait_distribution_lines`、统一行政 `leader_trait_unitary_admin` |
+|''触发条件与配装评析'' |''A''｜触发：4.6《意志之力》建星海殿堂＋绝对／高强威权主义触发；专属《一元化管理》威权高效产业总督 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

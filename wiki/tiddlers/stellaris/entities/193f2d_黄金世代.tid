@@ -1,17 +1,71 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 起源 / 物种特质 / 领袖特质
 entity-category: 起源
 entity-en: Golden Generation
 entity-ids: origin_golden_generation, leader_trait_golden_generation
-entity-summary: 在享有盛誉的黄金学院接受训练，这位领袖拥有卓越的才能和决策能力。
-modified: 20261213020258000
+entity-summary: 这个文明建立了精英教育项目，以确保通过有效的领导力实现文明的延续。在黄金学院中，年轻学生由精英教师训练，他们将使用任何手段或方式充分实现每一代的潜力。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 黄金世代
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个文明建立了精英教育项目，以确保通过有效的领导力实现文明的延续。在黄金学院中，年轻学生由精英教师训练，他们将使用任何手段或方式充分实现每一代的潜力。
+> 在享有盛誉的黄金学院接受训练，这位领袖拥有卓越的才能和决策能力。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_golden_generation`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L134-L151`
+* ''所需扩展包''：[[意志之力]]
+* ''选取/互斥条件关联''：[[格式塔意识]] (`ethic_gestalt_consciousness`)
+
+!!! 物种特质实装参数（`leader_trait_golden_generation`）
+
+* ''源码位置''：`common/traits/19_forceofwill_leader_traits.txt:L36-L93`
+* ''适用领袖职业''：指挥官、科学家、行政官
+* ''实装修正''：有效领袖技能等级 `+3`；领袖维护费 `+10%`；`species_leader_exp_gain` `-0.1`；`species_leader_exp_gain` `+0.25`；领袖维护费 `+25%`；`species_leader_exp_gain` `+0.1`；golden_memories_leader_gain_tt
+
+!!! 领袖特质实装参数（`leader_trait_golden_generation`）
+
+* ''适用职业''：指挥官、科学家、行政官
+* ''稀有度 / 阶位''：`paragon` / Tier `1`
+* ''实装修正''：有效领袖技能等级 `+3`；领袖维护费 `+10%`；`species_leader_exp_gain` `-0.1`；`species_leader_exp_gain` `+0.25`；领袖维护费 `+25%`；`species_leader_exp_gain` `+0.1`；—（黄金记忆）领袖经验获得：+10%
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''`4.6.0` 旧规对照'' |`building_golden_museum` 仅限星球唯一，旧版缺失 `empire_limit` |
+|''`4.6.1` 现行正式版 / `4.6.2 前瞻预览`'' |''`4.6.1` 正式版已修复''： 实装 `empire_limit = { base = 1 }`，并修领袖《博学多识》/《天赋》加成 |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |`意志之力` / 禁游牧 |
+|''核心机制与关键前提'' |非格式塔/机械；`7200` 天毕业 3–4 名不占上限 `+3` 技能领袖，`4.6.1` 博物馆已限帝国 1 座 |
+|''源码行号与评分'' |/ `3.60` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`0` |
+|''全局唯一'' |否 |
+|''核验备注'' |无 `random_weight`，实际为 0；Wiki 同为 0 |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''`4.6.1` 正式服实装变动与新机制'' |《黄金博物馆》`building_golden_museum` 已补上 `empire_limit = { base = 1 }`；毕业领袖现可正常习得《博学多识》`leader_trait_erudite`，并正确领取《天赋》`tradition_aptitude` 与《优化神经学》`tr_purity_optimized_neurology` 赋予的通用领袖特质 |
+|''残留问题或协同影响'' |无法再跨多球刷博物馆；基因《纯净》与《天赋》传统联动完全修复 |
+|''本地脚本核验依据'' |（`empire_limit`）；`Patch_4.6.X` |
 
 !! 核心定义与主要出处
 
@@ -20,3 +74,5 @@ type: text/vnd.tiddlywiki
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

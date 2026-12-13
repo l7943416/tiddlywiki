@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Agrarian Idyll
 entity-ids: civic_agrarian_idyll
-modified: 20261213020258000
+entity-summary: 一个简单而平凡的生活环境往往好处多多。该农业社会在很大程度上设法避免大规模城市化。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 田园牧歌
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一个简单而平凡的生活环境往往好处多多。该农业社会在很大程度上设法避免大规模城市化。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_agrarian_idyll`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L1138-L1227`
+* ''实装修正''：增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[股份价值]] (`civic_corporate_relentless_industrialists`)、[[压迫性独裁]] (`civic_dystopian_society`)、[[巨型城市建筑师]] (`civic_megacity_architects`)、[[巨城实业]] (`civic_megacity_architects_corporate`)、[[冷酷实业家]] (`civic_relentless_industrialists`)、[[罐中之体]] (`civic_tankbound`)、[[纯粹和平主义]] (`ethic_absolute_pacifist`)、[[极端和平主义]] (`ethic_fanatic_pacifist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革；全兼容；需和平；禁环/居住站/遗落/死寂/火山/巨城/冷酷 |
+|''核心机制与修正摘要'' |农区提供额外住房与舒适度，禁理想城 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_agrarian_idyll`（农业长老 / 司令,官员 / 农夫产出 `+5%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

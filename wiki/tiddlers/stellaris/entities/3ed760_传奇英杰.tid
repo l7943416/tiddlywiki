@@ -1,17 +1,27 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 核心机制术语
 entity-en: Legendary Paragons
 entity-ids: paragon
-entity-summary: 拥有固定顶级特质与专属事件链的 43 位传奇与著名领袖。
-modified: 20261213020258000
+entity-summary: 效果：挖掘速度 −15%，但挖掘期间另提供社会学研究加成；脚本标识：`leader_trait_collective_wisdom`
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
 title: 传奇英杰
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[06.1 · 全 124 处考古遗址名称、分歧与奖励图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''效果'' |挖掘速度 −15%，但挖掘期间另提供社会学研究加成 |
+|''脚本标识'' |`leader_trait_collective_wisdom` |
 
 !! 核心定义与主要出处
 
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+{{||群星知识库/词条反链}}

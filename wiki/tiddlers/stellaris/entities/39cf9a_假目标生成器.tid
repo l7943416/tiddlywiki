@@ -1,16 +1,46 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: DSC_AURA_MISSILE_PENETRATION
-modified: 20261213020258000
+entity-summary: 这种导弹对抗装置会产生数百万个假脉冲，导致弹头错误识别潜在目标。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 假目标生成器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这种导弹对抗装置会产生数百万个假脉冲，导致弹头错误识别潜在目标。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`DSC_AURA_MISSILE_PENETRATION` |光环组件 / M 槽 |`0` |造:—｜维:5 能量币 |— |
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''作用对象与覆盖范围'' |敌方·全星系 |
+|''精确修正效果（源码实测）'' |爆炸武器伤害 -25% |
+|''实战推荐优先级'' |S（必带核心） |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/aura/standard |
+|''电力·基础造价'' |电0｜无 |
+|''前置科技与光环'' |无｜光环:{'type': 'hostile_aura', 'name': 'aura_missile_penetration', 'name_zh': '防御性光环', 'system_wide': True, 'modifiers': {'weapon_type_explosive_weapon_damage_mult': -0.25｝｝ |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

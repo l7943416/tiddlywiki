@@ -1,18 +1,53 @@
-created: 20261213020258000
-entity-all-categories: 物种特质 / 领袖特质
-entity-category: 物种特质
+created: 20261213024121000
+entity-all-categories: 天灾与星神兽 / 物种特质 / 领袖特质
+entity-category: 天灾与星神兽
 entity-en: Zealot
-entity-ids: leader_trait_cultural_envoy_zealot
+entity-ids: leader_trait_cultural_envoy_zealot, extradimensional_3
 entity-summary: 以火热的信念，这位领袖快节奏推进信息，实现快速而持久的共识。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
-tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
+tags: 群星词条 词条/天灾与星神兽 Stellaris v4.6.1 agent-inbox
 title: 狂热者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 以火热的信念，这位领袖快节奏推进信息，实现快速而持久的共识。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_cultural_envoy_zealot`）
+
+* ''源码位置''：`common/traits/19_forceofwill_leader_traits.txt:L772-L793`
+* ''适用领袖职业''：行政官
+* ''实装修正''：意识形态转化获得的经验 `+25%`；亚光速航速 `+50%`；内阁：内阁议程速度 `+0.25`
+
+!!! 领袖特质实装参数（`leader_trait_cultural_envoy_zealot`）
+
+* ''适用职业''：行政官
+* ''稀有度 / 阶位''：`veteran` / Tier `1`
+* ''实装修正''：意识形态转化获得的经验 `+25%`；亚光速航速 `+50%`；内阁：内阁议程速度 `+0.25`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |行政 · 常规 · T1 |
+|''评级与精确效果'' |''A''｜[自身]文化使节经验获取 +25%；亚光速航速 +50%；[内阁]内阁议程推进速度 +25% |
+
+!!! 来源：[[04.10 · 全四大天灾、失落与觉醒帝国实战打法与反制配装]]
+
+|!属性项 |!实装内容与评级 |
+|''敌方防御构成'' |''极厚灵能护盾（零护甲）'' |
+|''敌方核心武器与威胁'' |高能虚空武器（极强对甲伤害、无视少量护甲）+ 电弧点防；射程中近 |
+|''己方最高效克制配装与防空'' |''全护盾''抗线（零护甲）；''超远程风筝''（`航母`/`炮击`电脑）；武器选''`聚能电弧发射器`''（100% 穿盾）或 ''`千兆级加农炮`/`重塑投射加速器`/`先进动能火炮`'' + 大量`旋风导弹`（防点防） |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

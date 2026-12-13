@@ -1,16 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Galactic Sovereign
 entity-ids: civic_galactic_sovereign
-modified: 20261213020258000
+entity-summary: 这一社会已经完成了对星系大部分区域的掌控，成为星海帝国的现任统治者。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 星海霸业
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这一社会已经完成了对星系大部分区域的掌控，成为星海帝国的现任统治者。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_galactic_sovereign`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L615-L630`
+* ''实装修正''：每月影响力 `+6`；外交权重 `+40%`；`envoys_add` `+1`；国民理念槽位 `+1`
+* ''可见/前置条件关联''：[[星海霸业]] (`civic_galactic_sovereign`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''帝国修正与特殊权限'' |国策槽 `+1`、月影响力 `+6`、外交权重 `+40%`、特使 `+1`；星海帝国成员领地建驿站免好感惩罚 |
+|''专属内阁或节点加成'' |《帝国守望者》`councilor_galactic_sovereign`（司令）：每级基础情报 `+2.5`、渗透速度 `+2%` |
+|''获取前提与 Wiki 差异核验'' |通过成立星海帝国决议且通过时''非巨企政体''（''Wiki 勘误''：Wiki 误粘贴成“通过时为巨企政体”，以脚本为准，`:615-630`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

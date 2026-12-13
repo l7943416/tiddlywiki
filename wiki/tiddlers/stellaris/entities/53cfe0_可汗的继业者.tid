@@ -1,17 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Khanate Successor
 entity-ids: origin_khan_successor
-modified: 20261213020258000
+entity-summary: 这个文明源于大可汗宏大帝国的余烬。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 可汗的继业者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个文明源于大可汗宏大帝国的余烬。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_khan_successor`）
+
+* ''源码位置''：`common/governments/civics/01_origins_non_playable.txt:L149-L166`
+* ''实装修正''：指挥官起始技能等级 `+2`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''适用对象与核心修正'' |大可汗崩裂后继国；`commander_initial_skill = 2` |
+|''源码行号'' |v4.6.1 实装生效 |
+
+!!! 来源：[[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+|!属性项 |!实装内容与评级 |
+|''生成来源'' |大可汗部落瓦解后的继业者帝国 |
+|''核心数值修正与特殊规则'' |指挥官初始等级 +2，可使用劫掠轨道轰炸姿态 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+{{||群星知识库/词条反链}}

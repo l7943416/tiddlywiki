@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Sybanus
 entity-ids: NAME_sybanus
 entity-summary: 西巴努斯生于富贵安逸之家，却转身告别上流社会的特权，成为一名静思的隐士。多年独处之后，其终携其神圣洞见重归世间。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 西巴努斯
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 西巴努斯生于富贵安逸之家，却转身告别上流社会的特权，成为一名静思的隐士。多年独处之后，其终携其神圣洞见重归世间。
+> //众生皆须觉醒。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_sybanus`）
+
+* ''级别与职业''：著名英杰 · 科学家 · 初始 `Lv5` · 有限寿命
+* ''归属思潮''：[[唯心主义]] (`ethic_spiritualist`)
+* ''自带领袖特质''：分析专员 (`subclass_scientist_governor`)、天赋异禀 (`leader_trait_gifted`)、上下同心 (`leader_trait_bureaucrat`)、建筑学爱好者 (`leader_trait_architectural_interest`)、社会专精 (`leader_trait_society_focus`)、深藏功名 (`leader_trait_reclusive`)、唤醒者 (`leader_trait_awakener`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 科学官 · 唯心 · Lv5 |
+|''初始核心特质（含 ID）'' |分析专员 `subclass_scientist_governor`、天赋异禀 `leader_trait_gifted`、上下同心 `leader_trait_bureaucrat`、建筑学爱好者 `leader_trait_architectural_interest`、社会专精 `leader_trait_society_focus`、深藏功名 `leader_trait_reclusive`、唤醒者 `leader_trait_awakener` |
+|''触发条件与配装评析'' |''A''｜触发：4.6《意志之力》建星海殿堂＋绝对／高强唯心主义触发；专属《唤醒者》灵能与社会学分析专员 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

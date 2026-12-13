@@ -1,17 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Golden Academy
 entity-ids: building_golden_academy
 entity-summary: 一所拥有富有挑战性课程体系的精英教育机构。将前途无量的年轻学子们培养成能胜任星际时代的领袖。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 黄金学院
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一所拥有富有挑战性课程体系的精英教育机构。将前途无量的年轻学子们培养成能胜任星际时代的领袖。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_golden_academy`）
+
+* ''月度维护''：5 能量币
+* ''实装修正''：`species_leader_exp_gain` `+0.1`；星球：教授岗位 `+200`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''B'' |
+|''造价 / 维护 / 限建与升级'' |造:无/特例｜维:5 能量｜集:government/origin · golden_generation |
+|''岗位与修正效果'' |+10% 领袖经验获取；+200 教授岗位 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

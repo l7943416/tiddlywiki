@@ -1,17 +1,66 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 飞升天赋
 entity-en: Galactic Wonders
 entity-ids: ap_galactic_wonders, ap_galactic_wonders_utopia, ap_galactic_wonders_megacorp, ap_galactic_wonders_utopia_and_megacorp
-modified: 20261213020258000
+entity-summary: 巨型结构是我们时代的伟大奇观。如此范围的大型工程在几代人之前是完全无法想象的。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 星河奇迹
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 巨型结构是我们时代的伟大奇观。如此范围的大型工程在几代人之前是完全无法想象的。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_galactic_wonders`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2296-L2381`
+* ''可见/前置条件关联''：[[星河奇迹]] (`ap_galactic_wonders`)
+
+!!! 飞升天赋实装参数（`ap_galactic_wonders_utopia`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2384-L2405`
+
+!!! 飞升天赋实装参数（`ap_galactic_wonders_megacorp`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2407-L2418`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''B'' |
+|''前置 / 互斥条件'' |现行版无 AP 数限制，需 `tech_mega_engineering` + 已建造或修复 1 座完整巨构 + `is_nomadic = no`（3 存根设 `always = no`） |
+|''精确修正与 `file:line`'' |解锁戴森球、物质解压器、环形世界；因成型晚于理想城而偏后期 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_galactic_wonders |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_galactic_wonders_utopia |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_galactic_wonders_megacorp |
+|''说明'' |飞升天赋 |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

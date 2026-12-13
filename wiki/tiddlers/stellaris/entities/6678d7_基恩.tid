@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Jynn
 entity-ids: NAME_egalitarian1
 entity-summary: 超然均衡教团的坚忍斗士。通过义体和生物科技进行升级，目标誓要踏碎星系所有的暴政。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 基恩
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 超然均衡教团的坚忍斗士。通过义体和生物科技进行升级，目标誓要踏碎星系所有的暴政。
+> //“在星系中的许多归宿中，暴政是最糟，却又最常见的那个。”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_egalitarian1`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[平等主义]] (`ethic_egalitarian`)
+* ''自带领袖特质''：陆军司令 (`subclass_commander_general`)、终极战士 (`leader_trait_supreme_warrior`)、深藏功名 (`leader_trait_reclusive`)、[[守护者]] (`leader_trait_guardian`)、重拳出击 (`leader_trait_heavy_hitter`)、[[义体人]] (`leader_trait_cyborg`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 平等 · Lv4 |
+|''初始核心特质（含 ID）'' |陆军司令 `subclass_commander_general`、终极战士 `leader_trait_supreme_warrior`、深藏功名 `leader_trait_reclusive`、守护者 `leader_trait_guardian`、重拳出击 `leader_trait_heavy_hitter`、义体人 `leader_trait_cyborg` |
+|''触发条件与配装评析'' |''B''｜触发：《至臻完人》平等思潮领袖池随机引荐；义体化高战力陆军将领，适合反攻与防御阵地 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Shadow Council
 entity-ids: civic_shadow_council
-modified: 20261213020258000
+entity-summary: 连自己的国民都不知道，这个社会其实是由一个幕后操控一切的影子内阁统治的。民主的外表必须维持，但是多数专制也得到保留。毕竟，万一有傻子投票给错误的候选人呢？
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 影子内阁
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 连自己的国民都不知道，这个社会其实是由一个幕后操控一切的影子内阁统治的。民主的外表必须维持，但是多数专制也得到保留。毕竟，万一有傻子投票给错误的候选人呢？
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_shadow_council`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L1229-L1278`
+* ''实装修正''：选举任期浮动（年） `+5`；帝国election花费 `-75%`；有效内阁官员技能 `+1`；破译 `+1`；渗透速度 `+10%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[民主制]] (`auth_democratic`)、[[独裁制]] (`auth_dictatorial`)、[[寡头制]] (`auth_oligarchic`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革；全兼容；限民主/寡头/独裁 |
+|''核心机制与修正摘要'' |选举费 `-75%`、内阁技能 `+1`、破译 `+1`、谍报 `+10%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_shadow_council`（影子内阁官员 / 全职类 / 统治者维护 `-4%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

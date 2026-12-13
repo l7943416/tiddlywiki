@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Chosen Executives
 entity-ids: civic_corporate_chosen
-modified: 20261213020258000
+entity-summary: 警告：禁用除灵能飞升以外的所有飞升天赋。 在历史的早期受到虚境的影响，该企业与某个强大的实体间签订了契约。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 天选主管
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除灵能飞升以外的所有飞升天赋。 在历史的早期受到虚境的影响，该企业与某个强大的实体间签订了契约。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_corporate_chosen`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L2544-L2600`
+* ''所需扩展包''：[[虚境之影]]
+* ''实装修正''：灵能光环强度增加 `+10`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[天选]] (`civic_chosen`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+* ''选取/互斥条件关联''：[[强化改造集市]] (`civic_augmentation_bazaars`)、[[纯粹唯心主义]] (`ethic_absolute_spiritualist`)、[[极端唯心主义]] (`ethic_fanatic_spiritualist`)、[[唯心主义]] (`ethic_spiritualist`)、[[义体信条]] (`origin_cybernetic_creed`)、[[终末使者]] (`origin_endbringers`)、[[演化猎手]] (`origin_evolutionary_predators`)、[[灵督]] (`origin_mindwardens`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''禁主动卸''（可转常规）；全兼容；需唯心；禁强化集市及多起源 |
+|''核心机制与修正摘要'' |灵能光环强度 `+10`、绑定超主共鸣 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_chosen_corporate`（大传道士 / 官员 / 官僚产出 `+1%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

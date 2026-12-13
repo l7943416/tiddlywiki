@@ -1,15 +1,44 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: MAULER_STAGE_1_GROWTH_2, STINGER_STAGE_1_GROWTH_2, WEAVER_STAGE_1_GROWTH_2, HARBINGER_STAGE_1_GROWTH_2
-modified: 20261213020258000
+entity-summary: 该器官将异星天然气加入其荷尔蒙和类固醇分泌过程，能够加速生物飞船的生长速度。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 加速成长体生长腺
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该器官将异星天然气加入其荷尔蒙和类固醇分泌过程，能够加速生物飞船的生长速度。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`MAULER_STAGE_1_GROWTH_2` |特殊核心/生物器官 / S 槽 |`0` |造:22.5 食物、0.5 异星天然气｜维:0.25 食物 |每月生长 `+2` |
+|`STINGER_STAGE_1_GROWTH_2` |特殊核心/生物器官 / S 槽 |`0` |造:180 食物、0.5 异星天然气｜维:2 食物 |每月生长 `+2` |
+|`WEAVER_STAGE_1_GROWTH_2` |特殊核心/生物器官 / S 槽 |`0` |造:45 食物、0.5 异星天然气｜维:0.5 食物 |每月生长 `+2` |
+|`HARBINGER_STAGE_1_GROWTH_2` |特殊核心/生物器官 / S 槽 |`0` |造:90 食物、0.5 异星天然气｜维:1 食物 |每月生长 `+2` |
+
+* ''前置科技''：[[先进颚蚁发育]] (`tech_mauler_growth_2`)、[[先进刺蜂发育]] (`tech_stinger_growth_2`)、[[先进织蛛发育]] (`tech_weaver_growth_2`)、[[改进孵后发育]] (`tech_harbinger_growth_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/special_core_or_organ/bioship |
+|''电力·基础造价'' |电0｜粮22.5 异星天然气0.5 |
+|''核心面板修正（modifier / ship_modifier）'' |bioship_growth_progress_add=2 |
+|''前置科技与光环'' |tech_mauler_growth_2 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Antiquarian Expertise
 entity-ids: civic_corporate_galactic_curators
-modified: 20261213020258000
+entity-summary: 古董和收藏品可以赚钱，这个社会比谁都清楚这一点。这些物质投机专家现在正向深空中寻求投资机会。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 文物专长
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 古董和收藏品可以赚钱，这个社会比谁都清楚这一点。这些物质投机专家现在正向深空中寻求投资机会。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_corporate_galactic_curators`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L2107-L2148`
+* ''所需扩展包''：[[博物天枢]]
+* ''实装修正''：岗位产出的凝聚力 `-10%`；标本出售花费 `+100%`；展览解锁花费 `-50%`；异常现象发现机会 `+10%`；博物天枢建造花费 `-25%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[星系策展人]] (`civic_galactic_curators`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''A''；''禁主动卸''（可转常规）；全兼容；无前置 |
+|''核心机制与修正摘要'' |岗位凝聚 `-10%`、展品售价 `+100%`、展柜解锁 `-50%`、异常 `+10%`、档案馆 `-25%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_corporate_galactic_curators`（首席策展官 / 官员,科学家 / 演艺岗效 `+1%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

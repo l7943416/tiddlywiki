@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Superstitious Beliefs
 entity-ids: civic_superstitious_beliefs
-modified: 20261213020258000
+entity-summary: 该社会宣称利用深奥的模式识别和周期性异常分析发现了能预测未来的仪式机制。在每次重大决策之前必须举行恰当的仪式来调和那些可以塑造命运的未知力量。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 迷信者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该社会宣称利用深奥的模式识别和周期性异常分析发现了能预测未来的仪式机制。在每次重大决策之前必须举行恰当的仪式来调和那些可以塑造命运的未知力量。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_superstitious_beliefs`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L3950-L3992`
+* ''所需扩展包''：[[虚境之影]]
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[占卜企业]] (`civic_corporate_superstitious_beliefs`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[占卜企业]] (`civic_corporate_superstitious_beliefs`)、[[纯粹唯心主义]] (`ethic_absolute_spiritualist`)、[[极端唯心主义]] (`ethic_fanatic_spiritualist`)、[[唯心主义]] (`ethic_spiritualist`)、[[义体信条]] (`origin_cybernetic_creed`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；''禁主动卸''（可转巨企）；全兼容；需唯心；禁义体信条 |
+|''核心机制与修正摘要'' |解锁预兆循环机制（虚境），正面与负面循环伴生 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_chief_medium`（天谕灵媒 / 全职类 / 祭司维护 `-3.13%`、议程 `+1.3%`、负面循环 `-13%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

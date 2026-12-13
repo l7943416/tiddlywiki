@@ -1,17 +1,43 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统条目
 entity-en: Transubstantiation Synthesis
 entity-ids: tr_cybernetics_transubstantiation_synthesis, tr_synthetics_transubstatiation_synthesis
-modified: 20261213020258000
+entity-summary: 获得同化公民权物种权利，允许未来新增的人口转变为合成人。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统条目 Stellaris v4.6.1 agent-inbox
 title: 合成转化
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 获得同化公民权物种权利，允许未来新增的人口转变为合成人。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_cybernetics_transubstantiation_synthesis`）
+
+* ''源码位置''：`common/traditions/01_cybernetics.txt:L270-L374`
+
+!!! 传统条目实装参数（`tr_synthetics_transubstatiation_synthesis`）
+
+* ''源码位置''：`common/traditions/01_synthetics.txt:L253-L354`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |生活标准（Living Standards） |
+|''直接人口修正（Pop Group Modifier）'' |pop_happiness=-0.25 |
+|''官方案例说明'' |该物种正在与机械融合。 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
+
+{{||群星知识库/词条反链}}

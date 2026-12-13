@@ -1,6 +1,6 @@
 caption: 01.1 · 起源全解析
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: 01_核心机制_起源政体伦理思潮.md
 stellaris-anchor: 01_origins
 stellaris-kind: chapter
@@ -194,7 +194,7 @@ type: text/markdown
 #### 3.3 《虚境之影》、《生物创世纪》 与 《地狱物种包》 核心起源
 
 - **`origin_shroud_forged`（《[虚境铸就](<#虚境铸就>)》）左右双线机制**：
-  - 仅限机械智能（禁机仆/同化斗士/灭绝/[先知网络](<#先知网络>)/游牧），`+1` 机械特质槽与点数，开局携带 `1000` [虚境铸就](<#虚境铸就>)人口与泽珞采集科技。局势 `situation_shroud_forged`（`0–3000`，起点 `1500`）进行期间封锁 `ap_synthetic_age`、`ap_mind_over_matter` 与 `ap_become_the_crisis`：
+  - 仅限机械智能（禁机仆/同化斗士/灭绝/[先知网络](<#先知网络>)/游牧），`+1` 机械特质槽与点数，开局携带 `1000` [虚境铸就](<#虚境铸就>)人口与[泽珞](<#泽珞>)采集科技。局势 `situation_shroud_forged`（`0–3000`，起点 `1500`）进行期间封锁 `ap_synthetic_age`、`ap_mind_over_matter` 与 `ap_become_the_crisis`：
   - **左线·控制路径（`0` 点，`shroud_forged.30`）**：将虚境铸就人口整合为主体物种并赋予 `+10%` 复杂子个体产出，解锁 **`tech_materiality_engine`（[物现引擎](<#物现引擎>)）**，每数年用物理学项目稳定换取 T7 灵能组件（含版本最强鱼雷**《[泽珞发射器](<#泽珞发射器>)》**），且赋予 `shroud_forged_can_become_the_crisis`（**跳过第 3 飞升槽门槛直接点出《[星海天罚](<#星海天罚>)》**），同时**开放 `ap_synthetic_age` 转纳米/模组/虚拟**（仅永久封锁 `ap_mind_over_matter`）。实战中“左线拒灵转纳米`泽珞发射器`群”或配《[星系热症](<#星系热症>)》火灾飞均属 4.6 T0 霸主。
   - **右线·解放路径（`3000` 点，`shroud_forged.70`）**：`shroud_forged.70` 开启特殊项目 `SHROUD_FORGED_GUIDE`，完成后经 `shroud_forged.80` 获得 `shroud_forged_guide_modifier`（`+10%` [生物学家](<#生物学家>)产出与 `−15%` 反常度，`modifiers_1_l_simp_chinese.yml:440-441` / `origins_l_simp_chinese.yml:183`）；后续在突破[虚境](<#虚境>)（`has_breached_shroud = yes`）后，可通过 `shroud_forged.400.d`（`3600` 天冷却）**消耗泽珞（`sr_zro = value:animator_planets_cost`）** 在含虚境裂隙或泽珞平衡器的殖民地各生成 `500` 人口（非零成本白嫖），但右线**同时永久封锁 `ap_mind_over_matter` 与 `ap_become_the_crisis`**，泛用上限显著逊于左线。
 - **`origin_shroudwalker_apprentice`（《[虚境导师](<#虚境导师>)》）**：唯心非机械专属（兼容游牧），开局即享潜能灵能特质与保底《[灵能理论](<#灵能理论>)》，跳过《[心胜于物](<#心胜于物>)》直入重做后的[灵能传统](<#灵能传统>)树与超主契约，是最快成型 T7 灵能舰队与高共鸣光环的发动机。

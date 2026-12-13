@@ -1,17 +1,64 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Shared Burdens
 entity-ids: civic_shared_burden
-modified: 20261213020258000
+entity-summary: 此社会信奉资源均匀分配的理念，无论是统治阶层还是被统治阶层都理应获得一视同仁的对待。所有人会为社会的整体而努力奋斗。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 同甘共苦
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 此社会信奉资源均匀分配的理念，无论是统治阶层还是被统治阶层都理应获得一视同仁的对待。所有人会为社会的整体而努力奋斗。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_shared_burden`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L1579-L1658`
+* ''实装修正''：稳定度 `+5`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[寻乐者]] (`civic_pleasure_seekers`)、[[技术治国]] (`civic_technocracy`)、[[纯粹平等主义]] (`ethic_absolute_egalitarian`)、[[纯粹排外主义]] (`ethic_absolute_xenophobe`)、[[极端平等主义]] (`ethic_fanatic_egalitarian`)、[[极端排外主义]] (`ethic_fanatic_xenophobe`)、[[排外主义]] (`ethic_xenophobe`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''`4.6.0` 旧规对照'' |强制要求极端/纯粹平等且非排外；巨企虽开放极端威权/平等但仍禁 `ethic_absolute_egalitarian` |
+|''`4.6.1` 现行正式版 / `4.6.2 前瞻预览`'' |`4.6.1` 维持原锁；''`[4.6.2 前瞻预览]`'' DD #442 拟新增《拓展辩证法》（4.6.2 前瞻未实装），允许任意非格式塔政体 |
+|''一手信源依据'' |、DD #442 |
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C → B（`[4.6.2 前瞻预览]` 跨政体）''；可改革；全兼容；需狂/绝平等（非排外）；禁科技/寻乐 |
+|''核心机制与修正摘要'' |`+5` 稳定、`+8` 投射/百平民、等权 `10:10:10:10` 领袖权重、同甘生活标准 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_shared_burden`（首席仲裁官 / 司令,官员 / 劳工产出 `+2%`） |
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''`4.6.0` 旧规对照'' |两者强制要求极端/纯粹平等；`civic_worker_coop` 仅限巨企，`civic_shared_burden` 禁用巨企 |
+|''`4.6.1` 现行正式版 / `4.6.2 前瞻预览`'' |`4.6.1` 维持原锁；`4.6.2 前瞻预览` 拟新增《拓展辩证法》（4.6.2 前瞻未实装）理念，允许使用任意非格式塔政体 |
+|''机制核验要点'' |v4.6.1 实装生效 |
+
+!!! 来源：[[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |生活标准（Living Standards） |
+|''直接人口修正（Pop Group Modifier）'' |pop_category_rulers_consumer_goods_upkeep_add=0.4；pop_category_specialists_consumer_goods_upkeep_add=0.4；pop_category_workers_consumer_goods_upkeep_add=0.4；pop_category_civilians_consumer_goods_upkeep_add=0.4；等共9项 |
+|''阶层触发修正'' |pop_happiness=0.05；[civilian] pop_category_civilians_unity_produces_add=1 |
+|''官方案例说明'' |同甘共苦确保资源会在全体社会成员之间平等分配。 除非消费品出现供给不足，否则人口会获得+5% 幸福度。 失业人口拥有正常 幸福度。 [civilian.GetIcon][civilian.GetNamePlural]产出 |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
 * [[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
+
+{{||群星知识库/词条反链}}

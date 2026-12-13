@@ -1,17 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球决议
 entity-en: Celebrate Ideology
 entity-ids: decision_celebrate_ideology
-entity-summary: 通过调度公众对我们国家意识形态的弘扬，我们可以加强这个殖民地上的遵从度。
-modified: 20261213020258000
+entity-summary: 通过调度公众对我们国家的弘扬，我们可以加强这个殖民地上的遵从度。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球决议 Stellaris v4.6.1 agent-inbox
 title: 弘扬意识形态
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 通过调度公众对我们国家的弘扬，我们可以加强这个殖民地上的遵从度。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球决议实装参数（`decision_celebrate_ideology`）
+
+* ''所需扩展包''：[[意志之力]]
+* ''建造成本''：50 影响力
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗费与工期'' |50 影响力 |
+|''效果与说明'' |通过调度公众对我们国家意识形态的弘扬，我们可以加强这个殖民地上的遵从度。 |
+|''前提与 DLC'' |ark · DLC:意志之力 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

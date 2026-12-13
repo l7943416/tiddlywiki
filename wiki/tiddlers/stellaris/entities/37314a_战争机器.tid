@@ -1,18 +1,74 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 国民理念 / 物种特质
 entity-category: 国民理念
 entity-en: Warbots
 entity-ids: civic_individual_machine_warbots, civic_machine_warbots, trait_robot_history_warbot
-modified: 20261213020258000
+entity-summary: 这个社会孜孜不倦地优化军队、经济和教育，以提高其战略的多样性。每台机器都在增强集体的强度、提高适应性并在冲突中占得上风。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 战争机器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个社会孜孜不倦地优化军队、经济和教育，以提高其战略的多样性。每台机器都在增强集体的强度、提高适应性并在冲突中占得上风。
+> 该机械智能原本的程序库被设计用于战争，因此他们保留了生产强大可靠的战斗无人机的技术。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_individual_machine_warbots`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L3481-L3514`
+* ''实装修正''：陆军伤害 `+20%`；陆军维护费 `-20%`；指挥官起始技能等级 `+2`；指挥官维护费 `-25%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[恒固指令]] (`civic_machine_obsessional_directive`)
+
+!!! 国民理念实装参数（`civic_machine_warbots`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L1764-L1800`
+* ''实装修正''：军团节点经验获得 `+0.25`；陆军伤害 `+20%`；陆军维护费 `-20%`；指挥官起始技能等级 `+2`；指挥官维护费 `-25%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[机械智能]] (`auth_machine_intelligence`)
+* ''选取/互斥条件关联''：[[恒固指令]] (`civic_machine_obsessional_directive`)
+
+!!! 物种特质实装参数（`trait_robot_history_warbot`）
+
+* ''源码位置''：`common/traits/05_species_traits_robotic.txt:L995-L1019`
+* ''所需扩展包''：[[机械时代]]
+* ''特质/选取点数''：`0`
+* ''适用物种原型''：机器人、机械智能
+* ''互斥条目''：保姆机器人 (`trait_robot_history_artbot`)、艺术生成器 (`trait_robot_history_explorebot`)、研究助理 (`trait_robot_history_researchbot`)、劳力机器人 (`trait_robot_history_resourcebot`)、聊天人工智能 (`trait_robot_history_chatbot`)
+* ''实装修正''：陆军伤害 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''D''；可改革；全兼容；限个体`机械`；禁恒固指令 |
+|''核心机制与修正摘要'' |陆军伤 `+20%`、陆军维护 `-20%`、司令初始级 `+2`、司令维护 `-25%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_individual_machine_warbots`（战斗后勤家 / 司令 / 陆军维护 `-5%`） |
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''D''；可改革；全兼容；禁恒固指令 |
+|''核心机制与修正摘要'' |陆军伤 `+20%`、维护 `-20%`、司令初始 `+2`、司令维护 `-25%` |
+|''节点经验加成'' |军团 `+25%` |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 原型'' |`0` / 机械,机器人 |
+|''互斥 / 限制'' |互斥其余 5 项历史特质 |
+|''核心效果与源码行号'' |陆军伤 `+5%` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

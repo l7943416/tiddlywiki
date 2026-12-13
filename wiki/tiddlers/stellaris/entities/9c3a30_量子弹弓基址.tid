@@ -1,18 +1,53 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Quantum Catapult Site
 entity-ids: quantum_catapult, quantum_catapult_0
 entity-summary: 这个简洁的补给仓库集中了所有人力物力，用于建设量子弹弓所需的超大型聚焦透镜一期工程。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 量子弹弓基址
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个简洁的补给仓库集中了所有人力物力，用于建设量子弹弓所需的超大型聚焦透镜一期工程。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构实装参数（`quantum_catapult`）
+
+* ''巨构阶段（共 7 阶）''：[[量子弹弓基址]] (`quantum_catapult_0`) → [[量子弹弓单阵列]] (`quantum_catapult_1`) → [[量子弹弓双排扭力透镜]] (`quantum_catapult_2`) → [[量子弹弓]] (`quantum_catapult_3`) → [[被毁的量子弹弓]] (`quantum_catapult_ruined`) → [[量子弹弓]] (`quantum_catapult_restored`) → [[被毁的量子弹弓]] (`quantum_catapult_permanently_ruined`)
+
+!!! 巨型结构阶段实装参数（`quantum_catapult_0`）
+
+* ''建造工期''：`1800` 天
+* ''建造成本''：2000 合金、300 影响力
+* ''月度维护''：25 能量币
+* ''前置科技''：[[量子弹弓]] (`tech_quantum_catapult`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |7 |
+|''包含阶段 ID'' |`quantum_catapult_0` → `quantum_catapult_1` → `quantum_catapult_2` …共7项 |
+|''源码文件与前置'' |· 科技:量子弹弓 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:2000 合金、300 影响力；机械船:2000 合金；生物船:2000 合金(×0.5)；生物船:2000 食物(×1.75)；1800天｜维:25 能量 |
+|''帝国/星系修正与产出'' |这个简洁的补给仓库集中了所有人力物力，用于建设量子弹弓所需的超大型聚焦透镜一期工程。 |
+|''家族/前置/选址条件'' |家族:quantum_catapult · 起始阶段/独立 · 定居/cosmogenesis_world · 科技:量子弹弓 |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+{{||群星知识库/词条反链}}

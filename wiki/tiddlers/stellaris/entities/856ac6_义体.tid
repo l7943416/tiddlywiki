@@ -1,17 +1,52 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Cybernetics
 entity-ids: tradition_cybernetics, tradition_cybernetics_assimilator
-modified: 20261213020258000
+entity-summary: 我们的未来在于与机械的融合。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 义体
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们的未来在于与机械的融合。
+> 我们的未来在于肉体与机械的融合。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_cybernetics`）
+
+* ''源码位置''：`common/tradition_categories/01_cybernetics.txt:L1-L32`
+
+!!! 传统树实装参数（`tradition_cybernetics_assimilator`）
+
+* ''源码位置''：`common/tradition_categories/01_cybernetics_assimilator.txt:L1-L21`
+* ''可见/前置条件关联''：[[同化斗士]] (`civic_machine_assimilator`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''常规有机'' |''S（义体信条）/ C（常规）'' |
+|''蜂巢思维'' |''B'' |
+|''巨型企业'' |''S（义体信条）/ A（常规）'' |
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''机械智能 / 机仆'' |''B''（仅同化者） |
+|''游牧体制'' |''A''（毒圣游牧） |
+|''核心定位与 4.6 警示'' |常规强化中心增组装；方舟轰炸 `+10%` 增长（灭绝） |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+{{||群星知识库/词条反链}}

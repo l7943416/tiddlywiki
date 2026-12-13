@@ -1,17 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 飞升天赋
 entity-en: World Shaper
 entity-ids: ap_world_shaper
-modified: 20261213020258000
+entity-summary: 通过细致的雕琢和改造来彻底地转变一个星球的生态系统，其难度不亚于让一位艺术家用软绵绵的粘土雕刻人像。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 星球塑形师
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 通过细致的雕琢和改造来彻底地转变一个星球的生态系统，其难度不亚于让一位艺术家用软绵绵的粘土雕刻人像。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_world_shaper`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L1336-L1411`
+* ''实装修正''：环境改造花费 `-25%`；增加与的调和度 `+30`
+* ''可见/前置条件关联''：[[星球塑形师]] (`ap_world_shaper`)、[[同化斗士]] (`civic_machine_assimilator`)、[[失控机仆]] (`civic_machine_servitor`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''C'' |
+|''前置 / 互斥条件'' |`>0` AP、`tech_climate_restoration`、`is_nomadic = no`（允许常规、荒野、机仆、同化） |
+|''精确修正与 `file:line`'' |改地 `-25%`、解锁盖亚改地、`+30` 织缕调和度；被理想城/机械/蜂巢世界压制 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_world_shaper |
+|''说明'' |飞升天赋 |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

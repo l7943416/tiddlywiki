@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 区划特化
 entity-en: Consecrated Community
 entity-ids: zone_ark_sacred_path_pilgrims
 entity-summary: 社群群众将信仰融入一切责任与义务当中。合作与友谊可以让我们成就一切。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/区划特化 Stellaris v4.6.1 agent-inbox
 title: 祝圣社群
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 社群群众将信仰融入一切责任与义务当中。合作与友谊可以让我们成就一切。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 区划特化实装参数（`zone_ark_sacred_path_pilgrims`）
+
+* ''建造工期''：`360` 天
+* ''建造成本''：1000 矿物 / 1000 合金
+* ''实装修正''：星球：建筑槽位 `+3`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价与维护'' |造价:定居:1000 矿物；游牧:1000 合金(×0.5)；360天｜维护:0 |
+|''岗位与修正效果'' |+3 建筑槽位 |
+|''槽位/建筑集与前置'' |建筑集:urban/unity/ark_pilgrims+1 · 荒野/sacred_path |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,35 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统条目
 entity-en: Optimized Neurology
 entity-ids: tr_purity_optimized_neurology
-modified: 20261213020258000
+entity-summary: Wiki 与脚本核实补充数值：''`4.6.1` 修复''：追加 `has_leader_flag = leader_golden_generation` 判定，《黄金世…；机制或勘误说明：另注意简中本地化对 `tr_aptitude_adopt` 描述误写“领袖起始特质 `+1
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统条目 Stellaris v4.6.1 agent-inbox
 title: 优化神经学
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_purity_optimized_neurology`）
+
+* ''源码位置''：`common/traditions/01_purity.txt:L127-L141`
+* ''实装修正''：领袖初始特质 `+1`；领袖起始年龄 `-25%`；领袖负面特质上限 `-1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''Wiki 与脚本核实补充数值'' |''`4.6.1` 修复''：追加 `has_leader_flag = leader_golden_generation` 判定，《黄金世代》培育领袖现可正常获赠 `1` 个随机普通特质 |
+|''机制或勘误说明'' |另注意简中本地化对 `tr_aptitude_adopt` 描述误写“领袖起始特质 `+1`”，实装采纳为特质备选 `+1`、完成方为起始特质 `+1` |
+|''信源定位'' |、`traditions_l_simp_chinese.yml` |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,18 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Nebulous Past
 entity-ids: leader_trait_legendary_far_from_home
 entity-summary: 他从哪里来？谁把他冻进了冷冻仓？他又为什么从里面出来了？关于他过去的未解之谜激发了这位领袖对知识的渴求。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 朦胧过往
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 他从哪里来？谁把他冻进了冷冻仓？他又为什么从里面出来了？关于他过去的未解之谜激发了这位领袖对知识的渴求。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_legendary_far_from_home`）
+
+* ''源码位置''：`common/traits/10_paragon_traits.txt:L179-L201`
+* ''特质/选取点数''：`0`
+* ''适用领袖职业''：科学家
+* ''实装修正''：亚光速航速 `+25%`；任务中失踪耗时 `-50%`；考古发掘速度 `+25%`；领袖寿命 `+10`
+
+!!! 领袖特质实装参数（`leader_trait_legendary_far_from_home`）
+
+* ''适用职业''：科学家
+* ''稀有度 / 阶位''：`veteran` / Tier `1`
+* ''实装修正''：亚光速航速 `+25%`；任务中失踪耗时 `-50%`；考古发掘速度 `+25%`；领袖寿命 `+10`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |科学 · 常规 · T1 |
+|''评级与精确效果'' |''B''｜亚光速航速 +25%、舰队失踪返航时间 -50%、考古挖掘速度 +25%；[自身]领袖寿命 +10 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

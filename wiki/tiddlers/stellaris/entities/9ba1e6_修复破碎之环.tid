@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球决议
 entity-en: Repair the Shattered Ring
 entity-ids: decision_shattered_ring_project
 entity-summary: 这个环段已经破碎了无数年了，而现在正是修复它的好时候。我们会恢复环段的先进设施。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球决议 Stellaris v4.6.1 agent-inbox
 title: 修复破碎之环
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个环段已经破碎了无数年了，而现在正是修复它的好时候。我们会恢复环段的先进设施。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球决议实装参数（`decision_shattered_ring_project`）
+
+* ''建造成本''：7500 合金
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗费与工期'' |7500 合金；2700天 |
+|''效果与说明'' |这个环段已经破碎了无数年了，而现在正是修复它的好时候。我们会恢复环段的先进设施。 |
+|''前提与 DLC'' |shattered_ring_habitable |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

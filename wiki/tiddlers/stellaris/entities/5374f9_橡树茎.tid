@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Oakenstalk
 entity-ids: NAME_Baol_leader
 entity-summary: 目标是在星界裂隙遇见的。他是在对抗古茹努尔的战争期间的一位令人尊敬的陆军将领。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 橡树茎
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 目标是在星界裂隙遇见的。他是在对抗古茹努尔的战争期间的一位令人尊敬的陆军将领。
+> //如有必要我会提供协助。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Baol_leader`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv5` · 不朽
+* ''归属思潮''：[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''自带领袖特质''：[[大监工]] (`leader_trait_taskmaster`)、陆军司令 (`subclass_commander_general`)、自耕者 (`leader_trait_homesteader`)、铜墙铁壁 II (`leader_trait_reinforcer_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 格式塔 · Lv5·不朽 |
+|''初始核心特质（含 ID）'' |大监工 `leader_trait_taskmaster`、陆军司令 `subclass_commander_general`、自耕者 `leader_trait_homesteader`、铜墙铁壁 II `leader_trait_reinforcer_2` |
+|''触发条件与配装评析'' |''A''｜触发：《星界位面》星界裂隙《巴奥尔》线招募（不朽）；专属陆军将领兼总督特质，兼顾殖民与陆军战力 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

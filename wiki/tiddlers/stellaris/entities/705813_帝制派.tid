@@ -1,17 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 联邦类型
 entity-en: Imperial Loyalists
 entity-ids: imperial_loyalists_federation
 entity-summary: 忠于星海帝国的帝制派上下一心，决意碾碎一切反叛势力。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/联邦类型 Stellaris v4.6.1 agent-inbox
 title: 帝制派
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 忠于星海帝国的帝制派上下一心，决意碾碎一切反叛势力。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''组建前置／思潮约束'' |仅《帝国忠臣》特殊脚本联邦触发 |
+|''1 级被动核心收益'' |星海帝国时期忠臣协同机制（特殊脚本触发） |
+|''战术定位与评级'' |''特''｜仅特殊帝国阵营事件启用 |
 
 !! 核心定义与主要出处
 
 * [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+{{||群星知识库/词条反链}}

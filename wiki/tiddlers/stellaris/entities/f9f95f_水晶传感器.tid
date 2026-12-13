@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 法令
 entity-en: Crystalline Sensors
 entity-ids: crystalline_sensors
 entity-summary: 利用稀有水晶来增强我们的传感器，我们可以更加清晰地观测周围环境。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/法令 Stellaris v4.6.1 agent-inbox
 title: 水晶传感器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 利用稀有水晶来增强我们的传感器，我们可以更加清晰地观测周围环境。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 法令实装参数（`crystalline_sensors`）
+
+* ''建造成本''：0.5 稀有水晶
+* ''月度维护''：0.5 稀有水晶
+* ''法令持续模式''：持续开关型
+* ''前置科技''：`{'OR': ['tech_mine_rare_crystals', 'tech_rare_crystals']}`
+* ''实装修正''：探测范围 `+1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗时与费用／帝国规模折算'' |常驻 · 启用:稀有水晶 0.5；维护:稀有水晶 0.5/月（受规模系数加成） |
+|''精确修正效果'' |传感器探测范围 +1 |
+|''前置科技与 DLC／条件'' |科技:《稀有水晶开采》／《稀有水晶生产》 |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁议程
 entity-en: Reshape Form
 entity-ids: agenda_modularity_reshape_form
 entity-summary: 利用活体金属重塑人口，进而提高维护效率并增强机械躯体的适应能力。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁议程 Stellaris v4.6.1 agent-inbox
 title: 形态重塑
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 利用活体金属重塑人口，进而提高维护效率并增强机械躯体的适应能力。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁议程实装参数（`agenda_modularity_reshape_form`）
+
+* ''所需扩展包''：[[机械时代]]
+* ''议程进度花费''：`7000`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `7000` · DLC:The Machine Age · 飞升科技半价 |
+|''启动准备期效果'' |机器人人口维护 -5%、jobs活体金属产出 +5%、每月自动特质改造人口 +100 |
+|''完成／执行效果'' |完成 10 年：机器人人口维护 -10%、jobs活体金属产出 +10%、每月自动特质改造人口 +200 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Prosperity
 entity-ids: tradition_prosperity
-modified: 20261213020258000
+entity-summary: 经济是衡量一个国家成败的最佳指标。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 繁荣
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 经济是衡量一个国家成败的最佳指标。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_prosperity`）
+
+* ''源码位置''：`common/tradition_categories/00_prosperity.txt:L1-L45`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''科技流'' |''S''（2–3 槽） |
+|''凝聚力 / 飞升速冲'' |''A''（2–4 槽） |
+|''精铺 / 铁乌龟'' |''S''（1–3 槽） |
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''综合评级'' |''A'' |
+|''征服 / 天灾'' |''A''（2–4 槽） |
+|''核心战法定位'' |`+5%` 全产出、建造提速降费保障军工经济 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

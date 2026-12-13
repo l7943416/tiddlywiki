@@ -1,19 +1,66 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 扩展包 DLC / 物种原型 / 物种大类
 entity-category: 扩展包 DLC
 entity-en: Lithoid
 entity-ids: LITHOID, PRE_LITHOID
-entity-summary: 《群星》官方中文物种包（2.x）。
-modified: 20261213020258000
+entity-summary: 物种类别对你的帝国没有太大影响，但与其他类别相比，同是石质类的物种，双方认同感会更强。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 [[词条/扩展包 DLC]] Stellaris v4.6.1 agent-inbox
 title: 石质类
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 物种类别对你的帝国没有太大影响，但与其他类别相比，同是石质类的物种，双方认同感会更强。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种大类实装参数（`LITHOID`）
+
+* ''源码位置''：`common/species_classes/01_base_species_classes.txt:L143-L165`
+* ''所需扩展包''：[[石质类]]
+* ''选取/互斥条件关联''：[[机械智能]] (`auth_machine_intelligence`)
+
+!!! 物种大类实装参数（`PRE_LITHOID`）
+
+* ''源码位置''：`common/species_classes/00_species_classes.txt:L124-L136`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''基础点数 / 槽位上限'' |`2` 点 / `5` 槽 |
+|''`robotic` / `uses_modifiers`'' |否 / 是 |
+|''继承关系与源码位置'' |`inherit_trait_points_from = BIOLOGICAL` |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`LITHOID` / `trait_lithoid` |
+|''可玩 / 随机'' |条件 / 条件 |
+|''源码位置与 DLC 说明'' |（《石质类》） |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`PRESAPIENT` / `trait_lithoid` 或 `trait_infernal` |
+|''可玩 / 随机'' |否 / 否 |
+|''源码位置与 DLC 说明'' |（2 类未开智石质/嗜热） |
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |物种包 |
+|''版本阶段'' |2.x |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
 * [[00 · 总索引与版本变更]]
+
+{{||群星知识库/词条反链}}

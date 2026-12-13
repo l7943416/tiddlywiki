@@ -1,18 +1,57 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 扩展包 DLC / 物种大类
 entity-category: 扩展包 DLC
 entity-en: Plantoid
 entity-ids: PRE_PLANT, PLANT
-entity-summary: 《群星》官方中文物种包（1.x）。
-modified: 20261213020258000
+entity-summary: 物种类别对你的帝国没有太大影响，但与其他类别相比，同是植物类的物种，双方认同感会更强。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 [[词条/扩展包 DLC]] Stellaris v4.6.1 agent-inbox
 title: 植物类
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 物种类别对你的帝国没有太大影响，但与其他类别相比，同是植物类的物种，双方认同感会更强。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种大类实装参数（`PRE_PLANT`）
+
+* ''源码位置''：`common/species_classes/00_species_classes.txt:L110-L121`
+
+!!! 物种大类实装参数（`PLANT`）
+
+* ''源码位置''：`common/species_classes/01_base_species_classes.txt:L120-L141`
+* ''选取/互斥条件关联''：[[机械智能]] (`auth_machine_intelligence`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`PRESAPIENT` / `trait_organic` |
+|''可玩 / 随机'' |否 / 否 |
+|''源码位置与 DLC 说明'' |（9 类未开智有机） |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`BIOLOGICAL` / `trait_organic` |
+|''可玩 / 随机'' |条件 / 是 |
+|''源码位置与 DLC 说明'' |（《Plantoids Species Pack》/《上古之遗》） |
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |物种包 |
+|''版本阶段'' |1.x |
 
 !! 核心定义与主要出处
 
 * [[00 · 总索引与版本变更]]
+
+{{||群星知识库/词条反链}}

@@ -1,19 +1,66 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Grow and Mature
 entity-ids: behemoth_chrysalis_big_hatch, behemoth_chrysalis_hatch
 entity-summary: 启动一只噬天巨兽的新生。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 生长成熟
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 启动一只噬天巨兽的新生。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构阶段实装参数（`behemoth_chrysalis_big_hatch`）
+
+* ''建造工期''：`1080` 天
+* ''建造成本''：125000 食物
+
+!!! 巨型结构阶段实装参数（`behemoth_chrysalis_hatch`）
+
+* ''建造工期''：`1080` 天
+* ''建造成本''：75000 食物
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |1 |
+|''包含阶段 ID'' |`behemoth_chrysalis_big_hatch` |
+|''源码文件与前置'' |· 无前置 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:125000 食物；1080天｜维:0 |
+|''帝国/星系修正与产出'' |启动一只噬天巨兽的新生。 |
+|''家族/前置/选址条件'' |家族:behemoth_chrysalis_big_hatch · ←behemoth_chrysalis_big |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |behemoth_chrysalis_big_hatch |
+|''所属家族／阶段'' |behemoth_chrysalis_big_hatch |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:75000 食物；1080天｜维:0 |
+|''帝国/星系修正与产出'' |启动一只噬天巨兽的新生。 |
+|''家族/前置/选址条件'' |家族:behemoth_chrysalis_hatch · ←behemoth_chrysalis |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

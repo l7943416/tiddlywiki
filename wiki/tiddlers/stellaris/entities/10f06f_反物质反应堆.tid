@@ -1,17 +1,63 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件
 entity-category: 甲盾与辅件
 entity-ids: ANTIMATTER_REACTOR, CORVETTE_ANTIMATTER_REACTOR, DESTROYER_ANTIMATTER_REACTOR, CRUISER_ANTIMATTER_REACTOR, BATTLESHIP_ANTIMATTER_REACTOR, TITAN_ANTIMATTER_REACTOR
 entity-summary: 通过利用正反物质结合产生的能源，我们生成舰船能源的效率将会远超核聚变。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 反物质反应堆
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 通过利用正反物质结合产生的能源，我们生成舰船能源的效率将会远超核聚变。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`170` |造:34 合金｜维:0.22 能量币、0.02 合金 |— |
+|`DESTROYER_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`320` |造:68 合金｜维:0.44 能量币、0.04 合金 |— |
+|`CRUISER_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`620` |造:135 合金｜维:0.88 能量币、0.09 合金 |— |
+|`BATTLESHIP_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`1250` |造:270 合金｜维:1.76 能量币、0.18 合金 |— |
+|`TITAN_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`2500` |造:540 合金｜维:3.51 能量币、0.35 合金 |— |
+|`JUGGERNAUT_ANTIMATTER_REACTOR` |光环组件 / S 槽 |`8460` |造:1620 合金｜维:12.3 能量币、1.23 合金 |— |
+|`PLATFORM_ANTIMATTER_REACTOR` |反应堆 / L 槽 |`440` |造:68 合金｜维:0.44 能量币、0.04 合金 |— |
+|`STARBASE_ANTIMATTER_REACTOR` |反应堆 / L 槽 |`4250` |造:—｜维:— |— |
+
+* ''前置科技''：[[反物质能源]] (`tech_antimatter_power`)
+* ''升级去向''：[[零点反应堆]] (`CORVETTE_ZERO_POINT_REACTOR`)、[[零点反应堆]] (`DESTROYER_ZERO_POINT_REACTOR`)、[[零点反应堆]] (`CRUISER_ZERO_POINT_REACTOR`)、[[零点反应堆]] (`BATTLESHIP_ZERO_POINT_REACTOR`)、[[零点反应堆]] (`TITAN_ZERO_POINT_REACTOR`)、[[零点反应堆]] (`JUGGERNAUT_ZERO_POINT_REACTOR`)、[[零点反应堆]] (`PLATFORM_ZERO_POINT_REACTOR`)、[[零点反应堆]] (`STARBASE_ZERO_POINT_REACTOR`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/reactor/standard |
+|''电力·基础造价'' |电170｜合金34 |
+|''前置科技与光环'' |tech_antimatter_power |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/aura/standard |
+|''电力·基础造价'' |电8460｜合金1620 |
+|''前置科技与光环'' |tech_antimatter_power｜光环:{'type': 'friendly_aura', 'name': 'juggernaut_logistics', 'name_zh': '战地后勤', 'system_wide': True, 'modifiers': {'ships_logistics_mult': -0.75｝｝ |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/reactor/standard |
+|''电力·基础造价'' |电440｜合金68 |
+|''前置科技与光环'' |tech_antimatter_power |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Energy Extractors
 entity-ids: civic_entropy_drinkers_machine
-modified: 20261213020258000
+entity-summary: 警告：禁用除灵能飞升以外的所有飞升天赋。 能量分配恰当对确保高级机械的极致效率至关重要。所有的单元都是为该目标而设计，使其在必要时可以周期性超频关键节点。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 能量汲取机
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除灵能飞升以外的所有飞升天赋。 能量分配恰当对确保高级机械的极致效率至关重要。所有的单元都是为该目标而设计，使其在必要时可以周期性超频关键节点。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_entropy_drinkers_machine`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L2550-L2609`
+* ''所需扩展包''：[[虚境之影]]
+* ''实装修正''：岗位产出的资源 `-10%`；`all_technology_research_speed` `-0.1`；人口增长速度 `-10%`；机械人口组装速度 `-10%`；领袖维护费 `-50%`；领袖寿命 `+50%`；生长节点经验获得 `+0.25`
+* ''可见/前置条件关联''：[[机械智能]] (`auth_machine_intelligence`)
+* ''选取/互斥条件关联''：[[记念主义]] (`civic_machine_memorialist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''D → B（灵能长寿）''；需真研 `tech_psionic_theory` 且未开非灵能传统切入、''永不卸除''；禁记念 |
+|''核心机制与修正摘要'' |全局 `-10%` 产出/科研/组装换长寿与 `drone_energy_thrall`（无 `OR`漏洞） |
+|''节点经验加成'' |成长 `+25%` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

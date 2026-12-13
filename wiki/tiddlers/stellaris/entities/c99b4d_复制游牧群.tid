@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Replicating Horde
 entity-ids: gov_bio_hive_mind_replicating_horde
-modified: 20261213020258000
+entity-summary: 在先进的克隆科技驱动着这群的基因高度一致的无情造物，它们每一个子个体都拥有完美的效率和一致性。遵循着天生的命令进行繁殖，这个蜂巢将遮蔽繁星。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 复制游牧群
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在先进的克隆科技驱动着这群的基因高度一致的无情造物，它们每一个子个体都拥有完美的效率和一致性。遵循着天生的命令进行繁殖，这个蜂巢将遮蔽繁星。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_bio_hive_mind_replicating_horde`）
+
+* ''源码位置''：`common/governments/05_biogenesis_governments.txt:L209-L223`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:209-223`；蜂巢+克隆 → `auth_bio_hive_cloning` |
+|''核心正负修正与专属机制'' |人口增长 `+15%`、''帝国规模惩罚 `−33%`''、科研备选 `+1`、领袖维护 `+5%`、节点剔除科技减克隆劣化 |
+|''评级'' |''S'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

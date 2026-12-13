@@ -1,18 +1,30 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 核心机制术语
 entity-en: Precursors
 entity-ids: precursor
-entity-summary: 银河中随机刷新的 9 大远古文明遗迹事件链，完成后解锁专属母星系与强力遗珍。
-modified: 20261213020258000
+entity-summary: 阶位(rank)·基础权重：阶位3 / 权100；抢岗门槛(change_job_threshold)·换岗间隔：门槛2 / 间隔-月
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
 title: 先驱者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[10 · 底层演算法与全数值公式手册]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位(rank)·基础权重'' |阶位3 / 权100 |
+|''抢岗门槛(change_job_threshold)·换岗间隔'' |门槛2 / 间隔-月 |
+|''自动化月电力维护'' |不可自动化/无 |
+|''特殊标记'' |常规岗位 |
 
 !! 核心定义与主要出处
 
 * [[06.4 · 全 9 大先驱者、视界信号、L-星团与重大事件链]]
 * [[10 · 底层演算法与全数值公式手册]]
+
+{{||群星知识库/词条反链}}

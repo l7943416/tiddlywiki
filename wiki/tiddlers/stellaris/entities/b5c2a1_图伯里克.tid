@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Tuborek
 entity-ids: NAME_Tuborek
 entity-summary: 这位指挥官停滞了数个世纪，其所知的一切已经属于遥远的过去了。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 图伯里克
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位指挥官停滞了数个世纪，其所知的一切已经属于遥远的过去了。
+> //好极了。那我们就离开这个不毛之地吧。我今生已经看够它了！//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Tuborek`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv10` · 有限寿命
+* ''归属思潮''：[[排外主义]] (`ethic_xenophobe`)
+* ''自带领袖特质''：[[舰队司令]] (`subclass_commander_admiral`)、枪炮大师 (`leader_trait_master_gunner`)、火力全开 (`leader_trait_aggressive`)、片甲不留 II (`leader_trait_wrecker_2`)、威风堂堂 II (`leader_trait_commanding_presence_2`)、[[快速复原]] (`leader_trait_resilient`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 排外 · Lv10 |
+|''初始核心特质（含 ID）'' |舰队司令 `subclass_commander_admiral`、枪炮大师 `leader_trait_master_gunner`、火力全开 `leader_trait_aggressive`、片甲不留 II `leader_trait_wrecker_2`、威风堂堂 II `leader_trait_commanding_presence_2`、快速复原 `leader_trait_resilient` |
+|''触发条件与配装评析'' |''S''｜触发：特殊星系事件线招募（Lv10）；满级 Lv10 猛将，自带《枪炮大师》《火力全开》《破舰专家 II》《威风堂堂 II》 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

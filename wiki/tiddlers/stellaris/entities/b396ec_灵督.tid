@@ -1,18 +1,73 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 起源 / 物种大类
 entity-category: 起源
 entity-en: Mindwardens
 entity-ids: origin_mindwardens, MINDWARDEN_ENCLAVE, MINDWARDEN
-modified: 20261213020258000
+entity-summary: -警告：具有挑战性的起源警告：禁用灵能飞升。 这个文明的祖先受到入侵心灵的超自然力量的困扰，这促使他们投入巨量人力物力来开发反灵能技术。 他们的古老装置仍然可以使用，但尚未对来自星系更远处的灵能威胁进行测试。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 灵督
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> -警告：具有挑战性的起源警告：禁用灵能飞升。 这个文明的祖先受到入侵心灵的超自然力量的困扰，这促使他们投入巨量人力物力来开发反灵能技术。 他们的古老装置仍然可以使用，但尚未对来自星系更远处的灵能威胁进行测试。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_mindwardens`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L489-L550`
+* ''所需扩展包''：[[虚境之影]]
+* ''实装修正''：加密 `+2`；对灵能帝国的伤害 `+25%`；对灵能帝国的闪避 `+25%`
+* ''选取/互斥条件关联''：[[天选]] (`civic_chosen`)、[[天选主管]] (`civic_corporate_chosen`)、[[饮熵者]] (`civic_entropy_drinkers`)、[[吸血企业]] (`civic_entropy_drinkers_corporate`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[纵火本能]] (`civic_hive_scorched_earth`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[纯粹和平主义]] (`ethic_absolute_pacifist`)
+
+!!! 物种大类实装参数（`MINDWARDEN_ENCLAVE`）
+
+* ''源码位置''：`common/species_classes/00_species_classes.txt:L373-L384`
+
+!!! 物种大类实装参数（`MINDWARDEN`）
+
+* ''源码位置''：`common/species_classes/01_base_species_classes.txt:L326-L348`
+* ''所需扩展包''：[[虚境之影]]
+* ''选取/互斥条件关联''：[[机械智能]] (`auth_machine_intelligence`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《虚境之影》 / 禁游牧 |
+|''核心机制与关键前提'' |禁和平/格式塔/饮熵/天选/灭绝；`+2` 加密、对灵能 `+25%` 伤/闪，禁灵能且无保证星 |
+|''源码行号与评分'' |/ `3.28` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`1` |
+|''全局唯一'' |是 |
+|''核验备注'' |基础 1，AI 乘 0（仅玩家可选） |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_mindwardens |
+|''说明'' |可选起源 |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`BIOLOGICAL` / 无 |
+|''可玩 / 随机'' |否 / 否 |
+|''源码位置与 DLC 说明'' |（3 大城邦飞地） |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

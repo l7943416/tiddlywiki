@@ -1,16 +1,28 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 局势
 entity-en: Galactic Firestorm
 entity-ids: situation_galactic_hyperthermia
-modified: 20261213020258000
+entity-summary: 分类与机制：宏大野望；阶段与月进度方向：4阶 (10→200→300→350) · 单向推进
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/局势 Stellaris v4.6.1 agent-inbox
 title: 星系火风暴
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''分类与机制'' |宏大野望 |
+|''阶段与月进度方向'' |4阶 (10→200→300→350) · 单向推进 |
+|''可选方针（Approaches）与关键效果'' |《燃起火焰》；《熄灭火焰》 |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

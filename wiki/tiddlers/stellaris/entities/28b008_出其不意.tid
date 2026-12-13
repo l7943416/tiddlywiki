@@ -1,19 +1,52 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质 / 传统条目
 entity-category: 物种特质
 entity-en: Skirmisher
 entity-ids: leader_trait_skirmisher, tr_enmity_outpace
 entity-summary: 这位领袖喜欢对敌人发起突然袭击，而不是在正面战场上作战。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 出其不意
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖喜欢对敌人发起突然袭击，而不是在正面战场上作战。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_skirmisher`）
+
+* ''源码位置''：`common/traits/00_admiral_traits.txt:L150-L168`
+* ''适用领袖职业''：指挥官
+* ''实装修正''：内阁：舰船武器伤害 `+0.05`；内阁：亚光速航速 `+15%`
+
+!!! 传统条目实装参数（`tr_enmity_outpace`）
+
+* ''源码位置''：`common/traditions/00_enmity.txt:L135-L147`
+* ''实装修正''：对宿敌的伤害 `+15%`；对意识形态宿敌造成的伤害 `+15%`
+
+!!! 领袖特质实装参数（`leader_trait_skirmisher`）
+
+* ''适用职业''：指挥官
+* ''稀有度 / 阶位''：`common` / Tier `1`
+* ''实装修正''：内阁：舰船武器伤害 `+0.05`；内阁：亚光速航速 `+15%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥 · 常规 · T1 |
+|''评级与精确效果'' |''S''｜[内阁]舰船武器伤害 +5%、亚光速航速 +15% |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

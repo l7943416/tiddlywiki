@@ -1,17 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星海共同体议案
 entity-en: Ideology Act
 entity-ids: resolution_ideology_act
 entity-summary: 让我们的原则引领更广阔的共同体的时刻已经到来。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星海共同体议案 Stellaris v4.6.1 agent-inbox
 title: 意识形态法案
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 让我们的原则引领更广阔的共同体的时刻已经到来。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星海共同体议案实装参数（`resolution_ideology_act`）
+
+* ''所需扩展包''：[[意志之力]]
+* ''建造成本''：50 影响力
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''所属类目 · 阶位 · 提案费'' |星系间指令 · 专项 · `50` 影响 |
+|''违约红线／特殊前置'' |需先通过前置 · 指定目标国 · Willpower |
+|''评级与核心修正／效果'' |''B''｜让我们的原则引领更广阔的共同体的时刻已经到来。 |
 
 !! 核心定义与主要出处
 
 * [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+{{||群星知识库/词条反链}}

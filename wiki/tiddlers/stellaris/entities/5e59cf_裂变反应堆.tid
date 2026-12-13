@@ -1,17 +1,63 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件
 entity-category: 甲盾与辅件
 entity-ids: FISSION_REACTOR, CORVETTE_FISSION_REACTOR, DESTROYER_FISSION_REACTOR, CRUISER_FISSION_REACTOR, BATTLESHIP_FISSION_REACTOR, TITAN_FISSION_REACTOR
 entity-summary: 引发核裂变为舰船提供能源，但同时也会生成有害核废料。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 裂变反应堆
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 引发核裂变为舰船提供能源，但同时也会生成有害核废料。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_FISSION_REACTOR` |反应堆 / S 槽 |`75` |造:10 合金｜维:0.1 能量币、0.01 合金 |— |
+|`DESTROYER_FISSION_REACTOR` |反应堆 / S 槽 |`140` |造:20 合金｜维:0.2 能量币、0.02 合金 |— |
+|`CRUISER_FISSION_REACTOR` |反应堆 / S 槽 |`280` |造:40 合金｜维:0.4 能量币、0.04 合金 |— |
+|`BATTLESHIP_FISSION_REACTOR` |反应堆 / S 槽 |`550` |造:80 合金｜维:0.8 能量币、0.08 合金 |— |
+|`TITAN_FISSION_REACTOR` |反应堆 / S 槽 |`1100` |造:160 合金｜维:1.6 能量币、0.16 合金 |— |
+|`JUGGERNAUT_FISSION_REACTOR` |光环组件 / S 槽 |`3850` |造:480 合金｜维:5.6 能量币、0.56 合金 |— |
+|`PLATFORM_FISSION_REACTOR` |反应堆 / L 槽 |`200` |造:20 合金｜维:0.2 能量币、0.02 合金 |— |
+|`STARBASE_FISSION_REACTOR` |反应堆 / L 槽 |`1875` |造:—｜维:— |— |
+
+* ''前置科技''：[[裂变能源]] (`tech_fission_power`)
+* ''升级去向''：[[聚变反应堆]] (`CORVETTE_FUSION_REACTOR`)、[[聚变反应堆]] (`DESTROYER_FUSION_REACTOR`)、[[聚变反应堆]] (`CRUISER_FUSION_REACTOR`)、[[聚变反应堆]] (`BATTLESHIP_FUSION_REACTOR`)、[[聚变反应堆]] (`TITAN_FUSION_REACTOR`)、[[聚变反应堆]] (`JUGGERNAUT_FUSION_REACTOR`)、[[聚变反应堆]] (`PLATFORM_FUSION_REACTOR`)、[[聚变反应堆]] (`STARBASE_FUSION_REACTOR`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/reactor/standard |
+|''电力·基础造价'' |电75｜合金10 |
+|''前置科技与光环'' |tech_fission_power |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/aura/standard |
+|''电力·基础造价'' |电3850｜合金480 |
+|''前置科技与光环'' |tech_fission_power｜光环:{'type': 'friendly_aura', 'name': 'juggernaut_logistics', 'name_zh': '战地后勤', 'system_wide': True, 'modifiers': {'ships_logistics_mult': -0.75｝｝ |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/reactor/standard |
+|''电力·基础造价'' |电200｜合金20 |
+|''前置科技与光环'' |tech_fission_power |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

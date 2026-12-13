@@ -1,17 +1,53 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 岗位职业
 entity-en: Processing
 entity-ids: purge_processing, purge_processing_lithoid, purge_processing_infernal, purge_processing_robot
-modified: 20261213020258000
+entity-summary: 阶层/标签：purge；每 100 劳动力基准产出与修正：+6 食物；+1 食物；+2 食物；(evolutionary_predators)每月适应进化局势进展：+0.1
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
 title: 加工
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 岗位职业实装参数（`purge_processing`）
+
+* ''基础产出''：6 食物
+* ''实装修正''：每月适应进化局势进展：+0.1
+
+!!! 岗位职业实装参数（`purge_processing_lithoid`）
+
+* ''基础产出''：6 矿物
+* ''实装修正''：每月适应进化局势进展：+0.1
+
+!!! 岗位职业实装参数（`purge_processing_infernal`）
+
+* ''基础产出''：2 合金
+* ''实装修正''：每月适应进化局势进展：+0.1
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶层/标签'' |purge |
+|''每 100 劳动力基准产出与修正'' |+6 食物；+1 食物；+2 食物；(evolutionary_predators)每月适应进化局势进展：+0.1 |
+|''每 100 劳动力维护'' |维护:0 |
+
+!!! 来源：[[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |净化方式（Purge Types） |
+|''直接人口修正（Pop Group Modifier）'' |pop_happiness=-10 |
+|''官方案例说明'' |受影响的人口将会被加工成对应资源（食物／矿物／能量币），直到其死亡为止。 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
 * [[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
+
+{{||群星知识库/词条反链}}

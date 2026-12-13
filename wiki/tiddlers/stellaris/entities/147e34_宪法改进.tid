@@ -1,18 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁议程
 entity-en: Constitutional Improvement
 entity-ids: agenda_constitutional_improvement_1, agenda_constitutional_improvement_2, agenda_constitutional_improvement_3
 entity-summary: 随着时代变迁，我们必须寻求调整国家的基本原则。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁议程 Stellaris v4.6.1 agent-inbox
 title: 宪法改进
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 随着时代变迁，我们必须寻求调整国家的基本原则。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁议程实装参数（`agenda_constitutional_improvement_1`）
+
+* ''议程进度花费''：`7000`
+
+!!! 内阁议程实装参数（`agenda_constitutional_improvement_2`）
+
+* ''议程进度花费''：`7000`
+
+!!! 内阁议程实装参数（`agenda_constitutional_improvement_3`）
+
+* ''议程进度花费''：`7000`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁前提'' |常规 + 《高效立法》`tenet_efficient_legislature` |
+|''筹备期间持续修正（`T1 / T2 / T3`）'' |月社会学研究 ''`+5% / +10% / +20%`'' |
+|''启动瞬间效果与 Wiki 勘误说明'' |永久提升人口政治力 ''`+2 / +3 / +4`'' 并获阶梯凝聚力（''Wiki 勘误''：Wiki 误写为每阶 `+5%` 即最高 `15%` 且政治力恒为 `+2`） |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `7000` · 4.6 信条／意识形态 |
+|''启动准备期效果'' |社会学产出 +5% |
+|''完成／执行效果'' |触发信条宪法改良（降低/重置信条改革门槛并获社会学加成） |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

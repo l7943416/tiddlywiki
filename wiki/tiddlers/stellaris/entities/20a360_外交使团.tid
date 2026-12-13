@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Diplomatic Corps
 entity-ids: civic_diplomatic_corps
-modified: 20261213020258000
+entity-summary: 这个社会有着悠久的修辞和辩论的传统，他们也赞美那些只用话语就达成目的的人。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 外交使团
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个社会有着悠久的修辞和辩论的传统，他们也赞美那些只用话语就达成目的的人。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_diplomatic_corps`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L2009-L2065`
+* ''所需扩展包''：[[纵横捭阖]]
+* ''实装修正''：`envoys_add` `+2`；外交权重 `+15%`；信任度上限 `+40`；改善关系效率 `+75%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[种族洁癖]] (`civic_fanatic_purifiers`)、[[内圣之道]] (`civic_inwards_perfection`)、[[炙热星球先驱]] (`civic_scorched_earth`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；全兼容；禁洁癖/内圣/炙热 |
+|''核心机制与修正摘要'' |特使 `+2`、外交权重 `+15%`、信任上限 `+40`、改善关系 `+75%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_diplomatic_corps`（首席大使 / 官员 / 信任上限 `+5`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

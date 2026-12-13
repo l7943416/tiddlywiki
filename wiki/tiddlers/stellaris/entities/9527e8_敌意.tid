@@ -1,18 +1,48 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 传统树 / 宣战理由
 entity-category: 传统树
 entity-en: Enmity
 entity-ids: tradition_enmity, cb_humiliation
-modified: 20261213020258000
+entity-summary: 当有其他大步向前时，将会以前所未有的速度前进。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 敌意
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 当有其他大步向前时，将会以前所未有的速度前进。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_enmity`）
+
+* ''源码位置''：`common/tradition_categories/00_enmity.txt:L1-L102`
+* ''可见/前置条件关联''：[[内圣之道]] (`civic_inwards_perfection`)、[[同化斗士]] (`civic_machine_assimilator`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''科技流'' |''D'' |
+|''凝聚力 / 飞升速冲'' |''D'' |
+|''精铺 / 铁乌龟'' |''D'' |
+
+!!! 来源：[[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''外交列表显示'' |外交可见 |
+|''代理人战争影响力花费'' |影响力 100 |
+|''核心触发与适用条件'' |对宿敌宣战，或星海共同体「斥责声明」决议生效／防守方 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]
+
+{{||群星知识库/词条反链}}

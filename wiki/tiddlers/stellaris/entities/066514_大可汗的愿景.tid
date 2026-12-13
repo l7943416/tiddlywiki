@@ -1,16 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Great Khan's Vision
 entity-ids: civic_great_khans_vision
-modified: 20261213020258000
+entity-summary: 可汗的目光降临在星辰之上，整个星系便为之臣服。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 大可汗的愿景
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 可汗的目光降临在星辰之上，整个星系便为之臣服。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_great_khans_vision`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L558-L584`
+* ''实装修正''：伤害减免 `+10%`；对恒星基地和驿站伤害 `+50%`；指挥官上限 `+10`；国民理念槽位 `+1`
+* ''可见/前置条件关联''：[[大可汗的愿景]] (`civic_great_khans_vision`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''帝国修正与特殊权限'' |国策槽 `+1`、''舰船伤害减免 `+10%`''、对星基与驿站伤害 `+50%`、司令上限 `+10` |
+|''专属内阁或节点加成'' |无独立内阁席位 |
+|''获取前提与 Wiki 差异核验'' |《可汗后裔》成为大部落或觉醒掠夺者事件授予（''Wiki 勘误''：Wiki 写“`+20%` 伤害减免”，实装 为 `0.1` 即 ''`+10%`''） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

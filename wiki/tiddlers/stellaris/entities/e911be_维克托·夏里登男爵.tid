@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Baron Vyctor Jariden
 entity-ids: NAME_militarist1
 entity-summary: 一位经过战火淬炼的贵族，在压倒性的强敌面前失去了其的舰队和家族。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 维克托·夏里登男爵
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一位经过战火淬炼的贵族，在压倒性的强敌面前失去了其的舰队和家族。
+> //“你想不想看看你的敌人被一支前所未有的大军淹没的画面？过了这村没这店了。”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_militarist1`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[军国主义]] (`ethic_militarist`)
+* ''自带领袖特质''：[[战略家]] (`subclass_commander_councilor`)、军事监督者 (`leader_trait_military_overseer`)、郁郁寡欢 (`leader_trait_melancholic`)、舰队组织者 (`leader_trait_fleet_organizer`)、大炮兵主义 (`leader_trait_artillerist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 军国 · Lv4 |
+|''初始核心特质（含 ID）'' |战略家 `subclass_commander_councilor`、军事监督者 `leader_trait_military_overseer`、郁郁寡欢 `leader_trait_melancholic`、舰队组织者 `leader_trait_fleet_organizer`、大炮兵主义 `leader_trait_artillerist` |
+|''触发条件与配装评析'' |''S''｜触发：《至臻完人》军国思潮领袖池随机引荐；内阁军事监督者，直接减免全军维护并扩充指挥上限 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

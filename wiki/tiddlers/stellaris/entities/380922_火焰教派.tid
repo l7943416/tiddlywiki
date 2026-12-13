@@ -1,16 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Fire Cult
 entity-ids: civic_pyrolatry
-modified: 20261213020258000
+entity-summary: 历经数代苦难淬炼，此社会信奉团结才能生存，生存才能团结。唯有火焰熔铸的艰苦奋斗，方能凝聚起足以忍受冷漠星系的坚韧。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 火焰教派
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 历经数代苦难淬炼，此社会信奉团结才能生存，生存才能团结。唯有火焰熔铸的艰苦奋斗，方能凝聚起足以忍受冷漠星系的坚韧。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_pyrolatry`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L4386-L4420`
+* ''所需扩展包''：[[地狱物种包]]
+* ''实装修正''：每的岗位效率-10%宜居性 `+25%`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[纯粹唯心主义]] (`ethic_absolute_spiritualist`)、[[极端唯心主义]] (`ethic_fanatic_spiritualist`)、[[唯心主义]] (`ethic_spiritualist`)、[[义体信条]] (`origin_cybernetic_creed`)、[[海洋天堂]] (`origin_ocean_paradise`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''`4.6.0` 旧规对照'' |`is_nomadic = no` 写在 `potential`；拥抱 `ethic_absolute_xenophobe` 剔除副思潮后永久失效不可卸 |
+|''`4.6.1` 现行正式版 / `4.6.2 前瞻预览`'' |''`4.6.1` 正式版已将 `civic_pyrolatry` 与 4 项 `world_forgers` 的 `is_nomadic = no` 移入 `possible`''（游牧可见但锁定）；`[4.6.2 前瞻预览]` 拟自动移除不合法国策 |
+|''一手信源依据'' |v4.6.1 实装生效 |
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''A''；''不可改革''；''游牧禁用''；需唯心；禁水生与海洋天堂/义体信条 |
+|''核心机制与修正摘要'' |低宜居度每 10% 增幅官僚 `+25%`（最高 `+250%`），可放火焰洗礼障碍（''严防绝对排外锁死''） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_pyromanic_priest`（炽焰祭司 / 全职类 / 人口维护 `-2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

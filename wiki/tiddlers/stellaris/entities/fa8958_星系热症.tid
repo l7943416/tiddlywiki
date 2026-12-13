@@ -1,19 +1,67 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 天灾野望路径 / 飞升天赋
 entity-category: 天灾野望路径
 entity-en: Galactic Hyperthermia
 entity-ids: ap_galactic_hyperthermia, hyperthermia_path
-entity-summary: 4.x 地狱/热能系玩家天灾路径，围绕极端高温星系与热能催化展开。
-modified: 20261213020258000
+entity-summary: 宇宙诞生于火焰，却冷却为黑暗险恶之地。要繁荣昌盛，我们必须提高温度，即便这会导致其他生命消亡。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/天灾野望路径 Stellaris v4.6.1 agent-inbox
 title: 星系热症
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 宇宙诞生于火焰，却冷却为黑暗险恶之地。要繁荣昌盛，我们必须提高温度，即便这会导致其他生命消亡。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_galactic_hyperthermia`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L727-L835`
+* ''所需扩展包''：[[地狱物种包]]
+* ''实装修正''：难民吸引力 `-0.5`
+* ''可见/前置条件关联''：[[终末使者]] (`origin_endbringers`)、[[通天之梯]] (`origin_slavers`)
+* ''选取/互斥条件关联''：[[如镜中面]] (`civic_hive_familiar_face`)
+
+!!! 天灾野望路径实装参数（`hyperthermia_path`）
+
+* ''源码位置''：`common/crisis_paths/00_infernals_paths.txt:L3-L23`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''专属货币与核心目标（`crisis_objectives`）'' |`entropy_crystals`（结晶熵）；火山球/红巨星/火焰风暴/聚焦光束（`LENS_FLARE_BEAM`）/熵站 |
+|''关键限制与 `4.6.1` 特性'' |禁亲外/和平/荒野及 `civic_hive_familiar_face`；''全 5 阶 `required_crisis_currency = 0`''，改由造/升 `galactic_crucible_0..4` 耗 `40,500` 结晶解锁 |
+|''综合评级'' |''A'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_galactic_hyperthermia |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''1–4 阶（或 3 阶）安全压级核心红利'' |''3 阶安全止步线''：`infernals.1015` 选路线 B 设 `Hyperthermia_Lv4_denied` 并开和平 `galactic_crucible_5`（《星系熔炉研究院》，`+350` 合金/月），保留《余烬巡洋舰》 |
+|''5 阶质变、全面战争触发与胜利条件（`win = yes`）'' |5 阶打通银心 6 星系点亮星火并按对手与难度引 `1–6` 个失落宣战，建造《余烬战列舰》（带 X 槽《透镜麻痹者》`LENS_FLARE_BEAM`）与《星火炮》，烧毁非嗜热物种触发 `infernals.1055`''胜利'' |
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''专属货币脚本 ID（简中）'' |`entropy_crystals`（《结晶熵》） |
+|''1–5 阶进阶特殊项目或科技成本'' |`25,000` 物理《新能量源》（《红巨星》`origin_red_giant` 完成局势免做） + 3 阶分岔 `25,000` 工程《策划火风暴》或 `25,000` 物理《意外关联》 |
+|''1–5 阶外交好感修正'' |`0 / -50 / -100 / -200 / -350` |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

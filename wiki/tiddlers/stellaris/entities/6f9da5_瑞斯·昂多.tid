@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Reth Unddol
 entity-ids: NAME_Reth_Unddol
 entity-summary: 一位疯狂的猎人，总在寻找更大的猎物。在被困入缇扬奇族母体内后，相信加入我们的行列能带去全新的体验。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 瑞斯·昂多
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一位疯狂的猎人，总在寻找更大的猎物。在被困入缇扬奇族母体内后，相信加入我们的行列能带去全新的体验。
+> //我要找下一个战利品！搞快点！//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Reth_Unddol`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv5` · 有限寿命
+* ''归属思潮''：[[唯物主义]] (`ethic_materialist`)
+* ''自带领袖特质''：地狱雄心 (`leader_trait_admiral_hells_heart`)、[[舰队司令]] (`subclass_commander_admiral`)、物资掠夺 II (`leader_trait_corsair_2`)、残舰拆解 II (`leader_trait_shipbreaker_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 唯物 · Lv5 |
+|''初始核心特质（含 ID）'' |地狱雄心 `leader_trait_admiral_hells_heart`、舰队司令 `subclass_commander_admiral`、物资掠夺 II `leader_trait_corsair_2`、残舰拆解 II `leader_trait_shipbreaker_2` |
+|''触发条件与配装评析'' |''B''｜触发：《遥远繁星》异常／星际掠夺事件链招募；擅长缴获与破舰的海盗线舰队司令 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

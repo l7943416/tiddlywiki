@@ -1,16 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政体
 entity-en: Democratic
 entity-ids: auth_democratic
-modified: 20261213020258000
+entity-summary: 民主政府给予其公民投票权并定期发起选举，这样公民们就能选择能代表他们利益的领袖。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政体 Stellaris v4.6.1 agent-inbox
 title: 民主制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 民主政府给予其公民投票权并定期发起选举，这样公民们就能选择能代表他们利益的领袖。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政体实装参数（`auth_democratic`）
+
+* ''源码位置''：`common/governments/authorities/00_authorities.txt:L47-L311`
+* ''实装修正''：派系支持度 `+0.1`；每类别的可招募领袖 `+1`；auth_democratic_tt
+* ''选取/互斥条件关联''：[[纯粹威权主义]] (`ethic_absolute_authoritarian`)、[[威权主义]] (`ethic_authoritarian`)、[[极端威权主义]] (`ethic_fanatic_authoritarian`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)、[[君临天下]] (`origin_legendary_leader_dictatorial`)、[[君临天下]] (`origin_legendary_leader_imperial`)、使用君临天下起源无法改变权力制度。 (`origin_legendary_leader_no_gov_change`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''选举与制度规则'' |可游玩；每 `10` 年 `民主制` 选举，用 `uses_mandates = yes` |
+|''帝国修正与统治者内阁位'' |`faction_approval +10%`、`country_leader_pool_size +1`，选新领袖重置改制与政策冷却；`councilor_ruler_democratic` 每级派系产出 `+2%`、基金 `+5` |
+|''评级与行号'' |''A'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

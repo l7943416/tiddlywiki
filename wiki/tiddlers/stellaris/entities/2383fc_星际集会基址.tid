@@ -1,18 +1,53 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Interstellar Assembly Site
 entity-ids: interstellar_assembly, interstellar_assembly_0
 entity-summary: 此施工场地可用作未来建造星际集会的基址。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 星际集会基址
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 此施工场地可用作未来建造星际集会的基址。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构实装参数（`interstellar_assembly`）
+
+* ''巨构阶段（共 8 阶）''：[[星际集会基址]] (`interstellar_assembly_0`) → 星际集会：基座 (`interstellar_assembly_1`) → 星际集会：领事环 (`interstellar_assembly_2`) → 星际集会：会议广场模块 (`interstellar_assembly_3`) → [[星际集会]] (`interstellar_assembly_4`) → 被毁的星际集会 (`interstellar_assembly_permanently_ruined`) → 被毁的星际集会 (`interstellar_assembly_ruined`) → [[星际集会]] (`interstellar_assembly_restored`)
+
+!!! 巨型结构阶段实装参数（`interstellar_assembly_0`）
+
+* ''建造工期''：`1800` 天
+* ''建造成本''：2500 凝聚力
+* ''月度维护''：5 能量币
+* ''前置科技''：[[星际集会]] (`tech_interstellar_assembly`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |8 |
+|''包含阶段 ID'' |`interstellar_assembly_0` → `interstellar_assembly_1` → `interstellar_assembly_2` …共8项 |
+|''源码文件与前置'' |· 科技:星际集会 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:2500 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 |
+|''帝国/星系修正与产出'' |此施工场地可用作未来建造星际集会的基址。 |
+|''家族/前置/选址条件'' |家族:interstellar_assembly · 起始阶段/独立 · cosmogenesis_world · 科技:星际集会 |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+{{||群星知识库/词条反链}}

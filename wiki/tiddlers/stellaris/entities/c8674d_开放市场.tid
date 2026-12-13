@@ -1,17 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁议程
 entity-en: Open Markets
 entity-ids: agenda_open_markets, agenda_open_markets_criminal_heritage
 entity-summary: 我们承诺在商业协议中为所有相关方实现利益最大化。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁议程 Stellaris v4.6.1 agent-inbox
 title: 开放市场
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们承诺在商业协议中为所有相关方实现利益最大化。
+> 我们承诺为我们的客户实现利益最大化。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁议程实装参数（`agenda_open_markets`）
+
+* ''所需扩展包''：[[至臻完人]]
+* ''议程进度花费''：`7000`
+
+!!! 内阁议程实装参数（`agenda_open_markets_criminal_heritage`）
+
+* ''所需扩展包''：[[至臻完人]]
+* ''议程进度花费''：`7000`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `7000` · DLC:Galactic Paragons · 传统解锁 |
+|''启动准备期效果'' |商业协定收益 +20% |
+|''完成／执行效果'' |完成 10 年：商业协定收益 +50% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

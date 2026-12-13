@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Astro-Mining Drones
 entity-ids: civic_machine_astromining_drones
-modified: 20261213020258000
+entity-summary: 该机械智能特化于轨道操作和资源采集。它的低级子个体在地表任务上表现欠佳。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 航天采矿无人机
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该机械智能特化于轨道操作和资源采集。它的低级子个体在地表任务上表现欠佳。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_machine_astromining_drones`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L2317-L2371`
+* ''所需扩展包''：[[寰宇企业]]
+* ''可见/前置条件关联''：[[机械智能]] (`auth_machine_intelligence`)
+* ''选取/互斥条件关联''：[[资源统合]] (`origin_machine`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''A''；可改革；全兼容；禁机械星球 |
+|''核心机制与修正摘要'' |定居版：开采站产出 `+50%`、星基 `+50%`、造价 `-50%`、每 `100` 矿工 `-2` 矿 / 每 `100` 电工 `-1` 电与简单子个体 `-50%`；''游牧替换''：星系采集 `+50%`、驿站造速 `+50%`、每 `100` 电工 `-2` 电 |
+|''节点经验加成'' |成长 `+25%` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

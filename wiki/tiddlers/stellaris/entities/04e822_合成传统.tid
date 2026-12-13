@@ -1,16 +1,30 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统条目
 entity-en: Synthetic Traditions
 entity-ids: tr_synthetics_adopt
-modified: 20261213020258000
+entity-summary: 开始一项将创始物种转化为机械体物种的局势。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统条目 Stellaris v4.6.1 agent-inbox
 title: 合成传统
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 开始一项将创始物种转化为机械体物种的局势。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_synthetics_adopt`）
+
+* ''源码位置''：`common/traditions/01_synthetics.txt:L1-L129`
+* ''选取/互斥条件关联''：[[合成时代]] (`ap_synthetic_age`)、[[合成进化]] (`ap_synthetic_evolution`)、[[合成繁衍]] (`origin_synthetic_fertility`)
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,31 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Unstable Drones
 entity-ids: civic_unstable_drones
-modified: 20261213020258000
+entity-summary: 该觉醒帝国的工蜂被持续强行演化。他们几乎没有能够用来完成指派给他们工作所需的肢体。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 不稳定工蜂
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该觉醒帝国的工蜂被持续强行演化。他们几乎没有能够用来完成指派给他们工作所需的肢体。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_unstable_drones`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L164-L177`
+* ''实装修正''：岗位产出的资源 `-50%`
+* ''可见/前置条件关联''：[[蜂巢思维]] (`auth_hive_mind`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

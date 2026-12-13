@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Parliamentary System
 entity-ids: civic_parliamentary_system
-modified: 20261213020258000
+entity-summary: 该社会的议会制度鼓励言论自由和激烈的讨论。事实证明，巴结一个占据主导地位的政府派系是非常有用的。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 议会制度
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该社会的议会制度鼓励言论自由和激烈的讨论。事实证明，巴结一个占据主导地位的政府派系是非常有用的。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_parliamentary_system`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L1320-L1382`
+* ''实装修正''：派系资源产出 `+20%`；未满足派系要求而损失的支持度 `+50%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[民主制]] (`auth_democratic`)、[[分布式研发]] (`civic_corporate_crowdsourcing`)、[[众源创新]] (`civic_crowdsourcing`)、[[传媒集团]] (`civic_media_conglomerate`)、[[秘密结社]] (`civic_secret_societies`)、[[影响力企业]] (`civic_secret_societies_corporate`)、[[强制重置]] (`origin_unplugged`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''S''；可改革；全兼容；需民主制；禁 `众源创新`/`secret_societies`/`media_conglomerate`/`脱网` |
+|''核心机制与修正摘要'' |派系产出 `+20%`、未满足要求 `+50%`、提前激活派系撬动开局凝聚力爆炸 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_parliamentary_system`（议会长 / 官员 / 议程速度 `+3%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

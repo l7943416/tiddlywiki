@@ -1,18 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Admiral
 entity-ids: subclass_commander_admiral
 entity-summary: 一位坚忍的海军上将的果敢指挥能使船员们在与敌人交战时意志更为坚定。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 舰队司令
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一位坚忍的海军上将的果敢指挥能使船员们在与敌人交战时意志更为坚定。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`subclass_commander_admiral`）
+
+* ''源码位置''：`common/traits/20_leader_subclasses.txt:L8-L55`
+* ''适用领袖职业''：指挥官
+* ''实装修正''：舰船武器伤害 `+0.05`；舰船武器射速 `+5%`；战斗撤离几率 `+5%`
+
+!!! 领袖特质实装参数（`subclass_commander_admiral`）
+
+* ''适用职业''：指挥官
+* ''实装修正''：舰船武器伤害 `+0.05`；舰船武器射速 `+5%`；战斗撤离几率 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥 · 资深副职业 · T1 |
+|''评级与精确效果'' |''特''｜舰船武器伤害 +5%、舰船射速 +5%、舰船脱离战斗几率 +5% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,15 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: HARBINGER_CHITIN_1
-modified: 20261213020258000
+entity-summary: 该舰船的机库内分泌可以刺激发育阶段舰载机的几丁质生长响应，增强其耐受力。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 几丁质生长调控
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该舰船的机库内分泌可以刺激发育阶段舰载机的几丁质生长响应，增强其耐受力。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`HARBINGER_CHITIN_1` |特殊核心/生物器官 / S 槽 |`-5` |造:30 食物｜维:0.04 食物 |舰船交战范围 `+5%`；舰载机装甲值 `+5` |
+
+* ''前置科技''：[[改进孵后孵化]] (`tech_harbinger_growth_1`)
+* ''升级去向''：晶体生长调控 (`HARBINGER_CHITIN_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/special_core_or_organ/bioship |
+|''电力·基础造价'' |电-5｜粮30 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_engagement_range_mult=0.05；strike_craft_armor_add=5 |
+|''前置科技与光环'' |tech_harbinger_growth_1 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

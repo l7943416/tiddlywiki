@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Ruthless Competition
 entity-ids: civic_ruthless_competition
-modified: 20261213020258000
+entity-summary: 此寰宇企业的每一个社会阶层的成员都在彼此恶性竞争为己谋利。这里是个狗咬狗的世界。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 恶性竞争
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 此寰宇企业的每一个社会阶层的成员都在彼此恶性竞争为己谋利。这里是个狗咬狗的世界。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_ruthless_competition`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L360-L426`
+* ''实装修正''：`species_leader_exp_gain` `+0.1`；破译 `+1`；每类别的可招募领袖 `+1`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+* ''选取/互斥条件关联''：[[精英政治]] (`civic_meritocracy`)、[[劳工合作社]] (`civic_worker_coop`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革；全兼容；禁劳工合作社/精英政治 |
+|''核心机制与修正摘要'' |领袖经验 `+10%`、破译 `+1`、领袖池 `+1`、特质备选 `+1` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_ruthless_competition`（办公总长 / 科学家 / 领袖维护与招募 `-2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Factorator Shuladun
 entity-ids: NAME_xenophobe1
 entity-summary: 一位偏执而孤独的实业家。其将其大部分时间都花费在其的工厂和铸造厂寻找效率。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 工业人舒拉顿
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一位偏执而孤独的实业家。其将其大部分时间都花费在其的工厂和铸造厂寻找效率。
+> //“请不要总是阻碍我的工作，否则我们都不会对结果满意的。”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_xenophobe1`）
+
+* ''级别与职业''：著名英杰 · 行政官 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[排外主义]] (`ethic_xenophobe`)
+* ''自带领袖特质''：[[产业专员]] (`subclass_official_governor`)、激人奋进 (`leader_trait_galvanizer`)、污染者 (`leader_trait_polluter`)、冶金专精 (`leader_trait_forge_focus`)、资源分发规划 (`leader_trait_distribution_lines`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 行政官 · 排外 · Lv4 |
+|''初始核心特质（含 ID）'' |产业专员 `subclass_official_governor`、激人奋进 `leader_trait_galvanizer`、污染者 `leader_trait_polluter`、冶金专精 `leader_trait_forge_focus`、资源分发规划 `leader_trait_distribution_lines` |
+|''触发条件与配装评析'' |''A''｜触发：《至臻完人》排外思潮领袖池随机引荐；强力合金铸造球产业总督（工业人），高产出换轻微环境惩罚 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,35 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 博物标本
 entity-en: Mutative Digestive Fluids
 entity-ids: mutative_digestive_fluids
-modified: 20261213020258000
+entity-summary: 稀有度与基础维护：史诗 · 6 能量币/月；精确被动修正（基础 1× 面板）：环境改造速度 +20%
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/博物标本 Stellaris v4.6.1 agent-inbox
 title: 变异消化液
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 博物标本实装参数（`mutative_digestive_fluids`）
+
+* ''标本分类与稀有度''： · 史诗
+* ''实装修正''：`terraform_speed_mult` `+20%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''稀有度与基础维护'' |史诗 · 6 能量币/月 |
+|''精确被动修正（基础 1× 面板）'' |环境改造速度 +20% |
+|''获取途径与陈列评级'' |''A'' · 星界裂隙 |
 
 !! 核心定义与主要出处
 
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政体
 entity-en: Corporate
 entity-ids: auth_corporate
-modified: 20261213020258000
+entity-summary: 企业政府是指由庞大的商业集团完全接管了行政功能的国度。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政体 Stellaris v4.6.1 agent-inbox
 title: 企业政府
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 企业政府是指由庞大的商业集团完全接管了行政功能的国度。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政体实装参数（`auth_corporate`）
+
+* ''源码位置''：`common/governments/authorities/00_authorities.txt:L1657-L1913`
+* ''所需扩展包''：[[寰宇企业]]
+* ''实装修正''：岗位产出的贸易值 贸易 `+10%`；游牧合约贸易值 贸易奖励 `+10%`；殖民地产生的帝国规模 `+50%`；`envoys_add` `+1`
+* ''选取/互斥条件关联''：[[纯粹威权主义]] (`ethic_absolute_authoritarian`)、[[纯粹平等主义]] (`ethic_absolute_egalitarian`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)、[[君临天下]] (`origin_legendary_leader_dictatorial`)、[[君临天下]] (`origin_legendary_leader_imperial`)、使用君临天下起源无法改变权力制度。 (`origin_legendary_leader_no_gov_change`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''选举与制度规则'' |可游玩（`Megacorp`）；`20` 年选举；`4.6` ''解禁极端威权与极端平等''，仅禁格式塔及绝对威权/平等 |
+|''帝国修正与统治者内阁位'' |岗位贸易 `+10%`、游牧合同价值 `+10%`、殖民地规模 `+50%`、特使 `+1`；`councilor_ruler_corporate` 每级分部价值 `+2%`、基金 `+5` |
+|''评级与行号'' |''S'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

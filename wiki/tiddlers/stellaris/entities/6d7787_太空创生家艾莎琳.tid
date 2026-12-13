@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Astrocreator Azaryn
 entity-ids: NAME_Astrocreator_Azaryn
 entity-summary: 艾莎琳敬畏所有的生命形式，同时她也在寻找失败过去的救赎。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 太空创生家艾莎琳
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 艾莎琳敬畏所有的生命形式，同时她也在寻找失败过去的救赎。
+> //“生命是一种需要珍惜的东西。是一种罕见的意外，是一份珍贵的宝藏。让我们帮助生命的传播，让万物再次欣欣向荣。”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Astrocreator_Azaryn`）
+
+* ''级别与职业''：传说级英杰 · 科学家 · 初始 `Lv7` · 不朽
+* ''归属思潮''：[[亲外主义]] (`ethic_xenophile`)
+* ''自带领袖特质''：环境改造之核 (`leader_trait_legendary_terraformation_nucleus_3_buds`)、异种编目家 (`leader_trait_xeno_cataloger`)、敏锐导师 (`leader_trait_educator`)、[[灵光一闪]] (`leader_trait_spark_of_genius`)、[[前沿学者]] (`subclass_scientist_scholar`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |传说级 · 科学官 · 亲外 · Lv7·不朽 |
+|''初始核心特质（含 ID）'' |环境改造之核 `leader_trait_legendary_terraformation_nucleus_3_buds`、异种编目家 `leader_trait_xeno_cataloger`、敏锐导师 `leader_trait_educator`、灵光一闪 `leader_trait_spark_of_genius`、前沿学者 `subclass_scientist_scholar` |
+|''触发条件与配装评析'' |''S''｜触发：非军国／非格式塔帝国每 5 年 1% 概率触发 3 阶段科研项目（不朽）；专属科研船可耗 `10,000` 电将 3 颗行星（含荒芜星）改造为带《过度生长》盖亚星，第 3 次后献祭解锁帝国唯一《受控生态圈》 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

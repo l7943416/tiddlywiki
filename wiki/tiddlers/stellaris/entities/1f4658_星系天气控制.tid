@@ -1,17 +1,48 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 飞升天赋
 entity-en: Galactic Weather Control
 entity-ids: ap_weather_control
-modified: 20261213020258000
+entity-summary: 我们在星际气象学方面的最新进展使我们有能力根据命令呈现宇宙风暴。一旦有了合适的技术，我们甚至可以选择要制造的风暴类型。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 星系天气控制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们在星际气象学方面的最新进展使我们有能力根据命令呈现宇宙风暴。一旦有了合适的技术，我们甚至可以选择要制造的风暴类型。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_weather_control`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2831-L2879`
+* ''所需扩展包''：[[宇宙风暴]]
+* ''实装修正''：增加与的调和度 `+30`
+* ''可见/前置条件关联''：[[星系天气控制]] (`ap_weather_control`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''D'' |
+|''前置 / 互斥条件'' |`Cosmic Storms`；`>0` AP、`tech_advanced_storm_manipulation` |
+|''精确修正与 `file:line`'' |解锁风暴发生器与人工召风暴、`+30` 月窠调和度 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_weather_control |
+|''说明'' |飞升天赋 |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

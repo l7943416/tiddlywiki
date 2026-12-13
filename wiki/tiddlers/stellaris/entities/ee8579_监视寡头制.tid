@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Oligarchic Supervision
 entity-ids: gov_synth_oligarchy_virtual
-modified: 20261213020258000
+entity-summary: 全息投影管理协议和丰沛的算力资源让高等级的官员可以用前所未有的效率监视多种全国范围的法令。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 监视寡头制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 全息投影管理协议和丰沛的算力资源让高等级的官员可以用前所未有的效率监视多种全国范围的法令。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_synth_oligarchy_virtual`）
+
+* ''源码位置''：`common/governments/04_machine_age_governments.txt:L454-L466`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:454-466`；寡头+虚拟合成 → `auth_synth_oligarchic_virtual` |
+|''核心正负修正与专属机制'' |每执法者统治者 `+10%`；统治者维护 `+15%`、''诏令花费 `−75%`、维护 `−20%`、区划规模 `−15%`、殖民地规模 `−30%`'' |
+|''评级'' |''S'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

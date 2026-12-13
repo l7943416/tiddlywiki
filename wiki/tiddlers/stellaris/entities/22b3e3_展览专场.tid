@@ -1,17 +1,35 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统条目
 entity-en: Exhibition Specialization
 entity-ids: tr_archivism_exhibition_specialization
-modified: 20261213020258000
+entity-summary: 标本产出／经济联动效果：解锁《展览重点》政策；撤展冷却 `-25%`（`540` 天）；解锁条件与叠乘规则：政策可指定单类 `+35%`（其他 `-15%`）或均衡 `+5%`；赠 `1` 件《星海往事》
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统条目 Stellaris v4.6.1 agent-inbox
 title: 展览专场
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_archivism_exhibition_specialization`）
+
+* ''源码位置''：`common/traditions/00_archivism.txt:L147-L166`
+* ''实装修正''：标本展览冷却时间 `-25%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''标本产出／经济联动效果'' |解锁《展览重点》政策；撤展冷却 `-25%`（`540` 天） |
+|''解锁条件与叠乘规则'' |政策可指定单类 `+35%`（其他 `-15%`）或均衡 `+5%`；赠 `1` 件《星海往事》 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

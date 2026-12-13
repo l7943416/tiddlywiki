@@ -1,15 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: CORVETTE_BIO_DARK_MATTER_REACTOR, DESTROYER_BIO_DARK_MATTER_REACTOR, CRUISER_BIO_DARK_MATTER_REACTOR, BATTLESHIP_BIO_DARK_MATTER_REACTOR, TITAN_BIO_DARK_MATTER_REACTOR, COLOSSUS_BIO_DARK_MATTER_REACTOR
-modified: 20261213020258000
+entity-summary: 一层神秘的物质物质涂覆在我们生物舰船的消化道上，能直接从暗物质中提取能量，这种现象看起来违背了已知的物理定律。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 暗物质代谢
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一层神秘的物质物质涂覆在我们生物舰船的消化道上，能直接从暗物质中提取能量，这种现象看起来违背了已知的物理定律。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_BIO_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`285` |造:1 暗物质、266 食物｜维:0.37 能量币、0.13 食物 |— |
+|`DESTROYER_BIO_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`550` |造:2 暗物质、532 食物｜维:0.74 能量币、0.26 食物 |— |
+|`CRUISER_BIO_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`1030` |造:4 暗物质、1064 食物｜维:1.48 能量币、0.52 食物 |— |
+|`BATTLESHIP_BIO_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`2000` |造:8 暗物质、2128 食物｜维:2.98 能量币、1.04 食物 |— |
+|`TITAN_BIO_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`4200` |造:16 暗物质、4252.5 食物｜维:5.93 能量币、2.08 食物 |— |
+|`COLOSSUS_BIO_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`10000` |造:—｜维:— |— |
+|`JUGGERNAUT_BIO_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`14300` |造:32 暗物质、12757.5 食物｜维:20.79 能量币、7.28 食物 |— |
+|`PLATFORM_BIO_DARK_MATTER_REACTOR` |反应堆 / L 槽 |`750` |造:4 暗物质、532 食物｜维:0.74 能量币、0.26 食物 |— |
+
+* ''前置科技''：[[暗物质能源]] (`tech_dark_matter_power_core`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/reactor/bioship |
+|''电力·基础造价'' |电285｜暗物质1 粮266 |
+|''前置科技与光环'' |tech_dark_matter_power_core |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/reactor/bioship |
+|''电力·基础造价'' |电750｜暗物质4 粮532 |
+|''前置科技与光环'' |tech_dark_matter_power_core |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

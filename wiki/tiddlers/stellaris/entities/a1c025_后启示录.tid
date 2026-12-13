@@ -1,17 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Post-Apocalyptic
 entity-ids: origin_post_apocalyptic
-modified: 20261213020258000
+entity-summary: 历经核子烈焰的考验，这一文明曾面临全面灭绝的威胁——又最终死里逃生。虽经毁灭却仍为一体，他们在旧世界的灰烬之上重建了文明。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 后启示录
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 历经核子烈焰的考验，这一文明曾面临全面灭绝的威胁——又最终死里逃生。虽经毁灭却仍为一体，他们在旧世界的灰烬之上重建了文明。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_post_apocalyptic`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L2517-L2561`
+* ''所需扩展包''：[[启示录]]
+* ''选取/互斥条件关联''：[[田园牧歌]] (`civic_agrarian_idyll`)、[[渔夫]] (`civic_anglers`)、[[网捕作业]] (`civic_corporate_anglers`)、[[海事机器人]] (`civic_corporate_machine_anglers`)、[[海洋机械]] (`civic_machine_anglers`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《启示录》 / 禁游牧 |
+|''核心机制与关键前提'' |非机械（禁田园牧歌/渔夫）；死寂星母星+`trait_survivor`，死寂星稀少且可塑度低 |
+|''源码行号与评分'' |/ `2.38` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |否 |
+|''核验备注'' |Wiki 表未单列权重 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_post_apocalyptic |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

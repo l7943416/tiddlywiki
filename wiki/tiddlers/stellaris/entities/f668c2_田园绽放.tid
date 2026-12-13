@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Idyllic Bloom
 entity-ids: civic_idyllic_bloom
-modified: 20261213020258000
+entity-summary: 这个社会一直花费大量时间在改善和爱护环境上，追求为居民们建造一个真正的天堂。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 田园绽放
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个社会一直花费大量时间在改善和爱护环境上，追求为居民们建造一个真正的天堂。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_idyllic_bloom`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L2337-L2384`
+* ''所需扩展包''：[[植物类]]
+* ''实装修正''：增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[股份价值]] (`civic_corporate_relentless_industrialists`)、[[行星建筑师]] (`civic_corporate_world_forgers`)、[[火山筑巢]] (`civic_hive_world_forgers`)、[[热能优化员]] (`civic_machine_world_forgers`)、[[冷酷实业家]] (`civic_relentless_industrialists`)、[[行星锻造者]] (`civic_world_forgers`)、[[演化猎手]] (`origin_evolutionary_predators`)、[[强制重置]] (`origin_unplugged`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；''不可改革''；''游牧禁用''；限`真菌类`/`植物类`；禁虚空/进掠/强制重置/冷酷/锻造 |
+|''核心机制与修正摘要'' |建造盖亚播种器将星球转盖亚并附加绽放特质（造价与周期偏重） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_idyllic_bloom`（绽放先驱 / 科学家 / 播种器造价与维护 `-5%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Nameless Apostate
 entity-ids: NAME_Apostate
 entity-summary: 扎克兰的无名追随者；她背叛了教团的信条来完成它的创始使命。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 无名叛教者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 扎克兰的无名追随者；她背叛了教团的信条来完成它的创始使命。
+> //只要塞塔娜还活着，我就决不能死。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Apostate`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv5` · 不朽
+* ''归属思潮''：[[唯心主义]] (`ethic_spiritualist`)
+* ''自带领袖特质''：[[战略家]] (`subclass_commander_councilor`)、[[合成人]] (`leader_trait_synthetic`)、海军教官 II (`leader_trait_crew_trainer_2`)、不圣 (`leader_trait_unholy`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 唯心 · Lv5·不朽 |
+|''初始核心特质（含 ID）'' |战略家 `subclass_commander_councilor`、合成人 `leader_trait_synthetic`、海军教官 II `leader_trait_crew_trainer_2`、不圣 `leader_trait_unholy` |
+|''触发条件与配装评析'' |''S''｜触发：《机械时代》塞塔娜《面纱神殿》考古挖掘招募（不朽）；虽为唯心思潮却带《合成人》与《亵渎者》，极强内阁战略家与训练官 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

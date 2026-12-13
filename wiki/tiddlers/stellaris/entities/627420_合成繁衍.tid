@@ -1,18 +1,63 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Synthetic Fertility
 entity-ids: origin_synthetic_fertility
-modified: 20261213020258000
+entity-summary: 警告：禁用除合成飞升以外的所有飞升路线。 这个物种曾有一个繁荣的社会，但是由于一种新型遗传病让其无法再生育。在灭族的命运面前，人们没有其他的选择，只能寄希望于数字化的救赎。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 合成繁衍
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除合成飞升以外的所有飞升路线。 这个物种曾有一个繁荣的社会，但是由于一种新型遗传病让其无法再生育。在灭族的命运面前，人们没有其他的选择，只能寄希望于数字化的救赎。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_synthetic_fertility`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L955-L1042`
+* ''所需扩展包''：[[机械时代]]
+* ''实装修正''：研究速度（计算技术） `+15%`
+* ''选取/互斥条件关联''：[[强化改造集市]] (`civic_augmentation_bazaars`)、[[天选]] (`civic_chosen`)、[[天选主管]] (`civic_corporate_chosen`)、[[冻结资产]] (`civic_corporate_deep_sleep`)、[[生物金属集团]] (`civic_corporate_galvanic_symbiosis`)、[[诱变奢享]] (`civic_corporate_toxic_baths`)、奢华润滑池 (`civic_corporate_toxic_baths_individual_machine`)、[[深度睡眠]] (`civic_deep_sleep`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |`The Machine Age` / 兼容游牧 |
+|''核心机制与关键前提'' |非格式塔/唯心/机械；`+15%` 计算科研，T4《人造管理层》（`tech_synthetic_workers`）跳过天赋直入合飞+身份库高产出 |
+|''源码行号与评分'' |/ `4.48` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |是 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+|!属性项 |!实装内容与评级 |
+|''核心任务／局势'' |面临物种绝育灭族危机，启动「快速人格保存」局势转移数字人格至存储库 |
+|''关键决策分歧'' |必须赶在原人口归零前抢出机器人科技并完成「合成化」重塑（''锁定仅走合成飞升''） |
+|''最终奖励与限制'' |必获核心遗珍''「统治芯片」''（每死亡 1 位统筹者提升全岗位 +5% 上限 +25%、舰伤/科研递加） |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_synthetic_fertility |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

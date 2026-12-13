@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 文物行动
 entity-en: Discover L-Gate Insight
 entity-ids: artifact_lgate_clue
 entity-summary: 我们应该能够利用这些文物来拼凑出更多关于L-星门的秘密。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/文物行动 Stellaris v4.6.1 agent-inbox
 title: 发现L-星门线索
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们应该能够利用这些文物来拼凑出更多关于L-星门的秘密。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 文物行动实装参数（`artifact_lgate_clue`）
+
+* ''建造成本''：1000 稀有文物
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''小型文物消耗'' |1000 小型文物 |
+|''冷却与触发限制'' |发现L-星门后 · 冷却 3,600 天 |
+|''核心效果（官方译名）'' |立即生成 1 条 L-星门线索（用于开启 L-星门） |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

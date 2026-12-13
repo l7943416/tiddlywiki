@@ -1,18 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 异常现象
 entity-en: Parked
 entity-ids: GEN_ABANDONED_SHIP_CAT
 entity-summary: 对目标粗略扫描有了令人震惊的结果。 似乎有东西也在扫描我们……
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/异常现象 Stellaris v4.6.1 agent-inbox
 title: 停泊
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 对目标粗略扫描有了令人震惊的结果。 似乎有东西也在扫描我们……
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+
+|!属性项 |!实装内容与评级 |
+|''等级'' |Lv`8` |
+|''唯一性与成功事件 ID'' |事件：`anomaly.3030` |
+|''官方描述'' |对目标粗略扫描有了令人震惊的结果。 似乎有东西也在扫描我们…… |
+
+!!! 来源：[[09.7 · 全 70 项行星自然修正效果全表]]
+
+|!属性项 |!实装内容与评级 |
+|''静态修正键名'' |stationary |
+|''实装数值修正（Habitability / Jobs / Districts）'' |planet_jobs_energy_produces_mult=0.75；planet_jobs_minerals_produces_mult=0.75；planet_jobs_food_produces_mult=0.75；planet_jobs_consumer_goods_produces_mult=0.75；planet_jobs_alloys_produces_mult=0.75；planet_jobs_trade_produces_mult=0.75；等共10项 |
 
 !! 核心定义与主要出处
 
 * [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
 * [[09.7 · 全 70 项行星自然修正效果全表]]
+
+{{||群星知识库/词条反链}}

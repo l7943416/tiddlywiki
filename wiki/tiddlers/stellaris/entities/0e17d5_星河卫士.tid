@@ -1,20 +1,75 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 天灾野望路径 / 飞升天赋
 entity-category: 天灾野望路径
 entity-en: Defender of the Galaxy
 entity-ids: ap_defender_of_the_galaxy_nomads, ap_defender_of_the_galaxy, defender_path
-entity-summary: 《游牧》正向守护者野望路径，v4.6.1 与《星海帝国》正式互斥。
-modified: 20261213020258000
+entity-summary: 国家间无关紧要的纷争，在星系中随处可见。但当可怕的黑暗势力降临在我们这片星海之时，谁能保护我们？
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/天灾野望路径 Stellaris v4.6.1 agent-inbox
 title: 星河卫士
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 国家间无关紧要的纷争，在星系中随处可见。但当可怕的黑暗势力降临在我们这片星海之时，谁能保护我们？
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_defender_of_the_galaxy_nomads`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L9-L94`
+* ''所需扩展包''：[[游牧]]
+* ''实装修正''：增加与的调和度 `+30`
+* ''可见/前置条件关联''：[[意志之力]] (`ap_force_of_will`)、[[终末使者]] (`origin_endbringers`)
+* ''选取/互斥条件关联''：[[内圣之道]] (`civic_inwards_perfection`)
+
+!!! 飞升天赋实装参数（`ap_defender_of_the_galaxy`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L96-L194`
+* ''实装修正''：对塞塔娜的伤害 `+50%`；对合成女王塞塔娜造成的伤害 `+50%`；对塞塔娜护航队的伤害 `+50%`；对塞塔娜哨站的伤害 `+50%`；对普雷索林生物的伤害 `+50%`；对破界者的伤害 `+50%`；对背道者的伤害 `+50%`；对狂热者的伤害 `+50%`；对肃正协议伤害 `+50%`；对纳米机器人的伤害 `+50%`；对希图化身天灾的文明伤害 `+50%`；对虚空虫伤害 `+25%`
+* ''可见/前置条件关联''：[[终末使者]] (`origin_endbringers`)
+* ''选取/互斥条件关联''：[[内圣之道]] (`civic_inwards_perfection`)
+
+!!! 天灾野望路径实装参数（`defender_path`）
+
+* ''源码位置''：`common/crisis_paths/00_defender_path.txt:L3-L23`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''4.6.1 规则（Wiki `Patch 4.6.X` 释义）'' |当银河帝国（`星海帝国`）已成立时，禁止新开启《星河卫士》野望 |
+|''v4.6.1 实装核验'' |已核验：（新增 `has_galactic_emperor = no`） |
+|''实战影响'' |称帝路线与《星河卫士》野望正式互斥 |
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''专属货币与核心目标（`crisis_objectives`）'' |`英武值`；防约/联邦/非侵略战/星海活动/斩灭危机 |
+|''关键限制与 `4.6.1` 特性'' |禁可汗/极排外/闭境/恶意；`4.6.1` 禁存在银河帝国时选择；非游牧 DLC 版退化为静态 `+50%` 危机伤 |
+|''综合评级'' |''A（游牧 DLC）/ B（旧版）'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_defender_of_the_galaxy_nomads |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_defender_of_the_galaxy |
+|''说明'' |飞升天赋 |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[00 · 总索引与版本变更]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

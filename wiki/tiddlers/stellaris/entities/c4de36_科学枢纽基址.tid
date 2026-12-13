@@ -1,18 +1,53 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Science Nexus Site
 entity-ids: think_tank, think_tank_0
 entity-summary: 这个初步的基址将会担任起未来科学枢纽的建设基础。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 科学枢纽基址
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个初步的基址将会担任起未来科学枢纽的建设基础。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构实装参数（`think_tank`）
+
+* ''巨构阶段（共 8 阶）''：[[科学枢纽基址]] (`think_tank_0`) → [[科学枢纽中心]] (`think_tank_1`) → [[科学枢纽研发辅翼]] (`think_tank_2`) → [[科学枢纽]] (`think_tank_3`) → [[葛洛亦克枢纽]] (`think_tank_4`) → [[废弃的科学枢纽]] (`think_tank_permanently_ruined`) → [[废弃的科学枢纽]] (`think_tank_ruined`) → [[科学枢纽]] (`think_tank_restored`)
+
+!!! 巨型结构阶段实装参数（`think_tank_0`）
+
+* ''建造工期''：`1800` 天
+* ''建造成本''：5000 凝聚力
+* ''月度维护''：5 能量币
+* ''前置科技''：[[科学枢纽]] (`tech_science_nexus`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |8 |
+|''包含阶段 ID'' |`think_tank_0` → `think_tank_1` → `think_tank_2` …共8项 |
+|''源码文件与前置'' |· 科技:科学枢纽 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:5000 凝聚力；机械船:5000 合金；生物船:5000 合金(×0.5)；生物船:5000 食物(×1.75)；1800天｜维:5 能量 |
+|''帝国/星系修正与产出'' |这个初步的基址将会担任起未来科学枢纽的建设基础。 |
+|''家族/前置/选址条件'' |家族:think_tank · 起始阶段/独立 · cosmogenesis_world · 科技:科学枢纽 |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+{{||群星知识库/词条反链}}

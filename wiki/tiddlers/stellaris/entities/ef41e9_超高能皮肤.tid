@@ -1,20 +1,76 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
 entity-category: 甲盾与辅件
 entity-en: Hyper Energy Skin
 entity-ids: HYPER_ENERGY_SKIN, HYPER_ENERGY_SKIN_SMALL, HYPER_ENERGY_SKIN_MEDIUM, HYPER_ENERGY_SKIN_LARGE, HYPER_ENERGY_SKIN_EXTRA_LARGE, hyper_energy_skin
 entity-summary: 这种生物能屏障得到进一步增强，是常规能量防御的巅峰。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 超高能皮肤
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这种生物能屏障得到进一步增强，是常规能量防御的巅峰。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`HYPER_ENERGY_SKIN_SMALL` |护盾 / S 槽 |`0` |造:1 食物、1 矿物、0.15 异星天然气｜维:0.15 能量币 |护盾承受值 `+166`；每日护盾再生 `+2.08` |
+|`HYPER_ENERGY_SKIN_MEDIUM` |护盾 / M 槽 |`0` |造:1 食物、1 矿物、0.3 异星天然气｜维:0.3 能量币 |护盾承受值 `+499`；每日护盾再生 `+6.24` |
+|`HYPER_ENERGY_SKIN_LARGE` |护盾 / L 槽 |`0` |造:1 食物、1 矿物、0.59 异星天然气｜维:0.6 能量币 |护盾承受值 `+1498`；每日护盾再生 `+18.72` |
+|`HYPER_ENERGY_SKIN_EXTRA_LARGE` |护盾 / X 槽 |`0` |造:1 食物、1 矿物、1.2 异星天然气｜维:1.2 能量币 |护盾承受值 `+2097`；每日护盾再生 `+26.21` |
+
+* ''前置科技''：[[超级护盾]] (`tech_shields_5`)
+
+!!! 太空兽群变异实装参数（`hyper_energy_skin`）
+
+* ''前置科技''：[[超级护盾]] (`tech_shields_5`)
+* ''升级去向''：[[暗物质能量上皮]] (`dark_matter_energy_epidermis`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:护盾166 ／ M:护盾499 ／ L:护盾1498 ／ X:护盾2097 · 电力 S:0/M:0/L:0/X:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：食物 1 + 矿物 1 + 异星天然气 1.2 · 词条：每日护盾再生 +26.21 |
+|''评级与解锁科技'' |''B'' · 超级护盾 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/shield/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 异星天然气0.1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=166；ship_shield_regen_add_static=2.08 |
+|''前置科技与光环'' |tech_shields_5 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/shield/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 异星天然气0.3 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=499；ship_shield_regen_add_static=6.24 |
+|''前置科技与光环'' |tech_shields_5 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/shield/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 异星天然气0.6 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=1498；ship_shield_regen_add_static=18.72 |
+|''前置科技与光环'' |tech_shields_5 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

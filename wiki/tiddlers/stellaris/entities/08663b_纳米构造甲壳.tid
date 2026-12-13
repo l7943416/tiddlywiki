@@ -1,20 +1,76 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
 entity-category: 甲盾与辅件
 entity-en: Nanocomposite Carapace
 entity-ids: NANOCOMPOSITE_CARAPACE, BIO_ARMOR_1, NANOCOMPOSITE_CARAPACE_SMALL, NANOCOMPOSITE_CARAPACE_MEDIUM, NANOCOMPOSITE_CARAPACE_LARGE, NANOCOMPOSITE_CARAPACE_EXTRA_LARGE
 entity-summary: 对生物的基因型进行小规模调整可以让矿物质养分在皮肤以上形成具有纳米构造的保护性甲壳。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 纳米构造甲壳
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 对生物的基因型进行小规模调整可以让矿物质养分在皮肤以上形成具有纳米构造的保护性甲壳。
+> 这种先进的生物装甲将坚韧的有机组织与纳米结构材料相结合，形成了一种能够抵御极端冲击的活体外壳。该外壳能够动态适应损伤，迅速再生，为生物飞船提供无与伦比的防护。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`NANOCOMPOSITE_CARAPACE_SMALL` |装甲 / S 槽 |`0` |造:1 食物、1 矿物｜维:0.12 能量币 |装甲值 `+64` |
+|`NANOCOMPOSITE_CARAPACE_MEDIUM` |装甲 / M 槽 |`0` |造:1 食物、1 矿物｜维:0.25 能量币 |装甲值 `+192` |
+|`NANOCOMPOSITE_CARAPACE_LARGE` |装甲 / L 槽 |`0` |造:1 食物、1 矿物｜维:0.5 能量币 |装甲值 `+576` |
+|`NANOCOMPOSITE_CARAPACE_EXTRA_LARGE` |装甲 / X 槽 |`0` |造:1 食物、1 矿物｜维:1 能量币 |装甲值 `+806` |
+
+* ''前置科技''：[[纳米复合材料]] (`tech_ship_armor_1`)
+
+!!! 太空兽群变异实装参数（`nanocomposite_carapace`）
+
+* ''前置科技''：[[纳米复合材料]] (`tech_ship_armor_1`)
+* ''升级去向''：[[瓷金几丁质甲壳]] (`ceramo_chitin_carapace`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:装甲64 ／ M:装甲192 ／ L:装甲576 ／ X:装甲806 · 电力 S:0/M:0/L:0/X:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：食物 1 + 矿物 1 · 词条：基础槽位功能 |
+|''评级与解锁科技'' |''B'' · 纳米复合材料 |
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:装甲80+船体8 ／ M:装甲240+船体24 ／ L:装甲720+船体72 · 电力 S:0/M:0/L:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：合金 33 · 词条：半甲以下触发每日装甲再生 +0.9 |
+|''评级与解锁科技'' |''B'' · 纳米复合材料 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/armor/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_armor_add=64 |
+|''前置科技与光环'' |tech_ship_armor_1 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/armor/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_armor_add=192 |
+|''前置科技与光环'' |tech_ship_armor_1 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Crusader Spirit
 entity-ids: civic_crusader_spirit
-modified: 20261213020258000
+entity-summary: 缺乏向导的灵魂是脆弱的，很容易屈从于腐败，陷入堕落深渊。而这个社会通过积极的传教为大众带来“启蒙”，为人们构筑起了一道自我防御的铠甲。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 十字军之魂
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 缺乏向导的灵魂是脆弱的，很容易屈从于腐败，陷入堕落深渊。而这个社会通过积极的传教为大众带来“启蒙”，为人们构筑起了一道自我防御的铠甲。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_crusader_spirit`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L2805-L2862`
+* ''所需扩展包''：[[至臻完人]]
+* ''实装修正''：舰船武器伤害 `+0.05`；舰船建造速度 `+5%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[自由灯塔]] (`civic_beacon_of_liberty`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[纯粹威权主义]] (`ethic_absolute_authoritarian`)、[[纯粹军国主义]] (`ethic_absolute_militarist`)、[[纯粹和平主义]] (`ethic_absolute_pacifist`)、[[纯粹唯心主义]] (`ethic_absolute_spiritualist`)、[[威权主义]] (`ethic_authoritarian`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；全兼容；需军国/威权/唯心（非和平）；禁洁癖/灯塔/炙热 |
+|''核心机制与修正摘要'' |武器伤害 `+5%`、造船速度 `+5%`、强宣解放战争转变盟友 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_crusader_spirit`（大指挥官 / 司令 / 射速 `+1%`、陆军伤 `+2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

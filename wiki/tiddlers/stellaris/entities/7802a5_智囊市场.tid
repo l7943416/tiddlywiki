@@ -1,16 +1,37 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 贸易政策
 entity-en: Marketplace of Ideas
 entity-ids: trade_policy_unity
-modified: 20261213020258000
+entity-summary: 贸易不仅仅是将货物买来卖去，还可以用于实现思想的传播。我们应该将贸易的重心放在确保政府的信息可以下达到我们做买卖的每一个殖民地。 收获的贸易值贸易额中的50%将转化为凝聚力 凝聚力。每贸易值1可以获得凝聚力0.25。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/贸易政策 Stellaris v4.6.1 agent-inbox
 title: 智囊市场
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 贸易不仅仅是将货物买来卖去，还可以用于实现思想的传播。我们应该将贸易的重心放在确保政府的信息可以下达到我们做买卖的每一个殖民地。 收获的贸易值贸易额中的50%将转化为凝聚力 凝聚力。每贸易值1可以获得凝聚力0.25。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 贸易政策实装参数（`trade_policy_unity`）
+
+* ''源码位置''：`common/policies/00_policies.txt:L3913-L3949`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[10 · 底层演算法与全数值公式手册]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁条件'' |商业传统 `tr_mercantile_adaptive_economic_policies` |
+|''每 1.00 贸易值精确换算产出'' |`0.50` 贸易 + `0.125` 凝聚力 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,18 +1,73 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Under One Rule
 entity-ids: origin_legendary_leader, origin_legendary_leader_imperial, origin_legendary_leader_dictatorial
-modified: 20261213020258000
+entity-summary: 在暴力和苦难中，这个文明在一位领袖的领导下走向了统一。通过压制较弱的派系来巩固权力，他们现在成为了科学和技术进步的坚定倡导者。在这之后，是一段不稳定的和平的时期。但和平终究是一种短暂的状态。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 君临天下
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在暴力和苦难中，这个文明在一位领袖的领导下走向了统一。通过压制较弱的派系来巩固权力，他们现在成为了科学和技术进步的坚定倡导者。在这之后，是一段不稳定的和平的时期。但和平终究是一种短暂的状态。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_legendary_leader`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L1117-L1147`
+* ''所需扩展包''：[[至臻完人]]
+* ''选取/互斥条件关联''：[[独裁制]] (`auth_dictatorial`)
+
+!!! 起源实装参数（`origin_legendary_leader_imperial`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L1177-L1203`
+* ''可见/前置条件关联''：[[统治崩坏]] (`origin_legendary_leader_death`)、[[君临天下]] (`origin_legendary_leader_dictatorial`)、[[君临天下]] (`origin_legendary_leader_imperial`)
+
+!!! 起源实装参数（`origin_legendary_leader_dictatorial`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L1205-L1231`
+* ''可见/前置条件关联''：[[统治崩坏]] (`origin_legendary_leader_death`)、[[君临天下]] (`origin_legendary_leader_dictatorial`)、[[君临天下]] (`origin_legendary_leader_imperial`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《至臻完人》 / 禁游牧 |
+|''核心机制与关键前提'' |限独裁非机械；贤主延寿至 `+60` 年且联动《至上意志》，后期需防备衰落危机 |
+|''源码行号与评分'' |/ `3.45` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |是 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+|!属性项 |!实装内容与评级 |
+|''核心任务／局势'' |围绕「光耀之人」统治者＋「统一承诺」局势动态演化，40 年可转帝制（触发异议与「统治崩坏」危机）或留独裁制 |
+|''关键决策分歧'' |''关键转折''：择君主制/独裁制或触发后期变革；纪念碑在节俭／富丽／民本 3 路择一；妥善应对异议叛乱 |
+|''最终奖励与限制'' |光耀统治者拥有专属超模特质树与延寿续命机制，中后期动态切换独裁／帝制／「统治崩坏」形态 |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `7000` |
+|''启动准备期效果'' |人口幸福度 +5%、内阁议程推进速度 +20% |
+|''完成／执行效果'' |40年计划是我们帝国制胜的关键。在光耀者的指导下我们劲往一处使，就会取得远比我们单独行动更伟大的成就。 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

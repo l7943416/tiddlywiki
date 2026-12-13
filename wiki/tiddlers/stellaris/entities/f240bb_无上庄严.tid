@@ -1,19 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质 / 传统条目
 entity-category: 物种特质
 entity-en: Gravitas
 entity-ids: leader_trait_diplo_weight, tr_politics_gravitas
 entity-summary: 这位领袖的行为方式中有一种……某种特殊的东西，能够赢得尊重。当这位代表发言时，每个人都会停下来倾听。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 无上庄严
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖的行为方式中有一种……某种特殊的东西，能够赢得尊重。当这位代表发言时，每个人都会停下来倾听。
+> -25%反对或提出议案所需的影响力影响力花费 每个指派到的行政官每一技能等级都产出额外的2.5%外交权重。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_diplo_weight`）
+
+* ''源码位置''：`common/traits/100_delegate_traits.txt:L1580-L1609`
+* ''特质/选取点数''：`1`
+* ''适用领袖职业''：行政官
+* ''实装修正''：外交权重 `+40%`
+
+!!! 传统条目实装参数（`tr_politics_gravitas`）
+
+* ''源码位置''：`common/traditions/00_politics.txt:L31-L43`
+* ''实装修正''：`resolutions_cost_mult` `-25%`；指派的领袖技能等级产生的外交权重 `+2.5%`
+
+!!! 领袖特质实装参数（`leader_trait_diplo_weight`）
+
+* ''适用职业''：行政官
+* ''稀有度 / 阶位''：`paragon` / Tier `1`
+* ''实装修正''：外交权重 `+40%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |行政 · 命定特质 · T1 |
+|''评级与精确效果'' |''A''｜[星海]总外交权重 +40% |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

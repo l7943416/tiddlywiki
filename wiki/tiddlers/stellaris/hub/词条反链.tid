@@ -1,0 +1,27 @@
+created: 20261213024121000
+modified: 20261213024121000
+stellaris-kind: template
+stellaris-version: 4.6.1
+tags: 群星模板
+title: 群星知识库/词条反链
+type: text/vnd.tiddlywiki
+
+<div class="stellaris-backlinks">
+
+---
+
+!! 全库出现与引用位置（实时反向链接 · 共 <$count filter="[all[current]backlinks[]!is[system]!tag[群星词条]]"/> 篇正文条目）
+
+<ul>
+<$list filter="[all[current]backlinks[]!is[system]!tag[群星词条]sort[title]]" emptyMessage="<li>暂无正文反向链接</li>"><li><$link/></li></$list>
+</ul>
+<$list filter="[all[current]backlinks[]tag[群星词条]limit[1]]" variable="hasEntBl">
+
+!! 关联词条反向链接（共 <$count filter="[all[current]backlinks[]tag[群星词条]]"/> 项关联词条指向本条目）
+
+<div class="stellaris-entity-drawer-body">
+<$list filter="[all[current]backlinks[]tag[群星词条]sort[title]]"><span class="stellaris-entity-pill"><$link/></span> </$list>
+</div>
+</$list>
+
+</div>

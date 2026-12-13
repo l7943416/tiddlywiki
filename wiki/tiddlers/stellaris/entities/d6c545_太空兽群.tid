@@ -1,16 +1,28 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 共同体议案类
 entity-en: Space Fauna
 entity-ids: resolution_category_space_fauna_tiyanki
-modified: 20261213020258000
+entity-summary: 实际舰容（基础 `size_multiplier`）：`5 / 10 / 20 / 40 / 80`；核心武器槽位与生存基准：`6` 个通用突变槽（`mutation_section`），`40` 容 `雄性太空巨鲸`（`space_whale_5`，`缇扬奇`族）…
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/共同体议案类 Stellaris v4.6.1 agent-inbox
 title: 太空兽群
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[04.03 · 军事征服、天灾与野望路线实战构筑指南]]
+
+|!属性项 |!实装内容与评级 |
+|''实际舰容（基础 `size_multiplier`）'' |`5 / 10 / 20 / 40 / 80` |
+|''核心武器槽位与生存基准'' |`6` 个通用突变槽（`mutation_section`），`40` 容 `雄性太空巨鲸`（`space_whale_5`，`缇扬奇`族）/ `岩居兽`与 `80` 容 `虚空三头虫`（`voidworms_titan`）带 `XL` 突变槽；基准造价缩放系数 `0.90`，停泊偏好行星轨道维护减半（`0.5`） |
+|''一手源码路径与行号'' |v4.6.1 实装生效 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

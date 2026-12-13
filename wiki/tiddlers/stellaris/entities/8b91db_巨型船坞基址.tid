@@ -1,18 +1,53 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Mega Shipyard Site
 entity-ids: mega_shipyard, mega_shipyard_0
 entity-summary: 这一建造基址站点会作为巨型船坞未来建造的基础使用。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 巨型船坞基址
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这一建造基址站点会作为巨型船坞未来建造的基础使用。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构实装参数（`mega_shipyard`）
+
+* ''巨构阶段（共 7 阶）''：[[巨型船坞基址]] (`mega_shipyard_0`) → [[巨型船坞框架]] (`mega_shipyard_1`) → [[巨型船坞核心]] (`mega_shipyard_2`) → [[巨型船坞]] (`mega_shipyard_3`) → [[被毁的巨型船坞]] (`mega_shipyard_permanently_ruined`) → [[被毁的巨型船坞]] (`mega_shipyard_ruined`) → [[巨型船坞]] (`mega_shipyard_restored`)
+
+!!! 巨型结构阶段实装参数（`mega_shipyard_0`）
+
+* ''建造工期''：`1800` 天
+* ''建造成本''：2500 凝聚力
+* ''月度维护''：5 能量币
+* ''前置科技''：[[巨型船坞]] (`tech_mega_shipyard`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |7 |
+|''包含阶段 ID'' |`mega_shipyard_0` → `mega_shipyard_1` → `mega_shipyard_2` …共7项 |
+|''源码文件与前置'' |· 科技:巨型船坞 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:2500 凝聚力；机械船:3000 合金；生物船:3000 合金(×0.5)；生物船:3000 食物(×1.75)；1800天｜维:5 能量 |
+|''帝国/星系修正与产出'' |这一建造基址站点会作为巨型船坞未来建造的基础使用。 |
+|''家族/前置/选址条件'' |家族:mega_shipyard · 起始阶段/独立 · cosmogenesis_world · 科技:巨型船坞 |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+{{||群星知识库/词条反链}}

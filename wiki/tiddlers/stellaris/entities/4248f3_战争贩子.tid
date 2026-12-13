@@ -1,19 +1,71 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 国民理念 / 物种特质 / 领袖特质
 entity-category: 国民理念
 entity-en: Warmongers
 entity-ids: civic_warmongers, leader_trait_legendary_warmonger
-entity-summary: 这位领袖具有挑衅性和对抗性，喜欢冲突，无论是社会冲突还是军事冲突。
-modified: 20261213020258000
+entity-summary: 战争是驱动这个社会的引擎。军事工业复合体必须随时准备应对潜在威胁——无论它是真实存在的或是需要被制造出来的。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 战争贩子
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 战争是驱动这个社会的引擎。军事工业复合体必须随时准备应对潜在威胁——无论它是真实存在的或是需要被制造出来的。
+> 这位领袖具有挑衅性和对抗性，喜欢冲突，无论是社会冲突还是军事冲突。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_warmongers`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L4700-L4759`
+* ''所需扩展包''：[[意志之力]]
+* ''实装修正''：增加与的调和度 `+60`；人口维护费 `+25%`；`show_if_trigger_false` `启用`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[战争董事会]] (`civic_warmongers_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[选择性亲缘]] (`civic_selective_kinship`)、[[罐中之体]] (`civic_tankbound`)、[[纯粹军国主义]] (`ethic_absolute_militarist`)、[[极端军国主义]] (`ethic_fanatic_militarist`)、[[食尸文化]] (`origin_necrophage`)
+
+!!! 物种特质实装参数（`leader_trait_legendary_warmonger`）
+
+* ''源码位置''：`common/traits/10_paragon_traits.txt:L1358-L1378`
+* ''特质/选取点数''：`-1`
+* ''适用领袖职业''：行政官、指挥官、科学家
+* ''互斥条目''：直言不讳 (`leader_trait_legendary_unfriendly`)、健忘 (`leader_trait_legendary_dreamlike`)、粗暴 (`leader_trait_legendary_harsh_ruler`)、幼稚 (`leader_trait_legendary_too_open`)、胆小 (`leader_trait_legendary_hoplofobia`)、精英主义 (`leader_trait_legendary_bad_meritocracy`)
+* ''实装修正''：内阁：人口幸福度 `-10%`
+
+!!! 领袖特质实装参数（`leader_trait_legendary_warmonger`）
+
+* ''适用职业''：行政官、指挥官、科学家
+* ''实装修正''：内阁：人口幸福度 `-10%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C → B（毒圣破产转入）''；失格可卸/可转巨企；全兼容；需狂/绝军国；禁噬尸/罐中/亲缘 |
+|''核心机制与修正摘要'' |军事阶层（奴隶/牲口为 0）与强敌交战阶梯；喰煞调和 `+60`；非交战/弱敌惩罚 `+25%` 维护 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_civic_warmongers`（人事总长 / 官员,司令 / 士兵与骑士岗效 `+2%`） |
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''对应虚境超主'' |《世界之喰煞》`the_eater_of_worlds` |
+|''固定调和加成'' |`+60` |
+|''本地脚本核验行号'' |v4.6.1 实装生效 |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |行政／指挥／科学 · 常规 · T1 |
+|''评级与精确效果'' |''B''｜[内阁]人口幸福度 -10% |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

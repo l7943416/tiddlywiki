@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Mastercraft Inc.
 entity-ids: civic_corporate_crafters
-modified: 20261213020258000
+entity-summary: 这家寰宇企业将其生产流水线完全集中在最高质量和利润率的商品上，创造和营销具有艺术性和工艺性的极致产品。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 巧手公司
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这家寰宇企业将其生产流水线完全集中在最高质量和利润率的商品上，创造和营销具有艺术性和工艺性的极致产品。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_corporate_crafters`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L949-L995`
+* ''实装修正''：增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+* ''选取/互斥条件关联''：[[能工巧匠]] (`civic_crafters`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B → A（配网捕/劳工合作社）''；可改革；全兼容；无前置 |
+|''核心机制与修正摘要'' |工匠转技工（`8` 消费品 + `2` 贸易），补足劳工合作社高消费品缺口 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_corporate_crafters`（工匠大师 / 官员 / 舰船装甲 `+1%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

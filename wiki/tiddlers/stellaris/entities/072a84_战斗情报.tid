@@ -1,17 +1,48 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Battle Intelligence
 entity-ids: tenet_lost_makers_vultaum
-modified: 20261213020258000
+entity-summary: 了解敌人是制霸星系竞技场的最可靠途径。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 战斗情报
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 了解敌人是制霸星系竞技场的最可靠途径。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_lost_makers_vultaum`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L4994-L5011`
+* ''关联国策''：[[失落造主]] (`origin_lost_makers`)
+* ''信条优先级 / 起始阶位''：`high` / 第 `1` 阶
+* ''第 1 阶实装效果''：破译 `+3`；针对交战对手的最大渗透等级 `+20`；针对交战对手的渗透速度 `+100%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''匹配思潮与先驱'' |军国 / 沃陶姆 |
+|''单阶效果与机制'' |破译 `+3`、战时谍报上限 `+20`、每日谍报 `+100%` |
+|''评级与行号'' |''B'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_lost_makers_vultaum |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

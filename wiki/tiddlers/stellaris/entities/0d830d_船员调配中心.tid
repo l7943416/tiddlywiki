@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Crew Coordination Center
 entity-ids: building_forever_cruise_crew_industry
 entity-summary: 在协调监督下，日程得以同步，工作流程更加紧凑，产出随之提升。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 船员调配中心
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在协调监督下，日程得以同步，工作流程更加紧凑，产出随之提升。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_forever_cruise_crew_industry`）
+
+* ''建造工期''：`360` 天
+* ''建造成本''：50 易爆微粒
+* ''月度维护''：5 能量币、1 易爆微粒
+* ''前置科技''：[[全球生产策略]] (`tech_global_production_strategy`)
+* ''实装修正''：轮值经理岗位 `+200`；星球：活动管理子个体岗位 `+200`；星球：冶金岗位的岗位效率 `+5%`；星球：工匠岗位的岗位效率 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''A'' |
+|''造价 / 维护 / 限建与升级'' |造:50 易爆微粒；定居:600 矿物；游牧:600 易爆微粒(×0.1)；360天｜维:5 能量、1 易爆微粒｜集:ark_forever_cruise_crew · 科技:全球生产策略 · forever_cruise |
+|''岗位与修正效果'' |(常规)+200 轮值经理岗位；(格式塔)+200 活动管理子个体岗位；+5% 冶金师岗位效率；+5% 工匠岗位效率 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

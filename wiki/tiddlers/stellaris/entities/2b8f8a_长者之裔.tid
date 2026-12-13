@@ -1,17 +1,56 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Elder Race
 entity-ids: origin_fallen_empire, origin_fallen_empire_hive
-modified: 20261213020258000
+entity-summary: 这一文明的诞生远早于星系中的当代列强。亿万年的停滞使他们的帝国逐步沦为昔日辉煌的些微阴影。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 长者之裔
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这一文明的诞生远早于星系中的当代列强。亿万年的停滞使他们的帝国逐步沦为昔日辉煌的些微阴影。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_fallen_empire`）
+
+* ''源码位置''：`common/governments/civics/01_origins_non_playable.txt:L1-L21`
+* ''实装修正''：海军容量 `+1000`
+
+!!! 起源实装参数（`origin_fallen_empire_hive`）
+
+* ''源码位置''：`common/governments/civics/01_origins_non_playable.txt:L23-L43`
+* ''实装修正''：海军容量 `+1000`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''适用对象与核心修正'' |常规失落帝国；`country_naval_cap_add = 1000` |
+|''源码行号'' |v4.6.1 实装生效 |
+
+!!! 来源：[[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+|!属性项 |!实装内容与评级 |
+|''生成来源'' |失落帝国（含蜂巢失落帝国城市背景变体） |
+|''核心数值修正与特殊规则'' |海军容量 +1000 |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''适用对象与核心修正'' |蜂巢失落帝国；`country_naval_cap_add = 1000` |
+|''源码行号'' |v4.6.1 实装生效 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+{{||群星知识库/词条反链}}

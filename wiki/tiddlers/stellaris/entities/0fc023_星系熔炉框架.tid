@@ -1,19 +1,58 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Galactic Crucible Frame
 entity-ids: galactic_crucible, galactic_crucible_0
 entity-summary: 星系熔炉的基础结构，用以支持并引导整座空间站的建造。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 星系熔炉框架
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 星系熔炉的基础结构，用以支持并引导整座空间站的建造。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构实装参数（`galactic_crucible`）
+
+* ''巨构阶段（共 7 阶）''：[[星系熔炉框架]] (`galactic_crucible_0`) → [[星系熔炉底盘]] (`galactic_crucible_1`) → [[星系熔炉核心]] (`galactic_crucible_2`) → [[星系熔炉枢纽]] (`galactic_crucible_3`) → [[星系熔炉]] (`galactic_crucible_4`) → [[星系熔炉研究院]] (`galactic_crucible_5`) → [[废弃星系熔炉]] (`galactic_crucible_ruined`)
+
+!!! 巨型结构阶段实装参数（`galactic_crucible_0`）
+
+* ''建造工期''：`720` 天
+* ''建造成本''：500 entropy_crystals、2500 合金
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |7 |
+|''包含阶段 ID'' |`galactic_crucible_0` → `galactic_crucible_1` → `galactic_crucible_2` …共7项 |
+|''源码文件与前置'' |· 无前置 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:500 结晶熵、2500 合金；720天｜维:0 |
+|''帝国/星系修正与产出'' |星系熔炉的基础结构，用以支持并引导整座空间站的建造。 |
+|''家族/前置/选址条件'' |家族:galactic_crucible · 起始阶段/独立 · 定居/cosmogenesis_world |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |galactic_crucible_0 |
+|''所属家族／阶段'' |galactic_crucible |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,48 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Natural Neural Network
 entity-ids: civic_hive_natural_neural_network
-modified: 20261213020258000
+entity-summary: 集群子个体的脑灰质提供了无与伦比的并行性，加速蜂巢思维对科学的探索。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 天然神经网络
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 集群子个体的脑灰质提供了无与伦比的并行性，加速蜂巢思维对科学的探索。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_hive_natural_neural_network`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L44-L75`
+* ''实装修正''：`num_tech_alternatives_add` `+1`；意识节点经验获得 `+0.25`
+* ''可见/前置条件关联''：[[蜂巢思维]] (`auth_hive_mind`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''A''；可改革；全兼容；无前置 |
+|''核心机制与修正摘要'' |科研备选 `+1`、''每 `100` 维护子个体''产 `+0.1` 三系科研与 `+0.1` 凝聚（耗 `0.2` 矿）；荒野改为每 `100` 农/矿/电岗产 `+0.25` 对应科研 |
+|''节点经验 / 荒野替换'' |认知 `+25%`；荒野切换 `civic_wilderness_natural_neural_network` |
+
+!!! 来源：[[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]
+
+|!属性项 |!实装内容与评级 |
+|''归属类型与触发前提'' |蜂巢思维国策 |
+|''备选数修正'' |''`+1`'' |
+|''实战控牌要点与 4.6.1 源码核验'' |蜂巢思维早期速攀核心国策 |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
 * [[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Identity Repository
 entity-ids: building_identity_repository
 entity-summary: 在身体逝去之前，意识进行了数据化。安然于其中，我们继续为社会的福祉工作着。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 人格仓库
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在身体逝去之前，意识进行了数据化。安然于其中，我们继续为社会的福祉工作着。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_identity_repository`）
+
+* ''建造工期''：`480` 天
+* ''建造成本''：2000 矿物 / 2000 异星天然气
+* ''实装修正''：星球：机械和机械人口的岗位效率 `+0.0%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''A'' |
+|''造价 / 维护 / 限建与升级'' |造:定居:2000 矿物；游牧:2000 异星天然气(×0.1)；480天｜维:0.03 能量(×帝国：round(num_dead_identities + 建筑数(building_ide…)｜集:government/research · synthetic_fertility |
+|''岗位与修正效果'' |+0.0075% 机械和机械人口的岗位效率；直接产出:(synthetic_fertility)+0.01 物理、+0.01 社会、+0.01 工程、+0.01 凝聚力、+0.01 贸易(×帝国：round(num_dead_identities + 建筑数(building_ide…)；(synthetic_fertility)+0 物理、+0 社会、+0 工程、+0 凝聚力、+0 贸易(×帝国：round(num_dead_identities + 建筑数(building_ide…)；等4项条件产出 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

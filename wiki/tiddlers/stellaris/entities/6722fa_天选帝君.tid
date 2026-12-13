@@ -1,16 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Divine Sovereign
 entity-ids: civic_psionic_sovereign
-modified: 20261213020258000
+entity-summary: 该社会指名天选之人——一位拥有无上灵能力量的个体作为他们永远的统治者。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 天选帝君
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该社会指名天选之人——一位拥有无上灵能力量的个体作为他们永远的统治者。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_psionic_sovereign`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L649-L690`
+* ''实装修正''：国民理念槽位 `+1`；每月凝聚力 `+10%`；主流思潮吸引力 `+0.25`
+* ''可见/前置条件关联''：[[帝制]] (`auth_imperial`)、[[天选帝君]] (`civic_psionic_sovereign`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''帝国修正与特殊权限'' |国策槽 `+1`、月凝聚力 `+10%`、执政思潮吸引 `+25%`（非帝制或天选统治者阵亡即失效） |
+|''专属内阁或节点加成'' |《神灵的媒介》`councilor_psionic_sovereign`（需灵能特质）：每 `100` 名《灵能使》提供 `+1%` 灵能人口岗位效率 |
+|''获取前提与 Wiki 差异核验'' |虚境天选统治者触发神圣君主事件并转帝制（Wiki 一致） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

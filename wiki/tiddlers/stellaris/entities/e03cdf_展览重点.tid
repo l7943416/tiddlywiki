@@ -1,17 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政策
 entity-en: Exhibition Focus
 entity-ids: exhibition_focus
 entity-summary: 精心策划的博物天枢可以着重展示特定类别，以凸显展览的整体主题。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政策 Stellaris v4.6.1 agent-inbox
 title: 展览重点
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 精心策划的博物天枢可以着重展示特定类别，以凸显展览的整体主题。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''适用范围'' |全体帝国 |
+|''全部可选条款与前置限制'' |''着重美学大观'' `aesthetic_wonders_focus`（常规条件） |
+|''核心数值效果'' |美学大观标本产出 +50%；异星奇景标本产出 -25%；星海往事标本产出 -25% |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

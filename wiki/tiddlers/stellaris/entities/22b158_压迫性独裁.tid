@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Oppressive Autocracy
 entity-ids: civic_dystopian_society
-modified: 20261213020258000
+entity-summary: 只有精英中的精英才配得上最好的东西。其他所有人都要为统治阶级和他们的走狗提供服务。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 压迫性独裁
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 只有精英中的精英才配得上最好的东西。其他所有人都要为统治阶级和他们的走狗提供服务。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_dystopian_society`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L3056-L3116`
+* ''实装修正''：指挥官上限 `+1`；领袖维护费 `-20%`；难民吸引力 `-0.25`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[公民教育]] (`civic_civil_education`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[田园牧歌]] (`civic_agrarian_idyll`)、[[环保主义者]] (`civic_environmentalist`)、[[自由庇护所]] (`civic_free_haven`)、[[寻乐者]] (`civic_pleasure_seekers`)、[[尚武文化]] (`civic_warrior_culture`)、[[纯粹威权主义]] (`ethic_absolute_authoritarian`)、[[极端威权主义]] (`ethic_fanatic_authoritarian`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''不可改革''；全兼容；需狂/绝威权；禁公民教育/寻乐/自由/尚武/田园/环保 |
+|''核心机制与修正摘要'' |司令上限 `+1`、领袖维护 `-20%`、极低低阶层维护（`意志之力` 每 `100` 统治者 `+15` 投射） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_dystopian_society`（总监察长 / 官员,司令 / 统治者幸福 `+1%`、反乌托邦执法者岗效 `+1%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 区划
 entity-en: Mining District
 entity-ids: district_mining, district_mining_rare_crystals, district_mining_betharian, district_mining_engineering, district_mining_physics
 entity-summary: 这些采矿城镇和资源提取中心为了获取到大量矿物资源而挖了钻井直达地下深处。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/区划 Stellaris v4.6.1 agent-inbox
 title: 采矿区划
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这些采矿城镇和资源提取中心为了获取到大量矿物资源而挖了钻井直达地下深处。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 区划实装参数（`district_mining`）
+
+* ''建造工期''：`240` 天
+* ''建造成本''：300 矿物
+* ''月度维护''：1 能量币
+* ''前置科技''：[[机械化开采]] (`tech_mechanized_mining`)
+* ''实装修正''：岗位 `+200`；焰锤侍者岗位 `+200`；星球：住房 `+300`；星球：住房 `+1`；星球：住房 `+100`；星球：住房 `+200`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价与维护'' |造价:300 矿物；240天｜维护:1 能量 |
+|''效果与岗位'' |(常规)+200 矿工岗位；(shattered_ring_habitable)+200 焰锤侍者岗位；(格式塔)+200 采矿子个体岗位；(agrarian_idyll)+300 住房 等7项 |
+|''特化槽与前提'' |特化槽:slot_minerals,slot_minerals_urban · 科技:机械化开采 · 荒野 |
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价与维护'' |造价:无/特例｜维护:0 |
+|''效果与岗位'' |这些采矿城镇和资源提取中心为了获取到大量矿物资源而挖了钻井直达地下深处。 |
+|''特化槽与前提'' |特化槽:slot_empty |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

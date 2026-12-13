@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 岗位职业
 entity-en: Brain Drone
 entity-ids: primitive_hive_brain_drone
 entity-summary: 采用科学方法的子个体能在它们的意识知识库中取得巨大（通常过大）的飞跃。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
 title: 脑部子个体
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 采用科学方法的子个体能在它们的意识知识库中取得巨大（通常过大）的飞跃。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 岗位职业实装参数（`primitive_hive_brain_drone`）
+
+* ''基础产出''：1 物理学研究、1 工程学研究、1 社会学研究
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶层/标签'' |complex_drone |
+|''每 100 劳动力基准产出与修正'' |+1 物理、+1 工程、+1 社会 |
+|''每 100 劳动力维护'' |维护:0 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

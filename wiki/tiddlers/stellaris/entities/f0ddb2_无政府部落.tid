@@ -1,16 +1,25 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Anarcho-Tribalism
 entity-ids: civic_anarcho_tribalism
-modified: 20261213020258000
+entity-summary: 源码位置：common/governments/civics/01_special_civics.txt:L548-L556
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 无政府部落
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_anarcho_tribalism`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L548-L556`
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

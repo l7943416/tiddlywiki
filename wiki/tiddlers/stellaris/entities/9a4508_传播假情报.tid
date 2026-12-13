@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 谍报行动
 entity-en: Spread Disinformation
 entity-ids: operation_spread_disinformation
-entity-summary: 真理就在那里，但目标尚未准备好面对它。
-modified: 20261213020258000
+entity-summary: 真理就在那里，但尚未准备好面对它。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/谍报行动 Stellaris v4.6.1 agent-inbox
 title: 传播假情报
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 真理就在那里，但尚未准备好面对它。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 谍报行动实装参数（`operation_spread_disinformation`）
+
+* ''建造成本''：45 影响力 / 25 影响力
+* ''月度维护''：6 能量币
+* ''行动阶段数 / 目标''：`4` 阶段｜目标 `none`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''分类与阶段难度'' |渗透 / 外交 · 4 阶（难度 7/6/6/6） |
+|''渗透门槛与资源消耗'' |门槛 15（扣 `-5` 至 `-15` 渗透）· 45/25 影响 + 6 能量/月 |
+|''前置条件与阶段／终局效果'' |《First Contact》；前超光速文明未完全觉醒 → 降低目标前超光速文明 `-20` 点觉醒度，防止其提前进入高觉醒/完全觉醒而停产洞察进度 |
 
 !! 核心定义与主要出处
 
 * [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]
+
+{{||群星知识库/词条反链}}

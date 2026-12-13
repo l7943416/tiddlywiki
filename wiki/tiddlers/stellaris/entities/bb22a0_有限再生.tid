@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Limited Regeneration
 entity-ids: trait_limited_regeneration
-modified: 20261213020258000
+entity-summary: 该物种经过改造，使其伤口愈合得更快，不仅战斗力更强，同时也稍微延长了寿命。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 有限再生
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该物种经过改造，使其伤口愈合得更快，不仅战斗力更强，同时也稍微延长了寿命。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_limited_regeneration`）
+
+* ''源码位置''：`common/traits/04_species_traits.txt:L1598-L1637`
+* ''特质/选取点数''：`{'base': 1, 'modifier': {'mult': 0, 'exists': 'owner', 'owner': {'has_country_flag': 'modification_blue'}}}`
+* ''适用物种原型''：生物物种、石质物种
+* ''实装修正''：领袖招募权重 `+5%`；陆军伤害 `+15%`；领袖寿命 `+10%`；人口舒适度使用 `-5%`；人口增长速度 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 类别 / 原型'' |`1`（动态） / 生物,石质 |
+|''互斥 / 限制'' |不可随机 |
+|''核心效果与源码行号'' |陆军 `+15%`、寿命 `+10%`、舒适 `-5%`、增速 `+5%`、领袖权重 `+5%` |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

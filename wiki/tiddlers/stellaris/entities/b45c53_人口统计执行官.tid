@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁席位
 entity-en: Executive of Demographics
 entity-ids: councilor_executive_of_demographics
 entity-summary: 是我们经济增长的关键利益相关者，向所有物种推广我们殖民地的价值主张。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁席位 Stellaris v4.6.1 agent-inbox
 title: 人口统计执行官
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 是我们经济增长的关键利益相关者，向所有物种推广我们殖民地的价值主张。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁席位实装参数（`councilor_executive_of_demographics`）
+
+* ''适用职业''：行政官
+* ''前置国策''：[[战略沟通者]] (`civic_corporate_open_stars_sovereignty`)
+* ''实装修正''：星球：岗位产出的贸易值 贸易 `+0.5%`；星球：`should_mult_desc` `禁用`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |战略沟通者 `civic_corporate_open_stars_sovereignty` |
+|''允许职业'' |行政官 |
+|''每级技能加成与特殊机制'' |每级：[行星/条件]岗位贸易产值 +0.5% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

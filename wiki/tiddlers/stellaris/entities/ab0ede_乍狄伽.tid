@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: zadigal
 entity-ids: NAME_Formless_leader
 entity-summary: 无形异使的最后一位领袖之一，这个高维实体指挥舰队的时间比大多数物种的寿命还要长。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 乍狄伽
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 无形异使的最后一位领袖之一，这个高维实体指挥舰队的时间比大多数物种的寿命还要长。
+> //感激……接受……//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Formless_leader`）
+
+* ''级别与职业''：传说级英杰 · 指挥官 · 初始 `Lv10` · 有限寿命
+* ''归属思潮''：[[亲外主义]] (`ethic_xenophile`)
+* ''自带领袖特质''：空间弯曲者 (`leader_trait_spacebender`)、[[舰队司令]] (`subclass_commander_admiral`)、[[灵媒]] (`leader_trait_psionic`)、声名显赫 II (`leader_trait_venerated_2`)、侦查专家 II (`leader_trait_scout_2`)、威风堂堂 II (`leader_trait_commanding_presence_2`)、能量武器专家 (`leader_trait_energy_weapon_specialist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |传说级 · 指挥官 · 亲外 · Lv10 |
+|''初始核心特质（含 ID）'' |空间弯曲者 `leader_trait_spacebender`、舰队司令 `subclass_commander_admiral`、灵媒 `leader_trait_psionic`、声名显赫 II `leader_trait_venerated_2`、侦查专家 II `leader_trait_scout_2`、威风堂堂 II `leader_trait_commanding_presence_2`、能量武器专家 `leader_trait_energy_weapon_specialist` |
+|''触发条件与配装评析'' |''S''｜触发：星界裂隙《水晶裂隙》救援无形异使；自带 `空间弯曲者` 专属跃迁减冷与舰队战力，全能高维司令；若与无形异使敌对将离队 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

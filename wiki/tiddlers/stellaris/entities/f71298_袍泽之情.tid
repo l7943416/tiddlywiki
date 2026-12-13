@@ -1,19 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Camaraderie
 entity-ids: leader_trait_federal_negotiator
-entity-summary: 这位领袖坚信共同理想具有团结人心的力量。其的奉献精神鼓舞着我们所有人。
-modified: 20261213020258000
+entity-summary: 这位领袖坚信共同理想具有团结人心的力量。的奉献精神鼓舞着我们所有人。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 袍泽之情
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖坚信共同理想具有团结人心的力量。的奉献精神鼓舞着我们所有人。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_federal_negotiator`）
+
+* ''源码位置''：`common/traits/100_delegate_traits.txt:L1182-L1219`
+* ''适用领袖职业''：行政官
+* ''实装修正''：每月联邦经验 `+0.25`；倡议者产生的意识形态强度 `+5%`
+
+!!! 领袖特质实装参数（`leader_trait_federal_negotiator`）
+
+* ''适用职业''：行政官
+* ''稀有度 / 阶位''：`free_or_veteran` / Tier `1`
+* ''实装修正''：每月联邦经验 `+0.25`；倡议者产生的意识形态强度 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |行政 · 老练 · T1 |
+|''评级与精确效果'' |''B''｜[联邦]联邦月度经验 +0.25；[倡导/条件]倡导者意识形态强度 +5% |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

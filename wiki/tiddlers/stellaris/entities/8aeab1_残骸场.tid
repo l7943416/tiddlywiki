@@ -1,18 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 异常现象
 entity-en: Debris Field
 entity-ids: AST_DEBRIS_FIELD_1_CAT, ast_debris_field_1_cat_2, atomic_clock_cat
 entity-summary: 传感器报告目标周围的重重废墟中可能存在有趣的东西。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/异常现象 Stellaris v4.6.1 agent-inbox
 title: 残骸场
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 传感器报告目标周围的重重废墟中可能存在有趣的东西。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
+
+|!属性项 |!实装内容与评级 |
+|''等级'' |Lv`3` |
+|''唯一性与成功事件 ID'' |[国限1次] 事件：`anomaly.100, anomaly.105, anomaly.3040, anomaly.95` |
+|''官方描述'' |传感器报告目标周围的重重废墟中可能存在有趣的东西。 |
+
+!!! 来源：[[09.7 · 全 70 项行星自然修正效果全表]]
+
+|!属性项 |!实装内容与评级 |
+|''静态修正键名'' |payback_debris_field |
+|''基础生成权重'' |条件生成 |
+|''实装数值修正（Habitability / Jobs / Districts）'' |pop_environment_tolerance=-0.30；planet_structures_cost_mult=0.15；planet_structures_upkeep_mult=0.50 |
 
 !! 核心定义与主要出处
 
 * [[09.5 · 全 327 异常现象、首次接触、前超光速文明与 52 套 AI 性格]]
 * [[09.7 · 全 70 项行星自然修正效果全表]]
+
+{{||群星知识库/词条反链}}

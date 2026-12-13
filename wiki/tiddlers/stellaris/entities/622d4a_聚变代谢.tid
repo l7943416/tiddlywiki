@@ -1,15 +1,55 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: CORVETTE_BIO_FUSION_REACTOR, DESTROYER_BIO_FUSION_REACTOR, CRUISER_BIO_FUSION_REACTOR, BATTLESHIP_BIO_FUSION_REACTOR, TITAN_BIO_FUSION_REACTOR, JUGGERNAUT_BIO_FUSION_REACTOR
-modified: 20261213020258000
+entity-summary: 核聚变可为舰船提供大量能源，且风险小于裂变。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 聚变代谢
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 核聚变可为舰船提供大量能源，且风险小于裂变。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_BIO_FUSION_REACTOR` |反应堆 / S 槽 |`100` |造:52.5 食物｜维:0.13 能量币、0.05 食物 |— |
+|`DESTROYER_BIO_FUSION_REACTOR` |反应堆 / S 槽 |`180` |造:105 食物｜维:0.26 能量币、0.09 食物 |— |
+|`CRUISER_BIO_FUSION_REACTOR` |反应堆 / S 槽 |`360` |造:210 食物｜维:0.52 能量币、0.18 食物 |— |
+|`BATTLESHIP_BIO_FUSION_REACTOR` |反应堆 / S 槽 |`720` |造:420 食物｜维:1.04 能量币、0.36 食物 |— |
+|`TITAN_BIO_FUSION_REACTOR` |反应堆 / S 槽 |`1450` |造:840 食物｜维:2.08 能量币、0.73 食物 |— |
+|`JUGGERNAUT_BIO_FUSION_REACTOR` |反应堆 / S 槽 |`5000` |造:2520 食物｜维:7.28 能量币、2.55 食物 |— |
+|`PLATFORM_BIO_FUSION_REACTOR` |反应堆 / L 槽 |`260` |造:105 食物｜维:0.26 能量币、0.09 食物 |— |
+|`STARBASE_BIO_FUSION_REACTOR` |反应堆 / L 槽 |`2500` |造:—｜维:— |— |
+
+* ''前置科技''：[[聚变能源]] (`tech_fusion_power`)
+* ''升级去向''：[[冷核聚变代谢]] (`CORVETTE_BIO_COLD_FUSION_REACTOR`)、[[冷核聚变代谢]] (`DESTROYER_BIO_COLD_FUSION_REACTOR`)、[[冷核聚变代谢]] (`CRUISER_BIO_COLD_FUSION_REACTOR`)、[[冷核聚变代谢]] (`BATTLESHIP_BIO_COLD_FUSION_REACTOR`)、[[冷核聚变代谢]] (`TITAN_BIO_COLD_FUSION_REACTOR`)、[[冷核聚变代谢]] (`JUGGERNAUT_BIO_COLD_FUSION_REACTOR`)、[[冷核聚变代谢]] (`PLATFORM_BIO_COLD_FUSION_REACTOR`)、[[冷核聚变代谢]] (`STARBASE_BIO_COLD_FUSION_REACTOR`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/reactor/bioship |
+|''电力·基础造价'' |电100｜粮52.5 |
+|''前置科技与光环'' |tech_fusion_power |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/reactor/bioship |
+|''电力·基础造价'' |电260｜粮105 |
+|''前置科技与光环'' |tech_fusion_power |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

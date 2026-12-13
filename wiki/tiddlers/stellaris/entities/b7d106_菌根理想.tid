@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Mycorrhizal Ideal
 entity-ids: civic_hive_idyllic_bloom
-modified: 20261213020258000
+entity-summary: 该蜂巢思维十分爱护环境，通过建造的天堂追求协同上的完美。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 菌根理想
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该蜂巢思维十分爱护环境，通过建造的天堂追求协同上的完美。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_hive_idyllic_bloom`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L384-L422`
+* ''所需扩展包''：[[植物类]]
+* ''实装修正''：生长节点经验获得 `+0.25`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[蜂巢思维]] (`auth_hive_mind`)
+* ''选取/互斥条件关联''：[[演化猎手]] (`origin_evolutionary_predators`)、[[虚空居者]] (`origin_void_dwellers`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；''不可改革''；''游牧禁用''；限`真菌类`/`植物类`；禁虚空/进掠 |
+|''核心机制与修正摘要'' |蜂巢版盖亚播种器 |
+|''节点经验 / 荒野替换'' |成长 `+25%`；荒野切换 `civic_wilderness_idyllic_bloom` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

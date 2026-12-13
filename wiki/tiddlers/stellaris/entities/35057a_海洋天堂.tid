@@ -1,17 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Ocean Paradise
 entity-ids: origin_ocean_paradise
-modified: 20261213020258000
+entity-summary: 自这个文明诞生伊始他们就享受着物产丰富、无忧无虑的环境，使其能够不受阻碍地发展繁荣。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 海洋天堂
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 自这个文明诞生伊始他们就享受着物产丰富、无忧无虑的环境，使其能够不受阻碍地发展繁荣。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_ocean_paradise`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L1819-L1871`
+* ''所需扩展包''：[[水生族]]
+* ''选取/互斥条件关联''：[[行星建筑师]] (`civic_corporate_world_forgers`)、[[纵火本能]] (`civic_hive_scorched_earth`)、[[火山筑巢]] (`civic_hive_world_forgers`)、[[热能优化员]] (`civic_machine_world_forgers`)、[[火焰教派]] (`civic_pyrolatry`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[行星锻造者]] (`civic_world_forgers`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《水生族》 / 禁游牧 |
+|''核心机制与关键前提'' |非机械（禁火焰/炙热/锻星）；30 格海洋星+无上限农区，保证星变冰冻星无殖民 |
+|''源码行号与评分'' |/ `3.02` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |否 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_ocean_paradise |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

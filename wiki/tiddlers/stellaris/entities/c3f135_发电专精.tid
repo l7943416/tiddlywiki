@@ -1,18 +1,46 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Generator Focused
 entity-ids: leader_trait_generator_focus
 entity-summary: 这位领袖对能源生产流程有着深刻的理解，能够有效地监督相关设施的运转效率。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 发电专精
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖对能源生产流程有着深刻的理解，能够有效地监督相关设施的运转效率。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_generator_focus`）
+
+* ''源码位置''：`common/traits/00_governor_traits.txt:L1210-L1244`
+* ''适用领袖职业''：指挥官
+* ''实装修正''：星球：岗位产出的能量币 `+15%`；岗位产出的能量币 `+7.5%`
+
+!!! 领袖特质实装参数（`leader_trait_generator_focus`）
+
+* ''适用职业''：指挥官
+* ''稀有度 / 阶位''：`veteran` / Tier `1`
+* ''实装修正''：星球：岗位产出的能量币 `+15%`；岗位产出的能量币 `+7.5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥 · 老练 · T1 |
+|''评级与精确效果'' |''B''｜[行星]岗位能量币产出 +15%；[星域]岗位能量币产出 +7.5% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

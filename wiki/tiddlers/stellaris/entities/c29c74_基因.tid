@@ -1,16 +1,29 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Genetics
 entity-ids: tradition_genetics
-modified: 20261213020258000
+entity-summary: 如果我们能达成基因上的完美会如何？
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 基因
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 如果我们能达成基因上的完美会如何？
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_genetics`）
+
+* ''源码位置''：`common/tradition_categories/01_genetics.txt:L1-L30`
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

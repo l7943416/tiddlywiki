@@ -1,18 +1,46 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Adventurous Spirit
 entity-ids: leader_trait_adventurous_spirit
 entity-summary: 该领袖具有一颗向往冒险的心，对厅堂政治嗤之以鼻。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 冒险精神
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该领袖具有一颗向往冒险的心，对厅堂政治嗤之以鼻。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_adventurous_spirit`）
+
+* ''源码位置''：`common/traits/00_generic_leader_traits.txt:L1-L28`
+* ''适用领袖职业''：指挥官、科学家、行政官
+* ''实装修正''：`show_if_trigger_false` `启用`；领袖维护费 `-10%`
+
+!!! 领袖特质实装参数（`leader_trait_adventurous_spirit`）
+
+* ''适用职业''：指挥官、科学家、行政官
+* ''稀有度 / 阶位''：`veteran` / Tier `1`
+* ''实装修正''：`show_if_trigger_false` `启用`；领袖维护费 `-10%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥／科学／行政 · 老练 · T1 |
+|''评级与精确效果'' |''B''｜[自身/条件]领袖维护费 -10% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

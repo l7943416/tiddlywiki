@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Transcendent Democracy
 entity-ids: gov_shroud_transcendent_democracy
-modified: 20261213020258000
+entity-summary: 所有的超然意识在虚境中天然平等，而选举则保障了肉身世界的平等。通过灵能投票，公民选举代表进入执政秘会，通过心灵感应冥想寻求共识。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 超凡民主制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 所有的超然意识在虚境中天然平等，而选举则保障了肉身世界的平等。通过灵能投票，公民选举代表进入执政秘会，通过心灵感应冥想寻求共识。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_shroud_transcendent_democracy`）
+
+* ''源码位置''：`common/governments/06_shroud_governments.txt:L25-L37`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:25-37`；民主+超凡 → `auth_shroud_democratic_transcendent` |
+|''核心正负修正与专属机制'' |派系产出 `+40%`、领袖寿命 `+20`、负面领袖特质 `−1` |
+|''评级'' |''A'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

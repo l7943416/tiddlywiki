@@ -1,16 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Void Reavers
 entity-ids: civic_void_reavers
-modified: 20261213020258000
+entity-summary: 星际劫掠者们，这个社会对财产只有模糊的概念。他们尊重强者和狡诈者为自己攫取保护不力的财富的权利。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 虚空掠夺者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 星际劫掠者们，这个社会对财产只有模糊的概念。他们尊重强者和狡诈者为自己攫取保护不力的财富的权利。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_void_reavers`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L4537-L4603`
+* ''所需扩展包''：[[游牧]]
+* ''实装修正''：军事舰船合金花费 `-5%`；军用舰船能量币维护费 `+5%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[野蛮掠夺者]] (`civic_barbaric_despoilers`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[纯粹军国主义]] (`ethic_absolute_militarist`)、[[纯粹亲外主义]] (`ethic_absolute_xenophile`)、[[极端军国主义]] (`ethic_fanatic_militarist`)、[[极端亲外主义]] (`ethic_fanatic_xenophile`)、[[军国主义]] (`ethic_militarist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''`4.6.0` 旧规对照'' |`is_nomadic = no` 写在 `potential`；拥抱 `ethic_absolute_xenophobe` 剔除副思潮后永久失效不可卸 |
+|''`4.6.1` 现行正式版 / `4.6.2 前瞻预览`'' |''`4.6.1` 正式版已将 `civic_pyrolatry` 与 4 项 `world_forgers` 的 `is_nomadic = no` 移入 `possible`''（游牧可见但锁定）；`[4.6.2 前瞻预览]` 拟自动移除不合法国策 |
+|''一手信源依据'' |v4.6.1 实装生效 |
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''不可改革''；''仅限游牧''；需军国非亲外；禁永恒巡游/洁癖等 |
+|''核心机制与修正摘要'' |军舰合金费 `-5%`、军舰电耗 `+5%`、隐形 `+1`（《First Contact Story Pack》）、解锁掠夺轰炸（''防绝对排外锁死''） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_master_gunner`（火炮大师 / 司令,官员 / 星基血与伤 `+5%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

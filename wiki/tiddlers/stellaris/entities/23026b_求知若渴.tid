@@ -1,19 +1,68 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Eager
 entity-ids: leader_trait_eager, leader_trait_inquisitive
 entity-summary: 这位领袖是个工作狂。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 求知若渴
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖是个工作狂。
+> 这位领袖求知若渴，总是尝试寻找新的研究领域去探索和学习。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_eager`）
+
+* ''源码位置''：`common/traits/00_generic_leader_traits.txt:L75-L98`
+* ''适用领袖职业''：指挥官、科学家、行政官
+* ''实装修正''：领袖花费 `-50%`；领袖维护费 `-10%`；`species_leader_exp_gain` `+0.1`
+
+!!! 物种特质实装参数（`leader_trait_inquisitive`）
+
+* ''源码位置''：`common/traits/00_scientist_traits.txt:L1181-L1209`
+* ''适用领袖职业''：科学家
+* ''互斥条目''：视野狭隘 (`leader_trait_narrow_minded`)、视野狭隘 II (`leader_trait_narrow_minded_2`)
+* ''实装修正''：内阁：`all_technology_research_speed` `+0.02`；内阁：`num_tech_alternatives_add` `+1`
+
+!!! 领袖特质实装参数（`leader_trait_eager`）
+
+* ''适用职业''：指挥官、科学家、行政官
+* ''稀有度 / 阶位''：`common` / Tier `1`
+* ''实装修正''：领袖花费 `-50%`；领袖维护费 `-10%`；`species_leader_exp_gain` `+0.1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥／科学／行政 · 常规 · T1 |
+|''评级与精确效果'' |''S''｜[自身]领袖招募费 -50%、领袖维护费 -10%、物种领袖经验获取 +10% |
+
+!!! 来源：[[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]
+
+|!属性项 |!实装内容与评级 |
+|''归属类型与触发前提'' |内阁科学家老兵特质（I–III 阶） ／ 基因飞升统治者 |
+|''备选数修正'' |''`+1`'' |
+|''实战控牌要点与 4.6.1 源码核验'' |内阁挂 1 名求知科学家即可稳定白嫖 +1 备选 |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |科学 · 老练 · T1 |
+|''评级与精确效果'' |''A''｜[内阁]全系研究速度 +2%、科技备选数量 +1 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]
+
+{{||群星知识库/词条反链}}

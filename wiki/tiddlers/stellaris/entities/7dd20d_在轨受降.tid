@@ -1,17 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政策
 entity-en: Orbital Surrender Acceptance
 entity-ids: orbital_bombardment_accept_surrender
 entity-summary: 该政策决定我们是否允许敌对行星在我们的舰队进行轨道轰炸的过程中投降。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政策 Stellaris v4.6.1 agent-inbox
 title: 在轨受降
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该政策决定我们是否允许敌对行星在我们的舰队进行轨道轰炸的过程中投降。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''适用范围'' |全体帝国 |
+|''全部可选条款与前置限制'' |''禁止'' `orbital_bombardment_surrender_forbidden`（常规条件） |
+|''核心数值效果'' |我们不接受投降，轨道轰炸将会无限期持续下去。 只能通过地面部队对行星的登陆获取敌对行星的控制权。 |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

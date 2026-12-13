@@ -1,18 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Scholar
 entity-ids: subclass_scientist_scholar
 entity-summary: 星系充满了未知的谜团，而前沿学者正是来揭开它们神秘面纱的人。这些富有探险精神的研究者专精于发掘遗址、调查异常现象以及其他的秘密。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 前沿学者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 星系充满了未知的谜团，而前沿学者正是来揭开它们神秘面纱的人。这些富有探险精神的研究者专精于发掘遗址、调查异常现象以及其他的秘密。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`subclass_scientist_scholar`）
+
+* ''源码位置''：`common/traits/20_leader_subclasses.txt:L440-L483`
+* ''适用领袖职业''：科学家
+* ''实装修正''：`ship_anomaly_research_speed_mult` `+10%`；考古发掘速度 `+10%`；星界裂隙探索速度 `+10%`
+
+!!! 领袖特质实装参数（`subclass_scientist_scholar`）
+
+* ''适用职业''：科学家
+* ''实装修正''：`ship_anomaly_research_speed_mult` `+10%`；考古发掘速度 `+10%`；星界裂隙探索速度 `+10%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |科学 · 资深副职业 · T1 |
+|''评级与精确效果'' |''特''｜异常研究速度 +10%、考古挖掘速度 +10%、星界裂隙探索速度 +10% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

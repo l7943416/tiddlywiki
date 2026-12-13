@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Synthetic Salvation
 entity-ids: trait_robot_synthetic_dawn
-modified: 20261213020258000
+entity-summary: 该合成物种已经超越了其生物起源，以新采纳的数字化存在欣欣向荣着。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 合成救赎
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该合成物种已经超越了其生物起源，以新采纳的数字化存在欣欣向荣着。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_robot_synthetic_dawn`）
+
+* ''源码位置''：`common/traits/05_species_traits_robotic.txt:L1886-L1922`
+* ''特质/选取点数''：`0`
+* ''适用物种原型''：机器人、机械智能
+* ''实装修正''：主流思潮吸引力 `+0.5`；幸福度 `+5%`；官僚岗位的岗位效率 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 原型'' |`0` / 机械,机器人 |
+|''互斥 / 限制'' |无互斥；条件 |
+|''核心效果与源码行号'' |执政吸引 `+50%`、幸福 `+5%`、官僚 `+5%` |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

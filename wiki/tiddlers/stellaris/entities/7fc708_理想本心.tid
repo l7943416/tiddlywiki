@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Idealistic Foundation
 entity-ids: civic_idealistic_foundation
-modified: 20261213020258000
+entity-summary: 建立在强大的理想主义价值观之上的社会。无论当前政府是否对此抱予信任，人们心中永远抱有对美好未来的向往。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 理想本心
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 建立在强大的理想主义价值观之上的社会。无论当前政府是否对此抱予信任，人们心中永远抱有对美好未来的向往。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_idealistic_foundation`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L570-L622`
+* ''实装修正''：人口幸福度 `+10%`；难民吸引力 `+0.1`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[纯粹平等主义]] (`ethic_absolute_egalitarian`)、[[平等主义]] (`ethic_egalitarian`)、[[极端平等主义]] (`ethic_fanatic_egalitarian`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革；全兼容；需平等 |
+|''核心机制与修正摘要'' |公民幸福 `+10%`、难民吸引 `+10%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_idealistic_foundation`（民权保障官 / 官员 / 舒适消耗 `-1.5%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,15 +1,37 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: SMALL_DRAGON_ARMOR
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：small/armor/standard；电力·基础造价：电0｜合金41
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 小型龙鳞装甲
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SMALL_DRAGON_ARMOR` |装甲 / S 槽 |`0` |造:41 合金｜维:0.26 能量币、0.08 合金 |装甲值 `+325`；装甲硬化 `+5%` |
+
+* ''前置科技''：[[人造龙鳞装甲]] (`tech_dragon_armor`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/armor/standard |
+|''电力·基础造价'' |电0｜合金41 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_armor_add=325；ship_armor_hardening_add=0.05 |
+|''前置科技与光环'' |tech_dragon_armor |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

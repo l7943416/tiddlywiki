@@ -1,18 +1,65 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件
 entity-category: 甲盾与辅件
 entity-ids: CLOAKING_DARK_MATTER, CORVETTE_CLOAKING_DARK_MATTER, DESTROYER_CLOAKING_DARK_MATTER, CRUISER_CLOAKING_DARK_MATTER, BATTLESHIP_CLOAKING_DARK_MATTER, SCIENCE_CLOAKING_DARK_MATTER
 entity-summary: 该装置使用暗物质以扭曲舰船周围的时空，使得其极难被侦测到。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 暗物质隐形场发生器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该装置使用暗物质以扭曲舰船周围的时空，使得其极难被侦测到。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_CLOAKING_DARK_MATTER` |auxiliary / A 槽 |`-45` |造:68 合金、12 异星天然气、0.12 暗物质｜维:0.34 能量币、0.34 食物、0.07 合金 |隐形强度 `+4`；护盾无效化 `+50%` |
+|`DESTROYER_CLOAKING_DARK_MATTER` |auxiliary / A 槽 |`-45` |造:68 合金、12 异星天然气、0.12 暗物质｜维:0.34 能量币、0.34 食物、0.07 合金 |隐形强度 `+3`；护盾无效化 `+50%` |
+|`CRUISER_CLOAKING_DARK_MATTER` |auxiliary / A 槽 |`-90` |造:170 合金、34 异星天然气、0.25 暗物质｜维:0.68 能量币、0.68 食物、0.14 合金 |隐形强度 `+2`；护盾无效化 `+50%` |
+|`BATTLESHIP_CLOAKING_DARK_MATTER` |auxiliary / A 槽 |`-180` |造:425 合金、68 异星天然气、0.5 暗物质｜维:1.35 能量币、1.35 食物、0.27 合金 |隐形强度 `+1`；护盾无效化 `+50%` |
+|`SCIENCE_CLOAKING_DARK_MATTER` |auxiliary / S 槽 |`0` |造:—｜维:— |隐形强度 `+4`；护盾无效化 `+50%` |
+|`GRAVITY_SNARE_CLOAKING_DARK_MATTER` |auxiliary / S 槽 |`0` |造:—｜维:— |隐形强度 `+4`；兽群捕获率 `+0.12`；护盾无效化 `+50%` |
+|`WAYSTATION_CLOAKING_DARK_MATTER` |auxiliary / A 槽 |`0` |造:—｜维:— |隐形强度 `+4`；护盾无效化 `+50%` |
+
+* ''前置科技''：[[暗物质隐形场]] (`tech_cloaking_dark_matter`)
+* ''升级去向''：[[灵能相位场发生器]] (`SCIENCE_CLOAKING_PSI`)、[[灵能相位场发生器]] (`GRAVITY_SNARE_CLOAKING_PSI`)、[[灵能相位场发生器]] (`WAYSTATION_CLOAKING_PSI`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |4 档船型模板 · 电力 -45/-45/-90/-180 |
+|''造价·原生硬化·光环与特殊词条'' |小船→大船隐形强度 +4/+3/+2/+1；隐身时护盾削减 50% |
+|''评级与解锁科技'' |''S'' · 暗物质隐形场 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |aux/auxiliary/standard |
+|''电力·基础造价'' |电-45｜合金68 异星天然气12 暗物质0.1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_cloaking_strength_add=4 |
+|''前置科技与光环'' |tech_cloaking_dark_matter |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/auxiliary/standard |
+|''电力·基础造价'' |电0｜无 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_cloaking_strength_add=4 |
+|''前置科技与光环'' |tech_cloaking_dark_matter |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,20 +1,63 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 飞升天赋 / 内阁席位
 entity-category: 飞升天赋
 entity-en: Master Builders
 entity-ids: ap_master_builders, councilor_functional_architecture
-entity-summary: 确保简明精益的建筑实践得到支持和重视。
-modified: 20261213020258000
+entity-summary: 建造巨型结构需要超乎想象的资源存贮和预案计划。我们正在迈向宏观工程的全新层面。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 建筑大师
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 建造巨型结构需要超乎想象的资源存贮和预案计划。我们正在迈向宏观工程的全新层面。
+> 确保简明精益的建筑实践得到支持和重视。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_master_builders`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2248-L2294`
+* ''实装修正''：巨型结构建造速度 `+50%`；巨型结构建造上限 `+1`
+* ''可见/前置条件关联''：[[建筑大师]] (`ap_master_builders`)
+
+!!! 内阁席位实装参数（`councilor_functional_architecture`）
+
+* ''适用职业''：行政官
+* ''前置国策''：[[实用建筑]] (`civic_functional_architecture`)
+* ''实装修正''：基础设施建造速度 `+2%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''C'' |
+|''前置 / 互斥条件'' |`>1` AP、`tech_mega_engineering`、`is_nomadic = no` |
+|''精确修正与 `file:line`'' |巨构建造速度 `+50%`、巨构并发上限 `+1` |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_master_builders |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |实用建筑 `civic_functional_architecture` |
+|''允许职业'' |行政官 |
+|''每级技能加成与特殊机制'' |每级：行星建造速度 +2% |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

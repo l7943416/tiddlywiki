@@ -1,16 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Supremacy
 entity-ids: tradition_supremacy
-modified: 20261213020258000
+entity-summary: 星系的未来属于最强有力的征服者。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 至高
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 星系的未来属于最强有力的征服者。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_supremacy`）
+
+* ''源码位置''：`common/tradition_categories/00_supremacy.txt:L1-L64`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''科技流'' |''A''（3–5 槽） |
+|''凝聚力 / 飞升速冲'' |''B''（4–6 槽） |
+|''精铺 / 铁乌龟'' |''A''（3–5 槽） |
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''综合评级'' |''S'' |
+|''征服 / 天灾'' |''S''（1–3 槽） |
+|''核心战法定位'' |射速 `+10%`、海容 `+20/+20%`、战争学说必选 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

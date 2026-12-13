@@ -1,6 +1,6 @@
 caption: 04.05 · 游牧巨企与格式塔
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: 04_主流流派构筑_运营与环境评价.md
 stellaris-anchor: 04_nomad_corp
 stellaris-kind: chapter
@@ -385,7 +385,7 @@ AP 5 开 `宇宙创生` 造非生物船机械舰队 `神秘战巡舰`（`cosmo_c
 
 ##### 同定位竞品横向对比
 
-对比 `虚境铸就`（`origin_shroud_forged`，详见 `builds/01_tech_rush.md` / `builds/03_conquest_and_crisis.md`）：`虚境铸就` 靠左线事件上限更高，但需精细压泽珞赤字；《[资源统合](<#资源统合>)》零事件风险、零食物零消费品，是容错率最高的纯机械铺球构筑。
+对比 `虚境铸就`（`origin_shroud_forged`，详见 `builds/01_tech_rush.md` / `builds/03_conquest_and_crisis.md`）：`虚境铸就` 靠左线事件上限更高，但需精细压[泽珞](<#泽珞>)赤字；《[资源统合](<#资源统合>)》零事件风险、零食物零消费品，是容错率最高的纯机械铺球构筑。
 
 ---
 
@@ -478,7 +478,7 @@ AP 3 走 `纯净`（`tradition_purity`，荒野唯一可选飞升传统树，内
 2. **`v4.6.1` 实装修复与遗留脚本缺陷核验**：
    - **漏洞 A（已于 `v4.6.1` 修复）**： 的 9 项 `tenet_lost_makers_*` 现已全部补齐 `has_country_flag = lost_maker_directive_reinstated`（由  写入），不再于恢复失落指令前污染抽卡池。
    - **漏洞 B（`v4.6.1` 仍未修复 — 泽珞与[阿达卡利亚](<#阿达卡利亚>)科技进度永不触发）**：（`forceofwill.3500`，`:1267-1268`）仍误写为复数 `lost_makers_precursor_zroni` / `adakkaria`（实际旗标为单数 `lost_maker_precursor_*`），导致这两条先驱线应得的 `25% tech_psionic_theory` 进度依然失效。
-   - **漏洞 C（`v4.6.1` 仍未修复 — 因内特贸易体先驱卡死终局项目）**：（`forceofwill.3350`）`desc` 块已检查 `completed_inetian_traders_precursor`，但 `option` 触发块仍遗漏该旗标；若玩家**先找到因内特贸易体母星再完成第 3 记忆项目**，依然会漏开终局项目 `LOST_MAKERS_RECOVER_LOST_DIRECTIVE`（实战中务必在发现母星前先做完 3 个记忆项目）。
+   - **漏洞 C（`v4.6.1` 仍未修复 — [因内特贸易体](<#因内特贸易体>)先驱卡死终局项目）**：（`forceofwill.3350`）`desc` 块已检查 `completed_inetian_traders_precursor`，但 `option` 触发块仍遗漏该旗标；若玩家**先找到因内特贸易体母星再完成第 3 记忆项目**，依然会漏开终局项目 `LOST_MAKERS_RECOVER_LOST_DIRECTIVE`（实战中务必在发现母星前先做完 3 个记忆项目）。
 
 ---
 

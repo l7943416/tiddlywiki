@@ -1,17 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 局势
 entity-en: Passenger Satisfaction
 entity-ids: situation_passenger_satisfaction
 entity-summary: 这艘迅游舰将通过平衡乘客的愿望和船员的需求，永远遨游星际。完成乘客或船员合约都会影响当前局势。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/局势 Stellaris v4.6.1 agent-inbox
 title: 旅客满意度
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这艘迅游舰将通过平衡乘客的愿望和船员的需求，永远遨游星际。完成乘客或船员合约都会影响当前局势。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''分类与机制'' |帝国关切 |
+|''阶段与月进度方向'' |7阶 (1→100→300→700→900→999→1000) · 双向 |
+|''可选方针（Approaches）与关键效果'' |《严格的行程》；《引导式休闲》；《甲板嘉年华》 |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

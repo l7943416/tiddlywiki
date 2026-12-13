@@ -1,16 +1,31 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 虚境庇护者
 entity-ids: the_black_river
-entity-summary: 虚境庇护者类别：`minor_patron`。
-modified: 20261213020258000
+entity-summary: 河道虽明，暗礁未知。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/虚境庇护者 Stellaris v4.6.1 agent-inbox
 title: 幽黑之长河
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 河道虽明，暗礁未知。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.5 · 虚境庇护者、契约与灵能光环全表]]
+
+|!属性项 |!实装内容与评级 |
+|''类别'' |minor_patron |
+|''召命／试炼数'' |召命0 / 试炼0 |
+|''核心契约效果与说明'' |虚境事件链解锁 |
 
 !! 核心定义与主要出处
 
 * [[08.5 · 虚境庇护者、契约与灵能光环全表]]
+
+{{||群星知识库/词条反链}}

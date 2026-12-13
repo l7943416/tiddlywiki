@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Naval Contractors
 entity-ids: civic_naval_contractors
-modified: 20261213020258000
+entity-summary: 此寰宇企业是通过承包业务给数个半自主的承包商来维持其舰队规模。这些承包商会相互竞争来赢取政府的委托。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 舰队承包商
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 此寰宇企业是通过承包业务给数个半自主的承包商来维持其舰队规模。这些承包商会相互竞争来赢取政府的委托。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_naval_contractors`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L140-L204`
+* ''实装修正''：海军容量 `+15%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+* ''选取/互斥条件关联''：[[公民兵役]] (`civic_citizen_service`)、[[纯粹军国主义]] (`ethic_absolute_militarist`)、[[极端军国主义]] (`ethic_fanatic_militarist`)、[[军国主义]] (`ethic_militarist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；全兼容；需军国；禁公民兵役 |
+|''核心机制与修正摘要'' |海军容量 `+15%`、《四海皆臣》 `+2` 佣兵飞地上限 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_naval_contractors`（海军采购官 / 司令 / 造船速度 `+1%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,27 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 灵能光环
 entity-ids: end_aura
-entity-summary: 所属庇护者：`end_of_the_cycle`。
-modified: 20261213020258000
+entity-summary: 所属庇护者：end_of_the_cycle；强度档位数：3 级
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/灵能光环 Stellaris v4.6.1 agent-inbox
 title: 终末光环
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.5 · 虚境庇护者、契约与灵能光环全表]]
+
+|!属性项 |!实装内容与评级 |
+|''所属庇护者'' |end_of_the_cycle |
+|''强度档位数'' |3 级 |
+|''各强度级核心修正摘要'' |L1 owner_fleet:ships_upkeep_mult=-0.1；L1 owner_fleet:ship_ftl_jumpdrive_range_mult=0.5；L1 owner_planet:station_researchers_produces_mult=0.3 |
 
 !! 核心定义与主要出处
 
 * [[08.5 · 虚境庇护者、契约与灵能光环全表]]
+
+{{||群星知识库/词条反链}}

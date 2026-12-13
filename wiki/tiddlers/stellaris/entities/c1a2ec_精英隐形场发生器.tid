@@ -1,18 +1,64 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件
 entity-category: 甲盾与辅件
 entity-ids: CLOAKING_3, CORVETTE_CLOAKING_3, DESTROYER_CLOAKING_3, CRUISER_CLOAKING_3, SCIENCE_CLOAKING_3, GRAVITY_SNARE_CLOAKING_3
 entity-summary: 以往典型的隐形技术会对舰船上相对精密的仪器造成严重的损害。但是精英隐形场的出现让这样的担忧显得过时。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 精英隐形场发生器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 以往典型的隐形技术会对舰船上相对精密的仪器造成严重的损害。但是精英隐形场的出现让这样的担忧显得过时。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_CLOAKING_3` |auxiliary / A 槽 |`-35` |造:45 合金、8 异星天然气、8 稀有水晶｜维:0.23 能量币、0.23 食物、0.04 合金 |隐形强度 `+3`；护盾无效化 `+100%` |
+|`DESTROYER_CLOAKING_3` |auxiliary / A 槽 |`-35` |造:45 合金、8 异星天然气、8 稀有水晶｜维:0.23 能量币、0.23 食物、0.04 合金 |隐形强度 `+2`；护盾无效化 `+100%` |
+|`CRUISER_CLOAKING_3` |auxiliary / A 槽 |`-70` |造:113 合金、23 异星天然气、23 稀有水晶｜维:0.45 能量币、0.45 食物、0.09 合金 |隐形强度 `+1`；护盾无效化 `+100%` |
+|`SCIENCE_CLOAKING_3` |auxiliary / S 槽 |`0` |造:—｜维:— |隐形强度 `+3`；护盾无效化 `+100%`；护盾无效化 `+50%` |
+|`GRAVITY_SNARE_CLOAKING_3` |auxiliary / S 槽 |`0` |造:—｜维:— |隐形强度 `+3`；兽群捕获率 `+0.09`；护盾无效化 `+100%` |
+|`WAYSTATION_CLOAKING_3` |auxiliary / A 槽 |`0` |造:—｜维:— |隐形强度 `+3`；护盾无效化 `+100%`；护盾无效化 `+50%` |
+
+* ''前置科技''：[[精英隐形场]] (`tech_cloaking_3`)
+* ''升级去向''：[[暗物质隐形场发生器]] (`SCIENCE_CLOAKING_DARK_MATTER`)、[[暗物质隐形场发生器]] (`GRAVITY_SNARE_CLOAKING_DARK_MATTER`)、[[暗物质隐形场发生器]] (`WAYSTATION_CLOAKING_DARK_MATTER`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |3 档船型模板 · 电力 -35/-35/-70 |
+|''造价·原生硬化·光环与特殊词条'' |小船→大船隐形强度 +3/+2/+1；隐身时护盾削减 100% |
+|''评级与解锁科技'' |''B'' · 精英隐形场 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |aux/auxiliary/standard |
+|''电力·基础造价'' |电-35｜合金45 异星天然气8 稀有水晶8 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_cloaking_strength_add=3 |
+|''前置科技与光环'' |tech_cloaking_3 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/auxiliary/standard |
+|''电力·基础造价'' |电0｜无 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_cloaking_strength_add=3 |
+|''前置科技与光环'' |tech_cloaking_3 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

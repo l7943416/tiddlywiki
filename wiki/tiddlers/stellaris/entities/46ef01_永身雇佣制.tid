@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Permanent Employment
 entity-ids: civic_permanent_employment
-modified: 20261213020258000
+entity-summary: 寰宇企业能够保证其雇员“永远”不会没有工作。永远。在雇员的生命之烛燃尽之后，他们的尸体会被重新分配到一些简单的工作，这样他们依然能够供养家庭，并且偿还自己的债务。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 永身雇佣制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 寰宇企业能够保证其雇员“永远”不会没有工作。永远。在雇员的生命之烛燃尽之后，他们的尸体会被重新分配到一些简单的工作，这样他们依然能够供养家庭，并且偿还自己的债务。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_permanent_employment`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L997-L1061`
+* ''所需扩展包''：[[死灵族]]
+* ''实装修正''：增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+* ''选取/互斥条件关联''：[[纯粹平等主义]] (`ethic_absolute_egalitarian`)、[[平等主义]] (`ethic_egalitarian`)、[[极端平等主义]] (`ethic_fanatic_egalitarian`)、[[克隆大军]] (`origin_clone_army`)、[[义体信条]] (`origin_cybernetic_creed`)、[[演化猎手]] (`origin_evolutionary_predators`)、[[机械师]] (`origin_mechanists`)、[[食尸文化]] (`origin_necrophage`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；全兼容；非平等/非机械；禁噬尸/机工/克隆/义体/生育/进掠 |
+|''核心机制与修正摘要'' |解锁停尸房组装零自身维护僵尸劳工/平民（禁统治与专家岗，全岗 `-25%`/平民 `-50%` 效率） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_permanent_employment`（劳力派遣主管 / 官员 / 额外人口生长 `+1%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

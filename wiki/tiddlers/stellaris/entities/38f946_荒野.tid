@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Wilderness
 entity-ids: trait_wilderness
-modified: 20261213020258000
+entity-summary: 这个物种作为一种互利共生体，其思想与产出已与环境深度融合，难以分离辨别。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 荒野
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个物种作为一种互利共生体，其思想与产出已与环境深度融合，难以分离辨别。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_wilderness`）
+
+* ''源码位置''：`common/traits/15_biogenesis_species_traits.txt:L1746-L1784`
+* ''特质/选取点数''：`0`
+* ''适用物种原型''：生物物种、石质物种
+* ''互斥条目''：孵化者 (`trait_incubator`)、四海为家 (`trait_nomadic`)、安土重迁 (`trait_sedentary`)、仓内生养 (`trait_vat_grown`)、早产 (`trait_nascent_stage`)、职业基因组 (`trait_auto_mod_biological`)、适应变异 (`trait_adaptive_mutations`)
+* ''实装修正''：都市星球宜居性 `-200%`；机械星球宜居性 `-200%`；遗落星球宜居性 `-200%`；蜂巢星球宜居性 `-200%`；环形世界宜居性 `-200%`；破碎之环宜居性 `-200%`；纳米星球宜居性 `-200%`；轨道居住站宜居性 `-200%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 类别'' |`0` / `默认` |
+|''互斥 / 限制'' |互斥孵化/迁徙/自动改造等 7 项 |
+|''核心效果与源码行号'' |禁用人工星球宜居（`-200%`） |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

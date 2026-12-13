@@ -1,17 +1,61 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Teachers of the Shroud
 entity-ids: origin_shroudwalker_apprentice
-modified: 20261213020258000
+entity-summary: 警告：禁用除灵能飞升以外所有的飞升路线。 早在他们踏入星系舞台之前，他们的文明就受到了虚境行者集会的支持和塑造成型。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 虚境导师
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除灵能飞升以外所有的飞升路线。 早在他们踏入星系舞台之前，他们的文明就受到了虚境行者集会的支持和塑造成型。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_shroudwalker_apprentice`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L1701-L1745`
+* ''所需扩展包''：[[四海皆臣]]
+* ''选取/互斥条件关联''：[[强化改造集市]] (`civic_augmentation_bazaars`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[自然设计]] (`civic_natural_design`)、[[纯粹唯心主义]] (`ethic_absolute_spiritualist`)、[[极端唯心主义]] (`ethic_fanatic_spiritualist`)、[[唯心主义]] (`ethic_spiritualist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《四海皆臣》 / 兼容游牧 |
+|''核心机制与关键前提'' |需唯心且非机械（禁洁癖/自然/强改集市）；开局潜灵+保底《灵能理论》+跳过《心胜于物》 |
+|''源码行号与评分'' |/ `4.42` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |是 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_shroudwalker_apprentice |
+|''说明'' |可选起源 |
+
+!!! 来源：[[04.02 · 凝聚力与飞升速冲流最优构筑与竞品对比指南]]
+
+|!属性项 |!实装内容与评级 |
+|''核心机制与启动速度'' |12–18 年直入虚境 vs 跳过数字化等待直生效合飞 |
+|''峰值定位与版本适配'' |前者赢早期光环/泽珞，后者赢人格仓库超高科研上限 |
+|''综合评级'' |S / A+ 级（双线） |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

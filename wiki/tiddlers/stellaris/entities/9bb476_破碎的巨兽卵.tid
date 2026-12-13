@@ -1,19 +1,59 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Shattered Egg
 entity-ids: behemoth_big_egg, behemoth_egg_ruined, behemoth_big_egg_ruined
 entity-summary: 噬天巨兽诞生后只剩下这些残骸。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 破碎的巨兽卵
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 噬天巨兽诞生后只剩下这些残骸。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构实装参数（`behemoth_big_egg`）
+
+* ''巨构阶段（共 1 阶）''：[[破碎的巨兽卵]] (`behemoth_big_egg_ruined`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |1 |
+|''包含阶段 ID'' |`behemoth_big_egg_ruined` |
+|''源码文件与前置'' |· 无前置 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:无/特例｜维:0 |
+|''帝国/星系修正与产出'' |噬天巨兽诞生后只剩下这些残骸。 |
+|''家族/前置/选址条件'' |家族:behemoth_egg · 起始阶段/独立 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |behemoth_egg_ruined |
+|''所属家族／阶段'' |behemoth_egg |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |behemoth_big_egg_ruined |
+|''所属家族／阶段'' |behemoth_big_egg |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

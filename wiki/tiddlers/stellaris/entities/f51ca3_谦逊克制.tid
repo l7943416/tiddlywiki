@@ -1,18 +1,57 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Humility
 entity-ids: tenet_humility
-modified: 20261213020258000
+entity-summary: 无节制将会拖累灵魂。谦卑的存在为精神留下更多滋养。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 谦逊克制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 无节制将会拖累灵魂。谦卑的存在为精神留下更多滋养。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_humility`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L2641-L2728`
+* ''信条优先级 / 起始阶位''：`default` / 第 `1` 阶
+* ''第 1 阶实装效果''：幸福度 `+10%`；人口住房使用 `-10%`；tenet_humility_living_standard_tt；稳定度 `+3`；人口维护费 `-20%`
+* ''第 2 阶实装效果''：幸福度 `+15%`；人口住房使用 `-20%`；tenet_humility_living_standard_tt；稳定度 `+5`；人口维护费 `-30%`
+* ''第 3 阶实装效果''：幸福度 `+20%`；人口住房使用 `-30%`；tenet_humility_living_standard_tt；稳定度 `+7`；人口维护费 `-40%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''池权重与前提'' |`默认` / 唯心 |
+|''常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名'' |常规幸福 `+10/15/20%`、住房 `−10/20/30%`、解锁低维护生活标准；格式塔稳定 `+3/5/7`、人口维护 `−20/30/40%` |
+|''评级与行号'' |''B'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_humility |
+|''说明'' |《意志之力》信条 |
+
+!!! 来源：[[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |生活标准（Living Standards） |
+|''直接人口修正（Pop Group Modifier）'' |pop_category_rulers_consumer_goods_upkeep_add=0.5；pop_category_specialists_consumer_goods_upkeep_add=0.25；pop_category_workers_consumer_goods_upkeep_add=0.1；pop_category_civilians_consumer_goods_upkeep_add=0.1；等共8项 |
+|''官方案例说明'' |谦逊克制强调政治中的谦逊和尊重，使所有人的声音都得到倾听。 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[08.4 · 物种权利全表（生活标准／公民权／奴隶制／净化／兵役）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,15 +1,55 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: CORVETTE_BIO_ANTIMATTER_REACTOR, DESTROYER_BIO_ANTIMATTER_REACTOR, CRUISER_BIO_ANTIMATTER_REACTOR, BATTLESHIP_BIO_ANTIMATTER_REACTOR, TITAN_BIO_ANTIMATTER_REACTOR, JUGGERNAUT_BIO_ANTIMATTER_REACTOR
-modified: 20261213020258000
+entity-summary: 通过利用正反物质结合产生的能源，我们生成舰船能源的效率将会远超核聚变。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 反物质代谢
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 通过利用正反物质结合产生的能源，我们生成舰船能源的效率将会远超核聚变。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_BIO_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`170` |造:119 食物｜维:0.22 能量币、0.08 食物 |— |
+|`DESTROYER_BIO_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`320` |造:238 食物｜维:0.44 能量币、0.15 食物 |— |
+|`CRUISER_BIO_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`620` |造:472.5 食物｜维:0.88 能量币、0.31 食物 |— |
+|`BATTLESHIP_BIO_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`1250` |造:945 食物｜维:1.76 能量币、0.62 食物 |— |
+|`TITAN_BIO_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`2500` |造:1890 食物｜维:3.51 能量币、1.23 食物 |— |
+|`JUGGERNAUT_BIO_ANTIMATTER_REACTOR` |反应堆 / S 槽 |`8460` |造:5670 食物｜维:12.3 能量币、4.3 食物 |— |
+|`PLATFORM_BIO_ANTIMATTER_REACTOR` |反应堆 / L 槽 |`440` |造:238 食物｜维:0.44 能量币、0.15 食物 |— |
+|`STARBASE_BIO_ANTIMATTER_REACTOR` |反应堆 / L 槽 |`4250` |造:—｜维:— |— |
+
+* ''前置科技''：[[反物质能源]] (`tech_antimatter_power`)
+* ''升级去向''：[[零点能代谢]] (`CORVETTE_BIO_ZERO_POINT_REACTOR`)、[[零点能代谢]] (`DESTROYER_BIO_ZERO_POINT_REACTOR`)、[[零点能代谢]] (`CRUISER_BIO_ZERO_POINT_REACTOR`)、[[零点能代谢]] (`BATTLESHIP_BIO_ZERO_POINT_REACTOR`)、[[零点能代谢]] (`TITAN_BIO_ZERO_POINT_REACTOR`)、[[零点能代谢]] (`JUGGERNAUT_BIO_ZERO_POINT_REACTOR`)、[[零点能代谢]] (`PLATFORM_BIO_ZERO_POINT_REACTOR`)、[[零点能代谢]] (`STARBASE_BIO_ZERO_POINT_REACTOR`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/reactor/bioship |
+|''电力·基础造价'' |电170｜粮119 |
+|''前置科技与光环'' |tech_antimatter_power |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/reactor/bioship |
+|''电力·基础造价'' |电440｜粮238 |
+|''前置科技与光环'' |tech_antimatter_power |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,15 +1,46 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: BIO_SHIP_THRUSTER_5, DESTROYER_BIO_SHIP_THRUSTER_5, CRUISER_BIO_SHIP_THRUSTER_5, BATTLESHIP_BIO_SHIP_THRUSTER_5, TITAN_BIO_SHIP_THRUSTER_5, COLOSSUS_BIO_SHIP_THRUSTER_5
-modified: 20261213020258000
+entity-summary: 在舰船的组织内嵌入暗物质使其可以在空间之间“游动”，通过违背常规物理定律和目前对推进的理解的方式进行移动。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 暗物质太空运动器官
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在舰船的组织内嵌入暗物质使其可以在空间之间“游动”，通过违背常规物理定律和目前对推进的理解的方式进行移动。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`BIO_SHIP_THRUSTER_5` |推进器 / S 槽 |`-30` |造:42 食物、1 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+20` |
+|`DESTROYER_BIO_SHIP_THRUSTER_5` |推进器 / S 槽 |`-60` |造:84 食物、2 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+16` |
+|`CRUISER_BIO_SHIP_THRUSTER_5` |推进器 / S 槽 |`-120` |造:168 食物、4 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+12` |
+|`BATTLESHIP_BIO_SHIP_THRUSTER_5` |推进器 / S 槽 |`-240` |造:336 食物、8 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+800%` |
+|`TITAN_BIO_SHIP_THRUSTER_5` |推进器 / S 槽 |`-480` |造:672 食物、16 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+400%` |
+|`COLOSSUS_BIO_SHIP_THRUSTER_5` |推进器 / S 槽 |`-600` |造:1050 食物、32 暗物质｜维:— |基础舰船速度 `+125%` |
+
+* ''前置科技''：[[暗物质推进]] (`tech_dark_matter_propulsion`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/thruster/bioship |
+|''电力·基础造价'' |电-30｜粮42 暗物质1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_base_speed_mult=1.25；ship_evasion_add=20 |
+|''前置科技与光环'' |tech_dark_matter_propulsion |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,18 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 行星地貌
 entity-en: Shroudgate
 entity-ids: d_shroudgate
 entity-summary: 尝试刺穿虚境导致了当地野生动物的袭击。我们暂时封存了这片区域，但只要投入适当资源可以永久封上这个传送门。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/行星地貌 Stellaris v4.6.1 agent-inbox
 title: 虚境之门
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 尝试刺穿虚境导致了当地野生动物的袭击。我们暂时封存了这片区域，但只要投入适当资源可以永久封上这个传送门。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 行星地貌实装参数（`d_shroudgate`）
+
+* ''建造成本''：100 泽珞
+* ''实装修正''：星球：最大区划数 `-1`；星球：稳定度 `-5`；星球：住房 `-10%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''占据惩罚与护林员／特殊增益'' |最大区划上限 -1；稳定度 -5；住房 -10% |
+|''拆除成本与限制'' |拆除: 泽珞 100 |
+|''来源脚本模块'' |v4.6.1 实装生效 |
+
+!!! 来源：[[09.7 · 全 70 项行星自然修正效果全表]]
+
+|!属性项 |!实装内容与评级 |
+|''静态修正键名'' |shroud_portal |
+|''基础生成权重'' |条件生成 |
+|''实装数值修正（Habitability / Jobs / Districts）'' |pop_happiness=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
+
+!!! 来源：[[09.7 · 全 70 项行星自然修正效果全表]]
+
+|!属性项 |!实装内容与评级 |
+|''静态修正键名'' |shroud_portal_gestalt |
+|''基础生成权重'' |条件生成 |
+|''实装数值修正（Habitability / Jobs / Districts）'' |planet_jobs_unity_produces_mult=-0.1；logistic_growth_mult=-0.1；planet_jobs_worker_produces_mult=-0.1；planet_stability_add=-10 |
 
 !! 核心定义与主要出处
 
 * [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
 * [[09.7 · 全 70 项行星自然修正效果全表]]
+
+{{||群星知识库/词条反链}}

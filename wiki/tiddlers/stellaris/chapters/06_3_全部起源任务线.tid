@@ -1,6 +1,6 @@
 caption: 06.3 · 全部起源任务线
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: 06_事件链_裂隙考古遗珍与危机.md
 stellaris-anchor: 06_origin_chains
 stellaris-kind: chapter
@@ -48,7 +48,7 @@ type: text/markdown
 | [神圣之路](<#神圣之路>)（origin_sacred_path） | 限游牧＋唯心主义；`ai_playable = no`；**永远不可定居** | 开局 5 天后启动圣地朝圣事件链，解锁专属祝圣方舟区划特化 |
 | [可汗后裔](<#可汗后裔>)（origin_heirs_of_the_khan） | 限游牧＋军国主义；禁格式塔／民主制／巨企；`ai_playable = no`；**永远不可定居** | 常驻跃迁充能时间 -30%、基础舰船航速 +30%；无掠夺者设置下仍强制生成 1 星系同族掠夺者；每 100–300 天有 12.5% 概率触发「篡位活动」(`heirs_military_contract_special`) 合约、20% 概率遭猎杀舰队追击；玩家游玩时中期必定触发部落崛起，若摧毁虚空居所引发崛起且击毁最多掠夺者舰队，**玩家可亲自继任大可汗**并解锁附属国类型「辖地」(`preset_satrapy`) |
 
-- **`Patch 4.6` / `4.6.1` 补丁修正**：`4.6` 修复了[首都方舟](<#首都方舟>)位于超空间航道中接受「冠军之铸现场秀！」(`NAME_Champions_Forge_Enclave`) 邀请时漏刷虫洞特殊项目的问题，并将游牧「整备方舟舰」任务链中的「[解析自复制信号](<#解析自复制信号>)」(`NOMAD_CHECKLIST_DECIPHER_SIGNAL`) 改为源星系「已探索」即可完成（无需完全勘测）；`4.6.1` 将「[黄金博物馆](<#黄金博物馆>)」(`building_golden_museum`) 限制为每帝国 1 座，允许「[黄金世代](<#黄金世代>)」领袖习得「[博学多识](<#博学多识>)」(`leader_trait_erudite`) 特质并正常获得「[天赋](<#天赋>)」(`tradition_aptitude`) 与「[优化神经学](<#优化神经学>)」(`tr_purity_optimized_neurology`) 传统赋予的通用特质，同时在 9 大「[失落造主](<#失落造主>)」先驱信条追加 `lost_maker_directive_reinstated` 旗标门槛以修复过早开放问题并为其起源特质补充奴隶价格（注：事件 `forceofwill.3500` 中泽珞／[阿达卡利亚](<#阿达卡利亚>)先驱旗标拼写误用复数 `lost_makers_precursor_*` 导致 `tech_psionic_theory` +25% 进度分支不触发，以及 `forceofwill.3350` 选项条件漏列 `completed_inetian_traders_precursor` 的两处脚本瑕疵在 `4.6.1` 中仍未修复）。
+- **`Patch 4.6` / `4.6.1` 补丁修正**：`4.6` 修复了[首都方舟](<#首都方舟>)位于超空间航道中接受「冠军之铸现场秀！」(`NAME_Champions_Forge_Enclave`) 邀请时漏刷虫洞特殊项目的问题，并将游牧「整备方舟舰」任务链中的「[解析自复制信号](<#解析自复制信号>)」(`NOMAD_CHECKLIST_DECIPHER_SIGNAL`) 改为源星系「已探索」即可完成（无需完全勘测）；`4.6.1` 将「[黄金博物馆](<#黄金博物馆>)」(`building_golden_museum`) 限制为每帝国 1 座，允许「[黄金世代](<#黄金世代>)」领袖习得「[博学多识](<#博学多识>)」(`leader_trait_erudite`) 特质并正常获得「[天赋](<#天赋>)」(`tradition_aptitude`) 与「[优化神经学](<#优化神经学>)」(`tr_purity_optimized_neurology`) 传统赋予的通用特质，同时在 9 大「[失落造主](<#失落造主>)」先驱信条追加 `lost_maker_directive_reinstated` 旗标门槛以修复过早开放问题并为其起源特质补充奴隶价格（注：事件 `forceofwill.3500` 中[泽珞](<#泽珞>)／[阿达卡利亚](<#阿达卡利亚>)先驱旗标拼写误用复数 `lost_makers_precursor_*` 导致 `tech_psionic_theory` +25% 进度分支不触发，以及 `forceofwill.3350` 选项条件漏列 `completed_inetian_traders_precursor` 的两处脚本瑕疵在 `4.6.1` 中仍未修复）。
 
 ---
 

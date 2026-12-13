@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Pleasure Seekers
 entity-ids: civic_pleasure_seekers
-modified: 20261213020258000
+entity-summary: 这个社会满足于自身的完美。那些被特权社会阶级提升的人已经屈服于这种崇尚享受和娱乐而不用顾忌通常由其他人来承担成本的文化。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 寻乐者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个社会满足于自身的完美。那些被特权社会阶级提升的人已经屈服于这种崇尚享受和娱乐而不用顾忌通常由其他人来承担成本的文化。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_pleasure_seekers`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L2281-L2335`
+* ''实装修正''：增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[企业享乐主义]] (`civic_corporate_hedonism`)、[[压迫性独裁]] (`civic_dystopian_society`)、[[同甘共苦]] (`civic_shared_burden`)、[[奴贩公会]] (`civic_slaver_guilds`)、[[尚武文化]] (`civic_warrior_culture`)、[[强制重置]] (`origin_unplugged`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；全兼容；禁尚武/同甘共苦/奴贩/独裁/强制重置 |
+|''核心机制与修正摘要'' |`4.5+` 享乐生活标准增速封顶 `+30%` 且 `4.5.3` 舒适耗减半，配公民教育平民流强力 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_pleasure_seekers`（奢享部长 / 全职类 / 统治者幸福 `+4%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

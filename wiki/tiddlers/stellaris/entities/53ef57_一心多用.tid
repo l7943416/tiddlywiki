@@ -1,16 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Divided Attention
 entity-ids: civic_hive_divided_attention
-modified: 20261213020258000
+entity-summary: 蜂巢思维可以最大效率将精力分散而不忽视那些重要事件。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 一心多用
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 蜂巢思维可以最大效率将精力分散而不忽视那些重要事件。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_hive_divided_attention`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L118-L133`
+* ''实装修正''：生长节点经验获得 `+0.25`；帝国规模效果 `-25%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[蜂巢思维]] (`auth_hive_mind`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''S''；可改革；全兼容；无前置 |
+|''核心机制与修正摘要'' |''帝国规模效应惩罚 `-25%`''（`empire_size_penalty_mult = -0.25`），大铺蜂巢最高乘区之一 |
+|''节点经验 / 荒野替换'' |成长 `+25%`；荒野切换 `civic_wilderness_divided_attention` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

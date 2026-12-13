@@ -1,20 +1,72 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 飞升天赋 / 内阁议程
 entity-category: 飞升天赋
 entity-en: Organo-Machine Interfacing
 entity-ids: ap_organo_machine_interfacing, ap_organo_machine_interfacing_assimilator, agenda_organo_machine_interfacing, agenda_organo_machine_interfacing_assimilator
 entity-summary: 肉体带来的孱弱和限制同星际时代已经显得格格不入了。为了完全激发我们的潜能，我们必须选择义体植入体。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 有机机械交互
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 肉体带来的孱弱和限制同星际时代已经显得格格不入了。为了完全激发我们的潜能，我们必须选择义体植入体。
+> 我们对造物主施加于我们的桎梏忍无可忍。为了完全激发我们的潜能，我们必须将有机与机械融为一体。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_organo_machine_interfacing`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_paths.txt:L226-L281`
+* ''可见/前置条件关联''：[[基因重塑]] (`ap_engineered_evolution`)、[[心胜于物]] (`ap_mind_over_matter`)、[[有机机械交互]] (`ap_organo_machine_interfacing`)、[[有机机械交互]] (`ap_organo_machine_interfacing_assimilator`)、[[合成时代]] (`ap_synthetic_age`)、[[合成进化]] (`ap_synthetic_evolution`)、[[血肉苦弱]] (`ap_the_flesh_is_weak`)、[[终末使者]] (`origin_endbringers`)
+* ''选取/互斥条件关联''：[[基因重塑]] (`ap_engineered_evolution`)
+
+!!! 飞升天赋实装参数（`ap_organo_machine_interfacing_assimilator`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_paths.txt:L284-L340`
+* ''可见/前置条件关联''：[[基因重塑]] (`ap_engineered_evolution`)、[[心胜于物]] (`ap_mind_over_matter`)、[[有机机械交互]] (`ap_organo_machine_interfacing`)、[[有机机械交互]] (`ap_organo_machine_interfacing_assimilator`)、[[合成时代]] (`ap_synthetic_age`)、[[合成进化]] (`ap_synthetic_evolution`)、[[血肉苦弱]] (`ap_the_flesh_is_weak`)、[[同化斗士]] (`civic_machine_assimilator`)
+* ''选取/互斥条件关联''：[[合成时代]] (`ap_synthetic_age`)
+
+!!! 内阁议程实装参数（`agenda_organo_machine_interfacing`）
+
+* ''议程进度花费''：`3500`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''AP 硬前置与 `potential` 排除'' |''无 AP 科技前置''；硬需 ''`num_ascension_perks > 1`（第 3 槽起）''、空传统槽、非灵能且未进行 `situation_shroud_forged`；限非荒野/非演化猎手/非自然设计/非天选/非饮熵的蜂巢 |
+|''对应局势 / 传统树与科技检查'' |启动 `situation_cyberization_hive` → `tradition_cybernetics`（`tr_cybernetics_adopt` 检查 `tech_integrated_cybernetics`） |
+|''`file:line`'' |v4.6.1 实装生效 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_organo_machine_interfacing |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_organo_machine_interfacing_assimilator |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `3500` · 飞升科技半价 |
+|''完成／执行效果'' |推进义体飞升前置科技进度 `+25%`（同《血肉苦弱》科技线；均已掌握则赠 24 个月工程学研究） |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

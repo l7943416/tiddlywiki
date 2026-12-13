@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Seralune
 entity-ids: NAME_nomadic_princess
 entity-summary: 尽管塞拉伦涅如此年轻，却已饱经旅途的风霜。然而，她拥有一种让周围人感到安心的沉着，以及一份无所求的坚韧。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 塞拉伦涅
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 尽管塞拉伦涅如此年轻，却已饱经旅途的风霜。然而，她拥有一种让周围人感到安心的沉着，以及一份无所求的坚韧。
+> //在无尽的星海深处，有一个声音正呼唤我回家。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_nomadic_princess`）
+
+* ''级别与职业''：传说级英杰 · 行政官 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[亲外主义]] (`ethic_xenophile`)
+* ''自带领袖特质''：帝国代表 (`subclass_official_delegate`)、政治家 (`leader_trait_politician`)、改革家 (`leader_trait_reformer`)、失忆 (`leader_trait_amnesiac`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |传说级 · 行政官 · 亲外 · Lv4 |
+|''初始核心特质（含 ID）'' |帝国代表 `subclass_official_delegate`、政治家 `leader_trait_politician`、改革家 `leader_trait_reformer`、失忆 `leader_trait_amnesiac` |
+|''触发条件与配装评析'' |''S''｜触发：4.6 游牧城邦《冠军之铸现场秀》16% 概率替代招募；初带负面`失忆`，经星图事件链解锁《正统继承人》与《与生俱来之优雅》双命定特质及 1 艘民用方舟＋建造科技 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

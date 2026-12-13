@@ -1,17 +1,23 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 失落帝国
 entity-en: Fallen Empire
 entity-ids: fallen_empire
-entity-summary: 古老停滞的高科技失落帝国，持有暗物质科技与护卫/战列特殊船体。
-modified: 20261213020258000
+entity-summary: 来自 10 · 底层演算法与全数值公式手册：堕落帝国／觉醒帝国（fallen_empire / awakened_fallen_empire）：scaled_difficulty_bonuses = 1.0 → 元帅难度下直接获得 1.0 × (+50%) = +50%（1.50
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/失落帝国 Stellaris v4.6.1 agent-inbox
 title: 堕落帝国
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库实装机制摘录
+
+* ''来自 [[10 · 底层演算法与全数值公式手册]]''：堕落帝国／觉醒帝国（`fallen_empire` / `awakened_fallen_empire`）：`scaled_difficulty_bonuses = 1.0` → 元帅难度下直接获得 `1.0 × (+50%) = +50%`（`1.50x`）武器伤害与护盾/装甲/船体。
 
 !! 核心定义与主要出处
 
 * [[10 · 底层演算法与全数值公式手册]]
+
+{{||群星知识库/词条反链}}

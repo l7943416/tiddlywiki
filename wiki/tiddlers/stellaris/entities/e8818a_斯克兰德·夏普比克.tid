@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Skrand Sharpbeak
 entity-ids: NAME_Skrand_Sharpbeak
 entity-summary: 虽然过去的重担压在他的肩上，斯克兰德从未停止展望未来，而是带着热情和好奇心探索未知的世界。他庄重地宣誓履行自己的承诺。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 斯克兰德·夏普比克
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 虽然过去的重担压在他的肩上，斯克兰德从未停止展望未来，而是带着热情和好奇心探索未知的世界。他庄重地宣誓履行自己的承诺。
+> //“你的敌人将尝斯卡拉维德之怒。第一利爪号将再度翱翔于天际！”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Skrand_Sharpbeak`）
+
+* ''级别与职业''：传说级英杰 · 指挥官 · 初始 `Lv8` · 有限寿命
+* ''归属思潮''：[[军国主义]] (`ethic_militarist`)
+* ''自带领袖特质''：航母专精 (`leader_trait_carrier_specialization`)、[[工程师]] (`leader_trait_engineer`)、[[舰队司令]] (`subclass_commander_admiral`)、[[快速复原]] (`leader_trait_resilient`)、帝国之盾 (`leader_trait_survivalist`)、坚强不屈 (`leader_trait_unyielding`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |传说级 · 指挥官 · 军国 · Lv8 |
+|''初始核心特质（含 ID）'' |航母专精 `leader_trait_carrier_specialization`、工程师 `leader_trait_engineer`、舰队司令 `subclass_commander_admiral`、快速复原 `leader_trait_resilient`、帝国之盾 `leader_trait_survivalist`、坚强不屈 `leader_trait_unyielding` |
+|''触发条件与配装评析'' |''S''｜触发：激活星门 20%／50%（《星门之径》33%／67%）触发工程船修复《魔爪》航母；Lv8 传奇航母司令，附带专属远古羽族泰坦级旗舰《魔爪》（专属斯卡维德舰载机）及多阶段局势解锁该舰载机科技 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

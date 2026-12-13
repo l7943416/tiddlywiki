@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Scorched World Heralds
 entity-ids: civic_scorched_earth
-modified: 20261213020258000
+entity-summary: 热量渗透社会文化各方面，从传统礼仪到科技。他们视自身为星系之中的真正火焰霸主，向往仅适合嗜热生命存活的理想宇宙，而弱者只会拖累这一愿景的达成。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 炙热星球先驱
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 热量渗透社会文化各方面，从传统礼仪到科技。他们视自身为星系之中的真正火焰霸主，向往仅适合嗜热生命存活的理想宇宙，而弱者只会拖累这一愿景的达成。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_scorched_earth`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L4231-L4323`
+* ''所需扩展包''：[[地狱物种包]]
+* ''实装修正''：舰船武器射程 `+15%`；装甲值 `+15%`；舰船建造速度 `+15%`；海军容量 `+50%`；陆军生命值 `+0.4`；研究速度（材料学） `+50%`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[野蛮掠夺者]] (`civic_barbaric_despoilers`)、[[星间创世科技]] (`civic_corporate_guided_sapience`)、[[企业守护领]] (`civic_corporate_sovereign_guardianship`)、[[十字军之魂]] (`civic_crusader_spirit`)、[[死亡教团]] (`civic_death_cult`)、[[外交使团]] (`civic_diplomatic_corps`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[创世向导]] (`civic_guided_sapience`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''不可改革''；全兼容；限`嗜热者`（`INF`）+排外（非和平）；禁洁癖/外交等 |
+|''核心机制与修正摘要'' |射程/护甲/造船 `+15%`、舰容 `+50%`、陆军血 `+40%`、材料科研 `+50%`、炽炎净化总战（仅与嗜热者外交） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_infernal_scorcher`（炽炎鼓舞者 / 司令 / 厌战度 `-2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

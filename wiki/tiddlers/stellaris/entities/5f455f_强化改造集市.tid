@@ -1,19 +1,59 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 国民理念 / 星球建筑
 entity-category: 国民理念
 entity-en: Augmentation Bazaars
 entity-ids: civic_augmentation_bazaars, building_augmentation_bazaars
-entity-summary: 霓虹灯照亮着迷宫般的走廊，这里的植入体供应商和地下硬件诊所能满足各种无论上不上得了台面的控制植入物需求。
-modified: 20261213020258000
+entity-summary: 警告：禁用除义体飞升以外的所有飞升天赋。 现今的义体改造技术已经催生出迷宫般的市场，其中充斥着低廉的义体强化改造商店、阴暗的人体改造诊所以及明亮得令人不安的广告。不论你的收入水平如何，都可以体验肉体与电路的结合。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 强化改造集市
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除义体飞升以外的所有飞升天赋。 现今的义体改造技术已经催生出迷宫般的市场，其中充斥着低廉的义体强化改造商店、阴暗的人体改造诊所以及明亮得令人不安的广告。不论你的收入水平如何，都可以体验肉体与电路的结合。
+> 霓虹灯照亮着迷宫般的走廊，这里的植入体供应商和地下硬件诊所能满足各种无论上不上得了台面的控制植入物需求。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_augmentation_bazaars`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L1720-L1764`
+* ''所需扩展包''：[[机械时代]]
+* ''实装修正''：强化师贸易值 贸易 每100人口产出的 `+4`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[天选]] (`civic_chosen`)、[[天选主管]] (`civic_corporate_chosen`)、[[吸血企业]] (`civic_entropy_drinkers_corporate`)、[[天选之众]] (`civic_hive_chosen`)、[[先知网络]] (`civic_machine_chosen`)、[[终末使者]] (`origin_endbringers`)、[[演化猎手]] (`origin_evolutionary_predators`)、[[虚境导师]] (`origin_shroudwalker_apprentice`)
+
+!!! 星球建筑实装参数（`building_augmentation_bazaars`）
+
+* ''建造工期''：`480` 天
+* ''建造成本''：600 矿物 / 600 稀有水晶
+* ''月度维护''：5 能量币
+* ''实装修正''：星球：强化师岗位 `+100`；星球：岗位 `+200`；每月优化的自动改造特质人口 `+200`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''A''；''不可改革''；全兼容；非机械；禁天选/吸血及部分起源 |
+|''核心机制与修正摘要'' |每 `100` 强化师 `+4` 贸易，开局即持义体强化并可走义体贸易爆炸流 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_augmentation_bazaars`（植入体总监 / 官员,科学家 / 商人产出 `+1%`） |
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''B'' |
+|''造价 / 维护 / 限建与升级'' |造:定居:600 矿物；游牧:600 稀有水晶(×0.1)；480天｜维:5 能量｜集:government/urban · augmentation_bazaars |
+|''岗位与修正效果'' |+100 强化师岗位；(toxic_knights)+200 政客岗位；+200 官僚岗位；+200 月度自动适应特质转换 |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

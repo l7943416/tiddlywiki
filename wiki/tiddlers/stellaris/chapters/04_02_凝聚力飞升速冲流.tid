@@ -1,6 +1,6 @@
 caption: 04.02 · 凝聚力飞升速冲流
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: 04_主流流派构筑_运营与环境评价.md
 stellaris-anchor: 04_unity_rush
 stellaris-kind: chapter
@@ -186,7 +186,7 @@ type: text/markdown
 
 #### 前期（1–25 年）
 
-`origin_shroudwalker_apprentice` 开局直接通过  完成与[虚境行者城邦](<#虚境行者城邦>)建交、把星系内行星转为虚境星，并**直接把 `tech_psionic_theory`（《[灵能理论](<#灵能理论>)》）塞入永久备选，同时通过 `origin.5605`解锁星基建筑 `shroud_beacon`（《[虚境信标](<#虚境信标>)》）建造权限并获赠 `25` 稀有水晶**（刚好覆盖其 `500` 合金 + `25` 稀有水晶建造成本，开局并未预建在首都星基内）。前期可按需出售或使用稀有水晶换取初期矿物与能量爆发，同时在首任社会科学家完成 `tech_psionic_theory` 后，直接在第 2 传统开启 `tradition_psionics_shroud`（4.6 灵能重做，跳过 `ap_mind_over_matter` 并白嫖 `tech_telepathy` 选项），于 **12–18 年**触发 `shroud.2750` 启动 `situation_breach_shroud`（`0→500→750→1000`，基础 `5/月`，吃念动/灵视/心灵测绘各 `+5%` 及泽珞/星界线加速）。
+`origin_shroudwalker_apprentice` 开局直接通过  完成与[虚境行者城邦](<#虚境行者城邦>)建交、把星系内行星转为虚境星，并**直接把 `tech_psionic_theory`（《[灵能理论](<#灵能理论>)》）塞入永久备选，同时通过 `origin.5605`解锁星基建筑 `shroud_beacon`（《[虚境信标](<#虚境信标>)》）建造权限并获赠 `25` 稀有水晶**（刚好覆盖其 `500` 合金 + `25` 稀有水晶建造成本，开局并未预建在首都星基内）。前期可按需出售或使用稀有水晶换取初期矿物与能量爆发，同时在首任社会科学家完成 `tech_psionic_theory` 后，直接在第 2 传统开启 `tradition_psionics_shroud`（4.6 灵能重做，跳过 `ap_mind_over_matter` 并白嫖 `tech_telepathy` 选项），于 **12–18 年**触发 `shroud.2750` 启动 `situation_breach_shroud`（`0→500→750→1000`，基础 `5/月`，吃念动/灵视/心灵测绘各 `+5%` 及[泽珞](<#泽珞>)/星界线加速）。
 
 #### 中期（25–75 年）
 

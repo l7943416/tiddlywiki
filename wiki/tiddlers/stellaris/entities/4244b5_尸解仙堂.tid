@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: House of Apotheosis
 entity-ids: building_necrophage_house_of_apotheosis
-entity-summary: 一座无比恢弘的楼宇，供等待升格为主体物种的个体度过他们初始生命形态的最后时日。
-modified: 20261213020258000
+entity-summary: 一座无比恢弘的楼宇，供等待升格为的个体度过他们初始生命形态的最后时日。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 尸解仙堂
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一座无比恢弘的楼宇，供等待升格为的个体度过他们初始生命形态的最后时日。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_necrophage_house_of_apotheosis`）
+
+* ''建造工期''：`600` 天
+* ''建造成本''：50 异星天然气
+* ''月度维护''：5 能量币、1 异星天然气
+* ''前置科技''：[[腺体适应]] (`tech_glandular_acclimation`)
+* ''实装修正''：星球：岗位 `+600`；星球：岗位 `+400`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''A'' |
+|''造价 / 维护 / 限建与升级'' |造:50 异星天然气；定居:600 矿物；游牧:600 稀有水晶(×0.1)；600天｜维:5 能量、1 异星天然气｜集:government/urban · 科技:腺体适应 · necrophage |
+|''岗位与修正效果'' |+600 死徒岗位；(蜂巢/hive)+400 死徒岗位 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

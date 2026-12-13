@@ -1,19 +1,69 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 起源 / 物种大类
 entity-category: 起源
 entity-en: Wilderness
 entity-ids: origin_wilderness, WILDERNESS
-modified: 20261213020258000
+entity-summary: 警告：禁用除了 纯洁飞升以外的所有飞升路径。 这个实体无异于一个拥有智慧的生态圈：众多不同的生命形式早已融合成一个行星尺度的格式塔意识。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 生体荒野
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除了 纯洁飞升以外的所有飞升路径。 这个实体无异于一个拥有智慧的生态圈：众多不同的生命形式早已融合成一个行星尺度的格式塔意识。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_wilderness`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L692-L763`
+* ''所需扩展包''：[[生物创世纪]]
+* ''实装修正''：建造队列上限 `+5`
+* ''选取/互斥条件关联''：[[蜂巢思维]] (`auth_hive_mind`)、[[气候建模]] (`civic_astrometeorology_hive`)、[[寄生阶序]] (`civic_entropy_drinkers_hive_mind`)、[[培育蜂群]] (`civic_environmental_architects_hive`)、[[有机再加工]] (`civic_hive_catalytic_processing`)、[[天选之众]] (`civic_hive_chosen`)、[[电能共生]] (`civic_hive_galvanic_symbiosis`)、[[创世共生]] (`civic_hive_guided_sapience`)
+
+!!! 物种大类实装参数（`WILDERNESS`）
+
+* ''源码位置''：`common/species_classes/01_base_species_classes.txt:L303-L313`
+* ''所需扩展包''：[[生物创世纪]]
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《生物创世纪》 / 禁游牧与火山 |
+|''核心机制与关键前提'' |限蜂巢+生物船；生物质替代人口，`+5` 建造队列上限，锁《纯净》；配《巨兽之怒》25x 顶级 |
+|''源码行号与评分'' |/ `4.20`（25x 评 S） |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |否 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+|!属性项 |!实装内容与评级 |
+|''核心任务／局势机制'' |行星尺度格式塔生物圈，持续应对细胞退化与过度增殖事件 |
+|''关键路线选择'' |平衡生物圈承载度，避免触发负面修正「枯竭生物圈」 |
+|''终局核心收益与限制'' |强制''仅允许走「纯净」(`concept_purity_ascension`)''生物飞升；专属星球改造与增殖体验 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_wilderness |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

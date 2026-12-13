@@ -1,17 +1,36 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 国民理念 / 政府类型
 entity-category: 国民理念
 entity-en: Broadcasting Enclave
 entity-ids: gov_champions_forge_enclave, civic_champions_forge_enclave
-modified: 20261213020258000
+entity-summary: 一个游牧式的巨型企业在整个星系广播壮观的舰船竞赛，将战斗转化为娱乐，将冠军转化为商品。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 广播城邦
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一个游牧式的巨型企业在整个星系广播壮观的舰船竞赛，将战斗转化为娱乐，将冠军转化为商品。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_champions_forge_enclave`）
+
+* ''源码位置''：`common/governments/00_ai_governments.txt:L464-L477`
+* ''选取/互斥条件关联''：[[广播城邦]] (`civic_champions_forge_enclave`)
+
+!!! 国民理念实装参数（`civic_champions_forge_enclave`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L513-L522`
+* ''可见/前置条件关联''：[[格式塔意识]] (`ethic_gestalt_consciousness`)
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

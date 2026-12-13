@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 谍报行动
 entity-en: Spark Diplomatic Incident
 entity-ids: operation_diplomatic_incident
 entity-summary: 我们会充分利用两国外交上的薄弱联系，创造两国之间的尴尬。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/谍报行动 Stellaris v4.6.1 agent-inbox
 title: 引爆外交事故
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们会充分利用两国外交上的薄弱联系，创造两国之间的尴尬。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 谍报行动实装参数（`operation_diplomatic_incident`）
+
+* ''建造成本''：30 影响力
+* ''月度维护''：5 能量币
+* ''行动阶段数 / 目标''：`3` 阶段｜目标 `none`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''分类与阶段难度'' |操控信息 / 外交 · 3 阶（难度 5/5/5） |
+|''渗透门槛与资源消耗'' |门槛 25（净扣 `-10` 渗透）· 30 影响 + 5 能量/月 |
+|''前置条件与阶段／终局效果'' |《Nemesis》；双方通讯 ≥4 国；目标非格式塔非灭绝者 → 强迫目标与另一通讯国触发负面外交或特使恶性事件，直接撕裂其双边好感 |
 
 !! 核心定义与主要出处
 
 * [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]
+
+{{||群星知识库/词条反链}}

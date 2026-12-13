@@ -1,17 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Cosmic Dawn
 entity-ids: origin_cosmic_dawn
-modified: 20261213020258000
+entity-summary: 这不是一个崛起的文明，而是一个被释放的文明。当休眠仓开启，他们醒来时，早已物换星移，故土难寻。但他们的过去并未湮灭，而是埋藏在星系尘土与废墟之下，静候再次被发掘。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 宇宙黎明
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这不是一个崛起的文明，而是一个被释放的文明。当休眠仓开启，他们醒来时，早已物换星移，故土难寻。但他们的过去并未湮灭，而是埋藏在星系尘土与废墟之下，静候再次被发掘。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_cosmic_dawn`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L387-L447`
+* ''所需扩展包''：[[地狱物种包]]
+* ''选取/互斥条件关联''：[[蜂巢思维]] (`auth_hive_mind`)、[[田园牧歌]] (`civic_agrarian_idyll`)、[[渔夫]] (`civic_anglers`)、[[万兽之王]] (`civic_beastmasters`)、[[催化加工]] (`civic_catalytic_processing`)、[[网捕作业]] (`civic_corporate_anglers`)、[[太空牧场]] (`civic_corporate_beastmasters`)、[[催化回收]] (`civic_corporate_catalytic_processing`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《地狱物种包》 / 禁游牧与生物船 |
+|''核心机制与关键前提'' |限地狱火 `INF` 非蜂巢；`-600` 人口起手，`200` 月长线发掘送遗物与 `+2` 母星区划 |
+|''源码行号与评分'' |/ `3.08` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`1` |
+|''全局唯一'' |否 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_cosmic_dawn |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

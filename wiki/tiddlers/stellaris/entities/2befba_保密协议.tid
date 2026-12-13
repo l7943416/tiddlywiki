@@ -1,16 +1,26 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统条目
 entity-en: Non-Disclosure Agreement
 entity-ids: tr_subterfuge_nda
-modified: 20261213020258000
+entity-summary: 源码位置：common/traditions/00_subterfuge.txt:L85-L124
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统条目 Stellaris v4.6.1 agent-inbox
 title: 保密协议
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_subterfuge_nda`）
+
+* ''源码位置''：`common/traditions/00_subterfuge.txt:L85-L124`
+* ''实装修正''：针对敌对行动的防卫 `+1`；敌对行动所需的渗透 `+20%`
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

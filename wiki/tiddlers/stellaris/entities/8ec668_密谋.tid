@@ -1,16 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Subterfuge
 entity-ids: tradition_subterfuge
-modified: 20261213020258000
+entity-summary: 我们的安全建立在对他国机密的绝对洞察和对本国机密的良好保护之上。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 密谋
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们的安全建立在对他国机密的绝对洞察和对本国机密的良好保护之上。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_subterfuge`）
+
+* ''源码位置''：`common/tradition_categories/00_subterfuge.txt:L1-L41`
+* ''所需扩展包''：[[星海天罚]]
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''科技流'' |''C'' |
+|''凝聚力 / 飞升速冲'' |''D'' |
+|''精铺 / 铁乌龟'' |''C'' |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

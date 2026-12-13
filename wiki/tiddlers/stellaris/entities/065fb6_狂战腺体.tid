@@ -1,20 +1,72 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
 entity-category: 甲盾与辅件
 entity-en: Berserker Glands
 entity-ids: BERSERKER_GLANDS, BERSERKER_GLANDS_SMALL, BERSERKER_GLANDS_MEDIUM, BERSERKER_GLANDS_LARGE, BERSERKER_GLANDS_EXTRA_LARGE, berserker_glands
 entity-summary: 增强后的疼痛感受器发出冲击波，遍布整个神经系统，激发生物的防御本能，并释放出更大的破坏潜力。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 狂战腺体
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 增强后的疼痛感受器发出冲击波，遍布整个神经系统，激发生物的防御本能，并释放出更大的破坏潜力。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`BERSERKER_GLANDS_SMALL` |特殊核心/生物器官 / S 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |— |
+|`BERSERKER_GLANDS_MEDIUM` |特殊核心/生物器官 / M 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |— |
+|`BERSERKER_GLANDS_LARGE` |特殊核心/生物器官 / L 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |— |
+|`BERSERKER_GLANDS_EXTRA_LARGE` |特殊核心/生物器官 / X 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |— |
+
+* ''前置科技''：[[先进可控变异]] (`tech_controlled_mutations_2`)
+
+!!! 太空兽群变异实装参数（`berserker_glands`）
+
+* ''前置科技''：[[先进可控变异]] (`tech_controlled_mutations_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:基础槽位功能 ／ M:基础槽位功能 ／ L:基础槽位功能 ／ X:基础槽位功能 · 电力 S:0/M:0/L:0/X:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：食物 1 + 矿物 1 · 词条：基础槽位功能 |
+|''评级与解锁科技'' |''B'' · 先进可控变异 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''前置科技与光环'' |tech_controlled_mutations_2 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''前置科技与光环'' |tech_controlled_mutations_2 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''前置科技与光环'' |tech_controlled_mutations_2 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

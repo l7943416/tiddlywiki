@@ -1,17 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁席位
 entity-en: Chief Hibernation Officer
 entity-ids: councilor_corporate_deep_sleep
 entity-summary: 首席人力资源官利用预测算法和员工效率值来优化员工的冷冻保存。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁席位 Stellaris v4.6.1 agent-inbox
 title: 首席休眠官
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 首席人力资源官利用预测算法和员工效率值来优化员工的冷冻保存。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁席位实装参数（`councilor_corporate_deep_sleep`）
+
+* ''适用职业''：行政官、科学家
+* ''前置国策''：[[冻结资产]] (`civic_corporate_deep_sleep`)
+* ''实装修正''：人口维护费 `-1.5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |冻结资产 `civic_corporate_deep_sleep` |
+|''允许职业'' |行政官、科学官 |
+|''每级技能加成与特殊机制'' |每级：人口维护费 -1.5% |
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''4.6.1 规则（Wiki `Patch 4.6.X` 释义）'' |常规与巨企深眠内阁席位现同步允许科学家与行政官入驻 |
+|''v4.6.1 实装核验'' |已核验：均设 `leader_class = { official scientist }` |
+|''实战影响'' |深眠游牧可直接派科学家填补内阁席位 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

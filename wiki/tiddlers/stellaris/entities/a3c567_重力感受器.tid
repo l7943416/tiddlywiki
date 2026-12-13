@@ -1,15 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: BIOSHIP_SENSOR_2
-modified: 20261213020258000
+entity-summary: 这些感受器官用于探测空间中由飞船的存在而引起的重力变化。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 重力感受器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这些感受器官用于探测空间中由飞船的存在而引起的重力变化。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`BIOSHIP_SENSOR_2` |传感器 / M 槽 |`-10` |造:14 食物｜维:— |追踪 `+500%` |
+
+* ''前置科技''：[[重力传感器]] (`tech_sensors_2`)
+* ''升级去向''：[[亚空间感受器]] (`BIOSHIP_SENSOR_3`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/sensor/bioship |
+|''电力·基础造价'' |电-10｜粮14 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_tracking_add=5 |
+|''前置科技与光环'' |tech_sensors_2 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

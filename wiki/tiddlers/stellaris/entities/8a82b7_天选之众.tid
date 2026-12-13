@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Chosen Many
 entity-ids: civic_hive_chosen
-modified: 20261213020258000
+entity-summary: 警告：禁用除灵能飞升以外的所有飞升天赋。 在历史的早期受到虚境的影响，该集体与某个强大的实体间签订了契约。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 天选之众
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除灵能飞升以外的所有飞升天赋。 在历史的早期受到虚境的影响，该集体与某个强大的实体间签订了契约。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_hive_chosen`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L1273-L1302`
+* ''所需扩展包''：[[虚境之影]]
+* ''实装修正''：灵能光环强度增加 `+10`；生长节点经验获得 `+0.25`
+* ''可见/前置条件关联''：[[蜂巢思维]] (`auth_hive_mind`)
+* ''选取/互斥条件关联''：[[固有设计]] (`civic_hive_natural_design`)、[[演化猎手]] (`origin_evolutionary_predators`)、[[生体荒野]] (`origin_wilderness`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''不可改革''；全兼容；禁进掠/荒野/固有设计 |
+|''核心机制与修正摘要'' |灵能光环强度 `+10`，直接对接超主 |
+|''节点经验 / 荒野替换'' |成长 `+25%` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

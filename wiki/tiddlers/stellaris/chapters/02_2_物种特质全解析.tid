@@ -1,6 +1,6 @@
 caption: 02.2 · 物种特质全解析
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: 02_国民理念与物种特质.md
 stellaris-anchor: 02_traits
 stellaris-kind: chapter
@@ -178,10 +178,10 @@ type: text/markdown
 | 恢复模块（官方简中 / 脚本 ID） | 对应解锁先驱者 | 本地 `v4.6.1` 实装效果与作价 | Wiki `Machine_traits` 核验说明 |
 | --- | --- | --- | --- |
 | 修复的模块：防御系统（trait_restored_module_military） | 《[第一联盟](<#第一联盟>)》、《[赛博勒克斯](<#赛博勒克斯>)》、《[巴奥](<#巴奥>)》 | 冶金/作战子个体岗效各 `+10%`、指挥官初始技能 `+1`（`+750` 贸易） | 与脚本一致 |
-| 修复的模块：研究多核（trait_restored_module_research） | 《伊拉斯人》、《泽珞族》、《[阿达卡利亚](<#阿达卡利亚>)》 | 研究子个体岗效 **`+5%`**、发电工蜂岗效 `+15%`（`+750` 贸易） | **Wiki 勘误**：Wiki 误写研究岗效 `+10%`， 实装为 `0.05` |
-| 修复的模块：递归AI（trait_restored_module_learning） | 《沃陶姆》、《[巴奥](<#巴奥>)》、《泽珞族》、《因内特》 | 按殖民地年数每 `1` 年加复杂子个体岗效 `+0.15%`（上限 `+7.5%`，`+750` 贸易） | 与脚本一致 |
+| 修复的模块：研究多核（trait_restored_module_research） | 《伊拉斯人》、《[泽珞族](<#泽珞族>)》、《[阿达卡利亚](<#阿达卡利亚>)》 | 研究子个体岗效 **`+5%`**、发电工蜂岗效 `+15%`（`+750` 贸易） | **Wiki 勘误**：Wiki 误写研究岗效 `+10%`， 实装为 `0.05` |
+| 修复的模块：递归AI（trait_restored_module_learning） | 《[沃陶姆](<#沃陶姆>)》、《[巴奥](<#巴奥>)》、《[泽珞族](<#泽珞族>)》、《因内特》 | 按殖民地年数每 `1` 年加复杂子个体岗效 `+0.15%`（上限 `+7.5%`，`+750` 贸易） | 与脚本一致 |
 | 修复的模块：管理矩阵（trait_restored_module_admin） | 《[尤特](<#尤特>)》、《伊拉斯人》、《[赛博勒克斯](<#赛博勒克斯>)》、《因内特》 | 机械人口维护 `-15%`、协调子个体岗效 `+10%`（`+750` 贸易） | 与脚本一致 |
-| 修复的模块：反应护盾（trait_restored_module_environment） | 《沃陶姆》、《[尤特](<#尤特>)》、《[第一联盟](<#第一联盟>)》、《[阿达卡利亚](<#阿达卡利亚>)》 | 物种最低宜居度 `+10%`、人口舒适度消耗 `-15%`（`+750` 贸易） | 与脚本一致 |
+| 修复的模块：反应护盾（trait_restored_module_environment） | 《[沃陶姆](<#沃陶姆>)》、《[尤特](<#尤特>)》、《[第一联盟](<#第一联盟>)》、《[阿达卡利亚](<#阿达卡利亚>)》 | 物种最低宜居度 `+10%`、人口舒适度消耗 `-15%`（`+750` 贸易） | 与脚本一致 |
 
 2. **`4.6.1` 正式版新增 `17` 项 `leader_species_weight_mult` 实装明细**（全库累计 `54` 项）：本地 `v4.6.1` 脚本新增的领袖招募物种权重如下——增权 `+10%`（`+0.10`）：《尊者》（`trait_venerable`）、《强健》（`trait_robust`）、《异星新陈代谢》（`trait_exotic_metabolism`）、《尸化体》（`trait_necrophage`）、《异次元体》（`trait_exd`）；增权 `+5%`（`+0.05`）：《延年益寿》（`trait_enduring`）、《幸存者》（`trait_survivor`）、《[有限再生](<#有限再生>)》（`trait_limited_regeneration`）、《光适应》（`trait_photoadaptive`）、《辐照化》（`trait_presapient_irradiated`）；降权 `-5%`（`-0.05`）：《[快节奏](<#快节奏>)》（`trait_fleeting`  / `trait_fleeting_lithoid` `:1022`）、《来自异世》（`trait_notofthisworld`）、《吉列伯突变》（`trait_geleboric_mutations`）、《内在之暗》（`trait_inner_darkness`）、《脱网》（`trait_unplugged_cybernetic_negatives_3`）；降权 `-10%`（`-0.10`）：《[纯化基因](<#纯化基因>)》（`trait_perfected_genes`）。注：《升格突触》（`trait_elevated_synapses` `+5%`）与《[克隆人士兵](<#克隆人士兵>)》（`trait_clone_soldier_infertile` `+5%`）在 `4.6.0` 已带权重；《石质》《太阳能》《辐射护盾》《护盾组件》在 `4.6.1` 仍为 `0%`。
 3. **`4.6` / `4.6.1` 义体、领袖归属与联邦特使特质修复**：

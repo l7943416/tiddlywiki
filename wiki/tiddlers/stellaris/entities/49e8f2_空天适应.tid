@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Aerospace Adaptation
 entity-ids: civic_hive_aerospace_adaptation
-modified: 20261213020258000
+entity-summary: 该集体的生物舰船特别适合进行跨大气层航行，可以进行近距离空中支援或帮助行星物流。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 空天适应
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该集体的生物舰船特别适合进行跨大气层航行，可以进行近距离空中支援或帮助行星物流。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_hive_aerospace_adaptation`）
+
+* ''源码位置''：`common/governments/civics/02_gestalt_civics.txt:L1057-L1095`
+* ''所需扩展包''：[[生物创世纪]]
+* ''实装修正''：军团节点经验获得 `+0.25`；轨道轰炸伤害 `+100%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[蜂巢思维]] (`auth_hive_mind`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；''不可改革''；''游牧禁用''；限 《生物创世纪》 生物船外观 |
+|''核心机制与修正摘要'' |轨道轰炸 `+100%`、生物船空天投放能力 |
+|''节点经验 / 荒野替换'' |军团 `+25%` |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

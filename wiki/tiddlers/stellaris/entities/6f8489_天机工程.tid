@@ -1,17 +1,48 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 飞升天赋
 entity-en: Enigmatic Engineering
 entity-ids: ap_enigmatic_engineering
-modified: 20261213020258000
+entity-summary: 科技不是一题一解的死板学识，而是令我们超凡脱俗的产物。凡夫俗子根本无法理解我们的进步。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 天机工程
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 科技不是一题一解的死板学识，而是令我们超凡脱俗的产物。凡夫俗子根本无法理解我们的进步。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_enigmatic_engineering`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L1150-L1213`
+* ''所需扩展包''：[[启示录]]
+* ''实装修正''：加密 `+2`；增加与的调和度 `+30`
+* ''可见/前置条件关联''：[[天机工程]] (`ap_enigmatic_engineering`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''A'' |
+|''前置 / 互斥条件'' |《启示录》；`>0` AP |
+|''精确修正与 `file:line`'' |加密 `+2`、防残骸逆向；''拥有 `First Contact` 时（`ap_enigmatic_engineering_cloaking`）额外提供 `+2` 隐形强度（`ship_cloaking_strength_add = 2`）''；''协同《宇宙创生》立即解锁 FE 建筑随机研究池''，`+30` 月窠调和度 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_enigmatic_engineering |
+|''说明'' |飞升天赋 |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

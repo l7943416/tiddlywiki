@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Natural Design
 entity-ids: civic_natural_design
-modified: 20261213020258000
+entity-summary: 警告：禁用所有飞升路线。 警告：无法修饰有机物种 这个社会坚定地认为，大自然已经在其人民的遗传密码中实现了完美。长期以来，他们一直致力于医疗和政府服务，以保护天然而未受影响的基因组序列。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 自然设计
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用所有飞升路线。 警告：无法修饰有机物种 这个社会坚定地认为，大自然已经在其人民的遗传密码中实现了完美。长期以来，他们一直致力于医疗和政府服务，以保护天然而未受影响的基因组序列。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_natural_design`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L3206-L3258`
+* ''所需扩展包''：[[机械时代]]
+* ''实装修正''：有机体物种特质选择 `+2`；有机体物种修饰点 `+2`；每100人口产出的 `+0.5`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[天选]] (`civic_chosen`)、[[天选主管]] (`civic_corporate_chosen`)、[[饮熵者]] (`civic_entropy_drinkers`)、[[吸血企业]] (`civic_entropy_drinkers_corporate`)、[[创世向导]] (`civic_guided_sapience`)、[[克隆大军]] (`origin_clone_army`)、[[义体信条]] (`origin_cybernetic_creed`)、[[终末使者]] (`origin_endbringers`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''不可改革''；全兼容；非机械；禁绝大多数改造/飞升起源与饮熵/天选 |
+|''核心机制与修正摘要'' |生物特质槽 `+2`、点数 `+2`、每 `100` 医生 `+0.5` 社会学（代价无法走生物/义体/合成/灵能基因改造） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_natural_design`（大基因组学家 / 官员,科学家 / 公民幸福 `+2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,57 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: ARKSHIP_GROWTH_AURA, WEAVER_GROWTH_AURA_1
-modified: 20261213020258000
+entity-summary: 织蛛会释放出复杂的生化信号，加速附近有机体的成熟。这些发育信息素能提高生长速度和适应能力，确保舰队迅速进化以应对任何挑战。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 发育信息素
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 织蛛会释放出复杂的生化信号，加速附近有机体的成熟。这些发育信息素能提高生长速度和适应能力，确保舰队迅速进化以应对任何挑战。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`ARKSHIP_GROWTH_AURA` |光环组件 / M 槽 |`0` |造:—｜维:— |— |
+|`WEAVER_GROWTH_AURA_1` |光环组件 / S 槽 |`-5` |造:30 食物｜维:0.04 食物 |— |
+
+* ''前置科技''：[[改进织蛛孵化]] (`tech_weaver_growth_1`)
+* ''升级去向''：异星发育信息素 (`WEAVER_GROWTH_AURA_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''作用对象与覆盖范围'' |友方·全星系 |
+|''精确修正效果（源码实测）'' |每月生物船成长进度 +3 |
+|''实战推荐优先级'' |A（按需选配） |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/aura/bioship |
+|''电力·基础造价'' |电0｜无 |
+|''前置科技与光环'' |无｜光环:{'type': 'friendly_aura', 'name': 'GROWTH_AURA', 'name_zh': '发育信息素', 'system_wide': True, 'modifiers': {'bioship_growth_progress_add': 3｝｝ |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/aura/bioship |
+|''电力·基础造价'' |电-5｜粮30 |
+|''前置科技与光环'' |tech_weaver_growth_1｜光环:{'type': 'friendly_aura', 'name': 'GROWTH_AURA', 'name_zh': '发育信息素', 'system_wide': False, 'modifiers': {'bioship_growth_progress_add': 1｝｝ |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Mutation
 entity-ids: tradition_mutation
-modified: 20261213020258000
+entity-summary: 我们将驾驭变异的力量。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 变异
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们将驾驭变异的力量。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_mutation`）
+
+* ''源码位置''：`common/tradition_categories/01_mutation.txt:L1-L33`
+* ''所需扩展包''：[[生物创世纪]]
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''常规有机'' |''B'' |
+|''蜂巢思维'' |''A''（蜂巢球/低微操） |
+|''巨型企业'' |''B'' |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+{{||群星知识库/词条反链}}

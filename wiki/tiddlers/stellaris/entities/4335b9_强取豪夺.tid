@@ -1,17 +1,55 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 飞升天赋
 entity-en: Nihilistic Acquisition
 entity-ids: ap_nihilistic_acquisition
-modified: 20261213020258000
+entity-summary: 个体自决的原则绝不是一条道德铁律，集体的成败明显比个人得失更加重要。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 强取豪夺
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 个体自决的原则绝不是一条道德铁律，集体的成败明显比个人得失更加重要。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_nihilistic_acquisition`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L1215-L1257`
+* ''所需扩展包''：[[启示录]]
+* ''可见/前置条件关联''：[[强取豪夺]] (`ap_nihilistic_acquisition`)、[[野蛮掠夺者]] (`civic_barbaric_despoilers`)、[[可汗的继业者]] (`origin_khan_successor`)、[[通天之梯]] (`origin_slavers`)、[[生体荒野]] (`origin_wilderness`)
+* ''选取/互斥条件关联''：[[格式塔意识]] (`ethic_gestalt_consciousness`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''B（奴隶/克隆）'' |
+|''前置 / 互斥条件'' |威权/排外/格式塔；禁《野蛮掠夺者》、《通天之梯》（`origin_slavers`）、《可汗的继业者》（`origin_khan_successor`）与《生体荒野》（`origin_wilderness`）（`4.6.1` 开放灭绝掠夺土著） |
+|''精确修正与 `file:line`'' |解锁掠夺性轨道轰炸掠走人口 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_nihilistic_acquisition |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[04.03 · 军事征服、天灾与野望路线实战构筑指南]]
+
+|!属性项 |!实装内容与评级 |
+|''核心机制与关键协同'' |开局 `3` 国策 + `主权监护` 与 `和谐多元制` 压缩人口规模 + `享乐主义` 增速 |
+|''终局路径'' |`宇宙创生`（`ap_cosmogenesis`） |
+|''评级'' |''T1'' |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,63 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件
 entity-category: 甲盾与辅件
 entity-ids: ZERO_POINT_REACTOR, CORVETTE_ZERO_POINT_REACTOR, DESTROYER_ZERO_POINT_REACTOR, CRUISER_ZERO_POINT_REACTOR, BATTLESHIP_ZERO_POINT_REACTOR, TITAN_ZERO_POINT_REACTOR
 entity-summary: 提取真空零点能是目前最高效的产能方式，可以近乎无限地供应舰船能源。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 零点反应堆
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 提取真空零点能是目前最高效的产能方式，可以近乎无限地供应舰船能源。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_ZERO_POINT_REACTOR` |反应堆 / S 槽 |`220` |造:51 合金｜维:0.28 能量币、0.03 合金 |— |
+|`DESTROYER_ZERO_POINT_REACTOR` |反应堆 / S 槽 |`430` |造:102 合金｜维:0.57 能量币、0.06 合金 |— |
+|`CRUISER_ZERO_POINT_REACTOR` |反应堆 / S 槽 |`800` |造:203 合金｜维:1.14 能量币、0.11 合金 |— |
+|`BATTLESHIP_ZERO_POINT_REACTOR` |反应堆 / S 槽 |`1550` |造:405 合金｜维:2.29 能量币、0.23 合金 |— |
+|`TITAN_ZERO_POINT_REACTOR` |反应堆 / S 槽 |`3200` |造:810 合金｜维:4.56 能量币、0.46 合金 |— |
+|`COLOSSUS_ZERO_POINT_REACTOR` |反应堆 / S 槽 |`10000` |造:—｜维:— |— |
+|`JUGGERNAUT_ZERO_POINT_REACTOR` |光环组件 / S 槽 |`11000` |造:2430 合金｜维:15.99 能量币、1.6 合金 |— |
+|`PLATFORM_ZERO_POINT_REACTOR` |反应堆 / L 槽 |`575` |造:102 合金｜维:0.57 能量币、0.06 合金 |— |
+
+* ''前置科技''：[[零点能源]] (`tech_zero_point_power`)
+* ''升级去向''：[[暗物质反应堆]] (`CORVETTE_DARK_MATTER_REACTOR`)、[[暗物质反应堆]] (`DESTROYER_DARK_MATTER_REACTOR`)、[[暗物质反应堆]] (`CRUISER_DARK_MATTER_REACTOR`)、[[暗物质反应堆]] (`BATTLESHIP_DARK_MATTER_REACTOR`)、[[暗物质反应堆]] (`TITAN_DARK_MATTER_REACTOR`)、[[暗物质反应堆]] (`COLOSSUS_DARK_MATTER_REACTOR`)、[[暗物质反应堆]] (`JUGGERNAUT_DARK_MATTER_REACTOR`)、[[暗物质反应堆]] (`PLATFORM_DARK_MATTER_REACTOR`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/reactor/standard |
+|''电力·基础造价'' |电220｜合金51 |
+|''前置科技与光环'' |tech_zero_point_power |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/aura/standard |
+|''电力·基础造价'' |电11000｜合金2430 |
+|''前置科技与光环'' |tech_zero_point_power｜光环:{'type': 'friendly_aura', 'name': 'juggernaut_logistics', 'name_zh': '战地后勤', 'system_wide': True, 'modifiers': {'ships_logistics_mult': -0.75｝｝ |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/reactor/standard |
+|''电力·基础造价'' |电575｜合金102 |
+|''前置科技与光环'' |tech_zero_point_power |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Mechanist
 entity-ids: origin_mechanists
-modified: 20261213020258000
+entity-summary: 这一文明自蒸汽时代早期便醉心于金属制自动机器人的理念。尽管许多人认为不可能做到，早在初步的太空航行前第一台真正的机器人就已从装配线下线。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 机械师
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这一文明自蒸汽时代早期便醉心于金属制自动机器人的理念。尽管许多人认为不可能做到，早在初步的太空航行前第一台真正的机器人就已从装配线下线。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_mechanists`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L2800-L2833`
+* ''实装修正''：机械人口组装速度 `+15%`；机械体物种特质选择 `+1`；机械体改造点数 `+2`
+* ''选取/互斥条件关联''：[[永身雇佣制]] (`civic_permanent_employment`)、[[纯粹唯物主义]] (`ethic_absolute_materialist`)、[[极端唯物主义]] (`ethic_fanatic_materialist`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)、[[唯物主义]] (`ethic_materialist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |基础包 / 兼容游牧 |
+|''核心机制与关键前提'' |需唯物非机械；`+15%` 组装、`+1` 槽/`+2` 点机器人特质，传统合飞跳板 |
+|''源码行号与评分'' |/ `3.22` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`10` |
+|''全局唯一'' |否 |
+|''核验备注'' |Wiki 表未单列权重 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_mechanists |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,15 +1,37 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: MEDIUM_BIO_ARCHAEO_SHIELD
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：medium/shield/archaeotech；电力·基础造价：电-90｜合金45 小遗珍20
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 中型延留力场组织
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`MEDIUM_BIO_ARCHAEO_SHIELD` |护盾 / M 槽 |`-90` |造:45 合金、20 稀有文物｜维:0.34 食物、0.1 合金 |护盾承受值 `+384`；每日护盾再生 `+9.75`；护盾硬化 `+15%` |
+
+* ''前置科技''：[[远古延留力场]] (`tech_archaeoshield`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/shield/archaeotech |
+|''电力·基础造价'' |电-90｜合金45 小遗珍20 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=384；ship_shield_regen_add_static=9.75；ship_shield_hardening_add=0.15 |
+|''前置科技与光环'' |tech_archaeoshield |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

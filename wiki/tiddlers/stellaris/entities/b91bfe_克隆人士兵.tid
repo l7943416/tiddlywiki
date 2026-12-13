@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Clone Soldier
 entity-ids: trait_clone_soldier_infertile
-modified: 20261213020258000
+entity-summary: 专为服从命令和战争而生：寿命短、无法自然生育，而且非常高效。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 克隆人士兵
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 专为服从命令和战争而生：寿命短、无法自然生育，而且非常高效。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_clone_soldier_infertile`）
+
+* ''源码位置''：`common/traits/02_species_traits_basic_characteristics.txt:L740-L795`
+* ''特质/选取点数''：`0`
+* ''适用物种原型''：生物物种、石质物种
+* ''互斥条目''：好生养 (`trait_fertile`)、缓慢繁殖 (`trait_slow_breeders`)、快速繁殖 (`trait_rapid_breeders`)、克隆人士兵先裔 (`trait_clone_soldier_infertile_full_potential`)、克隆人士兵末裔 (`trait_clone_soldier_fertile`)、出芽生殖 (`trait_plantoid_budding`)、析晶化 (`trait_lithoid_budding`)、多肢化 (`trait_tiyanki`)、心理不孕 (`trait_humanoid_psychological_infertility`)、续存增殖 (`trait_humanoid_existential_iteroparity`)
+* ''实装修正''：领袖招募权重 `+5%`；主流思潮吸引力 `+0.5`；领袖寿命 `-40`；陆军伤害 `+50%`；人口食物维护费 `+25%`；人口矿物维护费 `+25%`；人口合金维护费 `+25%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 原型'' |`0` / 生物,石质 |
+|''互斥 / 限制'' |互斥繁育类 12 项 |
+|''核心效果与源码行号'' |领袖权重 `+5%`、思潮吸引 `+50%`、寿命 `-40`、陆军 `+50%`、维护 `+25%` |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

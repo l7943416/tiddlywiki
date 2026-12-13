@@ -1,15 +1,37 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: SMALL_PSI_BIO_SHIELD
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：small/shield/psionic_shroud；电力·基础造价：电-60｜合金41 泽洛0.1
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 小型泽珞护盾肌体
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SMALL_PSI_BIO_SHIELD` |护盾 / S 槽 |`-60` |造:41 合金、0.11 泽珞｜维:0.38 食物、0.11 合金 |护盾承受值 `+320`；每日护盾再生 `+4`；护盾硬化 `+5%` |
+
+* ''前置科技''：[[灵能护盾]] (`tech_psionic_shield`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/shield/psionic_shroud |
+|''电力·基础造价'' |电-60｜合金41 泽洛0.1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=320；ship_shield_regen_add_static=4；ship_shield_hardening_add=0.05 |
+|''前置科技与光环'' |tech_psionic_shield |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

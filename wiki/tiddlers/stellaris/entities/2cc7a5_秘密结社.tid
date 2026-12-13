@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Secret Societies
 entity-ids: civic_secret_societies
-modified: 20261213020258000
+entity-summary: 一个由精英和神秘人物组成的小组织在这个社会的幕后编织着复杂的政治脉络，将其他星球的外交内政互相交织在一起。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 秘密结社
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一个由精英和神秘人物组成的小组织在这个社会的幕后编织着复杂的政治脉络，将其他星球的外交内政互相交织在一起。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_secret_societies`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L4041-L4097`
+* ''所需扩展包''：[[虚境之影]]
+* ''实装修正''：代理人战争影响力花费 `-25%`；行动花费 `-50%`；`envoys_add` `+1`；加密 `+1`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[影响力企业]] (`civic_secret_societies_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[分布式研发]] (`civic_corporate_crowdsourcing`)、[[众源创新]] (`civic_crowdsourcing`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[纵火本能]] (`civic_hive_scorched_earth`)、[[传媒集团]] (`civic_media_conglomerate`)、[[议会制度]] (`civic_parliamentary_system`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[影响力企业]] (`civic_secret_societies_corporate`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；''禁主动卸''（可转巨企）；全兼容；禁议会/传媒/众源/洁癖/炙热等 |
+|''核心机制与修正摘要'' |代理战争费 `-25%`、谍报行动费 `-50%`、特使 `+1`、加密 `+1` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_secret_societies`（内应联络人 / 全职类 / 基础情报 `+1`、外交权重 `+1%`、谍报速度 `+2.5%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

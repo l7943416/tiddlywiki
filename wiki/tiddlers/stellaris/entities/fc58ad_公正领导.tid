@@ -1,17 +1,51 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Equitable Leadership
 entity-ids: tenet_equitable_leadership
-modified: 20261213020258000
+entity-summary: 每位领导者都是独特的；每位都应获得适合其具体情况的支持和资源。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 公正领导
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 每位领导者都是独特的；每位都应获得适合其具体情况的支持和资源。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_equitable_leadership`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L5389-L5417`
+* ''关联国策''：[[黄金世代]] (`origin_golden_generation`)
+* ''信条优先级 / 起始阶位''：`high` / 第 `1` 阶
+* ''第 1 阶实装效果''：`species_leader_exp_gain` `+0.05`；领袖负面特质上限 `-1`
+* ''第 2 阶实装效果''：`species_leader_exp_gain` `+0.1`；领袖负面特质上限 `-1`
+* ''第 3 阶实装效果''：`species_leader_exp_gain` `+0.2`；领袖负面特质上限 `-1`
+* ''可见/前置条件关联''：[[黄金世代]] (`origin_golden_generation`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置旗标'' |`golden_generation_equitable_tenet` |
+|''`T1 → T3` 效果'' |负面领袖特质 `−1`、全体领袖经验 `+5% / +10% / +20%` |
+|''评级与行号'' |''B'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_equitable_leadership |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

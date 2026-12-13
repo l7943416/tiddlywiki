@@ -1,17 +1,48 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Nonaggression
 entity-ids: tenet_lost_makers_cybrex
-modified: 20261213020258000
+entity-summary: 信任生成信任。要消解敌对，我们必须以非侵略为默认行为前进。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 不侵犯
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 信任生成信任。要消解敌对，我们必须以非侵略为默认行为前进。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_lost_makers_cybrex`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L5096-L5123`
+* ''关联国策''：[[失落造主]] (`origin_lost_makers`)
+* ''信条优先级 / 起始阶位''：`high` / 第 `1` 阶
+* ''第 1 阶实装效果''：与非种族灭绝者帝国的信任度上限 `+25`；`is_scope_valid` `禁用`；舰船维护费 `-15%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''匹配思潮与先驱'' |和平 / 赛布雷克斯 |
+|''单阶效果与机制'' |非灭绝信任上限 `+25`、星系内舰船维护 `−15%` |
+|''评级与行号'' |''A'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_lost_makers_cybrex |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

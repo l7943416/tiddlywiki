@@ -1,17 +1,25 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 天灾与星神兽
 entity-en: Extradimensional Invaders
 entity-ids: extradimensional
-entity-summary: 三大高维入侵天灾（破界者、畸变者、狂热者）统称，极高护盾与无护甲舰队体系。
-modified: 20261213020258000
+entity-summary: 来自 11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表：雷弗南特（NAME_Revenant） ｜ 高维恶魔（Unbidden）｜异次元战列舰 ｜ 中型物质分解器(MEDIUM_ED_WEAPON)×4、大型物质分解器(LARGE_ED_WEAPON)×3、小型物质分解器
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/天灾与星神兽 Stellaris v4.6.1 agent-inbox
 title: 高维恶魔
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库实装机制摘录
+
+* ''来自 [[11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表]]''：雷弗南特（NAME_Revenant） ｜ 高维恶魔（Unbidden）｜异次元战列舰 ｜ 中型物质分解器(MEDIUM_ED_WEAPON)×4、大型物质分解器(LARGE_ED_WEAPON)×3、小型物质分解器(SMALL_ED_WEAPON)×2、电弧防御力场(ED_POINT_DEFENCE)×2 ｜ 大型灵能护盾(LARGE_PSI_SHIELD)×5 ｜ 灵能跃迁引擎、舰船作战电脑、快子传感器
+* ''来自 [[00 · 总索引与版本变更]]''：精确数值计算题**（例如：对比两套战列舰配装对 25x 高维恶魔雷弗南特的有效 DPS 与合金性价比）：提示词中显式指定「请联合查阅《10_底层演算法与全数值公式手册_v4.6.1.md》中的命中/穿透/硬化/25x天灾倍率公式，与《11_全实体数值计算明细_武器舰船与甲盾组件_v4.6.1.md》中的区段槽位、武器与高维恶魔实装配装原表，逐步列出代入算式并给出精确结果」。
+* ''来自 [[10 · 底层演算法与全数值公式手册]]''：四大终局天灾（虫群 `swarm`、高维恶魔 `extradimensional`、肃正协议 `ai_empire`、合成女王塞塔娜 `synth_queen` / `awakened_synth_queen`）：`scaled_difficulty_bonuses = 3.0` → 元帅难度下基础难度加成即高达 `3.0 × (+50%) = +150%`（`2.50x`），''并再乘以开局天灾强度滑块 `crisis_strength_scale`（1x–25x）''！
 
 !! 核心定义与主要出处
 
 * [[11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表]]
+
+{{||群星知识库/词条反链}}

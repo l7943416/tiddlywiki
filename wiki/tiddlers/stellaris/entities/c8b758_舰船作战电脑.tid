@@ -1,16 +1,60 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: COMBAT_COMPUTER_DEFAULT, COMBAT_COMPUTER_SWARM_DEFAULT, COMBAT_COMPUTER_PICKET_DEFAULT, COMBAT_COMPUTER_LINE_DEFAULT, COMBAT_COMPUTER_ARTILLERY_DEFAULT, COMBAT_COMPUTER_TORPEDO_DEFAULT
-modified: 20261213020258000
+entity-summary: 所有军事船只上都安装有用于战斗的电脑，会自动进行瞄准运算、规避性驾驶以及伤害控制。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 舰船作战电脑
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 所有军事船只上都安装有用于战斗的电脑，会自动进行瞄准运算、规避性驾驶以及伤害控制。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`COMBAT_COMPUTER_DEFAULT` |战斗电脑 / S 槽 |`0` |造:—｜维:— |— |
+|`COMBAT_COMPUTER_SWARM_DEFAULT` |战斗电脑 / S 槽 |`-5` |造:—｜维:— |— |
+|`COMBAT_COMPUTER_PICKET_DEFAULT` |战斗电脑 / S 槽 |`-5` |造:—｜维:— |— |
+|`COMBAT_COMPUTER_LINE_DEFAULT` |战斗电脑 / S 槽 |`-5` |造:—｜维:— |— |
+|`COMBAT_COMPUTER_ARTILLERY_DEFAULT` |战斗电脑 / S 槽 |`-5` |造:—｜维:— |— |
+|`COMBAT_COMPUTER_TORPEDO_DEFAULT` |战斗电脑 / S 槽 |`-5` |造:—｜维:— |— |
+|`COMBAT_COMPUTER_CARRIER_DEFAULT` |战斗电脑 / S 槽 |`-5` |造:—｜维:— |— |
+|`COMBAT_COMPUTER_PALADIN_LINE_DEFAULT` |战斗电脑 / S 槽 |`-5` |造:—｜维:— |— |
+* ''升级去向''：作战电脑（蜂拥） (`COMBAT_COMPUTER_SWARM_BASIC`)、作战电脑（哨戒） (`COMBAT_COMPUTER_PICKET_BASIC`)、作战电脑（线列） (`COMBAT_COMPUTER_LINE_BASIC`)、作战电脑（炮击） (`COMBAT_COMPUTER_ARTILLERY_BASIC`)、作战电脑（攻城） (`COMBAT_COMPUTER_TORPEDO_BASIC`)、作战电脑（航母） (`COMBAT_COMPUTER_CARRIER_BASIC`)、作战电脑（线列） (`COMBAT_COMPUTER_PALADIN_LINE_BASIC`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/combat_computer/standard |
+|''电力·基础造价'' |电0｜无 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/combat_computer/npc_or_fixed |
+|''电力·基础造价'' |电-5｜无 |
+
+!!! 来源：[[10 · 底层演算法与全数值公式手册]]
+
+|!属性项 |!实装内容与评级 |
+|''武器池·偏好接战距(preferred_attack_range)'' |weapon / median |
+|''编队距·强制回编距'' |编队median / 回编250 |
+|''接战／被动移动模式'' |攻:stay_at_range｜待:orbit |
+|''战术机制说明'' |哨戒战术：舰船将推进到中距离并尝试拦截迫近的敌舰。 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[10 · 底层演算法与全数值公式手册]]
+
+{{||群星知识库/词条反链}}

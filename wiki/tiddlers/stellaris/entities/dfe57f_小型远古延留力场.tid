@@ -1,15 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: SMALL_ARCHAEO_SHIELD
-modified: 20261213020258000
+entity-summary: 延留力场的投射距离远超普通护盾，它能在着弹瞬间利用远古文物将时间流速减缓，给予护盾更长的时间窗口来消耗来袭攻击的能量。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 小型远古延留力场
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 延留力场的投射距离远超普通护盾，它能在着弹瞬间利用远古文物将时间流速减缓，给予护盾更长的时间窗口来消耗来袭攻击的能量。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SMALL_ARCHAEO_SHIELD` |护盾 / S 槽 |`-45` |造:18 合金、8 稀有文物｜维:0.17 能量币、0.05 合金 |护盾承受值 `+160`；每日护盾再生 `+1.625`；护盾硬化 `+15%` |
+
+* ''前置科技''：[[远古延留力场]] (`tech_archaeoshield`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/shield/archaeotech |
+|''电力·基础造价'' |电-45｜合金18 小遗珍8 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=160；ship_shield_regen_add_static=1.625；ship_shield_hardening_add=0.15 |
+|''前置科技与光环'' |tech_archaeoshield |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

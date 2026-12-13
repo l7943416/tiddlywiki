@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统条目
 entity-en: Science Division
 entity-ids: tr_discovery_science_division
-modified: 20261213020258000
+entity-summary: 备选科技增加1，并且科学官等级上限增加2。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统条目 Stellaris v4.6.1 agent-inbox
 title: 科学部门
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 备选科技增加1，并且科学官等级上限增加2。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_discovery_science_division`）
+
+* ''源码位置''：`common/traditions/00_discovery.txt:L106-L142`
+* ''实装修正''：`num_tech_alternatives_add` `+1`；科学官上限 `+1`；科学官起始技能等级 `+1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]
+
+|!属性项 |!实装内容与评级 |
+|''归属类型与触发前提'' |《探索》传统树节点 |
+|''备选数修正'' |''`+1`'' |
+|''实战控牌要点与 4.6.1 源码核验'' |全政体通用最早 +1 备选来源，速攀必点 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[05.1 · 科技系统底层机制、控牌破锁与六大速攀路线]]
+
+{{||群星知识库/词条反链}}

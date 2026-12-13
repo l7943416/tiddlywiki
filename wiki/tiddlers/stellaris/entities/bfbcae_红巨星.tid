@@ -1,17 +1,55 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Red Giant
 entity-ids: origin_red_giant
-modified: 20261213020258000
+entity-summary: 这个文明正站在命运的十字路口：其恒星系中央的红巨星正在持续升温，炙烤着他们的家园。 在找到原因并解决之前，他们是否能适应这恶劣的环境？或选择拥抱这股炙热之力，将那诡异、甚至可能不自然的变化化为己用？
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 红巨星
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个文明正站在命运的十字路口：其恒星系中央的红巨星正在持续升温，炙烤着他们的家园。 在找到原因并解决之前，他们是否能适应这恶劣的环境？或选择拥抱这股炙热之力，将那诡异、甚至可能不自然的变化化为己用？
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_red_giant`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L327-L385`
+* ''所需扩展包''：[[地狱物种包]]
+* ''实装修正''：火山星球宜居性 `+20%`
+* ''选取/互斥条件关联''：[[田园牧歌]] (`civic_agrarian_idyll`)、[[渔夫]] (`civic_anglers`)、[[催化加工]] (`civic_catalytic_processing`)、[[网捕作业]] (`civic_corporate_anglers`)、[[催化回收]] (`civic_corporate_catalytic_processing`)、[[海事机器人]] (`civic_corporate_machine_anglers`)、[[有机再加工]] (`civic_hive_catalytic_processing`)、[[菌根理想]] (`civic_hive_idyllic_bloom`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《地狱物种包》 / 禁游牧与生物船 |
+|''核心机制与关键前提'' |强制火山母星（`+20%` 火山宜居），禁水生/催化/渔夫/田园牧歌/绽放；高物理学与戴森炸星产暗物质 |
+|''源码行号与评分'' |/ `3.72` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`1` |
+|''全局唯一'' |否 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_red_giant |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

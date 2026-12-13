@@ -1,18 +1,46 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Defender
 entity-ids: leader_trait_paladin_defender
 entity-summary: 这位坚定不移的圣武士相信船和船员能够顶住压倒性的困难，并随时准备保护任何有需要的盟友。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 圣盾卫
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位坚定不移的圣武士相信船和船员能够顶住压倒性的困难，并随时准备保护任何有需要的盟友。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_paladin_defender`）
+
+* ''源码位置''：`common/traits/18_nomads_leader_traits.txt:L133-L152`
+* ''适用领袖职业''：指挥官
+* ''实装修正''：舰队：伤害减免 `+40%`；舰队：闪避概率 `-20%`；内阁：伤害减免 `+5%`
+
+!!! 领袖特质实装参数（`leader_trait_paladin_defender`）
+
+* ''适用职业''：指挥官
+* ''稀有度 / 阶位''：`veteran` / Tier `1`
+* ''实装修正''：舰队：伤害减免 `+40%`；舰队：闪避概率 `-20%`；内阁：伤害减免 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥 · 常规 · T1 |
+|''评级与精确效果'' |''A''｜[舰队]舰船减伤倍率 +40%、舰船闪避倍率 -20%；[内阁]舰船减伤倍率 +5% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

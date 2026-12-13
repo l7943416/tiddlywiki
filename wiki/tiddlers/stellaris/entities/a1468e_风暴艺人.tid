@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Storm Influencers
 entity-ids: civic_storm_callers_megacorp
-modified: 20261213020258000
+entity-summary: 这家庞大的媒体集团起初只是一个对神圣仪式的进行简单广播的组织，后来先知和祭司的位置被魅力非凡的艺人所取代，他们都在吸引宇宙风暴这一赛道上争奇斗艳。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 风暴艺人
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这家庞大的媒体集团起初只是一个对神圣仪式的进行简单广播的组织，后来先知和祭司的位置被魅力非凡的艺人所取代，他们都在吸引宇宙风暴这一赛道上争奇斗艳。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_storm_callers_megacorp`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L1987-L2025`
+* ''所需扩展包''：[[宇宙风暴]]
+* ''实装修正''：外交权重首都受到宇宙风暴影响时 `+20%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+* ''选取/互斥条件关联''：[[强制重置]] (`origin_unplugged`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；''禁主动卸''（可转常规）；全兼容；禁强制重置 |
+|''核心机制与修正摘要'' |首都风暴外交权重 `+20%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_storm_callers_megacorp`（风暴大主持人 / 科学家 / 风暴科技 `+5%`、建筑维护 `-5%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

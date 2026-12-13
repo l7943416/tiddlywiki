@@ -1,18 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Maimed
 entity-ids: leader_trait_maimed
 entity-summary: 这位领袖遭受了不可逆转的身体伤害，其预期寿命大大降低。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 伤残
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖遭受了不可逆转的身体伤害，其预期寿命大大降低。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_maimed`）
+
+* ''源码位置''：`common/traits/08_ancrel_traits.txt:L61-L74`
+* ''适用领袖职业''：指挥官、科学家、行政官
+* ''实装修正''：领袖寿命 `-40`
+
+!!! 领袖特质实装参数（`leader_trait_maimed`）
+
+* ''适用职业''：指挥官、科学家、行政官
+* ''实装修正''：领袖寿命 `-40`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |指挥／科学／行政 · 负面 · T1 |
+|''评级与精确效果'' |''负''｜[自身]领袖寿命 -40 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

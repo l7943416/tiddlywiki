@@ -1,17 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Personal Accountability
 entity-ids: tenet_personal_accountability
-modified: 20261213020258000
+entity-summary: 对邻居的问责是通往正常运转社区的第一步。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 个人问责
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 对邻居的问责是通往正常运转社区的第一步。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_personal_accountability`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L1202-L1274`
+* ''信条优先级 / 起始阶位''：`default` / 第 `1` 阶
+* ''第 1 阶实装效果''：`planet_crime_add` `-7`；反常度 `-700%`；稳定度对岗位产出的资源的正面效果 `+100%`
+* ''第 2 阶实装效果''：`planet_crime_add` `-15`；反常度 `-15`；稳定度对岗位产出的资源的正面效果 `+100%`
+* ''第 3 阶实装效果''：`planet_crime_add` `-30`；反常度 `-30`；稳定度对岗位产出的资源的正面效果 `+100%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''池权重与前提'' |`默认` / 平等 |
+|''常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名'' |犯罪/反常度 `−7 / −15 / −30`、''稳定性收益乘数翻倍''（`stability_scaling_mult = 1`；蜂巢《对齐一致》/机械《系统完整性》） |
+|''评级与行号'' |''S'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_personal_accountability |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

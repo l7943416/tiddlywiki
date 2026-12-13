@@ -1,17 +1,44 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Planetfallen
 entity-ids: origin_nomadic_settled
-modified: 20261213020258000
+entity-summary: 这个帝国是由一艘方舟舰上的居民在一座新世界定居后建立的。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 陨落星间
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个帝国是由一艘方舟舰上的居民在一座新世界定居后建立的。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_nomadic_settled`）
+
+* ''源码位置''：`common/governments/civics/01_origins_non_playable.txt:L311-L324`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''适用对象与核心修正'' |游牧定居转型 NPC；无额外修正 |
+|''源码行号'' |v4.6.1 实装生效 |
+
+!!! 来源：[[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+|!属性项 |!实装内容与评级 |
+|''生成来源'' |《游牧》 游牧帝国定居时释放的定居附属国／定居后留守太空的游牧附属国 |
+|''核心数值修正与特殊规则'' |无额外修正；`Patch 4.6.1` 起定居切换自动终止原航线条约 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+{{||群星知识库/词条反链}}

@@ -1,18 +1,24 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 核心机制术语
 entity-en: Espionage Operations
 entity-ids: espionage_operation
-entity-summary: 依靠线人网络与密码强度发动的 31 项隐蔽情报行动与隐形侦测对抗体系。
-modified: 20261213020258000
+entity-summary: 来自 09.4 · 谍报行动、线人资产与隐形反潜全图鉴：谍报行动阶段难度：每 1 点相对加密使每个行动阶段掷骰难度 +1（SPY_NETWORK_RELATIVE_ENCRYPTION_DIFFICULTY_MULT = 1，钳位于 [-4, +4]，即破译压满可直接降 4 点行
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/核心机制术语 Stellaris v4.6.1 agent-inbox
 title: 谍报行动
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库实装机制摘录
+
+* ''来自 [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]''：谍报行动阶段难度：每 `1` 点相对加密使每个行动阶段掷骰难度 ''`+1`''（`SPY_NETWORK_RELATIVE_ENCRYPTION_DIFFICULTY_MULT = 1`，钳位于 `[-4, +4]`，即破译压满可直接降 4 点行动难度）。
 
 !! 核心定义与主要出处
 
 * [[09.4 · 谍报行动、线人资产与隐形反潜全图鉴]]
 * [[10 · 底层演算法与全数值公式手册]]
+
+{{||群星知识库/词条反链}}

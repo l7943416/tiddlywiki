@@ -1,15 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: WEAVER_BOOSTER_1
-modified: 20261213020258000
+entity-summary: 这种有机装置增强了生物舰船之间的联系，提升了整个舰队的能量传输与协调能力。它的存在确保了战斗和资源管理效率的显著提升。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 基础共生放大器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这种有机装置增强了生物舰船之间的联系，提升了整个舰队的能量传输与协调能力。它的存在确保了战斗和资源管理效率的显著提升。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`WEAVER_BOOSTER_1` |特殊核心/生物器官 / S 槽 |`-5` |造:30 食物｜维:0.04 食物 |支援武器射速 `+5%`；压制武器射速 `+5%`；舰船武器射程 `+5%` |
+
+* ''前置科技''：[[改进织蛛孵化]] (`tech_weaver_growth_1`)
+* ''升级去向''：改良共生放大器 (`WEAVER_BOOSTER_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/special_core_or_organ/bioship |
+|''电力·基础造价'' |电-5｜粮30 |
+|''核心面板修正（modifier / ship_modifier）'' |buffer_role_weapon_fire_rate_mult=0.05；debuffer_role_weapon_fire_rate_mult=0.05；ship_weapon_range_mult=0.05 |
+|''前置科技与光环'' |tech_weaver_growth_1 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Optimization Building
 entity-ids: building_automation_2
 entity-summary: 来过的人说：“它会做优化。”
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 优化建筑
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 来过的人说：“它会做优化。”
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_automation_2`）
+
+* ''建造工期''：`480` 天
+* ''建造成本''：800 矿物 / 800 稀有水晶
+* ''月度维护''：10 能量币
+* ''前置科技''：[[建造模板]] (`tech_construction_templates`)
+* ''实装修正''：星球：`district_automated_workforce` `+0.5`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''S'' |
+|''造价 / 维护 / 限建与升级'' |造:定居:800 矿物；游牧:800 稀有水晶(×0.1)；480天｜维:10 能量｜集:government/urban · 科技:建造模板 |
+|''岗位与修正效果'' |+0.5 区划自动化劳动力 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

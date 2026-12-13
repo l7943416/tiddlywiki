@@ -1,17 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Diaspora
 entity-ids: tenet_diaspora
-modified: 20261213020258000
+entity-summary: 我们必须欢迎他人才能被欢迎。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 离散社群
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们必须欢迎他人才能被欢迎。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_diaspora`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L2145-L2285`
+* ''信条优先级 / 起始阶位''：`default` / 第 `1` 阶
+* ''第 1 阶实装效果''：tenet_diaspora_only_migration_treaty_tt；`show_if_trigger_false` `启用`；`value` `+0`；特使改善关系时每月获得外交支持的几率 `+0.005`；商业协议效率 `+10%`；`research_sharing_diaspora_tenet_mult` `+10%`
+* ''第 2 阶实装效果''：tenet_diaspora_only_migration_treaty_tt；`show_if_trigger_false` `启用`；`value` `+0`；特使改善关系时每月获得外交支持的几率 `+0.01`；商业协议效率 `+20%`；`research_sharing_diaspora_tenet_mult` `+20%`
+* ''第 3 阶实装效果''：tenet_diaspora_only_migration_treaty_tt；`show_if_trigger_false` `启用`；`value` `+0`；特使改善关系时每月获得外交支持的几率 `+0.02`；商业协议效率 `+40%`；`research_sharing_diaspora_tenet_mult` `+40%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''池权重与前提'' |`默认` / 亲外 |
+|''常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名'' |需移民条约/开放边境：商科协议加成 `+10/20/40%`（格式塔减半）、好感 `+0.05/0.1/0.2`、信任上限 `+25/50/75`（格式塔 `+15/30/45`） |
+|''评级与行号'' |''C'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_diaspora |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

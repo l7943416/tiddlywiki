@@ -1,18 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Partially Digested
 entity-ids: leader_trait_partially_digested
 entity-summary: 这位领袖不幸遭遇了一只来自异次元的巨型蠕虫。尽管躯体已经不再完整，但他对分子生物学产生了独到的见解。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 部分被消化
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位领袖不幸遭遇了一只来自异次元的巨型蠕虫。尽管躯体已经不再完整，但他对分子生物学产生了独到的见解。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_partially_digested`）
+
+* ''源码位置''：`common/traits/12_astral_planes_traits.txt:L24-L44`
+* ''适用领袖职业''：科学家
+* ''实装修正''：领袖寿命 `-20%`；研究速度（生物学） `+20%`
+
+!!! 领袖特质实装参数（`leader_trait_partially_digested`）
+
+* ''适用职业''：科学家
+* ''实装修正''：领袖寿命 `-20%`；研究速度（生物学） `+20%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |科学 · 负面 · T1 |
+|''评级与精确效果'' |''负''｜[自身]领袖寿命倍率 -20%；[内阁/非格式塔]生物学研究速度 +20% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

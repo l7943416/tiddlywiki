@@ -1,6 +1,6 @@
 caption: 16 · 特有名词双链总索引
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: data/ + notebooklm_export/
 stellaris-kind: volume
 stellaris-order: 16
@@ -13,7 +13,7 @@ type: text/vnd.tiddlywiki
 <div class="stellaris-meta">
 
 * ''所属知识库''：[[《群星》Corona Borealis v4.6.1 全量攻略与百科知识库]]
-* ''词条总规模''：共 `3,233` 个官方特有名词双链词条（覆盖 `68` 大游戏体系，双向连接 `9,500` 条正文→词条出链与 `5,917` 条词条→定义出处回链）
+* ''词条总规模''：共 `3,237` 个官方特有名词双链词条（覆盖 `68` 大游戏体系，双向连接 `9,524` 条正文→词条出链与 `5,923` 条词条→定义出处回链）
 * ''数据真源''：`Stellaris Corona Borealis v4.6.1 (25d2)` 官方实装数据 + 全库 15 卷攻略百科（同步日期：2026-12-13）
 
 </div>
@@ -49,45 +49,45 @@ type: text/vnd.tiddlywiki
 |`09` |[[博物天枢]] |扩展包 DLC |`grand_archive` |`17` 篇 |
 |`10` |[[护卫舰]] |科技 |`tech_corvettes` |`17` 篇 |
 |`11` |[[泰坦]] |科技 |`tech_titans` |`17` 篇 |
-|`12` |[[宇宙创生]] |天灾野望路径 |`ap_cosmogenesis` |`16` 篇 |
-|`13` |[[战列舰]] |科技 |`tech_battleships` |`16` 篇 |
-|`14` |[[活体金属]] |科技 |`tech_mine_living_metal` |`16` 篇 |
-|`15` |[[灵能飞升]] |局势 |`situation_breach_shroud` |`16` 篇 |
-|`16` |[[星海共同体]] |核心机制术语 |`galactic_community` |`14` 篇 |
-|`17` |[[深空擎天堡]] |巨型结构 |`tech_deep_space_citadel` |`14` 篇 |
-|`18` |[[突触凝练机]] |巨型结构 |`col_cosmogenesis_world` |`14` 篇 |
-|`19` |[[巨像]] |科技 |`tech_colossus` |`13` 篇 |
-|`20` |[[星海殿堂]] |巨型结构 |`tech_galactic_halls` |`13` 篇 |
-|`21` |[[星系管理]] |科技 |`tech_galactic_administration` |`13` 篇 |
-|`22` |[[灵能理论]] |科技 |`tech_psionic_theory` |`13` 篇 |
-|`23` |[[生物创世纪]] |扩展包 DLC |— |`13` 篇 |
-|`24` |[[飞升天赋]] |核心机制术语 |`ascension_perk` |`13` 篇 |
-|`25` |[[冶金师]] |岗位职业 |`foundry` |`12` 篇 |
-|`26` |[[巡洋舰]] |科技 |`tech_cruisers` |`12` 篇 |
-|`27` |[[机械时代]] |扩展包 DLC |`col_pre_ftl_machine` |`12` 篇 |
-|`28` |[[终局天灾]] |天灾与星神兽 |`crisis` |`12` 篇 |
-|`29` |[[至臻完人]] |扩展包 DLC |— |`12` 篇 |
-|`30` |[[贸易政策]] |政策 |`trade_policy` |`12` 篇 |
-|`31` |[[大可汗]] |天灾与星神兽 |`leader_trait_ruler_great_khan` |`11` 篇 |
-|`32` |[[巨兽之怒]] |天灾野望路径 |`ap_behemoths` |`11` 篇 |
-|`33` |[[游牧]] |扩展包 DLC |— |`11` 篇 |
-|`34` |[[游牧方舟]] |舰船与星基 |`arkship` |`11` 篇 |
-|`35` |[[电弧熔炉]] |科技 |`tech_orbital_arc_furnace` |`11` 篇 |
-|`36` |[[主宰]] |科技 |`tech_juggernaut` |`10` 篇 |
-|`37` |[[义体信条]] |起源 |`origin_cybernetic_creed` |`10` 篇 |
-|`38` |[[先驱者]] |核心机制术语 |`precursor` |`10` 篇 |
-|`39` |[[包容并蓄]] |起源 |`origin_great_mosaic` |`10` 篇 |
-|`40` |[[四海皆臣]] |扩展包 DLC |— |`10` 篇 |
-|`41` |[[守护者]] |物种特质 |`leader_trait_guardian` |`10` 篇 |
-|`42` |[[巨型结构工程]] |科技 |`tech_mega_engineering` |`10` 篇 |
-|`43` |[[星界位面]] |扩展包 DLC |— |`10` 篇 |
-|`44` |[[星系热症]] |天灾野望路径 |`ap_galactic_hyperthermia` |`10` 篇 |
-|`45` |[[毒圣骑士]] |起源 |`origin_toxic_knights` |`10` 篇 |
-|`46` |[[泽珞发射器]] |科技 |`tech_zro_launcher` |`10` 篇 |
-|`47` |[[演化猎手]] |起源 |`origin_evolutionary_predators` |`10` 篇 |
-|`48` |[[生体荒野]] |起源 |`origin_wilderness` |`10` 篇 |
-|`49` |[[维护子个体]] |岗位职业 |`maintenance_drone` |`10` 篇 |
-|`50` |[[首都方舟]] |殖民地专精 |`col_capital_nomad` |`10` 篇 |
+|`12` |[[泽珞]] |行星地貌 |`d_zro_deposit_4` |`17` 篇 |
+|`13` |[[宇宙创生]] |天灾野望路径 |`ap_cosmogenesis` |`16` 篇 |
+|`14` |[[战列舰]] |科技 |`tech_battleships` |`16` 篇 |
+|`15` |[[活体金属]] |科技 |`tech_mine_living_metal` |`16` 篇 |
+|`16` |[[灵能飞升]] |局势 |`situation_breach_shroud` |`16` 篇 |
+|`17` |[[星海共同体]] |核心机制术语 |`galactic_community` |`14` 篇 |
+|`18` |[[深空擎天堡]] |巨型结构 |`tech_deep_space_citadel` |`14` 篇 |
+|`19` |[[突触凝练机]] |巨型结构 |`col_cosmogenesis_world` |`14` 篇 |
+|`20` |[[巨像]] |科技 |`tech_colossus` |`13` 篇 |
+|`21` |[[星海殿堂]] |巨型结构 |`tech_galactic_halls` |`13` 篇 |
+|`22` |[[星系管理]] |科技 |`tech_galactic_administration` |`13` 篇 |
+|`23` |[[灵能理论]] |科技 |`tech_psionic_theory` |`13` 篇 |
+|`24` |[[生物创世纪]] |扩展包 DLC |— |`13` 篇 |
+|`25` |[[飞升天赋]] |核心机制术语 |`ascension_perk` |`13` 篇 |
+|`26` |[[冶金师]] |岗位职业 |`foundry` |`12` 篇 |
+|`27` |[[巡洋舰]] |科技 |`tech_cruisers` |`12` 篇 |
+|`28` |[[机械时代]] |扩展包 DLC |`col_pre_ftl_machine` |`12` 篇 |
+|`29` |[[终局天灾]] |天灾与星神兽 |`crisis` |`12` 篇 |
+|`30` |[[至臻完人]] |扩展包 DLC |— |`12` 篇 |
+|`31` |[[贸易政策]] |政策 |`trade_policy` |`12` 篇 |
+|`32` |[[大可汗]] |天灾与星神兽 |`leader_trait_ruler_great_khan` |`11` 篇 |
+|`33` |[[巨兽之怒]] |天灾野望路径 |`ap_behemoths` |`11` 篇 |
+|`34` |[[游牧]] |扩展包 DLC |— |`11` 篇 |
+|`35` |[[游牧方舟]] |舰船与星基 |`arkship` |`11` 篇 |
+|`36` |[[电弧熔炉]] |科技 |`tech_orbital_arc_furnace` |`11` 篇 |
+|`37` |[[主宰]] |科技 |`tech_juggernaut` |`10` 篇 |
+|`38` |[[义体信条]] |起源 |`origin_cybernetic_creed` |`10` 篇 |
+|`39` |[[先驱者]] |核心机制术语 |`precursor` |`10` 篇 |
+|`40` |[[包容并蓄]] |起源 |`origin_great_mosaic` |`10` 篇 |
+|`41` |[[四海皆臣]] |扩展包 DLC |— |`10` 篇 |
+|`42` |[[守护者]] |物种特质 |`leader_trait_guardian` |`10` 篇 |
+|`43` |[[巨型结构工程]] |科技 |`tech_mega_engineering` |`10` 篇 |
+|`44` |[[星界位面]] |扩展包 DLC |— |`10` 篇 |
+|`45` |[[星系热症]] |天灾野望路径 |`ap_galactic_hyperthermia` |`10` 篇 |
+|`46` |[[毒圣骑士]] |起源 |`origin_toxic_knights` |`10` 篇 |
+|`47` |[[泽珞发射器]] |科技 |`tech_zro_launcher` |`10` 篇 |
+|`48` |[[演化猎手]] |起源 |`origin_evolutionary_predators` |`10` 篇 |
+|`49` |[[生体荒野]] |起源 |`origin_wilderness` |`10` 篇 |
+|`50` |[[维护子个体]] |岗位职业 |`maintenance_drone` |`10` 篇 |
 
 !! 全体系分类统计（共 68 类）
 
@@ -96,9 +96,9 @@ type: text/vnd.tiddlywiki
 |`02` |''飞升天赋'' |`38` 个 |`词条/飞升天赋` |
 |`03` |''起源'' |`74` 个 |`词条/起源` |
 |`04` |''扩展包 DLC'' |`38` 个 |`词条/扩展包 DLC` |
-|`05` |''先驱者与重大事件'' |`8` 个 |`词条/先驱者与重大事件` |
+|`05` |''先驱者与重大事件'' |`11` 个 |`词条/先驱者与重大事件` |
 |`06` |''遗珍'' |`60` 个 |`词条/遗珍` |
-|`07` |''天灾与星神兽'' |`12` 个 |`词条/天灾与星神兽` |
+|`07` |''天灾与星神兽'' |`14` 个 |`词条/天灾与星神兽` |
 |`08` |''虚境庇护者'' |`14` 个 |`词条/虚境庇护者` |
 |`09` |''灵能光环'' |`7` 个 |`词条/灵能光环` |
 |`10` |''巨型结构'' |`53` 个 |`词条/巨型结构` |
@@ -121,7 +121,7 @@ type: text/vnd.tiddlywiki
 |`27` |''武器与组件'' |`40` 个 |`词条/武器与组件` |
 |`28` |''星球建筑'' |`209` 个 |`词条/星球建筑` |
 |`29` |''行星类别'' |`51` 个 |`词条/行星类别` |
-|`30` |''物种特质'' |`100` 个 |`词条/物种特质` |
+|`30` |''物种特质'' |`99` 个 |`词条/物种特质` |
 |`31` |''AI 性格'' |`39` 个 |`词条/AI 性格` |
 |`32` |''谍报行动'' |`26` 个 |`词条/谍报行动` |
 |`33` |''贸易政策'' |`4` 个 |`词条/贸易政策` |
@@ -217,10 +217,10 @@ type: text/vnd.tiddlywiki
 </$reveal>
 <div class="stellaris-expand-bar">
 <$reveal state="$:/temp/stellaris/glossary-cat/05" type="nomatch" text="show">
-<$button set="$:/temp/stellaris/glossary-cat/05" setTo="show">展开「先驱者与重大事件」（8 项）</$button>
+<$button set="$:/temp/stellaris/glossary-cat/05" setTo="show">展开「先驱者与重大事件」（11 项）</$button>
 </$reveal>
 <$reveal state="$:/temp/stellaris/glossary-cat/05" type="match" text="show">
-<$button set="$:/temp/stellaris/glossary-cat/05" setTo="hide">收起「先驱者与重大事件」（8 项）</$button>
+<$button set="$:/temp/stellaris/glossary-cat/05" setTo="hide">收起「先驱者与重大事件」（11 项）</$button>
 </$reveal>
 </div>
 <$reveal state="$:/temp/stellaris/glossary-cat/05" type="match" text="show">
@@ -243,10 +243,10 @@ type: text/vnd.tiddlywiki
 </$reveal>
 <div class="stellaris-expand-bar">
 <$reveal state="$:/temp/stellaris/glossary-cat/07" type="nomatch" text="show">
-<$button set="$:/temp/stellaris/glossary-cat/07" setTo="show">展开「天灾与星神兽」（12 项）</$button>
+<$button set="$:/temp/stellaris/glossary-cat/07" setTo="show">展开「天灾与星神兽」（14 项）</$button>
 </$reveal>
 <$reveal state="$:/temp/stellaris/glossary-cat/07" type="match" text="show">
-<$button set="$:/temp/stellaris/glossary-cat/07" setTo="hide">收起「天灾与星神兽」（12 项）</$button>
+<$button set="$:/temp/stellaris/glossary-cat/07" setTo="hide">收起「天灾与星神兽」（14 项）</$button>
 </$reveal>
 </div>
 <$reveal state="$:/temp/stellaris/glossary-cat/07" type="match" text="show">
@@ -542,10 +542,10 @@ type: text/vnd.tiddlywiki
 </$reveal>
 <div class="stellaris-expand-bar">
 <$reveal state="$:/temp/stellaris/glossary-cat/30" type="nomatch" text="show">
-<$button set="$:/temp/stellaris/glossary-cat/30" setTo="show">展开「物种特质」（100 项）</$button>
+<$button set="$:/temp/stellaris/glossary-cat/30" setTo="show">展开「物种特质」（99 项）</$button>
 </$reveal>
 <$reveal state="$:/temp/stellaris/glossary-cat/30" type="match" text="show">
-<$button set="$:/temp/stellaris/glossary-cat/30" setTo="hide">收起「物种特质」（100 项）</$button>
+<$button set="$:/temp/stellaris/glossary-cat/30" setTo="hide">收起「物种特质」（99 项）</$button>
 </$reveal>
 </div>
 <$reveal state="$:/temp/stellaris/glossary-cat/30" type="match" text="show">

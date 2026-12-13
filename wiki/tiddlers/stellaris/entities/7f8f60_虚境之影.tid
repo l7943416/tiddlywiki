@@ -1,15 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 扩展包 DLC
-entity-summary: 《群星》官方中文大型扩展包（4.1 核心）。
-modified: 20261213020258000
+entity-summary: 类型：大型扩展包；版本阶段：4.1 核心
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 [[词条/扩展包 DLC]] Stellaris v4.6.1 agent-inbox
 title: 虚境之影
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |大型扩展包 |
+|''版本阶段'' |4.1 核心 |
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''入口 AP（官方简中）'' |`ap_mind_over_matter`（《心胜于物》；机械/合成版换 `ap_interdimensional_processing`《跨维度运算》） |
+|''局势总量与基础流速'' |`situation_breach_shroud` 总进度 ''`1000`''（3 阶段 ''`500 / 750 / 1000`''，；`set = 5/月`，默认约 `22.2` 年，喂泽珞加速至约 `13.3` 年） |
+|''关键节点与停滞风险'' |''第 2 阶段检查 `has_active_psi_corps = yes`''（：须点节点 1 并至少建成激活 1 座 `building_psi_corps` / `ring_psi_corps` / `arkship_psi_corps`，仅点节点 1 仍会被 `mult = 0` 卡死）；第 3 阶段须点节点 2 `tr_psionics_shroud_great_awakening`；`origin_endbringers` 禁天灾并跑专属局势 |
 
 !! 核心定义与主要出处
 
 * [[00 · 总索引与版本变更]]
+
+{{||群星知识库/词条反链}}

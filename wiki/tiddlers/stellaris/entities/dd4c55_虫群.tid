@@ -1,20 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 天灾与星神兽 / 物种大类
 entity-category: 天灾与星神兽
 entity-en: Swarm
 entity-ids: SWARM, swarm
-entity-summary: 终局天灾普雷索林虫群简称，纯装甲高船体配装。
-modified: 20261213020258000
+entity-summary: 原型 / 强制特质：`OTHER` / 无或 `trait_exd`；可玩 / 随机：否 / 否
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/天灾与星神兽 Stellaris v4.6.1 agent-inbox
 title: 虫群
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种大类实装参数（`SWARM`）
+
+* ''源码位置''：`common/species_classes/00_species_classes.txt:L206-L217`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`OTHER` / 无或 `trait_exd` |
+|''可玩 / 随机'' |否 / 否 |
+|''源码位置与 DLC 说明'' |（天灾物种） |
+
+!!! 来源：[[10 · 底层演算法与全数值公式手册]]
+
+|!属性项 |!实装内容与评级 |
+|''武器池·偏好接战距(preferred_attack_range)'' |weapon / min |
+|''编队距·强制回编距'' |编队min / 回编1500 |
+|''接战／被动移动模式'' |攻:orbit｜待:charge |
+|''战术机制说明'' |蜂拥战术：舰船将直接冲向敌人，在他们最短程武器的射程范围内尽可能多地对敌人造成伤害。 |
 
 !! 核心定义与主要出处
 
 * [[04.10 · 全四大天灾、失落与觉醒帝国实战打法与反制配装]]
 * [[11.5 · 终局天灾、堕落帝国与星神兽敌方实装配装全表]]
 * [[10 · 底层演算法与全数值公式手册]]
+
+{{||群星知识库/词条反链}}

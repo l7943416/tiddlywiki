@@ -1,17 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政策
 entity-en: War Doctrine
 entity-ids: war_doctrine
 entity-summary: 要让战争获得成功有很多方法，我们必须选择最好的扬长避短的战术。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政策 Stellaris v4.6.1 agent-inbox
 title: 战争学说
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 要让战争获得成功有很多方法，我们必须选择最好的扬长避短的战术。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''适用范围'' |全体帝国 |
+|''全部可选条款与前置限制'' |''纵深防御'' `defense_in_depth_doctrine`（霸权传统） |
+|''核心数值效果'' |本土作战射速 +10% |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

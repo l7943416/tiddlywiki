@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 岗位职业
 entity-en: Augmentor Drone
 entity-ids: augmentor_drone
 entity-summary: 强化子个体负责研究并设计义体植入体。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/岗位职业 Stellaris v4.6.1 agent-inbox
 title: 强化子个体
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 强化子个体负责研究并设计义体植入体。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 岗位职业实装参数（`augmentor_drone`）
+
+* ''实装修正''：星球：舒适度 `+500`；星球：人口增长速度 `+10%`；星球：每月有机人口增长系数 `+10%`；星球：每月有机人口增长 `+3`；每月有机人口增长 `+3`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶层/标签'' |research,amenities |
+|''每 100 劳动力基准产出与修正'' |(machine_assimilator)+1.75 社会、+1.75 工程；(machine_assimilator)+1.5 社会、+1.5 工程；+500 维护舒适度；+10% 逻辑人口增长；+10% 人口增长速度 等5项 |
+|''每 100 劳动力维护'' |维护:(machine_assimilator)1 合金；(machine_assimilator)3 合金 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

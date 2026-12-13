@@ -1,19 +1,71 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 起源 / 国民理念
 entity-category: 起源
 entity-en: Life-Seeded
 entity-ids: origin_life_seeded, origin_life_seeded_ai_only, civic_life_seeded
-modified: 20261213020258000
+entity-summary: 这一文明的家园如同天堂，也许是专为他们打造的。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 生命之籽
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这一文明的家园如同天堂，也许是专为他们打造的。
+> 该社会被有意的播种在了一个人工天堂之上，他们对于环境的适应能力极其糟糕，但他们有着及其富饶的母星。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_life_seeded`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L2445-L2515`
+* ''所需扩展包''：[[启示录]]
+* ''选取/互斥条件关联''：[[星间创世科技]] (`civic_corporate_guided_sapience`)、[[股份价值]] (`civic_corporate_relentless_industrialists`)、[[诱变奢享]] (`civic_corporate_toxic_baths`)、奢华润滑池 (`civic_corporate_toxic_baths_individual_machine`)、[[行星建筑师]] (`civic_corporate_world_forgers`)、[[创世向导]] (`civic_guided_sapience`)、[[创世共生]] (`civic_hive_guided_sapience`)、[[重构池]] (`civic_hive_toxic_baths`)
+
+!!! 起源实装参数（`origin_life_seeded_ai_only`）
+
+* ''源码位置''：`common/governments/civics/01_origins_non_playable.txt:L168-L186`
+
+!!! 国民理念实装参数（`civic_life_seeded`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L352-L360`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《启示录》 / 禁游牧与火山 |
+|''核心机制与关键前提'' |30 格盖亚母星，无保证星；''机械 B / 有机 D'' |
+|''源码行号与评分'' |/ `2.85` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''`≤4.5` 常见过期认知'' |母星大小固定 25 格 |
+|''`v4.6.1` 实装真相与源码依据'' |实装母星 `pc_gaia` 规模固定为 ''`30` 格''，无保证宜居星 |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |否 |
+|''核验备注'' |Wiki 表未单列权重 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_life_seeded |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

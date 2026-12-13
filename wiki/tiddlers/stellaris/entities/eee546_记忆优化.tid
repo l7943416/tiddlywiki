@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Memory Optimization
 entity-ids: civic_memory_optimization
-modified: 20261213020258000
+entity-summary: 通过对自身损毁档案库中数据开展长期的系统恢复工作，这个机械智能磨练出了精密的算法。这些算法在处理碎片化、异质和外来的数据方面尤为高效。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 记忆优化
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 通过对自身损毁档案库中数据开展长期的系统恢复工作，这个机械智能磨练出了精密的算法。这些算法在处理碎片化、异质和外来的数据方面尤为高效。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_memory_optimization`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L740-L763`
+* ''特质/选取点数''：`0`
+* ''实装修正''：`all_technology_research_speed` `+0.1`；破译 `+1`；加密 `+1`；生长节点经验获得 `+0.1`；意识节点经验获得 `+0.1`；管控节点经验获得 `+0.1`；军团节点经验获得 `+0.1`
+* ''可见/前置条件关联''：[[记忆优化]] (`civic_memory_optimization`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''帝国修正与特殊权限'' |`cost = 0` 不占国策槽；全科研速度 `+10%`、情报破译 `+1`、情报加密 `+1` |
+|''专属内阁或节点加成'' |成长、认知、调控、军团四大格式塔节点经验获取各 `+10%` |
+|''获取前提与 Wiki 差异核验'' |《失落造主》`origin_lost_makers` 完成三阶段记忆发掘项目授予 |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

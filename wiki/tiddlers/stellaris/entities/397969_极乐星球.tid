@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 殖民地专精
 entity-en: Pleasure World
 entity-ids: col_pleasure
-entity-summary: 增加岗位效率影响力岗位的岗位效率。
-modified: 20261213020258000
+entity-summary: 增加影响力岗位的岗位效率。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/殖民地专精 Stellaris v4.6.1 agent-inbox
 title: 极乐星球
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 增加影响力岗位的岗位效率。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 殖民地专精实装参数（`col_pleasure`）
+
+* ''实装修正''：星球：影响力岗位的岗位效率 `+15%`；影响力岗位的岗位效率 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''适用政体/星体'' |常规可用 |
+|''规划基础加成（受飞升放大）'' |+15% influential岗位效率；+5% influential岗位效率 |
+|''定位说明'' |增加岗位效率影响力岗位的岗位效率。 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

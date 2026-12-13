@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Mercedes Romero
 entity-ids: NAME_Mercedes
 entity-summary: 这位快乐的百岁老布洛葛对外星文化，尤其是人类充满热情。她勇敢地穿越了星际裂隙来到这里，任务是：交朋友。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 梅赛德斯·罗梅罗
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这位快乐的百岁老布洛葛对外星文化，尤其是人类充满热情。她勇敢地穿越了星际裂隙来到这里，任务是：交朋友。
+> //我们可以交个朋友吗?//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_Mercedes`）
+
+* ''级别与职业''：著名英杰 · 行政官 · 初始 `Lv4` · 不朽
+* ''归属思潮''：[[极端亲外主义]] (`ethic_fanatic_xenophile`)
+* ''自带领袖特质''：布洛葛的洞见 (`leader_trait_blorg_insight`)、外交使节 (`subclass_official_diplomacy_councilor`)、耳目众多 II (`leader_trait_ambassador_ear_to_the_ground_2`)、见机行事 II (`leader_trait_ambassador_favor_maker_2`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 行政官 · 极端亲外 · Lv4·不朽 |
+|''初始核心特质（含 ID）'' |布洛葛的洞见 `leader_trait_blorg_insight`、外交使节 `subclass_official_diplomacy_councilor`、耳目众多 II `leader_trait_ambassador_ear_to_the_ground_2`、见机行事 II `leader_trait_ambassador_favor_maker_2` |
+|''触发条件与配装评析'' |''A''｜触发：《星界位面》星界裂隙《布洛葛》事件招募（不朽）；全能亲外外交使节，大幅提高信任度增长、人情制造与间谍网情报效率 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

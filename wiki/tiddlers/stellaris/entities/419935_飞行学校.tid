@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Flight Schools
 entity-ids: civic_flight_schools
-modified: 20261213020258000
+entity-summary: 飞行员一直是人们心中的英雄，激励着许多人努力成为像他们一样的人。不久之后，成为飞行员会被认为是身份的象征，并由此诞生了一代又一代的王牌飞行员，他们的成就就是最好的证明。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 飞行学校
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 飞行员一直是人们心中的英雄，激励着许多人努力成为像他们一样的人。不久之后，成为飞行员会被认为是身份的象征，并由此诞生了一代又一代的王牌飞行员，他们的成就就是最好的证明。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_flight_schools`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L4605-L4638`
+* ''所需扩展包''：[[游牧]]
+* ''实装修正''：舰载机速度 `+10%`；亚光速航速 `+20%`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[星际线飞行学院]] (`civic_corporate_flight_schools`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革（可转巨企）；全兼容；无前置 |
+|''核心机制与修正摘要'' |舰载机航速 `+10%`、舰船航速 `+20%`（含游牧方舟调整） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_head_flight_operations`（超空间航道控制器 / 司令 / 跃迁预热 `-3%`、舰载机再生 `+1%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

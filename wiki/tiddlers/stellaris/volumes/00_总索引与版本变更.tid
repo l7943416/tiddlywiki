@@ -1,6 +1,6 @@
 caption: 00 · 总索引与版本变更
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: 00_总索引与版本变更_v4.6.1.md
 stellaris-kind: volume
 stellaris-order: 00
@@ -303,8 +303,8 @@ type: text/markdown
 - **`origin_golden_generation`（《[黄金世代](<#黄金世代>)》）**：禁格式塔、机械与游牧。首都[黄金学院](<#黄金学院>)提供 `200` 教授与 `3–4` 名学员，经历 `7200` 天（`19.7` 年）后集体毕业获得 `leader_trait_golden_generation`（`+3` 技能等级且不占领袖上限），随后移除学院并三选一（帝国修正 / 限 1 座的 `building_elite_academy` / 已于 `4.6.1` 补全 `empire_limit = { base = 1 }` 的 `building_golden_museum`）。属于前期内阁爆发起源，并非无限产传奇。
 - **`origin_lost_makers`（《[失落造主](<#失落造主>)》）`v4.6.1` 修复现状与残留漏洞**：仅限机械智能（禁机仆/同化/铁灭/游牧），必须先完开局考古点替换 `trait_redundant_module`，且脚本禁止其常规自建指令，必须完成 3 个记忆项目 + 找到先驱母星触发 `forceofwill.3500`。三项脚本缺陷在 **`4.6.1` 正式版** 中状态如下：
   1. **漏洞 A（`4.6.1` 已修复）**： 全 9 项 `tenet_lost_makers_*` 现已同步检查 `lost_maker_precursor_<name>` 与完成标记 `lost_maker_directive_reinstated`（由事件脚本置入），彻底堵死提前污染抽卡池问题，并补全了模块奴隶价格；
-  2. **漏洞 B（`4.6.1` 仍未修复）**：（具体 `:1267-1268`）仍误写为复数 `lost_makers_precursor_zroni` / `lost_makers_precursor_adakkaria`（其余脚本均用单数 `lost_maker_precursor_*`），导致泽珞与[阿达卡利亚](<#阿达卡利亚>)线 `25%` `tech_psionic_theory` 进度奖励永不触发；
-  3. **漏洞 C（`4.6.1` 仍未修复）**：（`forceofwill.3350`）`desc` 块 `:987` 已检查 `completed_inetian_traders_precursor`，但 `option` 触发块 `:1022-1035` 仍遗漏该旗标，先找因内特贸易体母星再完第 3 项目会漏开终局项目 `LOST_MAKERS_RECOVER_LOST_DIRECTIVE`。
+  2. **漏洞 B（`4.6.1` 仍未修复）**：（具体 `:1267-1268`）仍误写为复数 `lost_makers_precursor_zroni` / `lost_makers_precursor_adakkaria`（其余脚本均用单数 `lost_maker_precursor_*`），导致[泽珞](<#泽珞>)与[阿达卡利亚](<#阿达卡利亚>)线 `25%` `tech_psionic_theory` 进度奖励永不触发；
+  3. **漏洞 C（`4.6.1` 仍未修复）**：（`forceofwill.3350`）`desc` 块 `:987` 已检查 `completed_inetian_traders_precursor`，但 `option` 触发块 `:1022-1035` 仍遗漏该旗标，先找[因内特贸易体](<#因内特贸易体>)母星再完第 3 项目会漏开终局项目 `LOST_MAKERS_RECOVER_LOST_DIRECTIVE`。
 - **`origin_great_mosaic`（《[包容并蓄](<#包容并蓄>)》）**：`possible = {}` 对全政体（含格式塔、巨企、游牧）零限制白嫖 **`+1` 国策槽**（开局 3 槽、银河行政后 4 槽）；非格式塔额外获 `pop_ethic_attraction_add = 1` 及混合思潮开局人口，格式塔则零思潮惩罚纯收益。
 
 #### 5.8 《永恒巡游》+ 虚拟飞升死循环与《纯粹排外主义》锁死组合

@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Natural Physicists
 entity-ids: trait_natural_physicists
-modified: 20261213020258000
+entity-summary: 这个物种对理论物理和天文现象有着天然的兴趣。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 天生物理学家
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个物种对理论物理和天文现象有着天然的兴趣。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_natural_physicists`）
+
+* ''源码位置''：`common/traits/04_species_traits.txt:L260-L291`
+* ''特质/选取点数''：`1`
+* ''适用物种原型''：生物物种、石质物种
+* ''互斥条目''：天生工程学家 (`trait_natural_engineers`)、天生社会学家 (`trait_natural_sociologists`)、精神阉割 (`trait_nerve_stapled`)、保护色 (`trait_camouflage`)、色语 (`trait_chromalogs`)、[[递归学习者]] (`trait_recursive_learners`)
+* ''实装修正''：物理学家岗位的岗位效率 `+15%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 类别 / 原型'' |`1` / 常规 / 生物,石质 |
+|''互斥 / 限制'' |互斥 `天生工程学家`, `天生社会学家`, `nerve_stapled`, `保护色`, `色语`, `recursive_learners` |
+|''核心效果与源码行号'' |物理学家 `+15%` |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

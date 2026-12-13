@@ -1,18 +1,62 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Cybernetic Creed
 entity-ids: origin_cybernetic_creed
-modified: 20261213020258000
+entity-summary: 警告：禁用除义体飞升以外的所有飞升天赋。 这个帝国追求一种神圣的使命，即高尚身体与神圣的义体技术的融合。强化改造便是一种崇拜。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 义体信条
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 警告：禁用除义体飞升以外的所有飞升天赋。 这个帝国追求一种神圣的使命，即高尚身体与神圣的义体技术的融合。强化改造便是一种崇拜。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_cybernetic_creed`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L892-L953`
+* ''所需扩展包''：[[机械时代]]
+* ''选取/互斥条件关联''：[[天选]] (`civic_chosen`)、[[天选主管]] (`civic_corporate_chosen`)、[[占卜企业]] (`civic_corporate_superstitious_beliefs`)、[[饮熵者]] (`civic_entropy_drinkers`)、[[吸血企业]] (`civic_entropy_drinkers_corporate`)、[[自然设计]] (`civic_natural_design`)、[[永身雇佣制]] (`civic_permanent_employment`)、[[秘密结社]] (`civic_secret_societies`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |`The Machine Age` / 兼容游牧 |
+|''核心机制与关键前提'' |需唯心且非机械（禁永雇/自然/天选/饮熵/迷信/秘社）；跳过天赋 ''8–12 年极速义飞'' |
+|''源码行号与评分'' |/ `4.55`（竞速核心） |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |是 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[06.3 · 全部起源任务线、关键分歧与奖励总览]]
+
+|!属性项 |!实装内容与评级 |
+|''核心任务／局势'' |「融合主教团」局势与圣殿教义辩论 |
+|''关键决策分歧'' |在教会与世俗派系间调和，最终决定''「强化改造中心」''的专精方向 |
+|''最终奖励与限制'' |选''专家 +5%／精英 +15%／劳工 +10%／全员均衡''增产并附独特精神义体宗教建筑与政体 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_cybernetic_creed |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

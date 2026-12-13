@@ -1,18 +1,50 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星基建筑
 entity-en: Storm Attraction Array
 entity-ids: storm_attraction_computer
 entity-summary: 该装置能够改变局部引力场，进而吸引深空中的风暴。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星基建筑 Stellaris v4.6.1 agent-inbox
 title: 风暴吸引阵列
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该装置能够改变局部引力场，进而吸引深空中的风暴。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星基建筑实装参数（`storm_attraction_computer`）
+
+* ''所需扩展包''：[[宇宙风暴]]
+* ''建造工期''：`360` 天
+* ''建造成本''：100 合金
+* ''月度维护''：5 能量币
+* ''实装修正''：`storm_attraction_field_modifier` `+0.8`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:100 合金；storm_chasers:25 稀有水晶；360天｜维:5 能量；(storm_chasers)0.75 稀有水晶 |
+|''效果与产出'' |+0.8 风暴吸引场 |
+|''前置与适用对象'' |DLC:宇宙风暴 |
+
+!!! 来源：[[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''类别'' |星基建筑 |
+|''核心数值与联动规则'' |叠加星系风暴吸引场 `+1.0`（`storm_attraction_field_modifier`），可建于星基/深空擎天堡 |
+|''解锁前置／备注'' |`tech_storm_manipulation`；同星系禁建驱斥 |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
 * [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+
+{{||群星知识库/词条反链}}

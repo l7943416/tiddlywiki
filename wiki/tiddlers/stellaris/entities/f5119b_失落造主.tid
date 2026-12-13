@@ -1,17 +1,62 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 起源 / 扩展包 DLC
 entity-category: 起源
 entity-en: Lost Makers
 entity-ids: origin_lost_makers
-entity-summary: 《群星》官方中文9 个 `tenet_lost_makers_*` 仅查 `lost_maker_precursor_<name>`，过早污染选项池（**`4.6.1` 正式版已修复信条池**：9 项信条均补检 `lost_maker_directive_reinstated` 并补全奴隶价格；事件漏洞 B/C 仍未修）。
-modified: 20261213020258000
+entity-summary: 尽管文明繁荣，这个机械智能并不知道它被创造的原始功能；其最古老的数据已被损坏且不可读。星际间的旅程为恢复这一失落的目的提供了机会。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 失落造主
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 尽管文明繁荣，这个机械智能并不知道它被创造的原始功能；其最古老的数据已被损坏且不可读。星际间的旅程为恢复这一失落的目的提供了机会。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_lost_makers`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L153-L188`
+* ''所需扩展包''：[[意志之力]]
+* ''实装修正''：考古发掘速度 `+20%`；`ship_anomaly_research_speed_mult` `+20%`；`science_ship_survey_speed` `+0.2`
+* ''选取/互斥条件关联''：[[机械智能]] (`auth_machine_intelligence`)、[[同化斗士]] (`civic_machine_assimilator`)、[[失控机仆]] (`civic_machine_servitor`)、[[铁心灭绝者]] (`civic_machine_terminator`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+
+!! v4.6.1 实装补丁真源核验（Delta Audit）
+
+* ''`origin_lost_makers` 实装核验''：状态 `partially_fixed_v461`｜源码定位 ``
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''v4.6.1 实装真相'' |开局机械/合成协同特性与专属建筑/区划参数以 4.6.1 实装为准 |
+|''所属系统模块'' |起源与国策系统 |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''`4.6.0` 旧规对照'' |3 项脚本漏洞：先驱信条提前进池、泽珞/阿达卡利亚拼写错、`Inetian` 漏判定 |
+|''`4.6.1` 现行正式版 / `4.6.2 前瞻预览`'' |''`4.6.1` 正式版已修信条池''： 补检 `lost_maker_directive_reinstated` 并补奴隶价；漏洞 B/C 仍未修 |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |`意志之力` / 禁游牧 |
+|''核心机制与关键前提'' |限机械（禁机仆/同化斗士/灭绝）；`+20%` 考古/异常/调查，`4.6.1` 已修信条池、仍留 2 处事件漏洞 |
+|''源码行号与评分'' |/ `3.55` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`0` |
+|''全局唯一'' |否 |
+|''核验备注'' |无 `random_weight`，实际为 0；Wiki 同为 0 |
 
 !! 核心定义与主要出处
 
@@ -19,3 +64,5 @@ type: text/vnd.tiddlywiki
 * [[00 · 总索引与版本变更]]
 * [[06.3 · 全部起源任务线、关键分歧与奖励总览]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

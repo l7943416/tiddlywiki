@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Hyperspace Trade
 entity-ids: civic_corporate_hyperspace_specialty
-modified: 20261213020258000
+entity-summary: 时间就是金钱，而这个寰宇企业也非常重视速度。对研发的大量投资已经得到了丰厚的回报，使得该公司拥有了独家使用尖端超空间操纵技术的权限。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 超空间贸易
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 时间就是金钱，而这个寰宇企业也非常重视速度。对研发的大量投资已经得到了丰厚的回报，使得该公司拥有了独家使用尖端超空间操纵技术的权限。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_corporate_hyperspace_specialty`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L1403-L1436`
+* ''所需扩展包''：[[星界位面]]
+* ''实装修正''：殖民地探测范围 `+2`；亚光速航速 `+10%`；研究速度（物理学 物理学） `+0.15`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)、[[超空间特长]] (`civic_hyperspace_specialty`)
+* ''选取/互斥条件关联''：[[渴求的探险家]] (`civic_eager_explorers`)、[[星眸人]] (`civic_hive_stargazers`)、[[探险协议]] (`civic_machine_exploration_protocol`)、[[私人探险]] (`civic_privatized_exploration`)、[[强制重置]] (`origin_unplugged`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革；全兼容；禁私人探险/强制重置 |
+|''核心机制与修正摘要'' |探测 `+2`、航速 `+10%`、物理科研 `+15%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_hyperspace_specialty_corporate`（超空间监督者 / 科学家,司令 / 超空间登记处 `+1` 稳定） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

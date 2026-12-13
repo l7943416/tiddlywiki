@@ -1,16 +1,37 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 贸易政策
 entity-en: Consumer Benefits
 entity-ids: trade_policy_consumer_goods
-modified: 20261213020258000
+entity-summary: 利润和税收在改善百姓生活水准面前都要让路。我们应该将贸易的重心放在每日必需品的生产和零售上。 收获的贸易值贸易额中的50%将转化为消费品 消费品。每贸易值1可以获得消费品0.5。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/贸易政策 Stellaris v4.6.1 agent-inbox
 title: 消费者利益
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 利润和税收在改善百姓生活水准面前都要让路。我们应该将贸易的重心放在每日必需品的生产和零售上。 收获的贸易值贸易额中的50%将转化为消费品 消费品。每贸易值1可以获得消费品0.5。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 贸易政策实装参数（`trade_policy_consumer_goods`）
+
+* ''源码位置''：`common/policies/00_policies.txt:L3881-L3911`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[10 · 底层演算法与全数值公式手册]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁条件'' |商业传统 `tr_mercantile_adaptive_economic_policies` |
+|''每 1.00 贸易值精确换算产出'' |`0.50` 贸易 + `0.25` 消费品 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

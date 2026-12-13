@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Stellar Encounters Ltd
 entity-ids: civic_corporate_star_seekers
-modified: 20261213020258000
+entity-summary: 星系中最顶级的旅游运营商！这家公司以总能为其独家客户群提供新奇体验为荣。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 星际探险有限公司
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 星系中最顶级的旅游运营商！这家公司以总能为其独家客户群提供新奇体验为荣。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_corporate_star_seekers`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L2930-L2954`
+* ''所需扩展包''：[[游牧]]
+* ''实装修正''：亚光速航速 `+20%`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；''仅限游牧''；无其他前置 |
+|''核心机制与修正摘要'' |舰船航速 `+20%`、游牧寻星庆典 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_corporate_star_seekers`（轮值探险官 / 科学家,司令 / 调查 `+2%`、航速 `+1.5%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

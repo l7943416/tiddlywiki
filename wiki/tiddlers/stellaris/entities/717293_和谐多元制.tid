@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Cordant Multiplicity
 entity-ids: gov_bio_democratic_cordant_multiplicity
-modified: 20261213020258000
+entity-summary: 这个政体将克隆技术视为平等与进步的见证。克隆人与自然出生者并肩而立，他们的声音同样受到重视。全民意志因每一个观点的多样性而更加丰富，无论是否为克隆体。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 和谐多元制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个政体将克隆技术视为平等与进步的见证。克隆人与自然出生者并肩而立，他们的声音同样受到重视。全民意志因每一个观点的多样性而更加丰富，无论是否为克隆体。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_bio_democratic_cordant_multiplicity`）
+
+* ''源码位置''：`common/governments/05_biogenesis_governments.txt:L119-L133`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:119-133`；民主+克隆 → `auth_bio_democratic_cloning` |
+|''核心正负修正与专属机制'' |人口规模 `−10%`、派系 `+25%`、备用克隆领袖维护 `−25%` |
+|''评级'' |''A'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

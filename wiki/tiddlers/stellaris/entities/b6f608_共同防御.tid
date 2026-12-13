@@ -1,16 +1,24 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 共同体议案类
 entity-en: Mutual Defense
 entity-ids: resolution_category_mutualdefense
-modified: 20261213020258000
+entity-summary: 来自 08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴：专精：共同防御（leader_trait_resolution_category_mutualdefense_focus） ｜ 行政 · 老练 · T1 ｜ 无 ｜ B｜[星海]「共同防御」议案表决权重 +100%
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/共同体议案类 Stellaris v4.6.1 agent-inbox
 title: 共同防御
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库实装机制摘录
+
+* ''来自 [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]''：专精：共同防御（leader_trait_resolution_category_mutualdefense_focus） ｜ 行政 · 老练 · T1 ｜ 无 ｜ ''B''｜[星海]「共同防御」议案表决权重 +100%
+* ''来自 [[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]''：反击作战（cb_counterattack） ｜ 外交可见 ｜ 影响力 120 ｜ 共同体「共同防御」3 级决议生效，反击对共同体成员发动进攻战的非成员
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

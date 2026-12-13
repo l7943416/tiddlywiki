@@ -1,19 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 岗位职业
 entity-category: 物种特质
 entity-en: Pre-Sapient
 entity-ids: trait_presapient_stage, pre_sapient, pre_sapient_nascent
-entity-summary: 尽管仍算是原始的野兽，可它们的行为中却透露出一定程度的智慧……
-modified: 20261213020258000
+entity-summary: 在一个短暂的无意识阶段后，这个物种很快就会成长为一个拥有完整智能的存在。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 未开智
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在一个短暂的无意识阶段后，这个物种很快就会成长为一个拥有完整智能的存在。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_presapient_stage`）
+
+* ''源码位置''：`common/traits/03_species_traits_presapients.txt:L213-L232`
+* ''特质/选取点数''：`0`
+* ''适用物种原型''：生物物种、前智物种、石质物种
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 原型'' |`0` / 生物,石质,未开智 |
+|''互斥 / 限制'' |不可随机 |
+|''核心效果与源码行号'' |未开智状态标记（需启蒙技术方可使用） |
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶层/标签'' |pre_sapients |
+|''每 100 劳动力基准产出与修正'' |特殊/修正产出 |
+|''每 100 劳动力维护'' |维护:0 |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

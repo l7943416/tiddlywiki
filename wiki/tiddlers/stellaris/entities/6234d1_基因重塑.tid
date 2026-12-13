@@ -1,17 +1,62 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 飞升天赋 / 内阁议程 / 局势
 entity-category: 飞升天赋
 entity-en: Biomorphosis
 entity-ids: ap_engineered_evolution, agenda_engineered_evolution, genetic_ascension_situation, genetic_ascension_situation_hive
 entity-summary: 将我们的进化之道完全放任于自然是一种低效且缓慢的做法。为何不在生物进化上一步到位，羽化而登仙呢？
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 基因重塑
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 将我们的进化之道完全放任于自然是一种低效且缓慢的做法。为何不在生物进化上一步到位，羽化而登仙呢？
+> 自然选择和基因漂变再也不能阻止我们主宰生物学规律。作为一个文明，我们正在重塑物种未来的门槛前。如同黏土，而我们将会是自己的雕刻家。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_engineered_evolution`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_paths.txt:L11-L135`
+* ''可见/前置条件关联''：[[基因重塑]] (`ap_engineered_evolution`)、[[心胜于物]] (`ap_mind_over_matter`)、[[有机机械交互]] (`ap_organo_machine_interfacing`)、[[有机机械交互]] (`ap_organo_machine_interfacing_assimilator`)、[[合成时代]] (`ap_synthetic_age`)、[[合成进化]] (`ap_synthetic_evolution`)、[[血肉苦弱]] (`ap_the_flesh_is_weak`)、[[强化改造集市]] (`civic_augmentation_bazaars`)
+* ''选取/互斥条件关联''：[[有机机械交互]] (`ap_organo_machine_interfacing`)、[[合成进化]] (`ap_synthetic_evolution`)、[[血肉苦弱]] (`ap_the_flesh_is_weak`)、[[克隆大军]] (`origin_clone_army`)
+
+!!! 内阁议程实装参数（`agenda_engineered_evolution`）
+
+* ''议程进度花费''：`3500`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''AP 硬前置与 `potential` 排除'' |''无 AP 科技前置''；硬需 ''`num_ascension_perks > 1`（第 3 槽起''，仅 `origin_clone_army` 与觉醒堕落豁免；克隆大军另需生育/潜能旗标）、空传统槽、非机械物种；排除机械/义体/自然设计/强化集市/天选/饮熵/虚境导师/义体信条/合成繁衍/终末使者 |
+|''对应局势 / 传统树与科技检查'' |启动 `genetic_ascension_situation`（第 2 阶段需 `tech_gene_tailoring`）→ 解锁克隆/变异/纯净（无 DLC 走 `tradition_genetics`） |
+|''`file:line`'' |v4.6.1 实装生效 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_engineered_evolution |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `3500` · 飞升科技半价 |
+|''完成／执行效果'' |推进基因飞升前置科技进度 `+25%`（《基因组测绘》《基因裁切》《腺体适应》等；均已掌握则赠 24 个月社会学研究） |
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''分类与机制'' |紧急事务 |
+|''阶段与月进度方向'' |3阶 (333→667→1000) · 单向推进 |
+|''可选方针（Approaches）与关键效果'' |《纯净》；《克隆》；《变异》 |
 
 !! 核心定义与主要出处
 
@@ -19,3 +64,5 @@ type: text/vnd.tiddlywiki
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,15 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: LARGE_BIO_SHIELD_3
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：large/shield/bioship；电力·基础造价：电-100｜合金75
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 大型护盾肌体
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`LARGE_BIO_SHIELD_3` |护盾 / L 槽 |`-100` |造:75 合金｜维:0.45 食物、0.09 合金 |护盾承受值 `+1152`；每日护盾再生 `+14.4`；护盾硬化 `+2%` |
+
+* ''前置科技''：[[护盾]] (`tech_shields_3`)
+* ''升级去向''：[[大型先进护盾肌体]] (`LARGE_BIO_SHIELD_4`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/shield/bioship |
+|''电力·基础造价'' |电-100｜合金75 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=1152；ship_shield_regen_add_static=14.4；ship_shield_hardening_add=0.02 |
+|''前置科技与光环'' |tech_shields_3 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

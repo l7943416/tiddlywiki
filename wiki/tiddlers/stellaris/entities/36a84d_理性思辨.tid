@@ -1,17 +1,50 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Rationality
 entity-ids: tenet_rationality
-modified: 20261213020258000
+entity-summary: 治理必须服从于理性，而好奇的心灵往往是最理性的。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 理性思辨
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 治理必须服从于理性，而好奇的心灵往往是最理性的。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_rationality`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L3517-L3564`
+* ''所需扩展包''：[[至臻完人]]
+* ''信条优先级 / 起始阶位''：`default` / 第 `1` 阶
+* ''第 1 阶实装效果''：tenet_rationality_scientist_tt；科学官有效技能等级 `+1`；科学官有效技能等级 `+3`
+* ''第 2 阶实装效果''：tenet_rationality_scientist_tt；科学官有效技能等级 `+2`；科学官有效技能等级 `+4`
+* ''第 3 阶实装效果''：tenet_rationality_scientist_tt；科学官有效技能等级 `+3`；科学官有效技能等级 `+5`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''池权重与前提'' |`默认` / 唯物+《至臻完人》 |
+|''常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名'' |常规科学家技能 `+1/2/3` 且 ''可入任意非飞地内阁''；格式塔科学家技能 `+3/4/5` |
+|''评级与行号'' |''S'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_rationality |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

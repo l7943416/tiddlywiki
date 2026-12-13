@@ -1,17 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政策
 entity-en: Resettlement
 entity-ids: resettlement
 entity-summary: 这项政策决定着我们是否能在行星之间强制转移居民。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政策 Stellaris v4.6.1 agent-inbox
 title: 强制迁移
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这项政策决定着我们是否能在行星之间强制转移居民。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''适用范围'' |全体帝国 |
+|''全部可选条款与前置限制'' |''禁止'' `resettlement_not_allowed`（常规条件） |
+|''核心数值效果'' |自动重新安置几率 +100% |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

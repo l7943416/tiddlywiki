@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: S875.1 Warform
 entity-ids: NAME_S8751
 entity-summary: 一台远古的战斗电脑，在剧毒的坟场中躺了数百年之后，现在可为我们的帝国服务。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: S875.1战体
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一台远古的战斗电脑，在剧毒的坟场中躺了数百年之后，现在可为我们的帝国服务。
+> //返回上一条命令……服务制造者//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_S8751`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv5` · 不朽
+* ''归属思潮''：[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''自带领袖特质''：腐蚀幸存者 (`leader_trait_admiral_warform`)、[[舰队司令]] (`subclass_commander_admiral`)、[[出其不意]] (`leader_trait_skirmisher`)、侦查专家 (`leader_trait_scout`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 格式塔 · Lv5·不朽 |
+|''初始核心特质（含 ID）'' |腐蚀幸存者 `leader_trait_admiral_warform`、舰队司令 `subclass_commander_admiral`、出其不意 `leader_trait_skirmisher`、侦查专家 `leader_trait_scout` |
+|''触发条件与配装评析'' |''A''｜触发：《遥远繁星》异常《神秘造物》招募（不朽）；自带专属战舰《S875.1 战体》与《腐蚀幸存者》特质，前期白嫖高战力舰队 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

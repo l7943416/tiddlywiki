@@ -1,20 +1,76 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
 entity-category: 甲盾与辅件
 entity-en: Reactive Scales
 entity-ids: REACTIVE_SCALES, REACTIVE_SCALES_SMALL, REACTIVE_SCALES_MEDIUM, REACTIVE_SCALES_LARGE, REACTIVE_SCALES_EXTRA_LARGE, reactive_scales
 entity-summary: 晶体鳞片以晶格形式排列，利用反应性碎裂来吸收重击。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 反应鳞片
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 晶体鳞片以晶格形式排列，利用反应性碎裂来吸收重击。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`REACTIVE_SCALES_SMALL` |特殊核心/生物器官 / S 槽 |`0` |造:1 食物、1 矿物、0.9 稀有水晶｜维:0.25 能量币 |装甲硬化 `+15%` |
+|`REACTIVE_SCALES_MEDIUM` |特殊核心/生物器官 / M 槽 |`0` |造:1 食物、1 矿物、0.9 稀有水晶｜维:0.25 能量币 |装甲硬化 `+15%` |
+|`REACTIVE_SCALES_LARGE` |特殊核心/生物器官 / L 槽 |`0` |造:1 食物、1 矿物、0.9 稀有水晶｜维:0.25 能量币 |装甲硬化 `+15%` |
+|`REACTIVE_SCALES_EXTRA_LARGE` |特殊核心/生物器官 / X 槽 |`0` |造:1 食物、1 矿物、0.9 稀有水晶｜维:0.25 能量币 |装甲硬化 `+15%` |
+
+* ''前置科技''：[[装甲硬化]] (`tech_armor_hardeners_1`)
+
+!!! 太空兽群变异实装参数（`reactive_scales`）
+
+* ''前置科技''：[[装甲硬化]] (`tech_armor_hardeners_1`)
+* ''升级去向''：[[活性反应鳞片]] (`living_reactive_scales`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:基础槽位功能 ／ M:基础槽位功能 ／ L:基础槽位功能 ／ X:基础槽位功能 · 电力 S:0/M:0/L:0/X:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：食物 1 + 矿物 1 + 稀有水晶 0.9 · 词条：装甲硬化 +15% |
+|''评级与解锁科技'' |''B'' · 装甲硬化 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 稀有水晶0.9 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_armor_hardening_add=0.15 |
+|''前置科技与光环'' |tech_armor_hardeners_1 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 稀有水晶0.9 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_armor_hardening_add=0.15 |
+|''前置科技与光环'' |tech_armor_hardeners_1 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 稀有水晶0.9 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_armor_hardening_add=0.15 |
+|''前置科技与光环'' |tech_armor_hardeners_1 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

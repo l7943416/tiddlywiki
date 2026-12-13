@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Transcendent Imperium
 entity-ids: gov_shroud_transcendent_imperial
-modified: 20261213020258000
+entity-summary: 吾皇业已将臣民之存在擢升至更高维度。虚境的原初力量自帝王意志中喷薄而出，注入到众生渴求的心智之中。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 超凡帝制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 吾皇业已将臣民之存在擢升至更高维度。虚境的原初力量自帝王意志中喷薄而出，注入到众生渴求的心智之中。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_shroud_transcendent_imperial`）
+
+* ''源码位置''：`common/governments/06_shroud_governments.txt:L70-L87`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:70-87`；帝制+超凡 → `auth_shroud_imperial_transcendent` |
+|''核心正负修正与专属机制'' |特使与调和度 `+50%`、''犯罪 `+20`''；`councilor_ruler_imperial_transcendent` 每级光环效力 `+3%` |
+|''评级'' |''B'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

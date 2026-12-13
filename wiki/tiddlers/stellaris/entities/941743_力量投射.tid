@@ -1,17 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Force Projection
 entity-ids: tenet_force_projection
-modified: 20261213020258000
+entity-summary: 可见且可靠的防御存在让民众安心，并支持社会正常运转。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 力量投射
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 可见且可靠的防御存在让民众安心，并支持社会正常运转。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_force_projection`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L4610-L4708`
+* ''信条优先级 / 起始阶位''：`default` / 第 `1` 阶
+* ''第 1 阶实装效果''：每月凝聚力 `+0.2`；EMPTY_STRING；`is_scope_valid` `禁用`；`value` `+75`；岗位效率 `+3%`
+* ''第 2 阶实装效果''：每月凝聚力 `+0.4`；EMPTY_STRING；`is_scope_valid` `禁用`；`value` `+75`；岗位效率 `+5%`
+* ''第 3 阶实装效果''：每月凝聚力 `+0.8`；EMPTY_STRING；`is_scope_valid` `禁用`；`value` `+75`；岗位效率 `+7%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''池权重与前提'' |`默认` / 军国 |
+|''常规 / 格式塔（及游牧）`T1 → T3` 数值与格式塔译名'' |驻扎 `≥75` 舰容军舰星系内殖民地工作力 `+3/5/7%`；议程 `agenda_show_of_force` 推进期按已用海容每点产 `0.2/0.4/0.8` 凝聚力 |
+|''评级与行号'' |''B'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_force_projection |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

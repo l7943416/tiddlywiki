@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Asset Protection Specialists
 entity-ids: civic_corporate_hired_guns
-modified: 20261213020258000
+entity-summary: 这家寰宇企业提供顶级安全服务。只要价格合适，他们在暴力冲突升级局面下的专业知识足以扭转任何冲突。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 资产保护专家
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这家寰宇企业提供顶级安全服务。只要价格合适，他们在暴力冲突升级局面下的专业知识足以扭转任何冲突。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_corporate_hired_guns`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L2880-L2928`
+* ''所需扩展包''：[[游牧]]
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[枪口朝钱]] (`civic_hired_guns`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[企业脑罐]] (`civic_tankbound_corporate`)、[[尚武文化]] (`civic_warrior_culture`)、[[纯粹军国主义]] (`ethic_absolute_militarist`)、[[极端军国主义]] (`ethic_fanatic_militarist`)、[[军国主义]] (`ethic_militarist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革（可转常规）；''仅限游牧''；需军国；禁尚武/脑罐 |
+|''核心机制与修正摘要'' |合同贸易与战时加成外，《四海皆臣》 再加 ''`+2` 佣兵飞地上限'' |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_asset_security_manager`（资产安全经理 / 司令,官员 / 军舰维护 `-0.75%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,20 +1,61 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 飞升天赋 / 星球决议
 entity-category: 飞升天赋
 entity-en: Arcology Project
 entity-ids: ap_arcology_project, decision_arcology_project
-entity-summary: 无边无际的理想城覆盖了行星上的每一个角落，形成一个环球都会，一个普世之城。
-modified: 20261213020258000
+entity-summary: 我们将融世界于一城，筑一城为世界。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 理想城计划
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们将融世界于一城，筑一城为世界。
+> 无边无际的理想城覆盖了行星上的每一个角落，形成一个环球都会，一个普世之城。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_arcology_project`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2543-L2624`
+* ''实装修正''：增加与的调和度 `+30`
+* ''可见/前置条件关联''：[[理想城计划]] (`ap_arcology_project`)、[[田园牧歌]] (`civic_agrarian_idyll`)、[[失控机仆]] (`civic_machine_servitor`)
+
+!!! 星球决议实装参数（`decision_arcology_project`）
+
+* ''建造成本''：200 影响力、10000 合金
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''S/A'' |
+|''前置 / 互斥条件'' |`tech_housing_2`、`is_nomadic = no`、禁田园牧歌；常规需 `MegaCorp` + `>1` AP；''`is_megacity_architects_empire` 仅需 `>0` AP 且免 `MegaCorp` DLC'' |
+|''精确修正与 `file:line`'' |解锁《理想城计划》生态都市改造决议、`+30` 渴求调和度；、 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_arcology_project |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗费与工期'' |200 影响力、10000 合金(×帝国：max(0, 1 + 修正〈理想城计划花费〉))；3600(有条件修正)天 |
+|''效果与说明'' |无边无际的理想城覆盖了行星上的每一个角落，形成一个环球都会，一个普世之城。 |
+|''前提与 DLC'' |ap_arcology_project |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

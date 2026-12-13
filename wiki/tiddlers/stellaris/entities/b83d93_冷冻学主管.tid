@@ -1,19 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 扩展包 DLC / 内阁席位
 entity-category: 扩展包 DLC
 entity-en: Director of Cryonics
 entity-ids: councilor_deep_sleep
 entity-summary: 低温休眠总监是个孤独的职业，漫长的旅途中必须保持清醒，只唤醒社会所需之人。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 [[词条/扩展包 DLC]] Stellaris v4.6.1 agent-inbox
 title: 冷冻学主管
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 低温休眠总监是个孤独的职业，漫长的旅途中必须保持清醒，只唤醒社会所需之人。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁席位实装参数（`councilor_deep_sleep`）
+
+* ''适用职业''：行政官、科学家
+* ''前置国策''：[[深度睡眠]] (`civic_deep_sleep`)
+* ''实装修正''：领袖寿命 `+2`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |深度睡眠 `civic_deep_sleep` |
+|''允许职业'' |行政官、科学官 |
+|''每级技能加成与特殊机制'' |每级：领袖寿命 +2 |
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''4.6.1 规则（Wiki `Patch 4.6.X` 释义）'' |常规与巨企深眠内阁席位现同步允许科学家与行政官入驻 |
+|''v4.6.1 实装核验'' |已核验：均设 `leader_class = { official scientist }` |
+|''实战影响'' |深眠游牧可直接派科学家填补内阁席位 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[00 · 总索引与版本变更]]
+
+{{||群星知识库/词条反链}}

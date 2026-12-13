@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Nasuz Demetor
 entity-ids: NAME_spiritualist2
 entity-summary: 一位从失落文明中搜集知识的档案管理员。其在死寂的星球上挖掘古老的奇迹，在星际间漂流的废弃船只中寻找遗物。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 纳苏兹·德墨忒尔
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一位从失落文明中搜集知识的档案管理员。其在死寂的星球上挖掘古老的奇迹，在星际间漂流的废弃船只中寻找遗物。
+> //“星海中蕴藏着无穷的知识，有的被隐藏，有的被埋葬，还有的则被遗忘。我们必须保护这些旧日的真理。”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_spiritualist2`）
+
+* ''级别与职业''：著名英杰 · 科学家 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[唯心主义]] (`ethic_spiritualist`)
+* ''自带领袖特质''：[[前沿学者]] (`subclass_scientist_scholar`)、活力讲古人 (`leader_trait_midas_touch`)、固执己见 (`leader_trait_opinionated`)、考古学家 II (`leader_trait_archaeologist_2`)、[[发掘专家]] (`leader_trait_academic_dig_site_expert`)、[[快速复原]] (`leader_trait_resilient`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 科学官 · 唯心 · Lv4 |
+|''初始核心特质（含 ID）'' |前沿学者 `subclass_scientist_scholar`、活力讲古人 `leader_trait_midas_touch`、固执己见 `leader_trait_opinionated`、考古学家 II `leader_trait_archaeologist_2`、发掘专家 `leader_trait_academic_dig_site_expert`、快速复原 `leader_trait_resilient` |
+|''触发条件与配装评析'' |''A''｜触发：《至臻完人》唯心思潮领袖池随机引荐；专精考古发掘与稀有文物／珍贵点金术的学者 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

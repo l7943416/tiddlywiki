@@ -1,18 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 国民理念 / 政体
 entity-category: 国民理念
 entity-en: Ancient Machine Intelligence
 entity-ids: auth_ancient_machine_intelligence, civic_ancient_machine_intelligence
-modified: 20261213020258000
+entity-summary: 选举与制度规则：''不可游玩''（`potential = { country_type = { value = ai_empire } }`）；帝国修正与统治者内阁位：无国家修正，专供远古监护者等特殊 AI 帝国使用
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 远古机械智能
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政体实装参数（`auth_ancient_machine_intelligence`）
+
+* ''源码位置''：`common/governments/authorities/00_authorities.txt:L1643-L1655`
+
+!!! 国民理念实装参数（`civic_ancient_machine_intelligence`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L537-L546`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''选举与制度规则'' |''不可游玩''（`potential = { country_type = { value = ai_empire } }`） |
+|''帝国修正与统治者内阁位'' |无国家修正，专供远古监护者等特殊 AI 帝国使用 |
+|''评级与行号'' |''非玩家'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

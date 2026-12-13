@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁席位
 entity-en: Minister of Integration
 entity-ids: councilor_minister_of_integration
 entity-summary: 负责我们社会中的跨物种凝聚力，确保我们的殖民地因其多样性而更加宜居。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁席位 Stellaris v4.6.1 agent-inbox
 title: 整合部长
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 负责我们社会中的跨物种凝聚力，确保我们的殖民地因其多样性而更加宜居。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁席位实装参数（`councilor_minister_of_integration`）
+
+* ''适用职业''：行政官、科学家
+* ''前置国策''：[[开放星海主权]] (`civic_open_stars_sovereignty`)
+* ''实装修正''：星球：宜居性 `+0.005`；星球：`should_mult_desc` `禁用`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |开放星海主权 `civic_open_stars_sovereignty` |
+|''允许职业'' |行政官、科学官 |
+|''每级技能加成与特殊机制'' |每级：[行星/条件]宜居度 +0.5% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

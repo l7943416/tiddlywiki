@@ -1,20 +1,59 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 星球建筑 / 传统条目 / 星基建筑
 entity-category: 星球建筑
 entity-en: Psi Corps
 entity-ids: tr_psionics_psi_corps, tr_psionics_shroud_psi_corps, building_psi_corps, arkship_psi_corps
-entity-summary: 帝国的各路精英灵能个体被征召到此军团中发挥各自的专长。 灵能军团是你的朋友。相信我们。
-modified: 20261213020258000
+entity-summary: 帝国的各路精英灵能被征召到此军团中发挥各自的专长。 灵能军团是你的。相信我们。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 灵能军团
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 帝国的各路精英灵能被征召到此军团中发挥各自的专长。 灵能军团是你的。相信我们。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_psionics_psi_corps`）
+
+* ''源码位置''：`common/traditions/01_psionics.txt:L91-L94`
+
+!!! 传统条目实装参数（`tr_psionics_shroud_psi_corps`）
+
+* ''源码位置''：`common/traditions/01_psionics_shroud.txt:L103-L130`
+
+!!! 星球建筑实装参数（`building_psi_corps`）
+
+* ''建造工期''：`480` 天
+* ''建造成本''：500 矿物 / 500 合金
+* ''月度维护''：5 能量币
+* ''实装修正''：星球：岗位 `+200`；星球：灵能使子个体岗位 `+200`；星球：灵能人口的岗位效率 `+100%`；星球：稳定度 `+2`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''S'' |
+|''造价 / 维护 / 限建与升级'' |造:定居:500 矿物；游牧:500 合金(×0.1)；480天｜维:5 能量｜集:government/urban · endbringers |
+|''岗位与修正效果'' |(dystopian_society)+200 灵能使岗位；(格式塔)+200 灵能使子个体岗位；+100% 灵能人口的岗位效率；+2 稳定度 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:200 合金、300 稀有水晶；360天｜维:5 能量、2 稀有水晶 |
+|''效果与产出'' |+2 稳定度；(dystopian_society)+200 灵能使岗位；(格式塔)+200 灵能使子个体岗位；+100% 灵能人口的岗位效率 |
+|''前置与适用对象'' |endbringers |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+{{||群星知识库/词条反链}}

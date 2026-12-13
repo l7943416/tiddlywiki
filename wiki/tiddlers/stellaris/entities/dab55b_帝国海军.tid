@@ -1,17 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星海共同体议案
 entity-en: Imperial Armada
 entity-ids: resolution_emperor_imperial_armada
 entity-summary: 从整个帝国当中征召兵源，帝国海军将会成为整个星系有史以来最强大的太空舰队。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星海共同体议案 Stellaris v4.6.1 agent-inbox
 title: 帝国海军
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 从整个帝国当中征召兵源，帝国海军将会成为整个星系有史以来最强大的太空舰队。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星海共同体议案实装参数（`resolution_emperor_imperial_armada`）
+
+* ''建造成本''：200 影响力
+* ''实装修正''：泛星系防卫军 `+1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''所属类目 · 阶位 · 提案费'' |帝国机构 · 专项 · `200` 影响 |
+|''违约红线／特殊前置'' |需先通过前置 |
+|''评级与核心修正／效果'' |''B''｜泛星系防卫军 +1 |
 
 !! 核心定义与主要出处
 
 * [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+{{||群星知识库/词条反链}}

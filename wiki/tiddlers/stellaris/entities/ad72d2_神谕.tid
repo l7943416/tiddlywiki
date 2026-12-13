@@ -1,18 +1,60 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 传奇与著名英杰 / 物种特质 / 领袖特质
 entity-category: 传奇与著名英杰
 entity-en: Oracle
 entity-ids: leader_trait_governor_oracle, NAME_Oracle
 entity-summary: 神谕无所不知。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 神谕
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 神谕无所不知。
+> //“第一步，让我们确保没有异常思想”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_governor_oracle`）
+
+* ''源码位置''：`common/traits/08_ancrel_traits.txt:L140-L201`
+* ''适用领袖职业''：行政官
+* ''实装修正''：星球：稳定度 `+5`；星球：幸福度 `-10%`；星球：人口资源产出 `+10%`；星球：`planet_crime_add` `-45`；星球：反常度 `-45`；星球：复合子个体产出 `+10%`；稳定度 `+2`；幸福度 `-5%`；人口资源产出 `+5%`；`planet_crime_add` `-22.5`；反常度 `-22.5`；复合子个体产出 `+5%`
+
+!!! 领袖特质实装参数（`leader_trait_governor_oracle`）
+
+* ''适用职业''：行政官
+* ''稀有度 / 阶位''：`common` / Tier `1`
+* ''实装修正''：星球：稳定度 `+5`；星球：幸福度 `-10%`；星球：人口资源产出 `+10%`；星球：`planet_crime_add` `-45`；星球：反常度 `-45`；星球：复合子个体产出 `+10%`；稳定度 `+2`；幸福度 `-5%`；人口资源产出 `+5%`；`planet_crime_add` `-22.5`
+
+!!! 传奇与著名英杰实装参数（`NAME_Oracle`）
+
+* ''级别与职业''：著名英杰 · 行政官 · 初始 `Lv5` · 有限寿命
+* ''归属思潮''：[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''自带领袖特质''：[[神谕]] (`leader_trait_governor_oracle`)、[[产业专员]] (`subclass_official_governor`)、恪守底线 II (`leader_trait_principled_2`)、[[城建专家]] (`leader_trait_urbanist`)、建筑学爱好者 (`leader_trait_architectural_interest`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |行政 · 常规 · T1 |
+|''评级与精确效果'' |''B''｜[行星]行星稳定度 +5、人口幸福度 -10%；[行星/非格式塔]专家阶层产出 +10%、行星犯罪度 -45；[行星/格式塔]格式塔异常度 -45；[行星/格式塔]复杂子个体产出 +10%；[星域]行星稳定度 +2、人口幸福度 -5%；[星域/非格式塔]专家阶层产出 +5%、行星犯罪度 -22.5；[星域/格式塔]格式塔异常度 -22.5；[星域/格式塔]复杂子个体产出 +5% |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 行政官 · 格式塔 · Lv5 |
+|''初始核心特质（含 ID）'' |神谕 `leader_trait_governor_oracle`、产业专员 `subclass_official_governor`、恪守底线 II `leader_trait_principled_2`、城建专家 `leader_trait_urbanist`、建筑学爱好者 `leader_trait_architectural_interest` |
+|''触发条件与配装评析'' |''S''｜触发：《古迹》考古点《隐秘世界》挖掘完毕获得；专精理想城与人口产出的机械总督（降犯罪／减维护／加区划与稳定度） |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

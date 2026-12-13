@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Automation Building
 entity-ids: building_automation_1
 entity-summary: 墙上的牌匾写着：“它会自己动。”
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 自动化建筑
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 墙上的牌匾写着：“它会自己动。”
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_automation_1`）
+
+* ''建造工期''：`360` 天
+* ''建造成本''：600 矿物 / 600 稀有水晶
+* ''月度维护''：8 能量币
+* ''前置科技''：[[装配模式]] (`tech_assembly_pattern`)
+* ''实装修正''：星球：`district_automated_workforce` `+0.25`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''S'' |
+|''造价 / 维护 / 限建与升级'' |造:定居:600 矿物；游牧:600 稀有水晶(×0.1)；360天｜维:8 能量｜集:automation · 科技:装配模式 |
+|''岗位与修正效果'' |+0.25 区划自动化劳动力 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

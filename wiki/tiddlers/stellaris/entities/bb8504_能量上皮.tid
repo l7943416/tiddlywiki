@@ -1,20 +1,76 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件 / 太空兽群变异
 entity-category: 甲盾与辅件
 entity-en: Energy Epidermis
 entity-ids: ENERGY_EPIDERMIS, ENERGY_EPIDERMIS_SMALL, ENERGY_EPIDERMIS_MEDIUM, ENERGY_EPIDERMIS_LARGE, ENERGY_EPIDERMIS_EXTRA_LARGE, energy_epidermis
 entity-summary: 将场操控器整合进生物的上皮使其可以创造稳定的能量壁垒，提高生存率。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 能量上皮
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 将场操控器整合进生物的上皮使其可以创造稳定的能量壁垒，提高生存率。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`ENERGY_EPIDERMIS_SMALL` |护盾 / S 槽 |`0` |造:1 食物、1 矿物｜维:0.07 能量币 |护盾承受值 `+64`；每日护盾再生 `+0.8` |
+|`ENERGY_EPIDERMIS_MEDIUM` |护盾 / M 槽 |`0` |造:1 食物、1 矿物｜维:0.12 能量币 |护盾承受值 `+192`；每日护盾再生 `+2.4` |
+|`ENERGY_EPIDERMIS_LARGE` |护盾 / L 槽 |`0` |造:1 食物、1 矿物｜维:0.25 能量币 |护盾承受值 `+576`；每日护盾再生 `+7.2` |
+|`ENERGY_EPIDERMIS_EXTRA_LARGE` |护盾 / X 槽 |`0` |造:1 食物、1 矿物｜维:0.5 能量币 |护盾承受值 `+806`；每日护盾再生 `+10.08` |
+
+* ''前置科技''：[[偏射盾]] (`tech_shields_1`)
+
+!!! 太空兽群变异实装参数（`energy_epidermis`）
+
+* ''前置科技''：[[偏射盾]] (`tech_shields_1`)
+* ''升级去向''：[[改进能量上皮]] (`improved_energy_epidermis`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:护盾64 ／ M:护盾192 ／ L:护盾576 ／ X:护盾806 · 电力 S:0/M:0/L:0/X:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：食物 1 + 矿物 1 · 词条：每日护盾再生 +10.08 |
+|''评级与解锁科技'' |''B'' · 偏射盾 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/shield/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=64；ship_shield_regen_add_static=0.8 |
+|''前置科技与光环'' |tech_shields_1 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |medium/shield/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=192；ship_shield_regen_add_static=2.4 |
+|''前置科技与光环'' |tech_shields_1 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/shield/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_shield_add=576；ship_shield_regen_add_static=7.2 |
+|''前置科技与光环'' |tech_shields_1 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

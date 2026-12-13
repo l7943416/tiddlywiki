@@ -1,20 +1,59 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 飞升天赋 / 内阁议程
 entity-category: 飞升天赋
 entity-en: The Flesh is Weak
 entity-ids: ap_the_flesh_is_weak, agenda_flesh_is_weak
 entity-summary: 肉体带来的孱弱和限制同星际时代已经显得格格不入了。为了完全激发我们的潜能，我们必须选择义体植入体。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 血肉苦弱
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 肉体带来的孱弱和限制同星际时代已经显得格格不入了。为了完全激发我们的潜能，我们必须选择义体植入体。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_the_flesh_is_weak`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_paths.txt:L138-L223`
+* ''可见/前置条件关联''：[[基因重塑]] (`ap_engineered_evolution`)、[[心胜于物]] (`ap_mind_over_matter`)、[[有机机械交互]] (`ap_organo_machine_interfacing`)、[[有机机械交互]] (`ap_organo_machine_interfacing_assimilator`)、[[合成时代]] (`ap_synthetic_age`)、[[合成进化]] (`ap_synthetic_evolution`)、[[血肉苦弱]] (`ap_the_flesh_is_weak`)、[[义体信条]] (`origin_cybernetic_creed`)
+* ''选取/互斥条件关联''：[[基因重塑]] (`ap_engineered_evolution`)、[[合成进化]] (`ap_synthetic_evolution`)、[[义体信条]] (`origin_cybernetic_creed`)、[[强制重置]] (`origin_unplugged`)
+
+!!! 内阁议程实装参数（`agenda_flesh_is_weak`）
+
+* ''议程进度花费''：`3500`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''AP 硬前置与 `potential` 排除'' |''无 AP 科技前置''；硬需 ''`num_ascension_perks > 1`（第 3 槽起''，准入校验列 `origin_unplugged` 与觉醒堕落豁免；前置条件第 184 行已直接排除 `origin_cybernetic_creed`、`origin_synthetic_fertility`、`origin_evolutionary_predators` 等）、空传统槽、常规非格式塔非独立机械非饮熵 |
+|''对应局势 / 传统树与科技检查'' |启动 `situation_cyberization` → `tradition_cybernetics`（`tr_cybernetics_adopt` 检查 `tech_integrated_cybernetics`） |
+|''`file:line`'' |v4.6.1 实装生效 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_the_flesh_is_weak |
+|''说明'' |飞升天赋 |
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `3500` · 飞升科技半价 |
+|''完成／执行效果'' |推进义体飞升前置科技进度 `+25%`（《动力外骨骼》《集成神经机械学》《神经量子链接》；均已掌握则赠 24 个月工程学研究） |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

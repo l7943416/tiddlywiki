@@ -1,16 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Politics
 entity-ids: tradition_politics
-modified: 20261213020258000
+entity-summary: 星海舞台的灯亮起来了，而我们正要去到那舞台的中央。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 权术
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 星海舞台的灯亮起来了，而我们正要去到那舞台的中央。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_politics`）
+
+* ''源码位置''：`common/tradition_categories/00_politics.txt:L1-L75`
+* ''所需扩展包''：[[纵横捭阖]]
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''科技流'' |''D'' |
+|''凝聚力 / 飞升速冲'' |''C''（提案 18 月凝聚） |
+|''精铺 / 铁乌龟'' |''C''（理事会局） |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

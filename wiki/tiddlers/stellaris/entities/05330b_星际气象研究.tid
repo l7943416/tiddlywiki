@@ -1,16 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Astrometeorology
 entity-ids: civic_astrometeorology
-modified: 20261213020258000
+entity-summary: 怀揣着对自然力量的尊重，这个种群不遗余力地研究自然气候内在的运作机制。在踏足星空之后，他们对于星际气象展现了极大的兴趣。而他们雄心壮志的核心就是探索宇宙风暴这一迷人又蕴含极大破坏力的现象。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 星际气象研究
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 怀揣着对自然力量的尊重，这个种群不遗余力地研究自然气候内在的运作机制。在踏足星空之后，他们对于星际气象展现了极大的兴趣。而他们雄心壮志的核心就是探索宇宙风暴这一迷人又蕴含极大破坏力的现象。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_astrometeorology`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L3516-L3542`
+* ''所需扩展包''：[[宇宙风暴]]
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革；全兼容；无前置限制 |
+|''核心机制与修正摘要'' |解锁气象研究建筑，依赖宇宙风暴机制发挥 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_astrometeorology`（首席预测专家 / 科学家 / 物理学家产出 `+2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

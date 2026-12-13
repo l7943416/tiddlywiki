@@ -1,18 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 行星地貌
 entity-en: Shroudfall
 entity-ids: d_shroudfall
 entity-summary: 虚境吞噬了这片土地的一部分。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/行星地貌 Stellaris v4.6.1 agent-inbox
 title: 虚境落穴
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 虚境吞噬了这片土地的一部分。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 行星地貌实装参数（`d_shroudfall`）
+
+* ''建造成本''：1500 凝聚力、1500 能量币
+* ''实装修正''：星球：最大区划数 `-1`；星球：人口资源产出 `-5%`；星球：人口维护费 `+10%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''占据惩罚与护林员／特殊增益'' |最大区划上限 -1；劳工岗位产出 -5%；人口维护费 +10% |
+|''拆除成本与限制'' |拆除: 凝聚力 1500、能量币 1500 |
+|''来源脚本模块'' |v4.6.1 实装生效 |
+
+!!! 来源：[[09.7 · 全 70 项行星自然修正效果全表]]
+
+|!属性项 |!实装内容与评级 |
+|''静态修正键名'' |shroudfall |
+|''基础生成权重'' |条件生成 |
+|''实装数值修正（Habitability / Jobs / Districts）'' |planet_jobs_society_research_produces_mult=-0.15；planet_researchers_upkeep_mult=0.15 |
 
 !! 核心定义与主要出处
 
 * [[09.2 · 《宇宙风暴》、星球类型改造与 593 项行星地貌特征图鉴]]
 * [[09.7 · 全 70 项行星自然修正效果全表]]
+
+{{||群星知识库/词条反链}}

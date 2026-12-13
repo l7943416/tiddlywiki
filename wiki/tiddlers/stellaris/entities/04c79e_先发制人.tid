@@ -1,17 +1,32 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 战争目标
 entity-en: Preemptive War
 entity-ids: wg_renegade_containment
 entity-summary: 发动战争，以预先彻底消灭对星海共同体的威胁。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/战争目标 Stellaris v4.6.1 agent-inbox
 title: 先发制人
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 发动战争，以预先彻底消灭对星海共同体的威胁。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''关联宣战理由 (`cb`)'' |`cb_renegade_containment` |
+|''全面战争／投降意愿／厌战系数'' |是（占领即易主） · 投降意愿 `-1000` · 厌战 `×1.0` |
+|''胜利与维持现状效果要点'' |全面战争：占领恒星系与殖民地即时永久易主，AI 不会主动投降 |
 
 !! 核心定义与主要出处
 
 * [[09.3 · 地面战陆军、轨道轰炸姿态与宣战理由战争目标全图鉴]]
+
+{{||群星知识库/词条反链}}

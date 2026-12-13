@@ -1,16 +1,56 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Decadent
 entity-ids: trait_decadent, trait_robot_decadent
-modified: 20261213020258000
+entity-summary: 该物种认为，苦差事最好都交给别人来做。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 颓废
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该物种认为，苦差事最好都交给别人来做。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_decadent`）
+
+* ''源码位置''：`common/traits/04_species_traits.txt:L1038-L1059`
+* ''特质/选取点数''：`-1`
+* ''适用物种原型''：生物物种、石质物种
+* ''互斥条目''：[[蜂巢思维]] (`trait_hive_mind`)、奴性 (`trait_syncretic_proles`)
+* ''实装修正''：幸福度 `-10%`；奴隶幸福度 `-10%`
+
+!!! 物种特质实装参数（`trait_robot_decadent`）
+
+* ''源码位置''：`common/traits/05_species_traits_robotic.txt:L640-L664`
+* ''特质/选取点数''：`-1`
+* ''适用物种原型''：机械智能、机器人
+* ''实装修正''：幸福度 `-10%`；奴隶幸福度 `-10%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 类别 / 原型'' |`-1` / 常规 / 生物,石质 |
+|''互斥 / 限制'' |互斥 `hive_mind`, `syncretic_proles` |
+|''核心效果与源码行号'' |劳工/奴隶幸福 `-10%` |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 原型'' |`-1` / 机械,机器人 |
+|''互斥 / 限制'' |无互斥 |
+|''核心效果与源码行号'' |劳工/奴隶幸福 `-10%` |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}

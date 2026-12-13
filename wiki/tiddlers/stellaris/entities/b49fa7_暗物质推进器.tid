@@ -1,15 +1,46 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: SHIP_THRUSTER_5, DESTROYER_SHIP_THRUSTER_5, CRUISER_SHIP_THRUSTER_5, BATTLESHIP_SHIP_THRUSTER_5, TITAN_SHIP_THRUSTER_5, COLOSSUS_SHIP_THRUSTER_5
-modified: 20261213020258000
+entity-summary: 这些舰船推进器利用暗物质技术，以一种似乎违反了多个物理法则的方式来产生推进力。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 暗物质推进器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这些舰船推进器利用暗物质技术，以一种似乎违反了多个物理法则的方式来产生推进力。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SHIP_THRUSTER_5` |推进器 / S 槽 |`-30` |造:12 合金、1 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+20` |
+|`DESTROYER_SHIP_THRUSTER_5` |推进器 / S 槽 |`-60` |造:24 合金、2 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+16` |
+|`CRUISER_SHIP_THRUSTER_5` |推进器 / S 槽 |`-120` |造:48 合金、4 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+12` |
+|`BATTLESHIP_SHIP_THRUSTER_5` |推进器 / S 槽 |`-240` |造:96 合金、8 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+800%` |
+|`TITAN_SHIP_THRUSTER_5` |推进器 / S 槽 |`-480` |造:192 合金、16 暗物质｜维:— |基础舰船速度 `+125%`；闪避概率 `+400%` |
+|`COLOSSUS_SHIP_THRUSTER_5` |推进器 / S 槽 |`-600` |造:300 合金、32 暗物质｜维:— |基础舰船速度 `+125%` |
+
+* ''前置科技''：[[暗物质推进]] (`tech_dark_matter_propulsion`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/thruster/standard |
+|''电力·基础造价'' |电-30｜合金12 暗物质1 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_base_speed_mult=1.25；ship_evasion_add=20 |
+|''前置科技与光环'' |tech_dark_matter_propulsion |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Functional Architecture
 entity-ids: civic_functional_architecture
-modified: 20261213020258000
+entity-summary: 该社会以简单而实用的建筑结构而闻名。有些人把这种建筑风格评价为无趣甚至让人抑郁，但在大多数情况下，新型水泥并不比其它建筑材料差。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 实用建筑
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该社会以简单而实用的建筑结构而闻名。有些人把这种建筑风格评价为无趣甚至让人抑郁，但在大多数情况下，新型水泥并不比其它建筑材料差。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_functional_architecture`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L1480-L1512`
+* ''实装修正''：基础设施花费 `-15%`；基础设施建造速度 `+15%`；增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；可改革；全兼容；无前置 |
+|''核心机制与修正摘要'' |建筑造价 `-15%`、建造速度 `+15%`（前期省矿过渡，后期无上限） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_functional_architecture`（建筑大师 / 官员 / 建造速度 `+2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 飞升天赋
 entity-en: Galactic Force Projection
 entity-ids: ap_galactic_force_projection
-modified: 20261213020258000
+entity-summary: 舰队是我们权力意志的延伸与执行工具——舰队力量的此消彼长决定着帝国的兴衰。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 星河力量投射
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 舰队是我们权力意志的延伸与执行工具——舰队力量的此消彼长决定着帝国的兴衰。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 飞升天赋实装参数（`ap_galactic_force_projection`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L1413-L1480`
+* ''实装修正''：力量投射产出的最大影响力 `+2`；指挥官上限 `+1`；海军容量 `+150`；舰队指挥上限 `+20%`；增加与的调和度 `+30`
+* ''可见/前置条件关联''：[[星河力量投射]] (`ap_galactic_force_projection`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''S/A'' |
+|''前置 / 互斥条件'' |`>1` AP |
+|''精确修正与 `file:line`'' |力量投射影响力 `+2`、指挥官 `+1`、''海军容量 `+150`、指挥上限 `+20%`''、`+30` 喰煞调和度 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |ap_galactic_force_projection |
+|''说明'' |飞升天赋 |
 
 !! 核心定义与主要出处
 
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,18 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Traumatized
 entity-ids: leader_trait_traumatized
 entity-summary: 最近遭受的心理创伤影响了这位领袖的表现。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 精神创伤
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 最近遭受的心理创伤影响了这位领袖的表现。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_traumatized`）
+
+* ''源码位置''：`common/traits/08_ancrel_traits.txt:L15-L36`
+* ''适用领袖职业''：科学家
+* ''实装修正''：`ship_anomaly_research_speed_mult` `-10%`；考古发掘速度 `-30%`；星界裂隙探索速度 `-30%`
+
+!!! 领袖特质实装参数（`leader_trait_traumatized`）
+
+* ''适用职业''：科学家
+* ''实装修正''：`ship_anomaly_research_speed_mult` `-10%`；考古发掘速度 `-30%`；星界裂隙探索速度 `-30%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |科学 · 负面 · T1 |
+|''评级与精确效果'' |''负''｜异常研究速度 -10%、考古挖掘速度 -30%；星界裂隙探索速度 -30% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

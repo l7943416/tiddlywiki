@@ -1,17 +1,54 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 起源
 entity-en: Endbringers
 entity-ids: origin_endbringers
-modified: 20261213020258000
+entity-summary: -警告：具有挑战性的起源警告：禁用除灵能飞升以外所有飞升路线。 该文明长久以来都一直沉迷于一场将邻近的星球变成荒凉的虚境星球的神秘灾难。如今他们初涉星海，终于得以一探究竟，以及确定是否会有相似的命运降临在自己头上。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/起源 Stellaris v4.6.1 agent-inbox
 title: 终末使者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> -警告：具有挑战性的起源警告：禁用除灵能飞升以外所有飞升路线。 该文明长久以来都一直沉迷于一场将邻近的星球变成荒凉的虚境星球的神秘灾难。如今他们初涉星海，终于得以一探究竟，以及确定是否会有相似的命运降临在自己头上。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_endbringers`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L552-L596`
+* ''所需扩展包''：[[虚境之影]]
+* ''选取/互斥条件关联''：[[强化改造集市]] (`civic_augmentation_bazaars`)、[[天选]] (`civic_chosen`)、[[天选主管]] (`civic_corporate_chosen`)、[[自然设计]] (`civic_natural_design`)、[[纯粹和平主义]] (`ethic_absolute_pacifist`)、[[极端和平主义]] (`ethic_fanatic_pacifist`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)、[[和平主义]] (`ethic_pacifist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《虚境之影》 / 禁游牧 |
+|''核心机制与关键前提'' |禁和平/格式塔/机械/自然/天选/强改集市；锁灵能+末日循环加速，偏执减幸福且禁入联邦 |
+|''源码行号与评分'' |/ `3.52` |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`1` |
+|''全局唯一'' |是 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_endbringers |
+|''说明'' |可选起源 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

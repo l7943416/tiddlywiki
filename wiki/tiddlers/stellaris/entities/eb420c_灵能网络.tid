@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Psionic Grid
 entity-ids: gov_shroud_corporeal_machine
-modified: 20261213020258000
+entity-summary: 通过将它们的网络编穿进迷雾重重的灵能涌流——虚境之中，这些机器实现了近乎瞬时的数据传输。每一个字节都蕴含着强大的灵能意志，这种配置能够极大地影响周围的物理空间。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 灵能网络
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 通过将它们的网络编穿进迷雾重重的灵能涌流——虚境之中，这些机器实现了近乎瞬时的数据传输。每一个字节都蕴含着强大的灵能意志，这种配置能够极大地影响周围的物理空间。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_shroud_corporeal_machine`）
+
+* ''源码位置''：`common/governments/06_shroud_governments.txt:L237-L250`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:237-250`；机械+具现 → `auth_shroud_machine_corporeal` |
+|''核心正负修正与专属机制'' |议程速度 `+25%`、复杂子个体 `+10%`、领袖维护 `−50%`、官僚维护 `+30%`、感应子个体加光环 |
+|''评级'' |''A'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

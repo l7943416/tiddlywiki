@@ -1,18 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 巨型结构阶段
 entity-en: Galactic Crucible Institute
 entity-ids: galactic_crucible_5
 entity-summary: 星系熔炉已完成不可逆重构，可防止高能失控造成危险，确保帝国稳定并持续成为繁荣的能源源泉。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构阶段 Stellaris v4.6.1 agent-inbox
 title: 星系熔炉研究院
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 星系熔炉已完成不可逆重构，可防止高能失控造成危险，确保帝国稳定并持续成为繁荣的能源源泉。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构阶段实装参数（`galactic_crucible_5`）
+
+* ''建造工期''：`3600` 天
+* ''建造成本''：15000 entropy_crystals
+* ''基础产出''：350 合金
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:15000 结晶熵；3600天｜维:0 |
+|''帝国/星系修正与产出'' |产出:+350 合金 |
+|''家族/前置/选址条件'' |家族:galactic_crucible · ←galactic_crucible_2 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |galactic_crucible_5 |
+|''所属家族／阶段'' |galactic_crucible |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

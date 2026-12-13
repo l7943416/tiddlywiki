@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Sero the Younger
 entity-ids: NAME_nomadic_naturalist
 entity-summary: 曾任博物天枢的策展人小塞罗离开了那无尽的库房，转而追求游牧生活。他的日志中绘满了关于那些呼吸、生长与演变的星球的素描。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 小塞罗
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 曾任博物天枢的策展人小塞罗离开了那无尽的库房，转而追求游牧生活。他的日志中绘满了关于那些呼吸、生长与演变的星球的素描。
+> //欲究生命，必与之同行。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_nomadic_naturalist`）
+
+* ''级别与职业''：著名英杰 · 科学家 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[唯物主义]] (`ethic_materialist`)
+* ''自带领袖特质''：[[前沿学者]] (`subclass_scientist_scholar`)、[[漫游者]] (`leader_trait_roamer`)、[[细致]] (`leader_trait_meticulous`)、观察敏锐 (`leader_trait_observant`)、法外之徒 (`leader_trait_lawless`)、生命轮转 (`leader_trait_nomadic_naturalist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 科学官 · 唯物 · Lv4 |
+|''初始核心特质（含 ID）'' |前沿学者 `subclass_scientist_scholar`、漫游者 `leader_trait_roamer`、细致 `leader_trait_meticulous`、观察敏锐 `leader_trait_observant`、法外之徒 `leader_trait_lawless`、生命轮转 `leader_trait_nomadic_naturalist` |
+|''触发条件与配装评析'' |''A''｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（限游牧）；游牧科学官，解锁《异种学》永久备选并赠首都前智人口，深空扫描有 15% 概率再加人口 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

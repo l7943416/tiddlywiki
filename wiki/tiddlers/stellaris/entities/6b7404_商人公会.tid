@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Merchant Guilds
 entity-ids: civic_merchant_guilds
-modified: 20261213020258000
+entity-summary: 一些非常有影响力的强大商人工会占据了该社会的显著地位，连政府也对他们言听计从。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 商人公会
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一些非常有影响力的强大商人工会占据了该社会的显著地位，连政府也对他们言听计从。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_merchant_guilds`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L1883-L1927`
+* ''所需扩展包''：[[寰宇企业]]
+* ''实装修正''：增加与的调和度 `+60`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''A''；可改革；全兼容；无前置限制 |
+|''核心机制与修正摘要'' |政治家转商人并提升早期贸易与市场运转，适配 4.6 知识交流体系 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_merchant_guilds`（贸易主管 / 官员 / 政治家产贸易 `+3%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

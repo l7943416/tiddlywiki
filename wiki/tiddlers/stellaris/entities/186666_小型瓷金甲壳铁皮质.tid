@@ -1,15 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: SMALL_BIO_LM_ARMOR_2
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：small/armor/galvanic_bio；电力·基础造价：电0｜活体金属15
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 小型瓷金甲壳铁皮质
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SMALL_BIO_LM_ARMOR_2` |装甲 / S 槽 |`0` |造:15 活体金属｜维:0.08 食物、0.01 合金 |船体值 `+10`；装甲值 `+100`；装甲再生率 `+1%`；船体再生率 `+1%`；能量武器射速 `+2%`；装甲硬化 `+1%` |
+
+* ''前置科技''：[[瓷金复合材料]] (`tech_ship_armor_2`)
+* ''升级去向''：[[小型塑钢铁皮质]] (`SMALL_BIO_LM_ARMOR_3`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/armor/galvanic_bio |
+|''电力·基础造价'' |电0｜活体金属15 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_hull_add=10；ship_armor_add=100；ship_armor_regen_add_perc=0.01；ship_hull_regen_add_perc=0.01；weapon_type_energy_weapon_fire_rate_mult=0.02；等共6项 |
+|''前置科技与光环'' |tech_ship_armor_2 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

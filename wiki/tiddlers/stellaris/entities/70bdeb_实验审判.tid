@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Experimental Sentencing
 entity-ids: civic_twisted_experimenters
-modified: 20261213020258000
+entity-summary: 司法流程和对知识的渴望在这个社会殊途同归了。最高机密程度的科研人员以从黑社会抽选出来的实验对象进行残酷的实验。偶尔的死亡只不过是进步的代价。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 实验审判
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 司法流程和对知识的渴望在这个社会殊途同归了。最高机密程度的科研人员以从黑社会抽选出来的实验对象进行残酷的实验。偶尔的死亡只不过是进步的代价。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_twisted_experimenters`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L3994-L4039`
+* ''所需扩展包''：[[虚境之影]]
+* ''实装修正''：每10%的岗位效率实验工程师犯罪度犯罪度 `+10%`；难民吸引力 `-0.15`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[司法研发]] (`civic_twisted_experimenters_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[司法研发]] (`civic_twisted_experimenters_corporate`)、[[纯粹威权主义]] (`ethic_absolute_authoritarian`)、[[纯粹排外主义]] (`ethic_absolute_xenophobe`)、[[威权主义]] (`ethic_authoritarian`)、[[极端威权主义]] (`ethic_fanatic_authoritarian`)、[[极端排外主义]] (`ethic_fanatic_xenophobe`)、[[排外主义]] (`ethic_xenophobe`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革（可转巨企）；全兼容；需威权或排外；非机械 |
+|''核心机制与修正摘要'' |`4.5.2` 后基础研究减半至 `1/1/1` 但每 `10` 犯罪 `+10%` 实验工程岗效（基数 `+10%`） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_experimentation_overseer`（实验监管官 / 全职类 / 实验对象产出 `+2%`、死亡率 `-3%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

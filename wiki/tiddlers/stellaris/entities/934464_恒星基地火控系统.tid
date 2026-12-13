@@ -1,15 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: STARBASE_COMBAT_COMPUTER_1, STARBASE_COMBAT_COMPUTER_2, STARBASE_COMBAT_COMPUTER_3
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：small/combat_computer/standard；电力·基础造价：电0｜无
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 恒星基地火控系统
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`STARBASE_COMBAT_COMPUTER_1` |战斗电脑 / S 槽 |`0` |造:—｜维:— |舰船武器射速 `+5%`；追踪 `+1000%` |
+|`STARBASE_COMBAT_COMPUTER_2` |战斗电脑 / S 槽 |`0` |造:—｜维:— |舰船武器射速 `+10%`；追踪 `+20` |
+|`STARBASE_COMBAT_COMPUTER_3` |战斗电脑 / S 槽 |`0` |造:—｜维:— |舰船武器射速 `+15%`；追踪 `+30` |
+
+* ''前置科技''：[[特种作战计算机]] (`tech_combat_computers_1`)、[[拓展战斗算法]] (`tech_combat_computers_2`)
+* ''升级去向''：[[恒星基地火控系统]] (`STARBASE_COMBAT_COMPUTER_2`)、[[恒星基地火控系统]] (`STARBASE_COMBAT_COMPUTER_3`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/combat_computer/standard |
+|''电力·基础造价'' |电0｜无 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_fire_rate_mult=0.05；ship_tracking_add=10 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

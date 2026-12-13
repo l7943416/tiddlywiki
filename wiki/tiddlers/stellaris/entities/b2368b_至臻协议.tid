@@ -1,17 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁议程
 entity-en: Perfection Protocols
 entity-ids: agenda_purity_perfection, agenda_purity_perfection_wilderness
 entity-summary: 我们将拥抱自己基因密码中的纯洁。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁议程 Stellaris v4.6.1 agent-inbox
 title: 至臻协议
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们将拥抱自己基因密码中的纯洁。
+> 我们应该以最高的精确度指挥这场共生体的基因交响乐。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁议程实装参数（`agenda_purity_perfection`）
+
+* ''所需扩展包''：[[生物创世纪]]
+* ''议程进度花费''：`7000`
+
+!!! 内阁议程实装参数（`agenda_purity_perfection_wilderness`）
+
+* ''所需扩展包''：[[生物创世纪]]
+* ''议程进度花费''：`7000`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `7000` · DLC:BioGenesis · 飞升科技半价 |
+|''启动准备期效果'' |逻辑斯蒂人口增长 +2.5% |
+|''完成／执行效果'' |完成 10 年：逻辑斯蒂人口增长 +10% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

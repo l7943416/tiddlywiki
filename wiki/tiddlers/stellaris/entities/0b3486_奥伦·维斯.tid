@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Orun Veyth
 entity-ids: NAME_nomadic_revenant
 entity-summary: 一个从被焚净的世界中活下来的幸存者，浑身都是累累伤痕，拥有不知疲倦的纪律，并誓言向所有犯下这种暴行的人复仇。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 奥伦·维斯
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一个从被焚净的世界中活下来的幸存者，浑身都是累累伤痕，拥有不知疲倦的纪律，并誓言向所有犯下这种暴行的人复仇。
+> //把屠夫们带到我面前，我将以十倍的残忍回报他们。//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_nomadic_revenant`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[平等主义]] (`ethic_egalitarian`)
+* ''自带领袖特质''：[[舰队司令]] (`subclass_commander_admiral`)、坚强不屈 (`leader_trait_unyielding`)、大炮兵主义 (`leader_trait_artillerist`)、喜怒无常 (`leader_trait_volatile`)、[[善于适应]] (`leader_trait_adaptable`)、复仇誓言 (`leader_trait_nomadic_revenant`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 平等 · Lv4 |
+|''初始核心特质（含 ID）'' |舰队司令 `subclass_commander_admiral`、坚强不屈 `leader_trait_unyielding`、大炮兵主义 `leader_trait_artillerist`、喜怒无常 `leader_trait_volatile`、善于适应 `leader_trait_adaptable`、复仇誓言 `leader_trait_nomadic_revenant` |
+|''触发条件与配装评析'' |''A''｜触发：4.6《游牧》冠军之铸现场秀《引荐》服务招募（限游牧）；游牧复仇舰队司令，专精远征与方舟护航 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

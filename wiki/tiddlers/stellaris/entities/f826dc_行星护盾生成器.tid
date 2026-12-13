@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Planetary Shield Generator
 entity-ids: building_planetary_shield_generator
 entity-summary: 在行星大气层中制造出强大护盾比在真空中困难，但能够有效防护轨道轰炸。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 行星护盾生成器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在行星大气层中制造出强大护盾比在真空中困难，但能够有效防护轨道轰炸。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_planetary_shield_generator`）
+
+* ''建造工期''：`600` 天
+* ''建造成本''：600 矿物 / 600 易爆微粒
+* ''月度维护''：5 能量币
+* ''前置科技''：[[行星护盾]] (`tech_planetary_shield_generator`)
+* ''实装修正''：星球：轨道轰炸伤害 `-0.5`；星球：宇宙风暴行星荒废度降低 `-50%`；星球：岗位产出的凝聚力 `+5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''S'' |
+|''造价 / 维护 / 限建与升级'' |造:定居:600 矿物；游牧:600 易爆微粒(×0.1)；600天｜维:5 能量｜集:government/fortress · 科技:行星护盾 · 定居/荒野 |
+|''岗位与修正效果'' |-50% 轨道轰炸减伤；-50% 宇宙风暴行星荒废度降低；(storm_chasers)+5% 岗位凝聚力产出 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

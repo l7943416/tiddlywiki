@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 法令
 entity-en: Storm Repulsion Field
 entity-ids: storm_repel_field
 entity-summary: 提高风暴驱斥技术的运行效率。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/法令 Stellaris v4.6.1 agent-inbox
 title: 风暴驱斥场
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 提高风暴驱斥技术的运行效率。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 法令实装参数（`storm_repel_field`）
+
+* ''建造成本''：15 凝聚力
+* ''月度维护''：15 凝聚力
+* ''法令持续模式''：持续开关型
+* ''前置科技''：[[风暴操控]] (`tech_storm_manipulation`)
+* ''实装修正''：`country_storm_repulsion_influence_add` `+0.15`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗时与费用／帝国规模折算'' |常驻 · 启用:凝聚力 15；维护:凝聚力 15/月（受规模系数加成） |
+|''精确修正效果'' |风暴排斥影响力 +0.15 |
+|''前置科技与 DLC／条件'' |科技:《风暴操控》 |
 
 !! 核心定义与主要出处
 
 * [[08.3 · 政策、法令、派系、局势与星界文物行动全图鉴]]
+
+{{||群星知识库/词条反链}}

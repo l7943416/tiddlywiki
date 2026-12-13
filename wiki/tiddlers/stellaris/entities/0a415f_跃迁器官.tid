@@ -1,15 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: BIO_JUMP_DRIVE_1
-modified: 20261213020258000
+entity-summary: 跃迁奇观在现实织构中撕开舰船大小的裂口，实现近乎瞬时的跨星系移动。其间舰船所跨过的空间的本质我们仍然所知甚少。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 跃迁器官
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 跃迁奇观在现实织构中撕开舰船大小的裂口，实现近乎瞬时的跨星系移动。其间舰船所跨过的空间的本质我们仍然所知甚少。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`BIO_JUMP_DRIVE_1` |ftl_drive / S 槽 |`-30` |造:70 食物｜维:— |撤离机会 `+1`；超空间跃迁充能时间 `-70%` |
+
+* ''前置科技''：[[跃迁引擎]] (`tech_jump_drive_1`)
+* ''升级去向''：[[灵能跃迁器官]] (`BIO_PSI_JUMP_DRIVE_1`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/ftl_drive/bioship |
+|''电力·基础造价'' |电-30｜粮70 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_disengage_opportunities_add=1；ship_windup_mult=-0.7 |
+|''前置科技与光环'' |tech_jump_drive_1 |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

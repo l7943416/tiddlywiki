@@ -1,18 +1,74 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 物种原型 / 物种大类
 entity-category: 物种特质
 entity-en: Mechanical
 entity-ids: ROBOT, MACHINE, trait_machine_unit
-modified: 20261213020258000
+entity-summary: 物种类别对你的帝国没有太大影响，但与其他类别相比，同是机器人的物种，双方认同感会更强。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 机械
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 物种类别对你的帝国没有太大影响，但与其他类别相比，同是机器人的物种，双方认同感会更强。
+> 物种类别对你的帝国没有太大影响，但与其他类别相比，同是机械类的物种，双方认同感会更强。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种大类实装参数（`ROBOT`）
+
+* ''源码位置''：`common/species_classes/00_species_classes.txt:L233-L249`
+
+!!! 物种大类实装参数（`MACHINE`）
+
+* ''源码位置''：`common/species_classes/00_species_classes.txt:L251-L343`
+* ''选取/互斥条件关联''：[[远古机械智能]] (`auth_ancient_machine_intelligence`)、[[企业政府]] (`auth_corporate`)、[[民主制]] (`auth_democratic`)、[[独裁制]] (`auth_dictatorial`)、[[蜂巢思维]] (`auth_hive_mind`)、[[帝制]] (`auth_imperial`)、[[寡头制]] (`auth_oligarchic`)、[[纯粹威权主义]] (`ethic_absolute_authoritarian`)
+
+!!! 物种特质实装参数（`trait_machine_unit`）
+
+* ''源码位置''：`common/traits/02_species_traits_basic_characteristics.txt:L41-L113`
+* ''特质/选取点数''：`0`
+* ''适用物种原型''：机械智能、机器人
+* ''实装修正''：机械星球宜居性 `+100%`；领袖寿命 `+20`；物种宜居性下限 `+50%`；领袖招募权重 `+25%`；能量币 `+1`；纳米星球宜居性 `+100%`；物种宜居性下限 `-25%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''基础点数 / 槽位上限'' |`0` 点 / `4` 槽 |
+|''`robotic` / `uses_modifiers`'' |是 / 是 |
+|''继承关系与源码位置'' |无继承 |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`ROBOT` / 无 |
+|''可玩 / 随机'' |条件 / 否 |
+|''源码位置与 DLC 说明'' |（局内建造生成） |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''基础点数 / 槽位上限'' |`1` 点 / `5` 槽 |
+|''`robotic` / `uses_modifiers`'' |是 / 是 |
+|''继承关系与源码位置'' |无继承 |
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''原型 / 强制特质'' |`MACHINE` / `trait_machine_unit` |
+|''可玩 / 随机'' |是 / 是 |
+|''源码位置与 DLC 说明'' |（《智械黎明》/《The Machine Age》等） |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

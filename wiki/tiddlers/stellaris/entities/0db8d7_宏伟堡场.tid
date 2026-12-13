@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Grand Ward
 entity-ids: building_ancient_ward_2
 entity-summary: 这座古老的结构对灵能衰减器进行了升级，现在可以在整个恒星系防御灵能光环了。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 宏伟堡场
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这座古老的结构对灵能衰减器进行了升级，现在可以在整个恒星系防御灵能光环了。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_ancient_ward_2`）
+
+* ''所需扩展包''：[[虚境之影]]
+* ''建造工期''：`600` 天
+* ''实装修正''：星球：轨道轰炸伤害 `-0.5`；星球：岗位 `+200`；`mindwarden_aura_immunity` `+1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''B'' |
+|''造价 / 维护 / 限建与升级'' |造:600天｜维:0｜集:government/fortress · mindwardens · DLC:虚境幽影 |
+|''岗位与修正效果'' |-50% 轨道轰炸减伤；+200 士兵岗位；+200 战仆岗位；+200 骑士岗位 等6项 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

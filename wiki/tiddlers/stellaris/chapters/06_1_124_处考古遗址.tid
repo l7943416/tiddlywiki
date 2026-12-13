@@ -1,6 +1,6 @@
 caption: 06.1 · 124 处考古遗址
-created: 20261213020258000
-modified: 20261213020258000
+created: 20261213024121000
+modified: 20261213024121000
 source-file: 06_事件链_裂隙考古遗珍与危机.md
 stellaris-anchor: 06_arch
 stellaris-kind: chapter
@@ -109,7 +109,7 @@ type: text/markdown
 | [泽珞](<#泽珞>) | `zroni_digsite_1` → `2` → `3` → `4` → `5` → `6`，每站最后一章揭示下一站位置 | 第 1 站第 3 章给科技「[灵能理论](<#灵能理论>)」+25% 进度，已研究则折算社会学研究；第 6 站终章给遗珍「[灵能档案](<#灵能档案>)」 | 起点与灵能理论进度已核验，其余沿用 wiki |
 | [巴奥](<#巴奥>) | `grunur_digsite_1` → `baol_digsite_1` → `2` → `3` → 返回古茹努尔星系 | 各章仅发稀有文物，不含科技奖励 | wiki，未逐章核验 |
 
-- 泽珞遗址的可见性由国家旗标 `zroni_intro`／`zroni_arc_chain_*` 控制（已在  核验），即只对**启动该事件链的帝国**可见；`zroni_digsite_1` 的 `max_instances = 1`，全银河仅此一处。[巴奥](<#巴奥>)遗址同为 wiki 所述的事件链专属可见（未逐处核验）。
+- [泽珞](<#泽珞>)遗址的可见性由国家旗标 `zroni_intro`／`zroni_arc_chain_*` 控制（已在  核验），即只对**启动该事件链的帝国**可见；`zroni_digsite_1` 的 `max_instances = 1`，全银河仅此一处。[巴奥](<#巴奥>)遗址同为 wiki 所述的事件链专属可见（未逐处核验）。
 - 每发现一处泽珞遗址，其星球会附带[泽珞矿藏](<#泽珞矿藏>)（本地脚本可见 `d_zro_deposit_3` 之类矿藏，wiki 记为 2–4 点，未逐处核验）；wiki 称两链均依赖《[上古之遗](<#上古之遗>)》才发放文物奖励，该条沿用 wiki，未核验。
 
 ### 三、《上古之遗》核心遗物库（48 处）
@@ -216,7 +216,7 @@ type: text/markdown
 | 坐标B：工业行星（site_weathermanipulators_CoordinatesB_Industrial_Planet） | 3 阶 | 线性考古（按阶段逐层推进） | 资源：工程学研究／物理学研究 |
 | 坐标C：荒芜行星（site_weathermanipulators_CoordinatesC_Barren_Planet） | 3 阶 | 线性考古（按阶段逐层推进） | 资源：物理学研究／社会学研究 |
 | 平凡起源（site_weathermanipulators_storm_formation） | 4 阶 | 线性考古（按阶段逐层推进） | 资源：社会学研究／物理学研究 |
-| 末日前夕（site_weathermanipulators_last_shelter） | 4 阶 | 先驱「因内特贸易体」终局考古 | 必获遗珍「[扰动抑制器](<#扰动抑制器>)」(物理产出 +15%／激活在首都周边张开 36 个月强风暴驱斥场) |
+| 末日前夕（site_weathermanipulators_last_shelter） | 4 阶 | 先驱「[因内特贸易体](<#因内特贸易体>)」终局考古 | 必获遗珍「[扰动抑制器](<#扰动抑制器>)」(物理产出 +15%／激活在首都周边张开 36 个月强风暴驱斥场) |
 | 宣传中心（site_adakkaria_the_propaganda_station） | 5 阶 | 线性考古（按阶段逐层推进） | 修正「外星剧爱好者」（亲外思潮吸引力 +10%）；修正「外星剧憎恶者」（排外思潮吸引力 +10%）；资源：工程学研究／社会学研究／凝聚力 |
 | 风扫命运（site_adakarria_windswept_fates） | 6 阶 | 线性考古（按阶段逐层推进） | 资源：工程学研究／社会学研究／物理学研究 |
 | 受三咒之舰队（site_adakkaria_fleets_of_the_thrice_damned） | 5 阶 | 线性考古（按阶段逐层推进） | 资源：工程学研究／社会学研究 |
@@ -229,7 +229,7 @@ type: text/markdown
 
 > 来源：Stellaris Wiki「Archaeological site」(adAkkaria Convention and Inetian Traders／Cosmic Storms sites) 与「Patch 4.6」；均已回查  与 。
 
-- **4.6 补丁唯一性修复**：自 `v4.6` 起，**「因内特贸易体」**与**「[阿达卡利亚](<#阿达卡利亚>)」**两条先驱链改为全银河唯一（通过全局旗标 `inetian_started` 与 `adakkaria_started` 锁定，仅「[失落造主](<#失落造主>)」起源定向选取时例外），修复了此前多个帝国生成同名挖掘点引发的所有权冲突。两条链分别由研究完 VI 级异常现象**「[远古庇护所](<#远古庇护所>)」** (`STORMS_PREC_WM_ONE`) 与**「[远古信号](<#远古信号>)」** (`STORMS_PREC_ONE`) 启动，且不弹出常规先驱提示窗。
+- **4.6 补丁唯一性修复**：自 `v4.6` 起，**「[因内特贸易体](<#因内特贸易体>)」**与**「[阿达卡利亚](<#阿达卡利亚>)」**两条先驱链改为全银河唯一（通过全局旗标 `inetian_started` 与 `adakkaria_started` 锁定，仅「[失落造主](<#失落造主>)」起源定向选取时例外），修复了此前多个帝国生成同名挖掘点引发的所有权冲突。两条链分别由研究完 VI 级异常现象**「[远古庇护所](<#远古庇护所>)」** (`STORMS_PREC_WM_ONE`) 与**「[远古信号](<#远古信号>)」** (`STORMS_PREC_ONE`) 启动，且不弹出常规先驱提示窗。
 - **[阿达卡利亚](<#阿达卡利亚>)链阶段科技与终局二选一**：
   - 「风扫命运」(`site_adakarria_windswept_fates`) 第 6 章：按序为首个未研究的「[宇宙天气模型](<#宇宙天气模型>)」／「[风暴抑制发生器](<#风暴抑制发生器>)」／「[概率流](<#概率流>)」／「[破飚涂层](<#破飚涂层>)」提供 **+25% 进度**。
   - 「受三咒之舰队」(`site_adakkaria_fleets_of_the_thrice_damned`) 终章：按序为「[载荷垫料](<#载荷垫料>)」／「[风暴抑制发生器](<#风暴抑制发生器>)」／「[风暴限制结构](<#风暴限制结构>)」／「[破飚涂层](<#破飚涂层>)」提供 **+25% 进度**。

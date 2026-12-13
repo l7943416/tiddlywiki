@@ -1,15 +1,37 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: SMALL_BIO_ARCHAEO_ARMOR
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：small/hybrid_shield_armor/archaeotech；电力·基础造价：电-25｜合金35 小遗珍8
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 小型脉冲甲壳
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SMALL_BIO_ARCHAEO_ARMOR` |hybrid_shield_armor / S 槽 |`-25` |造:35 合金、8 稀有文物｜维:0.17 食物、0.05 合金 |船体值 `+13`；装甲值 `+128`；护盾承受值 `+80`；每日护盾再生 `+1.6`；装甲硬化 `+5%`；每日装甲再生 `+0.16` |
+
+* ''前置科技''：[[远古脉冲装甲]] (`tech_archaeoarmor`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/hybrid_shield_armor/archaeotech |
+|''电力·基础造价'' |电-25｜合金35 小遗珍8 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_hull_add=13；ship_armor_add=128；ship_shield_add=80；ship_shield_regen_add_static=1.6；ship_armor_hardening_add=0.05 |
+|''前置科技与光环'' |tech_archaeoarmor |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

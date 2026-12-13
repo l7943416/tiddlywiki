@@ -1,16 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Megacity Industries
 entity-ids: civic_megacity_architects_corporate
-modified: 20261213020258000
+entity-summary: 城市是最优的机器。对于这家巨型企业而言，环境是工业与城市化的画布，被塑造以实现最高的效率和生产力。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 巨城实业
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 城市是最优的机器。对于这家巨型企业而言，环境是工业与城市化的画布，被塑造以实现最高的效率和生产力。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_megacity_architects_corporate`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L3217-L3263`
+* ''所需扩展包''：[[意志之力]]
+* ''实装修正''：殖民地飞升花费 `+25%`；增加与的调和度 `+60`；都市星球意识形态场域 `+25%`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)、[[巨型城市建筑师]] (`civic_megacity_architects`)
+* ''选取/互斥条件关联''：[[田园牧歌]] (`civic_agrarian_idyll`)、[[纯粹唯物主义]] (`ethic_absolute_materialist`)、[[极端唯物主义]] (`ethic_fanatic_materialist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''A''；失格可卸/可转常规；''游牧禁用''；需狂/绝唯物；禁田园 |
+|''核心机制与修正摘要'' |1-AP 绕过理想城（+`3` 理想城区划决议）、器具调和 `+60`；代价行星飞升费 `+25%` |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_civic_megacity_architects_corporate`（天际线设计师 / 官员,科学家 / 理想城造价 `-4%`、区划维护 `-4%`） |
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''对应虚境超主'' |《渴求之器具》`the_instrument_of_desire` |
+|''固定调和加成'' |`+60` |
+|''本地脚本核验行号'' |v4.6.1 实装生效 |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

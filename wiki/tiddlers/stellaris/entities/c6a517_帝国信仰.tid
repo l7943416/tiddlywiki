@@ -1,16 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Imperial Cult
 entity-ids: civic_imperial_cult
-modified: 20261213020258000
+entity-summary: 这个社会普遍信仰一种宗教，他们的统治者被尊为行走于世间的真神。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 帝国信仰
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个社会普遍信仰一种宗教，他们的统治者被尊为行走于世间的真神。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_imperial_cult`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L52-L106`
+* ''实装修正''：法令经费 `+100`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[帝制]] (`auth_imperial`)、[[纯粹威权主义]] (`ethic_absolute_authoritarian`)、[[纯粹唯心主义]] (`ethic_absolute_spiritualist`)、[[威权主义]] (`ethic_authoritarian`)、[[极端威权主义]] (`ethic_fanatic_authoritarian`)、[[极端唯心主义]] (`ethic_fanatic_spiritualist`)、[[唯心主义]] (`ethic_spiritualist`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''D''；可改革；全兼容；需帝制 + 威权/唯心 |
+|''核心机制与修正摘要'' |法令基金 `+100`（后期完全被规模与科技稀释） |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_imperial_cult`（首席掌礼官 / 官员 / 官僚产出 `+2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,45 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Synthetics
 entity-ids: tradition_synthetics
-modified: 20261213020258000
+entity-summary: 这便是合成时代的黎明。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 合成
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这便是合成时代的黎明。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_synthetics`）
+
+* ''源码位置''：`common/tradition_categories/01_synthetics.txt:L1-L39`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''常规有机'' |''A''（物理/虚拟双终态） |
+|''蜂巢思维'' |× |
+|''巨型企业'' |''A'' |
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''机械智能 / 机仆'' |×（无 `The Machine Age` 时机械走合成） |
+|''游牧体制'' |''A(合成) / B(生物)'' |
+|''核心定位与 4.6 警示'' |游牧《合成进化》虚拟态可规避部分定居惩罚 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

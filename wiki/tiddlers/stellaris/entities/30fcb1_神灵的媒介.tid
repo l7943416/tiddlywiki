@@ -1,17 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁席位
 entity-en: Divine Conduit
 entity-ids: councilor_psionic_sovereign
 entity-summary: 最初由灵能军团进行导引，现在由负责给天选者庞大的灵能潜势提供媒介。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁席位 Stellaris v4.6.1 agent-inbox
 title: 神灵的媒介
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 最初由灵能军团进行导引，现在由负责给天选者庞大的灵能潜势提供媒介。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁席位实装参数（`councilor_psionic_sovereign`）
+
+* ''适用职业''：指挥官、行政官、科学家
+* ''前置国策''：[[天选帝君]] (`civic_psionic_sovereign`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |天选帝君 `civic_psionic_sovereign` |
+|''允许职业'' |指挥官、行政官、科学官 |
+|''每级技能加成与特殊机制'' |灵能使产生的灵能人口的岗位效率：+1% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

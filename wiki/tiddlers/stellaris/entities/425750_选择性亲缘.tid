@@ -1,16 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Selective Kinship
 entity-ids: civic_selective_kinship
-modified: 20261213020258000
+entity-summary: 在这个未知的宇宙中，只有至亲值得信任。该文明只对他们选定平等相待。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 选择性亲缘
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 在这个未知的宇宙中，只有至亲值得信任。该文明只对他们选定平等相待。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_selective_kinship`）
+
+* ''源码位置''：`common/governments/civics/00_civics.txt:L3118-L3165`
+* ''所需扩展包''：[[石质类]]
+* ''实装修正''：公民与相同物种类别的外星人共处一地时的幸福度 `+7.5%`；当欺压其他物种类别时的公民幸福度 `+2.5%`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[格式塔意识]] (`ethic_gestalt_consciousness`)
+* ''选取/互斥条件关联''：[[种族洁癖]] (`civic_fanatic_purifiers`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[纯粹平等主义]] (`ethic_absolute_egalitarian`)、[[纯粹亲外主义]] (`ethic_absolute_xenophile`)、[[极端平等主义]] (`ethic_fanatic_egalitarian`)、[[极端亲外主义]] (`ethic_fanatic_xenophile`)、[[亲外主义]] (`ethic_xenophile`)、[[粉碎的枷锁]] (`origin_broken_shackles`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''B''；可改革；全兼容；非亲外/狂平等；禁洁癖/炙热/破镣/机械 |
+|''核心机制与修正摘要'' |同大类公民幸福 `+7.5%`、异大类 `+2.5%`、异大类仅限居住权而解放外星盟友 |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_selective_kinship`（亲缘发言人 / 官员 / 公民政治权 `+2%`） |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

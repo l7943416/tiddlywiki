@@ -1,19 +1,74 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 飞升天赋 / 起源
 entity-category: 飞升天赋
 entity-en: Common Ground
 entity-ids: origin_common_ground, origin_common_ground_npc, ap_shared_destiny
-modified: 20261213020258000
+entity-summary: 这一文明在早期便与其外星近邻们建立了联系。他们从彼此的差异中汲取力量，不久后便决定要共同面对未来可能发生的一切。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/飞升天赋 Stellaris v4.6.1 agent-inbox
 title: 共同命运
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这一文明在早期便与其外星近邻们建立了联系。他们从彼此的差异中汲取力量，不久后便决定要共同面对未来可能发生的一切。
+> 当我们达到伟大的高度之时，我们决不能抛弃那些忠于我们的人。我们帝国的辉煌未来是属于全体国民的。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 起源实装参数（`origin_common_ground`）
+
+* ''源码位置''：`common/governments/civics/00_origins.txt:L2266-L2310`
+* ''所需扩展包''：[[纵横捭阖]]
+* ''选取/互斥条件关联''：[[野蛮掠夺者]] (`civic_barbaric_despoilers`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[噬杀蜂群]] (`civic_hive_devouring_swarm`)、[[纵火本能]] (`civic_hive_scorched_earth`)、[[内圣之道]] (`civic_inwards_perfection`)、[[铁心灭绝者]] (`civic_machine_terminator`)、[[炙热星球先驱]] (`civic_scorched_earth`)、[[纯粹排外主义]] (`ethic_absolute_xenophobe`)
+
+!!! 起源实装参数（`origin_common_ground_npc`）
+
+* ''源码位置''：`common/governments/civics/01_origins_non_playable.txt:L188-L216`
+* ''选取/互斥条件关联''：[[野蛮掠夺者]] (`civic_barbaric_despoilers`)、[[种族洁癖]] (`civic_fanatic_purifiers`)、[[噬杀蜂群]] (`civic_hive_devouring_swarm`)、[[铁心灭绝者]] (`civic_machine_terminator`)
+
+!!! 飞升天赋实装参数（`ap_shared_destiny`）
+
+* ''源码位置''：`common/ascension_perks/00_ascension_perks.txt:L2098-L2147`
+* ''实装修正''：可荫蔽的属国数量 `+1`；`specialist_subject_conversion_time_mult` `-20%`；`envoys_add` `+2`；增加与的调和度 `+30`
+* ''可见/前置条件关联''：[[共同命运]] (`ap_shared_destiny`)、[[内圣之道]] (`civic_inwards_perfection`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''DLC 与游牧约束'' |《纵横捭阖》 / 兼容游牧 |
+|''核心机制与关键前提'' |非排外（禁灭绝/闭关/野蛮）；第 2 天成立自选 1 级联邦（自带 `600/1200` 经验），贸易/科研/MP 神局 |
+|''源码行号与评分'' |/ `3.85`（牺牲保证星） |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''随机权重'' |`5` |
+|''全局唯一'' |是 |
+|''核验备注'' |Wiki 一致 |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |origin_common_ground |
+|''说明'' |可选起源 |
+
+!!! 来源：[[01.1 · 起源全解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''适用对象与核心修正'' |《共同命运》开局生成的联邦 AI 盟友 |
+|''源码行号'' |v4.6.1 实装生效 |
 
 !! 核心定义与主要出处
 
 * [[01.1 · 起源全解析与 S–D 强度梯度]]
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

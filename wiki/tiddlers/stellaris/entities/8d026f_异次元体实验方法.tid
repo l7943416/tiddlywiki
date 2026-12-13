@@ -1,18 +1,53 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 星海共同体议案 / 星球决议
 entity-category: 星海共同体议案
 entity-en: Extradimensional Experimentation
 entity-ids: decision_extradimensional_experimentation, resolution_galacticstudies_extradimensional_experimentation
 entity-summary: 该行星的数据驱动理论研究所正在进行异次元体实验。 能有什么问题呢？
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星海共同体议案 Stellaris v4.6.1 agent-inbox
 title: 异次元体实验方法
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 该行星的数据驱动理论研究所正在进行异次元体实验。 能有什么问题呢？
+> 初步研究表明，大量使用现实改造物质可以给予研究者们意想不到的研究见解。 反正，能有多坏的结果呢？
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球决议实装参数（`decision_extradimensional_experimentation`）
+
+* ''建造成本''：500 泽珞
+
+!!! 星海共同体议案实装参数（`resolution_galacticstudies_extradimensional_experimentation`）
+
+* ''所需扩展包''：[[纵横捭阖]]
+* ''建造成本''：300 影响力
+* ''实装修正''：科研合作渠道 `+1`；星型研究网络 `+1`；高级异星学 `+1`；重构伦理准则 `+1`；异次元体实验方法 `+1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗费与工期'' |500 泽珞 |
+|''效果与说明'' |该行星的数据驱动理论研究所正在进行异次元体实验。 能有什么问题呢？ |
+|''前提与 DLC'' |无前置 |
+
+!!! 来源：[[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''所属类目 · 阶位 · 提案费'' |解放知识 · L5 · `300` 影响 |
+|''违约红线／特殊前置'' |触发违约制裁 · Federations |
+|''评级与核心修正／效果'' |''S''｜科研合作渠道 +1、星型研究网络 +1、高级异星学 +1、重构伦理准则 +1、异次元体实验方法 +1 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

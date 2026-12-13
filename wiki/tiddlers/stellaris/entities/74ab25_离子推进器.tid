@@ -1,19 +1,73 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 科技 / 甲盾与辅件
 entity-category: 科技
 entity-ids: tech_thrusters_2, SHIP_THRUSTER_2, DESTROYER_SHIP_THRUSTER_2, CRUISER_SHIP_THRUSTER_2, BATTLESHIP_SHIP_THRUSTER_2, TITAN_SHIP_THRUSTER_2
-entity-summary: 工程学 · 推进力学 · Tier 2
-modified: 20261213020258000
+entity-summary: 此种电推进器的推力来源于离子束，而非传统工质。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
 title: 离子推进器
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 此种电推进器的推力来源于离子束，而非传统工质。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 科技实装参数（`tech_thrusters_2`）
+
+|!领域 / 学科 |!阶位 |!基础花费 |!抽牌权重 |!属性标记 |
+|工程学 · 推进力学 |`Tier 2` |`2000` |`85` |可残骸逆向 |
+
+* ''前置科技''：[[化学推进器]] (`tech_thrusters_1`)
+* ''直接解锁实体''：组件：离子推进器、组件：离子太空运动器官
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SHIP_THRUSTER_2` |推进器 / S 槽 |`-15` |造:6 合金｜维:— |基础舰船速度 `+25%`；闪避概率 `+500%` |
+|`DESTROYER_SHIP_THRUSTER_2` |推进器 / S 槽 |`-30` |造:12 合金｜维:— |基础舰船速度 `+25%`；闪避概率 `+400%` |
+|`CRUISER_SHIP_THRUSTER_2` |推进器 / S 槽 |`-60` |造:24 合金｜维:— |基础舰船速度 `+25%`；闪避概率 `+300%` |
+|`BATTLESHIP_SHIP_THRUSTER_2` |推进器 / S 槽 |`-120` |造:48 合金｜维:— |基础舰船速度 `+25%`；闪避概率 `+200%` |
+|`TITAN_SHIP_THRUSTER_2` |推进器 / S 槽 |`-240` |造:96 合金｜维:— |基础舰船速度 `+25%`；闪避概率 `+100%` |
+|`COLOSSUS_SHIP_THRUSTER_2` |推进器 / S 槽 |`-300` |造:120 合金｜维:— |基础舰船速度 `+25%` |
+
+* ''前置科技''：[[离子推进器]] (`tech_thrusters_2`)
+* ''升级去向''：[[等离子推进器]] (`SHIP_THRUSTER_3`)、[[等离子推进器]] (`DESTROYER_SHIP_THRUSTER_3`)、[[等离子推进器]] (`CRUISER_SHIP_THRUSTER_3`)、[[等离子推进器]] (`BATTLESHIP_SHIP_THRUSTER_3`)、[[等离子推进器]] (`TITAN_SHIP_THRUSTER_3`)、[[等离子推进器]] (`COLOSSUS_SHIP_THRUSTER_3`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.4 · 工程学科技全图鉴（全 199 项）与优先级评析]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 基础花费 · 属性'' |T2 · 2000 |
+|''前置科技'' |化学推进器 |
+|''评级与核心效果 / 解锁'' |''A''｜组件：离子推进器；组件：离子太空运动器官 |
+
+!!! 来源：[[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+
+|!属性项 |!实装内容与评级 |
+|''学派／阶位／标签'' |推进力学/T2/常规 |
+|''基础花费（循环步进）·基础权重'' |费2000｜权85 |
+|''直接前置科技（ID）'' |tech_thrusters_1 |
+|''核心数值修正与解锁项'' |解锁:组件：离子推进器、组件：离子太空运动器官 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/thruster/standard |
+|''电力·基础造价'' |电-15｜合金6 |
+|''核心面板修正（modifier / ship_modifier）'' |ship_base_speed_mult=0.25；ship_evasion_add=5 |
+|''前置科技与光环'' |tech_thrusters_2 |
 
 !! 核心定义与主要出处
 
 * [[05.4 · 工程学科技全图鉴（全 199 项）与优先级评析]]
 * [[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

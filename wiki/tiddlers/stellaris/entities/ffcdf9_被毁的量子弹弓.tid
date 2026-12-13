@@ -1,18 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 巨型结构 / 巨型结构阶段
 entity-category: 巨型结构
 entity-en: Ruined Quantum Catapult
 entity-ids: quantum_catapult_ruined_slingshot, quantum_catapult_ruined, quantum_catapult_permanently_ruined
 entity-summary: 这个大型透镜阵列是用于聚合其围绕的恒星的能量。这样一股强大的能源足以投射舰船穿过星际空间——要是这个阵列校准准确的话；但是很显然这个透镜阵列现在需要修理。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/巨型结构 Stellaris v4.6.1 agent-inbox
 title: 被毁的量子弹弓
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这个大型透镜阵列是用于聚合其围绕的恒星的能量。这样一股强大的能源足以投射舰船穿过星际空间——要是这个阵列校准准确的话；但是很显然这个透镜阵列现在需要修理。
+> 给量子弹弓提供扭矩的恒星遭到了毁灭，这个弹弓再也没法发射了。造成的损毁无法修复。
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |1 |
+|''包含阶段 ID'' |`quantum_catapult_ruined_slingshot` |
+|''源码文件与前置'' |· 无前置 |
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:无/特例｜维:0 |
+|''帝国/星系修正与产出'' |这个大型透镜阵列是用于聚合其围绕的恒星的能量。这样一股强大的能源足以投射舰船穿过星际空间— |
+|''家族/前置/选址条件'' |家族:quantum_catapult_ruined_slingshot · 起始阶段/独立 |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+{{||群星知识库/词条反链}}

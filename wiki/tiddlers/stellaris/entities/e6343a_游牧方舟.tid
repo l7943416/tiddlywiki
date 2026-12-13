@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 舰船与星基
 entity-en: Nomad Arkship
 entity-ids: arkship
-entity-summary: 《游牧》扩展核心移动母舰，集殖民区划、模块建槽、游牧合约与舰队战力于一体。
-modified: 20261213020258000
+entity-summary: 阶段数：1；包含阶段 ID：`arkship_ruined`
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/舰船与星基 Stellaris v4.6.1 agent-inbox
 title: 游牧方舟
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 巨型结构实装参数（`arkship`）
+
+* ''巨构阶段（共 1 阶）''：[[损毁的方舟]] (`arkship_ruined`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶段数'' |1 |
+|''包含阶段 ID'' |`arkship_ruined` |
+|''源码文件与前置'' |· 无前置 |
+
+!!! 来源：[[10 · 底层演算法与全数值公式手册]]
+
+|!属性项 |!实装内容与评级 |
+|''武器池·偏好接战距(preferred_attack_range)'' |weapon_and_strike_craft / max |
+|''编队距·强制回编距'' |编队max / 回编1000 |
+|''接战／被动移动模式'' |攻:maintain_distance｜待:stay_at_range |
+|''战术机制说明'' |方舟舰战术： —该舰队会维持在其武器的最大接战半径。 —该舰船可在战斗中手操。 —劣势行为（舰队姿态）： —回避：逃离敌对目标 —被动：当船体值低于75%时逃离敌对目标 —主动：当船体值低于75%时逃 |
 
 !! 核心定义与主要出处
 
 * [[04.07 · 星球经营与游牧方舟双轨运营实战]]
+
+{{||群星知识库/词条反链}}

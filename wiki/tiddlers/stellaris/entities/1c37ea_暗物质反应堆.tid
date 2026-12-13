@@ -1,17 +1,62 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 甲盾与辅件 / 武器与组件
 entity-category: 甲盾与辅件
 entity-ids: DARK_MATTER_REACTOR, CORVETTE_DARK_MATTER_REACTOR, DESTROYER_DARK_MATTER_REACTOR, CRUISER_DARK_MATTER_REACTOR, BATTLESHIP_DARK_MATTER_REACTOR, TITAN_DARK_MATTER_REACTOR
 entity-summary: 以某种违背物理法则的方法，直接从暗物质中汲取巨量能源，为舰船供能。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 暗物质反应堆
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 以某种违背物理法则的方法，直接从暗物质中汲取巨量能源，为舰船供能。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`CORVETTE_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`285` |造:76 合金、1 暗物质｜维:0.37 能量币、0.04 合金 |— |
+|`DESTROYER_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`550` |造:152 合金、2 暗物质｜维:0.74 能量币、0.07 合金 |— |
+|`CRUISER_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`1030` |造:304 合金、4 暗物质｜维:1.48 能量币、0.15 合金 |— |
+|`BATTLESHIP_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`2000` |造:608 合金、8 暗物质｜维:2.98 能量币、0.3 合金 |— |
+|`TITAN_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`4200` |造:1215 合金、16 暗物质｜维:5.93 能量币、0.59 合金 |— |
+|`COLOSSUS_DARK_MATTER_REACTOR` |反应堆 / S 槽 |`10000` |造:—｜维:— |— |
+|`JUGGERNAUT_DARK_MATTER_REACTOR` |光环组件 / S 槽 |`14300` |造:3645 合金、32 暗物质｜维:20.79 能量币、2.08 合金 |— |
+|`PLATFORM_DARK_MATTER_REACTOR` |反应堆 / L 槽 |`750` |造:152 合金、4 暗物质｜维:0.74 能量币、0.07 合金 |— |
+
+* ''前置科技''：[[暗物质能源]] (`tech_dark_matter_power_core`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/reactor/standard |
+|''电力·基础造价'' |电285｜合金76 暗物质1 |
+|''前置科技与光环'' |tech_dark_matter_power_core |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/aura/standard |
+|''电力·基础造价'' |电14300｜合金3645 暗物质32 |
+|''前置科技与光环'' |tech_dark_matter_power_core｜光环:{'type': 'friendly_aura', 'name': 'juggernaut_logistics', 'name_zh': '战地后勤', 'system_wide': True, 'modifiers': {'ships_logistics_mult': -0.75｝｝ |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |large/reactor/standard |
+|''电力·基础造价'' |电750｜合金152 暗物质4 |
+|''前置科技与光环'' |tech_dark_matter_power_core |
 
 !! 核心定义与主要出处
 
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传奇与著名英杰
 entity-en: Judge Uld Dagr
 entity-ids: NAME_pacifist1
 entity-summary: 一位退休法官，誓要继续为正义而战。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传奇与著名英杰 Stellaris v4.6.1 agent-inbox
 title: 乌尔德·达格尔大法官
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 一位退休法官，誓要继续为正义而战。
+> //“你不能让军队就这样横冲直撞，我将维护秩序，让那些破坏狂得到应有的惩罚。”//
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传奇与著名英杰实装参数（`NAME_pacifist1`）
+
+* ''级别与职业''：著名英杰 · 指挥官 · 初始 `Lv4` · 有限寿命
+* ''归属思潮''：[[和平主义]] (`ethic_pacifist`)
+* ''自带领袖特质''：[[战略家]] (`subclass_commander_councilor`)、和平守护者 (`leader_trait_peacekeeper`)、懒散怠惰 (`leader_trait_lethargic`)、[[快速复原]] (`leader_trait_resilient`)、纪律森严 (`leader_trait_martinet`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 职业 · 思潮 · 等级'' |著名英杰 · 指挥官 · 和平 · Lv4 |
+|''初始核心特质（含 ID）'' |战略家 `subclass_commander_councilor`、和平守护者 `leader_trait_peacekeeper`、懒散怠惰 `leader_trait_lethargic`、快速复原 `leader_trait_resilient`、纪律森严 `leader_trait_martinet` |
+|''触发条件与配装评析'' |''A''｜触发：《至臻完人》和平思潮领袖池随机引荐；内阁《和平守护者》，直接压低帝国规模并稳固治安 |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

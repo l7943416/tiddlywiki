@@ -1,16 +1,27 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 灵能光环
 entity-ids: desire_aura
-entity-summary: 所属庇护者：`the_instrument_of_desire`。
-modified: 20261213020258000
+entity-summary: 所属庇护者：the_instrument_of_desire；强度档位数：3 级
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/灵能光环 Stellaris v4.6.1 agent-inbox
 title: 渴求光环
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.5 · 虚境庇护者、契约与灵能光环全表]]
+
+|!属性项 |!实装内容与评级 |
+|''所属庇护者'' |the_instrument_of_desire |
+|''强度档位数'' |3 级 |
+|''各强度级核心修正摘要'' |L1 owner_fleet:ship_hull_mult=0.1；L1 owner_fleet:ship_armor_mult=0.1；L1 owner_planet:custom_tooltip=desire_aura_planet_self_modifier_level_1 |
 
 !! 核心定义与主要出处
 
 * [[08.5 · 虚境庇护者、契约与灵能光环全表]]
+
+{{||群星知识库/词条反链}}

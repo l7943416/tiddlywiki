@@ -1,16 +1,24 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 共同体议案类
 entity-en: Defense Privatization
 entity-ids: resolution_category_defenseprivatization
-modified: 20261213020258000
+entity-summary: 来自 08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴：废除安全承包商（resolution_defenseprivatization_repeal_1） ｜ 防卫私有化 · 废除 · 100 影响 ｜ 无违约 · Overlord ｜ C｜尽管国防承包商的专业性毋庸置疑
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/共同体议案类 Stellaris v4.6.1 agent-inbox
 title: 防卫私有化
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库实装机制摘录
+
+* ''来自 [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]''：废除安全承包商（resolution_defenseprivatization_repeal_1） ｜ 防卫私有化 · 废除 · `100` 影响 ｜ 无违约 · Overlord ｜ ''C''｜尽管国防承包商的专业性毋庸置疑，但星海共同体的国家不应当过于依赖私人的安保服务。
+* ''来自 [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]''：专精：防卫私有化（leader_trait_resolution_category_defenseprivatization_focus） ｜ 行政 · 老练 · T1 ｜ 无 ｜ ''B''｜[星海]「防卫私有化」议案表决权重 +100%
 
 !! 核心定义与主要出处
 
 * [[08.2 · 星海共同体、联邦、专精附庸与太空城邦全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 政府类型
 entity-en: Oligarchic Override
 entity-ids: gov_synth_oligarchy_physical
-modified: 20261213020258000
+entity-summary: 合成人寡头可以授权高层官僚暂时接管表现不佳的同行的身体，以避免流程管理上的灾难。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/政府类型 Stellaris v4.6.1 agent-inbox
 title: 覆写寡头制
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 合成人寡头可以授权高层官僚暂时接管表现不佳的同行的身体，以避免流程管理上的灾难。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 政府类型实装参数（`gov_synth_oligarchy_physical`）
+
+* ''源码位置''：`common/governments/04_machine_age_governments.txt:L439-L451`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置与切换政体'' |`:439-451`；寡头+物理合成 → `auth_synth_oligarchic_physical` |
+|''核心正负修正与专属机制'' |每名执法者使统治者产出 `+10%`；统治者维护 `+15%`、官僚团结度 `+25%`/维护 `−10%` |
+|''评级'' |''B'' |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+{{||群星知识库/词条反链}}

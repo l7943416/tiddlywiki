@@ -1,17 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球决议
 entity-en: Display Microplanet Husk
 entity-ids: decision_display_microplanet_husk
 entity-summary: 展示一颗碳化的袖珍行星外壳以在当地人口中鼓励秩序和服从。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球决议 Stellaris v4.6.1 agent-inbox
 title: 展示袖珍行星外壳
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 展示一颗碳化的袖珍行星外壳以在当地人口中鼓励秩序和服从。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球决议实装参数（`decision_display_microplanet_husk`）
+
+* ''建造成本''：100 星界丝缕、500 能量币
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''耗费与工期'' |100 星界丝缕、500 能量；180天 |
+|''效果与说明'' |展示一颗碳化的袖珍行星外壳以在当地人口中鼓励秩序和服从。 |
+|''前提与 DLC'' |无前置 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,17 +1,39 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁议程
 entity-en: Galactic Trawling
 entity-ids: agenda_galactic_trawling
 entity-summary: 深空中生机勃勃，应该对这些生物进行分类和研究。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁议程 Stellaris v4.6.1 agent-inbox
 title: 星系网捕
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 深空中生机勃勃，应该对这些生物进行分类和研究。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁议程实装参数（`agenda_galactic_trawling`）
+
+* ''所需扩展包''：[[至臻完人]]、[[博物天枢]]
+* ''议程进度花费''：`7000`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''基础花费与前置来源'' |花费 `7000` · DLC:Galactic Paragons/Grand Archive |
+|''启动准备期效果'' |重力陷阱花费 -25%、重力陷阱冷却 -10%、太空兽群宰杀收益 +20% |
+|''完成／执行效果'' |完成 10 年：重力陷阱花费 -100%、重力陷阱冷却 -25%、兽群捕获率 +0.05、太空兽群宰杀收益 +50% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

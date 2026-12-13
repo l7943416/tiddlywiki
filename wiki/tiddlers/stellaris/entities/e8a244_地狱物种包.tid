@@ -1,15 +1,25 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 扩展包 DLC
-entity-summary: 《群星》官方中文物种包（4.x）。
-modified: 20261213020258000
+entity-summary: 类型：物种包；版本阶段：4.x
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 [[词条/扩展包 DLC]] Stellaris v4.6.1 agent-inbox
 title: 地狱物种包
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[00 · 总索引与版本变更]]
+
+|!属性项 |!实装内容与评级 |
+|''类型'' |物种包 |
+|''版本阶段'' |4.x |
 
 !! 核心定义与主要出处
 
 * [[00 · 总索引与版本变更]]
+
+{{||群星知识库/词条反链}}

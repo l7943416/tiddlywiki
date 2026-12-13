@@ -1,17 +1,42 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星球建筑
 entity-en: Military Academy
 entity-ids: building_military_academy
 entity-summary: 军事学院可以提高当地的招募率，并能提供更高规格的训练。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星球建筑 Stellaris v4.6.1 agent-inbox
 title: 军事学院
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 军事学院可以提高当地的招募率，并能提供更高规格的训练。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星球建筑实装参数（`building_military_academy`）
+
+* ''建造工期''：`480` 天
+* ''建造成本''：600 矿物 / 600 易爆微粒
+* ''月度维护''：5 能量币
+* ''前置科技''：[[集中指挥]] (`tech_centralized_command`)
+* ''实装修正''：闪避概率 `+2%`；追踪 `+1%`；护盾穿透 `+0.05`；装甲穿透 `+0.05`；护盾硬化 `+10%`；的岗位效率 `+15%`；的岗位效率 `+5%`；骑士领主的岗位效率 `+2.5%`；星球：岗位 `+200`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''评级'' |''A'' |
+|''造价 / 维护 / 限建与升级'' |造:定居:600 矿物；游牧:600 易爆微粒(×0.1)；machine_tactical_algorithms:50 易爆微粒；480天｜维:5 能量；(machine_tactical_algorithms)1 易爆微粒｜集:fortress · 科技:集中指挥 · 荒野/reanimated_armies · 限:machine_tactical_algorithms |
+|''岗位与修正效果'' |(machine_tactical_algorithms)+2% 闪避概率、+1% 追踪、+0.05 护盾穿透；(machine_tactical_algorithms)+0.1 护盾硬化；+15% 的岗位效率；(格式塔)+15% 的岗位效率 等9项 |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

@@ -1,19 +1,47 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 物种特质 / 领袖特质
 entity-category: 物种特质
 entity-en: Peacemaker
 entity-ids: leader_trait_federal_sweet_talker
 entity-summary: 我们或许信仰各异，但怀有同一个目标、同一个未来、同一个梦想。冲突只会让我们变得软弱。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 干戈玉帛
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 我们或许信仰各异，但怀有同一个目标、同一个未来、同一个梦想。冲突只会让我们变得软弱。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`leader_trait_federal_sweet_talker`）
+
+* ''源码位置''：`common/traits/100_delegate_traits.txt:L1378-L1421`
+* ''适用领袖职业''：行政官
+* ''实装修正''：`cohesion_ethics_penalty_mult` `-5%`；意识形态强度的负面效果 `-5%`；意识形态转化导致的评价损失 `-5%`
+
+!!! 领袖特质实装参数（`leader_trait_federal_sweet_talker`）
+
+* ''适用职业''：行政官
+* ''稀有度 / 阶位''：`free_or_veteran` / Tier `1`
+* ''实装修正''：`cohesion_ethics_penalty_mult` `-5%`；意识形态强度的负面效果 `-5%`；意识形态转化导致的评价损失 `-5%`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''职业与阶层定位'' |行政 · 老练 · T1 |
+|''评级与精确效果'' |''B''｜[联邦]联邦思潮凝聚力惩罚 -5%；[倡导/条件]意识形态强度减益 -5%；文化使节好感损失 -5% |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

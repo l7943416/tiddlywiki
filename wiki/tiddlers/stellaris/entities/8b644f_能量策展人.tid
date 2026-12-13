@@ -1,17 +1,40 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 内阁席位
 entity-en: Energy Curator
 entity-ids: councilor_energy_curator
 entity-summary: 负责把从广大人口中收集到的能量进行妥善分配。需要精心平衡才能避免下层社会的效率底下。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/内阁席位 Stellaris v4.6.1 agent-inbox
 title: 能量策展人
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 负责把从广大人口中收集到的能量进行妥善分配。需要精心平衡才能避免下层社会的效率底下。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 内阁席位实装参数（`councilor_energy_curator`）
+
+* ''适用职业''：指挥官、科学家、行政官
+* ''前置国策''：[[饮熵者]] (`civic_entropy_drinkers`)
+* ''实装修正''：`species_leader_exp_gain` `+0.03`；每月能量币 `+0.0%`；`should_mult_desc` `禁用`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |饮熵者 `civic_entropy_drinkers` |
+|''允许职业'' |指挥官、科学官、行政官 |
+|''每级技能加成与特殊机制'' |每级：物种领袖经验获取 +3% |
 
 !! 核心定义与主要出处
 
 * [[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+{{||群星知识库/词条反链}}

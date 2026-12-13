@@ -1,16 +1,26 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统条目
 entity-en: Match
 entity-ids: tr_enmity_match
-modified: 20261213020258000
+entity-summary: 源码位置：common/traditions/00_enmity.txt:L112-L133
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统条目 Stellaris v4.6.1 agent-inbox
 title: 势均力敌
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统条目实装参数（`tr_enmity_match`）
+
+* ''源码位置''：`common/traditions/00_enmity.txt:L112-L133`
+* ''实装修正''：舰船建造速度 `+10%`；造舰费用 `-5%`；的维护费 `-15%`；与低级子个体的的岗位效率 `+10%`
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

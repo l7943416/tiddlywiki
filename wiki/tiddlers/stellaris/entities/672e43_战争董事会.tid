@@ -1,16 +1,49 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Board of War
 entity-ids: civic_warmongers_corporate
-modified: 20261213020258000
+entity-summary: 战争是终极的商机。在他人看到冲突与纷争之处，这个社会看到的是增长与盈利的潜能。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 战争董事会
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 战争是终极的商机。在他人看到冲突与纷争之处，这个社会看到的是增长与盈利的潜能。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_warmongers_corporate`）
+
+* ''源码位置''：`common/governments/civics/03_corporate_civics.txt:L2960-L3022`
+* ''所需扩展包''：[[意志之力]]
+* ''实装修正''：增加与的调和度 `+60`；人口维护费 `+25%`；`show_if_trigger_false` `启用`
+* ''可见/前置条件关联''：[[企业政府]] (`auth_corporate`)、[[商贾霸权]] (`civic_galactic_sovereign_megacorp`)、[[战争贩子]] (`civic_warmongers`)
+* ''选取/互斥条件关联''：[[企业脑罐]] (`civic_tankbound_corporate`)、[[劳工合作社]] (`civic_worker_coop`)、[[纯粹军国主义]] (`ethic_absolute_militarist`)、[[极端军国主义]] (`ethic_fanatic_militarist`)、[[食尸文化]] (`origin_necrophage`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''梯度与改革 / 游牧 / 前置互斥'' |''C''；失格可卸/可转常规；全兼容；需狂/绝军国；禁劳工合作社/脑罐/噬尸 |
+|''核心机制与修正摘要'' |同《战争贩子》军事阶层；喰煞调和 `+60`；''但巨企内阁仅加士兵贸易，不加骑士岗效'' |
+|''专属内阁（ID / 职类 / 每级效果）'' |`councilor_civic_warmongers_corporate`（后勤主管 / 官员,司令 / 每 100 士兵 `+0.2` 贸易） |
+
+!!! 来源：[[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''对应虚境超主'' |《世界之喰煞》`the_eater_of_worlds` |
+|''固定调和加成'' |`+60` |
+|''本地脚本核验行号'' |v4.6.1 实装生效 |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

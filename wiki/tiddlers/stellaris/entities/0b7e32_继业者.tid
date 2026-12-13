@@ -1,16 +1,36 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 国民理念
 entity-en: Diadochus
 entity-ids: civic_diadochi
-modified: 20261213020258000
+entity-summary: 解锁国策／政体／来源：大可汗死后继业者帝国专属；允许职业：指挥官
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/国民理念 Stellaris v4.6.1 agent-inbox
 title: 继业者
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 国民理念实装参数（`civic_diadochi`）
+
+* ''源码位置''：`common/governments/civics/01_special_civics.txt:L586-L599`
+* ''实装修正''：海军容量 `+15%`
+* ''可见/前置条件关联''：[[可汗的继业者]] (`origin_khan_successor`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[08.1 · 领袖特质、内阁席位议程与传奇著名英杰全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''解锁国策／政体／来源'' |大可汗死后继业者帝国专属 |
+|''允许职业'' |指挥官 |
+|''每级技能加成与特殊机制'' |每级：厌战度增长 -2.5%、宣称影响力花费 -2.5% |
 
 !! 核心定义与主要出处
 
 * [[02.1 · 国策全维度机制解析与 S–D 强度梯度]]
+
+{{||群星知识库/词条反链}}

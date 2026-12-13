@@ -1,17 +1,50 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 意志之力信条
 entity-en: Hedonism
 entity-ids: tenet_hedonism
-modified: 20261213020258000
+entity-summary: 带来欢愉者即为至上善道。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/意志之力信条 Stellaris v4.6.1 agent-inbox
 title: 享乐主义
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 带来欢愉者即为至上善道。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 意志之力信条实装参数（`tenet_hedonism`）
+
+* ''源码位置''：`common/ideologies/tenets/00_tenets.txt:L5423-L5544`
+* ''关联国策''：[[寻乐者]] (`civic_pleasure_seekers`)
+* ''信条优先级 / 起始阶位''：`high` / 第 `1` 阶
+* ''第 1 阶实装效果''：`is_gestalt` `禁用`；civilian_turned_hedonists_tt；每100人口产出的凝聚力 `+0.1`；`is_gestalt` `启用`；`is_wilderness_empire` `禁用`
+* ''第 2 阶实装效果''：`is_gestalt` `禁用`；civilian_turned_hedonists_tt；每100人口产出的凝聚力 `+0.2`；`is_gestalt` `启用`；`is_wilderness_empire` `禁用`
+* ''第 3 阶实装效果''：`is_gestalt` `禁用`；civilian_turned_hedonists_tt；每100人口产出的凝聚力 `+0.3`；`is_gestalt` `启用`；`is_wilderness_empire` `禁用`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
+
+|!属性项 |!实装内容与评级 |
+|''前置条件'' |《寻乐者》 / 《企业享乐主义》 |
+|''常规 / 格式塔（及游牧）`T1 → T3` 效果'' |常规平民转享乐者（格式塔维护）产 `+0.1/0.2/0.3` 凝聚力、每百岗 `+0.15/0.3/0.6%` 逻辑增速（合成 `+0.05/0.1/0.15%`；荒野 `+10/20/30%`） |
+|''评级与行号'' |''S'' |
+
+!!! 来源：[[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+|!属性项 |!实装内容与评级 |
+|''精确脚本 ID'' |tenet_hedonism |
+|''说明'' |《意志之力》信条 |
 
 !! 核心定义与主要出处
 
 * [[01.2 · 政体、思潮与意识形态信条全解析（含星海殿堂）]]
 * [[14 · 控制台指令作弊码与全实体ID速查手册]]
+
+{{||群星知识库/词条反链}}

@@ -1,16 +1,38 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Synchronicity
 entity-ids: tradition_synchronicity
-modified: 20261213020258000
+entity-summary: 统一的思想带来了一致的目标。我们必须在前进的路途中谋求同步协调。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 同调
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 统一的思想带来了一致的目标。我们必须在前进的路途中谋求同步协调。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_synchronicity`）
+
+* ''源码位置''：`common/tradition_categories/00_synchronicity.txt:L1-L28`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''游牧（`is_nomadic`）'' |''B''（格式塔游牧） |
+|''格式塔（蜂巢 / 机械）'' |''A''（精铺 ''S''） |
+|''核心替换与差异说明'' |独享 4 个节点议程、`+25%` 飞升效果与 `-10%` 飞升费 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
+
+{{||群星知识库/词条反链}}

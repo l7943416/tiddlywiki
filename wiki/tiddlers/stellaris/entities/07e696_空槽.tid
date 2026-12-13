@@ -1,16 +1,53 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 甲盾与辅件
 entity-ids: SHIP_AURA_EMPTY, STATION_SMALL_AURA_EMPTY, STATION_MEDIUM_AURA_EMPTY, STATION_LARGE_AURA_EMPTY, SCIENCE_CLOAKING_EMPTY, GRAVITY_SNARE_CLOAKING_EMPTY
-modified: 20261213020258000
+entity-summary: 槽位／角色／来源：small/aura/standard；电力·基础造价：电0｜无
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/甲盾与辅件 Stellaris v4.6.1 agent-inbox
 title: 空槽
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`SHIP_AURA_EMPTY` |光环组件 / S 槽 |`0` |造:—｜维:— |— |
+|`STATION_SMALL_AURA_EMPTY` |光环组件 / S 槽 |`0` |造:—｜维:— |— |
+|`STATION_MEDIUM_AURA_EMPTY` |光环组件 / S 槽 |`0` |造:—｜维:— |— |
+|`STATION_LARGE_AURA_EMPTY` |光环组件 / S 槽 |`0` |造:—｜维:— |— |
+|`SCIENCE_CLOAKING_EMPTY` |auxiliary / S 槽 |`0` |造:—｜维:— |— |
+|`GRAVITY_SNARE_CLOAKING_EMPTY` |auxiliary / S 槽 |`0` |造:—｜维:— |— |
+* ''升级去向''：[[基础隐形场发生器]] (`SCIENCE_CLOAKING_1`)、[[基础隐形场发生器]] (`GRAVITY_SNARE_CLOAKING_1`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/aura/standard |
+|''电力·基础造价'' |电0｜无 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/auxiliary/standard |
+|''电力·基础造价'' |电0｜无 |
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |共 1 项光环模板 |
+|''造价·原生硬化·光环与特殊词条'' |空置光环占位槽 |
+|''评级与解锁科技'' |''A'' · 初始自带／对应舰体或传统解锁 |
 
 !! 核心定义与主要出处
 
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+{{||群星知识库/词条反链}}

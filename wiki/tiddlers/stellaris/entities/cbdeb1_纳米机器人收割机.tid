@@ -1,16 +1,34 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 星基建筑
 entity-en: Nanite Harvester
 entity-ids: nanite_harvester
-modified: 20261213020258000
+entity-summary: 造价 / 工期 / 维护：造:500 合金；360天｜维:4 能量(×星系天体权重和)；前置与适用对象：无前置
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/星基建筑 Stellaris v4.6.1 agent-inbox
 title: 纳米机器人收割机
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 星基建筑实装参数（`nanite_harvester`）
+
+* ''建造工期''：`360` 天
+* ''建造成本''：500 合金
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价 / 工期 / 维护'' |造:500 合金；360天｜维:4 能量(×星系天体权重和) |
+|''前置与适用对象'' |无前置 |
 
 !! 核心定义与主要出处
 
 * [[07.2 · 巨型结构、超频模式、恒星基地与游牧方舟合约全图鉴]]
+
+{{||群星知识库/词条反链}}

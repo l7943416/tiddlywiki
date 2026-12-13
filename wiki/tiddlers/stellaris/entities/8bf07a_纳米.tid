@@ -1,17 +1,48 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 传统树
 entity-en: Nanotech
 entity-ids: tradition_nanotech
-modified: 20261213020258000
+entity-summary: 只要齐心协力，微末蝼蚁也能击溃千里之堤。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/传统树 Stellaris v4.6.1 agent-inbox
 title: 纳米
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 只要齐心协力，微末蝼蚁也能击溃千里之堤。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 传统树实装参数（`tradition_nanotech`）
+
+* ''源码位置''：`common/tradition_categories/01_nanotech.txt:L1-L32`
+* ''所需扩展包''：[[机械时代]]
+* ''可见/前置条件关联''：[[有机机械交互]] (`ap_organo_machine_interfacing_assimilator`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+|!属性项 |!实装内容与评级 |
+|''机械智能 / 机仆'' |''C(常规) / A(虚境铸就拒灵)'' |
+|''游牧体制'' |''C''（方舟吞噬纳米星） |
+|''核心定位与 4.6 警示'' |常规慢启动，配《虚境铸就》泽珞鱼雷质变 |
+
+!!! 来源：[[04.03 · 军事征服、天灾与野望路线实战构筑指南]]
+
+|!属性项 |!实装内容与评级 |
+|''实际舰容（基础 `size_multiplier`）'' |纳米 `1 / 15`；天罚 `4/8/16/40`；热症 `20/40/20`；巨兽 `80/120/160/320` |
+|''核心武器槽位与生存基准'' |`nanite_swarmer` `1` 容带 `2G`（`0` 合金）；`ember_battleship` `40` 容含 `1X`；`behemoth_04` `4T+6X+10L+16M+8PD` |
+|''一手源码路径与行号'' |v4.6.1 实装生效 |
 
 !! 核心定义与主要出处
 
 * [[03.1 · 传统全维度机制解析与抓取顺序梯度]]
 * [[03.2 · 飞升路线、50 项飞升天赋与六大天灾野望路径]]
+
+{{||群星知识库/词条反链}}

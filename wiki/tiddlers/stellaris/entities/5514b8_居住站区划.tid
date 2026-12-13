@@ -1,17 +1,41 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 区划
 entity-en: Habitation District
 entity-ids: district_hab_housing
 entity-summary: 居住站的住宅区划，可为其居民提供舒适紧致的居所。
-modified: 20261213020258000
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/区划 Stellaris v4.6.1 agent-inbox
 title: 居住站区划
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 居住站的住宅区划，可为其居民提供舒适紧致的居所。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 区划实装参数（`district_hab_housing`）
+
+* ''建造工期''：`360` 天
+* ''建造成本''：150 合金
+* ''月度维护''：2 能量币、0.25 合金
+* ''实装修正''：星球：住房 `+1000`；住房 `+100`；车间监理岗位 `+100`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+|!属性项 |!实装内容与评级 |
+|''造价与维护'' |造价:150 合金；360天｜维护:2 能量、0.25 合金 |
+|''效果与岗位'' |+1000 住房；+100 住房；+100 生产监工岗位 |
+|''特化槽与前提'' |特化槽:slot_city_government,slot_habitat_01,slot_habitat_02 · habitat |
 
 !! 核心定义与主要出处
 
 * [[07.1 · 行星建筑、区划特化、殖民地规划、岗位与地产全图鉴]]
+
+{{||群星知识库/词条反链}}

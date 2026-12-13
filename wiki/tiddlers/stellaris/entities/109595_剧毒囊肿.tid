@@ -1,17 +1,76 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-all-categories: 科技 / 甲盾与辅件 / 武器与组件 / 太空兽群变异
 entity-category: 科技
 entity-en: Virulent Cysts
 entity-ids: tech_unique_mutation_voidworm, VIRULENT_CYSTS, VIRULENT_CYSTS_SMALL, VIRULENT_CYSTS_MEDIUM, VIRULENT_CYSTS_LARGE, VIRULENT_CYSTS_EXTRA_LARGE
-entity-summary: 社会学 · 生物学 · Tier 3
-modified: 20261213020258000
+entity-summary: 充满繁殖液的囊肿使每个处于繁殖的三头虫形态的虚空虫在轰炸有人居住的星球时都能独立产卵。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/科技 Stellaris v4.6.1 agent-inbox
 title: 剧毒囊肿
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 充满繁殖液的囊肿使每个处于繁殖的三头虫形态的虚空虫在轰炸有人居住的星球时都能独立产卵。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 科技实装参数（`tech_unique_mutation_voidworm`）
+
+|!领域 / 学科 |!阶位 |!基础花费 |!抽牌权重 |!属性标记 |
+|社会学 · 生物学 |`Tier 3` |`4000` |`0` |可残骸逆向 |
+
+* ''前置科技''：[[先进可控变异]] (`tech_controlled_mutations_2`)
+
+!!! 甲盾与辅助组件实装数值（`v4.6.1`）
+
+|!组件 ID |!定位 / 尺寸 |!能耗 |!造价与维护 |!实装属性修正 |
+|`VIRULENT_CYSTS_SMALL` |特殊核心/生物器官 / S 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |轰炸殖民地时有几率生成一只额外的虚空虫若虫 `+0.4` |
+|`VIRULENT_CYSTS_MEDIUM` |特殊核心/生物器官 / M 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |轰炸殖民地时有几率生成一只额外的虚空虫若虫 `+0.4` |
+|`VIRULENT_CYSTS_LARGE` |特殊核心/生物器官 / L 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |轰炸殖民地时有几率生成一只额外的虚空虫若虫 `+0.4` |
+|`VIRULENT_CYSTS_EXTRA_LARGE` |特殊核心/生物器官 / X 槽 |`0` |造:1 食物、1 矿物｜维:0.75 能量币 |轰炸殖民地时有几率生成一只额外的虚空虫若虫 `+0.4` |
+
+* ''前置科技''：[[剧毒囊肿]] (`tech_unique_mutation_voidworm`)
+
+!!! 太空兽群变异实装参数（`virulent_cysts`）
+
+* ''前置科技''：[[剧毒囊肿]] (`tech_unique_mutation_voidworm`)
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[05.3 · 社会学科技全图鉴（全 316 项）与优先级评析]]
+
+|!属性项 |!实装内容与评级 |
+|''阶位 · 基础花费 · 属性'' |T3 · 4000（事件/专属） |
+|''前置科技'' |先进可控变异 |
+|''评级与核心效果 / 解锁'' |''特（事件）''｜虚空虫特有变异：剧毒囊肿（轰炸若虫生成率 +40%） |
+
+!!! 来源：[[12.1 · 全 682 项科技花费、权重与前置计算矩阵]]
+
+|!属性项 |!实装内容与评级 |
+|''学派／阶位／标签'' |生物学/T3/常规 |
+|''基础花费（循环步进）·基础权重'' |费4000｜权0 |
+|''直接前置科技（ID）'' |tech_controlled_mutations_2 |
+|''核心数值修正与解锁项'' |无额外修正 |
+
+!!! 来源：[[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
+
+|!属性项 |!实装内容与评级 |
+|''面板数值与电力消耗'' |S:基础槽位功能 ／ M:基础槽位功能 ／ L:基础槽位功能 ／ X:基础槽位功能 · 电力 S:0/M:0/L:0/X:0 |
+|''造价·原生硬化·光环与特殊词条'' |大槽造价：食物 1 + 矿物 1 · 词条：voidworm_nymph_chance_on_bombardment +0.4 |
+|''评级与解锁科技'' |''B'' · 剧毒囊肿 |
+
+!!! 来源：[[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
+
+|!属性项 |!实装内容与评级 |
+|''槽位／角色／来源'' |small/special_core_or_organ/space_fauna_mutation |
+|''电力·基础造价'' |电0｜粮1 矿1 |
+|''核心面板修正（modifier / ship_modifier）'' |voidworm_nymph_chance_on_bombardment=0.4 |
+|''前置科技与光环'' |tech_unique_mutation_voidworm |
 
 !! 核心定义与主要出处
 
@@ -20,3 +79,5 @@ type: text/vnd.tiddlywiki
 * [[05.8 · 全装甲、护盾、A槽辅件、核心系统与光环图鉴（854 模板）]]
 * [[11.3 · 全甲盾、反应堆、引擎、辅助与电脑组件原始数值表（854 项）]]
 * [[09.1 · 《博物天枢》全 261 件标本、生态园育种与兽群变异全图鉴]]
+
+{{||群星知识库/词条反链}}

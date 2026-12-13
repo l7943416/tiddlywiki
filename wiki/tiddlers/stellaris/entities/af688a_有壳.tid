@@ -1,16 +1,43 @@
-created: 20261213020258000
+created: 20261213024121000
 entity-category: 物种特质
 entity-en: Shelled
 entity-ids: trait_shelled
-modified: 20261213020258000
+entity-summary: 这些物种会把居室带在身上，这些居室可能是天然长出的、偶然发现的或是设计而来的。这些外壳提供了一个安全的庇护所，使其在夜间一定有安寝之地。
+modified: 20261213024121000
 stellaris-kind: entity
 stellaris-version: 4.6.1
 tags: 群星词条 词条/物种特质 Stellaris v4.6.1 agent-inbox
 title: 有壳
 type: text/vnd.tiddlywiki
 
-{{||群星知识库/词条模板}}
+{{||群星知识库/词条头部}}
+
+!! 游戏官方简介（`simp_chinese` 实装文本）
+
+> 这些物种会把居室带在身上，这些居室可能是天然长出的、偶然发现的或是设计而来的。这些外壳提供了一个安全的庇护所，使其在夜间一定有安寝之地。
+
+!! 游戏实装参数（`Corona Borealis v4.6.1`）
+
+!!! 物种特质实装参数（`trait_shelled`）
+
+* ''源码位置''：`common/traits/15_biogenesis_species_traits.txt:L284-L330`
+* ''所需扩展包''：[[生物创世纪]]
+* ''特质/选取点数''：`3`
+* ''适用物种原型''：生物物种、石质物种
+* ''互斥条目''：水土不服 (`trait_nonadaptive`)、[[善于适应]] (`trait_adaptive`)、极易适应 (`trait_extremely_adaptive`)、强健 (`trait_robust`)、[[善于适应]] (`trait_adaptive_lithoid`)、合群 (`trait_communal`)、驾驭领空 (`trait_spatial_mastery`)
+* ''实装修正''：人口住房使用 `-30%`；宜居性 `+0.1`
+
+!! 全库攻略百科实装记录（已核验 `v4.6.1`）
+
+!!! 来源：[[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+|!属性项 |!实装内容与评级 |
+|''费用 / 类别'' |`3` / `默认` |
+|''互斥 / 限制'' |互斥适应类/合群/驾驭领空 7 项 |
+|''核心效果与源码行号'' |住房 `-30%`、宜居 `+10%` |
 
 !! 核心定义与主要出处
 
 * [[02.2 · 种族原型、大类与物种特质全解析与 S–D 梯度]]
+
+{{||群星知识库/词条反链}}
