@@ -1,0 +1,35 @@
+caption: OpenAI 公开 12 篇数论预印本宣称证明 abc 猜想与广义黎曼猜想，MIT 数学家独立完成 Lean 形式化复验
+created: 20261213133000000
+modified: 20261213133000000
+note-title: OpenAI 公开 12 篇数论预印本宣称证明 abc 猜想与广义黎曼猜想，MIT 数学家独立完成 Lean 形式化复验
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-13-01
+tr-char-count: 1859
+tr-daily-ref: TrendRadar/日报/2026-12-13
+tr-date: 2026-12-13
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-13 日报全文|TrendRadar/日报/2026-12-13]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-13]]
+
+# OpenAI 公开 12 篇数论预印本宣称证明 abc 猜想与广义黎曼猜想，MIT 数学家独立完成 Lean 形式化复验
+
+- **归档日期**：`2026-12-13` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-13]]
+
+- **一手已核实事实**：
+  - OpenAI 于 12 月 12 日在公开仓库 `openai/math` 上传 12 份标注日期为 12 月 11 日、由未公开内部模型撰写的数论预印本，分为 3 个家族：编号 382（超越數论，8 篇，基于「算术张量几何」宣称证明复数与 p-adic 版本 Schanuel 猜想、e 与 π 代数独立等）、编号 383（丢番图问题，3 篇，宣称给出有效版 abc 猜想明确上界及数域版本）、编号 384（广义黎曼猜想 ERH，1 篇约 145 页，涵盖 Dedekind zeta 函数、黎曼猜想 RH、Dirichlet L-函数及 Hecke/Artin L-函数）。OpenAI 明确将其定位为「原始研究资料」，并称仓库当前约 42% 的主要结果附有 Lean 形式化证明。
+  - 此前 5 天（12 月 7 日），Anthropic 数学家 Levent Alpöge 曾公开表示其团队借助 Claude 在 383 与 384 对应问题上取得进展并发布了 Lean 形式化陈述。
+  - MIT 数学家 Andrew Sutherland 已于 `2026-12-12 21:00 UTC` 在 192 核 AWS 实例（AMD EPYC 9R45）上借助 Claude Code 完成对 `openai/math` commit `0a7d702ba75d`（Lean v4.34.1、Mathlib `d13f23b7`）的独立沙盒复验：ERH 证明共 1,081 个模块、199,784 行 Lean 代码（连同同机编译的 927 个 abc 证明模块共 2,008 个模块），全部通过无网构建（210 秒）、Mathlib 字节级一致性比对、`#print axioms` 公理检查（仅依赖标准的 `propext`、`Classical.choice`、`Quot.sound`），以及 `leanchecker`、`lean4lean`、`con-leche`、`con-ron`、`nanoda`、`leanchecker-paranoid` 与 `lake comparator` 全部内核重放。
+  - **关键限定**：Andrew Sutherland 在报告开头明确强调，上述验证仅确认 OpenAI 提供的 Lean challenge 文件中的形式化定理无逻辑漏洞；**「这些形式化陈述是否真正等价于论文宣称的数学命题，是另一个尚未被本次检查解决的问题」**。
+- **影响及趋势研判**：
+  - **对 AI 工程与前沿模型格局**：AI 科研已进入「未公开内部模型生成大规模 Lean 4 证明 + 跨厂商 Agent（如 Claude Code）自动化内核审计」的新阶段。即便最终发现部分定义存在微妙偏差（类似去年 10 月该仓库曾因符号错误撤回部分手稿），约 20 万行 Lean 代码能一次性通过多内核重放，本身已证明形式化验证工具链正成为高阶数学与密码学研究的核心基础设施。
+  - **后续观察节点**：未来 1–2 周内，独立数论学者对 `ComparatorChallenges/ExtendedRiemannHypothesis.lean`、`HeckeArtin.lean` 及 abc 猜想形式化定义（尤其是 `IsDedekindZeta`、`HasArtinEulerFactors` 等前置定义）是否等价于经典千禧年命题的逐行审查结论。
+- **原文链接**：
+  - MIT Andrew Sutherland 复验报告：[The extended Riemann hypothesis: verification status](https://math.mit.edu/~drew/erh/)
+  - 综合拆解：[OpenAI 一次公開 12 份 AI 撰寫的數論預印本（硬是要學）](https://www.soft4fun.net/tech/news/openai-math-12-preprints-abc-schanuel-extended-riemann-hypothesis.htm)
+  - 澎湃新闻（#8）：[AI再次挑战百年数学难题！OpenAI连发12篇手稿](https://www.thepaper.cn/newsDetail_forward_34689109)
+
+---

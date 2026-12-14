@@ -1,0 +1,33 @@
+caption: OpenAI 发布 GPT-6.3 Astra：原生音视频理解与 24 小时 Persistent Mode 引发能力实测与行业降温复盘
+created: 20261213133000000
+modified: 20261213133000000
+note-title: OpenAI 发布 GPT-6.3 Astra：原生音视频理解与 24 小时 Persistent Mode 引发能力实测与行业降温复盘
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-13-02
+tr-char-count: 1332
+tr-daily-ref: TrendRadar/日报/2026-12-13
+tr-date: 2026-12-13
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-13 日报全文|TrendRadar/日报/2026-12-13]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-13]]
+
+# OpenAI 发布 GPT-6.3 Astra：原生音视频理解与 24 小时 Persistent Mode 引发能力实测与行业降温复盘
+
+- **归档日期**：`2026-12-13` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-13]]
+
+- **一手已核实事实**：
+  - OpenAI 本周末发布 GPT-6.3 Astra，主打两项核心升级：一是**原生音视频理解**（直接联合感知画面运动、语音语气与背景声，无需先转文字+抽帧，官方案例可由网球视频反推三维球路）；二是 Codex 与 Responses API 新增 **Persistent Mode（持续执行模式）**，支持单一任务连续运行最长 24 小时，在高难度数学研究基准上将完成率从常规最高推理模式的 67.3% 提升至 78.5%。
+  - 第三方评测机构 Artificial Analysis 给出 GPT-6.3 Astra **64 分**（较 GPT-6.2 Astra 提升 2 分），位列第二，仅次于 Anthropic 的 Claude Fable 5.2（65 分）。报道同时披露 OpenAI 商业化承压：上月 Q4 几乎所有业务板块收入未达内部目标，其中企业产品收入较内部目标低 42%，高管亦承认 GPT-6.2 Astra 此前市场反响不佳。
+  - 12 月 12 日下午，游戏科学创始人冯骥发布实测复盘（微博播放超 63 万）：随文展示的《差一点》由 GPT-6.3 Astra Ultra 档位耗时 53 分钟一次性生成，未调用外部文生视频 API，而是自主编写代码操控 Blender 渲染程序化 3D 动画并合成原创音乐。冯骥用「惨绝人寰」形容 AI 自主执行过程的视觉冲击，但同时提出反焦虑判断：真正稀缺的是前沿模型与算力而非「提示词技巧」，靠 SOTA AI 获取独特市场竞争力在常规任务上基本是幻觉；受制于先进制程产能、组织惯性与「原子世界摩擦力」，真正的行业大冲击尚未到岸。同时，今日头条亦有业内人士指出网传「用 GPT-6.3 5 分钟搓王者荣耀」存在夸大成分。
+- **影响及趋势研判**：
+  - **对 AI 工程与游戏开发工作流**：Persistent Mode（长达 24 小时的自治执行）与「写代码驱动 DCC 工具（Blender）」的范式，标志着 Coding Agent 正在从单轮补全走向长周期端到端资产管线编排。对个人工程工作流而言，瓶颈正迅速从「单次 prompt 质量」转移到「任务验收标准、上下文隔离与自动化测试护栏」。
+  - **后续观察节点**：GPT-6.3 Astra 在 Codex CLI 中的实际 Token 消耗与 24 小时任务中断恢复稳定性；Anthropic 与 Google 针对长时自治 Agent 的定价与配额反击。
+- **原文链接**：
+  - 华尔街见闻（#3）：[OpenAI，炸场！看完GPT-6.3实测，冯骥用“惨绝人寰”概括其感受](https://wallstreetcn.com/articles/3787978)
+  - 电脑玩物实测：[GPT-6.3 Astra 實測：在 ChatGPT Work 網頁版直接「讀」影片](http://www.playpcesor.com/2026/12/gpt-6-3-astra-video-understanding-animation.html)
+
+---

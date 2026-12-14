@@ -1,0 +1,455 @@
+caption: 2026-12-13 全平台热榜（355 条）
+created: 20261213123500000
+modified: 20261213123500000
+note-title: 2026-12-13 全平台原始热榜快照
+tags: TrendRadar TrendRadar热榜 db-trendradar-hotlist 2026-12
+title: TrendRadar/热榜/2026-12-13
+tr-crawl-time: 22-38
+tr-daily-ref: TrendRadar/日报/2026-12-13
+tr-date: 2026-12-13
+tr-items-count: 355
+tr-month: 2026-12
+tr-platforms-count: 12
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[当日深度解读日报|TrendRadar/日报/2026-12-13]] · [[上一日热榜（2026-12-12）|TrendRadar/热榜/2026-12-12]] · [[跨日高频话题统计|TrendRadar/跨日高频话题统计]]
+
+# TrendRadar 全平台原始热榜快照（2026-12-13）
+
+- **统计日期**：`2026-12-13`
+- **入库条目**：`355` 条（覆盖 `12` 个平台）
+- **末次抓取时刻**：`22-38`（批次共 `2` 次）
+
+## 平台分布概览
+
+| 平台 | 平台 ID | 收录条数 |
+| --- | --- | ---: |
+| GitHub 每日趋势 | `github-trending-today` | 12 |
+| 华尔街见闻 | `wallstreetcn-hot` | 11 |
+| 财联社热门 | `cls-hot` | 15 |
+| 知乎 | `zhihu` | 26 |
+| 澎湃新闻 | `thepaper` | 23 |
+| 百度热搜 | `baidu` | 48 |
+| 今日头条 | `toutiao` | 47 |
+| bilibili 热搜 | `bilibili-hot-search` | 44 |
+| 微博 | `weibo` | 49 |
+| 抖音 | `douyin` | 38 |
+| 凤凰网 | `ifeng` | 12 |
+| 贴吧 | `tieba` | 30 |
+
+## 各平台完整热榜明细
+
+### GitHub 每日趋势（`github-trending-today` · 12 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [mksglu / context-mode](https://github.com/mksglu/context-mode) | `20-30–22-38` | 2 |
+| #2 | [DietrichGebert / ponytail](https://github.com/DietrichGebert/ponytail) | `20-30–22-38` | 2 |
+| #3 | [cloudflare / security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `20-30–22-38` | 2 |
+| #4 | [twobirdsfly / Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | `20-30–22-38` | 2 |
+| #5 | [koala73 / worldmonitor](https://github.com/koala73/worldmonitor) | `20-30–22-38` | 2 |
+| #6 | [KeygraphHQ / shannon](https://github.com/KeygraphHQ/shannon) | `20-30–22-38` | 2 |
+| #7 | [AlexsJones / llmfit](https://github.com/AlexsJones/llmfit) | `20-30–22-38` | 2 |
+| #8 | [NousResearch / hermes-agent](https://github.com/NousResearch/hermes-agent) | `20-30–22-38` | 2 |
+| #9 | [shiyu-coder / Kronos](https://github.com/shiyu-coder/Kronos) | `20-30–22-38` | 2 |
+| #10 | [MervinPraison / PraisonAI](https://github.com/MervinPraison/PraisonAI) | `20-30–22-38` | 2 |
+| #11 | [antoniaci / blackbird](https://github.com/antoniaci/blackbird) | `20-30–22-38` | 2 |
+| #12 | [abhinavxd / libredesk](https://github.com/abhinavxd/libredesk) | `20-30–22-38` | 2 |
+
+### 华尔街见闻（`wallstreetcn-hot` · 11 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [扳倒黄仁勋只是开始？未来3个月大博弈，目标“封杀”开源模型！微软已点火，Anthropic下场](https://wallstreetcn.com/articles/3787976) | `20-30–22-38` | 2 |
+| #2 | [OpenAI，炸场！看完GPT-6.3实测，冯骥用“惨绝人寰”概括其感受，但他劝人别焦虑，靠AI获得竞争力基本是幻觉](https://wallstreetcn.com/articles/3787978) | `20-30–22-38` | 2 |
+| #3 | [中央经济工作会议首提外包治理，用工走向变化](https://wallstreetcn.com/articles/3787968) | `20-30–22-38` | 2 |
+| #4 | [AI退潮后资金挤爆“Cloud 9”！美银Hartnett：“美股最后的避风港”将是最佳做空对象](https://wallstreetcn.com/articles/3787973) | `20-30–22-38` | 2 |
+| #5 | [下周重磅日程：迈阿密G20峰会、欧日英或加息、甲骨文美光财报](https://wallstreetcn.com/articles/3787880) | `22-38` | 1 |
+| #6 | [“买下”华盛顿！前白宫“AI沙皇”：Anthropic是最危险的公司](https://wallstreetcn.com/articles/3787977) | `20-30–22-38` | 2 |
+| #7 | [抢购罐头、取消航班：美国消费者开始为“新千年虫”做准备](https://wallstreetcn.com/articles/3787969) | `20-30–22-38` | 2 |
+| #8 | [“并不特别关注股市”！华尔街热议沃什这句话：2018会再现吗？](https://wallstreetcn.com/articles/3787962) | `20-30` | 1 |
+| #8 | [黄仁勋的矿工们，开始借不到钱了](https://wallstreetcn.com/articles/3787980) | `20-30–22-38` | 2 |
+| #9 | [AI交易退潮，资金重回“旧经济”：美股价值股创2000年以来最大领先优势](https://wallstreetcn.com/articles/3787972) | `20-30–22-38` | 2 |
+| #10 | [下周，欧英日一起加息？](https://wallstreetcn.com/articles/3787974) | `20-30–22-38` | 2 |
+
+### 财联社热门（`cls-hot` · 15 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [不止DeepSeek，Kimi、Minimax等多家大模型厂商和昇腾合作](https://www.cls.cn/detail/2560595) | `20-30–22-38` | 2 |
+| #2 | [“纸面巨人”乱象调查：天价注册资本沦为数字游戏](https://www.cls.cn/detail/2560493) | `20-30–22-38` | 2 |
+| #3 | [周末要闻汇总：A股重要调整明起实施；华为昇腾2026年发货量突破百万](https://www.cls.cn/detail/2560683) | `20-30–22-38` | 2 |
+| #4 | [公募最新调仓路径呈现，聚焦三大主线：CPO、半导体、高端装备](https://www.cls.cn/detail/2560503) | `20-30–22-38` | 2 |
+| #5 | [物理AI站上主舞台！CES 2027机器人展区扩容 三星、LG、宇树、智元将亮相](https://www.cls.cn/detail/2560588) | `20-30–22-38` | 2 |
+| #6 | [华为徐直军：今年收入有望超万亿元 昇腾发货量突破百万](https://www.cls.cn/detail/2560412) | `20-30` | 1 |
+| #6 | [【早报】财政部：明年实施更加积极有效的财政政策；华为昇腾2026年发货量突破百万](https://www.cls.cn/detail/2560581) | `20-30–22-38` | 2 |
+| #7 | [跨年行情集结号何时吹响？十大券商策略来了](https://www.cls.cn/detail/2560728) | `22-38` | 1 |
+| #8 | [国务院国资委：抓好新一轮国资国企改革方案实施](https://www.cls.cn/detail/2560415) | `20-30` | 1 |
+| #8 | [算力、模型环节分化显现 AI产业进入“达尔文时刻”](https://www.cls.cn/detail/2559772) | `20-30–22-38` | 2 |
+| #9 | [特朗普喊话要求降息？美联储理事：总统的邮件“我看完就删了”](https://www.cls.cn/detail/2560461) | `20-30–22-38` | 2 |
+| #10 | [大模型企业探路具身智能：公开布局前，数据需求已先找上门](https://www.cls.cn/detail/2560541) | `20-30–22-38` | 2 |
+| #11 | [涨价风起？汽车PCB成本传导提速 板价结构性分化](https://www.cls.cn/detail/2560614) | `20-30–22-38` | 2 |
+| #12 | [投资294万元炒股，全被骗子买成了车厘子？新型骗局曝光，4人被判刑](https://www.cls.cn/detail/2560494) | `20-30–22-38` | 2 |
+| #13 | [环球下周看点：多家央行料宣布加息 甲骨文、美光财报考验AI行情](https://www.cls.cn/detail/2560577) | `22-38` | 1 |
+
+### 知乎（`zhihu` · 26 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [民航局公开征求意见，拟禁止在飞机上使用充电宝，如何看待这项调整？安全和出行便利该如何平衡？](https://www.zhihu.com/question/2114768718823679989) | `20-30` | 1 |
+| #1 | [徐直军表示华为终端明后年可能遇到困难，背后的原因是什么？将如何应对？](https://www.zhihu.com/question/2115366102150681869) | `20-30–22-38` | 2 |
+| #2 | [匡威等帆布鞋头部品牌营收暴跌，为什么曾经人手一双的帆布鞋不香了？](https://www.zhihu.com/question/2104983362112902658) | `20-30` | 1 |
+| #2 | [专家称 2027 年或成史上最热一年，背后的成因是什么？影响大吗？](https://www.zhihu.com/question/2093812611951359950) | `22-38` | 1 |
+| #3 | [WTT 香港总决赛女单决赛，孙颖莎 4-3 王艺迪，赢得女单冠军，如何评价这场比赛？](https://www.zhihu.com/question/2115547109021837034) | `22-38` | 1 |
+| #4 | [为什么东北的女性对穿貂儿如此的执着，有个貂儿对东北女人到底意味着什么？](https://www.zhihu.com/question/22600905) | `20-30–22-38` | 2 |
+| #5 | [中央定调 2027 年继续「国补」，专家建议将家政、养老、文旅纳入补贴范围，补贴范围和力度可能有哪些变化？](https://www.zhihu.com/question/2114450159992160268) | `20-30–22-38` | 2 |
+| #6 | [南京大屠杀惨案 89 周年，12 月 13 日是国家公祭日，我们该如何铭记这段历史？](https://www.zhihu.com/question/2115360759978972207) | `20-30–22-38` | 2 |
+| #7 | [妈妈辅导儿子做作业双双崩溃，陪孩子写作业该如何避免情绪失控？](https://www.zhihu.com/question/2114007911869556536) | `20-30–22-38` | 2 |
+| #8 | [请问先秦的蔬菜葵，是如何被取代的？是因为难吃被取代的么？](https://www.zhihu.com/question/2113604821844496468) | `20-30` | 1 |
+| #8 | [如何看待自媒体称《流浪地球 3》可能由上、下两部改为上、中、下三部上映？是真的吗？](https://www.zhihu.com/question/2114115688369604054) | `20-30–22-38` | 2 |
+| #9 | [比亚迪在德国黑五把部分车型降价近 40%，靠低价能抢下欧洲最大汽车市场吗？](https://www.zhihu.com/question/2110830220714496491) | `20-30–22-38` | 2 |
+| #10 | [为什么任天堂不把红帽子和绿帽子的 IP 授权给腾讯做手游？](https://www.zhihu.com/question/527379483) | `22-38` | 1 |
+| #11 | [为什么品质不错的咖啡店容易撑不下去，靠营销的店却天天排队？](https://www.zhihu.com/question/2106440494200918339) | `20-30` | 1 |
+| #11 | [用白菜怎么做菜会更好吃?](https://www.zhihu.com/question/13545208037) | `22-38` | 1 |
+| #12 | [不看 BBC 也得交钱，不少英国民众取消电视牌照，怒斥 BBC 是「寄生虫」，能阻止电视牌照费扩大至流媒体吗？](https://www.zhihu.com/question/2115410830963635435) | `20-30–22-38` | 2 |
+| #13 | [母猪产后突发胀气，兽医扎针点火针孔喷出火焰，为什么这样处置？有哪些科学依据？](https://www.zhihu.com/question/2035690099396933126) | `20-30–22-38` | 2 |
+| #14 | [为什么 AI 没有帮助游戏像短剧一样爆发？](https://www.zhihu.com/question/2107863979511042821) | `22-38` | 1 |
+| #15 | [一个人劝另一个人大度、控制一下情绪，但相同性质的事情发生在自己身上，为什么他就情绪失控，也不大度了？](https://www.zhihu.com/question/2112323650980520335) | `20-30–22-38` | 2 |
+| #16 | [霍启山与娜然在香港举行婚礼，婚宴以私人方式举行，为何如此低调？如何看待这样的婚礼安排？](https://www.zhihu.com/question/2115112120237023996) | `20-30–22-38` | 2 |
+| #17 | [名侦探柯南结局是否会烂尾？](https://www.zhihu.com/question/2111276878350885618) | `20-30` | 1 |
+| #17 | [怎么评价 Blacklight 团队发现 500 篇论文用随机数生成器伪造数据？](https://www.zhihu.com/question/2115125423986295776) | `20-30–22-38` | 2 |
+| #18 | [徐庶的能力到底如何，他为什么不回刘备身边？](https://www.zhihu.com/question/2093648436944019642) | `20-30–22-38` | 2 |
+| #19 | [OpenAI 连发 12 篇重大数学猜想研究手稿，涉及 Claude 未公开证明的 ABC 猜想，怎样看待双方竞争？](https://www.zhihu.com/question/2115266573271421948) | `20-30–22-38` | 2 |
+| #19 | [车企在发布会上有些营销话术明显就是夸大事实，为什么还有消费者去相信呢？](https://www.zhihu.com/question/2111824028709172075) | `20-30` | 1 |
+| #20 | [为什么感觉《兰香如故》塑造的「女性互助」这么矛盾？](https://www.zhihu.com/question/2094020737128296986) | `22-38` | 1 |
+
+### 澎湃新闻（`thepaper` · 23 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [习近平离京赴迈阿密出席二十国集团领导人第二十一次峰会](https://www.thepaper.cn/newsDetail_forward_34689099) | `20-30–22-38` | 2 |
+| #2 | [一图知政丨G20峰会看点前瞻](https://www.thepaper.cn/newsDetail_forward_34690272) | `20-30–22-38` | 2 |
+| #3 | [卞志刚被“双开”，国家国防科工局：坚决拥护党中央决定](https://www.thepaper.cn/newsDetail_forward_34686214) | `20-30` | 1 |
+| #3 | [衡阳九中回应“校领导兼语文老师忙于公事”：对涉事教师作二级教学事故处理](https://www.thepaper.cn/newsDetail_forward_34686422) | `20-30–22-38` | 2 |
+| #4 | [白岩松谈受贿22亿杨有林被执行死刑：明刑正法，绝不姑息](https://www.thepaper.cn/newsDetail_forward_34689101) | `20-30–22-38` | 2 |
+| #5 | [《边疆文学》编辑部回应诗歌《困觉人生》争议：流程合规，作者年纪小希望大家尊重保护](https://www.thepaper.cn/newsDetail_forward_34659825) | `20-30` | 1 |
+| #5 | [人文经济学探路者｜“惠安女”的软符号和硬实力](https://www.thepaper.cn/newsDetail_forward_34673378) | `20-30–22-38` | 2 |
+| #6 | [AI再次挑战百年数学难题！OpenAI连发12篇手稿，涉及黎曼猜想新证法、abc猜想等](https://www.thepaper.cn/newsDetail_forward_34689109) | `20-30–22-38` | 2 |
+| #7 | [人民日报深聚焦：不唯论文，学位评价的“指挥棒”之变](https://www.thepaper.cn/newsDetail_forward_34688274) | `20-30–22-38` | 2 |
+| #8 | [南京大屠杀死难者国家公祭日｜以国之名，悼我同胞](https://www.thepaper.cn/newsDetail_forward_34677050) | `20-30–22-38` | 2 |
+| #9 | [陕西汉中：一初中生体测后离世，多部门介入处理](https://www.thepaper.cn/newsDetail_forward_34690716) | `20-30–22-38` | 2 |
+| #10 | [直播丨“铭记历史 珍爱和平”2026年南京大屠杀死难者国家公祭日](https://www.thepaper.cn/newsDetail_forward_34686152) | `20-30` | 1 |
+| #10 | [马上评｜伪造警方公章、冒充央企骗警力，谁在“狂徒末路”？](https://www.thepaper.cn/newsDetail_forward_34691131) | `20-30–22-38` | 2 |
+| #11 | [顺风车司机猥亵女乘客被行拘6日，平台已永久封禁其实名关联账号](https://www.thepaper.cn/newsDetail_forward_34677175) | `20-30–22-38` | 2 |
+| #12 | [航展观察｜eVTOL越造越大，主机厂开始替客户算起运营账](https://www.thepaper.cn/newsDetail_forward_34677960) | `20-30–22-38` | 2 |
+| #13 | [G20@迈阿密｜“人多”却未必“势众”，欧洲的关切会被边缘化吗](https://www.thepaper.cn/newsDetail_forward_34685443) | `20-30–22-38` | 2 |
+| #14 | [中国航展｜教-15首次亮相，为何说把教练机带上航母很重要？](https://www.thepaper.cn/newsDetail_forward_34689201) | `20-30–22-38` | 2 |
+| #15 | [视频丨8分55秒！南京大屠杀前后新动态影像被发现](https://www.thepaper.cn/newsDetail_forward_34688491) | `20-30–22-38` | 2 |
+| #16 | [150亿元！超一半将投向三大先导产业：临港集团亮出产业投资“路线图”](https://www.thepaper.cn/newsDetail_forward_34688541) | `20-30–22-38` | 2 |
+| #17 | [国家消防救援局暗访泉州等地，部分小区消防安全防线近乎全面失守](https://www.thepaper.cn/newsDetail_forward_34689097) | `20-30–22-38` | 2 |
+| #18 | [视频丨中国海警达濠舰编队在黄岩岛海域举行海上公祭活动](https://www.thepaper.cn/newsDetail_forward_34691022) | `22-38` | 1 |
+| #19 | [中共中央、国务院在南京举行2026年南京大屠杀死难者国家公祭仪式，刘国中出席并讲话](https://www.thepaper.cn/newsDetail_forward_34689726) | `22-38` | 1 |
+| #20 | [玉渊谭天丨如何看待统筹近中远期问题](https://www.thepaper.cn/newsDetail_forward_34690766) | `22-38` | 1 |
+
+### 百度热搜（`baidu` · 48 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [孙颖莎4比3王艺迪夺得女单冠军](https://www.baidu.com/s?wd=%E5%AD%99%E9%A2%96%E8%8E%8E4%E6%AF%943%E7%8E%8B%E8%89%BA%E8%BF%AA%E5%A4%BA%E5%BE%97%E5%A5%B3%E5%8D%95%E5%86%A0%E5%86%9B) | `22-38` | 1 |
+| #2 | [“我是人民警察 不会害你”](https://www.baidu.com/s?wd=%E2%80%9C%E6%88%91%E6%98%AF%E4%BA%BA%E6%B0%91%E8%AD%A6%E5%AF%9F+%E4%B8%8D%E4%BC%9A%E5%AE%B3%E4%BD%A0%E2%80%9D) | `22-38` | 1 |
+| #3 | [G20峰会看点前瞻](https://www.baidu.com/s?wd=G20%E5%B3%B0%E4%BC%9A%E7%9C%8B%E7%82%B9%E5%89%8D%E7%9E%BB) | `20-30` | 1 |
+| #3 | [从APEC到G20 中国方案汇聚发展合力](https://www.baidu.com/s?wd=%E4%BB%8EAPEC%E5%88%B0G20+%E4%B8%AD%E5%9B%BD%E6%96%B9%E6%A1%88%E6%B1%87%E8%81%9A%E5%8F%91%E5%B1%95%E5%90%88%E5%8A%9B) | `22-38` | 1 |
+| #4 | [央视曝光成瘾药网上暗语交易](https://www.baidu.com/s?wd=%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E6%88%90%E7%98%BE%E8%8D%AF%E7%BD%91%E4%B8%8A%E6%9A%97%E8%AF%AD%E4%BA%A4%E6%98%93) | `22-38` | 1 |
+| #5 | [南京大屠杀照片震动欧美](https://www.baidu.com/s?wd=%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%B1%A0%E6%9D%80%E7%85%A7%E7%89%87%E9%9C%87%E5%8A%A8%E6%AC%A7%E7%BE%8E) | `20-30–22-38` | 2 |
+| #6 | [湖北多地紧急通知可临时停课](https://www.baidu.com/s?wd=%E6%B9%96%E5%8C%97%E5%A4%9A%E5%9C%B0%E7%B4%A7%E6%80%A5%E9%80%9A%E7%9F%A5%E5%8F%AF%E4%B8%B4%E6%97%B6%E5%81%9C%E8%AF%BE) | `20-30–22-38` | 2 |
+| #6 | [英国首相囤大量水和狗粮备战风险](https://www.baidu.com/s?wd=%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E5%9B%A4%E5%A4%A7%E9%87%8F%E6%B0%B4%E5%92%8C%E7%8B%97%E7%B2%AE%E5%A4%87%E6%88%98%E9%A3%8E%E9%99%A9) | `20-30` | 1 |
+| #7 | [特朗普：将为G20与会政要举行晚宴](https://www.baidu.com/s?wd=%E7%89%B9%E6%9C%97%E6%99%AE%EF%BC%9A%E5%B0%86%E4%B8%BAG20%E4%B8%8E%E4%BC%9A%E6%94%BF%E8%A6%81%E4%B8%BE%E8%A1%8C%E6%99%9A%E5%AE%B4) | `20-30–22-38` | 2 |
+| #7 | [三轮雨雪暴击 南方暴雪可能超预期](https://www.baidu.com/s?wd=%E4%B8%89%E8%BD%AE%E9%9B%A8%E9%9B%AA%E6%9A%B4%E5%87%BB+%E5%8D%97%E6%96%B9%E6%9A%B4%E9%9B%AA%E5%8F%AF%E8%83%BD%E8%B6%85%E9%A2%84%E6%9C%9F) | `20-30` | 1 |
+| #8 | [罕见暴雪预警！多条铁路停运景区闭园](https://www.baidu.com/s?wd=%E7%BD%95%E8%A7%81%E6%9A%B4%E9%9B%AA%E9%A2%84%E8%AD%A6%EF%BC%81%E5%A4%9A%E6%9D%A1%E9%93%81%E8%B7%AF%E5%81%9C%E8%BF%90%E6%99%AF%E5%8C%BA%E9%97%AD%E5%9B%AD) | `20-30` | 1 |
+| #8 | [“之后开车前不会要先看30秒广告吧”](https://www.baidu.com/s?wd=%E2%80%9C%E4%B9%8B%E5%90%8E%E5%BC%80%E8%BD%A6%E5%89%8D%E4%B8%8D%E4%BC%9A%E8%A6%81%E5%85%88%E7%9C%8B30%E7%A7%92%E5%B9%BF%E5%91%8A%E5%90%A7%E2%80%9D) | `22-38` | 1 |
+| #9 | [一组数据看经济蓬勃新动能](https://www.baidu.com/s?wd=%E4%B8%80%E7%BB%84%E6%95%B0%E6%8D%AE%E7%9C%8B%E7%BB%8F%E6%B5%8E%E8%93%AC%E5%8B%83%E6%96%B0%E5%8A%A8%E8%83%BD) | `20-30` | 1 |
+| #9 | [六道白烟寄哀思 战鹰奋飞慰忠魂](https://www.baidu.com/s?wd=%E5%85%AD%E9%81%93%E7%99%BD%E7%83%9F%E5%AF%84%E5%93%80%E6%80%9D+%E6%88%98%E9%B9%B0%E5%A5%8B%E9%A3%9E%E6%85%B0%E5%BF%A0%E9%AD%82) | `22-38` | 1 |
+| #10 | [AI用久了会怎样？数学家陶哲轩警告](https://www.baidu.com/s?wd=AI%E7%94%A8%E4%B9%85%E4%BA%86%E4%BC%9A%E6%80%8E%E6%A0%B7%EF%BC%9F%E6%95%B0%E5%AD%A6%E5%AE%B6%E9%99%B6%E5%93%B2%E8%BD%A9%E8%AD%A6%E5%91%8A) | `22-38` | 1 |
+| #11 | [“全麻一次记忆力退三年”系误区](https://www.baidu.com/s?wd=%E2%80%9C%E5%85%A8%E9%BA%BB%E4%B8%80%E6%AC%A1%E8%AE%B0%E5%BF%86%E5%8A%9B%E9%80%80%E4%B8%89%E5%B9%B4%E2%80%9D%E7%B3%BB%E8%AF%AF%E5%8C%BA) | `20-30` | 1 |
+| #11 | [光伏板辐射大、快充伤电池？谣言](https://www.baidu.com/s?wd=%E5%85%89%E4%BC%8F%E6%9D%BF%E8%BE%90%E5%B0%84%E5%A4%A7%E3%80%81%E5%BF%AB%E5%85%85%E4%BC%A4%E7%94%B5%E6%B1%A0%EF%BC%9F%E8%B0%A3%E8%A8%80) | `22-38` | 1 |
+| #12 | [波司登营销部年终奖要没了](https://www.baidu.com/s?wd=%E6%B3%A2%E5%8F%B8%E7%99%BB%E8%90%A5%E9%94%80%E9%83%A8%E5%B9%B4%E7%BB%88%E5%A5%96%E8%A6%81%E6%B2%A1%E4%BA%86) | `20-30–22-38` | 2 |
+| #13 | [财政部：将适当提高养老金](https://www.baidu.com/s?wd=%E8%B4%A2%E6%94%BF%E9%83%A8%EF%BC%9A%E5%B0%86%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E5%85%BB%E8%80%81%E9%87%91) | `20-30–22-38` | 2 |
+| #13 | [初中生体测后离世 多部门介入处理](https://www.baidu.com/s?wd=%E5%88%9D%E4%B8%AD%E7%94%9F%E4%BD%93%E6%B5%8B%E5%90%8E%E7%A6%BB%E4%B8%96+%E5%A4%9A%E9%83%A8%E9%97%A8%E4%BB%8B%E5%85%A5%E5%A4%84%E7%90%86) | `20-30` | 1 |
+| #14 | [专家提醒：这类人最好滴酒不沾](https://www.baidu.com/s?wd=%E4%B8%93%E5%AE%B6%E6%8F%90%E9%86%92%EF%BC%9A%E8%BF%99%E7%B1%BB%E4%BA%BA%E6%9C%80%E5%A5%BD%E6%BB%B4%E9%85%92%E4%B8%8D%E6%B2%BE) | `20-30` | 1 |
+| #14 | [游客冒雪爬老君山冰美式越喝冰越多](https://www.baidu.com/s?wd=%E6%B8%B8%E5%AE%A2%E5%86%92%E9%9B%AA%E7%88%AC%E8%80%81%E5%90%9B%E5%B1%B1%E5%86%B0%E7%BE%8E%E5%BC%8F%E8%B6%8A%E5%96%9D%E5%86%B0%E8%B6%8A%E5%A4%9A) | `20-30–22-38` | 2 |
+| #15 | [糕点面包告别重油重糖](https://www.baidu.com/s?wd=%E7%B3%95%E7%82%B9%E9%9D%A2%E5%8C%85%E5%91%8A%E5%88%AB%E9%87%8D%E6%B2%B9%E9%87%8D%E7%B3%96) | `22-38` | 1 |
+| #16 | [一首“睡觉诗”登上省级期刊引争议](https://www.baidu.com/s?wd=%E4%B8%80%E9%A6%96%E2%80%9C%E7%9D%A1%E8%A7%89%E8%AF%97%E2%80%9D%E7%99%BB%E4%B8%8A%E7%9C%81%E7%BA%A7%E6%9C%9F%E5%88%8A%E5%BC%95%E4%BA%89%E8%AE%AE) | `22-38` | 1 |
+| #17 | [坐飞机带充电宝要求再升级](https://www.baidu.com/s?wd=%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7) | `20-30` | 1 |
+| #17 | [医保不再为价高药多付费](https://www.baidu.com/s?wd=%E5%8C%BB%E4%BF%9D%E4%B8%8D%E5%86%8D%E4%B8%BA%E4%BB%B7%E9%AB%98%E8%8D%AF%E5%A4%9A%E4%BB%98%E8%B4%B9) | `22-38` | 1 |
+| #18 | [“木头姐”再卖英伟达](https://www.baidu.com/s?wd=%E2%80%9C%E6%9C%A8%E5%A4%B4%E5%A7%90%E2%80%9D%E5%86%8D%E5%8D%96%E8%8B%B1%E4%BC%9F%E8%BE%BE) | `20-30` | 1 |
+| #18 | [景区回应演员大雪中跳水](https://www.baidu.com/s?wd=%E6%99%AF%E5%8C%BA%E5%9B%9E%E5%BA%94%E6%BC%94%E5%91%98%E5%A4%A7%E9%9B%AA%E4%B8%AD%E8%B7%B3%E6%B0%B4) | `22-38` | 1 |
+| #19 | [泰山崂山风景区发布通知](https://www.baidu.com/s?wd=%E6%B3%B0%E5%B1%B1%E5%B4%82%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA%E5%8F%91%E5%B8%83%E9%80%9A%E7%9F%A5) | `20-30–22-38` | 2 |
+| #20 | [“日本右翼围攻中使馆账号 作死！”](https://www.baidu.com/s?wd=%E2%80%9C%E6%97%A5%E6%9C%AC%E5%8F%B3%E7%BF%BC%E5%9B%B4%E6%94%BB%E4%B8%AD%E4%BD%BF%E9%A6%86%E8%B4%A6%E5%8F%B7+%E4%BD%9C%E6%AD%BB%EF%BC%81%E2%80%9D) | `20-30` | 1 |
+| #20 | [国乒连续6年包揽总决赛女单冠亚军](https://www.baidu.com/s?wd=%E5%9B%BD%E4%B9%92%E8%BF%9E%E7%BB%AD6%E5%B9%B4%E5%8C%85%E6%8F%BD%E6%80%BB%E5%86%B3%E8%B5%9B%E5%A5%B3%E5%8D%95%E5%86%A0%E4%BA%9A%E5%86%9B) | `22-38` | 1 |
+| #21 | [哈尔滨网红大雪人基本建成](https://www.baidu.com/s?wd=%E5%93%88%E5%B0%94%E6%BB%A8%E7%BD%91%E7%BA%A2%E5%A4%A7%E9%9B%AA%E4%BA%BA%E5%9F%BA%E6%9C%AC%E5%BB%BA%E6%88%90) | `20-30–22-38` | 2 |
+| #22 | [河南一公司检测报告造假 3人被刑拘](https://www.baidu.com/s?wd=%E6%B2%B3%E5%8D%97%E4%B8%80%E5%85%AC%E5%8F%B8%E6%A3%80%E6%B5%8B%E6%8A%A5%E5%91%8A%E9%80%A0%E5%81%87+3%E4%BA%BA%E8%A2%AB%E5%88%91%E6%8B%98) | `20-30–22-38` | 2 |
+| #22 | [甲亢哥被小朋友电话手表惊艳](https://www.baidu.com/s?wd=%E7%94%B2%E4%BA%A2%E5%93%A5%E8%A2%AB%E5%B0%8F%E6%9C%8B%E5%8F%8B%E7%94%B5%E8%AF%9D%E6%89%8B%E8%A1%A8%E6%83%8A%E8%89%B3) | `20-30` | 1 |
+| #23 | [中国奥委会原秘书长魏纪中逝世](https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E5%A5%A5%E5%A7%94%E4%BC%9A%E5%8E%9F%E7%A7%98%E4%B9%A6%E9%95%BF%E9%AD%8F%E7%BA%AA%E4%B8%AD%E9%80%9D%E4%B8%96) | `20-30–22-38` | 2 |
+| #23 | [中国科学院官网撤下两名院士简历](https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E5%AE%98%E7%BD%91%E6%92%A4%E4%B8%8B%E4%B8%A4%E5%90%8D%E9%99%A2%E5%A3%AB%E7%AE%80%E5%8E%86) | `20-30` | 1 |
+| #24 | [唐山一江豚搁浅多人抬回大海](https://www.baidu.com/s?wd=%E5%94%90%E5%B1%B1%E4%B8%80%E6%B1%9F%E8%B1%9A%E6%90%81%E6%B5%85%E5%A4%9A%E4%BA%BA%E6%8A%AC%E5%9B%9E%E5%A4%A7%E6%B5%B7) | `20-30` | 1 |
+| #24 | [最强厄尔尼诺的短期麻烦与不可逆影响](https://www.baidu.com/s?wd=%E6%9C%80%E5%BC%BA%E5%8E%84%E5%B0%94%E5%B0%BC%E8%AF%BA%E7%9A%84%E7%9F%AD%E6%9C%9F%E9%BA%BB%E7%83%A6%E4%B8%8E%E4%B8%8D%E5%8F%AF%E9%80%86%E5%BD%B1%E5%93%8D) | `22-38` | 1 |
+| #25 | [官方：本轮雨雪冰冻致灾风险不容小觑](https://www.baidu.com/s?wd=%E5%AE%98%E6%96%B9%EF%BC%9A%E6%9C%AC%E8%BD%AE%E9%9B%A8%E9%9B%AA%E5%86%B0%E5%86%BB%E8%87%B4%E7%81%BE%E9%A3%8E%E9%99%A9%E4%B8%8D%E5%AE%B9%E5%B0%8F%E8%A7%91) | `22-38` | 1 |
+| #26 | [三峡之巅雪后直拍太美了](https://www.baidu.com/s?wd=%E4%B8%89%E5%B3%A1%E4%B9%8B%E5%B7%85%E9%9B%AA%E5%90%8E%E7%9B%B4%E6%8B%8D%E5%A4%AA%E7%BE%8E%E4%BA%86) | `20-30–22-38` | 2 |
+| #26 | [普京：萨尔马特导弹已投入战斗值班](https://www.baidu.com/s?wd=%E6%99%AE%E4%BA%AC%EF%BC%9A%E8%90%A8%E5%B0%94%E9%A9%AC%E7%89%B9%E5%AF%BC%E5%BC%B9%E5%B7%B2%E6%8A%95%E5%85%A5%E6%88%98%E6%96%97%E5%80%BC%E7%8F%AD) | `20-30` | 1 |
+| #27 | [女大学生在遇难同胞纪念馆外痛哭](https://www.baidu.com/s?wd=%E5%A5%B3%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%9C%A8%E9%81%87%E9%9A%BE%E5%90%8C%E8%83%9E%E7%BA%AA%E5%BF%B5%E9%A6%86%E5%A4%96%E7%97%9B%E5%93%AD) | `20-30–22-38` | 2 |
+| #28 | [电动飞机的时代或将来临](https://www.baidu.com/s?wd=%E7%94%B5%E5%8A%A8%E9%A3%9E%E6%9C%BA%E7%9A%84%E6%97%B6%E4%BB%A3%E6%88%96%E5%B0%86%E6%9D%A5%E4%B8%B4) | `20-30` | 1 |
+| #28 | [日本相机在中国卖不动了](https://www.baidu.com/s?wd=%E6%97%A5%E6%9C%AC%E7%9B%B8%E6%9C%BA%E5%9C%A8%E4%B8%AD%E5%9B%BD%E5%8D%96%E4%B8%8D%E5%8A%A8%E4%BA%86) | `22-38` | 1 |
+| #29 | [回收废鹅毛自制羽绒服 警惕鹦鹉热](https://www.baidu.com/s?wd=%E5%9B%9E%E6%94%B6%E5%BA%9F%E9%B9%85%E6%AF%9B%E8%87%AA%E5%88%B6%E7%BE%BD%E7%BB%92%E6%9C%8D+%E8%AD%A6%E6%83%95%E9%B9%A6%E9%B9%89%E7%83%AD) | `20-30` | 1 |
+| #29 | [唐山一江豚搁浅 多人合力抬回大海](https://www.baidu.com/s?wd=%E5%94%90%E5%B1%B1%E4%B8%80%E6%B1%9F%E8%B1%9A%E6%90%81%E6%B5%85+%E5%A4%9A%E4%BA%BA%E5%90%88%E5%8A%9B%E6%8A%AC%E5%9B%9E%E5%A4%A7%E6%B5%B7) | `22-38` | 1 |
+| #30 | [见义勇为后离世 家属能否要求补偿](https://www.baidu.com/s?wd=%E8%A7%81%E4%B9%89%E5%8B%87%E4%B8%BA%E5%90%8E%E7%A6%BB%E4%B8%96+%E5%AE%B6%E5%B1%9E%E8%83%BD%E5%90%A6%E8%A6%81%E6%B1%82%E8%A1%A5%E5%81%BF) | `20-30` | 1 |
+| #30 | [合肥将有大雪到暴雪 非必要不出行](https://www.baidu.com/s?wd=%E5%90%88%E8%82%A5%E5%B0%86%E6%9C%89%E5%A4%A7%E9%9B%AA%E5%88%B0%E6%9A%B4%E9%9B%AA+%E9%9D%9E%E5%BF%85%E8%A6%81%E4%B8%8D%E5%87%BA%E8%A1%8C) | `22-38` | 1 |
+
+### 今日头条（`toutiao` · 47 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [湖北安徽等地将有暴雪大暴雪](https://www.toutiao.com/trending/7717633844731756563/) | `20-30–22-38` | 2 |
+| #2 | [孙颖莎夺WTT总决赛女单冠军](https://www.toutiao.com/trending/7718780084202507802/) | `22-38` | 1 |
+| #3 | [锚定合作初心笃行多边主义](https://www.toutiao.com/trending/7718541655170662436/) | `20-30` | 1 |
+| #3 | [从APEC到G20，中国方案汇聚发展合力](https://www.toutiao.com/trending/7717572153314643499/) | `22-38` | 1 |
+| #4 | [国家公祭日的南京下雨了](https://www.toutiao.com/trending/7718554966349103643/) | `20-30–22-38` | 2 |
+| #5 | [坐飞机带充电宝要求再升级](https://www.toutiao.com/trending/7717961969135796260/) | `20-30–22-38` | 2 |
+| #6 | [豪车集体大降价](https://www.toutiao.com/trending/7718251236203266598/) | `20-30–22-38` | 2 |
+| #7 | [特朗普：将在海湖庄园举行G20晚宴](https://www.toutiao.com/trending/7718718671086079515/) | `20-30–22-38` | 2 |
+| #7 | [泽连斯基为何极力希望特朗普访乌](https://www.toutiao.com/trending/7718728688547663396/) | `20-30` | 1 |
+| #8 | [日本右翼如何让年轻人忘记南京大屠杀](https://www.toutiao.com/trending/7718591877805294107/) | `22-38` | 1 |
+| #9 | [把握主动锐意进取做好明年经济工作](https://www.toutiao.com/trending/7718687391547985435/) | `20-30` | 1 |
+| #9 | [多项举措推动经济持续向新向优向好](https://www.toutiao.com/trending/7717130733273501247/) | `22-38` | 1 |
+| #10 | [90后女子靠AI宠物视频月入超10万](https://www.toutiao.com/trending/7718646409906520627/) | `22-38` | 1 |
+| #11 | [全麻一次记忆力退三年？真相来了](https://www.toutiao.com/trending/7717983895504912403/) | `20-30–22-38` | 2 |
+| #12 | [医生：冬天不戴帽像暖壶不盖盖](https://www.toutiao.com/trending/7718688583867236914/) | `20-30–22-38` | 2 |
+| #13 | [陈雨菲领奖时奖金支票不慎滑落](https://www.toutiao.com/trending/7718700858099401267/) | `20-30–22-38` | 2 |
+| #14 | [奥迪A6L价格低至26万](https://www.toutiao.com/trending/7718630042380861961/) | `20-30–22-38` | 2 |
+| #15 | [霍启刚致辞郭晶晶帮拿酒杯](https://www.toutiao.com/trending/7717572153314528811/) | `20-30–22-38` | 2 |
+| #15 | [中纪委回应一周打6虎](https://www.toutiao.com/trending/7718394511973502502/) | `20-30` | 1 |
+| #16 | [下周A股怎么走](https://www.toutiao.com/trending/7718036583740162111/) | `20-30` | 1 |
+| #16 | [中国航展展期内签订合作协议2980亿元](https://www.toutiao.com/trending/7718762471217397801/) | `22-38` | 1 |
+| #17 | [河南一公司检测报告造假3人被刑拘](https://www.toutiao.com/trending/7718001951129453106/) | `20-30` | 1 |
+| #17 | [专家提醒这类人最好滴酒不沾](https://www.toutiao.com/trending/7718656903568196105/) | `20-30–22-38` | 2 |
+| #18 | [俄就塞尔维亚军工厂事故表示哀悼](https://www.toutiao.com/trending/7718576524023759411/) | `20-30` | 1 |
+| #18 | [烤红薯为何被称为升糖炸弹](https://www.toutiao.com/trending/7718298390396633115/) | `22-38` | 1 |
+| #19 | [景区回应演员大雪中跳水](https://www.toutiao.com/trending/7718746769400005158/) | `20-30–22-38` | 2 |
+| #20 | [武汉多个景区发布临时闭园通知](https://www.toutiao.com/trending/7718679467300684315/) | `20-30` | 1 |
+| #20 | [A股跨年行情会启动吗](https://www.toutiao.com/trending/7718781181046558262/) | `22-38` | 1 |
+| #21 | [黄金何时迎来反转](https://www.toutiao.com/trending/7718749987324038697/) | `20-30–22-38` | 2 |
+| #21 | [航拍塞尔维亚爆炸现场](https://www.toutiao.com/trending/7718270749114662975/) | `20-30` | 1 |
+| #22 | [日本否认南京大屠杀就是新的犯罪](https://www.toutiao.com/trending/7718683541110030875/) | `20-30` | 1 |
+| #22 | [武汉不少车主提前为爱车防冻](https://www.toutiao.com/trending/7718593613621445130/) | `22-38` | 1 |
+| #23 | [业内：用GPT-6.3搓王者荣耀或有夸大](https://www.toutiao.com/trending/7718610739552584218/) | `20-30` | 1 |
+| #23 | [游客冒雪爬老君山冰美式越喝冰越多](https://www.toutiao.com/trending/7718614142877663754/) | `22-38` | 1 |
+| #24 | [安徽阜阳发暴雪黄警 多校明天停课](https://www.toutiao.com/trending/7718718238028205631/) | `20-30` | 1 |
+| #24 | [男子多次挖出文物不上报被刑拘](https://www.toutiao.com/trending/7718214355163120138/) | `22-38` | 1 |
+| #25 | [华升股份终止重大资产重组](https://www.toutiao.com/trending/7718690082283143707/) | `20-30` | 1 |
+| #25 | [大V：福建舰新画面信息量太大](https://www.toutiao.com/trending/7718777906893164051/) | `22-38` | 1 |
+| #26 | [三星会长李在镕长女入职谷歌](https://www.toutiao.com/trending/7718467503257682441/) | `20-30` | 1 |
+| #26 | [中国奥委会原秘书长魏纪中逝世](https://www.toutiao.com/trending/7718767629506527754/) | `22-38` | 1 |
+| #27 | [评论员：珠海航展非常惊艳](https://www.toutiao.com/trending/7718704160241107466/) | `22-38` | 1 |
+| #28 | [多付千元顾客和理发师决定把钱捐了](https://www.toutiao.com/trending/7718664061722984970/) | `20-30` | 1 |
+| #28 | [女子被家暴13年离婚纠纷案将开庭](https://www.toutiao.com/trending/7718373767105396772/) | `22-38` | 1 |
+| #29 | [俄乌暗战愈演愈烈](https://www.toutiao.com/trending/7718732550855724570/) | `20-30` | 1 |
+| #29 | [世界羽联年终总决赛国羽杭州揽三金](https://www.toutiao.com/trending/7718765150371349002/) | `22-38` | 1 |
+| #30 | [强降雪致山西部分高速临时管制](https://www.toutiao.com/trending/7718710887943701002/) | `20-30` | 1 |
+| #30 | [网友用GPT-6.3自制流浪地球3预告片](https://www.toutiao.com/trending/7718752604355936777/) | `22-38` | 1 |
+
+### bilibili 热搜（`bilibili-hot-search` · 44 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [南京大屠杀死难者国家公祭日](https://search.bilibili.com/all?keyword=%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%B1%A0%E6%9D%80%E6%AD%BB%E9%9A%BE%E8%80%85%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5) | `20-30–22-38` | 2 |
+| #2 | [孙颖莎夺WTT女单冠军](https://search.bilibili.com/all?keyword=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%A4%BAWTT%E5%A5%B3%E5%8D%95%E5%86%A0%E5%86%9B) | `22-38` | 1 |
+| #3 | [火柴人VS索尼克](https://search.bilibili.com/all?keyword=%E7%81%AB%E6%9F%B4%E4%BA%BAVS%E7%B4%A2%E5%B0%BC%E5%85%8B) | `22-38` | 1 |
+| #4 | [NAVI vs FURIA 新加坡Major](https://search.bilibili.com/all?keyword=NAVI+FURIA) | `20-30–22-38` | 2 |
+| #5 | [随机抽盒3D热梗文物](https://search.bilibili.com/all?keyword=%E9%9A%8F%E6%9C%BA%E6%8A%BD%E7%9B%923D%E7%83%AD%E6%A2%97%E6%96%87%E7%89%A9) | `20-30–22-38` | 2 |
+| #6 | [货车水果摊真是暴利生意吗](https://search.bilibili.com/all?keyword=%E8%B4%A7%E8%BD%A6%E6%B0%B4%E6%9E%9C%E6%91%8A%E7%9C%9F%E6%98%AF%E6%9A%B4%E5%88%A9%E7%94%9F%E6%84%8F%E5%90%97) | `20-30` | 1 |
+| #6 | [詹姆斯被晃倒](https://search.bilibili.com/all?keyword=%E8%A9%B9%E5%A7%86%E6%96%AF%E8%A2%AB%E6%99%83%E5%80%92) | `22-38` | 1 |
+| #7 | [许飞厉娜问答为何难以推进](https://search.bilibili.com/all?keyword=%E8%AE%B8%E9%A3%9E%E5%8E%89%E5%A8%9C%E9%97%AE%E7%AD%94%E4%B8%BA%E4%BD%95%E9%9A%BE%E4%BB%A5%E6%8E%A8%E8%BF%9B) | `20-30` | 1 |
+| #7 | [双子座流星雨迎极大之夜](https://search.bilibili.com/all?keyword=%E5%8F%8C%E5%AD%90%E5%BA%A7%E6%B5%81%E6%98%9F%E9%9B%A8%E8%BF%8E%E6%9E%81%E5%A4%A7%E4%B9%8B%E5%A4%9C) | `22-38` | 1 |
+| #8 | [G2战胜THE ONE 新加坡major](https://search.bilibili.com/all?keyword=G2+THE+ONE) | `20-30–22-38` | 2 |
+| #8 | [挑战在GTA6里合法赚钱](https://search.bilibili.com/all?keyword=%E6%8C%91%E6%88%98%E5%9C%A8GTA6%E9%87%8C%E5%90%88%E6%B3%95%E8%B5%9A%E9%92%B1) | `20-30` | 1 |
+| #9 | [住进监狱酒店是什么体验](https://search.bilibili.com/all?keyword=%E4%BD%8F%E8%BF%9B%E7%9B%91%E7%8B%B1%E9%85%92%E5%BA%97%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C) | `20-30` | 1 |
+| #9 | [AI能够建立数学理论吗](https://search.bilibili.com/all?keyword=AI%E8%83%BD%E5%A4%9F%E5%BB%BA%E7%AB%8B%E6%95%B0%E5%AD%A6%E7%90%86%E8%AE%BA%E5%90%97) | `22-38` | 1 |
+| #10 | [从AI高手的Skills看核心思想](https://search.bilibili.com/all?keyword=%E4%BB%8EAI%E9%AB%98%E6%89%8B%E7%9A%84Skills%E7%9C%8B%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3) | `20-30` | 1 |
+| #10 | [AI为何突然变成数学高手](https://search.bilibili.com/all?keyword=AI%E4%B8%BA%E4%BD%95%E7%AA%81%E7%84%B6%E5%8F%98%E6%88%90%E6%95%B0%E5%AD%A6%E9%AB%98%E6%89%8B) | `22-38` | 1 |
+| #11 | [AI证明黎曼猜想的一题多解](https://search.bilibili.com/all?keyword=AI%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%E7%9A%84%E4%B8%80%E9%A2%98%E5%A4%9A%E8%A7%A3) | `20-30` | 1 |
+| #11 | [战双帕弥什卡俄斯角色PV](https://search.bilibili.com/all?keyword=%E6%88%98%E5%8F%8C%E5%B8%95%E5%BC%A5%E4%BB%80%E5%8D%A1%E4%BF%84%E6%96%AF%E8%A7%92%E8%89%B2PV) | `22-38` | 1 |
+| #12 | [考研政治大题抄材料拿分技巧](https://search.bilibili.com/all?keyword=%E8%80%83%E7%A0%94%E6%94%BF%E6%B2%BB%E5%A4%A7%E9%A2%98%E6%8A%84%E6%9D%90%E6%96%99%E6%8B%BF%E5%88%86%E6%8A%80%E5%B7%A7) | `20-30` | 1 |
+| #12 | [深入亚马逊爆拉140斤史前巨兽](https://search.bilibili.com/all?keyword=%E6%B7%B1%E5%85%A5%E4%BA%9A%E9%A9%AC%E9%80%8A%E7%88%86%E6%8B%89140%E6%96%A4%E5%8F%B2%E5%89%8D%E5%B7%A8%E5%85%BD) | `20-30–22-38` | 2 |
+| #13 | [韩立vs云露谁的胜率更高](https://search.bilibili.com/all?keyword=%E9%9F%A9%E7%AB%8Bvs%E4%BA%91%E9%9C%B2%E8%B0%81%E7%9A%84%E8%83%9C%E7%8E%87%E6%9B%B4%E9%AB%98) | `20-30–22-38` | 2 |
+| #14 | [UP主调查工厂废水排进溶洞](https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E8%B0%83%E6%9F%A5%E5%B7%A5%E5%8E%82%E5%BA%9F%E6%B0%B4%E6%8E%92%E8%BF%9B%E6%BA%B6%E6%B4%9E) | `20-30` | 1 |
+| #14 | [厉娜许飞餐桌对谈深度复盘](https://search.bilibili.com/all?keyword=%E5%8E%89%E5%A8%9C%E8%AE%B8%E9%A3%9E%E9%A4%90%E6%A1%8C%E5%AF%B9%E8%B0%88%E6%B7%B1%E5%BA%A6%E5%A4%8D%E7%9B%98) | `20-30–22-38` | 2 |
+| #15 | [世界第一棉仓为什么是新疆](https://search.bilibili.com/all?keyword=%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%E6%A3%89%E4%BB%93%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E6%96%B0%E7%96%86) | `20-30–22-38` | 2 |
+| #16 | [甲亢哥体验贵州高空栈道](https://search.bilibili.com/all?keyword=%E7%94%B2%E4%BA%A2%E5%93%A5%E4%BD%93%E9%AA%8C%E8%B4%B5%E5%B7%9E%E9%AB%98%E7%A9%BA%E6%A0%88%E9%81%93) | `20-30–22-38` | 2 |
+| #17 | [勇士队3连胜 库里砍24分](https://search.bilibili.com/all?keyword=%E5%8B%87%E5%A3%AB%E9%98%9F3%E8%BF%9E%E8%83%9C+%E5%BA%93%E9%87%8C%E7%A0%8D24%E5%88%86) | `20-30` | 1 |
+| #17 | [陈奕迅录音秀首场记录](https://search.bilibili.com/all?keyword=%E9%99%88%E5%A5%95%E8%BF%85%E5%BD%95%E9%9F%B3%E7%A7%80%E9%A6%96%E5%9C%BA%E8%AE%B0%E5%BD%95) | `22-38` | 1 |
+| #18 | [爆笑吐槽2026年度十大烂剧](https://search.bilibili.com/all?keyword=%E7%88%86%E7%AC%91%E5%90%90%E6%A7%BD2026%E5%B9%B4%E5%BA%A6%E5%8D%81%E5%A4%A7%E7%83%82%E5%89%A7) | `20-30–22-38` | 2 |
+| #19 | [拆解甲亢哥中国行的商业布局](https://search.bilibili.com/all?keyword=%E6%8B%86%E8%A7%A3%E7%94%B2%E4%BA%A2%E5%93%A5%E4%B8%AD%E5%9B%BD%E8%A1%8C%E7%9A%84%E5%95%86%E4%B8%9A%E5%B8%83%E5%B1%80) | `20-30–22-38` | 2 |
+| #19 | [美国华人警察的真实处境](https://search.bilibili.com/all?keyword=%E7%BE%8E%E5%9B%BD%E5%8D%8E%E4%BA%BA%E8%AD%A6%E5%AF%9F%E7%9A%84%E7%9C%9F%E5%AE%9E%E5%A4%84%E5%A2%83) | `20-30` | 1 |
+| #20 | [伊朗收紧海峡禁令](https://search.bilibili.com/all?keyword=%E4%BC%8A%E6%9C%97%E6%94%B6%E7%B4%A7%E6%B5%B7%E5%B3%A1%E7%A6%81%E4%BB%A4) | `22-38` | 1 |
+| #21 | [GPT6.3 Astra游戏开发实测](https://search.bilibili.com/all?keyword=GPT6.3+Astra%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%AE%9E%E6%B5%8B) | `20-30` | 1 |
+| #21 | [王楚钦3比4雨果输在哪里](https://search.bilibili.com/all?keyword=%E7%8E%8B%E6%A5%9A%E9%92%A63%E6%AF%944%E9%9B%A8%E6%9E%9C%E8%BE%93%E5%9C%A8%E5%93%AA%E9%87%8C) | `20-30–22-38` | 2 |
+| #22 | [我国南方将迎来多轮降雨和降雪](https://search.bilibili.com/all?keyword=%E6%88%91%E5%9B%BD%E5%8D%97%E6%96%B9%E5%B0%86%E8%BF%8E%E6%9D%A5%E5%A4%9A%E8%BD%AE%E9%99%8D%E9%9B%A8%E5%92%8C%E9%99%8D%E9%9B%AA) | `20-30–22-38` | 2 |
+| #23 | [莫桑比克有资源为何还富不了](https://search.bilibili.com/all?keyword=%E8%8E%AB%E6%A1%91%E6%AF%94%E5%85%8B%E6%9C%89%E8%B5%84%E6%BA%90%E4%B8%BA%E4%BD%95%E8%BF%98%E5%AF%8C%E4%B8%8D%E4%BA%86) | `20-30` | 1 |
+| #23 | [AI时代的学术成果该归谁](https://search.bilibili.com/all?keyword=AI%E6%97%B6%E4%BB%A3%E7%9A%84%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E8%AF%A5%E5%BD%92%E8%B0%81) | `22-38` | 1 |
+| #24 | [ShowMaker称明年或是最后一年](https://search.bilibili.com/all?keyword=ShowMaker%E7%A7%B0%E6%98%8E%E5%B9%B4%E6%88%96%E6%98%AF%E6%9C%80%E5%90%8E%E4%B8%80%E5%B9%B4) | `22-38` | 1 |
+| #25 | [珠海航展30年见证多个中国首次](https://search.bilibili.com/all?keyword=%E7%8F%A0%E6%B5%B7%E8%88%AA%E5%B1%9530%E5%B9%B4%E8%A7%81%E8%AF%81%E5%A4%9A%E4%B8%AA%E4%B8%AD%E5%9B%BD%E9%A6%96%E6%AC%A1) | `22-38` | 1 |
+| #26 | [iPad mini 8比上一代进步了吗](https://search.bilibili.com/all?keyword=iPad+mini+8%E6%AF%94%E4%B8%8A%E4%B8%80%E4%BB%A3%E8%BF%9B%E6%AD%A5%E4%BA%86%E5%90%97) | `22-38` | 1 |
+| #27 | [100年来中国铁路有多大进步](https://search.bilibili.com/all?keyword=100%E5%B9%B4%E6%9D%A5%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E6%9C%89%E5%A4%9A%E5%A4%A7%E8%BF%9B%E6%AD%A5) | `20-30` | 1 |
+| #27 | [韩立炼制降灵符](https://search.bilibili.com/all?keyword=%E9%9F%A9%E7%AB%8B) | `22-38` | 1 |
+| #28 | [星布谷地最高效鱼塘教程](https://search.bilibili.com/all?keyword=%E6%98%9F%E5%B8%83%E8%B0%B7%E5%9C%B0%E6%9C%80%E9%AB%98%E6%95%88%E9%B1%BC%E5%A1%98%E6%95%99%E7%A8%8B) | `20-30–22-38` | 2 |
+| #28 | [三套模板搞定考研政治当代分析题](https://search.bilibili.com/all?keyword=%E4%B8%89%E5%A5%97%E6%A8%A1%E6%9D%BF%E6%90%9E%E5%AE%9A%E8%80%83%E7%A0%94%E6%94%BF%E6%B2%BB%E5%BD%93%E4%BB%A3%E5%88%86%E6%9E%90%E9%A2%98) | `20-30` | 1 |
+| #29 | [假如游乐王子说广西方言](https://search.bilibili.com/all?keyword=%E5%81%87%E5%A6%82%E6%B8%B8%E4%B9%90%E7%8E%8B%E5%AD%90%E8%AF%B4%E5%B9%BF%E8%A5%BF%E6%96%B9%E8%A8%80) | `20-30–22-38` | 2 |
+| #30 | [塞尔维亚UP主解读塞军工厂事故](https://search.bilibili.com/all?keyword=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9AUP%E4%B8%BB%E8%A7%A3%E8%AF%BB%E5%A1%9E%E5%86%9B%E5%B7%A5%E5%8E%82%E4%BA%8B%E6%95%85) | `20-30–22-38` | 2 |
+
+### 微博（`weibo` · 49 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [孙颖莎夺冠](https://s.weibo.com/weibo?q=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%A4%BA%E5%86%A0) | `22-38` | 1 |
+| #2 | [英国首相囤大量水和狗粮备战风险](https://s.weibo.com/weibo?q=%23%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E5%9B%A4%E5%A4%A7%E9%87%8F%E6%B0%B4%E5%92%8C%E7%8B%97%E7%B2%AE%E5%A4%87%E6%88%98%E9%A3%8E%E9%99%A9%23) | `22-38` | 1 |
+| #3 | [G20峰会是个什么会](https://s.weibo.com/weibo?q=G20%E5%B3%B0%E4%BC%9A%E6%98%AF%E4%B8%AA%E4%BB%80%E4%B9%88%E4%BC%9A) | `20-30` | 1 |
+| #3 | [中央经济工作会议五个深意](https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%A4%AE%E7%BB%8F%E6%B5%8E%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E4%BA%94%E4%B8%AA%E6%B7%B1%E6%84%8F%23) | `22-38` | 1 |
+| #4 | [王皓失望摇头](https://s.weibo.com/weibo?q=%23%E7%8E%8B%E7%9A%93%E5%A4%B1%E6%9C%9B%E6%91%87%E5%A4%B4%23) | `20-30` | 1 |
+| #4 | [山东地震](https://s.weibo.com/weibo?q=%23%E5%B1%B1%E4%B8%9C%E5%9C%B0%E9%9C%87%23) | `22-38` | 1 |
+| #5 | [医保不再为价高药多付费](https://s.weibo.com/weibo?q=%23%E5%8C%BB%E4%BF%9D%E4%B8%8D%E5%86%8D%E4%B8%BA%E4%BB%B7%E9%AB%98%E8%8D%AF%E5%A4%9A%E4%BB%98%E8%B4%B9%23) | `20-30–22-38` | 2 |
+| #6 | [医保局通报集采药支付新规](https://s.weibo.com/weibo?q=%23%E5%8C%BB%E4%BF%9D%E5%B1%80%E9%80%9A%E6%8A%A5%E9%9B%86%E9%87%87%E8%8D%AF%E6%94%AF%E4%BB%98%E6%96%B0%E8%A7%84%23) | `20-30–22-38` | 2 |
+| #7 | [仅3C认证的充电宝或不能登机](https://s.weibo.com/weibo?q=%23%E4%BB%853C%E8%AE%A4%E8%AF%81%E7%9A%84%E5%85%85%E7%94%B5%E5%AE%9D%E6%88%96%E4%B8%8D%E8%83%BD%E7%99%BB%E6%9C%BA%23) | `20-30–22-38` | 2 |
+| #7 | [友且仅友](https://s.weibo.com/weibo?q=%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B) | `20-30` | 1 |
+| #8 | [星光大赏各剧组出席演员](https://s.weibo.com/weibo?q=%23%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E5%90%84%E5%89%A7%E7%BB%84%E5%87%BA%E5%B8%AD%E6%BC%94%E5%91%98%23) | `20-30–22-38` | 2 |
+| #9 | [伊朗股市重返1000万点关口](https://s.weibo.com/weibo?q=%23%E4%BC%8A%E6%9C%97%E8%82%A1%E5%B8%82%E9%87%8D%E8%BF%941000%E4%B8%87%E7%82%B9%E5%85%B3%E5%8F%A3%23) | `20-30` | 1 |
+| #9 | [中国航空航天持续突破](https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%9B%BD%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E6%8C%81%E7%BB%AD%E7%AA%81%E7%A0%B4%23) | `22-38` | 1 |
+| #10 | [小酒窝朝玉阶饰演小陆昭熹](https://s.weibo.com/weibo?q=%23%E5%B0%8F%E9%85%92%E7%AA%9D%E6%9C%9D%E7%8E%89%E9%98%B6%E9%A5%B0%E6%BC%94%E5%B0%8F%E9%99%86%E6%98%AD%E7%86%B9%23) | `22-38` | 1 |
+| #11 | [曝娜然婚纱价格一万多](https://s.weibo.com/weibo?q=%23%E6%9B%9D%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%BA%B1%E4%BB%B7%E6%A0%BC%E4%B8%80%E4%B8%87%E5%A4%9A%23) | `20-30–22-38` | 2 |
+| #12 | [特朗普透露G20晚宴将令人惊叹](https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E9%80%8F%E9%9C%B2G20%E6%99%9A%E5%AE%B4%E5%B0%86%E4%BB%A4%E4%BA%BA%E6%83%8A%E5%8F%B9%23) | `22-38` | 1 |
+| #13 | [后会友期](https://s.weibo.com/weibo?q=%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F) | `20-30` | 1 |
+| #13 | [人民日报评师生互扇耳光辞退教师](https://s.weibo.com/weibo?q=%23%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E8%80%B3%E5%85%89%E8%BE%9E%E9%80%80%E6%95%99%E5%B8%88%23) | `22-38` | 1 |
+| #14 | [金晨综艺效果口碑](https://s.weibo.com/weibo?q=%23%E9%87%91%E6%99%A8%E7%BB%BC%E8%89%BA%E6%95%88%E6%9E%9C%E5%8F%A3%E7%A2%91%23) | `20-30–22-38` | 2 |
+| #14 | [国乒男单WTT总决赛连续折戟](https://s.weibo.com/weibo?q=%E5%9B%BD%E4%B9%92%E7%94%B7%E5%8D%95WTT%E6%80%BB%E5%86%B3%E8%B5%9B%E8%BF%9E%E7%BB%AD%E6%8A%98%E6%88%9F) | `20-30` | 1 |
+| #15 | [内娱流量是不是老龄化了](https://s.weibo.com/weibo?q=%23%E5%86%85%E5%A8%B1%E6%B5%81%E9%87%8F%E6%98%AF%E4%B8%8D%E6%98%AF%E8%80%81%E9%BE%84%E5%8C%96%E4%BA%86%23) | `20-30` | 1 |
+| #15 | [韩男团发半分钟接吻视频预热新歌](https://s.weibo.com/weibo?q=%23%E9%9F%A9%E7%94%B7%E5%9B%A2%E5%8F%91%E5%8D%8A%E5%88%86%E9%92%9F%E6%8E%A5%E5%90%BB%E8%A7%86%E9%A2%91%E9%A2%84%E7%83%AD%E6%96%B0%E6%AD%8C%23) | `22-38` | 1 |
+| #16 | [孟子义 我不吃生的东西了](https://s.weibo.com/weibo?q=%E5%AD%9F%E5%AD%90%E4%B9%89+%E6%88%91%E4%B8%8D%E5%90%83%E7%94%9F%E7%9A%84%E4%B8%9C%E8%A5%BF%E4%BA%86) | `20-30` | 1 |
+| #16 | [孙颖莎vs王艺迪决赛](https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8Evs%E7%8E%8B%E8%89%BA%E8%BF%AA%E5%86%B3%E8%B5%9B%23) | `22-38` | 1 |
+| #17 | [王楚然说我都想为金晨辩解了](https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E8%AF%B4%E6%88%91%E9%83%BD%E6%83%B3%E4%B8%BA%E9%87%91%E6%99%A8%E8%BE%A9%E8%A7%A3%E4%BA%86%23) | `20-30` | 1 |
+| #17 | [孙颖莎庆祝动作](https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%BA%86%E7%A5%9D%E5%8A%A8%E4%BD%9C%23) | `22-38` | 1 |
+| #18 | [纯稚](https://s.weibo.com/weibo?q=%E7%BA%AF%E7%A8%9A) | `20-30` | 1 |
+| #18 | [张伦硕说王嘉尔病得比较严重](https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BC%A6%E7%A1%95%E8%AF%B4%E7%8E%8B%E5%98%89%E5%B0%94%E7%97%85%E5%BE%97%E6%AF%94%E8%BE%83%E4%B8%A5%E9%87%8D%23) | `22-38` | 1 |
+| #19 | [网友港迪偶遇娜然妈妈和妹妹](https://s.weibo.com/weibo?q=%23%E7%BD%91%E5%8F%8B%E6%B8%AF%E8%BF%AA%E5%81%B6%E9%81%87%E5%A8%9C%E7%84%B6%E5%A6%88%E5%A6%88%E5%92%8C%E5%A6%B9%E5%A6%B9%23) | `20-30` | 1 |
+| #19 | [冯骥评GPT6.3 5分钟搓王者](https://s.weibo.com/weibo?q=%E5%86%AF%E9%AA%A5%E8%AF%84GPT6.3+5%E5%88%86%E9%92%9F%E6%90%93%E7%8E%8B%E8%80%85) | `20-30–22-38` | 2 |
+| #20 | [南京举行烛光祭悼念30万死难同胞](https://s.weibo.com/weibo?q=%23%E5%8D%97%E4%BA%AC%E4%B8%BE%E8%A1%8C%E7%83%9B%E5%85%89%E7%A5%AD%E6%82%BC%E5%BF%B530%E4%B8%87%E6%AD%BB%E9%9A%BE%E5%90%8C%E8%83%9E%23) | `22-38` | 1 |
+| #21 | [长肉瘤病猪肉被拿到集市售卖](https://s.weibo.com/weibo?q=%23%E9%95%BF%E8%82%89%E7%98%A4%E7%97%85%E7%8C%AA%E8%82%89%E8%A2%AB%E6%8B%BF%E5%88%B0%E9%9B%86%E5%B8%82%E5%94%AE%E5%8D%96%23) | `20-30` | 1 |
+| #21 | [网传乘风2027确认嘉宾](https://s.weibo.com/weibo?q=%23%E7%BD%91%E4%BC%A0%E4%B9%98%E9%A3%8E2027%E7%A1%AE%E8%AE%A4%E5%98%89%E5%AE%BE%23) | `22-38` | 1 |
+| #22 | [为什么婚后经济会更紧张](https://s.weibo.com/weibo?q=%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A9%9A%E5%90%8E%E7%BB%8F%E6%B5%8E%E4%BC%9A%E6%9B%B4%E7%B4%A7%E5%BC%A0) | `20-30–22-38` | 2 |
+| #23 | [煮荷包蛋千万不要水开直接放锅里](https://s.weibo.com/weibo?q=%23%E7%85%AE%E8%8D%B7%E5%8C%85%E8%9B%8B%E5%8D%83%E4%B8%87%E4%B8%8D%E8%A6%81%E6%B0%B4%E5%BC%80%E7%9B%B4%E6%8E%A5%E6%94%BE%E9%94%85%E9%87%8C%23) | `22-38` | 1 |
+| #24 | [现在就出发5原班人马2027回归](https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%915%E5%8E%9F%E7%8F%AD%E4%BA%BA%E9%A9%AC2027%E5%9B%9E%E5%BD%92%23) | `20-30–22-38` | 2 |
+| #24 | [发明这个烤肉吃法的人是天才](https://s.weibo.com/weibo?q=%E5%8F%91%E6%98%8E%E8%BF%99%E4%B8%AA%E7%83%A4%E8%82%89%E5%90%83%E6%B3%95%E7%9A%84%E4%BA%BA%E6%98%AF%E5%A4%A9%E6%89%8D) | `20-30` | 1 |
+| #25 | [国乒男单该警惕王楚钦单核支撑局面](https://s.weibo.com/weibo?q=%23%E5%9B%BD%E4%B9%92%E7%94%B7%E5%8D%95%E8%AF%A5%E8%AD%A6%E6%83%95%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%8D%95%E6%A0%B8%E6%94%AF%E6%92%91%E5%B1%80%E9%9D%A2%23) | `20-30` | 1 |
+| #25 | [肠癌来临时上厕所会有4个异常](https://s.weibo.com/weibo?q=%23%E8%82%A0%E7%99%8C%E6%9D%A5%E4%B8%B4%E6%97%B6%E4%B8%8A%E5%8E%95%E6%89%80%E4%BC%9A%E6%9C%894%E4%B8%AA%E5%BC%82%E5%B8%B8%23) | `22-38` | 1 |
+| #26 | [现在就出发5](https://s.weibo.com/weibo?q=%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%915) | `20-30–22-38` | 2 |
+| #26 | [没想到郭晶晶家的厨房也这么小](https://s.weibo.com/weibo?q=%23%E6%B2%A1%E6%83%B3%E5%88%B0%E9%83%AD%E6%99%B6%E6%99%B6%E5%AE%B6%E7%9A%84%E5%8E%A8%E6%88%BF%E4%B9%9F%E8%BF%99%E4%B9%88%E5%B0%8F%23) | `20-30` | 1 |
+| #27 | [奥迪A4L跌到19.5万](https://s.weibo.com/weibo?q=%E5%A5%A5%E8%BF%AAA4L%E8%B7%8C%E5%88%B019.5%E4%B8%87) | `20-30–22-38` | 2 |
+| #27 | [李沁唐艺昕跑男结缘](https://s.weibo.com/weibo?q=%23%E6%9D%8E%E6%B2%81%E5%94%90%E8%89%BA%E6%98%95%E8%B7%91%E7%94%B7%E7%BB%93%E7%BC%98%23) | `20-30` | 1 |
+| #28 | [PEL](https://s.weibo.com/weibo?q=PEL) | `20-30` | 1 |
+| #28 | [王一博素颜穿人字拖](https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E7%B4%A0%E9%A2%9C%E7%A9%BF%E4%BA%BA%E5%AD%97%E6%8B%96%23) | `22-38` | 1 |
+| #29 | [日右翼围攻我驻日使馆国家公祭日帖文](https://s.weibo.com/weibo?q=%23%E6%97%A5%E5%8F%B3%E7%BF%BC%E5%9B%B4%E6%94%BB%E6%88%91%E9%A9%BB%E6%97%A5%E4%BD%BF%E9%A6%86%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5%E5%B8%96%E6%96%87%23) | `20-30` | 1 |
+| #29 | [曝友且仅友拟邀阵容](https://s.weibo.com/weibo?q=%23%E6%9B%9D%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B%E6%8B%9F%E9%82%80%E9%98%B5%E5%AE%B9%23) | `22-38` | 1 |
+| #30 | [26万亿资金流向六张网](https://s.weibo.com/weibo?q=%2326%E4%B8%87%E4%BA%BF%E8%B5%84%E9%87%91%E6%B5%81%E5%90%91%E5%85%AD%E5%BC%A0%E7%BD%91%23) | `20-30` | 1 |
+| #30 | [女子回国发现鞋底藏寄居蟹上报海关](https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E5%9B%9E%E5%9B%BD%E5%8F%91%E7%8E%B0%E9%9E%8B%E5%BA%95%E8%97%8F%E5%AF%84%E5%B1%85%E8%9F%B9%E4%B8%8A%E6%8A%A5%E6%B5%B7%E5%85%B3%23) | `22-38` | 1 |
+
+### 抖音（`douyin` · 38 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [习近平赴美国出席G20峰会](https://www.douyin.com/hot/2802277) | `20-30–22-38` | 2 |
+| #2 | [南方多地将迎暴雪天气](https://www.douyin.com/hot/2802934) | `20-30` | 1 |
+| #2 | [四个关键问题带你了解G20](https://www.douyin.com/hot/2803535) | `22-38` | 1 |
+| #3 | [G20峰会在即，世界期待中国声音](https://www.douyin.com/hot/2802989) | `20-30` | 1 |
+| #3 | [共享中国高质量发展新机遇](https://www.douyin.com/hot/2803536) | `22-38` | 1 |
+| #4 | [盘点航展多国飞行队名场面](https://www.douyin.com/hot/2798946) | `20-30` | 1 |
+| #4 | [万能美萌围巾系法](https://www.douyin.com/hot/2802816) | `20-30–22-38` | 2 |
+| #5 | [加快推进“六张网”规划建设](https://www.douyin.com/hot/2802991) | `20-30` | 1 |
+| #5 | [第十六届中国航展](https://www.douyin.com/hot/2767863) | `20-30–22-38` | 2 |
+| #6 | [浙BA苍南战胜临海](https://www.douyin.com/hot/2803431) | `22-38` | 1 |
+| #7 | [南京大屠杀死难者国家公祭日](https://www.douyin.com/hot/2801804) | `20-30–22-38` | 2 |
+| #8 | [穿了和穿搭是两回事](https://www.douyin.com/hot/2799730) | `20-30` | 1 |
+| #8 | [杨瀚森伤愈复出](https://www.douyin.com/hot/2802493) | `20-30–22-38` | 2 |
+| #9 | [UFC335洛佩斯58秒KO奥利维拉](https://www.douyin.com/hot/2803085) | `20-30–22-38` | 2 |
+| #10 | [孙颖莎获WTT香港总决赛女单冠军](https://www.douyin.com/hot/2803594) | `22-38` | 1 |
+| #11 | [湖北将迎大到暴雪局地大暴雪](https://www.douyin.com/hot/2803366) | `22-38` | 1 |
+| #12 | [WTT香港总决赛收官之夜](https://www.douyin.com/hot/2803339) | `20-30–22-38` | 2 |
+| #13 | [骑士106:116不敌勇士](https://www.douyin.com/hot/2802494) | `20-30–22-38` | 2 |
+| #14 | [实测用GPT-6.3Astra做文旅宣传片](https://www.douyin.com/hot/2803429) | `22-38` | 1 |
+| #15 | [王楚钦孙颖莎获总决赛混双冠军](https://www.douyin.com/hot/2801563) | `20-30` | 1 |
+| #15 | [王楚钦3:4不敌雨果无缘决赛](https://www.douyin.com/hot/2802873) | `20-30–22-38` | 2 |
+| #16 | [王祉怡女单夺冠](https://www.douyin.com/hot/2802268) | `20-30–22-38` | 2 |
+| #17 | [我的脑袋住着一座游乐园](https://www.douyin.com/hot/2803116) | `20-30–22-38` | 2 |
+| #18 | [甲亢哥体验贵州传统婚礼](https://www.douyin.com/hot/2802069) | `20-30–22-38` | 2 |
+| #19 | [宇宙中最亮的那颗星我找到了](https://www.douyin.com/hot/2803377) | `22-38` | 1 |
+| #20 | [真的没有一个人要吗](https://www.douyin.com/hot/2802905) | `20-30–22-38` | 2 |
+| #21 | [我的存在怎么变成了麻烦](https://www.douyin.com/hot/2802897) | `20-30–22-38` | 2 |
+| #22 | [王楚然进行曲翻跳](https://www.douyin.com/hot/2802766) | `20-30–22-38` | 2 |
+| #23 | [刘晓艳点评英语四六级](https://www.douyin.com/hot/2802300) | `20-30–22-38` | 2 |
+| #24 | [霍启刚现身霍启山婚礼迎接宾客](https://www.douyin.com/hot/2801167) | `20-30–22-38` | 2 |
+| #25 | [奇异博士名场面也是演上了](https://www.douyin.com/hot/2802919) | `20-30` | 1 |
+| #25 | [我的冬日雪景已上线](https://www.douyin.com/hot/2801163) | `20-30–22-38` | 2 |
+| #26 | [秋冬女生的年度风格穿搭](https://www.douyin.com/hot/2799947) | `20-30–22-38` | 2 |
+| #27 | [云初自证堪比滴血认亲](https://www.douyin.com/hot/2800450) | `20-30` | 1 |
+| #27 | [此刻的生活冯佳晶带女儿重启人生](https://www.douyin.com/hot/2803103) | `22-38` | 1 |
+| #28 | [遇到了小时候的自己](https://www.douyin.com/hot/2802900) | `20-30–22-38` | 2 |
+| #29 | [三角洲纵横巅峰赛省钱配装焚决](https://www.douyin.com/hot/2801320) | `20-30–22-38` | 2 |
+| #30 | [快点来到我身边手势舞太甜了](https://www.douyin.com/hot/2802625) | `20-30–22-38` | 2 |
+
+### 凤凰网（`ifeng` · 12 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [日本右翼围攻中国驻日使馆账号，作死！](https://news.ifeng.com/c/8yp9A2vGZT4) | `20-30–22-38` | 2 |
+| #2 | [3名日本青年的心声：否认日军侵华暴行的人，请来中国看一看](https://news.ifeng.com/c/8yp72eDP8J3) | `20-30–22-38` | 2 |
+| #3 | [日本学者：日本政府擅长通过改变用词的方式歪曲历史](https://news.ifeng.com/c/8ypANP0TCqz) | `20-30–22-38` | 2 |
+| #4 | [日本战犯墓地，何以被包装成网红公园？](https://news.ifeng.com/c/8ypKNkllMco) | `20-30–22-38` | 2 |
+| #5 | [梁杰财追思会，11岁儿子用恩平话说“我要回家”](https://news.ifeng.com/c/8ypAFC6FNKo) | `20-30–22-38` | 2 |
+| #6 | [中方亲历者还原塞尔维亚军工厂爆炸](https://news.ifeng.com/c/8ypMNuKoeGl) | `20-30–22-38` | 2 |
+| #7 | [直击塞尔维亚爆炸军工厂现场：废墟上，仍有浓烟滚滚](https://original.ifeng.com/c/8ypORKBcWQz) | `20-30–22-38` | 2 |
+| #8 | [武契奇就塞尔维亚军工厂爆炸表态](https://news.ifeng.com/c/8yomutBHQem) | `20-30–22-38` | 2 |
+| #9 | [美墨或在G20峰会期间难达成贸易协议](https://news.ifeng.com/c/8yp5JzcuweB) | `20-30–22-38` | 2 |
+| #10 | [印度成全球第二大手机生产国，是中国对外投资最惨痛的一课？](https://news.ifeng.com/c/8ypAeTebCwb) | `20-30–22-38` | 2 |
+| #11 | [泽连斯基：乌克兰始终心怀感激，但不需要时刻说“谢谢”](https://original.ifeng.com/c/8ypANP0TCjV) | `20-30–22-38` | 2 |
+| #12 | [俄国防部称打击乌军工能源设施和黑海船只](https://news.ifeng.com/c/8yp5FdNeigf) | `20-30–22-38` | 2 |
+
+### 贴吧（`tieba` · 30 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [王楚钦3比4负雨果无缘决赛](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%8E%8B%E6%A5%9A%E9%92%A63%E6%AF%944%E8%B4%9F%E9%9B%A8%E6%9E%9C%E6%97%A0%E7%BC%98%E5%86%B3%E8%B5%9B&topic_id=28374564) | `20-30–22-38` | 2 |
+| #2 | [皇牌空战输给GTA6不甘心](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%9A%87%E7%89%8C%E7%A9%BA%E6%88%98%E8%BE%93%E7%BB%99GTA6%E4%B8%8D%E7%94%98%E5%BF%83&topic_id=28374515) | `20-30–22-38` | 2 |
+| #3 | [吧友堆的雪人上央视了](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%90%A7%E5%8F%8B%E5%A0%86%E7%9A%84%E9%9B%AA%E4%BA%BA%E4%B8%8A%E5%A4%AE%E8%A7%86%E4%BA%86&topic_id=28374327) | `20-30–22-38` | 2 |
+| #4 | [龙华吧老哥集体回忆打工生涯](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E9%BE%99%E5%8D%8E%E5%90%A7%E8%80%81%E5%93%A5%E9%9B%86%E4%BD%93%E5%9B%9E%E5%BF%86%E6%89%93%E5%B7%A5%E7%94%9F%E6%B6%AF&topic_id=28374588) | `20-30–22-38` | 2 |
+| #5 | [周年庆A吧和大肥鱼上演宿敌文学](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%91%A8%E5%B9%B4%E5%BA%86A%E5%90%A7%E5%92%8C%E5%A4%A7%E8%82%A5%E9%B1%BC%E4%B8%8A%E6%BC%94%E5%AE%BF%E6%95%8C%E6%96%87%E5%AD%A6&topic_id=28374589) | `20-30–22-38` | 2 |
+| #6 | [抗吧锐评男明星颜值](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%8A%97%E5%90%A7%E9%94%90%E8%AF%84%E7%94%B7%E6%98%8E%E6%98%9F%E9%A2%9C%E5%80%BC&topic_id=28374388) | `20-30–22-38` | 2 |
+| #7 | [GTA6疑似全网禁播](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=GTA6%E7%96%91%E4%BC%BC%E5%85%A8%E7%BD%91%E7%A6%81%E6%92%AD&topic_id=28374416) | `20-30–22-38` | 2 |
+| #8 | [四级翻译月老给吧友气笑了](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91%E6%9C%88%E8%80%81%E7%BB%99%E5%90%A7%E5%8F%8B%E6%B0%94%E7%AC%91%E4%BA%86&topic_id=28374442) | `20-30–22-38` | 2 |
+| #9 | [周年庆盘点我的贴吧生涯](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%91%A8%E5%B9%B4%E5%BA%86%E7%9B%98%E7%82%B9%E6%88%91%E7%9A%84%E8%B4%B4%E5%90%A7%E7%94%9F%E6%B6%AF&topic_id=28374103) | `20-30–22-38` | 2 |
+| #10 | [瓶子君因被开盒造谣报警](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%93%B6%E5%AD%90%E5%90%9B%E5%9B%A0%E8%A2%AB%E5%BC%80%E7%9B%92%E9%80%A0%E8%B0%A3%E6%8A%A5%E8%AD%A6&topic_id=28374389) | `20-30–22-38` | 2 |
+| #11 | [我眼中的影之刃零](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%88%91%E7%9C%BC%E4%B8%AD%E7%9A%84%E5%BD%B1%E4%B9%8B%E5%88%83%E9%9B%B6&topic_id=28374307) | `20-30–22-38` | 2 |
+| #12 | [GTA6获TGA年度游戏](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=GTA6%E8%8E%B7TGA%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F&topic_id=28374329) | `20-30–22-38` | 2 |
+| #13 | [人民日报新媒体专访Bin哥](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E6%96%B0%E5%AA%92%E4%BD%93%E4%B8%93%E8%AE%BFBin%E5%93%A5&topic_id=28374351) | `20-30–22-38` | 2 |
+| #14 | [大肥鱼眼中的人类有多抽象](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%A4%A7%E8%82%A5%E9%B1%BC%E7%9C%BC%E4%B8%AD%E7%9A%84%E4%BA%BA%E7%B1%BB%E6%9C%89%E5%A4%9A%E6%8A%BD%E8%B1%A1&topic_id=28374394) | `20-30–22-38` | 2 |
+| #15 | [CS2玩家开箱爆出极品周边](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=CS2%E7%8E%A9%E5%AE%B6%E5%BC%80%E7%AE%B1%E7%88%86%E5%87%BA%E6%9E%81%E5%93%81%E5%91%A8%E8%BE%B9&topic_id=28374359) | `20-30–22-38` | 2 |
+| #16 | [TGA2026年度游戏大选](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=TGA2026%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F%E5%A4%A7%E9%80%89&topic_id=28374296) | `20-30–22-38` | 2 |
+| #17 | [鸣潮无缘TGA玩家之声](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E9%B8%A3%E6%BD%AE%E6%97%A0%E7%BC%98TGA%E7%8E%A9%E5%AE%B6%E4%B9%8B%E5%A3%B0&topic_id=28374332) | `20-30–22-38` | 2 |
+| #18 | [你见过的最强雪人](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E4%BD%A0%E8%A7%81%E8%BF%87%E7%9A%84%E6%9C%80%E5%BC%BA%E9%9B%AA%E4%BA%BA&topic_id=28374346) | `20-30–22-38` | 2 |
+| #19 | [影之刃零获TGA最佳动作游戏](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%BD%B1%E4%B9%8B%E5%88%83%E9%9B%B6%E8%8E%B7TGA%E6%9C%80%E4%BD%B3%E5%8A%A8%E4%BD%9C%E6%B8%B8%E6%88%8F&topic_id=28374283) | `20-30–22-38` | 2 |
+| #20 | [大肥鱼整活给吧友画头像](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%A4%A7%E8%82%A5%E9%B1%BC%E6%95%B4%E6%B4%BB%E7%BB%99%E5%90%A7%E5%8F%8B%E7%94%BB%E5%A4%B4%E5%83%8F&topic_id=28374282) | `20-30–22-38` | 2 |
+| #21 | [起点吧激辩末世硬通货](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E8%B5%B7%E7%82%B9%E5%90%A7%E6%BF%80%E8%BE%A9%E6%9C%AB%E4%B8%96%E7%A1%AC%E9%80%9A%E8%B4%A7&topic_id=28374284) | `20-30–22-38` | 2 |
+| #22 | [GTA6荣获IGN年度游戏](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=GTA6%E8%8D%A3%E8%8E%B7IGN%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F&topic_id=28374210) | `20-30–22-38` | 2 |
+| #23 | [国产动画名场面大赏](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%9B%BD%E4%BA%A7%E5%8A%A8%E7%94%BB%E5%90%8D%E5%9C%BA%E9%9D%A2%E5%A4%A7%E8%B5%8F&topic_id=28374237) | `20-30–22-38` | 2 |
+| #24 | [Falcons两大将进转会名单](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=Falcons%E4%B8%A4%E5%A4%A7%E5%B0%86%E8%BF%9B%E8%BD%AC%E4%BC%9A%E5%90%8D%E5%8D%95&topic_id=28374182) | `20-30–22-38` | 2 |
+| #25 | [战雷开小灶加强苏35引吐槽](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%88%98%E9%9B%B7%E5%BC%80%E5%B0%8F%E7%81%B6%E5%8A%A0%E5%BC%BA%E8%8B%8F35%E5%BC%95%E5%90%90%E6%A7%BD&topic_id=28374191) | `20-30–22-38` | 2 |
+| #26 | [异环全角色年终夯拉榜](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%BC%82%E7%8E%AF%E5%85%A8%E8%A7%92%E8%89%B2%E5%B9%B4%E7%BB%88%E5%A4%AF%E6%8B%89%E6%A6%9C&topic_id=28374266) | `20-30–22-38` | 2 |
+| #27 | [我的年度神记录](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%88%91%E7%9A%84%E5%B9%B4%E5%BA%A6%E7%A5%9E%E8%AE%B0%E5%BD%95&topic_id=28372498) | `20-30–22-38` | 2 |
+| #28 | [我心中的国动角色夯拉榜](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%88%91%E5%BF%83%E4%B8%AD%E7%9A%84%E5%9B%BD%E5%8A%A8%E8%A7%92%E8%89%B2%E5%A4%AF%E6%8B%89%E6%A6%9C&topic_id=28374267) | `20-30–22-38` | 2 |
+| #29 | [钢铁侠演员外网被大规模声讨](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E9%92%A2%E9%93%81%E4%BE%A0%E6%BC%94%E5%91%98%E5%A4%96%E7%BD%91%E8%A2%AB%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%A3%B0%E8%AE%A8&topic_id=28374102) | `20-30–22-38` | 2 |
+| #30 | [CS吧争赛场GOAT吵翻了](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=CS%E5%90%A7%E4%BA%89%E8%B5%9B%E5%9C%BAGOAT%E5%90%B5%E7%BF%BB%E4%BA%86&topic_id=28374213) | `20-30–22-38` | 2 |

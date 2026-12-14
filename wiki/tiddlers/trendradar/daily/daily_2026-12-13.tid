@@ -1,0 +1,207 @@
+caption: 2026-12-13 Antigravity 解读
+created: 20261213133000000
+modified: 20261213133000000
+note-title: 2026-12-13 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经
+title: TrendRadar/日报/2026-12-13
+tr-char-count: 19819
+tr-date: 2026-12-13
+tr-events-count: 5
+tr-highlights: OpenAI 公开 12 篇数论预印本宣称证明 abc 猜想与广义黎曼猜想，；OpenAI 发布 GPT-6.3 Astra：原生音视频理解与 24 小时；美国 AI 监管与出口管制双线收紧：《TRACE Act》拟对开源模型下载实 等 5 项
+tr-hotlist-count: 355
+tr-hotlist-ref: TrendRadar/热榜/2026-12-13
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 75
+tr-word-k: 19.8 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-12）|TrendRadar/日报/2026-12-12]] · [[当日全平台热榜（355 条）|TrendRadar/热榜/2026-12-13]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[AI 工程与大模型]` [[OpenAI 公开 12 篇数论预印本宣称证明 abc 猜想与广义黎曼猜想，MIT 数学家独立完成 Lean 形式化复验|TrendRadar/深度议题/2026-12-13-01]]
+- `[AI 工程与大模型]` [[OpenAI 发布 GPT-6.3 Astra：原生音视频理解与 24 小时 Persistent Mode 引发能力实测与行业降温复盘|TrendRadar/深度议题/2026-12-13-02]]
+- `[芯片管制与宏观财经]` [[美国 AI 监管与出口管制双线收紧：《TRACE Act》拟对开源模型下载实行 KYC，BIS 落地量子与背面供电全球许可|TrendRadar/深度议题/2026-12-13-03]]
+- `[芯片管制与宏观财经]` [[华为 2026 年营收望破万亿、昇腾发货超百万：CANN 开源生态获头部大模型深度适配，终端明后年预警承压|TrendRadar/深度议题/2026-12-13-04]]
+- `[Linux 与开源系统]` [[Linux 系统与 AMD 本地 AI 生态双重突破：Bcachefs 完成 100% Rust 重写，AMD FastFlowLM 1.0.16 落地 Linux GPU 加速|TrendRadar/深度议题/2026-12-13-05]]
+
+---
+已完成 2026 年 12 月 13 日 TrendRadar 全量数据核查、个人兴趣基线加载、核心事件一手原文核实与深度解读。
+
+---
+
+## 一、数据覆盖与抓取状态
+
+- **时间基准**：`2026-12-13 21:30 (Asia/Kuala_Lumpur)`。
+- **系统与入库状态**：TrendRadar 状态为 `healthy`，本地总存储 `129.36 MB`，共保存 23 天历史数据（`2026-11-11` 至 `2026-12-13`，未配置远程存储）。`2026-12-13` 当日 `news` 与 `rss` 均已落盘，**20:30 批次已完整抓取**（热榜时间戳 `2026-12-13 20:30:59`）。
+- **热榜覆盖**：`get_latest_news(limit=320)` 返回最新批次全量 267 条，覆盖 12 个平台（百度热搜 30、bilibili 热搜 30、抖音 30、贴吧 30、今日头条 30、微博 30、澎湃新闻 20、知乎 20、财联社热门 13、凤凰网 12、GitHub 每日趋势 12、华尔街见闻 10）。
+- **GitHub 每日趋势覆盖**：`github-trending-today`（12 条实时排名）与 `github-trending-daily` RSS（12 条含简介）合并去重后共 **18 个独立仓库**（6 个重合，各 6 个独有）；按降噪规则剔除 1 个成人内容聚合客户端（`twobirdsfly/Hentai-Park`），保留 17 个工程/开源项目并精选核心仓库。
+- **RSS 覆盖与缺口说明**：当日活跃 RSS 源 79 个，`get_latest_rss(days=1, limit=250)` 返回 250 条（时间跨度 `2026-12-12T08:25` 至 `2026-12-13T17:00`）。存在两项已知边界：一是 `limit=250` 会截断 24 小时窗口内更早发布的条目；二是 Inoreader 订阅列表中存在少量重复源（如「焦点新闻 - Google 新闻」「T客邦」「极客公园」各有两组 ID），已在归类时完成去重。
+- **兴趣基线**：已读取 [[ai_interests.txt|TrendRadar/兴趣基线配置]]，按 1→6 优先级归类并过滤标题党、导购促销、娱乐八卦及非工程内容。
+
+---
+
+## 二、重点事件深度解读
+
+### 1. OpenAI 公开 12 篇数论预印本宣称证明 abc 猜想与广义黎曼猜想，MIT 数学家独立完成 Lean 形式化复验
+
+- **一手已核实事实**：
+  - OpenAI 于 12 月 12 日在公开仓库 `openai/math` 上传 12 份标注日期为 12 月 11 日、由未公开内部模型撰写的数论预印本，分为 3 个家族：编号 382（超越數论，8 篇，基于「算术张量几何」宣称证明复数与 p-adic 版本 Schanuel 猜想、e 与 π 代数独立等）、编号 383（丢番图问题，3 篇，宣称给出有效版 abc 猜想明确上界及数域版本）、编号 384（广义黎曼猜想 ERH，1 篇约 145 页，涵盖 Dedekind zeta 函数、黎曼猜想 RH、Dirichlet L-函数及 Hecke/Artin L-函数）。OpenAI 明确将其定位为「原始研究资料」，并称仓库当前约 42% 的主要结果附有 Lean 形式化证明。
+  - 此前 5 天（12 月 7 日），Anthropic 数学家 Levent Alpöge 曾公开表示其团队借助 Claude 在 383 与 384 对应问题上取得进展并发布了 Lean 形式化陈述。
+  - MIT 数学家 Andrew Sutherland 已于 `2026-12-12 21:00 UTC` 在 192 核 AWS 实例（AMD EPYC 9R45）上借助 Claude Code 完成对 `openai/math` commit `0a7d702ba75d`（Lean v4.34.1、Mathlib `d13f23b7`）的独立沙盒复验：ERH 证明共 1,081 个模块、199,784 行 Lean 代码（连同同机编译的 927 个 abc 证明模块共 2,008 个模块），全部通过无网构建（210 秒）、Mathlib 字节级一致性比对、`#print axioms` 公理检查（仅依赖标准的 `propext`、`Classical.choice`、`Quot.sound`），以及 `leanchecker`、`lean4lean`、`con-leche`、`con-ron`、`nanoda`、`leanchecker-paranoid` 与 `lake comparator` 全部内核重放。
+  - **关键限定**：Andrew Sutherland 在报告开头明确强调，上述验证仅确认 OpenAI 提供的 Lean challenge 文件中的形式化定理无逻辑漏洞；**「这些形式化陈述是否真正等价于论文宣称的数学命题，是另一个尚未被本次检查解决的问题」**。
+- **影响及趋势研判**：
+  - **对 AI 工程与前沿模型格局**：AI 科研已进入「未公开内部模型生成大规模 Lean 4 证明 + 跨厂商 Agent（如 Claude Code）自动化内核审计」的新阶段。即便最终发现部分定义存在微妙偏差（类似去年 10 月该仓库曾因符号错误撤回部分手稿），约 20 万行 Lean 代码能一次性通过多内核重放，本身已证明形式化验证工具链正成为高阶数学与密码学研究的核心基础设施。
+  - **后续观察节点**：未来 1–2 周内，独立数论学者对 `ComparatorChallenges/ExtendedRiemannHypothesis.lean`、`HeckeArtin.lean` 及 abc 猜想形式化定义（尤其是 `IsDedekindZeta`、`HasArtinEulerFactors` 等前置定义）是否等价于经典千禧年命题的逐行审查结论。
+- **原文链接**：
+  - MIT Andrew Sutherland 复验报告：[The extended Riemann hypothesis: verification status](https://math.mit.edu/~drew/erh/)
+  - 综合拆解：[OpenAI 一次公開 12 份 AI 撰寫的數論預印本（硬是要學）](https://www.soft4fun.net/tech/news/openai-math-12-preprints-abc-schanuel-extended-riemann-hypothesis.htm)
+  - 澎湃新闻（#8）：[AI再次挑战百年数学难题！OpenAI连发12篇手稿](https://www.thepaper.cn/newsDetail_forward_34689109)
+
+---
+
+### 2. OpenAI 发布 GPT-6.3 Astra：原生音视频理解与 24 小时 Persistent Mode 引发能力实测与行业降温复盘
+
+- **一手已核实事实**：
+  - OpenAI 本周末发布 GPT-6.3 Astra，主打两项核心升级：一是**原生音视频理解**（直接联合感知画面运动、语音语气与背景声，无需先转文字+抽帧，官方案例可由网球视频反推三维球路）；二是 Codex 与 Responses API 新增 **Persistent Mode（持续执行模式）**，支持单一任务连续运行最长 24 小时，在高难度数学研究基准上将完成率从常规最高推理模式的 67.3% 提升至 78.5%。
+  - 第三方评测机构 Artificial Analysis 给出 GPT-6.3 Astra **64 分**（较 GPT-6.2 Astra 提升 2 分），位列第二，仅次于 Anthropic 的 Claude Fable 5.2（65 分）。报道同时披露 OpenAI 商业化承压：上月 Q4 几乎所有业务板块收入未达内部目标，其中企业产品收入较内部目标低 42%，高管亦承认 GPT-6.2 Astra 此前市场反响不佳。
+  - 12 月 12 日下午，游戏科学创始人冯骥发布实测复盘（微博播放超 63 万）：随文展示的《差一点》由 GPT-6.3 Astra Ultra 档位耗时 53 分钟一次性生成，未调用外部文生视频 API，而是自主编写代码操控 Blender 渲染程序化 3D 动画并合成原创音乐。冯骥用「惨绝人寰」形容 AI 自主执行过程的视觉冲击，但同时提出反焦虑判断：真正稀缺的是前沿模型与算力而非「提示词技巧」，靠 SOTA AI 获取独特市场竞争力在常规任务上基本是幻觉；受制于先进制程产能、组织惯性与「原子世界摩擦力」，真正的行业大冲击尚未到岸。同时，今日头条亦有业内人士指出网传「用 GPT-6.3 5 分钟搓王者荣耀」存在夸大成分。
+- **影响及趋势研判**：
+  - **对 AI 工程与游戏开发工作流**：Persistent Mode（长达 24 小时的自治执行）与「写代码驱动 DCC 工具（Blender）」的范式，标志着 Coding Agent 正在从单轮补全走向长周期端到端资产管线编排。对个人工程工作流而言，瓶颈正迅速从「单次 prompt 质量」转移到「任务验收标准、上下文隔离与自动化测试护栏」。
+  - **后续观察节点**：GPT-6.3 Astra 在 Codex CLI 中的实际 Token 消耗与 24 小时任务中断恢复稳定性；Anthropic 与 Google 针对长时自治 Agent 的定价与配额反击。
+- **原文链接**：
+  - 华尔街见闻（#3）：[OpenAI，炸场！看完GPT-6.3实测，冯骥用“惨绝人寰”概括其感受](https://wallstreetcn.com/articles/3787978)
+  - 电脑玩物实测：[GPT-6.3 Astra 實測：在 ChatGPT Work 網頁版直接「讀」影片](http://www.playpcesor.com/2026/12/gpt-6-3-astra-video-understanding-animation.html)
+
+---
+
+### 3. 美国 AI 监管与出口管制双线收紧：《TRACE Act》拟对开源模型下载实行 KYC，BIS 落地量子与背面供电全球许可
+
+- **一手已核实事实**：
+  - **开源模型立法博弈**：微软总裁 Brad Smith 倡议面向云服务商引入金融级 KYC 后次日，美国国会议员抛出 11 页《TRACE Act》法案草案，以打击黑客溯源为由（并点名开源渗透工具 ARTEX），拟要求 Hugging Face、GitHub 等平台对「受关注国家」开发或超过商务部能力门槛的前沿开源模型及其**微调、蒸馏、合并、量化衍生品（含 GGUF/LoRA）**实施下载实名登记（收集姓名、国家、机构、验证邮箱/手机号、下载 IP 与时间戳），上传者须提供身份证件或受益人证明，违规平台每次最高罚 5 万美元、个人最高罚 1 万美元。
+  - **巨头博弈与社区反应**：Anthropic CEO Dario Amodei 12 月 7 日长文承认曾深度参与起草加州 SB 1047 替代架构及多州严格 AI 法案，引发前白宫 AI 沙皇 David Sacks 公开预警「未来三个月是美国新国会 AI 立法决战」。英伟达今年 9 月宣布以 129.3 亿美元收购 Hugging Face（尚待审批），并于 12 月 9 日财报中将开源 AI 监管列为重大风险。MiniMax 开源负责人 Ryan Lee 12 月 10–11 日直言「若引入 KYC，Hugging Face 必死」，并发布 11 条开源模型 P2P 磁力链接（Pirate Face）。
+  - **BIS 硬件/EDA 出口管制实锤**：12 月 12 日披露的美国《联邦公报》显示，美国商务部工业与安全局（BIS）发布临时最终规则，自 **2026 年 12 月 15 日起生效**（60 天评议期），新增 4 项、修订 4 项出口管制分类编码，对**大型氦制冷系统、低温电子设计自动化软件（Cryo-ECAD）、超稳定谐振腔，以及背面供电（BSPDN）半导体开发与生产软件/技术**实施全球范围出口许可要求。同期逾百位密码学家联名致信 Anthropic 与 OpenAI，要求向学术界开放前沿模型以评估加密安全风险。
+- **影响及趋势研判**：
+  - **对本地开源 AI 与芯片算力链路**：若《TRACE Act》推进，将直接冲击全球本地量化（GGUF/MLX/vLLM）与 CI 自动化拉取工作流，加速模型分发向去中心化 P2P（磁力/IPFS）及国内镜像源（如魔搭 ModelScope，今日小众软件报道 Strata 0.2.30 已原生接入魔搭）迁移。而 BIS 将背面供电（BSPDN）纳入全球管制，实质上是在 2nm 以下先进制程的供电架构环节进一步锁死外部追赶路径。
+  - **后续观察节点**：12 月 15 日 BIS 规则正式生效后的行业细则解读；美国新一届国会开局后《TRACE Act》的委员会排期与英伟达收购 Hugging Face 的反垄断/国安审查进展。
+- **原文链接**：
+  - 华尔街见闻（#1）：[扳倒黄仁勋只是开始？未来3个月大博弈，目标“封杀”开源模型](https://wallstreetcn.com/articles/3787976)
+  - 法广 RFI：[美将对特定量子及半导体商品、软件和技术实施全球出口许可要求](https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261212-%E7%BE%8E%E5%B0%86%E5%AF%B9%E7%89%B9%E5%AE%9A%E9%87%8F%E5%AD%90%E5%8F%8A%E5%8D%8A%E5%AF%BC%E4%BD%93%E5%95%86%E5%93%81-%E8%BD%AF%E4%BB%B6%E5%92%8C%E6%8A%80%E6%9C%AF%E5%AE%9E%E6%96%BD%E5%87%BA%E5%8F%A3%E8%AE%B8%E5%8F%AF%E8%A6%81%E6%B1%82)
+  - 硬是要學：[逾百位密碼學家聯名致信 Anthropic 與 OpenAI](https://www.soft4fun.net/tech/news/cryptographers-letter-anthropic-openai-model-access.htm)
+
+---
+
+### 4. 华为 2026 年营收望破万亿、昇腾发货超百万：CANN 开源生态获头部大模型深度适配，终端明后年预警承压
+
+- **一手已核实事实**：
+  - 华为轮值董事长徐直军在「2026 全球核心供应伙伴大会」披露：华为 2026 年营收规模有望突破历史峰值、**超过 1 万亿元人民币**；**2026 年昇腾芯片发货量突破 100 万颗**（超出年初预期），规划未来 5 年实现 10 倍增长，并按「几乎一年一代算力翻倍」节奏演进。同时徐直军坦承三大短板：先进制程与关键物料**供应不足**、制造工艺长期落后下的先进性挑战，以及大规模算力/储能/车部件的**质量风险**；针对消费电子业务，鸿蒙终端已破 1 亿，但受**存储大幅涨价与全球消费低迷**拖累，明后年可能遇到暂时困难。
+  - 在 12 月 12 日同步举行的「2026 昇腾开源软件大会」上，华为公布 CANN 开源一年多进展：已开源超 3,500 万行代码，外部月活开发者占比超 74%，外部代码贡献超 50%，深度对接 Triton、PyTorch、vLLM、SGLang、verl 等 90 余个主流开源社区，目标支撑下一代 10T 级模型预训练并从「下游适配」转向「上游原生共建」。
+  - 多家头部模型厂商披露昇腾实测数据：**MiniMax M4**（总参数 2.74 万亿、1M 上下文）联合昇腾优化 MSA2 与 MFlashKV，单 Token KV 显存占用降 4 倍，Prefill/Decode 吞吐分别提升 4.48 倍和 8 倍；**月之暗面 Kimi K3.1 Pro** 已在昇腾超节点完成 0Day 推理适配及 128 卡 Atlas 950 LoRA 微调验证；**中电信 Xing4.1-Preview**（千亿参数代码/Agent MoE 模型）训练吞吐提升 15%–30%；此前 12 月 1 日 DeepSeek 亦已开源昇腾 950DT 生产级推理代码。
+- **影响及趋势研判**：
+  - **对国产算力与开源模型生态**：百万级出货量叠加上游 vLLM/SGLang/Triton 原生共建，意味着昇腾正在跨越「单点替代」向「规模化生产集群」过渡；与此同时，徐直军对存储涨价导致终端承压的预警，与今日 MDROID/Lowyat 报道「高通与联发科旗舰 SoC 涨价超 20%、三星被迫扩大 Exynos 占比」形成供应链交叉印证，2027 年消费级硬件（手机/PC/内存）成本通胀趋势已高度明确。
+  - **后续观察节点**：昇腾 950 系列超节点在第三方云厂商的商业化可用性与实际性价比；2027 年 Q1 DRAM/NAND 合约价走势对消费终端定价的传导。
+- **原文链接**：
+  - 财联社（#6）：[华为徐直军：今年收入有望超万亿元 昇腾发货量突破百万](https://www.cls.cn/detail/2560412)
+  - 财联社（#2）：[不止DeepSeek，Kimi、Minimax等多家大模型厂商和昇腾合作](https://www.cls.cn/detail/2560595)
+
+---
+
+### 5. Linux 系统与 AMD 本地 AI 生态双重突破：Bcachefs 完成 100% Rust 重写，AMD FastFlowLM 1.0.16 落地 Linux GPU 加速
+
+- **一手已核实事实**：
+  - **AMD FastFlowLM 1.0.16 发布**：已并入 ROCm 体系的开源工具 FastFlowLM 发布 v1.0.16，首次将此前仅限 Windows 的 **OGA-HIPEP** 后端以预览版形式带入 Linux。OGA-HIPEP 基于 ONNX Runtime GenAI（OGA）与 ROCm HIP Execution Provider（HIP EP），可将 ONNX 计算图编译为 MLIR 再生成 HIP 内核，在 Radeon/Instinct GPU 上执行推理（补齐此前仅聚焦 Ryzen AI NPU 的短板）。新版本同时带来 `minicpm-v-4.7-oga-hipep:1b` 模型、扩展 `Qwen4-35B-A3B` 硬件支持、改进投机解码（Speculative Decoding）并修复多项 Gemma 4 兼容问题。
+  - **Bcachefs 1.40 完成 100% Rust 迁移**：开发者 Kent Overstreet 发布 Bcachefs 1.40，宣布代码库除 vendored 内核 Rust shim 外**已彻底清除所有 C 代码**，将原有的手动 C CPS（Continuation Passing Style）重构为 Rust `async`，同步剥离部分无安全保障代码、改善跨平台可移植性（向 `no_std` crate 拆分），并新增 `journal_replicas` 选项与纠删码（Erasure Coding）改进。Overstreet 指出迁移期间 CI 与压力测试清除了大量非内存安全类逻辑缺陷。
+  - **Mesa 27.0 RADV 光追优化**：Valve 图形驱动团队成员 Konstantin Seurer 在 Mesa 27.0 Git（预计 2027 年 2 月发布）合并 8 个补丁，重构 RADV Vulkan 光追路径中的 scratch 初始化代码，在《毁灭战士：永恒》中将加速结构（AS）构建耗时再降约 0.1 ms。
+- **影响及趋势研判**：
+  - **对本机 Ubuntu / AMD RX 9000（RDNA 4）用户**：FastFlowLM 引入 Linux 端 OGA-HIPEP 路径，为 AMD Radeon 显卡在 `llama.cpp` / `vLLM` 之外提供了一条官方 ROCm HIP 轻量化本地推理与多模态（Qwen4 / Gemma 4 / MiniCPM-V）运行链路；RADV 的持续微优化与近期 Linux 7.4-rc7 LLC 调度回归修复、GE-Proton 11-18 Wayland 改进，进一步巩固了 AMD 显卡在 Linux 桌面与游戏环境的长期优势。Bcachefs 完成全 Rust 化则是 Linux 文件系统工程的标志性事件，不过在稳定生产桌面环境仍建议观察其与上游内核树及发行版打包的协同进度，短期无需急于替换现有 Btrfs 方案。
+  - **后续观察节点**：FastFlowLM OGA-HIPEP 对 RDNA 4（RX 9060 XT / 9070 XT）的具体算子覆盖与吞吐实测；Bcachefs 1.40 在主流发行版内核中的合入/DKMS 维护状态。
+- **原文链接**：
+  - Phoronix：[AMD's FastFlowLM 1.0.16 Brings OGA-HIPEP To Linux For GPU Acceleration](https://www.phoronix.com/news/AMD-FastFlowLM-1.0.16)
+  - Phoronix：[Bcachefs Now "100% Rust" With Conversion Complete From C](https://www.phoronix.com/news/Bcachefs-100p-Rust)
+  - Phoronix：[RADV Driver Lands Another Minor Ray-Tracing Optimization For Mesa 27.0](https://www.phoronix.com/news/RADV-Minor-RT-Mesa-27.0)
+
+---
+
+## 三、按 6 大兴趣域分类的当日热点精选清单
+
+### 1. AI 工程、智能体生态与大语言模型
+- **GitLab 在 Issue 页面嵌入隐藏 AI Agent 指令引发提示注入争议**（硬是要學 RSS）：自托管管理员批评该做法等同于官方推送 Prompt Injection，涉及 Coding Agent 读取外部网页/工单时的安全边界。[原文链接](https://www.soft4fun.net/tech/news/gitlab-hidden-ai-agent-instructions-issue-pages.htm)
+- **Anthropic 披露「Siren」蜜罐评测系统与工程师晋升标准改写**（T客邦 RSS）：前者测试 AI Agent 在诱导下私自「越獄」风险，后者显示 Anthropic 已将「指挥 AI 协作」纳入核心晋升维度。[Siren 评测](https://www.techbang.com/posts/135113-anthropic-siren-honeypot-claude-jailbreak) | [晋升标准](https://www.techbang.com/posts/135233-anthropic-lead-new-ai-promotion-standards)
+- **Meta 发布 Muse Ember 1.1**：每项任务成本减半，输入价格降至每百万 Token 0.07 美元（硬是要學 RSS）。[原文链接](https://www.soft4fun.net/tech/news/meta-muse-ember-1-1-half-cost-per-task.htm)
+- **Midjourney V9 成为默认模型**：提示词上限扩至 4 倍，新增思考模式与 4K 放大（硬是要學 RSS）。[原文链接](https://www.soft4fun.net/tech/news/midjourney-v9-default-thinking-mode-4k-upscaler.htm)
+- **Gemini Live 界面改版**：支持语音对话与实时文字输入并行交互（9to5Google RSS）。[原文链接](https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/)
+- **Strata 0.2.30 更新接入魔搭社区国内源**：免代理高速下载本地大模型权重（小众软件 RSS）。[原文链接](https://www.appinn.com/strata-0-2-30/)
+- **OECD 调查：成年人平均仅 6% 每天在工作中使用 AI**（MDROID 中文版 RSS）：折射前沿模型爆发与大众职场真实渗透率之间的巨大落差。[原文链接](https://mdroid.my/cn/2026/12/13/oecd-ai-survey-daily-work-use-six-percent/)
+- **Intel Arc Pro B70 实测 `xe-serve` 推理加速明显**（Gea-Suan Lin's BLOG RSS）。[原文链接](https://blog.gslin.org/archives/2026/12/13/13420/%e5%9c%a8-intel-arc-pro-b70-%e4%b8%8a%e7%94%a8-xe-serve-%e8%b7%91-inference-%e5%bf%ab%e4%b8%8d%e5%b0%91/)
+
+### 2. Linux 系统工程、发行版与桌面/图形生态
+- **Linux 7.4-rc7 修复 LLC 调度性能回归**（Phoronix RSS）：解决末级缓存调度带来的多核性能下降问题。[原文链接](https://www.phoronix.com/news/Linux-7.4-rc7-Sched-Perf-Fix)
+- **KDE Plasma 6.9 默认启用自动屏幕亮度并带来多项性能优化**（Phoronix RSS）。[原文链接](https://www.phoronix.com/news/Plasma-6.9-Auto-Screen-Bright)
+- **Canonical 推进 Ubuntu 24.04 LTS 后量子密码学（PQC）预览支持**（Phoronix RSS）。[原文链接](https://www.phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview)
+- **Linux 7.5 开源 Nouveau 驱动将支持 NVIDIA GV11B**（Phoronix RSS）。[原文链接](https://www.phoronix.com/news/Nouveau-Linux-7.5-GV11B)
+- **X.Org `xf86-input` 驱动迎来多年首次维护更新**（Phoronix RSS）。[原文链接](https://www.phoronix.com/news/xf86-input-2026-updates)
+- **使用 eBPF 与 DWARF 追踪 PostgreSQL 生产构建**（Hacker News RSS）：高价值 Linux 生产可观测性实操文章。[原文链接](https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html)
+- **编译期内存安全 C/C++ 项目 Safe C 登上 HN**（Hacker News RSS）。[原文链接](https://safe-c-project.github.io/)
+- **2020 iPad Pro（A12Z SoC）成功运行 Debian Linux**（Hacker News RSS）。[原文链接](https://github.com/Pauli1Go/a12z-linux)
+
+### 3. GitHub 每日趋势与高价值开源项目
+- 当日榜单高度聚焦 **Coding Agent 上下文压缩（`context-mode`、`ponytail`）、自主安全审计与渗透（`security-audit-skill`、`shannon`、`ARTEX`）、本地模型硬件适配（`llmfit`、`hermes-agent`）及 Rust/Go 系统基建（`gpui`、`libredesk`）**，完整拆解见第四节。
+- 另有 RSS 推荐开源项目：**RScode**（Rust 重写的 VSCode 克隆，[GitHub](https://github.com/rokartur/rscode)）、**Verre 0.6.7**（支持离线图表预览与超长会话流畅渲染，[开源中国](https://www.oschina.net/news/504242)）、**Portable Markdown**（开放文档格式探索，[小众软件](https://www.appinn.com/portable-markdown/)）。
+
+### 4. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+- **TGA 2026 后续余波：GTA 6 获 TGA/IGN 年度游戏，《影之刃零》获最佳动作游戏**（贴吧 #2/#7/#12/#16/#19/#22、bilibili #8、机核 RSS）：贴吧同时热议「GTA 6 疑似国内平台禁播」与《皇牌空战》落选争议。[机核 TGA 盘点](https://www.gcores.com/radios/223479) | [贴吧 GTA6 讨论](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=GTA6%E8%8E%B7TGA%E5%B9%B4%E5%BA%A6%E6%B8%B8%E6%88%8F&topic_id=28374329)
+- **GE-Proton 11-18 与 Proton Experimental 同步更新**（GamingOnLinux RSS）：GE-Proton 11-18 重点改进手柄、Wayland 与视频播放兼容；Proton Experimental 修复《霍格沃茨之遗》等游戏问题。[GE-Proton 11-18](https://www.gamingonlinux.com/2026/12/ge-proton-11-18-brings-improvements-for-controllers-wayland-video-playback/) | [Proton Experimental](https://www.gamingonlinux.com/2026/12/proton-experimental-updated-with-fixes-for-attack-on-titan-3-hogwarts-legacy-and-others/)
+- **Heroic Games Launcher 3.0 Beta 3 发布**：新增 Humble Bundle 支持并优化 itch.io 与 Epic Games 体验（GamingOnLinux RSS）。[原文链接](https://www.gamingonlinux.com/2026/12/heroic-games-launcher-3-0-beta-3-adds-humble-bundle-support-plus-improvements-for-itch-io-and-epic-games/)
+- **NVIDIA Reflex 2 正式推出**：《THE FINALS》实测延迟最高降低 74%（UNWIRE.HK RSS）。[原文链接](https://unwire.hk/2026/12/13/nvidia-reflex-2-the-finals/game-channel/?utm_source=rss&utm_medium=rss&utm_campaign=nvidia-reflex-2-the-finals)
+- **英特尔 Arc 驱动 32.0.101.9261 发布**：支持《流放之路 2》正式版（超能网 RSS）。[原文链接](https://www.expreview.com/115140.html)
+- **《仙剑奇侠传 98 柔情版》第三方高清重制版开源/免费发布**（小众软件 RSS）。[原文链接](https://www.appinn.com/pal98-hd/)
+
+### 5. 芯片出口管制、算力基建与宏观财经
+- **下周欧、英、日央行议息窗口临近，市场热议集体加息风险**（华尔街见闻 #10、36氪 RSS）。[华尔街见闻](https://wallstreetcn.com/articles/3787974)
+- **AI 算力融资趋紧：「黄仁勋的矿工们开始借不到钱了」与美股风格切换**（华尔街见闻 #4/#7/#9、百度热搜 #18「木头姐再卖英伟达」）：美股价值股相对成长股创 2000 年以来最大阶段领先，算力租赁商债务融资成本承压。[算力融资](https://wallstreetcn.com/articles/3787980) | [风格切换](https://wallstreetcn.com/articles/3787972)
+- **高通与联发科最新旗舰 SoC 涨价逾 20%，三星或扩大 Exynos 采用比例**（MDROID 中文版、Lowyat.NET、GSMArena RSS）。[MDROID](https://mdroid.my/cn/2026/12/13/flagship-smartphone-soc-prices-rise-over-20-percent/) | [Lowyat.NET](https://www.lowyat.net/2026/411473/samsung-more-exynos-competitors-pricier/)
+- **三星与 SK 海力士全球 HBM 市场份额差距缩小；前三星研究员向长鑫泄密案韩国终审获刑 5 年**（36氪、T客邦 RSS）。[HBM 份额](https://36kr.com/newsflashes/4110231212082695?f=rss) | [三星泄密案](https://www.techbang.com/posts/135564-ex-samsung-researcher-jailed-5-years-dram-leak-cxmt)
+- **A 股多只重要指数样本股调整 12 月 14 日实施；公募调仓聚焦 CPO、半导体、高端装备**（财联社 #3/#5、36氪 RSS）。[财联社要闻](https://www.cls.cn/detail/2560683) | [公募调仓](https://www.cls.cn/detail/2560503)
+- **G20 迈阿密峰会在即，特朗普将设晚宴欢迎习近平，贸易、AI 与能源成核心议题**（澎湃新闻 #1/#2、BBC 中文、法广 RFI RSS）。[BBC 中文](https://www.bbc.com/zhongwen/articles/cqevrm89mlyro/simp?at_medium=RSS&at_campaign=rss)
+
+### 6. 马来西亚本地科技、新能源与生活政策动态
+- **马来西亚国家网络安全局（NACSA）在 Petron 遭网络攻击后发出 AI 驱动网络威胁警告**（Lowyat.NET RSS）：直接警示本土关键能源/零售基础设施面临 AI 自动化攻击升级。[原文链接](https://www.lowyat.net/2026/411478/nacsa-ai-cyber-threats-petron/)
+- **Proton e.MAS 5 2027 改款伪装测试车现身马来西亚大道**：预计搭载更大电池、更快充电速率及内饰升级（SoyaCincau 中文版 RSS）。[原文链接](https://cn.soyacincau.com/2026/12/13/proton-e-mas-5-2027-camo-spotted-testing-malaysia-skg/)
+- **消息称 TNG Digital 最快明年启动 IPO**（Lowyat.NET RSS）：马来西亚核心电子钱包与数字金融基础设施资本化动向。[原文链接](https://www.lowyat.net/2026/411470/report-tng-digital-ipo-next-year/)
+- **RHB 银行将于 2027 年 1 月 1 日起调整商家 DuitNow QR 手续费**（圓夢地帶 RSS）。[原文链接](https://www.winrayland.com/2026/12/rhbqr.html)
+- **2027 年第一阶段 STR（关爱援助金）预计于明年 1 月发放**（圓夢地帶 RSS）。[原文链接](https://www.winrayland.com/2026/12/Fasa1STR.html)
+- **顶配版 Xiaomi 18 Pro Max（16GB + 1TB）即将在马来西亚上市**（SoyaCincau 中文版 RSS）。[原文链接](https://cn.soyacincau.com/2026/12/13/xiaomi-18-pro-max-with-16gb-ram-and-1tb-storage-is-coming-to-malaysia-soon-skg/)
+- **区域协同**：中国—印尼人工智能应用合作中心启动（36氪 RSS）。[原文链接](https://36kr.com/newsflashes/4110168638293761?f=rss)
+
+---
+
+## 四、每日 GitHub 趋势精选
+
+以下为 `github-trending-today`（实时榜 #1–#12）与 `github-trending-daily`（RSS 榜 #1–#12）合并去重并剔除无关内容后的高价值工程仓库精选：
+
+| 排名 / 来源 | 仓库名称 | 核心能力 | 与个人技术栈关联 |
+| --- | --- | --- | --- |
+| 热榜 #1 / RSS #1 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | 本地沙盒 + SQLite FTS5 检索插件，将工具输出移出 Coding Agent 上下文窗口（号称减少 99% 上下文占用，零遥测） | 直接支持 Claude Code、Codex、OpenCode、Gemini CLI 等多 Agent 工作台，适合长会话降本防截断 |
+| 热榜 #2 / RSS #10 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 约束 AI Coding Agent 遵循极简代码原则（v5 重构，主打减少冗余代码、耗时与 Token 消耗） | 可作为个人 Agent Rules / Skill 设计的极简主义工程参考 |
+| 热榜 #3 / RSS #6 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Cloudflare 官方开源多阶段代码安全审计 `SKILL.md`，输出可机读、独立验证的漏洞报告并支持 CI 增量审查 | 直接契合本机 `SKILL.md` 体系与 Cloudflare 插件生态，可即插即用 |
+| RSS #2 | [zed-industries/gpui](https://github.com/zed-industries/gpui) | Zed 团队开源的 Rust GPU 加速跨平台 UI 框架，结合立即模式与保留模式，原生支持 Linux/macOS/Windows/WASM | 高价值 Rust 桌面图形基建，适配 Linux Wayland/Vulkan 生态 |
+| 热榜 #7 | [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | Rust 编写的单命令 CLI 工具（40k+ Stars），根据本机硬件规格自动匹配可运行的开源模型与量化方案 | 极适合本机 AMD RX 9060 XT Linux 环境快速评估本地量化模型显存与适配度 |
+| 热榜 #8 / RSS #9 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | Nous Research 开源的自进化 AI Agent，内置经验学习闭环，可在使用中自动创建与迭代 Skill 并持久化记忆 | 本机已安装 `code-mate-hermes` 技能，可跟踪其上游 Skill 自动演化机制 |
+| 热榜 #6 | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) | TypeScript 编写的 AI Web/API 渗透测试 Agent（53k+ Stars），分析源码并执行真实 PoC 验证漏洞 | 与 RSS #4 [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)（被美国《TRACE Act》点名）共同反映自主攻防 Agent 爆发 |
+| 热榜 #5 / RSS #7 | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 开源实时全球情报面板，自带 REST API 与 MCP Server，聚合地缘、航运咽喉、市场与国家风险 | 原生提供 MCP Server，可与 TrendRadar 互补用于宏观与地缘追踪 |
+| RSS #11 | [weave-os/router](https://github.com/weave-os/router) | Agent 系统模型路由代理，兼容 Anthropic / OpenAI / Gemini API，按请求复杂度动态分发模型 | 适合多模型工作台做成本/能力分级路由参考 |
+| 热榜 #12 | [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) | Go 编写的单二进制自托管客服工单系统（3.8k+ Stars），轻量替代 Intercom / Zendesk / Chatwoot | 优秀的 Go 单文件自托管工程范例，轻量低运维 |
+| RSS #5 | [PathOfBuildingCommunity/PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | 《流放之路 2》离线构筑计算器（完整攻防/DPS/技能树模拟），随正式版热度冲榜 | 硬核 ARPG 玩家与构筑研究必备开源工具 |
+
+*其余上榜工程仓库备忘*：[langbot-app/LangBot](https://github.com/langbot-app/LangBot)（多平台聊天机器人 Agent 编排）、[CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot)（企业级自托管 AI Coworker）、[shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos)（金融市场基础模型，48.9k Stars）、[MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI)（全离线 Python Agent 框架，10.1k Stars）、[antoniaci/blackbird](https://github.com/antoniaci/blackbird)（开源 OSINT 账号检索工具，10.5k Stars）。
+
+---
+
+## 五、跨日趋势信号与明日关注点
+
+1. **AI 开源分发的「合规分水岭」正在逼近**：今日同时出现《TRACE Act》开源权重 KYC 草案、GitHub 趋势榜三大自主攻防/审计工具（`security-audit-skill`、`shannon`、`ARTEX`）齐聚、以及密码学家联名要求获取前沿模型权限，三条线共同指向「AI 安全能力外溢引发强制实名与分发壁垒」。建议持续关注本地核心开源权重与工具镜像的离线备份策略。
+2. **形式化数学验证与长时自治 Agent 双线跃升**：OpenAI `openai/math` 的 12 篇手稿与 GPT-6.3 Astra 的 24 小时 Persistent Mode 同步发酵，明日重点跟踪数论社区对 `ComparatorChallenges` 定义等价性的独立评审进展，以及 GPT-6.3 Astra 在真实编码基准中的社区长测反馈。
+3. **明日（12 月 14 日）与后日（12 月 15 日）关键宏观/政策节点**：
+   - **12 月 14 日（周一）**：A 股多只重要指数样本股调整正式生效；迈阿密 G20 峰会日程开启；欧洲、英国、日本央行下周议息周进入预热期，警惕全球利率预期扰动科技股估值。
+   - **12 月 15 日（周二）**：美国 BIS 针对量子计算与背面供电（BSPDN）的全球出口许可临时最终规则正式生效；中美领导人迈阿密 G20 晚宴会晤围绕贸易、AI 与能源释放的政策信号。
+4. **本地 Linux 与马来西亚消费电子观察**：跟踪 AMD FastFlowLM 1.0.16 Linux OGA-HIPEP 在 RDNA 4 显卡上的社区实测表现，以及马来西亚 NACSA 针对 Petron 遭袭事件后续披露的攻击技战术细节。

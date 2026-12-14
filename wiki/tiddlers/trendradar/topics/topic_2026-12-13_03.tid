@@ -1,0 +1,34 @@
+caption: 美国 AI 监管与出口管制双线收紧：《TRACE Act》拟对开源模型下载实行 KYC，BIS 落地量子与背面供电全球许可
+created: 20261213133000000
+modified: 20261213133000000
+note-title: 美国 AI 监管与出口管制双线收紧：《TRACE Act》拟对开源模型下载实行 KYC，BIS 落地量子与背面供电全球许可
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-12
+title: TrendRadar/深度议题/2026-12-13-03
+tr-char-count: 1792
+tr-daily-ref: TrendRadar/日报/2026-12-13
+tr-date: 2026-12-13
+tr-domain: 芯片管制与宏观财经
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-13 日报全文|TrendRadar/日报/2026-12-13]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-13]]
+
+# 美国 AI 监管与出口管制双线收紧：《TRACE Act》拟对开源模型下载实行 KYC，BIS 落地量子与背面供电全球许可
+
+- **归档日期**：`2026-12-13` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-12-13]]
+
+- **一手已核实事实**：
+  - **开源模型立法博弈**：微软总裁 Brad Smith 倡议面向云服务商引入金融级 KYC 后次日，美国国会议员抛出 11 页《TRACE Act》法案草案，以打击黑客溯源为由（并点名开源渗透工具 ARTEX），拟要求 Hugging Face、GitHub 等平台对「受关注国家」开发或超过商务部能力门槛的前沿开源模型及其**微调、蒸馏、合并、量化衍生品（含 GGUF/LoRA）**实施下载实名登记（收集姓名、国家、机构、验证邮箱/手机号、下载 IP 与时间戳），上传者须提供身份证件或受益人证明，违规平台每次最高罚 5 万美元、个人最高罚 1 万美元。
+  - **巨头博弈与社区反应**：Anthropic CEO Dario Amodei 12 月 7 日长文承认曾深度参与起草加州 SB 1047 替代架构及多州严格 AI 法案，引发前白宫 AI 沙皇 David Sacks 公开预警「未来三个月是美国新国会 AI 立法决战」。英伟达今年 9 月宣布以 129.3 亿美元收购 Hugging Face（尚待审批），并于 12 月 9 日财报中将开源 AI 监管列为重大风险。MiniMax 开源负责人 Ryan Lee 12 月 10–11 日直言「若引入 KYC，Hugging Face 必死」，并发布 11 条开源模型 P2P 磁力链接（Pirate Face）。
+  - **BIS 硬件/EDA 出口管制实锤**：12 月 12 日披露的美国《联邦公报》显示，美国商务部工业与安全局（BIS）发布临时最终规则，自 **2026 年 12 月 15 日起生效**（60 天评议期），新增 4 项、修订 4 项出口管制分类编码，对**大型氦制冷系统、低温电子设计自动化软件（Cryo-ECAD）、超稳定谐振腔，以及背面供电（BSPDN）半导体开发与生产软件/技术**实施全球范围出口许可要求。同期逾百位密码学家联名致信 Anthropic 与 OpenAI，要求向学术界开放前沿模型以评估加密安全风险。
+- **影响及趋势研判**：
+  - **对本地开源 AI 与芯片算力链路**：若《TRACE Act》推进，将直接冲击全球本地量化（GGUF/MLX/vLLM）与 CI 自动化拉取工作流，加速模型分发向去中心化 P2P（磁力/IPFS）及国内镜像源（如魔搭 ModelScope，今日小众软件报道 Strata 0.2.30 已原生接入魔搭）迁移。而 BIS 将背面供电（BSPDN）纳入全球管制，实质上是在 2nm 以下先进制程的供电架构环节进一步锁死外部追赶路径。
+  - **后续观察节点**：12 月 15 日 BIS 规则正式生效后的行业细则解读；美国新一届国会开局后《TRACE Act》的委员会排期与英伟达收购 Hugging Face 的反垄断/国安审查进展。
+- **原文链接**：
+  - 华尔街见闻（#1）：[扳倒黄仁勋只是开始？未来3个月大博弈，目标“封杀”开源模型](https://wallstreetcn.com/articles/3787976)
+  - 法广 RFI：[美将对特定量子及半导体商品、软件和技术实施全球出口许可要求](https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261212-%E7%BE%8E%E5%B0%86%E5%AF%B9%E7%89%B9%E5%AE%9A%E9%87%8F%E5%AD%90%E5%8F%8A%E5%8D%8A%E5%AF%BC%E4%BD%93%E5%95%86%E5%93%81-%E8%BD%AF%E4%BB%B6%E5%92%8C%E6%8A%80%E6%9C%AF%E5%AE%9E%E6%96%BD%E5%87%BA%E5%8F%A3%E8%AE%B8%E5%8F%AF%E8%A6%81%E6%B1%82)
+  - 硬是要學：[逾百位密碼學家聯名致信 Anthropic 與 OpenAI](https://www.soft4fun.net/tech/news/cryptographers-letter-anthropic-openai-model-access.htm)
+
+---
