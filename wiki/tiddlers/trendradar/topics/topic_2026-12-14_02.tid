@@ -1,0 +1,30 @@
+caption: Google Antigravity CLI 后台任务日志写入放大事故（3.5 小时写盘 287 GB）与 Agent 上下文工程演进
+created: 20261214133000000
+modified: 20261214133000000
+note-title: Google Antigravity CLI 后台任务日志写入放大事故（3.5 小时写盘 287 GB）与 Agent 上下文工程演进
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-14-02
+tr-char-count: 1304
+tr-daily-ref: TrendRadar/日报/2026-12-14
+tr-date: 2026-12-14
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-14 日报全文|TrendRadar/日报/2026-12-14]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-14]]
+
+# Google Antigravity CLI 后台任务日志写入放大事故（3.5 小时写盘 287 GB）与 Agent 上下文工程演进
+
+- **归档日期**：`2026-12-14` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-14]]
+
+- **一手已核实事实**：
+  1. 今日登上 Hacker News 热门的 GitHub Issue（`google-antigravity/antigravity-cli#1641`）披露：在 Linux x86_64 环境下使用 `agy 1.5.11` 时，一个转入后台执行（`WaitMsBeforeAsync: 5000`）且每秒重绘状态栏的测试运行器在模型回合结束后未被终止，导致 `agy` 进程每秒将整个输出文件（`task-107.log`，体积约 25 MB）截断并从头重写。
+  2. 实测数据显示：按 5 ms 间隔采样该文件 inode，6 秒内出现 7 次归零并按 1 MB 步进重写至 25 MB；`/proc/<pid>/io` 的 `write_bytes` 在 10 秒内增长 **252 MB**，约 3.5 小时累计向磁盘写入 **287 GB**（同期同机其他 `agy` 进程 3 天仅写 0–3 GB）。报告同时提及对话 SQLite 数据库存在轻度 WAL 写放大（`#1486`，约 0.5 MB/s）。该 Issue 已标记 `1.5.30`、`bug`、`comp:agent capabilities` 与 `performance`。
+  3. 同一天 GitHub Trending 排名第 2 的 `mksglu/context-mode`（38K Stars、110 万 npm 下载）则从另一端切入 Agent I/O 膨胀问题：通过本地沙盒与 SQLite FTS5 全文检索将工具输出隔离在上下文窗口之外，宣称可减少 99% 上下文输入字节，已适配 Claude Code、Codex、OpenCode、Gemini CLI 等 11 款编码 Agent。
+- **核心拆解与实际影响**：
+  - 对日常在 Linux（Ubuntu 26.04 + NVMe SSD）重度运行 Antigravity CLI / IDE 的个人工作流具有直接工程警示意义：后台任务若触发周期性终端重绘（如进度条、watch 模式测试器）且未显式终止，全量覆写机制会快速消耗 SSD TBW 寿命并拖垮磁盘 I/O。
+  - 结合 `context-mode` 的走红可见，编码 Agent 工程化瓶颈已从“模型代码生成能力”转向“运行时 I/O 治理、后台进程生命周期管理与上下文窗口压缩”。
+- **后续观察节点**：跟踪 `antigravity-cli#1641` 在 `1.5.30` 及后续版本中是否改为增量追加（append-only）并增加孤儿后台任务自动清理；评估本地 `agy` 版本是否受该缺陷影响。
+- **原始链接**：[GitHub Issue #1641](https://github.com/google-antigravity/antigravity-cli/issues/1641) ｜ [mksglu/context-mode](https://github.com/mksglu/context-mode)

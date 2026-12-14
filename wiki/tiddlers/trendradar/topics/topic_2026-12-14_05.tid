@@ -1,0 +1,32 @@
+caption: 微软 Azure 全球 64 区域故障超 8 小时与 Meta 中断同日波及马来西亚；TNB 完成退役电动车电池储能（ReBESS）实测
+created: 20261214133000000
+modified: 20261214133000000
+note-title: 微软 Azure 全球 64 区域故障超 8 小时与 Meta 中断同日波及马来西亚；TNB 完成退役电动车电池储能（ReBESS）实测
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-14-05
+tr-char-count: 1730
+tr-daily-ref: TrendRadar/日报/2026-12-14
+tr-date: 2026-12-14
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-14 日报全文|TrendRadar/日报/2026-12-14]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-14]]
+
+# 微软 Azure 全球 64 区域故障超 8 小时与 Meta 中断同日波及马来西亚；TNB 完成退役电动车电池储能（ReBESS）实测
+
+- **归档日期**：`2026-12-14` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-14]]
+
+- **一手已核实事实**：
+  1. 马来西亚时间 **12 月 14 日凌晨 1:30**（UTC 12 月 13 日 17:30）起，微软 Azure Storage 底层基础设施在全球 **64 个区域**爆发故障并持续超过 8–9 小时，**西马（Malaysia West）**区域受波及，Azure Cosmos DB、SQL Database、Key Vault、Storage Accounts 与 Virtual Machines 均亮红灯；印度 IndiGo 航空亦因云故障出现航班延误。微软初步排查指向管理底层存储服务器的 Host Agent 组件 **`RDAgent`** 出现内存损坏并崩溃，排除了网络攻击，怀疑源于近期软件或配置变更；暂停部署后故障扩散放缓。
+  2. 同日，Meta 旗下 WhatsApp、Facebook、Instagram 与 Threads 出现全球性媒体发送与连接故障，马来西亚用户同样受影响，随后陆续恢复。
+  3. 在马来西亚本土新能源领域，国能研发机构（TNB Research）与梳邦再也储能企业 Reactive Energy Sdn Bhd（RESB）在财政部（MOF）、科艺部（MOSTI）及 Cradle Fund 联合主导的 BIG 1.0 计划（最高 200 万令吉配套拨款）下，完成了 **ReBESS（退役电动车电池梯次利用储能系统）**实测：团队利用自研电池测试系统（BTS）对拆解自 **Proton e.MAS 7、BYD K9 电动巴士与 Tesla Model S** 的退役电池模组进行了工作电压、循环性能、脉冲恢复与直流内阻（DCIR）分级评估。当前已在加影国能大学（UNITEN）国家能源中心投运一套采用 BYD 电池、容量 **236 kWh / 105 kW**、具备液冷与气溶胶灭火的 IP55 储能柜。
+- **核心拆解与实际影响**：
+  - 微软在 11 月 M365 全球宕机后仅隔一个月再次因内部配置/软件变更引发 64 区域存储层雪崩，说明单点云基础设施的变更爆炸半径依然严峻。对个人与中小企业而言，核心知识库（Obsidian / TiddlyWiki）坚持本地优先（Local-First）与 Git/Syncthing 异地备份具备明确的风险对冲价值。
+  - TNB ReBESS 项目直接回应马来西亚电动车保有量快速攀升后的电池退役与电网削峰痛点。下一阶段 **Project PRIME** 拟整合 50 组退役电池包建设 **1 MW / 500 kWh**（支撑 30 分钟电网调度）并网示范工程，计划 2027 年 6 月启动、2029 年 12 月投运，为本地 BYD 与 Proton e.MAS 车主生态补齐后端循环闭环。
+- **后续观察节点**：微软发布 `RDAgent` 内存损坏事故的正式事后复盘（PIR）；TNB Project PRIME 是否获 MOSTI 正式批复拨款及电价侧商业模式落地。
+- **原始链接**：[SoyaCincau 中文版 Azure 报道](https://cn.soyacincau.com/2026/12/14/microsoft-azure-global-outage-affect-storage-infrastructure-xrs/) ｜ [澎湃新闻 Azure 故障追踪](https://www.thepaper.cn/newsDetail_forward_34693339) ｜ [SoyaCincau TNB ReBESS 详报](https://soyacincau.com/2026/12/14/tnb-reactive-energy-test-used-proton-emas-7-byd-tesla-battery-rebess/) ｜ [Lowyat.NET Meta 故障报道](https://www.lowyat.net/2026/411530/facebook-instagram-whatsapp-disruptions/)
+
+---
