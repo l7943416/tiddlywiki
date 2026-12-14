@@ -19,6 +19,7 @@ from pathlib import Path
 
 TRENDRADAR_ROOT = Path("/home/l7943416/Applications/TrendRadar")
 REPORTS_DIR = TRENDRADAR_ROOT / "output" / "reports"
+ANTIGRAVITY_REPORTS_DIR = REPORTS_DIR / "antigravity"
 NEWS_DB_DIR = TRENDRADAR_ROOT / "output" / "news"
 RSS_DB_DIR = TRENDRADAR_ROOT / "output" / "rss"
 INTERESTS_FILE = TRENDRADAR_ROOT / "config" / "ai_interests.txt"
@@ -241,55 +242,83 @@ def classify_domain(title: str, body: str) -> str:
 
 
 def load_antigravity_digests() -> dict[str, dict]:
-    """Load all scheduled Antigravity daily-trendradar-digest reports keyed by YYYY-MM-DD."""
+    """Load all scheduled Antigravity daily-trendradar-digest reports keyed by YYYY-MM-DD.
+
+    Reads both historical sidecar conversation transcripts and canonical on-disk
+    digests written by the scheduled task to output/reports/antigravity/YYYY-MM-DD.md
+    (avoiding any transcript-flush race condition when publishing within the same run).
+    """
     digests: dict[str, dict] = {}
-    if not SIDECAR_EVENTS_DIR.exists():
-        return digests
+    if SIDECAR_EVENTS_DIR.exists():
+        for ev_path in sorted(SIDECAR_EVENTS_DIR.glob("*.json")):
+            try:
+                ev = json.loads(ev_path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            cid = ev.get("payload", {}).get("newConversation", {}).get("conversationId", "")
+            if not cid:
+                continue
+            fname = ev_path.name
+            date_str = f"{fname[:4]}-{fname[4:6]}-{fname[6:8]}"
+            t_full = BRAIN_DIR / cid / ".system_generated" / "logs" / "transcript_full.jsonl"
+            t_compact = BRAIN_DIR / cid / ".system_generated" / "logs" / "transcript.jsonl"
+            src_path = t_full if t_full.exists() else t_compact
+            if not src_path.exists():
+                continue
 
-    for ev_path in sorted(SIDECAR_EVENTS_DIR.glob("*.json")):
-        try:
-            ev = json.loads(ev_path.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        cid = ev.get("payload", {}).get("newConversation", {}).get("conversationId", "")
-        if not cid:
-            continue
-        fname = ev_path.name
-        date_str = f"{fname[:4]}-{fname[4:6]}-{fname[6:8]}"
-        t_full = BRAIN_DIR / cid / ".system_generated" / "logs" / "transcript_full.jsonl"
-        t_compact = BRAIN_DIR / cid / ".system_generated" / "logs" / "transcript.jsonl"
-        src_path = t_full if t_full.exists() else t_compact
-        if not src_path.exists():
-            continue
+            candidates: list[tuple[int, str, str]] = []
+            with src_path.open("r", encoding="utf-8", errors="replace") as f:
+                for line in f:
+                    if not line.strip():
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except Exception:
+                        continue
+                    if row.get("type") == "PLANNER_RESPONSE":
+                        content = str(row.get("content") or "")
+                        if len(content) >= 5000 and (
+                            "数据覆盖" in content or "重点事件" in content or "兴趣域" in content
+                        ):
+                            candidates.append((len(content), row.get("created_at") or "", content))
+            if not candidates:
+                continue
+            best_len, created_iso, best_text = max(candidates, key=lambda x: x[0])
+            prev = digests.get(date_str)
+            if prev is None or best_len > len(prev["raw_text"]):
+                digests[date_str] = {
+                    "date": date_str,
+                    "source": "Antigravity 解读",
+                    "source_tag": "Antigravity解读",
+                    "conversation_id": cid,
+                    "created_iso": created_iso,
+                    "raw_text": best_text,
+                }
 
-        candidates: list[tuple[int, str, str]] = []
-        with src_path.open("r", encoding="utf-8", errors="replace") as f:
-            for line in f:
-                if not line.strip():
-                    continue
-                try:
-                    row = json.loads(line)
-                except Exception:
-                    continue
-                if row.get("type") == "PLANNER_RESPONSE":
-                    content = str(row.get("content") or "")
-                    if len(content) >= 5000 and (
-                        "数据覆盖" in content or "重点事件" in content or "兴趣域" in content
-                    ):
-                        candidates.append((len(content), row.get("created_at") or "", content))
-        if not candidates:
-            continue
-        best_len, created_iso, best_text = max(candidates, key=lambda x: x[0])
-        prev = digests.get(date_str)
-        if prev is None or best_len > len(prev["raw_text"]):
-            digests[date_str] = {
-                "date": date_str,
-                "source": "Antigravity 解读",
-                "source_tag": "Antigravity解读",
-                "conversation_id": cid,
-                "created_iso": created_iso,
-                "raw_text": best_text,
-            }
+    if ANTIGRAVITY_REPORTS_DIR.exists():
+        for md_path in sorted(ANTIGRAVITY_REPORTS_DIR.glob("20*.md")):
+            m = re.match(r"^(20\d{2}-\d{2}-\d{2})\.md$", md_path.name)
+            if not m:
+                continue
+            date_str = m.group(1)
+            raw_text = md_path.read_text(encoding="utf-8").strip()
+            if len(raw_text) < 1500 or not (
+                "数据覆盖" in raw_text or "重点事件" in raw_text or "兴趣域" in raw_text
+            ):
+                continue
+            prev = digests.get(date_str)
+            if prev is None or len(raw_text) >= int(len(prev["raw_text"]) * 0.85):
+                digests[date_str] = {
+                    "date": date_str,
+                    "source": "Antigravity 解读",
+                    "source_tag": "Antigravity解读",
+                    "file_name": md_path.name,
+                    "created_iso": datetime.fromtimestamp(
+                        md_path.stat().st_mtime, tz=timezone.utc
+                    ).isoformat(),
+                    "raw_text": raw_text,
+                }
+
     return digests
 
 
