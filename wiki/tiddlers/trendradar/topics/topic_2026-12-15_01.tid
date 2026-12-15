@@ -1,0 +1,29 @@
+caption: OpenAI 发布 Skydive 与 Google 推出 Gemini Agent：AI 桌面接管与跨端主动代理进入正面交锋
+created: 20261215133000000
+modified: 20261215133000000
+note-title: OpenAI 发布 Skydive 与 Google 推出 Gemini Agent：AI 桌面接管与跨端主动代理进入正面交锋
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-15-01
+tr-char-count: 1671
+tr-daily-ref: TrendRadar/日报/2026-12-15
+tr-date: 2026-12-15
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-15 日报全文|TrendRadar/日报/2026-12-15]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-15]]
+
+# OpenAI 发布 Skydive 与 Google 推出 Gemini Agent：AI 桌面接管与跨端主动代理进入正面交锋
+
+- **归档日期**：`2026-12-15` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-15]]
+
+- **一手已核实事实**：
+  1. **OpenAI Skydive 架构与定价**（[华尔街见闻](https://wallstreetcn.com/articles/3788088)）：北京时间 12 月 15 日凌晨，OpenAI 发布桌面级 AI 智能体 **Skydive**，首发登陆 macOS 并面向 ChatGPT Pro 用户开放。其底层并非旗舰模型 GPT-6.3 Astra，而是轻量级模型 **GPT-6.1 Terra**；技术栈放弃了传统的周期性截屏方案，改为将实时桌面视频流与麦克风原始音频直接输入模型，实现默认 17 倍、最高 26 倍于人类手速的操作效率（每分钟超 300 次点击）。在 OSWorld 2.1 基准测试中，人类平均耗时 1.6 小时的任务，Skydive 不到 2 分钟即可完成。商业化层面，26 倍速档位需订阅每月 500 美元的 ChatGPT Pro 套餐，且因实时音视频流 Token 消耗极大，该档位额度每周仅支持使用 2.7 小时。同日，OpenAI 将 ChatGPT 的 Chat 与 Work 标签页合并为统一界面，并与 Codex 共享用量额度（Instant 模式纯文字对话仍不限量）。
+  2. **操作系统权限博弈**：Skydive 团队源自 OpenAI 去年收购的前苹果员工创业公司 Software Applications（原 Sky 项目）。由于 Skydive 需实时读取屏幕画面（含视频会议及摄像头窗口），苹果计划在本月推出的 **macOS 27.3** 中收紧权限，对第三方软件操控其他应用弹出多重安全警告并增加额外审批流程。
+  3. **Google 个人版 Gemini Agent 免费铺开**（[9to5Google](https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere/)）：Google 在面向 Workspace 推出数日后，于 12 月 14 日向普通用户免费开放 **Gemini Agent**（首批覆盖美国、加拿大、澳大利亚、韩国，支持 Android、iOS、Web、macOS 及 Windows）。其采用单线程持续对话与后台主动提醒模式（每日晨报、未付账单及日程冲突提醒），并在 Google Cloud 隔离虚拟机中运行网页浏览、调用 Google Password Manager 登录及（美国区）电话询价与 Google Pay 限额支付；同时 Gemini Live 也升级为代理模式，覆盖超 70 种语言。
+- **影响与趋势研判**：
+  - **交互范式与分发权双线竞争**：OpenAI 押注“低延迟实时音视频流 + 极速 GUI 操控”的本地接管路径，但高昂的推理成本（500 美元/月仅换 2.7 小时/周）决定了短期内难以普及，且直接触碰 OS 厂商的底层权限红线；Google 则凭借免费策略及 Gmail、Calendar、Password Manager、Android 原生入口的分发优势，抢占高频日常代理心智。
+  - **与个人技术栈的关联**：ChatGPT 与 Codex 共享额度策略直接影响多 Harness 工作流的配额规划；同时，CUA（Computer Use Agent）从“截屏回合制”迈向“实时流控”，未来向 Linux / Wayland 桌面迁移时，权限隔离（如 XDG Desktop Portal）与 Token 成本控制将是核心瓶颈。
+- **后续观察节点**：macOS 27.3 正式版对 Skydive 权限弹窗的实际拦截力度；OpenAI 是否下放 Skydive 至 Windows/Linux 或降低 Pro 档位门槛；Gemini Agent 2027 年初向东南亚（含马来西亚）扩区的节奏。

@@ -1,0 +1,167 @@
+caption: 2026-12-15 Antigravity 解读
+created: 20261215133000000
+modified: 20261215133000000
+note-title: 2026-12-15 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经
+title: TrendRadar/日报/2026-12-15
+tr-char-count: 17309
+tr-date: 2026-12-15
+tr-events-count: 4
+tr-highlights: OpenAI 发布 Skydive 与 Google 推出 Gemini A；DeepSeek V4.1-Flash-1214 发布：英伟达与昇腾 950；美国 BSPDN 出口管制 12 月 15 日生效叠加芯片股下挫：AI 算力 等 4 项
+tr-hotlist-count: 266
+tr-hotlist-ref: TrendRadar/热榜/2026-12-15
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 74
+tr-word-k: 17.3 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-14）|TrendRadar/日报/2026-12-14]] · [[当日全平台热榜（266 条）|TrendRadar/热榜/2026-12-15]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[AI 工程与大模型]` [[OpenAI 发布 Skydive 与 Google 推出 Gemini Agent：AI 桌面接管与跨端主动代理进入正面交锋|TrendRadar/深度议题/2026-12-15-01]]
+- `[芯片管制与宏观财经]` [[DeepSeek V4.1-Flash-1214 发布：英伟达与昇腾 950DT 联合训练落地，切入国产递归自我改进|TrendRadar/深度议题/2026-12-15-02]]
+- `[芯片管制与宏观财经]` [[美国 BSPDN 出口管制 12 月 15 日生效叠加芯片股下挫：AI 算力链面临政策与融资双重压力|TrendRadar/深度议题/2026-12-15-03]]
+- `[Linux 与开源系统]` [[Linux 底层与原生重编译进展：AMD 自研 OS 升级 Linux 7.3、Debian 14 确定冻结窗口与《王国之泪》PC 原生版提速|TrendRadar/深度议题/2026-12-15-04]]
+
+---
+# TrendRadar 每日热门话题深度解读（2026-12-15）
+
+## 一、数据覆盖与抓取状态
+
+- **时间基准**：本地系统时间 `2026-12-15T21:30:58+08:00`（`Asia/Kuala_Lumpur`），核对日期为 `2026-12-15`。
+- **系统与落盘状态**：TrendRadar 系统运行状态为 `healthy`，本地累计归档 25 天数据（`2026-11-11` 至 `2026-12-15`，总存储 `138.52 MB`），当日热榜与 RSS 数据均已完整入库。
+- **热榜抓取覆盖**：最新批次抓取时间戳为 `2026-12-15 20:31:02`，共返回 266 条记录，覆盖 12 个平台（百度热搜 30、bilibili 热搜 30、抖音 30、贴吧 30、今日头条 30、微博 30、澎湃新闻 20、知乎 20、财联社热门 13、凤凰网 12、GitHub 每日趋势 11、华尔街见闻 10）。
+- **GitHub 每日趋势覆盖**：`github-trending-today` 返回 11 个实时上榜仓库（20:31 批次），`github-trending-daily` RSS 返回 13 个带简介仓库（`2026-12-15 20:57:48` 抓取），合并去重后共 19 个候选仓库（已剔除成人内容聚合仓库 `twobirdsfly/Hentai-Park` 及已弃用仓库 `openai/skills` 的重复推荐）。
+- **RSS 订阅覆盖**：当日共 79 个活跃订阅源有更新，近 1 日最新快照拉取 250 条，涵盖 36氪、The Register、Phoronix、GamingOnLinux、Hacker News、开源中国、超能网、Lowyat.NET、SoyaCincau（中/英文）、MDROID、圓夢地帶等核心信源。远程存储未配置，无数据缺口。
+
+---
+
+## 二、重点事件深度解读
+
+### 1. OpenAI 发布 Skydive 与 Google 推出 Gemini Agent：AI 桌面接管与跨端主动代理进入正面交锋
+
+- **一手已核实事实**：
+  1. **OpenAI Skydive 架构与定价**（[华尔街见闻](https://wallstreetcn.com/articles/3788088)）：北京时间 12 月 15 日凌晨，OpenAI 发布桌面级 AI 智能体 **Skydive**，首发登陆 macOS 并面向 ChatGPT Pro 用户开放。其底层并非旗舰模型 GPT-6.3 Astra，而是轻量级模型 **GPT-6.1 Terra**；技术栈放弃了传统的周期性截屏方案，改为将实时桌面视频流与麦克风原始音频直接输入模型，实现默认 17 倍、最高 26 倍于人类手速的操作效率（每分钟超 300 次点击）。在 OSWorld 2.1 基准测试中，人类平均耗时 1.6 小时的任务，Skydive 不到 2 分钟即可完成。商业化层面，26 倍速档位需订阅每月 500 美元的 ChatGPT Pro 套餐，且因实时音视频流 Token 消耗极大，该档位额度每周仅支持使用 2.7 小时。同日，OpenAI 将 ChatGPT 的 Chat 与 Work 标签页合并为统一界面，并与 Codex 共享用量额度（Instant 模式纯文字对话仍不限量）。
+  2. **操作系统权限博弈**：Skydive 团队源自 OpenAI 去年收购的前苹果员工创业公司 Software Applications（原 Sky 项目）。由于 Skydive 需实时读取屏幕画面（含视频会议及摄像头窗口），苹果计划在本月推出的 **macOS 27.3** 中收紧权限，对第三方软件操控其他应用弹出多重安全警告并增加额外审批流程。
+  3. **Google 个人版 Gemini Agent 免费铺开**（[9to5Google](https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere/)）：Google 在面向 Workspace 推出数日后，于 12 月 14 日向普通用户免费开放 **Gemini Agent**（首批覆盖美国、加拿大、澳大利亚、韩国，支持 Android、iOS、Web、macOS 及 Windows）。其采用单线程持续对话与后台主动提醒模式（每日晨报、未付账单及日程冲突提醒），并在 Google Cloud 隔离虚拟机中运行网页浏览、调用 Google Password Manager 登录及（美国区）电话询价与 Google Pay 限额支付；同时 Gemini Live 也升级为代理模式，覆盖超 70 种语言。
+- **影响与趋势研判**：
+  - **交互范式与分发权双线竞争**：OpenAI 押注“低延迟实时音视频流 + 极速 GUI 操控”的本地接管路径，但高昂的推理成本（500 美元/月仅换 2.7 小时/周）决定了短期内难以普及，且直接触碰 OS 厂商的底层权限红线；Google 则凭借免费策略及 Gmail、Calendar、Password Manager、Android 原生入口的分发优势，抢占高频日常代理心智。
+  - **与个人技术栈的关联**：ChatGPT 与 Codex 共享额度策略直接影响多 Harness 工作流的配额规划；同时，CUA（Computer Use Agent）从“截屏回合制”迈向“实时流控”，未来向 Linux / Wayland 桌面迁移时，权限隔离（如 XDG Desktop Portal）与 Token 成本控制将是核心瓶颈。
+- **后续观察节点**：macOS 27.3 正式版对 Skydive 权限弹窗的实际拦截力度；OpenAI 是否下放 Skydive 至 Windows/Linux 或降低 Pro 档位门槛；Gemini Agent 2027 年初向东南亚（含马来西亚）扩区的节奏。
+
+### 2. DeepSeek V4.1-Flash-1214 发布：英伟达与昇腾 950DT 联合训练落地，切入国产递归自我改进
+
+- **一手已核实事实**（[华尔街见闻](https://wallstreetcn.com/articles/3788055)、[澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34697704)）：
+  1. **异构联合训练与上线**：DeepSeek 迭代发布 **V4.1-Flash-1214**，明确采用**英伟达与华为昇腾 950DT GPU 联合训练**。官方网页端、App 与 API 已同步切换，API 调用方式不变；MiniMax 等厂商已第一时间完成自部署（[超能网](https://www.expreview.com/115748.html)）。
+  2. **工程效能与 CUA 生态适配**：官方基准显示，新版本整体性能媲美参数规模为其数倍的开源模型（但仍与海外顶尖闭源模型存在差距）。相较 1017 版本，在输出长度相近条件下通过**并行工具调用**大幅压缩工具等待轮次，在编程评测 DeepSWE v1.1 与长程终端任务 Terminal-Bench 4.1 上显著推进了“性能—墙钟时间”帕累托前沿。同时，模型强化了后台自主操作电脑（CUA）能力，原生适配 **DeepSeek Harness（0.3.0-rc2）**、**Codex**、**Claude Code** 及 **OpenCode**，支持 DSH CUA、Trycua、Codex CUA 等后端。
+  3. **递归自我改进（RSI）布局**：针对模型自我训练所需的底层工程能力，DeepSeek 构建了两套内部评测集：`Internal-RSI-Infra-Bench`（覆盖分布式并行通信、RL 基础设施、Agent Harness 开发、容错存储与大集群故障排查）与 `Internal-Ascend-Kernel-Bench`（专门评测在昇腾 950DT 上编写复杂算子的能力）。
+- **影响与趋势研判**：
+  - **国产算力跨过“可用”向“异构混训”迈进**：在海外算力供应持续受限背景下，DeepSeek 用真实迭代版本验证了英伟达与昇腾 950DT 混训的可行性，并尝试用模型自身反哺昇腾算子编写（Ascend Kernel），直接缓解国产卡软件栈与算子生态的长期短板。
+  - **与个人技术栈的关联**：V4.1-Flash-1214 原生兼容 Codex、Claude Code、OpenCode 且优化了并行工具调用的墙钟耗时，适合作为低成本高并发的编码与终端代理备选模型，值得在多 Harness 路由中实测其工具调用稳定性。
+- **后续观察节点**：社区在独立基准与真实代码库中对 V4.1-Flash-1214 的复现表现；国产算力超节点与海光深算四号（DCU-4G）等硬件在后续大模型训练中的实际渗透率。
+
+### 3. 美国 BSPDN 出口管制 12 月 15 日生效叠加芯片股下挫：AI 算力链面临政策与融资双重压力
+
+- **一手已核实事实**：
+  1. **BSPDN 全球出口管制生效**（[超能网](https://www.expreview.com/115770.html)）：美国商务部工业与安全局（BIS）发布新规，自 **2026 年 12 月 15 日**起对背面供电网络（BSPDN）相关 EDA 设计软件（新增 ECCN `3D007`）及制造工艺技术/配方（新增 ECCN `3E005`）实施全球出口管制，覆盖所有位于美国及 A:5 盟国以外的芯片开发者，甚至波及美国企业海外研发与生产基地（如 Intel 采用 PowerVia 技术的以色列团队，因以色列不在 STA 许可例外范围内，需逐案申请许可；爱尔兰则受豁免）。台积电 A16 制程（Super Power Rail）在 A:5 以外的客户同样面临美国 EDA 软件合规新门槛。晶圆键合机与减薄设备暂未纳入本次清单。
+  2. **美股芯片板块重挫与融资预警**（[华尔街见闻](https://wallstreetcn.com/articles/3788013)）：美东时间周一（12 月 14 日），标普 500 跌 1.15%（报 6984.58）、道指跌 1.01%（报 48499.55），双双跌入较近期高点回撤超 10% 的调整区间；纳指跌 1.18%，50 日均线逼近下穿 200 日均线。费城半导体指数跌超 3%，**英伟达跌 3.07% 创年内新低**，英特尔跌 5.11%、高通跌 4.69%、德州仪器跌 5.08%。另据 RFI 报道，英伟达已暂停向中国客户供应多款符合美方规定的 AI 芯片（[法广](https://www.rfi.fr/cn/%E7%A7%91%E6%8A%80%E4%B8%8E%E6%96%87%E5%8C%96/20261215-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%9A%82%E5%81%9C%E5%90%91%E4%B8%AD%E5%9B%BD%E5%AE%A2%E6%88%B7%E4%BE%9B%E5%BA%94%E5%A4%9A%E6%AC%BE%E7%AC%A6%E5%90%88%E7%BE%8E%E5%9B%BD%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E8%A7%84%E5%AE%9A%E7%9A%84ai%E8%8A%AF%E7%89%87)）。信用市场上，数据中心运营商 Nscale 因资金紧张暂停西弗吉尼亚州项目，科技债与数据中心 CDS 利差扩大至本轮周期新高。
+  3. **甲骨文财报与鹰派利率预期**：甲骨文盘后公布第二财季云基建营收 100.4 亿美元（超预期 90.6 亿）、总营收 220.9 亿美元，称未来三年 AI 扩张资金到位并提前交付 OpenAI 超级数据中心，盘后一度涨超 4%，但电话会披露 RPO 缩水与创纪录资本开支后涨幅回吐。宏观层面，美联储上周加息 25 基点后，圣路易斯联储主席 Musalem 表态仍需“几次”加息，推动美元指数创 21 个月新高（105.96），现货黄金跌 1.8% 失守 3700 美元。
+- **影响与趋势研判**：
+  - **管制维度向 2nm 以下供电架构前移**：BSPDN 是 2nm/A16 时代突破功耗墙的关键工艺，BIS 将管制直接前置到 EDA 工具与工艺配方，意味着先进制程的全球研发协作（包括非 A:5 地区的外企分支）合规成本将显著抬升。
+  - **AI 基建叙事从“无上限扩张”转向“资本回报与信用审视”**：Nscale 停工与数据中心 CDS 走阔表明，高利率环境下重资产算力基建的融资链条开始承压；美股芯片走弱与 A 股国产算力链逆势走强形成鲜明分化。
+- **后续观察节点**：本周五美股 2.6 万亿美元“三巫日”期权到期波动；本周美国通胀数据及英、欧、日央行利率决议；台积电与 EDA 厂商对 3D007/3E005 细则的合规回应。
+
+### 4. Linux 底层与原生重编译进展：AMD 自研 OS 升级 Linux 7.3、Debian 14 确定冻结窗口与《王国之泪》PC 原生版提速
+
+- **一手已核实事实**：
+  1. **AMD Ryzen AI Developer Platform 升级 Linux 7.3**（[Phoronix](https://www.phoronix.com/news/Ryzen-AI-Dev-Platform-Linux-7.3)）：AMD 为其 Ryzen AI Halo 打造的内部开源发行版（基于 Debian 13.8）发布更新，内核升级至预计成为 2026 年 LTS 版本的 **Linux 7.3**，并反向移植了 AMD IOMMU **PerfOpt** 特性（为 AMD 核显系统带来 10%–20% 性能提升）；同时集成 **ROCm 10.1**、vLLM 0.33、PyTorch 2.14、Lemonade 2026.46.2，并将开发者中心包管理切换至 PackageKit。
+  2. **Debian 14 "Forky" 公布冻结时间表**（[Phoronix](https://www.phoronix.com/news/Debian-14-Freeze-Dates)）：Debian 发布团队宣布 Debian 14 初始冻结计划——2027 年 3 月 15 日过渡与工具链冻结、4 月 15 日软冻结、5 月 15 日硬冻结，目标在 2027 年下半年早于前代节奏发布正式版。同日，Wayland/Linux 输入栈 **libinput 1.33** 发布，新增 Click Lock 与 Left-Right-None 轻触支持（[Phoronix](https://www.phoronix.com/news/libinput-1.33)）。
+  3. **《塞尔达传说：王国之泪》PC 原生重编译 v0.5.3 发布**（[小众软件](https://www.appinn.com/totk-pc-recomp-0-5-3/)）：脱离传统模拟器的原生静态重编译项目 **TotK PC Recomp** 推出 v0.5.3，在 2017 年款 GTX 1050 Ti 笔记本上实现三场景全超 60 FPS（城镇 53.2→62.5 FPS，+17%；空岛飞行 50.4→60.8 FPS，+21%；岩石巨人战斗 58.5→63.6 FPS，+9%），超 25ms 慢帧数由 676 次骤降至 189 次（降幅约 72%）；同时将每小时 5–7GB 的图形管线缓存磁盘写入改为退出或每 30 分钟按需保存，并加入图形化启动器与在线更新机制。
+- **影响与趋势研判**：
+  - **AMD 官方下场维护 AI 优化 Debian 发行版**：AMD 同步跟进 Linux 7.3、ROCm 10.1 与 IOMMU PerfOpt，对 Linux 桌面及 AMD 显卡用户（含 RDNA 4 / RX 9000 系列）而言，上游内核与 ROCm 栈的协同收敛将持续改善开箱体验。
+  - **静态重编译正在改写主机保存与 PC 运行范式**：相较于 Ryujinx/Eden 等实时指令转译模拟器，TotK PC Recomp 通过原生重编译大幅压低了 CPU/GPU 开销并显著改善 SSD 写入寿命，标志着高复杂度主机游戏的 PC 化进入新阶段。
+- **后续观察节点**：AMD ROCm 10.1 与 Linux 7.3 对消费级 RX 9000 系列桌面卡的兼容性反馈；Debian 14 冻结前对 GNOME/KDE 及工具链版本的定型；TotK PC Recomp 后续对 Linux 原生构建的支持进展。
+
+---
+
+## 三、按 6 大兴趣域分类的当日热点精选清单
+
+### 1. AI 工程、智能体生态与大语言模型
+- **OpenAI 发布桌面级实时操控智能体 Skydive，合并 Chat/Work 并与 Codex 共享额度**（华尔街见闻 #3 / 知乎 #12 / 开源中国）— [华尔街见闻](https://wallstreetcn.com/articles/3788088) | [开源中国](https://www.oschina.net/news/504313/openai-skydive)
+- **DeepSeek V4.1-Flash-1214 发布：英伟达与昇腾 950DT 联合训练，强化 CUA 与国产 RSI 能力**（贴吧 #2 / 华尔街见闻 #9 / 澎湃新闻 #16）— [华尔街见闻](https://wallstreetcn.com/articles/3788055) | [澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34697704)
+- **OpenAI 宣称攻克比尔猜想（Beal's Conjecture）并放出预印本 PDF，引发学术与社区热议**（Hacker News / B站 #2）— [GitHub PDF](https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf)
+- **OpenAI 正式推出 GPT-6.3 Astra：首次原生理解音视频，单次任务可独立运行超 24 小时，写代码生成视频冲击专业视频模型**（澎湃新闻 #5 / T客邦）— [澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34697407) | [T客邦](https://www.techbang.com/posts/135665-openai-gpt-6-3-astra-native-audio-video-tasks)
+- **Google 免费向个人用户推出 Gemini Agent，支持跨端持续对话、后台主动提醒与云端隔离执行**（9to5Google / 超能网）— [9to5Google](https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere/) | [超能网](https://www.expreview.com/115758.html)
+- **Go 官方发布 AI/LLM 辅助代码贡献新规范**（Phoronix）— [Phoronix](https://www.phoronix.com/news/Go-Guidelines-For-Ai-LLMs)
+- **国行 Apple Intelligence 随 iOS 27.3 正式落地，同时 Siri AI 设用量上限、Apple Watch 两项常驻监听 AI 功能因隐私争议延期**（爱范儿 / 少数派 / UNWIRE.HK）— [爱范儿](https://www.ifanr.com/1701630?utm_source=rss&utm_medium=rss&utm_campaign) | [少数派](https://sspai.com/post/120587)
+- **字节跳动上线 Seed3D 3.0，AI 3D 生成再度提速**（财联社热门 #13）— [财联社](https://www.cls.cn/detail/2562548)
+- **Strata 0.2.31 发布：新增 7 款本地量化模型，优化加载与下载体验**（小众软件）— [小众软件](https://www.appinn.com/strata-0-2-31/)
+
+### 2. Linux 系统工程、发行版与桌面/图形生态
+- **AMD 自研开源 OS（Ryzen AI Developer Platform）升级 Linux 7.3 内核、ROCm 10.1 与 IOMMU PerfOpt**（Phoronix）— [Phoronix](https://www.phoronix.com/news/Ryzen-AI-Dev-Platform-Linux-7.3)
+- **Debian 14 "Forky" 公布 2027 年 3–5 月冻结时间表，力争提前发布**（Phoronix）— [Phoronix](https://www.phoronix.com/news/Debian-14-Freeze-Dates)
+- **libinput 1.33 发布：新增 Click Lock 与 Left-Right-None 轻触配置**（Phoronix）— [Phoronix](https://www.phoronix.com/news/libinput-1.33)
+- **SteamOS 3.9.9 Beta 与 SteamOS 3.10.2 Preview 发布大量系统修复**（GamingOnLinux）— [GamingOnLinux](https://www.gamingonlinux.com/2026/12/steamos-3-9-9-beta-and-steamos-3-10-2-preview-bring-lots-of-fixes/)
+- **Red Hat 推出新版虚拟机迁移工具套件，直接瞄准微软 Hyper-V 工作负载**（The Register）— [The Register](https://www.theregister.com/virtualization/2026/12/15/red-hats-latest-vm-migration-kit-targets-microsofts-hyper-v/5316610)
+- **Ubuntu 文档团队负责人宣布离职，转向非洲开源生态建设**（开源中国）— [开源中国](https://www.oschina.net/news/504312)
+- **微软使用 Rust 重写 Xbox PC 应用：启动时间降至 1.7 秒，内存占用降低 70%**（超能网）— [超能网](https://www.expreview.com/115824.html)
+
+### 3. GitHub 每日趋势与高价值开源项目
+- 本领域完整合并去重榜单与技术栈适配评估详见下方「四、每日 GitHub 趋势精选」，当日核心聚焦 **AI 编程代理上下文压缩（`context-mode`）**、**自进化智能体（`hermes-agent`）**、**代理技能与插件生态（`superpowers`、`skills`、`openai/plugins`）** 及 **Rust 系统级重写（`horizon`、`llmfit`、`rusty-teams`）**。
+
+### 4. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+- **《王国之泪》PC 原生重编译版 TotK PC Recomp v0.5.3 发布：帧率提升 9%–21%，慢帧降 72%，大幅降低 SSD 缓存写入**（小众软件）— [小众软件](https://www.appinn.com/totk-pc-recomp-0-5-3/)
+- **GE-Proton 11-19 热修复发布，补齐此前遗漏的兼容层补丁**（GamingOnLinux）— [GamingOnLinux](https://www.gamingonlinux.com/2026/12/ge-proton-11-19-hotfix-released-to-fix-up-missing-patches/)
+- **P 社大战略新作《欧陆风云 V》（Europa Universalis V）Steam 限时免费试玩至 12 月 17 日**（GG.deals）— [GG.deals](https://gg.deals/freebie/europa-universalis-v-is-free-to-play-on-steam-until-december-17/)
+- **MicroProse 公布硬核单人太空沙盒新作《Wide Dark》**（GamingOnLinux）— [GamingOnLinux](https://www.gamingonlinux.com/2026/12/microprose-announced-wide-dark-an-ambitious-single-player-space-sandbox/)
+- **联想新版 Legion Go 2 掌机曝光，预计搭载 Intel Arc G3 Extreme 芯片**（超能网 / Lowyat.NET）— [超能网](https://www.expreview.com/115800.html) | [Lowyat.NET](https://www.lowyat.net/2026/411662/lenovo-legion-go-2-refresh-leak/)
+- **《BeamNG.drive》实装 0.41 版本更新，同步登陆 Steam 与 PS5**（机核）— [机核](https://www.gcores.com/articles/223551)
+- **《幻兽帕鲁》（Palworld）免费扩展包 Side by Side 正式上线**（GamingOnLinux）— [GamingOnLinux](https://www.gamingonlinux.com/2026/12/palworld-side-by-side-free-expansion-is-out-now/)
+
+### 5. 芯片出口管制、算力基建与宏观财经
+- **美国 BIS 针对背面供电（BSPDN）EDA 软件与工艺技术出台出口管制，12 月 15 日起生效**（超能网）— [超能网](https://www.expreview.com/115770.html)
+- **芯片股领跌拖累标普、道指跌入调整区间，英伟达创年内新低，科技与数据中心 CDS 利差走阔**（华尔街见闻 #1）— [华尔街见闻](https://wallstreetcn.com/articles/3788013)
+- **英伟达暂停向中国客户供应多款符合美方规定的 AI 芯片；涉转运英伟达芯片被起诉商人邵树伟辞去利通电子董事长职务**（法广 RFI）— [暂停供货](https://www.rfi.fr/cn/%E7%A7%91%E6%8A%80%E4%B8%8E%E6%96%87%E5%8C%96/20261215-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%9A%82%E5%81%9C%E5%90%91%E4%B8%AD%E5%9B%BD%E5%AE%A2%E6%88%B7%E4%BE%9B%E5%BA%94%E5%A4%9A%E6%AC%BE%E7%AC%A6%E5%90%88%E7%BE%8E%E5%9B%BD%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E8%A7%84%E5%AE%9A%E7%9A%84ai%E8%8A%AF%E7%89%87) | [利通电子](https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261215-%E6%B6%89%E8%BD%AC%E8%BF%90%E8%8B%B1%E4%BC%9F%E8%BE%BE%E8%8A%AF%E7%89%87-%E8%A2%AB%E7%BE%8E%E8%B5%B7%E8%AF%89%E5%95%86%E4%BA%BA%E9%82%B5%E6%A0%91%E4%BC%9F%E8%BE%9E%E5%8E%BB%E5%88%A9%E9%80%9A%E7%94%B5%E5%AD%90%E8%91%A3%E4%BA%8B%E9%95%BF%E7%AD%89%E8%81%8C%E5%8A%A1)
+- **海光发布国产高端 GPU 深算四号（DCU-4G）；新一代全国产超节点发布，运营商集采加速扩容**（36氪 / 财联社热门 #4）— [36氪](https://36kr.com/newsflashes/4113409743291913?f=rss) | [财联社](https://www.cls.cn/detail/2562692)
+- **甲骨文上季云基建营收增近 150% 并提前交付 OpenAI 超级数据中心，但 RPO 缩水与高额资本开支引发关注**（华尔街见闻 #6 / #10 / 财联社 #3）— [华尔街见闻](https://wallstreetcn.com/articles/3788083) | [财联社](https://www.cls.cn/detail/2562264)
+- **美欧英日央行或现同月加息窗口，圣路易斯联储主席 Musalem 称需“几次”加息；澳央行近 30 年首次抛售 36 吨黄金**（财联社热门 #6 / #9 / 华尔街见闻 #7）— [华尔街见闻](https://wallstreetcn.com/articles/3788061) | [财联社](https://www.cls.cn/detail/2562465)
+- **存储与供应链：Omdia 预测今年全球半导体营收达 1.9 万亿美元；SK 海力士拟赴日建后端厂；希捷证实明年 HDD 产能已售罄**（超能网 / T客邦）— [Omdia](https://www.expreview.com/115846.html) | [SK海力士](https://www.expreview.com/115862.html) | [希捷](https://www.techbang.com/posts/135667-seagate-hdd-capacity-sold-out-margin-soars)
+
+### 6. 马来西亚本地科技、新能源与生活政策动态
+- **马来西亚部分油站（如 Petron）升级支持新版大马卡（MyKad）非接触式 Tap 感应验证燃油补贴资格，免去插卡操作**（圓夢地帶 Dream Land）— [圓夢地帶](https://www.winrayland.com/2026/12/mykad-tap.html)
+- **Apple iCloud+ 马来西亚订阅新增整合 Apple TV、Apple Arcade 与 Music Select，最低月费维持 RM3.90**（SoyaCincau 中文版 / Lowyat.NET）— [SoyaCincau 中文版](https://cn.soyacincau.com/2026/12/15/apple-icloud-plus-include-apple-tv-arcade-music-select-malaysia-skg/) | [Lowyat.NET](https://www.lowyat.net/2026/411659/apple-icloud-plus-tv-arcade-musicselect/)
+- **Tune Talk 为 Epik+ 28 与 Epik+ 35 配套免费新增 RM5,000 摩托车个人意外险保障**（Lowyat.NET）— [Lowyat.NET](https://www.lowyat.net/2026/411668/tune-talk-rm5000-motorcycle-pa-coverage/)
+- **Acer Predator Atlas 8 掌机正式在马来西亚开卖，定价 RM7,999（首发附赠显示器）**（Lowyat.NET / MDROID）— [Lowyat.NET](https://www.lowyat.net/2026/411608/acer-predator-atlas-8-malaysia-rm7999/) | [MDROID](https://mdroid.my/cn/2026/12/15/acer-predator-atlas-8-malaysia-rm7999-launch/)
+- **华为 Watch D3 正式在马来西亚上市（RM1,999，支持 24 小时血压监测），折叠屏 Pura X Max 同步预热登陆大马**（SoyaCincau / Lowyat.NET）— [SoyaCincau](https://soyacincau.com/2026/12/15/huawei-watch-d3-malaysia-blood-pressure-monitoring-smartwatch-price-specs/) | [Pura X Max](https://cn.soyacincau.com/2026/12/15/huawei-pura-x-max-malaysia-pre-sale-booking-fee-specs-skg/)
+
+---
+
+## 四、每日 GitHub 趋势精选
+
+以下为 `github-trending-today`（实时排名）与 `github-trending-daily`（RSS 摘要）合并去重后的高价值工程仓库（已过滤成人聚合类与无实质代码仓库，并标注 `openai/skills` 弃用迁移状态）：
+
+| 排名/来源 | 仓库与语言/星标 | 核心能力 | 个人技术栈关联 |
+| --- | --- | --- | --- |
+| #7 / RSS | [mksglu/context-mode](https://github.com/mksglu/context-mode) (JS, 40.9k) | 本地沙箱 + SQLite FTS5 拦截并检索工具输出，削减 99% 上下文占用，零遥测 | 直接适配 Claude Code / Codex / OpenCode / Gemini CLI |
+| #3 / RSS | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) (Python, 272.7k) | 带内置学习闭环的自进化 Agent，可从经验沉淀技能并检索历史会话 | 与本机 Hermes / 多 Harness 记忆闭环高度相关 |
+| #2 / RSS | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (TS, 105.9k) | 面向 Agent 的开源视频编辑器，写 HTML 渲染 MP4，支持 Claude Code/Codex | 可作为程序化视频与演示素材生成管线 |
+| #4 / RSS | [horizon-rust/horizon](https://github.com/horizon-rust/horizon) (Rust, 13.5k) | 使用 Rust 从零重写 Minecraft 26.3，兼容现有存档与服务器 | 高性能 Rust 游戏引擎与跨平台图形参考 |
+| #6 | [obra/superpowers](https://github.com/obra/superpowers) (Shell, 338.2k) | 代理技能框架与工程化软件开发方法论 | 与个人 `SKILL.md` 工作流设计直接对照 |
+| #9 | [mattpocock/skills](https://github.com/mattpocock/skills) (Shell, 347.8k) | 面向实战工程师的 `.agents` 目录技能集合 | 可抽样审计优质编码/重构技能模式 |
+| #11 | [openai/plugins](https://github.com/openai/plugins) (JS, 8.9k) | OpenAI 官方插件与技能示例库（原 `openai/skills` 已标记弃用并迁移至此） | 追踪 Codex 插件/技能规范演进的官方入口 |
+| RSS | [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) (Rust, 41.1k) | 单命令检测 CPU/RAM/GPU/VRAM 推荐可运行开源 LLM 与量化，新增集群模式 | 适合本机 AMD RX 9060 XT 本地量化模型选型 |
+| #1 / RSS | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) (Python, 14.9k) & [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) (TS, 54.4k) | 分别面向红队与 Web/API 源码级漏洞利用验证的自主 AI 渗透测试 Agent | 反映 AI 安全自动化正从静态扫描走向实弹验证 |
+| RSS | [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) (Go, 5.3k) | 单二进制自托管客服台（邮件/在线聊天/WhatsApp），轻量替代 Chatwoot | Go 单文件部署范式，且原生支持 WhatsApp 通道 |
+| #10 | [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) (Rust, 1.5k) | 轻量原生 Rust Microsoft Teams 聊天客户端 | Linux 桌面去 Electron 化的实用替代品 |
+
+---
+
+## 五、跨日趋势信号与明日关注点
+
+1. **AI 竞争重心正式转向“端侧代理执行权 + 成本控制”**：今日 OpenAI Skydive（实时流控但高额算力定价）、Google Gemini Agent（免费全生态分发）与 DeepSeek V4.1-Flash-1214（并行工具调用降耗时 + 适配多款开源 Coding Harness）同日发力，叠加 GitHub 上 `context-mode`、`hermes-agent`、`openai/plugins` 霸榜，说明 2026 年底 AI 工程的核心矛盾已从“单次问答智力”转向“长程执行效率、上下文压缩与 OS 权限边界”。
+2. **算力产业链出现“美股信用承压 vs 国产异构突围”剪刀差**：美国 BSPDN 出口管制生效、英伟达暂停部分对华合规芯片供货、Nscale 数据中心停工与科技 CDS 利差走阔压制美股芯片板块；同期国内以“英伟达 + 昇腾 950DT 混训”、海光 DCU-4G 与全国产超节点形成对冲，后续需持续追踪国产卡在真实推理/训练集群中的稳定性而非单一发布通稿。
+3. **明日重点观察清单**：
+   - **金融与宏观**：本周美国通胀数据、英/欧/日央行利率决议风向，以及本周五 2.6 万亿美元“三巫日”期权到期前美股半导体板块的流动性承压情况。
+   - **AI 与开源实测**：DeepSeek V4.1-Flash-1214 在 Claude Code / OpenCode 中的实测反馈；OpenAI 攻克比尔猜想预印本论文在数学界（如 Terence Tao 或形式化验证社区）的同行评议结果；macOS 27.3 对第三方 CUA 的权限限制细节。
+   - **本地与硬件**：马来西亚油站 MyKad 非接触式 Tap 补贴验证的覆盖进度，以及 AMD Linux 7.3 / ROCm 10.1 更新向常规发行版的上游合入进展。

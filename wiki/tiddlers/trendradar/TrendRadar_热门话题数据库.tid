@@ -1,5 +1,5 @@
-created: 20261214133820000
-modified: 20261214133820000
+created: 20261215133458000
+modified: 20261215133458000
 tags: 数据库 导航 TrendRadar
 title: TrendRadar 热门话题数据库
 type: text/vnd.tiddlywiki
@@ -14,7 +14,7 @@ type: text/vnd.tiddlywiki
 
 <div class="tw-db-wrap">
 
-! TrendRadar 热门话题与全网热榜知识库（2026-11-11 – 2026-12-14）
+! TrendRadar 热门话题与全网热榜知识库（2026-11-11 – 2026-12-15）
 
 > 由本地 `TrendRadar` 全周期数据自动同步生成（可运行 `npm run sync:trendradar` 增量更新） · 快捷入口：[[跨日高频话题统计|TrendRadar/跨日高频话题统计]] · [[GitHub 每日趋势汇总|TrendRadar/GitHub每日趋势汇总]] · [[兴趣基线配置|TrendRadar/兴趣基线配置]] · [[返回首页|首页]]
 
@@ -22,16 +22,16 @@ type: text/vnd.tiddlywiki
   <span class="tw-db-stat">覆盖日期 <span class="tw-db-stat-val"><$count filter="[tag[db-trendradar-hotlist]]"/></span> 天</span>
   <span class="tw-db-stat">深度报告 <span class="tw-db-stat-val"><$count filter="[tag[db-trendradar-daily]]"/></span> 篇</span>
   <span class="tw-db-stat">原子深度议题 <span class="tw-db-stat-val"><$count filter="[tag[db-trendradar-topic]]"/></span> 篇</span>
-  <span class="tw-db-stat">原始热榜条目 <span class="tw-db-stat-val">6,613</span> 条</span>
-  <span class="tw-db-stat">GitHub 趋势仓库 <span class="tw-db-stat-val">87</span> 个</span>
+  <span class="tw-db-stat">原始热榜条目 <span class="tw-db-stat-val">6,879</span> 条</span>
+  <span class="tw-db-stat">GitHub 趋势仓库 <span class="tw-db-stat-val">89</span> 个</span>
 </div>
 
 <$let activeTab={{{ [{$:/state/db/trendradar/tab}!is[blank]else[daily]] }}}>
 <div class="tw-db-tabs">
-  <$button set="$:/state/db/trendradar/tab" setTo="daily" class={{{ [<activeTab>match[daily]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>每日解读时间轴（25）</$button>
-  <$button set="$:/state/db/trendradar/tab" setTo="topics" class={{{ [<activeTab>match[topics]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>重点事件深度解读库（80）</$button>
+  <$button set="$:/state/db/trendradar/tab" setTo="daily" class={{{ [<activeTab>match[daily]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>每日解读时间轴（26）</$button>
+  <$button set="$:/state/db/trendradar/tab" setTo="topics" class={{{ [<activeTab>match[topics]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>重点事件深度解读库（84）</$button>
   <$button set="$:/state/db/trendradar/tab" setTo="domains" class={{{ [<activeTab>match[domains]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>按 6 大兴趣域分组</$button>
-  <$button set="$:/state/db/trendradar/tab" setTo="hotlist" class={{{ [<activeTab>match[hotlist]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>全平台原始热榜归档（24）</$button>
+  <$button set="$:/state/db/trendradar/tab" setTo="hotlist" class={{{ [<activeTab>match[hotlist]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>全平台原始热榜归档（25）</$button>
   <$button set="$:/state/db/trendradar/tab" setTo="analytics" class={{{ [<activeTab>match[analytics]then[tw-db-tab-btn tw-db-tab-active]else[tw-db-tab-btn]] }}}>跨日统计与 GitHub 趋势</$button>
 </div>
 
@@ -124,7 +124,7 @@ type: text/vnd.tiddlywiki
 </$list>
 
 <%elseif [<activeTab>match[hotlist]] %>
-<p>完整归档本地 SQLite `output/news/*.db` 全部 ''<$count filter="[tag[db-trendradar-hotlist]]"/>'' 天、累计 ''6,613'' 条多平台原始热榜记录（涵盖 12 个热榜平台）：</p>
+<p>完整归档本地 SQLite `output/news/*.db` 全部 ''<$count filter="[tag[db-trendradar-hotlist]]"/>'' 天、累计 ''6,879'' 条多平台原始热榜记录（涵盖 12 个热榜平台）：</p>
 <div class="tw-db-scroll">
 <table class="tw-db-table">
 <thead><tr><th class="tw-db-nowrap">日期</th><th>原始热榜快照</th><th class="tw-db-num">入库条数</th><th class="tw-db-num">平台数</th><th class="tw-db-nowrap">末次抓取</th><th class="tw-db-nowrap">对应深度解读</th></tr></thead>
@@ -148,11 +148,11 @@ type: text/vnd.tiddlywiki
   <div class="tw-db-card">
     <div class="tw-db-card-title">[[跨日高频话题与全量采集统计|TrendRadar/跨日高频话题统计]]</div>
     <div class="tw-db-card-meta"><span>12 平台全周期覆盖</span><span>·</span><span>Top 80 跨平台/跨日强共振热榜</span></div>
-    <div>基于全部 24 天 SQLite 原始热榜计算，展示平台活跃度、跨日/跨平台复现话题与每日归档矩阵。</div>
+    <div>基于全部 25 天 SQLite 原始热榜计算，展示平台活跃度、跨日/跨平台复现话题与每日归档矩阵。</div>
   </div>
   <div class="tw-db-card">
     <div class="tw-db-card-title">[[GitHub 每日趋势跨日汇总榜|TrendRadar/GitHub每日趋势汇总]]</div>
-    <div class="tw-db-card-meta"><span>87 个去重仓库</span><span>·</span><span>实时榜 + RSS 简介融合</span></div>
+    <div class="tw-db-card-meta"><span>89 个去重仓库</span><span>·</span><span>实时榜 + RSS 简介融合</span></div>
     <div>汇总 `github-trending-today` 实时排名与 `github-trending-daily` 项目摘要，按上榜天数与最高排名排序。</div>
   </div>
   <div class="tw-db-card">

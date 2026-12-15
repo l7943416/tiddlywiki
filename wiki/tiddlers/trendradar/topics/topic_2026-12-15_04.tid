@@ -1,0 +1,31 @@
+caption: Linux 底层与原生重编译进展：AMD 自研 OS 升级 Linux 7.3、Debian 14 确定冻结窗口与《王国之泪》PC 原生版提速
+created: 20261215133000000
+modified: 20261215133000000
+note-title: Linux 底层与原生重编译进展：AMD 自研 OS 升级 Linux 7.3、Debian 14 确定冻结窗口与《王国之泪》PC 原生版提速
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-15-04
+tr-char-count: 1518
+tr-daily-ref: TrendRadar/日报/2026-12-15
+tr-date: 2026-12-15
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-15 日报全文|TrendRadar/日报/2026-12-15]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-15]]
+
+# Linux 底层与原生重编译进展：AMD 自研 OS 升级 Linux 7.3、Debian 14 确定冻结窗口与《王国之泪》PC 原生版提速
+
+- **归档日期**：`2026-12-15` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-15]]
+
+- **一手已核实事实**：
+  1. **AMD Ryzen AI Developer Platform 升级 Linux 7.3**（[Phoronix](https://www.phoronix.com/news/Ryzen-AI-Dev-Platform-Linux-7.3)）：AMD 为其 Ryzen AI Halo 打造的内部开源发行版（基于 Debian 13.8）发布更新，内核升级至预计成为 2026 年 LTS 版本的 **Linux 7.3**，并反向移植了 AMD IOMMU **PerfOpt** 特性（为 AMD 核显系统带来 10%–20% 性能提升）；同时集成 **ROCm 10.1**、vLLM 0.33、PyTorch 2.14、Lemonade 2026.46.2，并将开发者中心包管理切换至 PackageKit。
+  2. **Debian 14 "Forky" 公布冻结时间表**（[Phoronix](https://www.phoronix.com/news/Debian-14-Freeze-Dates)）：Debian 发布团队宣布 Debian 14 初始冻结计划——2027 年 3 月 15 日过渡与工具链冻结、4 月 15 日软冻结、5 月 15 日硬冻结，目标在 2027 年下半年早于前代节奏发布正式版。同日，Wayland/Linux 输入栈 **libinput 1.33** 发布，新增 Click Lock 与 Left-Right-None 轻触支持（[Phoronix](https://www.phoronix.com/news/libinput-1.33)）。
+  3. **《塞尔达传说：王国之泪》PC 原生重编译 v0.5.3 发布**（[小众软件](https://www.appinn.com/totk-pc-recomp-0-5-3/)）：脱离传统模拟器的原生静态重编译项目 **TotK PC Recomp** 推出 v0.5.3，在 2017 年款 GTX 1050 Ti 笔记本上实现三场景全超 60 FPS（城镇 53.2→62.5 FPS，+17%；空岛飞行 50.4→60.8 FPS，+21%；岩石巨人战斗 58.5→63.6 FPS，+9%），超 25ms 慢帧数由 676 次骤降至 189 次（降幅约 72%）；同时将每小时 5–7GB 的图形管线缓存磁盘写入改为退出或每 30 分钟按需保存，并加入图形化启动器与在线更新机制。
+- **影响与趋势研判**：
+  - **AMD 官方下场维护 AI 优化 Debian 发行版**：AMD 同步跟进 Linux 7.3、ROCm 10.1 与 IOMMU PerfOpt，对 Linux 桌面及 AMD 显卡用户（含 RDNA 4 / RX 9000 系列）而言，上游内核与 ROCm 栈的协同收敛将持续改善开箱体验。
+  - **静态重编译正在改写主机保存与 PC 运行范式**：相较于 Ryujinx/Eden 等实时指令转译模拟器，TotK PC Recomp 通过原生重编译大幅压低了 CPU/GPU 开销并显著改善 SSD 写入寿命，标志着高复杂度主机游戏的 PC 化进入新阶段。
+- **后续观察节点**：AMD ROCm 10.1 与 Linux 7.3 对消费级 RX 9000 系列桌面卡的兼容性反馈；Debian 14 冻结前对 GNOME/KDE 及工具链版本的定型；TotK PC Recomp 后续对 Linux 原生构建的支持进展。
+
+---

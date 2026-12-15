@@ -1,0 +1,29 @@
+caption: DeepSeek V4.1-Flash-1214 发布：英伟达与昇腾 950DT 联合训练落地，切入国产递归自我改进
+created: 20261215133000000
+modified: 20261215133000000
+note-title: DeepSeek V4.1-Flash-1214 发布：英伟达与昇腾 950DT 联合训练落地，切入国产递归自我改进
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-12
+title: TrendRadar/深度议题/2026-12-15-02
+tr-char-count: 1203
+tr-daily-ref: TrendRadar/日报/2026-12-15
+tr-date: 2026-12-15
+tr-domain: 芯片管制与宏观财经
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-15 日报全文|TrendRadar/日报/2026-12-15]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-15]]
+
+# DeepSeek V4.1-Flash-1214 发布：英伟达与昇腾 950DT 联合训练落地，切入国产递归自我改进
+
+- **归档日期**：`2026-12-15` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-12-15]]
+
+- **一手已核实事实**（[华尔街见闻](https://wallstreetcn.com/articles/3788055)、[澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34697704)）：
+  1. **异构联合训练与上线**：DeepSeek 迭代发布 **V4.1-Flash-1214**，明确采用**英伟达与华为昇腾 950DT GPU 联合训练**。官方网页端、App 与 API 已同步切换，API 调用方式不变；MiniMax 等厂商已第一时间完成自部署（[超能网](https://www.expreview.com/115748.html)）。
+  2. **工程效能与 CUA 生态适配**：官方基准显示，新版本整体性能媲美参数规模为其数倍的开源模型（但仍与海外顶尖闭源模型存在差距）。相较 1017 版本，在输出长度相近条件下通过**并行工具调用**大幅压缩工具等待轮次，在编程评测 DeepSWE v1.1 与长程终端任务 Terminal-Bench 4.1 上显著推进了“性能—墙钟时间”帕累托前沿。同时，模型强化了后台自主操作电脑（CUA）能力，原生适配 **DeepSeek Harness（0.3.0-rc2）**、**Codex**、**Claude Code** 及 **OpenCode**，支持 DSH CUA、Trycua、Codex CUA 等后端。
+  3. **递归自我改进（RSI）布局**：针对模型自我训练所需的底层工程能力，DeepSeek 构建了两套内部评测集：`Internal-RSI-Infra-Bench`（覆盖分布式并行通信、RL 基础设施、Agent Harness 开发、容错存储与大集群故障排查）与 `Internal-Ascend-Kernel-Bench`（专门评测在昇腾 950DT 上编写复杂算子的能力）。
+- **影响与趋势研判**：
+  - **国产算力跨过“可用”向“异构混训”迈进**：在海外算力供应持续受限背景下，DeepSeek 用真实迭代版本验证了英伟达与昇腾 950DT 混训的可行性，并尝试用模型自身反哺昇腾算子编写（Ascend Kernel），直接缓解国产卡软件栈与算子生态的长期短板。
+  - **与个人技术栈的关联**：V4.1-Flash-1214 原生兼容 Codex、Claude Code、OpenCode 且优化了并行工具调用的墙钟耗时，适合作为低成本高并发的编码与终端代理备选模型，值得在多 Harness 路由中实测其工具调用稳定性。
+- **后续观察节点**：社区在独立基准与真实代码库中对 V4.1-Flash-1214 的复现表现；国产算力超节点与海光深算四号（DCU-4G）等硬件在后续大模型训练中的实际渗透率。
