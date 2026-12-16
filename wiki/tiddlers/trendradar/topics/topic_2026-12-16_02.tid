@@ -1,0 +1,35 @@
+caption: DeepSeek-V4.1-Flash-1214 开源发布：轻量级模型下沉“后台接管电脑 + 五路并行工具调用 + 昇腾 950DT 联合训练”
+created: 20261216133000000
+modified: 20261216133000000
+note-title: DeepSeek-V4.1-Flash-1214 开源发布：轻量级模型下沉“后台接管电脑 + 五路并行工具调用 + 昇腾 950DT 联合训练”
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2026-12
+title: TrendRadar/深度议题/2026-12-16-02
+tr-char-count: 2127
+tr-daily-ref: TrendRadar/日报/2026-12-16
+tr-date: 2026-12-16
+tr-domain: 芯片管制与宏观财经
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-16 日报全文|TrendRadar/日报/2026-12-16]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-16]]
+
+# DeepSeek-V4.1-Flash-1214 开源发布：轻量级模型下沉“后台接管电脑 + 五路并行工具调用 + 昇腾 950DT 联合训练”
+
+- **归档日期**：`2026-12-16` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2026-12-16]]
+
+- **一手已核实事实**：
+  - 据极客公园 12 月 16 日一手实测与官方公告，DeepSeek 于 12 月 14 日晚发布轻量级模型 `DeepSeek-V4.1-Flash-1214`，继续沿用 `deepseek-flash` API 名称并维持原价（输入缓存命中闲时 0.02 元/百万 tokens、高峰 0.04 元；未命中闲时 1 元、高峰 2 元；输出闲时 4 元、高峰 8 元），模型权重以 MIT 协议同步开源于 Hugging Face 与 ModelScope。
+  - **基准与实测表现**：在 Claude Code 框架评测下，Terminal Bench 4.1 从旧版 1017 的 39.2 升至 **61.1**（逼近 GPT 6.2 Sol 的 61.5）；Terminal Bench Science 0.1 从 11.3 跃升至 **46.5**；THU-ResearchMath 从 42.7 升至 **65.7**；SWE-sweep 拿下 **13.1**（超过 GPT 6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1）。Hacker News 当日引述 Artificial Analysis 数据亦显示，新版 DeepSeek Flash 在 Coding Agent Index 上大涨 12 分。
+  - **并行工具调用与速度**：极客公园五路并发工具调用实测中，第一轮仅耗时 **0.76 秒**（消耗 13 个思考 token）即单轮并发发出全部 5 个独立工具请求，两轮闭环总耗时 3.11 秒；单文件 764 行 Three.js + GLSL 场景生成实测平均输出速度约 **374 tokens/s**（知乎热议其极限场景逼近 500 tokens/s）。但需注意其默认开启深度思考且 `max_tokens` 合并计算思考与回答，若上限仅设 12000 易在思考阶段截断，需放宽至 32768 或调低思考档位。
+  - **后台桌面操作与国产算力**：OSWorld V2.1 官方无网 82 题测试得分从 74.9 升至 **83.3**（仅次于 Claude Opus 5.5 的 87.2），主打“后台读取屏幕与模拟键鼠、不抢占前台焦点”。配套 DeepSeek Harness `0.3.0-rc2` 内置自动电脑操作 MCP 服务器（`dsh --profile cua-mcp`），可嫁接至 Claude Code、Codex、OpenCode、Cursor 等工具，但目前仅支持 macOS 14+ 与 Windows 11 x64，不支持 WSL 且遇 UAC/锁屏会中断。训练侧引入了英伟达 GPU 与华为昇腾 950DT 的联合训练。
+- **核心拆解**：
+  - 过去 Flash 级模型定位局限于低价问答与简单补全，而 `DeepSeek-V4.1-Flash-1214` 将“并行工具调度 + CUA（Computer Use Agent）+ 极速解码”下沉至入门级定价与 MIT 开源权重。高吞吐（374–500 tokens/s）的核心价值并非给人类肉眼阅读，而是大幅压缩多步 Agent 循环、并发检索与代码自检的墙钟时间（wall-clock time）。
+- **影响及趋势研判**：
+  - **与个人技术栈的关联**：低延迟并行调用与极低缓存命中成本使其适合充当本地多 Agent 编排中的高频子任务执行器（如信息提取、格式化、代码初筛）；开源 MIT 权重及昇腾 950DT 联合训练也与今日 GitHub 热榜第 10 名 `vllm-project/vllm-ascend` 形成呼应。安全层面，后台静默桌面操作在遭遇网页隐藏提示词注入（prompt injection）时风险高于前台可见操作，接入生产环境前必须限制应用白名单与不可逆操作（支付/发送）的人工确认门禁。
+  - **后续观察节点**：观察社区对 `DeepSeek-V4.1-Flash-1214` 在 Linux 桌面/Wayland 下的 CUA 适配进展，以及真实复杂代码库中的长上下文稳定性与截断率。
+- **原文链接**：
+  - [极客公园：DeepSeek 模型上新，能力加强还要用国产卡做 RSI](https://www.geekpark.net/news/375479)
+  - [Hacker News：New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index](https://twitter.com/ArtificialAnlys/status/2133008110524805444)
+  - [知乎热议：DeepSeek 逼近 500 tokens/s，大模型继续提速有什么意义？](https://www.zhihu.com/question/2116243809835152317)
