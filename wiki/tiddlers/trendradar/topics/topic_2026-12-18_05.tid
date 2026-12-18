@@ -1,0 +1,33 @@
+caption: 马来西亚网络安全威胁升级与 TNG eWallet 0.5% MDR 费率争议实情
+created: 20261218133000000
+modified: 20261218133000000
+note-title: 马来西亚网络安全威胁升级与 TNG eWallet 0.5% MDR 费率争议实情
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-18-05
+tr-char-count: 1759
+tr-daily-ref: TrendRadar/日报/2026-12-18
+tr-date: 2026-12-18
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-18 日报全文|TrendRadar/日报/2026-12-18]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-18]]
+
+# 马来西亚网络安全威胁升级与 TNG eWallet 0.5% MDR 费率争议实情
+
+- **归档日期**：`2026-12-18` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-18]]
+
+- **一手已核实事实**：
+  - **国家级网络攻击警报**：马来西亚首相安华（Anwar Ibrahim）12 月 18 日向媒体证实，马来西亚政府机构、金融机构及私营企业正面临新一轮网络攻击浪潮，全国每月遭遇数以万计次网络攻击尝试；尽管绝大多数被成功拦截，但无法完全排除数据泄露可能。由于攻击者频繁转移跳板与据点，溯源困难，乌克兰被列为潜在来源地之一。此前马来西亚国家网络安全机构（NACSA）已于 11 月将国家网络安全威胁等级从“低”上调至“中”。安华在国家安全理事会（MKN）特别会议后，已指令大马武装部队网安团队、NACSA、MKN 及内政部强化协同防御、提交每日监测报告，并要求机构提高透明度，公开说明泄露范围与受攻击重点领域；同时提醒民众警惕利用 AI 伪造政府领导人言论的网络诈骗。
+  - **TNG eWallet 0.5% MDR 澄清与商户误区**：针对 TNG Digital 将于 2027 年 1 月 1 日起征收 0.5% 商户折扣率（MDR）引发部分商家贴出“拒收 TNG eWallet”告示的现象，TNG Digital 12 月 18 日在财政部副部长刘镇东出席的记者会上作出正式澄清：
+    1. **计费主体取决于收款二维码发行方，而非顾客支付 App**：若商户摆放的是 CIMB 静态 DuitNow QR（当前 0% MDR 优惠已延至另行通知）或享有豁免的 Maybank QRPayBiz，即便 100% 顾客使用 TNG eWallet 扫码仍为 0% 费率；反之若摆放 TNG 商户码，顾客用任意银行 App（MAE、CIMB OCTO 等）付款均按 0.5% 计费；拒收 TNG eWallet 并不能帮商户省钱。
+    2. **个人码与小微商户回扣**：个人 DuitNow QR（P2P 转账）继续 0% MDR；月度通过 TNG 商户码/收款链接收款不超过 RM4,000（不含现金与银行转账）的商户，次月 20 日前自动获得 100% 全额 MDR 回扣，预计覆盖超 60% TNG 商户；获批 NGO 与宗教场所亦豁免。
+    3. **费率对比与合规红线**：Boost、ShopeePay、GrabPay 标准 MDR 均为 1.0%，TNG 0.5% 中约一半需支付给国家支付网络及发卡/发包机构作为转接与交换费，TNG 另计划 2027 年投入逾 RM3,000 万于网安与反诈。商户严禁将 MDR 转嫁消费者加价，违者可被暂停或终止商户服务。
+- **影响与趋势研判**：
+  - **本地数字安全与民生支付实务**：一方面，马来西亚近期从 Petron 遇袭到政府/银行全面承压，且 AI 深度伪造诈骗抬头，本地机构与个人账户启用 MFA（多因素认证）及核验官方渠道的紧迫性显著上升；另一方面，对于本地实体经营者（如补习中心、餐饮零售）而言，若月度 QR 收款超 RM4,000，与其拒收特定钱包损害客户体验，直接切换至 CIMB 0% MDR 静态 DuitNow QR（TNG 官方亦协助对接）或评估银行收单方案才是最优解。
+  - **后续观察节点**：NACSA 与 MKN 是否公布近期攻击事件的具体受影响机构清单，以及 2027 年 1 月 1 日 TNG MDR 正式落地后本地中小商户的收单迁移与消费者投诉情况。
+- **原文链接**：[Anwar: Cyberattacks Target Govt Agencies, Banks And Private Firms（Lowyat.NET）](https://www.lowyat.net/2026/411949/anwar-cyberattacks-govt-agencies/) ｜ [Why refusing TNG eWallet payments won’t help merchants avoid MDR（SoyaCincau）](https://soyacincau.com/2026/12/18/why-refusing-tng-ewallet-payments-wont-help-merchants-avoid-mdr/)
+
+---
