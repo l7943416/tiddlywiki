@@ -1,0 +1,29 @@
+caption: 马来西亚国家网络威胁等级升至“Waspada（警戒）”，DuitNow 转账与 QR 实施临时单笔 RM10,000 限额
+created: 20261219133000000
+modified: 20261219133000000
+note-title: 马来西亚国家网络威胁等级升至“Waspada（警戒）”，DuitNow 转账与 QR 实施临时单笔 RM10,000 限额
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-19-04
+tr-char-count: 1606
+tr-daily-ref: TrendRadar/日报/2026-12-19
+tr-date: 2026-12-19
+tr-domain: 马来西亚本地动态
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-19 日报全文|TrendRadar/日报/2026-12-19]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-19]]
+
+# 马来西亚国家网络威胁等级升至“Waspada（警戒）”，DuitNow 转账与 QR 实施临时单笔 RM10,000 限额
+
+- **归档日期**：`2026-12-19` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-19]]
+
+- **一手已核实事实**：
+  - **国家级戒备升级**：马来西亚国家安全理事会（MKN / NSC）在首相安华主持特别会议后宣布，自 **2026 年 12 月 24 日**起将全国网络安全威胁等级由“中度（Moderate）”上调至**“警戒（Waspada / Alert）”**（此前 11 月初刚由低级上调至中度）。安华近期披露，马来西亚政府机构、金融机构及私企每月面临数以万计的网络攻击尝试。国家网络协调与控制中心（NC4）将启动全天候监测，关键国家信息基础设施（CNII）运营方、武装部队（MAF）及皇家警察（PDRM）将重点强化针对 **AI 驱动网络威胁**的防御能力。
+  - **金融支付临时管制生效**：12 月 19 日，马来西亚支付网络（PayNet）联合大马银行公会（ABM）、大马伊斯兰银行与金融机构协会（AIBIM）及发展金融机构协会（ADFIM）发布联合声明，**即日起**对所有个人及企业客户实施**单笔最高 RM10,000** 临时限额，覆盖 **DuitNow Transfer、DuitNow QR 及跨行共享 ATM 网络即时转账（SAN）**，解除时间另行通知。客户仍可在原有每日限额内通过**分笔转账**完成超过 RM10,000 的支付，或改用 IBG / RENTAS 渠道；涉及超过 RM10,000 的现有定期转账指令（Standing Instructions）可能受影响。
+  - **多家银行与电子钱包服务受扰**：国家银行（BNM）预警部分对外系统与数字银行在部署加固措施期间可能暂时不可用。目前 **Bank Islam**（BIMB Web/Mobile 临时中断，ATM 与银行卡正常，12 月 19 日周六加开分行服务）、**Standard Chartered**（网页端仅部分功能可用）、**RHB**（RHB Reflex 暂停）、**Alliance Bank**（BizSmart 与 AOM App 临时受扰）及 **Boost**（Boost Wallet 暂停服务，免除受影响期 PayFlex 逾期费）均出现服务受限；另据本地资讯，大众银行（Public Bank）亦临时限制身在海外用户访问 PBe 线上服务。
+- **影响及趋势研判**：
+  - **对马来西亚本地生活与企业运营的直接影响**：正值年底结算与圣诞/元旦假期前夕，单笔 RM10,000 限额及多家银行 App 间歇性维护将直接影响大额账单支付、薪资/学费结算及跨境网银操作。企业与个人需提前核查超过 RM10,000 的自动扣款/定期转账指令，并预留 IBG 渠道缓冲时间，同时高度警惕借“系统升级/解封账户”名义发起的钓鱼诈骗。
+  - **后续观察节点**：关注 12 月 24 日“Waspada”正式生效前后各大银行与电子钱包服务的恢复进度，以及 NACSA / BNM 是否披露此次集中加固背后的具体攻击载体。
+- **原文链接**：[Lowyat.NET（国家威胁等级与银行中断汇总）](https://www.lowyat.net/2026/411957/msia-cybersecurity-threat-level-alert/) ｜ [SoyaCincau（DuitNow RM10,000 限额细则）](https://soyacincau.com/2026/12/19/duitnow-qr-transfer-now-limited-to-rm10000-per-transaction/) ｜ [MDROID 中文版（Waspada 预警）](https://mdroid.my/cn/2026/12/19/malaysia-cyber-threat-level-waspada-december-24-2026/)

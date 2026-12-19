@@ -1,0 +1,28 @@
+caption: Google 发布 Gemini Helium 瞄准高并发 Agent 负载，OpenAI 同步推出全双工视频语音模型 GPT-Live-1.2
+created: 20261219133000000
+modified: 20261219133000000
+note-title: Google 发布 Gemini Helium 瞄准高并发 Agent 负载，OpenAI 同步推出全双工视频语音模型 GPT-Live-1.2
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-19-02
+tr-char-count: 1609
+tr-daily-ref: TrendRadar/日报/2026-12-19
+tr-date: 2026-12-19
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-19 日报全文|TrendRadar/日报/2026-12-19]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-19]]
+
+# Google 发布 Gemini Helium 瞄准高并发 Agent 负载，OpenAI 同步推出全双工视频语音模型 GPT-Live-1.2
+
+- **归档日期**：`2026-12-19` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-19]]
+
+- **一手已核实事实**：
+  - **Google Gemini Helium**：Google 正式发布面向高并发工作流、并行子智能体与高频日常任务的新一代模型 **Gemini Helium**，并设为本周新上线 **Gemini Agent** 的默认模型。相比上月发布的 Gemini Hydrogen，Gemini Helium 在默认思考档位下输出 Token 减少 **40% 以上**即可达到同等最高智能水平；内部实时编码测试中，中等思考档位（`medium`）预计成本降低 **20%–30%**，超高思考档位（`xhigh`）编码响应速度最高提升至 **2 倍**。基准表现方面，`xhigh` 档位在 Artificial Analysis Intelligence Index v5.1 取得 **55 分**，在 Zapier AutomationBench v1.5 多步业务流程中以 **52.0%** 居首。定价为输入 **$1.50 / 百万 Token**、输出 **$7.50 / 百万 Token**，支持 **100 万 Token 上下文窗口**，并重新引入最小思考档位以替代此前的 Flash 系列。即日起全面登陆 Gemini API、Google AI Studio、**Google Antigravity**、Gemini 企业版及 Gemini 应用。
+  - **OpenAI GPT-Live-1.2**：OpenAI 推出首个原生全双工视频支持模型 **GPT-Live-1.2**，可同时实现语音聆听、实时口头回应以及手机摄像头/屏幕共享画面理解（无需对讲机式轮流发言），同时新增 15 种多语言音色。付费订阅用户已默认升级为 GPT-Live-1.2，免费用户则获得升级版 **GPT-Live-1.2 Quip**（增强推理与音频感知，但不含原生全双工视频）。
+- **影响及趋势研判**：
+  - **与个人 AI 工作流的直接关联**：Gemini Helium 已直接上线 Google Antigravity，其“低输出冗余 + 最小思考档位 + 百万上下文”设计直击多智能体并行编排（如 Swarm / Subagent 批量检索与工具调用）的延迟与配额痛点，实际工程性价比高于单纯追求单次深思考的旗舰模型。而 OpenAI 与 Google 在语音/多模态交互端（GPT-Live-1.2 全双工视频 vs Gemini Notebook 沉浸式音讯概览）的同步发力，表明 2026 年末头部竞争已从静态对话全面转向“低延迟并行 Agent 执行 + 实时视听交互”。
+  - **后续观察节点**：观察 Gemini Helium 在 Antigravity 与 Gemini API 实际长上下文场景下的工具调用稳定性与配额消耗表现，以及开发者社区对 `$1.50 / $7.50` 定价与 Claude / DeepSeek 系列的实测对比。
+- **原文链接**：[超能网（Gemini Helium 参数与定价）](https://www.expreview.com/117212.html) ｜ [GSMArena（Gemini Helium）](https://www.gsmarena.com/google_introduces_gemini_helium_a_faster_and_cheaper_model_for_heavy_workloads-news-75990.php) ｜ [Android Authority（GPT-Live-1.2）](https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/)

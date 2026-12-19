@@ -1,0 +1,31 @@
+caption: Linux 7.5 合并窗口前夕 AMDGPU 与 Btrfs 密集提速，开源基建遭遇 Redis 签名密钥泄露与 CockroachDB 闭源震荡
+created: 20261219133000000
+modified: 20261219133000000
+note-title: Linux 7.5 合并窗口前夕 AMDGPU 与 Btrfs 密集提速，开源基建遭遇 Redis 签名密钥泄露与 CockroachDB 闭源震荡
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-19-05
+tr-char-count: 1972
+tr-daily-ref: TrendRadar/日报/2026-12-19
+tr-date: 2026-12-19
+tr-domain: Linux 与开源系统
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-19 日报全文|TrendRadar/日报/2026-12-19]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-19]]
+
+# Linux 7.5 合并窗口前夕 AMDGPU 与 Btrfs 密集提速，开源基建遭遇 Redis 签名密钥泄露与 CockroachDB 闭源震荡
+
+- **归档日期**：`2026-12-19` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-19]]
+
+- **一手已核实事实**：
+  - **Linux 7.5 内核与图形/存储更新**：在 Linux 7.5 合并窗口下周开启前，AMD 驱动维护者 Alex Deucher 提交年末 `amd-drm-next-7.5` 补充拉取请求，包含 Reset、VRR、DP MST、GPUVM、hwmon 功耗上报及 UserQ 修复，并新增 UserQ 状态 API 与面向后续硬件的 GFX 12.1 / DCN 6 / UALink 支持；同期 Btrfs 维护者 David Sterba 提交 Linux 7.5 功能更新，将**异步数据校验和计算（Async Data Checksum）**移出实验状态，优化挂载检查、碎片整理与空闲空间位图回收，并新增面向并行写入的新文件分区放置启发式策略及 Zstd 最高压缩级独立工作区。此外，Linux 7.5 AMD EDAC 驱动已就绪支持 Zen 6 消费级平台 ECC 内存；GNOME Settings 终于合入默认终端设置项；KDE Plasma 6.9 KWin 完成多 GPU 渲染改进；Ubuntu 27.04 Snapshot 2 与 Wine 12.0-rc3（含 50 项修复）同步发布。
+  - **Redis GitHub 供应链入侵**：Redis 于 12 月 16 日确认（12 月 18–19 日在 Hacker News 引发广泛复盘），攻击者于 12 月 13 日突破其第三方测试结果管理服务获取凭据，并在 12 月 14 日利用两名工程师的 GitHub 令牌向 RediSearch、RedisJSON、RedisTimeSeries 等至少 **9 个公开仓库**推送 27 次提交（含 26 个利用 `toJSON(secrets)` 导出机密的恶意 GitHub Actions 工作流），导致签署 **Redis APT 仓库（`packages.redis.io`）的私钥**暴露，并有 26 个入门级客户数据库的 8.4MB 备份被窃取。Redis 已禁用 208 个仓库的 Actions 并通过 AWS KMS 轮换新的 APT/RPM 签名密钥，但 12 月 17 日起导致下游固定旧密钥的 Debian/Ubuntu 节点与 Docker 镜像大面积出现 `apt-get update` `NO_PUBKEY` 报错。
+  - **CockroachDB 终止源码公开**：Cockroach Labs 联合创始人 Peter Mattis 发文宣布（当日在 HN 触发热议），由于大模型可大规模快速分析公开源码挖掘漏洞与复现架构，公司认为“Source Available”已带来不可接受的安全风险，未来新版本 CockroachDB 将转为**闭源**。
+- **影响及趋势研判**：
+  - **与个人 Linux 系统栈的关联**：Linux 7.5 的 Btrfs 异步校验和转正与 AMDGPU Reset/VRR/UserQ 修复对当前运行 Ubuntu 26.04 + Btrfs + AMD RX 9060 XT 的桌面环境具备明确长期收益；若本机或容器环境配置了 `packages.redis.io` 官方 APT 源，需立即核对并更新 GPG 签名公钥以免后续系统更新报错。同时，CockroachDB 以“AI 加速漏洞挖掘”为由关闭源码，与 Anthropic 封锁预训练研究形成呼应，标志着 AI 时代开源基础设施的安全与商业边界正在被重新划定。
+  - **后续观察节点**：追踪 Linux 7.5 合并窗口中 Linus Torvalds 对 AMD 压哨 PR 的合入决定，以及 `apt-get` 下游生态完成 Redis 新密钥迁移后的稳定性。
+- **原文链接**：[Phoronix（Linux 7.5 AMDGPU）](https://www.phoronix.com/news/Linux-7.5-Last-Minute-AMDGPU) ｜ [Phoronix（Linux 7.5 Btrfs）](https://www.phoronix.com/news/Linux-7.5-Btrfs) ｜ [KnoxCall（Redis 签名密钥泄露复盘）](https://knoxcall.com/blog/article/redis-github-breach-package-signing-key) ｜ [Cockroach Labs 官方声明](https://www.cockroachlabs.com/blog/source-code-protection/)
+
+---
