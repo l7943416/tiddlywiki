@@ -1,0 +1,29 @@
+caption: OpenAI 发布 896 页论文与 Lean 形式化代码，宣称证明千禧年难题 BSD 秩猜想
+created: 20261220133000000
+modified: 20261220133000000
+note-title: OpenAI 发布 896 页论文与 Lean 形式化代码，宣称证明千禧年难题 BSD 秩猜想
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-20-02
+tr-char-count: 1362
+tr-daily-ref: TrendRadar/日报/2026-12-20
+tr-date: 2026-12-20
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 5
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-20 日报全文|TrendRadar/日报/2026-12-20]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-20]]
+
+# OpenAI 发布 896 页论文与 Lean 形式化代码，宣称证明千禧年难题 BSD 秩猜想
+
+- **归档日期**：`2026-12-20` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-20]]
+
+- **一手已核实事实**：
+  - 2026-12-20，OpenAI CEO Sam Altman 在 X 宣布 OpenAI 完成了有理数域 $\mathbb{Q}$ 上所有椭圆曲线的 Birch and Swinnerton-Dyer（BSD）秩猜想证明，同步公开长达 896 页的署名论文（`2612.birch-and-swinnerton-dyer-rank-conjecture`）以及可供外部独立校验的 Lean 形式化源码包（[alphaXiv 论文页](https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture)、[爱范儿](https://www.ifanr.com/1702743)）。
+  - 论文核心结论声称证明了任意有理数域椭圆曲线 $E/\mathbb{Q}$ 的 Mordell–Weil 秩等于其 $L$ 函数 $L(E, s)$ 在 $s=1$ 处的零点阶数，对应克雷数学研究所（CMI）由 Andrew Wiles 执笔的正式千禧年难题陈述（更精细的首项系数公式仍属后续改进范畴），并在第 891 页补全了 Tunnell 同余数判定定理的条件依赖，同时给出保证终止的椭圆曲线秩计算算法（[alphaXiv](https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture)、[爱范儿](https://www.ifanr.com/1702743)）。
+  - 该论文还交叉引用了同日（12 月 19 日）发布的另外三篇 OpenAI 数学预印本，涉及阿贝尔簇 Tate–Shafarevich 群有限性、对称幂 $L$ 函数黎曼假设与正特征 Tate 猜想。据梳理，2026 年 9 月至 12 月间，OpenAI 与 Anthropic 已先后就纳维-斯托克斯方程、有理霍奇猜想特例、四维纯杨-米尔斯存在性、黎曼假设及 BSD 秩猜想发布成果，其中纳维-斯托克斯与黎曼假设已被克雷数学研究所列为跟进审查项（[爱范儿](https://www.ifanr.com/1702743)）。
+- **核心拆解与影响研判**：
+  - **审慎边界**：尽管论文附带 Lean 形式化代码包，极大降低了局部推理步的核查成本，但在形式化数学中仍需严格核验“形式化陈述本身是否完全等价于数学原命题、是否引入隐蔽公理或 `sorry` 占位符”。在克雷数学研究所与数论界完成同行评审与 Lean 内核复现之前，仍应定性为“待学界最终核验的重大宣称”。
+  - **与个人关注领域的关联**：大模型 + 形式化定理证明器（Lean）的闭环范式正在从“代码生成”向“机器可验证的严密逻辑工程”迁移。对于 AI 工程与系统开发而言，这种“AI 生成 + 确定性验证器（Verifier）闭环”的方法论比纯自然语言推理更具长期工程迁移价值。
+  - **后续观察节点**：数学界对 `edb23644...tar.gz` Lean 源码包的独立编译核验结果，以及克雷数学研究所是否正式将 BSD 秩猜想列入跟进审查名单。

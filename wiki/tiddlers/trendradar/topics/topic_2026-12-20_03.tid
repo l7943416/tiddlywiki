@@ -1,0 +1,32 @@
+caption: 美国商务部实体清单新增 47 个实体：9 家马来西亚企业、13 家新加坡企业与 12 个台湾实体入列
+created: 20261220133000000
+modified: 20261220133000000
+note-title: 美国商务部实体清单新增 47 个实体：9 家马来西亚企业、13 家新加坡企业与 12 个台湾实体入列
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-20-03
+tr-char-count: 1883
+tr-daily-ref: TrendRadar/日报/2026-12-20
+tr-date: 2026-12-20
+tr-domain: 马来西亚本地动态
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 8
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-20 日报全文|TrendRadar/日报/2026-12-20]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-20]]
+
+# 美国商务部实体清单新增 47 个实体：9 家马来西亚企业、13 家新加坡企业与 12 个台湾实体入列
+
+- **归档日期**：`2026-12-20` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-20]]
+
+- **一手已核实事实**：
+  - 美国商务部工业与安全局（BIS）于 12 月 18 日在《联邦公报》宣布将分布于 12 个国家和地区的 47 个企业及个人列入“实体清单”（Entity List），核心指控为涉嫌将 NVIDIA 先进 AI 加速卡及服务器非法转运至中国，存在“不可接受的助推中国研发超级智能（Superintelligence）的风险”（[BBC 中文](https://www.bbc.com/zhongwen/articles/c6pw4wwpz2e1o/simp)、[Lowyat.NET](https://www.lowyat.net/2026/411981/us-government-adds-nine-more-malaysian-firms-to-its-blacklist-for-nvidia-ai-chips/)）。
+  - 本轮执法重创东南亚算力转运与数据中心网络：
+    - **马来西亚新增 9 家企业**：`Aolani Cloud Sdn Bhd`、`CHK Trading Sdn Bhd`、`Cosmos International Consultancy`、`Fusion Digital Sdn Bhd`、`Gamma Ilham Sdn Bhd`、`Greaterheat Pte Ltd`、`Novagate Cloud Sdn Bhd`、`Titan AI Tech Pte Ltd` 及 `ZData Computility`（[Lowyat.NET](https://www.lowyat.net/2026/411981/us-government-adds-nine-more-malaysian-firms-to-its-blacklist-for-nvidia-ai-chips/)）。
+    - **新加坡新增 13 家企业**（多与马来西亚实体同名或关联，且与此前被查的 Megaspeed 及其印尼子公司 `Megaspeed International Indonesia` 存在网络交集）；此前数周新加坡数据中心运营商 DayOne 已切断与 Megaspeed 马来西亚子公司 Speedmatrix 的业务合作（[Lowyat.NET](https://www.lowyat.net/2026/411981/us-government-adds-nine-more-malaysian-firms-to-its-blacklist-for-nvidia-ai-chips/)、[BBC 中文](https://www.bbc.com/zhongwen/articles/c6pw4wwpz2e1o/simp)）。
+    - **台湾罕见有 12 个实体（10 家企业、2 名个人）入列**，其中包括获 NVIDIA 投资支持的云端与 AI 企业优必达台湾（Ubitus Taiwan）及其日本总部，以及多家物流与贸易商；另有 3 家香港注册企业入列（[BBC 中文](https://www.bbc.com/zhongwen/articles/c6pw4wwpz2e1o/simp)）。
+  - 同日，特朗普就芯片与美中关系公开表态称“不把芯片卖给生产它的地方很荒唐，美中关系有史以来最好”，呈现白宫高层政治表态与商务部技术执法口径之间的明显张力（[华尔街见闻](https://wallstreetcn.com/articles/3788518)、[财联社](https://www.cls.cn/detail/2566852)）。
+- **核心拆解与影响研判**：
+  - 本次清单将执法重心从单纯的终端买方进一步下沉至马来西亚、新加坡与台湾的云服务商、数据中心壳公司及国际货代物流节点，意味着美国对东南亚“远程算力租用 + 灰色转运”的穿透式审查已进入常态化阶段。
+  - **与个人关注领域的关联**：直接叠加关注域 5（芯片出口管制）与关注域 6（马来西亚本地科技与数据中心产业）。马来西亚近年承接了大量柔佛、巴生谷 AI 数据中心投资，此次 9 家本地实体被批量拉黑，将迫使本地数据中心运营商、云厂商及上游硬件分销商大幅收紧 KYC（了解你的客户）与算力租户合规审查。
+  - **后续观察节点**：马来西亚投资、贸易及工业部（MITI）与新加坡贸工部对本轮名单的官方表态，以及本地数据中心（如柔佛集群）的 GPU 交付与算力租赁合规门槛是否进一步抬升。
