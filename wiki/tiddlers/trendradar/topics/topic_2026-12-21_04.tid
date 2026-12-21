@@ -1,0 +1,34 @@
+caption: Google 确认 Antigravity 专用移动端即将发布，并推出面向并行子代理的 Gemini Helium
+created: 20261221133000000
+modified: 20261221133000000
+note-title: Google 确认 Antigravity 专用移动端即将发布，并推出面向并行子代理的 Gemini Helium
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-21-04
+tr-char-count: 1779
+tr-daily-ref: TrendRadar/日报/2026-12-21
+tr-date: 2026-12-21
+tr-domain: AI 工程与大模型
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-21 日报全文|TrendRadar/日报/2026-12-21]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-21]]
+
+# Google 确认 Antigravity 专用移动端即将发布，并推出面向并行子代理的 Gemini Helium
+
+- **归档日期**：`2026-12-21` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-21]]
+
+- **一手已核实事实**：
+  - Google Antigravity 负责人 Varun Mohan 在 X 平台宣布，Antigravity 云端远程代理（remote agents）现已向免费用户、Google AI Plus 订阅用户及 Google AI Pro 试用用户开放（此前仅限 Pro/Ultra 付费层）。在回复用户关于手机 App 的提问时，Mohan 确认专用移动端应用“即将推出（coming very soon）”。
+  - 技术证据显示双端均已进入收尾阶段：`antigravity.google.com/.well-known/apple-app-site-association` 文件已列出 4 个 iOS 应用变体（含内部测试 `fishfood` 构建）；另有二进制分析显示 Google 正在开发独立于现有 Chromebook/Googlebook 版本的 Android 手机客户端。
+  - 模型侧，Google 同步推出 **Gemini Helium**，定位高并发工作负载与并行子代理（subagent）协作：支持 100 万 Token 上下文，API 定价为每百万输入 1.50 美元、输出 7.50 美元，已接入 Gemini API、Google AI Studio、Google Antigravity 与 Gemini App。
+  - 官方披露基准数据：在默认思考强度下，Helium 追平 Gemini Hydrogen 最高分但输出 Token 减少逾 40%；中等思考下实时编码成本降 20%–30%，`xhigh` 档单轮编码速度最快达 Hydrogen 的 2 倍；在 SWE-sweep（`xhigh`）搭配 Antigravity CLI 并行子代理达 18.9%（Hydrogen 为 13.5%）；长文本检索 GraphWalks（256k–1M）由 58.5% 跃升至 86.8%；代码实时测试中重复读文件次数降 54%、开发者撤销修改比例降 40%。API 亦恢复 `minimal` 思考档位便于低延迟路由迁移。
+- **核心拆解**：
+  - 结合两项发布可见 Google 的 Agent 工程策略已非常清晰：以 **Gemini Neon / Argon** 承担重型主控规划，以低延迟、低 Token 冗余、强编辑纪律的 **Gemini Helium** 作为大规模并行子代理执行层，再通过 **云端 Remote Agents + 移动端 App** 把异步任务派发与验收延伸到桌面之外。
+  - 需要客观指出的是，Helium 目前公布的提速、降本与安全指标（如间接提示词注入攻击成功率 1.3%）均源自 Google 内部基准，真实多仓库工程中的表现仍须以实际工作流验收为准。
+- **实际影响与个人关注域关联**：
+  - 直接命中个人核心工具链 **Antigravity（`agy`）**：云端远程代理下放与移动端上线后，长耗时调研、定时构建与子代理审批可在手机端随时接管；而 Gemini Helium 针对并行子代理的 Token 压缩与减少越界改写特性，直接契合多子代理编排（Swarm / `invoke_subagent`）的配额优化需求。
+- **后续观察节点**：
+  - Antigravity iOS/Android 正式版上架时间及是否支持本地工作区远程桥接；Gemini Helium 在独立第三方评测（如 SWE-bench / LiveBench）中的复现成绩。
+- **原文链接**：[Android Authority：Google 确认 Antigravity 移动应用即将推出](https://www.androidauthority.com/google-antigravity-mobile-app-confirmed-3748654/) | [T客邦：Google 推出 Gemini Helium](https://www.techbang.com/posts/135945-google-gemini-helium-high-volume-workloads-token-reduction)

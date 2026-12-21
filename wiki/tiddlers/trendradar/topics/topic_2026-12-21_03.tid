@@ -1,0 +1,33 @@
+caption: DeepSeek 首次面向普通用户推行按量付费，叠加开源社区消费级本地推理引擎升温
+created: 20261221133000000
+modified: 20261221133000000
+note-title: DeepSeek 首次面向普通用户推行按量付费，叠加开源社区消费级本地推理引擎升温
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-21-03
+tr-char-count: 1288
+tr-daily-ref: TrendRadar/日报/2026-12-21
+tr-date: 2026-12-21
+tr-domain: AI 工程与大模型
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 2
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-21 日报全文|TrendRadar/日报/2026-12-21]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-21]]
+
+# DeepSeek 首次面向普通用户推行按量付费，叠加开源社区消费级本地推理引擎升温
+
+- **归档日期**：`2026-12-21` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-21]]
+
+- **一手已核实事实**：
+  - 据晚点 LatePost 及 36 氪快讯报道，DeepSeek 即将在网页端和 App 端推出面向普通用户的付费功能，这是其成立以来首次向 C 端收费（此前仅面向开发者 API 收费）。
+  - 与主流 AI 产品的固定月费订阅制不同，DeepSeek 采用**默认免费 + 用完免费额度后手动开启按量计费**的模式，用户可在免费与付费模式间自由切换，费率参考其 API 定价，后续付费用户还将获得附加权益。
+  - 同日，B 站热搜 #13 出现“DeepSeek 思维链被曝加密”讨论（原文细节尚待官方技术说明核实，暂列为未完全证实社区议题）；与此同时，Redis 作者 Salvatore Sanfilippo（`antirez`）开源的本地推理引擎 `antirez/ds4`（DwarfStar）登上 GitHub Trending Daily，主打在消费级硬件上通过 Metal、CUDA 与 **ROCm** 原生运行 DeepSeek V4 Flash / PRO、DeepSeek V4.1 Flash 及 Mistral 5 Nano 等模型，官方仓库 `deepseek-ai/3FS` 亦位列今日热榜 #14。
+- **核心拆解**：
+  - DeepSeek 在 C 端放弃固定月费、改走“免费底座 + API 透明按量计费”，一方面回避了重度用户套利导致的算力补贴黑洞（对比同日传出 OpenAI 贷款方要求“要么增收、要么出售算力”及 Meta 2027 年起限制员工内部 AI Token 配额），另一方面降低了轻度用户的付费门槛。
+  - `antirez/ds4` 同步支持 Metal、CUDA 与 ROCm，且针对特定头部开源权重做极简原生优化，反映了开发者对通用重型推理框架臃肿化的反向修正——在算力管制与云端限流双重背景下，能直接跑在个人 AMD ROCm / Apple Silicon 硬件上的轻量化原生引擎正成为刚需。
+- **实际影响与个人关注域关联**：
+  - 直接关联**AI 工程与本机 AMD RX 9060 XT（ROCm）本地推理实践**：`antirez/ds4` 原生包含 `rocm/` 目录与消费级量化优化路径，值得纳入本机 ROCm 本地模型推理验证清单；DeepSeek C 端按量计费模式也为个人多模型成本核算提供了更细粒度的参考。
+- **后续观察节点**：
+  - DeepSeek 网页/App 端免费额度阈值与按量单价细则落地；官方是否就“思维链加密”传闻发布技术澄清；`antirez/ds4` 对 RDNA 4 / ROCm 后端的实际吞吐与稳定性评测。
+- **原文链接**：[36氪：DeepSeek 将首次向普通用户收费](https://36kr.com/newsflashes/4121925981638912?f=rss) | [GitHub：antirez/ds4](https://github.com/antirez/ds4)
