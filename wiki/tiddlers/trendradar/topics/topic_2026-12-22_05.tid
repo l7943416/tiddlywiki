@@ -1,0 +1,36 @@
+caption: 马来西亚跨境成本与本土网安双重收紧：2027 年新加坡 VEP 涨至 RM161/日、EPF 封锁海外访问
+created: 20261222133000000
+modified: 20261222133000000
+note-title: 马来西亚跨境成本与本土网安双重收紧：2027 年新加坡 VEP 涨至 RM161/日、EPF 封锁海外访问
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-22-05
+tr-char-count: 1745
+tr-daily-ref: TrendRadar/日报/2026-12-22
+tr-date: 2026-12-22
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-22 日报全文|TrendRadar/日报/2026-12-22]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-22]]
+
+# 马来西亚跨境成本与本土网安双重收紧：2027 年新加坡 VEP 涨至 RM161/日、EPF 封锁海外访问
+
+- **归档日期**：`2026-12-22` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-22]]
+
+- **一手已核实事实**：
+  - **新加坡外国车辆入境费大幅调涨（2027 年 1 月 1 日生效）**：据 SoyaCincau 援引新加坡陆路交通管理局（LTA）公告（按 1 新元 ≈ 3.21 令吉折算）：
+    - 私人轿车每日 VEP 由 `35 新元` 涨至 `50 新元`（约 **161 令吉**，涨幅约 43%）；摩哆每日 VEP 由 4 新元涨至 7 新元（约 22.50 令吉，+75%）；货运车辆（客货车/罗里）每月 GVP 由 40 新元涨至 70 新元（约 225 令吉，+75%）。
+    - **全面取消平日免费时段**：包括每年 10 天免 VEP 配额、平日下午 5 时后免费入境及 6/12 月学校假期免费时段全部废止，仅保留周末及新加坡公共假期豁免。
+    - **未装 ERP2 OBU 统一收费收紧**：未安装新一代 OBU 的外国轿车/货车/巴士在 ERP 运作日只要停留新加坡（即便避开 ERP 路段），统一 ERP 费用由 5 新元翻倍至 `10 新元/日`（约 **32 令吉**），摩哆新增 `3 新元/日`。综合计算，未装 OBU 的马来西亚轿车平日经兀兰关卡往返新加坡单趟总计需付 `67.20 新元`（约 **216 令吉**），经第二通道达 `70.60 新元`（约 **227 令吉**）。OBU 优惠价（158.70 新元含 9% GST，不含安装费）截止至 `2026 年 12 月 31 日`；柔新捷运（RTS Link）最新预计于 `2027 年 2 月` 通车。
+  - **马来西亚国家级网安戒备升级与 EPF 封锁海外访问**：因马来西亚国家网络威胁等级将于 `2026 年 12 月 24 日` 起由“中等（Moderate）”上调至“戒备（Alert）”，MCMC 与 NACSA 联合发布警示，指出 AI 正加速网络攻击的频率与复杂度。马来西亚雇员公积金局（EPF / KWSP）随即宣布即日起临时限制 `i-Akaun` 与官网仅限马来西亚境内访问，并明确建议身处海外的会员通过官方联络中心处理紧急事务，**切勿使用 VPN 或非官方链接登录**。同日，本地电讯商 Tune Talk 推出免 SMS OTP 的无声手机号码验证服务。
+- **影响及趋势研判**：
+  - **跨境通勤与物流成本结构重塑**：平日自驾进入新加坡的边际成本大幅抬升，高频通勤者需在 12 月 31 日前评估是否趁优惠价安装 OBU（轿车约 43 个平日回本），低频出行则更宜转向周末出行、扩大后的跨境德士配额（每国增至 500 辆，支持 Grab/CDG Zig/Kumpool）或等待明年 2 月通车的 RTS Link。
+  - **本土金融服务访问注意事项**：在马来西亚境内日常使用代理或 VPN 时，访问 EPF `i-Akaun` 等政务金融平台需确保直连本地马来西亚 IP，避免触发地域封锁或风控拦截；同时应检查关键账户的多因素认证（MFA）配置。
+- **原文链接**：
+  - [SoyaCincau 中文版：2027年1月1日起进入新加坡汽车VEP与ERP新规全解](https://cn.soyacincau.com/2026/12/22/driving-to-singapore-car-vep-entry-fees-2027-skg/)
+  - [Lowyat.NET：EPF i-Akaun And Website Access Temporarily Restricted To Malaysia](https://www.lowyat.net/2026/412100/epf-i-akaun-website-restricted-to-msia/)
+  - [Lowyat.NET：MCMC, NACSA Urge Malaysians To Stay Alert Amid Rising Cyber Threats](https://www.lowyat.net/2026/412097/mcmc-nacsa-alert-rising-cyber-threats/)
+
+---
