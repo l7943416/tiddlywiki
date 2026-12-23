@@ -1,0 +1,30 @@
+caption: 马来西亚 12 月 24 日升级 AI 网络威胁警戒至“警惕（Waspada）”，本土金融与通信安全隐患同步暴露
+created: 20261223133000000
+modified: 20261223133000000
+note-title: 马来西亚 12 月 24 日升级 AI 网络威胁警戒至“警惕（Waspada）”，本土金融与通信安全隐患同步暴露
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-23-05
+tr-char-count: 1716
+tr-daily-ref: TrendRadar/日报/2026-12-23
+tr-date: 2026-12-23
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-23 日报全文|TrendRadar/日报/2026-12-23]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-23]]
+
+# 马来西亚 12 月 24 日升级 AI 网络威胁警戒至“警惕（Waspada）”，本土金融与通信安全隐患同步暴露
+
+- **归档日期**：`2026-12-23` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-23]]
+
+- **一手已核实事实**：
+  1. 马来西亚国家安全理事会（MKN）依据首相安华于 12 月 18 日主持的特别会议决定，自 **2026 年 12 月 24 日**起将国家网络威胁等级（NCTL）由“中等（Sederhana）”上调至“警惕（Waspada）”。MyCERT 预警指出，此举主要应对年底假期企业 IT 值守缩减、欧美关键基础设施频遭攻击、新加坡樟宜机场集团云端数据泄露，以及能自主执行多阶段攻击的进攻性“智能体 AI（Agentic AI）”迅速崛起（[SoyaCincau](https://soyacincau.com/2026/12/23/malaysia-cyber-alert-caution-ai-security-skills-gap/)）。
+  2. 政府层面，国家网络安全机构（NACSA）联合 MCMC 与 CSCDC Bhd 启动主权网络安全 AI 实验室，首期拨款 **2,070 万令吉（RM20.7 million）**用于覆盖 207 个联邦机构的漏洞评估与渗透测试。马来西亚国家银行（BNM）与 NSRC（997 热线）同时辟谣 WhatsApp 疯传的“12 月 24 日银行及支付网络冻结”假消息，确认网银、DuitNow、银行卡与 ATM 照常运行，并提醒民众 NSRC 绝不会主动外呼。
+  3. Kaspersky 同日发布的 19 国 1,900 名安全决策者调研显示，**33% 的马来西亚企业**报告存在严重的 AI/ML 安全专业人才缺口，高出全球平均水平（25%）8 个百分点，位列受访 19 国最高（印度、中国、越南均为 25%，泰国 24%，印尼 16%）；2026 年全球伪装成热门 AI 工具的恶意软件攻击量较 2025 年增长至 3 倍。
+  4. 本土另两起安全与合规事件同日发酵：马来西亚受证监会（SC）监管的加密货币交易所 **Hata Digital** 宣布起诉前受托人 Universal Trustee (Malaysia) Berhad（UTMB），追讨 10 月 10 日在法币信托账户中被未经授权转走的 **1,437 万令吉（RM14.37 million）**（Hata 已用自有资金全额垫付，用户加密资产未受影响，新受托人更换为 MTrustee Berhad，[SoyaCincau](https://soyacincau.com/2026/12/23/malaysian-crypto-exchange-hata-takes-legal-action-after-rm14-37-million-goes-missing-from-trust-account/)）；电讯商 **CelcomDigi** 联合皇家警察（PDRM）打击电缆盗窃，2026 年前 10 个月相关损失已达 **2,823 万令吉（RM28.23 million）**（[SoyaCincau](https://soyacincau.com/2026/12/23/celcomdigi-teams-up-with-pdrm-to-tackle-cable-theft-as-losses-hit-rm28-23-million-in-10-months/)）。
+- **核心拆解与影响研判**：
+  - **“AI 采纳快于安全治理”成为马来西亚本土痛点**：企业普遍存在未经管控的“影子 AI（Shadow AI）”使用，叠加假 AI 工具恶意软件激增，在年底假期极易成为钓鱼与社工攻击靶点。
+  - **民生与个人防护实操建议**：在马来西亚工作生活期间，需警惕借“国家网络警戒升级 / 银行账户冻结”名义实施的冒充 NSRC 或银行客服诈骗，严格遵守“不接听自称 NSRC 的外呼电话、不点击假期异常银行短信链接、不下载非官方来源 AI 工具”三项底线。
+- **后续观察节点**：跟踪 12 月 24 日至元旦期间 MyCERT 是否发布新增漏洞预警，以及马来西亚证监会（SC）对 Hata 与 UTMB 信托账户失窃案的后续监管问责。

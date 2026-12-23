@@ -1,0 +1,28 @@
+caption: Linux 7.5 内核合并 PCI 设备跨更新保留（LUO）与 Rust RXArray，Proxmox VE 曝 5 项宿主机逃逸高危漏洞
+created: 20261223133000000
+modified: 20261223133000000
+note-title: Linux 7.5 内核合并 PCI 设备跨更新保留（LUO）与 Rust RXArray，Proxmox VE 曝 5 项宿主机逃逸高危漏洞
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-23-04
+tr-char-count: 1659
+tr-daily-ref: TrendRadar/日报/2026-12-23
+tr-date: 2026-12-23
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-23 日报全文|TrendRadar/日报/2026-12-23]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-23]]
+
+# Linux 7.5 内核合并 PCI 设备跨更新保留（LUO）与 Rust `RXArray`，Proxmox VE 曝 5 项宿主机逃逸高危漏洞
+
+- **归档日期**：`2026-12-23` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-23]]
+
+- **一手已核实事实**：
+  1. **Linux 7.5 内核合并两项重要基础设施更新**：一是 Google 主导的 **Kernel HandOver（KHO）** 与 **Live Update Orchestrator（LUO）** 正式新增 PCI 核心支持，允许驱动在基于 `kexec` 的内核热更新期间完整保留 PCI/PCIe 设备状态、上游桥接器、总线编号并维持系统内存 DMA 不断流（尤其适用于 VFIO 直通给虚拟机的硬件设备），同时新增 64 位 RISC-V 架构 KHO 支持，并将 KHO 标记为 `expert` 选项以避免误开带来性能损耗（[Phoronix - LUO](https://www.phoronix.com/news/Linux-7.5-LUO)）；二是 Rust for Linux 核心代码合并全新实验性 **`RXArray`** 模块（内核经典稀疏指针数组 `XArray` 的 Rust 原生实现），同步扩充 `alloc`、`bug` 与 `math` 辅助模块（[Phoronix - Rust](https://www.phoronix.com/news/Linux-7.5-Rust)）。此外，Linux 7.5 HWMON 子系统新增 MSI Mystic Light 与 Razer 风扇传感器驱动（[Phoronix - HWMON](https://www.phoronix.com/news/Linux-7.5-HWMON)）。
+  2. **Proxmox VE（PVE）紧急修补宿主机逃逸链**：Proxmox 于 12 月 21 日至 22 日连续发布安全公告（含 `PSA-2026-00144-1`），披露 `CVE-2026-157310`、`CVE-2026-157311`、`CVE-2026-157312`（CVSS 4.0 评分高达 **9.4**）、`CVE-2026-157313`、`CVE-2026-157866` 共 5 项严重漏洞。仅拥有 VNC 或 SPICE 虚拟控制台权限的受限用户可借此在 PVE 宿主机上以 `root` 身份执行任意代码（`xterm.js` 控制台不受影响）；同期修复的还有 PAM 票据绕过、VM 快照提权及 LXC 容器任意文件写入漏洞。官方要求 PVE 9.x 用户立即升级至 `spiceterm >= 3.4.3`、`vncterm >= 1.9.3`、`qemu-server >= 9.2.25`、`libpve-access-control >= 9.2.6`、`pve-container >= 6.1.30`、`lxc-pve >= 7.0.0-3`（[小众软件](https://www.appinn.com/proxmox-ve-security-vulnerabilities-2026-12/)）。
+- **核心拆解与影响研判**：
+  - **云原生与虚拟化“零停机内核升级”迈出关键一步**：过去 VFIO 直通 GPU/网卡的宿主机升级内核必须关停或迁移虚拟机，LUO 保留 PCIe 与 DMA 状态后，未来大规模 AI 算力集群和自建虚拟化宿主机有望实现无感安全热补丁。
+  - **Linux 运维与家庭实验室安全底线**：PVE 此次控制台与快照逃逸漏洞影响面广，任何在多租户或局域网暴露 PVE Web 控制台的环境都应立刻执行 `apt update && apt full-upgrade` 并用 `pveversion -v` 核对版本；同时注意将控制台默认切换至 `xterm.js` 以降低 VNC/SPICE 攻击面。
+- **后续观察节点**：跟踪 Linux 7.5 正式版中 KHO/LUO 对 AMD/NVIDIA GPU VFIO 直通的实际驱动适配进展，以及 PVE 8.x 旧分支的补丁回移植情况。

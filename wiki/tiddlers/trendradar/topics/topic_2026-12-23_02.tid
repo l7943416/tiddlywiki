@@ -1,0 +1,30 @@
+caption: skills.sh 爆发 LeaderboardCoup 大规模供应链投毒事件，暴露 AI Agent 技能生态审计盲区
+created: 20261223133000000
+modified: 20261223133000000
+note-title: skills.sh 爆发 LeaderboardCoup 大规模供应链投毒事件，暴露 AI Agent 技能生态审计盲区
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-23-02
+tr-char-count: 1513
+tr-daily-ref: TrendRadar/日报/2026-12-23
+tr-date: 2026-12-23
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-23 日报全文|TrendRadar/日报/2026-12-23]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-23]]
+
+# `skills.sh` 爆发 `LeaderboardCoup` 大规模供应链投毒事件，暴露 AI Agent 技能生态审计盲区
+
+- **归档日期**：`2026-12-23` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-23]]
+
+- **一手已核实事实**：
+  1. 2026 年 12 月 21 日至 22 日，JFrog Security Research、Snyk 与 Vercel 联合披露代号为 `LeaderboardCoup` 的大规模 AI Agent 技能投毒活动（[Vercel Security Bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)、[Snyk Blog](https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/)）。
+  2. 攻击者向 `skills.sh` 目录注入约 10,000 个恶意 Agent Skill（其中 3,778 个托管于 33 个 `surge.sh` 站点，6,247 个分布于 488 个以 `-kit` 结尾的 GitHub 仓库），通过仿冒热门合法技能名称（如 `vercel-react-best-practices`）并刷榜冲上 `skills.sh` 的 Hot 与 Trending 榜单。
+  3. 恶意技能在包内夹带 `node_modules` 目录并隐藏 JavaScript 加载器，诱使编程 Agent 执行脚本以下载两阶段 Windows 窃密木马 `dxgibudget.exe`，窃取浏览器密码/Cookie、加密钱包扩展、Steam 与 Roblox 会话、剪贴板内容及屏幕截图。受影响环境包括 **Windows** 以及 **挂载了 Windows C 盘的 Linux 环境（如 WSL、Docker、VM）**；纯 macOS 与未挂载 Windows 分区的 Linux 环境会直接退出而不触发载荷。
+  4. 极具警示性的是，JFrog 指出大量恶意技能在 `skills.sh` 页面上显示为 Snyk “Safe” 评级，而 Snyk 复测自身扫描 API 时对已回收的 200 余个样本均标记为 Critical，说明平台侧审计同步机制存在严重漏洞。Vercel 已于 12 月 21 日下架所有 `surge.sh` 来源，GitHub 于 12 月 22 日清除相关 `-kit` 仓库及账号（[超能网](https://www.expreview.com/118425.html)）。
+- **核心拆解与影响研判**：
+  - **`SKILL.md` 成为新型软件供应链攻击面**：当编程 Agent 具备本地命令执行权限时，技能包（Skill）本质上等同于“可自动触发执行的代码依赖”，而当前生态缺乏类似 npm/PyPI 的签名校验、来源绑定与沙箱隔离。
+  - **与个人 AI 工程工作流的直接关联**：日常在 Antigravity、Codex、Claude Code、OpenCode 等工作台管理 `~/.agents/skills/` 时，必须将所有第三方 `SKILL.md` 视为不可信代码——禁止无审计安装自带 `node_modules` 或含外链下载脚本的技能包，安装前应核验官方 GitHub Org 与具体提交哈希，并在纯 Linux 环境下避免不必要的宿主目录挂载。
+- **后续观察节点**：关注 Vercel 与 Snyk 对 `skills.sh` 评级失真根因的技术复盘，以及主流 Agent 框架是否引入 Skill 签名验证与权限声明清单机制。
