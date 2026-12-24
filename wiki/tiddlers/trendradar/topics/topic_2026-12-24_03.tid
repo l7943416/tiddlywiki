@@ -1,0 +1,44 @@
+caption: AI Agent 工程范式分化：Claude Code 负责人披露 95% 云端 Projects 工作流，腾讯 QClaw 运营 9 个月退场
+created: 20261224133000000
+modified: 20261224133000000
+note-title: AI Agent 工程范式分化：Claude Code 负责人披露 95% 云端 Projects 工作流，腾讯 QClaw 运营 9 个月退场
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-24-03
+tr-char-count: 2241
+tr-daily-ref: TrendRadar/日报/2026-12-24
+tr-date: 2026-12-24
+tr-domain: AI 工程与大模型
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-24 日报全文|TrendRadar/日报/2026-12-24]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-24]]
+
+# AI Agent 工程范式分化：Claude Code 负责人披露 95% 云端 Projects 工作流，腾讯 QClaw 运营 9 个月退场
+
+- **归档日期**：`2026-12-24` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-24]]
+
+**一手已核实事实**：
+- **Boris Cherny 披露 Claude Code 最新工作流**：Claude Code 创始人兼负责人 Boris Cherny 于 12 月 24 日在 X 发布最新 12 项实战技巧（半日浏览量破 511 万），并发表《We are entering the software singularity》（软件奇点，定义为“开发软件的速度超过规划软件的速度”）。他透露自己当前 **95% 的工作已在 Claude Desktop 的 Projects 中完成**，其余 5% 在 Slack 的 Claude Tag 处理，已极少使用本地终端版 CLI；仅排查 Wi-Fi 或清理硬盘等强本地依赖任务才留在本地运行。
+- **核心工程指标与方法论演进**：对比其 2026 年 1 月“终端开 5 个实例 + 手动审批指令 + 规划模式来回拉扯”的做法，12 月范式已转向：**全云端异步长跑**（可无人值守跑数小时至数周）、**全面启用自动模式（Auto Mode）**（Anthropic 针对 1,053 名付费测试者的实验显示，人类因审批疲劳放行了 97% 提示、仅拦下 13.6% 危险指令，而自动模式拦下 89%）、**只交代“目标/数据源/标准/频率”四要素而不规定步骤**、以 `SKILL.md` 固化自验证闭环（`verify` skill），以及通过 `docs/PRODUCT.md`、`docs/DESIGN.md`、`docs/SECURITY.md` 提供架构边界。团队数据显示，2026 年 6 月至 9 月间，借助 AI 自动审查与测试修复，合并 PR 数量翻倍以上，事后回滚率下降逾 40%。
+- **腾讯 QClaw 停运与组织收缩**：同日凌晨零时，腾讯基于开源框架 OpenClaw 打造的本地 AI 助手 **QClaw** 正式停止运营，距今年 3 月“全民养龙蝦”热潮上线仅存活约 9 个月。产品负责人张舒昱已于 6 月离职，7 月业务并入云产品六部旗下的企业办公 Agent **WorkBuddy**；客户端目前已停用所有功能，仅保留数据备份导出至 2027 年 3 月 24 日零时。同日多方信源还证实腾讯对顶级视觉/AI 部门**优图实验室**实施组织调整，研究与业务融入 CSIG 其他业务线；但模型底座侧仍在加码，腾讯今日同步开源了多模态高性价比模型 **混元 Hy4.1 flash**（含 INT4 量化版），重点强化办公、前端生成与电脑操作能力。
+
+**核心拆解**：
+- 一边是消费级“套壳本地遥控助手” QClaw 迅速退场，另一边是 Boris Cherny 代表的“云端多智能体编排 + 确定性自验证 + 排程自治”进入生产深水区，同时 GitHub 今日热榜涌现 `NVIDIA/NOCA`（隔离目标机多桌面/浏览器/终端控制）、`google/skills`、`alibaba/open-code-review`（确定性流水线 + LLM 混合架构）。
+- 这说明 AI Agent 的分水岭已经清晰：**缺乏闭环验证与环境隔离的 C 端通用聊天壳子难以留存**；真正能跑通生产力的，是把 Agent 嵌入 GitHub/CI/MCP 工具链、用可执行测试与 `SKILL.md` 规范替代人工微操的工程化系统。
+
+**实际影响与关联**：
+- 直接契合个人多 Agent 工作台（Antigravity、Codex、OpenCode、Claude Code）演进方向：将重复性维护任务通过 `SKILL.md` 验证标准 + 定时排程自动化，并在项目中显式维护产品/安全约束文档，比堆砌冗长 System Prompt 更有效。
+- 需清醒看待资源成本：Anthropic 官方亦明确提醒，Projects 多子代理并发模式会比单对话更快耗尽订阅配额（Pro 方案尤为明显），且高风险变更仍需保留 1–2 名人类审查把关。
+
+**后续观察节点**：
+- Claude Projects 及 Scheduled Tasks（Routines）从公测/研究预览转向全量开放后的配额消耗策略。
+- 开源社区对云端异步 Agent 编排与本地沙箱控制（如 `NVIDIA/NOCA`、`earendil-works/pi`、`google-research/harness2`）的跟进速度。
+
+**一手原文链接**：
+- [數位時代: Claude Code最新12個技巧！Boris Cherny揭「放手工作流」](https://www.bnext.com.tw/article/93641/claude-code-boris-cherny-12-tips-projects-verify)
+- [UNWIRE.HK: 中國小龍蝦熱潮漸退 騰訊 QClaw 停止營運](https://unwire.hk/2026/12/24/tencent-qclaw-shutdown-workbuddy-data-backup-deadline/ai/)
+- [开源中国: 腾讯开源 Hy4.1 flash，混元系列迄今性价比最高的多模态模型](https://www.oschina.net/news/504513/hunyuan-hy-4-1-flash)
+
+---
