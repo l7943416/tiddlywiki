@@ -1,0 +1,32 @@
+caption: 马来西亚数字金融与电信风控密集收紧：Boost 停摆逾一周仅部分恢复，CIMB 凌晨停服且默认转账限额骤降 80%
+created: 20261225133000000
+modified: 20261225133000000
+note-title: 马来西亚数字金融与电信风控密集收紧：Boost 停摆逾一周仅部分恢复，CIMB 凌晨停服且默认转账限额骤降 80%
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-25-05
+tr-char-count: 1981
+tr-daily-ref: TrendRadar/日报/2026-12-25
+tr-date: 2026-12-25
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-25 日报全文|TrendRadar/日报/2026-12-25]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-25]]
+
+# 马来西亚数字金融与电信风控密集收紧：Boost 停摆逾一周仅部分恢复，CIMB 凌晨停服且默认转账限额骤降 80%
+
+- **归档日期**：`2026-12-25` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-25]]
+
+**一手已核实事实**
+- **Boost eWallet 停摆逾 10 天后分阶段恢复**：自 2026 年 12 月 15 日因「实施额外安全措施」全面暂停服务后，Boost 于 12 月 25 日开始分阶段恢复应用访问。用户更新 App 并重新登录（支持手机号+密码或 MyDigital ID）后，目前仅开放查询余额、网银/信用卡充值、部分 MAIWP 援助钱包及「出示 Boost 付款码（Show Boost QR）」功能；**核心高频功能 DuitNow QR 扫码支付、P2P 转账、账单缴费、话费充值、Boost PayFlex 及内置银行入口仍处于不可用状态**（独立 Boost Bank App 维持正常运作，PayFlex 逾期费暂免）。官方迄今未披露触发停摆的具体安全原因，亦未给出全面恢复时间表。
+- **CIMB Bank 限时停服与限额大砍**：自 2026 年 12 月 25 日起至 2027 年 1 月 4 日，CIMB Clicks 网页版（含企业版 OCTO Biz / BizChannel@CIMB）每日凌晨 **12:00 至 06:00**（马来西亚时间）暂停服务；CIMB OCTO 手机 App 保持全天可用。更具实质影响的是，自 12 月 25 日起（直至另行通知），CIMB 将未曾自定义限额的个人用户**默认每日转账限额（含 QR 转账）直接下调 80%，从 RM5,000 降至 RM1,000**；跨境汇款（FTT/SpeedSend）合并限额由 RM50,000 降至 RM25,000；ATM 跨行转账（IBFT）由 RM30,000 降至 RM10,000；借记卡消费限额设为每日 RM10,000。若需调高限额，须在 OCTO App 提交并经受 **12 小时冷静期**。
+- **同日关联异动**：U Mobile 宣布至 2027 年 1 月 4 日期间限制境外访问 MyUMobile App（需开启数据漫游）；此外，12 月 24 日前后 Maybank2u Web 亦实施每晚 10 点起离线维护至 1 月 4 日，RHB 与 Alliance Bank 亦先后出现网银中断或分时段恢复，同时马来西亚警方与科技媒体针对「50% 交通罚单折扣」假冒 PDRM 钓鱼短信发出紧急预警。
+
+**影响及趋势研判**
+- **年末金融与网络安全高压态势**：多家马来西亚主流银行（Maybank、CIMB、RHB、Alliance）与头部电子钱包（Boost）在圣诞至元旦假期窗口（统一延续至 **2027 年 1 月 4 日**）集中实施凌晨断网、降低默认限额与强制登出重验，叠加 Hata 加密平台 RM1,437 万未授权提款调查及钓鱼短信高发，表明马来西亚金融监管与机构正处于反诈与网络攻击防御的高压收紧期。
+- **本地实操提醒**：在马来西亚有大额学费结算、供应商转账或年末付款需求的用户，若使用 CIMB 且从未手动改过限额，务必提前超过 12 小时在 OCTO App 核查并调整额度，避免被 RM1,000 默认上限及 12 小时冷静期卡住资金流；日常 DuitNow QR 支付近期应以银行 App 或 TNG eWallet 为主，暂勿依赖 Boost。
+- **原文链接**：[SoyaCincau：Boost eWallet 恢复但 DuitNow QR 与转账仍不可用](https://soyacincau.com/2026/12/25/boost-ewallet-restored-but-limited-services-no-duitnow-qr/) | [SoyaCincau：CIMB Clicks 凌晨停服及 RM1,000 新默认限额](https://soyacincau.com/2026/12/25/cimb-bank-limited-hours-transation-limit-cimb-clicks-web-octo-biz-web/) | [SoyaCincau：U Mobile 境外限制 MyUMobile App 访问](https://soyacincau.com/2026/12/25/u-mobile-block-myumobile-app-access-overseas-requires-data-roaming-until-4-january/) | [SoyaCincau 中文版：警惕 PDRM 50% 罚单折扣钓鱼短信](https://cn.soyacincau.com/2026/12/25/pdrm-50-pct-discount-scam-fake-sms-phishing-skg/)
+
+---

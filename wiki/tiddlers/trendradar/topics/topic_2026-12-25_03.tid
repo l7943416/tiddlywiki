@@ -1,0 +1,33 @@
+caption: 编程智能体迈入「随身控制平面」时代：Google Antigravity 推移动版并支持中文，开源界多端客户端集中登顶 GitHub
+created: 20261225133000000
+modified: 20261225133000000
+note-title: 编程智能体迈入「随身控制平面」时代：Google Antigravity 推移动版并支持中文，开源界多端客户端集中登顶 GitHub
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[GitHub 开源趋势]] 2026-12
+title: TrendRadar/深度议题/2026-12-25-03
+tr-char-count: 1635
+tr-daily-ref: TrendRadar/日报/2026-12-25
+tr-date: 2026-12-25
+tr-domain: GitHub 开源趋势
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-25 日报全文|TrendRadar/日报/2026-12-25]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-25]]
+
+# 编程智能体迈入「随身控制平面」时代：Google Antigravity 推移动版并支持中文，开源界多端客户端集中登顶 GitHub
+
+- **归档日期**：`2026-12-25` · **兴趣域**：`GitHub 开源趋势` · **来源**：[[TrendRadar/日报/2026-12-25]]
+
+**一手已核实事实**
+- **Google Antigravity 移动端与中文化落地**：Google 正式推出 Antigravity 原生移动应用（支持 Android、iOS 与 iPadOS），并同步在中文开发者社区引发热议（bilibili 热搜第 1 位「谷歌 Antigravity 正式支持中文」）。移动版整合了两种执行架构：
+  - **远程代理模式**：任务在 Google 托管云端隔离环境持续编译与测试，关闭笔记本电脑后仍不中断，手机端可直接预览页面成果；
+  - **远程控制模式**：通过加密通道配对运行在 Linux / macOS / Windows 上的桌面端或 `agy` CLI，算力留在本机，手机端负责实时查看日志、审批终端命令、行内批注实施计划书及逐行 Diff 审阅。大屏/折叠屏设备自动启用双栏工作区。账号覆盖个人 Gmail 与合规 Google Workspace（含 Gemini 团队方案及 PAYG），暂不支持 Gemini Enterprise，且首波未开放 EEA、英国与瑞士市场。
+- **开源社区「手机遥控 + 多 Harness 聚合」同步井喷**：今日 GitHub 每日趋势榜呈现极高主题集中度——排名第 1 的 `ccch1mneyyy/dsh-Go`（76.7k Stars，AGPL-3.0）将 DeepSeek Harness、Claude Code、Codex、Antigravity、OpenCode、Goose、Pi 与自定义 ACP Agent 聚合至 Android/iOS/HarmonyOS/Linux 全平台客户端，支持 SSH 远程连接与 Agent Hive 协作；同榜还有 `pingdotgg/t3code`（排名第 14，跨设备控制 Claude Code / Codex 的开源控制平面）与 `stablyai/orca`（RSS 第 6，自带订阅运行多 Bot 集群）。
+
+**影响及趋势研判**
+- **开发范式迁移**：当单个编码智能体的连续自主执行时长从分钟级拉长至小时级，开发者的核心瓶颈不再是代码键入速度，而是**异步审批延迟（Approval Latency）与多任务上下文切换**。官方移动版与开源控制平面的集中涌现，标志着「桌面执行 + 移动端审批/介入」正成为 2027 年 AI 工程工作台的标配形态。
+- **对个人技术栈的关联**：你当前已在 Ubuntu 桌面部署 Antigravity、Codex、OpenCode、Goose 等多 Harness 架构，后续可评估 Antigravity Mobile 远程控制模式（马来西亚处于开放区）或开源控制平面工具，用于长周期构建、自动化检索与夜间任务的移动审批；同时需注意移动遥控场景下的命令审批最小权限与凭据隔离。
+- **原文链接**：[T客邦：Google 推出 Antigravity 手机版（Android/iOS）](https://www.techbang.com/posts/136070-google-antigravity-mobile-ai-coding) | [GitHub：ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | [GitHub：pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [bilibili 热搜：谷歌 Antigravity 正式支持中文](https://search.bilibili.com/all?keyword=%E8%B0%B7%E6%AD%8CAntigravity%E6%AD%A3%E5%BC%8F%E6%94%AF%E6%8C%81%E4%B8%AD%E6%96%87)
+
+---
