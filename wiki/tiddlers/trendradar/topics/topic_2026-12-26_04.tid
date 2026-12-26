@@ -1,0 +1,33 @@
+caption: Linux 7.5 内核与图形栈演进：Mesa ACO 启动 AMD GFX13（RDNA 5）支持、驱动覆盖收紧与跨卡 VRAM 共享开源方案
+created: 20261226133000000
+modified: 20261226133000000
+note-title: Linux 7.5 内核与图形栈演进：Mesa ACO 启动 AMD GFX13（RDNA 5）支持、驱动覆盖收紧与跨卡 VRAM 共享开源方案
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-26-04
+tr-char-count: 2149
+tr-daily-ref: TrendRadar/日报/2026-12-26
+tr-date: 2026-12-26
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-26 日报全文|TrendRadar/日报/2026-12-26]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-26]]
+
+# Linux 7.5 内核与图形栈演进：Mesa ACO 启动 AMD GFX13（RDNA 5）支持、驱动覆盖收紧与跨卡 VRAM 共享开源方案
+
+- **归档日期**：`2026-12-26` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-26]]
+
+- **一手已核实事实**：
+  - **Mesa ACO 启用 AMD GFX13 / RDNA 5**：Phoronix 报道，继 AMDGPU LLVM 后端、Linux 内核 AMDGPU 驱动与 RADV/RadeonSI 陆续合入 GFX13 补丁后，AMD 工程师 Mengyang Liu 提交的 Mesa 合并请求（`MR 47496`）已为默认着色器编译器 ACO 合入首批 GFX13（对应下一代 RDNA 5 GPU）基础支持。该工作将随 2027 年一季度 Mesa 27.0 发布，预计在 Mesa 27.1/27.2 趋于完善，为 2027 年下半年上市的 RDNA 5 显卡提供开箱即用的 Linux 开源驱动支持。
+  - **Linux 7.5 收紧 `driver_override` 并引入 AI 审查**：Linux 7.5 驱动核心（Driver Core）正式合并了对 sysfs `driver_override`（运行时任意绑定/解绑驱动）的限制，将其改为按驱动显式启用（opt-in，如部分 VFIO 场景），以遏制 AI 生成的大量虚假内核漏洞报告与噪音；有需要的用户可通过内核启动参数 `allow_driver_override` 恢复旧行为。值得一提的是，Linus Torvalds 在合并审查时使用自己的“AI 助手”排查潜在回归，成功发现 `vhost_vdpa`/`virtio_vdpa`、`gpio-aggregator`、`simple-pm-bus` 与 `SPI new_device` 等 4 处合法用例将被破坏，后续补丁已跟进适配。同期驱动核心拉取请求还包含 Rust SR-IOV 与 VFIO 基础设施改进。
+  - **跨品牌 GPU 显存共享开源项目 `VRAMShare`**：开发者 Kamil Skowron 在 GitHub 开源 `VRAMShare`，利用 Linux 内核 `dma-buf` 机制（作为 NVIDIA Linux 580/595/615 驱动的 `nvidia-drm` 选项或 AMD 专用小型内核模块），实现不同世代 NVIDIA 显卡之间、以及 NVIDIA 与 AMD Radeon 显卡之间的直接 VRAM 共享，绕过系统内存瓶颈，兼容 `llama.cpp`（Vulkan 后端）、PyTorch 与 vLLM（提供实验性 `nccl-vramshare` 分支）。实测在 V100 + RTX 3090 组合上，PyTorch DDP 数据交换提速 20%–26%，`llama.cpp` 提示词处理提速 22%、生成提速 7%；该项目仅支持 Linux（如 Ubuntu 26.04），不支持 Windows/WSL2，且在 3 卡以上混插、AM5 主板芯片组下挂卡或双路 CPU 跨槽通信场景存在性能衰减限制。
+- **影响及趋势研判**：
+  - **AMD 开源图形栈前瞻布局加速**：AMD 延续了在硬件发售前 9–12 个月即完成 Linux 内核与 Mesa/ACO 主线合入的节奏，对使用 Ubuntu 26.04 + AMD 显卡（如 RDNA 4 / RX 9000 系列）的桌面与计算用户而言，意味着未来升级至 RDNA 5 与 Mesa 27.x 系列将保持高稳定性与零闭源驱动依赖。
+  - **Linux 成为异构本地 AI 推理的不可替代平台**：`VRAMShare` 依赖原生 Linux `dma-buf` 而无法在 Windows/WSL2 上运行，再次凸显了 Linux 在底层设备内存直通与异构多卡拼装（如旧 N 卡 + 现有 AMD 卡跑本地大模型）上的结构性优势；而 Linux 7.5 的 `driver_override` 变更亦提醒使用 VFIO 显卡直通的用户关注新内核启动参数与驱动白名单。
+  - **后续观察节点**：跟踪 Mesa 27.0 正式版发布及 RADV/ACO 对 RDNA 4/5 光追与计算队列的持续优化；验证 `VRAMShare` 对 RDNA 4（RX 9000 系列）与新内核版本的兼容性清单更新。
+- **一手原文链接**：
+  - [Phoronix：Mesa's ACO Compiler Begins Seeing AMD GFX13 / RDNA5 Enablement](https://www.phoronix.com/news/ACO-AMD-GFX13-Enablement)
+  - [Phoronix：Linux 7.5 Merges Driver Override Restrictions](https://www.phoronix.com/news/Linux-7.5-Driver-Core)
+  - [T客邦：开源专案 VRAMShare 登场！打破 NVIDIA 与 AMD 显卡隔阂](https://www.techbang.com/posts/135918-vramshare-open-source-gpu-vram-sharing)

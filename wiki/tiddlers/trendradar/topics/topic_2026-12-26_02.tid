@@ -1,0 +1,33 @@
+caption: Google Cloud 开源 Knowledge Compiler 与 Antigravity / Codex 假日配额重设：AI Agent 本地记忆与工作台进入深水区
+created: 20261226133000000
+modified: 20261226133000000
+note-title: Google Cloud 开源 Knowledge Compiler 与 Antigravity / Codex 假日配额重设：AI Agent 本地记忆与工作台进入深水区
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-26-02
+tr-char-count: 1939
+tr-daily-ref: TrendRadar/日报/2026-12-26
+tr-date: 2026-12-26
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-26 日报全文|TrendRadar/日报/2026-12-26]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-26]]
+
+# Google Cloud 开源 Knowledge Compiler 与 Antigravity / Codex 假日配额重设：AI Agent 本地记忆与工作台进入深水区
+
+- **归档日期**：`2026-12-26` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-26]]
+
+- **一手已核实事实**：
+  - Google Cloud 正式开源 `GoogleCloudPlatform/knowledge-compiler`（当前版本 `v1.4.6`，Apache-2.0 协议，Python 3.10+），旨在为 AI 编程代理提供跨会话的持久化、可审计本地记忆。其核心实现基于 Google Cloud 的 Open Knowledge Format（`OKF v0.3`，向下兼容 `v0.2`）以及 Andrej Karpathy 的编译式 LLM-Wiki 模式，可将幻灯片、PDF、Office 文档、网页与长工作会话编译为本地纯 UTF-8 Markdown 知识库，并通过约 500 Token 的根索引（`index.md`）配合 1-hop / 2-hop 链接按需检索，避免上下文窗口过载；项目内置 `vault-lint`、`vault-query`、60 FPS 2D/3D WebGL 知识图谱查看器（`vault-graph`）及可选 MCP Server，明确标注原生适配 Antigravity、Gemini CLI、Claude Code、Codex、OpenCode、Cursor、Obsidian 等工作台。
+  - 同日，Google Antigravity 团队发布“2026 年度回顾”（`Year in Antigravity 2026`）：自 2025 年 11 月 18 日上线至圣诞夜满 401 天，全年在 44 周内累计发布 304 次更新（连续 32 周不间断发版，含 11 次模型上线与 6 个 IDE 扩展），官方列举五大里程碑：5 月 19 日 Antigravity 2.0、8 月 20 日 IDE 扩展、11 月 10 日 Gemini Carbon 与 `/swarm`、11 月 24 日 MCP Apps、12 月 21 日 Android/iOS 移动端（目前暂未在 EEA、英国与瑞士开放）。同时，Google 于 12 月 24 日下午向 Antigravity 用户推送圣诞惊喜，重置 Gemini 使用配额，且调整了重置机制，不影响用户原有的每周固定刷新周期。
+  - 另一侧，OpenAI Codex 亦自圣诞节起连续重置用量额度，核心负责人 Tibo Sottiaux 透露未来数日可能维持每日重置。
+- **影响及趋势研判**：
+  - **本地 LLM-Wiki 成为行业共识标准**：`Knowledge Compiler` 将 `OKF v0.3`、不可变原始层（`raw/`）到互链维基层（`wiki/`）的编译、事实更新不篡改历史记录、以及严格 Lint 校验封装成开箱即用的工具链，与当前个人 `obsidian-vault` + `Open Second Brain` 的治理路线高度同构。其约 500 Token 根索引+多跳图谱检索方案，可直接用于评估并优化现有个人知识库的 Token 效率。
+  - **Agent 工作台竞争转向高频迭代与配额留存**：Antigravity 年均近每周 7 次发布、Codex 假日高频重置额度，反映 2026 年底头部 AI 编程工作台已从单点模型比拼全面转向多智能体编排（`/swarm`）、跨端操控（移动端/Web）与开发者订阅粘性争夺。
+  - **后续观察节点**：评估 `GoogleCloudPlatform/knowledge-compiler` 的 `OKF v0.3` 严格校验器与 3D 图谱组件是否适合以只读方式接入现有 `obsidian-vault`；留意 2027 年初 Antigravity 与 Codex 假日配额恢复常态后的真实限流策略。
+- **一手原文链接**：
+  - [GitHub：GoogleCloudPlatform/knowledge-compiler](https://github.com/GoogleCloudPlatform/knowledge-compiler)
+  - [9to5Google：Google Antigravity resets Gemini quota as holiday surprise](https://9to5google.com/2026/12/24/google-antigravity-holiday-quota-reset/)
+  - [Google Antigravity 2026 年度回顾](https://antigravity.google/year-in-antigravity/)

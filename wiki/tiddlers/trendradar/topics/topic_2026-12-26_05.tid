@@ -1,0 +1,36 @@
+caption: 马来西亚主流银行与支付系统同步收紧风控：Maybank2u 网页版无限期停摆、CIMB 下调限额与 Boost 限流恢复
+created: 20261226133000000
+modified: 20261226133000000
+note-title: 马来西亚主流银行与支付系统同步收紧风控：Maybank2u 网页版无限期停摆、CIMB 下调限额与 Boost 限流恢复
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-26-05
+tr-char-count: 2113
+tr-daily-ref: TrendRadar/日报/2026-12-26
+tr-date: 2026-12-26
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-26 日报全文|TrendRadar/日报/2026-12-26]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-26]]
+
+# 马来西亚主流银行与支付系统同步收紧风控：Maybank2u 网页版无限期停摆、CIMB 下调限额与 Boost 限流恢复
+
+- **归档日期**：`2026-12-26` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-26]]
+
+- **一手已核实事实**：
+  - **宏观安全背景**：据 Lowyat.NET 梳理，马来西亚国家安全理事会（MKN）近期已将国家网络安全威胁级别由“中等（Moderate）”上调至“警戒/注意（Caution / Waspada）”，多家本地银行与数字支付平台随即采取防御性限流或服务收缩措施（部分银行限制网页版开放时段，Public Bank 等限制海外访问）。
+  - **Maybank 最新动态**：Maybank 原计划 12 月下旬至 2027 年 1 月 4 日期间每日 22:00–08:00 维护 Maybank2u 网页版，后延长停机至 12 月 26 日上午 8:00；12 月 26 日上午，Maybank 再度公告 **Maybank2u 网页版继续暂停服务直至另行通知**，未给出恢复时间表，用户仍可使用 MAE App、ATM 与柜台。同时自 12 月 26 日起，Maybank 下调每日交易限额：FPX 每日限额由 RM50,000 下调 40% 至 **RM30,000**；海外转账每日限额由 RM100,000 降至 **RM30,000**（原 RM150,000 档位降至 **RM50,000**）。
+  - **CIMB 同步调整**：自 12 月 25 日起，CIMB Clicks 网页版、CIMB OCTO Biz 与 BizChannel@CIMB 网页版截至 2027 年 1 月 4 日仅在 **06:00–23:59** 开放（CIMB OCTO App 仍可用）。默认每日转账限额（仅影响未曾手动修改默认限额的客户）大幅下调：OCTO App/Clicks 网页版日常转账（含 QR，不含本人账户互转）由 RM5,000 降至 **RM1,000**；海外电汇与 SpeedSend 合并限额由 RM50,000 降至 **RM25,000**；ATM 跨行转账（IBFT）由 RM30,000 降至 **RM10,000**；借记卡消费限额统一设为 **RM10,000**；企业 Lite Package 日限额调至 RM50,000。
+  - **Boost Wallet 阶段性恢复**：停服约 10 天的 Boost 电子钱包已重新上线，但功能高度受限：目前仅支持登录查余额、充值、MAIWP 合作钱包、扫描 Boost 专属 QR 支付及在线支付；**DuitNow QR 扫码、P2P 转账、账单缴费与 PayFlex 仍不可用**，且每日 **00:00–06:00** 例行停服维护。
+- **影响及趋势研判**：
+  - **本地金融数字通道进入高戒备周期**：Maybank、CIMB、Boost 及此前 Public Bank、Alliance Bank 的联动收紧并非孤立技术故障，而是响应国家网络安全威胁升格的系统性风控动作，且普遍集中在“网页端（Web）攻击面收缩”与“大额实时清算（FPX/海外汇款/IBFT）止损降额”。
+  - **对本地个人与中小企业财务的实操影响**：年底正是马来西亚个人税务减免支出、企业发薪、学费/供应商结算高峰期。Maybank2u 网页版停摆与 FPX/转账限额收紧意味着大额对公/对私支付需提前分拆，优先通过 MAE App 或 CIMB OCTO App 在白天时段完成，并预留备用银行通道；使用 Boost 的用户需注意 DuitNow QR 暂不可用。
+  - **后续观察节点**：密切关注 MKN 安全警戒解除信号、Maybank2u 网页版恢复公告，以及 2027 年 1 月 4 日 CIMB 维护期结束后限额是否回调。
+- **一手原文链接**：
+  - [SoyaCincau：Maybank2u web down until further notice, MAE app still works with lower FPX and overseas transfer limits](https://soyacincau.com/2026/12/26/maybank2u-web-down-further-notice-mae-still-available-xrs/)
+  - [Lowyat.NET：CIMB Issues Notice Of Changes To Services, Transaction Limits](https://www.lowyat.net/2026/412247/cimb-issues-notice-of-changes-to-services-transaction-limits/)
+  - [Lowyat.NET：Boost Wallet Is Back Online; Features Are Progressively Being Reinstated](https://www.lowyat.net/2026/412241/boost-wallet-back-features-reinstated/)
+
+---
