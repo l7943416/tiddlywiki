@@ -1,0 +1,34 @@
+caption: Anthropic 限制预训练研究触发开源界与中企反制：NO CLAUDE 协议与爬虫封禁扩散
+created: 20261227133000000
+modified: 20261227133000000
+note-title: Anthropic 限制预训练研究触发开源界与中企反制：NO CLAUDE 协议与爬虫封禁扩散
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-27-03
+tr-char-count: 1556
+tr-daily-ref: TrendRadar/日报/2026-12-27
+tr-date: 2026-12-27
+tr-domain: AI 工程与大模型
+tr-index: 03
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-27 日报全文|TrendRadar/日报/2026-12-27]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-27]]
+
+# Anthropic 限制预训练研究触发开源界与中企反制：`NO CLAUDE` 协议与爬虫封禁扩散
+
+- **归档日期**：`2026-12-27` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-27]]
+
+- **一手已核实事实**：
+  - **导火索**：据 [UNWIRE.HK 报道](https://unwire.hk/2026/12/27/anthropic-claude-wavpub-inclusionai-no-claude-license/ai/)，Anthropic 联合创始人 Sam McCandlish 于 12 月 18 日宣布，自下一代 Claude Opus 起，限制外部用户使用 Claude 从事大语言模型预训练研究（覆盖预训练数据、分词器、模型架构、优化器及规模扩展），理由是防止模型发现的“计算增益（Compute Multipliers）”算法加速失控 AI 研发；但 Anthropic 内部研究模型不受此限。
+  - **中企与开源社区反制**：
+    1. 播客基础设施平台**声湃（WavPub）**于 12 月 22 日宣布在音频分发链接、API 及 MCP 接口层定向拦截 Claude 相关 User-Agent。声湃披露，过去一年 `ClaudeBot` 与 `Claude-SearchBot` 从美国数据中心 IP 发起 **11,857 次**音频抓取（较 2025 年增长逾 86%，涉及 207 档播客、7,567 期单集），而同期真实终端用户触发的音频请求仅 96 次（主动读取链接仅 1 次）。
+    2. 蚂蚁集团旗下 AI 团队 **inclusionAI** 同日将表格基础模型 `RefineICL-2` 的 Hugging Face 许可证更新为 **MITNC-1.0（MIT + NO CLAUDE License）**，明确禁止 Anthropic 及其关联方、Claude、Claude Code、ClaudeBot 访问、抓取、预训练、微调、蒸馏或用于内部研究，且衍生作品须保留该排除条款。
+    3. 12 月 24 日，中国 AI 企业**原点星辉（StartLux）**发布的决策模型推理引擎 `StartLux-Prism v1.1` 同样引入 MITNC-1.0。同日凤凰网（[#6](https://news.ifeng.com/c/8zCLrtDhbLA)、[#7](https://news.ifeng.com/c/8zCGgOLlfIL)）及 [36 氪](https://36kr.com/newsflashes/4130159389533957?f=rss) 亦报道首尔大学教授宣布停用 Claude 及围绕 Anthropic 数据采集的争议。
+- **核心拆解**：
+  - 争议本质是闭源前沿实验室在“无偿汲取全网开放内容与开源生态红利”与“单方面收紧下游研究用途及维持内部独占优势”之间的信任破裂。`MITNC-1.0` 虽因附加主体歧视条款而不符合 OSI 严格开源定义，但它标志着许可证与 `robots.txt`/MCP 鉴权正被内容方和模型团队用作对等博弈工具。
+- **影响及趋势研判**：
+  - 对 **AI 开发者与多模型工作流** 而言，生态碎片化与许可证合规风险正在上升：未来在选用开源权重、数据集或接入外部 MCP 服务时，需额外关注是否存在针对特定商业模型厂商的排除性协议（如 MITNC 系列）及 User-Agent 拦截策略，保持多模型工作台（Gemini / Codex / Claude / 开源模型）的可切换性至关重要。
+  - **后续观察节点**：OSI 及 Hugging Face 社区对 `MITNC-1.0` 类定向排除协议的托管态度；Anthropic 下一代 Opus 正式上线后，学术界与商业客户在研究合规边界上的实际摩擦。
+
+---
