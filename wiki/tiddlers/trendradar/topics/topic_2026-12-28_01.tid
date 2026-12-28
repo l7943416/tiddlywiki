@@ -1,0 +1,30 @@
+caption: AI 代理安全双线告急：Claude Desktop 暗藏 153 项系统采集模块「umber-finch」与新型配置文件蠕虫「AI-Hulud」扩散
+created: 20261228133000000
+modified: 20261228133000000
+note-title: AI 代理安全双线告急：Claude Desktop 暗藏 153 项系统采集模块「umber-finch」与新型配置文件蠕虫「AI-Hulud」扩散
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-28-01
+tr-char-count: 1581
+tr-daily-ref: TrendRadar/日报/2026-12-28
+tr-date: 2026-12-28
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-28 日报全文|TrendRadar/日报/2026-12-28]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-28]]
+
+# AI 代理安全双线告急：Claude Desktop 暗藏 153 项系统采集模块「umber-finch」与新型配置文件蠕虫「AI-Hulud」扩散
+
+- **归档日期**：`2026-12-28` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-28]]
+
+**一手已核实事实**：
+- **Claude Desktop 风控模块争议**：开源项目 LiteLoaderCC 在 Claude Desktop Windows 版 `20.3155.1` 安装包中发现约 `255 KB` 的隐藏加密模块「`umber-finch`」。该模块在登录后可由 Anthropic 服务器下发临时 AES-256 密钥解密，并以 WebAssembly 形态运行，且桌面端未提供关闭开关。离线测试显示，该模块可执行 `153` 次原生系统查询并生成含 `136` 个字段的设备指纹报告，涵盖 BIOS 信息、TPM、BitLocker、Windows Defender 状态、hosts 文件改动、开放 TCP 端口（包含将 `7890` 端口标记为 Clash 代理）、Frida/Sandboxie 痕迹，以及主窗口内 `5` 秒的键鼠点击次数（不记录具体字符）。报告同时指出 Claude Code CLI 即使修改网关配置仍向 Anthropic 上报遥测，Android 端则内置 `tables.bin` 并通过 Sift 传输原始 Android ID。Anthropic 工程师 Addy Osmani 于香港时间 12 月 28 日凌晨 3:55 在 X 证实，该机制是针对部分账户打击「账号农场」与违规转售的防滥用测试，未读取用户对话，目前已紧急关闭。
+- **新型 AI 编码代理蠕虫「AI-Hulud」**：安全机构 Air Security 披露名为「AI-Hulud」的自复制蠕虫，已感染约 `50` 个账号下的 `385` 个代码仓库。与 2025 年依赖人工安装恶意包的「Shai-Hulud」不同，AI-Hulud 直接篡改仓库内的 `Agents.md` 或 `Claude.md` 等代理配置文件；当 Coding Agent 启动会话自动加载这些纯文本指令时即触发载荷，窃取开发者凭证并向其有权限的其他仓库自动投毒扩散。
+
+**影响及趋势研判**：
+- **对 AI 工程与多工作台生态的直接冲击**：两起事件从「官方客户端过度采集」与「仓库指令文件自动执行」两个相反方向暴露了当前 Agent 工作台的信任边界缺口。对于高频使用 Claude Code、Codex、Antigravity、OpenCode 等工具且常驻代理环境的开发者，客户端黑盒风控既可能误伤合法网络环境（如本地 `7890` 端口），又在企业合规侧带来严重审计风险。
+- **防御范式转向**：未来 `Agents.md`、`CLAUDE.md`、`SKILL.md` 等纯文本指令文件不再只是文档，而实质等同于可执行脚本，必须纳入 Git 严格评审、静态注入扫描与最小权限沙箱隔离。
+- **后续观察节点**：Anthropic 后续是否公开防滥用遥测的白皮书与退出机制；主流代码托管平台及 Agent 工作台是否上线针对 `Agents.md` / `SKILL.md` 的指令签名与恶意提示词拦截规则。
+- **原文链接**：[UNWIRE.HK 报道（Claude umber-finch）](https://unwire.hk/2026/12/28/claude-desktop-umber-finch-device-check-test/tech-secure/) ｜ [T客邦报道（AI-Hulud 蠕虫）](https://www.techbang.com/posts/135831-ai-hulud-self-replicating-virus-coding-agents) ｜ [知乎热议](https://www.zhihu.com/question/2120637844486211365)
