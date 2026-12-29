@@ -1,0 +1,194 @@
+caption: 2026-12-29 Antigravity 解读
+created: 20261229133000000
+modified: 20261229133000000
+note-title: 2026-12-29 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经 马来西亚本地动态
+title: TrendRadar/日报/2026-12-29
+tr-char-count: 22241
+tr-date: 2026-12-29
+tr-events-count: 5
+tr-highlights: 全球金融系统遭 AI 辅助攻击潮蔓延至中国内地：银企直联夜间被盗划，公安部刑；Anthropic 正式道歉并彻底移除 Claude Desktop「Umb；算力与存储供应链多点变局：摩尔线程发布 96GB 显卡 S180 与「庐山」 等 5 项
+tr-hotlist-count: 266
+tr-hotlist-ref: TrendRadar/热榜/2026-12-29
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 79
+tr-word-k: 22.2 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-28）|TrendRadar/日报/2026-12-28]] · [[当日全平台热榜（266 条）|TrendRadar/热榜/2026-12-29]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[AI 工程与大模型]` [[全球金融系统遭 AI 辅助攻击潮蔓延至中国内地：银企直联夜间被盗划，公安部刑侦局紧急预警|TrendRadar/深度议题/2026-12-29-01]]
+- `[AI 工程与大模型]` [[Anthropic 正式道歉并彻底移除 Claude Desktop「Umber Finch」模块；OpenAI Codex Cloud 上线 iOS 即时预览|TrendRadar/深度议题/2026-12-29-02]]
+- `[芯片管制与宏观财经]` [[算力与存储供应链多点变局：摩尔线程发布 96GB 显卡 S180 与「庐山」工程，美国防部将长鑫存储移出 1260H 名单，SK 海力士提前量产 HBM4E|TrendRadar/深度议题/2026-12-29-03]]
+- `[Linux 与开源系统]` [[Linux 7.5 内核内存与压缩子系统提速、MuQSS 调度器更新；GE-Proton 11-20 修复 Wayland，《土豆兄弟》工坊因 AI 恶意 Mod 暂停|TrendRadar/深度议题/2026-12-29-04]]
+- `[马来西亚本地动态]` [[马来西亚数字安全与立法双焦点：槟州测试服务器遭入侵疑波及逾 10 万笔 MyKad 资料，《2026 年网络犯罪法令》元旦正式生效|TrendRadar/深度议题/2026-12-29-05]]
+
+---
+# TrendRadar 每日热门话题深度解读（2026-12-29）
+
+## 一、数据覆盖与抓取状态
+
+- **时间基准**：本地时间 `2026-12-29T21:31:00+08:00`（Asia/Kuala_Lumpur），统计日期为 `2026-12-29`。
+- **系统与入库校验**：`trendradar` 系统状态为 `healthy`，本地存储占用 `190.68 MB`，历史跨度 `2026-11-11` 至 `2026-12-29`（共 39 个有效日期）。当日（`2026-12-29`）20:30 批次热榜与 RSS 均已完成抓取并落盘，最新热榜抓取时间为 `2026-12-29 20:31:23`，GitHub 趋势 RSS 抓取时间为 `2026-12-29 20:36:15`。
+- **全量覆盖明细**：
+  - **热榜平台（12 个，共 266 条）**：百度热搜（30）、bilibili 热搜（30）、抖音（30）、贴吧（30）、今日头条（30）、微博（30）、澎湃新闻（20）、知乎（20）、财联社热门（13）、凤凰网（12）、GitHub 每日趋势实时榜（11）、华尔街见闻（10）。
+  - **GitHub 每日趋势（合并去重 17 个仓库）**：实时榜单 `github-trending-today` 命中 11 个仓库，RSS 源 `github-trending-daily` 命中 11 个仓库，去重合并后共 17 个（5 个双源重叠）；剔除偏营销导向及非核心工程仓库后，重点保留 13 个高工程价值项目。
+  - **RSS 订阅源（当日活跃 80 个源）**：主批次拉取最新 250 条，并补充定向拉取 Phoronix、GamingOnLinux、OMG! Ubuntu!、9to5Linux、Lowyat.NET、SoyaCincau（英文/中文）、Hacker News、The Register、量子位与 Solidot，严格以 `2026-12-29` 当日发布内容为主体。
+- **数据缺口说明**：财联社（HTTP 422）、华尔街见闻与 36 氪存在网页反爬拦截，相关核心事实已通过 `support.claude.com`、UNWIRE.HK、Lowyat.NET、Mdroid、Phoronix、GamingOnLinux、澎湃新闻、人人都是产品经理及 `ddgs` 一手检索交叉核实；`9to5Linux` 与 `Solidot` 在 `2026-12-29` 当日无新增条目。
+
+---
+
+## 二、重点事件深度解读
+
+### 1. 全球金融系统遭 AI 辅助攻击潮蔓延至中国内地：银企直联夜间被盗划，公安部刑侦局紧急预警
+
+**一手已核实事实**：
+- **内地银企直联失陷与官方预警**：2026 年 12 月 24 日夜间，中国内地爆发针对「银企直联」通道的集中入侵事件。据财新与《每日经济新闻》多方核实，50 余家第三方支付机构的银企直联结算端口遭黑客借助 AI 工具入侵，个别企业账户资金被盗划数百万元；中国银联人士确认有第四方代理商接口被攻破。12 月 29 日，公安部刑侦局发布紧急风险预警，要求企事业单位立即排查银企直联安全隐患；当日 A 股网络安全板块午后掀起涨停潮。
+- **技术攻击链拆解**：天融信与券商中国还原的技术细节显示，AI 并未攻破银行核心系统或数字签名密码学，而是先经用友、金蝶等企业侧 ERP/OA 漏洞潜入，植入无文件内存木马，自动读取配置文件、反编译插件并分析历史成功付款记录，在极短时间内摸清前置机报文格式；随后趁夜间无人值守窗口，利用长期插放的免按键 U 盾或自动签名服务在「盖章前篡改收款要素」，借合法证书完成划款。金蝶（12 月 25 日）与用友均已下发紧急通知，要求关闭夜间/节假日直联付款、非业务时段拔除 U 盾并开启网银二次审核。
+- **全球金融攻击背景**：此案系 2026 年 9 月末以来全球金融 AI 攻击潮（涉及韩国 16 家机构、拉美 400 余家目标尝试、肯尼亚商业银行及圣诞前后全球多国银行安全与中断事件）的首个中国内地公开案例。微软 12 月 23 日报告《Behind the prompts》通过恢复失当配置的攻击者服务器日志证实，一个 `CyberStrikeAI` 实例在近 5 天内发出超 `17,000` 次模型调用、瞄准 `25` 个金融机构主机名，估算模型推理成本仅约 `30` 美元（单目标约 `1.2` 美元）。
+
+**影响及趋势研判**：
+- **攻击经济学重构**：AI 将漏洞测绘、代码理解与异构报文适配压缩为廉价流水线，彻底击穿中长尾企业依赖「目标价值不够高、不值得被人工针对」的被动安全假设。
+- **防御重心必须外移至不可篡改侧**：当企业侧管理员权限失陷时，部署在同域的杀软、日志与前置校验均会被绕过或清除。有效兜底机制必须落在银行侧或独立域：收款账号/户名/开户行三元组白名单、非工作时段自动关停直联、大额延时到账以及独立终端的人工二次复核。
+- **后续观察节点**：央行与金融监管部门是否出台银企直联与第四方支付接口的强制分级认证规范；马来西亚等东南亚本地银行（如刚恢复服务的渣打网银及近期限额调整的 Maybank/BSN/Bank Muamalat）是否跟进收紧企业及个人大额直联风控。
+- **原文链接**：[人人都是产品经理（银企直联 AI 攻击链深度拆解）](https://www.woshipm.com/ai/6518988.html) ｜ [华尔街见闻（公安部刑侦局预警）](https://wallstreetcn.com/articles/3789120) ｜ [华尔街见闻（圣诞 3 天全球 10 国银行连环失守）](https://wallstreetcn.com/articles/3789060) ｜ [财联社（网络安全概念集体爆发）](https://www.cls.cn/detail/2575727)
+
+### 2. Anthropic 正式道歉并彻底移除 Claude Desktop「Umber Finch」模块；OpenAI Codex Cloud 上线 iOS 即时预览
+
+**一手已核实事实**：
+- **Anthropic 官方善后与版本清理**：继昨日「Umber Finch」隐藏模块曝光后，Anthropic 于 12 月 29 日在官方帮助中心发布《Removing a fraud prevention test from Claude》正式致歉，承认该代码的能力范围超出了防欺诈测试所需，导致用户对采集范围产生困惑。官方确认该测试运行于 2026 年 12 月 15 日至 27 日，覆盖不足 `10%` 的 Free、Pro、Max 及 Ultra 桌面端个人账户（未涉及 Team、Enterprise、API 及终端版 Claude Code），采集信息包括本地哈希后的设备 ID/TPM 公钥、CPU/内存/显卡/磁盘型号、磁盘加密与杀软状态、VPN/代理检测以及伪装工具痕迹，未读取对话或文档内容。Anthropic 已全面关停测试、承诺删除已采集数据，并推送移除非活跃代码的新版桌面端（Stable `20.3155.2`、Latest `20.9373.0+`、Staggered `19.39161.8+`）；Linux APT 用户需手动执行 `sudo apt update && sudo apt upgrade`，iOS/Android 端相关代码亦将在后续更新中移除。
+- **OpenAI Codex Cloud 切入 iOS 原型开发**：同日，OpenAI 为 Codex Cloud（面向 ChatGPT Plus/Pro/Business 用户，Plus 月费 20 美元起）上线 iOS 与 iPadOS App 即时预览功能。用户在手机或电脑端用自然语言描述需求后，云端自动以 Swift 与 SwiftUI 生成应用并提供浏览器实时交互预览（无需本地配置 Xcode 或拥有 Mac），云端状态默认保留 `7` 天。实测显示小型游戏原型可在 6 分钟内生成并迭代修 Bug，但受限于 Apple 生态硬规则，真机安装仍需下载 Xcode 工程在 Mac 上编译签名，上架 App Store 或 TestFlight 仍须支付年费 `99` 美元的 Apple Developer Program；另据 36 氪快讯，OpenAI 计划明年对外出售自研芯片以拓宽营收来源。
+
+**影响及趋势研判**：
+- **AI Agent 工作台的信任边界与多工具冗余**：Anthropic 此次虽然反应迅速并承诺删数，但开源社区已迅速涌现 `Umber-Finch-check` 检测脚本与 `DeClaude` 抵制倡议（登上 Hacker News 首页）。对同时使用 Antigravity、Codex、OpenCode、Claude Code 等多工作台的开发者而言，将核心开发流与高敏凭据从黑盒闭源桌面客户端解耦、优先采用开源透明 CLI 或独立沙箱已成为刚需。
+- **移动端开发门槛局部下探**：Codex Cloud 虽无法替代 Mac 完成最终签名与上架，却显著压缩了 iOS 界面与交互原型的验证周期，进一步强化了「云端 Agent 沙箱 + 即时预览」的产品范式。
+- **后续观察节点**：Anthropic 后续防滥用机制是否公开遥测清单与合规白皮书；Codex Cloud 承诺的 TestFlight 导出功能是否落地及 Apple 对云端构建流量的政策态度。
+- **原文链接**：[Anthropic 官方说明（Removing a fraud prevention test from Claude）](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) ｜ [The Verge（Anthropic 移除设备扫描功能）](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner) ｜ [UNWIRE.HK（Codex Cloud iOS 即时预览）](https://unwire.hk/2026/12/29/openai-codex-cloud-ios-preview/ai/) ｜ [36氪（OpenAI 计划明年对外出售自研芯片）](https://36kr.com/newsflashes/4133209107047936?f=rss)
+
+### 3. 算力与存储供应链多点变局：摩尔线程发布 96GB 显卡 S180 与「庐山」工程，美国防部将长鑫存储移出 1260H 名单，SK 海力士提前量产 HBM4E
+
+**一手已核实事实**：
+- **摩尔线程 MDC 2026 发布全场景国产 GPU 方案**：12 月 29 日，摩尔线程发布面向个人端侧与物理 AI 的全功能光追显卡 **MTT S180**，配备高达 `96GB` 显存、`920 GB/s` 显存带宽、`57.6 TFLOPS` 渲染算力及 `920 TFLOPS` 稠密 AI 算力，支持 FP4 至 FP64 全精度计算与硬件光线追踪；同时正式公布全国产化制造路线「庐山」工程，以及基于旗舰 **MTT S6000** 的十万卡集群方案，并在推理商业化侧联合中国移动、趋境科技交付 Token 服务。
+- **长鑫存储（CXMT）移出美国国防部 1260H 名单**：美国国防部公告将中国最大、全球第四大 DRAM 厂商长鑫存储（Counterpoint 数据显示其 2026 Q2 全球市占率已由去年同期的 `4%` 升至 `10%`）移出 1260H「中国军方企业」名单。公告明确，此举系遵从美国联邦上诉法院 8 月 18 日就禾赛（Hesai）一案作出的程序性裁决（国防部未向企业披露非机密证据并给予有效回应机会），并非认定长鑫与军方无关，国防部保留重新列入权利；同时，美国商务部出口管制及 2023 财年 NDAA 第 5949 条（2027 年 12 月 23 日起禁止联邦机构采购含长鑫芯片的产品）不受影响。此前《金融時報》披露 Apple 曾于 7 月在自家硬件中测试长鑫 DRAM 以应对内存短缺涨价。
+- **SK 海力士提前启动 HBM4E 量产**：SK 海力士宣布提前完成下一代 AI 超高速内存 **HBM4E** 研发并进入量产阶段。首批 8 层堆叠 `32GB` HBM4E 采用第 6 代 10nm 级 DRAM、12nm 基础裸片及 Advanced MR-MUF 封装，单引脚速率超 `16 Gbps`，能效较 HBM4 提升超 `20%`；更高容量的 12 层 `48GB` 版本亦已于今年早些时候向客户送样。
+
+**影响及趋势研判**：
+- **端侧大显存与软件栈的现实博弈**：MTT S180 以 `96GB` 显存切入消费/工作站级本地推理与多模态任务，在显存容量上直击当前消费卡痛点，但其在 Linux/Windows 下的驱动稳定性、MUSA 生态对主流推理引擎（llama.cpp/vLLM）的原生支持度与实际定价仍需实测检验。
+- **存储市场呈现「高端更紧、中端博弈」分化**：SK 海力士提前量产 HBM4E 进一步锁定下一代旗舰 AI 加速器订单并虹吸先进晶圆产能；而长鑫移出 1260H 虽未松动设备端出口管制，却客观上降低了国际消费电子大厂在非联邦采购线评估国产 DRAM 的次级合规阻力。
+- **后续观察节点**：MTT S180 的零售定价、功耗实测与 Linux 驱动支持情况；美国商务部在 2027 年 1 月 2 日新出口管制法案生效后的细则落地，以及 Apple 等终端厂是否确认导入长鑫存储颗粒。
+- **原文链接**：[财联社（摩尔线程「庐山」工程）](https://www.cls.cn/detail/2575576) ｜ [知乎热议（摩尔线程 S180 显卡）](https://www.zhihu.com/question/2121200531624544102) ｜ [UNWIRE.HK（长鑫存储移出 1260H 名单）](https://unwire.hk/2026/12/29/cxmt-1260h-apple-dram/fun-tech/) ｜ [Lowyat.NET（SK 海力士量产 HBM4E）](https://www.lowyat.net/2026/412316/sk-hynix-beings-mass-production-of-hbm4e-memory/)
+
+### 4. Linux 7.5 内核内存与压缩子系统提速、MuQSS 调度器更新；GE-Proton 11-20 修复 Wayland，《土豆兄弟》工坊因 AI 恶意 Mod 暂停
+
+**一手已核实事实**：
+- **Linux 内核底层持续提效**：Phoronix 12 月 29 日报道，Linux `7.5` 核心内存管理分支合并了一组历经 `12` 轮评审的补丁，针对物理完全或部分连续的内存场景优化 `ioremap`、`vmalloc` 与 `vmap`（减少页表重复遍历、扩展批量映射，并首次为 `vmap` 启用大页映射），显著提升大块内核虚拟内存映射性能；同批还落地了内核 Zlib 现代化第一阶段改动（后续优化延至 7.6）。此外，回归内核社区的 Con Kolivas 发布适配 Linux `7.4-ck2` 的 **MuQSS v0.33** 调度器补丁，继续面向桌面、游戏与移动端低延迟交互优化，并修复 `schedutil` 与 Intel P-State 被动模式下的 CPU 负载误判。
+- **Linux 游戏兼容层与 Mod 生态警讯**：**GE-Proton 11-20** 正式发布，同步最新 Valve Wine、DXVK、VKD3D-Proton、DXVK-NVAPI、D7VK 与 FEX，引入 `cnc-ddraw` 默认优化《暗黑破坏神》《魔兽争霸 I/II》等经典 2D 暴雪游戏，新增 `PROTON_DUALSENSE_SPEAKER=0` 静音手柄扬声器选项，并包含多项 Wayland 与 X11 修复。但另一侧，独立游戏《土豆兄弟》（Brotato）开发商发布公告称，近期含恶意 `.dll`（会回连远程服务器）的病毒 Mod 在 AI 辅助制作下日均投稿量达到临界点，开发商已联同 Valve 暂时关闭 Steam 创意工坊新 Mod 上传，后续将改为「开发者人工审核通过后上架」。同日，Sony 更新 PlayStation 隐私政策，允许使用玩家个人数据训练 AI 且不提供退出选项，登上 Hacker News 热门。
+
+**影响及趋势研判**：
+- **Linux 桌面与游戏体验稳步受益**：Linux 7.5 的连续内存映射优化与 Zlib 现代化属于全场景底层红利，将在 2027 年 2 月底稳定版发布后惠及 Ubuntu/Arch/Fedora 等主流发行版；GE-Proton 11-20 的 Wayland 修复亦契合当前桌面全面转向 Wayland 的趋势。
+- **AI 正在破坏开放式 Mod 生态的信任基石**：《土豆兄弟》被迫从开放工坊退回人工审核，标志着 AI 降低恶意二进制构造门槛已正式波及 Steam Mod 社区。对于重度依赖 C#/.dll 脚本型 Mod 的游戏（如《边缘世界》RimWorld），玩家订阅非知名作者、闭源或近期突发更新的二进制 Mod 时必须加强代码/Hash 审慎核验。
+- **后续观察节点**：Valve 是否在 Steam 创意工坊层面推出针对 `.dll` / 可执行脚本的强制静态沙箱扫描；Linux 7.5 正式版在 AMD RDNA 4 / Zen 平台上的综合回归基准。
+- **原文链接**：[Phoronix（Linux 7.5 ioremap/vmalloc 提速）](https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap) ｜ [Phoronix（Con Kolivas MuQSS 7.4-ck2）](https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2) ｜ [GamingOnLinux（GE-Proton 11-20）](https://www.gamingonlinux.com/2026/12/ge-proton-11-20-brings-improvements-for-classic-blizzard-games-plus-fixes-for-wayland-and-x11/) ｜ [GamingOnLinux（Brotato 创意工坊因恶意 Mod 关停）](https://www.gamingonlinux.com/2026/12/brotato-workshop-gets-disabled-due-to-the-rise-of-malicious-mods/)
+
+### 5. 马来西亚数字安全与立法双焦点：槟州测试服务器遭入侵疑波及逾 10 万笔 MyKad 资料，《2026 年网络犯罪法令》元旦正式生效
+
+**一手已核实事实**：
+- **槟州测试服务器遭入侵事件**：网络威胁监测平台 Vecert Radar 发现有账号宣称掌握 `100,014` 名申请人记录（含 `100,013` 个独立 MyKad 身份证号码及部分管理员资料）。槟州基础建设、交通及数码委员会主席再里尔（Zairil Khir Johari）向马新社证实，州资讯与通讯科技部门（BTMKN）旗下一台预备/测试服务器发生数据安全事件，但正式生产系统未被入侵；官方同时强调，网传「逾 10 万笔 MyKad 泄露」仅为发帖者单方声称，真实规模与数据完整性仍有待 BTMKN 与国家网络安全机构（NACSA）联合数码取证确认。当局已切断该测试服务器访问、强化正式系统管理员控制，并要求相关用户重设密码。
+- **《2026 年网络犯罪法令》即将生效**：马来西亚首相署刊宪确认，《2026 年网络犯罪法令》（Cybercrimes Act 2026，Act 889）将于 `2027 年 1 月 1 日` 正式生效，全面取代沿用近三十年的《1997 年电脑犯罪法令》（Act 563）。新法第 23 条专门打击用于实施或协助法定罪行的深度伪造（Deepfake）视听内容，最高可判罚款 `RM500,000`、监禁 `7` 年或两者兼施（非犯罪用途的常规 AI 生成不自动违法）；第 24 条针对通过电脑系统传播私密影像最高判监 `5` 年或罚 `RM300,000`，具羞辱、伤害或胁迫意图者刑罚升至 `7` 年或 `RM500,000`，新法同时完整覆盖身份盗用。
+
+**影响及趋势研判**：
+- **公共部门测试环境脱敏治理漏洞**：无论最终取证确认的泄露条数多少，测试服务器若存放真实或未脱敏的公民身份数据，均反映出开发/预发布环境数据隔离与最小化原则执行不严。结合昨日至今日马来西亚多家银行（渣打网银刚从故障恢复，此前 Maybank2u、BSN 与 Bank Muamalat 亦相继调整网页端或转账限额）的密集动荡，本地居民在 2027 年初需高度防范「报出准确 MyKad 号码 + 深度伪造语音」的复合型电信诈骗。
+- **执法工具现代化**：Act 889 的落地填补了 1997 年旧法在 AI 深伪诈骗与数字身份盗用上的定罪空白，为警方与通讯监管机构处理新型 AI 犯罪提供了明确量刑依据。
+- **后续观察节点**：BTMKN 与 NACSA 关于槟州测试服务器事件的最终取证通告；Act 889 元旦生效后的首批执法案例与平台合规指引。
+- **原文链接**：[Mdroid 中文（槟州测试服务器遭入侵）](https://mdroid.my/cn/2026/12/29/penang-test-server-breach-alleged-100000-mykad-records/) ｜ [Lowyat.NET（Penang Data Breach）](https://www.lowyat.net/2026/412341/penang-government-confirms-data-breach/) ｜ [Mdroid 中文（2026 年网络犯罪法令生效）](https://mdroid.my/cn/2026/12/29/malaysia-cybercrimes-act-2026-effective-january-1-2027/) ｜ [SoyaCincau（Cybercrimes Act 2026）](https://soyacincau.com/2026/12/29/malaysias-cybercrimes-act-2026-takes-effect-on-1-january-2027-heres-what-you-need-to-know/)
+
+---
+
+## 三、按 6 大兴趣域分类的当日热点精选清单
+
+### 1. AI 工程、智能体生态与大语言模型
+- **Anthropic 正式道歉并彻底移除 Claude Desktop「Umber Finch」模块，承诺删数并发布清理版本**（Anthropic 官方 / Hacker News / B站 #11/#13/#30 / 开源中国）— 确认 12 月 15–27 日覆盖不足 10% 个人桌面端账户，Linux APT 需手动升级清除非活跃代码。[查看原文](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)
+- **OpenAI Codex Cloud 上线 iOS/iPadOS App 即时预览**（UNWIRE.HK / 量子位 / 爱范儿 / 虎嗅）— 浏览器直接试玩 SwiftUI 原型，无 Mac 可做原型但真机安装与上架仍受 Apple 规则约束。[查看原文](https://unwire.hk/2026/12/29/openai-codex-cloud-ios-preview/ai/)
+- **Sand.ai 开源视频生成模型 `MAGI-2`，放出全套代码与权重**（量子位）— 开源视频大模型阵营再添全套权重发布。[查看原文](https://www.qbitai.com/2026/12/520025.html)
+- **蚂蚁开源全双工语音模型 `LLaDA3.0-Live`**（开源中国）— 支持实时打断插话的全双工交互语音架构。[查看原文](https://www.oschina.net/news/504633)
+- **上海发布规划：建设面向智能体的词元（Token）工厂**（澎湃新闻 #6）— 地方算力与 AI 基建政策首次明确以 Agent Token 生产与供给为核心导向。[查看原文](https://www.thepaper.cn/newsDetail_forward_34806540)
+- **谷歌分享基于 ADK（Agent Development Kit）与 MCP 搭建供应链 AI 平台的工程实践**（开源中国）— 头部大厂公开 MCP 在企业级多系统集成中的落地架构。[查看原文](https://www.oschina.net/news/504615/google-supply-chain-ai-platform-with-adk-and-mcp)
+- **微软用 AI 重写 Windows 11 内置「图库」前端，代码命名现 `VibePhotos`**（开源中国）— 消费级操作系统原生组件全面引入 Agent 辅助重构。[查看原文](https://www.oschina.net/news/504634/windows11-photos-app-front-end-rebuilt-with-ai-agents)
+- **99 美元 16 通道 USB 3.0 开源硬件逻辑分析仪支持通过 MCP Server 接入 AI Agent**（CNXSoft）— MCP 生态向嵌入式硬件调试与信号分析领域延伸。[查看原文](https://www.cnx-software.com/2026/12/29/99-16-channel-usb-3-0-open-source-hardware-logic-analyzer-can-work-with-ai-agents-through-an-mcp-server/)
+- **专访美团大模型负责人蔡勋梁：用 5 万张国产卡搞训练换来了什么**（36氪）— 披露超大规模国产算力集群训练前沿模型的工程取舍与实操经验。[查看原文](https://36kr.com/p/4133201263732232?f=rss)
+- **马斯克称 22 万块 GB300 训练 3.6T 模型仅需 20 天（旧 JAX 栈需半年）**（开源中国）— 凸显新一代算力集群与训练软件栈的迭代压缩效应。[查看原文](https://www.oschina.net/news/504616)
+- **企业级 Agent 批量死亡复盘与本地 Vibe Coding 替代商业订阅实证**（极客公园 / The Register）— 对比企业端 Agent 交付困境与个人开发者以本地化工具替代年付 SaaS 的真实收益。[极客公园](http://www.geekpark.net/news/376088) ｜ [The Register](https://www.theregister.com/ai-and-ml/2026/12/29/how-i-vibe-coded-local-replacements-to-several-important-work-apps-to-save-hundreds-of-dollars-a-year/5316195)
+
+### 2. Linux 系统工程、发行版与桌面/图形生态
+- **Linux 7.5 借助连续内存大幅加速 `ioremap`、`vmalloc` 与 `vmap`**（Phoronix）— 历经 12 轮代码评审，首次为 `vmap` 引入大页映射支持。[查看原文](https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap)
+- **Linux 7.5 启动内核 Zlib 现代化改造，更多优化排期至 Linux 7.6**（Phoronix）— 提升内核长期依赖的通用压缩库执行效率。[查看原文](https://www.phoronix.com/news/Zlib-Modernization-LInux-7.5)
+- **Con Kolivas 发布适配 Linux `7.4-ck2` 的 MuQSS v0.33 调度器补丁**（Phoronix）— 修复 `schedutil` 与 Intel P-State 被动模式 CPU 负载误判，持续聚焦桌面与游戏低延迟。[查看原文](https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2)
+- **Linux 7.5 USB4STREAM 改进与 LLM Bot 介入清理 USB Gadget 驱动积弊**（Phoronix）— 反映自动化审查工具开始切入内核老旧驱动子系统。[查看原文](https://www.phoronix.com/news/Linux-7.5-USB)
+- **Planet Debian 介绍 Debian 中的 `apt-push` 机制**（Planet Debian）— Debian 维护者探讨包分发与更新推送工程实践。[查看原文](http://blog.sesse.net/blog/tech/Debian/2026-12-29-13-06_apt_push_in_debian.html)
+- **经典 Linux 桌面音乐挂件 CoverGloobus 重生为 GNOME 扩展 `Platter`**（OMG! Ubuntu!）— 为现代 GNOME 桌面提供轻量桌面歌词与专辑封面组件。[查看原文](https://www.omgubuntu.co.uk/2026/12/platter-covergloobus-gnome-extension)
+- **Ur Project 通过 `-O3` + PGO + LTO 编译优化实现最高 54% 性能提升**（Phoronix）— 展示现代编译器剖面引导与链接时优化的实测收益。[查看原文](https://www.phoronix.com/news/Ur-Project-PGO-LTO)
+- **开源轻量文本编辑器 `Winc 0.4` 发布：14MB 体积秒开 3.9GB 大文件**（小众软件）— 适合日志与超大文本快速检索的高性能工具。[查看原文](https://www.appinn.com/winc/)
+
+### 3. GitHub 每日趋势与高价值开源项目
+- **Agent 工作流、本地知识基础设施与跨平台客户端领跑当日 GitHub Trending**：`0x0funky/agent-sprite-forge`（#1）、`BitterSecurity/Decepticon`（#2）、`Thysrael/Horizon`（#3）、`thisnick/agent-wechat`（#4）、`shinyobjectz/raea`（#5）、`infiniflow/ragflow`（#6）与 `NousResearch/hermes-agent`（#11）等集中上榜（详见第四节深度清单）。
+- **安卓免 Root 运行 Windows 程序开源项目 `PocketNT` 公开**（Mdroid）— 支持 ARM64、x64 及 x86 应用在非 Root Android 环境运行。[查看原文](https://mdroid.my/cn/2026/12/29/pocketnt-android-windows-programs-no-root-open-source/)
+- **开源项目 `32Silicon`：无需 Rosetta 在 Apple Silicon 运行 32 位 Mac 应用**（Hacker News）— 为老旧 32 位 macOS 二进制提供社区兼容层方案。[查看原文](https://github.com/JacksonDam/32Silicon)
+
+### 4. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+- **GE-Proton 11-20 发布：优化经典暴雪游戏并修复多项 Wayland/X11 问题**（GamingOnLinux）— 集成 `cnc-ddraw` 与 DualSense 手柄扬声器开关，同步最新 DXVK/VKD3D-Proton。[查看原文](https://www.gamingonlinux.com/2026/12/ge-proton-11-20-brings-improvements-for-classic-blizzard-games-plus-fixes-for-wayland-and-x11/)
+- **《土豆兄弟》（Brotato）Steam 创意工坊因 AI 辅助恶意 `.dll` Mod 激增而暂停上传**（GamingOnLinux）— 未来将转为开发者先审后发机制。[查看原文](https://www.gamingonlinux.com/2026/12/brotato-workshop-gets-disabled-due-to-the-rise-of-malicious-mods/)
+- **开源《晨风》引擎 `OpenMW 0.52.0` 发布，支持 Mod 开发者自建新技能、天气与魔法学派**（GamingOnLinux）— 经典 CRPG 开源重构生态再迎高自由度里程碑。[查看原文](https://www.gamingonlinux.com/2026/12/openmw-0-52-0-lets-morrowind-modders-create-new-skills-weather-and-schools-of-magic/)
+- **开源无限引擎重构项目 `GemRB 0.9.6` 发布，寻路更快更智能**（GamingOnLinux）— 惠及《博德之门》《冰风谷》《异域镇魂曲》等老派 CRPG 现代运行。[查看原文](https://www.gamingonlinux.com/2026/12/open-source-infinity-engine-remake-gemrb-0-9-6-brings-faster-smarter-pathfinding/)
+- **PS5 运行 Linux 迎来重大固件扩展：`PS5 Linux Loader 2.6` 发布**（GamingOnLinux）— 扩大主机侧运行完整 Linux 系统的可用固件覆盖范围。[查看原文](https://www.gamingonlinux.com/2026/12/linux-on-the-playstation-5-gets-a-big-firmware-support-boost-with-ps5-linux-loader-2-6/)
+- **Sony 更新 PlayStation 隐私政策：允许用玩家数据训练 AI 且无法退出**（Hacker News / T客邦）— 引发主机玩家对数据主权与隐私条款的集中质疑。[查看原文](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html)
+- **体素可破坏世界生存新作 `PESTBOUND` 亮相（类《僵尸毁灭工程》风格）**（GamingOnLinux）— 结合硬核生存机制与体素物理破坏的独立潜力作。[查看原文](https://www.gamingonlinux.com/2026/12/pestbound-looks-like-project-zomboid-with-a-destructible-voxel-world/)
+
+### 5. 芯片出口管制、算力基建与宏观财经
+- **公安部刑侦局预警银企直联遭 AI 攻击，全球多国银行连环失守**（百度 #2 / 华尔街见闻 #2/#7 / 头条 #19/#28）— 催化 A 股网络安全板块集体爆发。[查看原文](https://wallstreetcn.com/articles/3789120)
+- **摩尔线程官宣全国产化「庐山」工程并发布 96GB 显存显卡 S180**（财联社 #8 / 贴吧 #5/#13 / 知乎 #12）— 覆盖个人端侧与十万卡智算集群全场景。[查看原文](https://www.cls.cn/detail/2575576)
+- **美国国防部将长鑫存储移出 1260H 军方企业名单，出口管制与 NDAA 限制仍存**（知乎 #7 / UNWIRE.HK）— 源于禾赛案程序性裁决，为 Apple 等供应链评估减障。[查看原文](https://unwire.hk/2026/12/29/cxmt-1260h-apple-dram/fun-tech/)
+- **SK 海力士提前量产 HBM4E 内存，单引脚速率破 16 Gbps**（Lowyat.NET）— 8 层 32GB 率先量产，能效较 HBM4 提升超 20%。[查看原文](https://www.lowyat.net/2026/412316/sk-hynix-beings-mass-production-of-hbm4e-memory/)
+- **古巴宣布与美国断交并要求美外交人员立即撤离；美股三大指数收跌、芯片股逆势收涨**（澎湃 #2 / 华尔街见闻 #1/#5 / 凤凰网 #1）— 美古对抗升级引发市场避险，美元走强、大宗商品承压，但半导体板块抗跌。[澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34804350) ｜ [华尔街见闻](https://wallstreetcn.com/articles/3789038)
+- **高盛预计明年全球 AI 资本支出达 1.4 万亿美元；AWS 被指探索 GPU 领衔的新涨价模式**（财联社 #6 / The Register）— 云与算力基础设施仍处高资本开支周期，但终端用户云算力成本上行风险加剧。[财联社](https://www.cls.cn/detail/2575450) ｜ [The Register](https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535)
+- **宽基 ETF 净流入 1.3 万亿回补七成、国资委督导央企加大回购增持、2027 年「两新」政策加码**（财联社 #1/#2/#3 / 百度 #8 / 头条 #14/#17）— 明年新购新能源乘用车最高补贴 1.3 万元，4 项贷款贴息政策延至 2027 年底。[财联社（两新政策）](https://www.cls.cn/detail/2575978) ｜ [财联社（宽基 ETF）](https://www.cls.cn/detail/2575995)
+
+### 6. 马来西亚本地科技、新能源与生活政策动态
+- **槟州政府证实测试服务器遭入侵，网传逾 10 万笔 MyKad 资料外泄仍待 NACSA 取证**（Lowyat.NET / SoyaCincau EN & CN / Mdroid）— 正式生产系统未涉及，已切断访问并强制重置密码。[查看原文](https://mdroid.my/cn/2026/12/29/penang-test-server-breach-alleged-100000-mykad-records/)
+- **马来西亚《2026 年网络犯罪法令》（Act 889）将于 2027 年 1 月 1 日生效**（Lowyat.NET / SoyaCincau / Mdroid）— 取代 1997 年旧法，犯罪用途深伪最高判监 7 年或罚 RM500,000。[查看原文](https://mdroid.my/cn/2026/12/29/malaysia-cybercrimes-act-2026-effective-january-1-2027/)
+- **马来西亚渣打银行（Standard Chartered）网上银行与 SC Mobile 故障恢复**（Lowyat.NET / SoyaCincau）— 历经跨区域技术故障后恢复正常，官方提供客户排查与操作指引。[查看原文](https://soyacincau.com/2026/12/29/standard-chartered-outage-online-banking-and-sc-mobile-are-back-up-and-heres-what-you-need-to-do/)
+- **TQ Wuling Starlight EV 7 座纯电 MPV 马来西亚开放预订，预售价 RM129,800 起**（SoyaCincau）— 配备电动侧滑门，切入本地平价家庭纯电 MPV 市场。[查看原文](https://soyacincau.com/2026/12/29/tq-wuling-starlight-ev-mpv-malaysia-open-booking/)
+- **Kempower 报告：大马与泰国 EV 公共充电平均耗时 31.5 分钟、补充 30.8 kWh**（SoyaCincau / Mdroid）— 反映东南亚快充网络实际补能效率与车主停留习惯。[查看原文](https://mdroid.my/cn/2026/12/29/malaysia-thailand-ev-charging-kempower-31-5-minutes-30-8kwh/)
+- **KLIA Ekspres 与 KLIA Transit 票价 2027 年起调涨；RM200 开学援助金（BAP）1 月 10 日起发放**（SoyaCincau 中文 / 圓夢地帶）— 机场快铁公布新费率与省钱购票建议；开学援助金发放窗口为 1 月 10 日至 2 月 28 日。[KLIA 调价](https://cn.soyacincau.com/2026/12/29/klia-ekspres-and-klia-transit-fares-are-going-up-in-2027-heres-how-you-can-save-skg/) ｜ [RM200 开学援助金](https://www.winrayland.com/2026/12/bantuan-awal-persekolahan.html)
+
+---
+
+## 四、每日 GitHub 趋势精选
+
+当日合并实时热榜（11 个）与每日趋势 RSS（11 个）去重后共 17 个仓库，剔除偏营销导向仓库（如 `sergebulaev/linkedin-skills`）与泛口号项目（`HeyPuter/everything`）后，精选以下 13 个高工程价值项目：
+
+| 排名 / 来源 | 仓库名称 | 核心能力与技术定位 | 与个人技术栈关联 |
+| :--- | :--- | :--- | :--- |
+| #1（双源） | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | 面向 Claude Code、Codex、Grok 与 Antigravity 的 Agent Skills 套件，将需求直接转化为 2D 游戏角色、动作、地图及可玩网页游戏，无需额外 API Key。 | 原生适配 Antigravity / Codex 技能体系，兼具独立游戏素材生成与 `SKILL.md` 编写范本价值。 |
+| #2（双源） | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | 基于 LangGraph 与 Docker Compose 的开源红队自主渗透测试 Agent（v2.2.2），提供终端 CLI 自动化攻防演练能力。 | 与当日银企直联 AI 攻防议题高度呼应，可作为了解自动化红队架构与防御演练的参考。 |
+| #3（双源） | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | 开源个人 AI 新闻雷达，自动降噪聚合生成中英文每日简报，支持终端输出、飞书、邮件与微信推送。 | 与当前自建 TrendRadar + TiddlyWiki 日报流高度同源，可借鉴其信噪比排序与多端推送设计。 |
+| #4（双源） | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | 基于官方 WeChat for Linux 实现重构的开源微信替代客户端，支持原生桌面端、CLI、HTTP API 与 OpenClaw AI 智能体接入，无需运行官方客户端。 | 直接契合 Linux 桌面生态与本地 Agent 消息通道自动化需求。 |
+| #5（实时榜） | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | Render Anything Engine（TypeScript / Rust + Bevy）：让 AI 用 React 与 TypeScript 编写视频、动效、3D 与游戏并在本地 GPU 渲染，支持 Linux/macOS/Windows。 | 结合 Rust/Bevy 与本地 GPU 渲染管线，适合作为 AI 驱动的本地多媒体/游戏原型引擎观察。 |
+| #6（实时榜） | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | 96k+ Star 的 Agent-native 数据库与深度文档理解 RAG 引擎，逐步演进为通用上下文基础设施（Go/Python）。 | 与本地知识库、长文档检索及 Open Second Brain 架构演进高度相关。 |
+| #7（双源） | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 开源统一 CLI，为 Claude Code、Codex、OpenClaw 等 Agent 提供免 API 费用的 X/Reddit/YouTube/B站/小红书/GitHub 联网读取与检索能力。 | 与本机 `opencli-headless` / `mcp-reddit` / `ddgs + webclaw` 检索管线互补，值得追踪其平台适配器实现。 |
+| #8（实时榜） | [mattpocock/skills](https://github.com/mattpocock/skills) | 360k+ Star 的实战工程师 `.agents` 目录技能合集，聚焦真实代码工程与高质量提示词工作流。 | 可直接参考其 `SKILL.md` 结构化组织方式以打磨本机多工作台技能库。 |
+| #9（实时榜） | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 132k+ Star 的 Rust 工具与设计词汇库，为 Coding Agent 提供 `polish`、`critique`、`audit` 等前端视觉评审能力以拦截「AI 味」劣质 UI。 | 与本机 `design-taste-frontend` 前端审美与防同质化工作流直接互补。 |
+| #11（实时榜） | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | Nous Research 出品的 277k+ Star 开源自演进 AI Agent 框架（Python），主打随用户长期交互持续成长的记忆与工具编排。 | 本机已纳入多工作台同步体系（Hermes），可追踪其上游核心迭代。 |
+| RSS 精选 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | MIT 协议开源本地防指纹浏览器，基于修补版 Chromium 159，提供隔离 Profile、代理与面向 Claude/Codex/Antigravity 的本地 MCP 运行时。 | 直接适配 Antigravity 与 MCP 协议，可作为复杂登录态隔离与反检测浏览器方案备选。 |
+| RSS 精选 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | 将复杂 PDF/Office 文档及扫描件高精度 OCR 解析为 LLM 友好的 Markdown/JSON，保留表格、公式与页码引用，内置 Agent Skill 描述。 | 对本地文献整理、论文精读与 Obsidian Vault 知识入库具备直接工程价值。 |
+| RSS 精选 | [NVIDIA/warp](https://github.com/NVIDIA/warp) | NVIDIA 开源 Python GPU 仿真与机器人计算框架，可将常规 Python 函数 JIT 编译为高效 CPU/GPU 可微核函数（含物理与几何原语）。 | 适合关注物理 AI 与高性能 GPU 计算内核开发的底层参考；同日 RSS 亦上榜 `google/or-tools`（组合优化求解套件）与 `lusor-ai/lusor`（云端真机移动 Agent 控制）。 |
+
+---
+
+## 五、跨日趋势信号与明日关注点
+
+1. **AI 安全主线从「客户端隐私越界」向「企业资金链路与开放社区实战攻防」全面扩散**：连续两日（12 月 28–29 日），安全议题牢牢占据科技与金融双主线——前一日是 Claude Desktop「Umber Finch」与 `AI-Hulud` 仓库蠕虫，今日已迅速升级为 Anthropic 正式道歉删数、公安部预警银企直联遭 AI 攻击以及《土豆兄弟》Steam 创意工坊被 AI 恶意 `.dll` Mod 逼停。预计未来一周，企业支付侧独立复核改造、Steam/GitHub 平台级二进制审查以及 Agent 沙箱权限收敛将成为持续热点。
+2. **算力与存储供应链的「政策收紧 vs. 商业突围」倒计时**：距离美国《2026 年出口管制现代化法案》预计自动生效（`2027-01-02`）仅剩 4 天；与此同时，今日 SK 海力士提前量产 HBM4E、摩尔线程发布 96GB 端侧显卡 S180、长鑫存储因程序裁决移出 1260H 名单，多方正在新规落地前密集落子。明日重点追踪 BIS 配套细则风向、中方对稀土与反制清单的官方回应，以及 MTT S180 的后续实测与定价信息。
+3. **美古断交后的年末流动性考验**：古巴宣布与美国断交后，美股三大指数收跌但芯片股逆势走强，A 股两市成交额连续两日低于 1.2 万亿。临近元旦休市，需关注美方是否升级第二阶段军事行动、国际油价与美元/日元汇率波动，以及高估值 AI 资产的跨年筹码切换。
+4. **马来西亚 2027 元旦新政与金融/数据安全落地**：《2026 年网络犯罪法令》（Act 889）将于 3 天后（`2027-01-01`）正式生效，KLIA 快铁新票价同步启用；明日重点留意槟州 BTMKN 与 NACSA 对测试服务器入侵事件的进一步官方核查通报，以及本地银行网银系统在跨年结算高峰的运行稳定性。

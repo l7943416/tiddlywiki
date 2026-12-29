@@ -1,0 +1,30 @@
+caption: Linux 7.5 内核内存与压缩子系统提速、MuQSS 调度器更新；GE-Proton 11-20 修复 Wayland，《土豆兄弟》工坊因 AI 恶意 Mod 暂停
+created: 20261229133000000
+modified: 20261229133000000
+note-title: Linux 7.5 内核内存与压缩子系统提速、MuQSS 调度器更新；GE-Proton 11-20 修复 Wayland，《土豆兄弟》工坊因 AI 恶意 Mod 暂停
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2026-12
+title: TrendRadar/深度议题/2026-12-29-04
+tr-char-count: 1790
+tr-daily-ref: TrendRadar/日报/2026-12-29
+tr-date: 2026-12-29
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-29 日报全文|TrendRadar/日报/2026-12-29]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-29]]
+
+# Linux 7.5 内核内存与压缩子系统提速、MuQSS 调度器更新；GE-Proton 11-20 修复 Wayland，《土豆兄弟》工坊因 AI 恶意 Mod 暂停
+
+- **归档日期**：`2026-12-29` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2026-12-29]]
+
+**一手已核实事实**：
+- **Linux 内核底层持续提效**：Phoronix 12 月 29 日报道，Linux `7.5` 核心内存管理分支合并了一组历经 `12` 轮评审的补丁，针对物理完全或部分连续的内存场景优化 `ioremap`、`vmalloc` 与 `vmap`（减少页表重复遍历、扩展批量映射，并首次为 `vmap` 启用大页映射），显著提升大块内核虚拟内存映射性能；同批还落地了内核 Zlib 现代化第一阶段改动（后续优化延至 7.6）。此外，回归内核社区的 Con Kolivas 发布适配 Linux `7.4-ck2` 的 **MuQSS v0.33** 调度器补丁，继续面向桌面、游戏与移动端低延迟交互优化，并修复 `schedutil` 与 Intel P-State 被动模式下的 CPU 负载误判。
+- **Linux 游戏兼容层与 Mod 生态警讯**：**GE-Proton 11-20** 正式发布，同步最新 Valve Wine、DXVK、VKD3D-Proton、DXVK-NVAPI、D7VK 与 FEX，引入 `cnc-ddraw` 默认优化《暗黑破坏神》《魔兽争霸 I/II》等经典 2D 暴雪游戏，新增 `PROTON_DUALSENSE_SPEAKER=0` 静音手柄扬声器选项，并包含多项 Wayland 与 X11 修复。但另一侧，独立游戏《土豆兄弟》（Brotato）开发商发布公告称，近期含恶意 `.dll`（会回连远程服务器）的病毒 Mod 在 AI 辅助制作下日均投稿量达到临界点，开发商已联同 Valve 暂时关闭 Steam 创意工坊新 Mod 上传，后续将改为「开发者人工审核通过后上架」。同日，Sony 更新 PlayStation 隐私政策，允许使用玩家个人数据训练 AI 且不提供退出选项，登上 Hacker News 热门。
+
+**影响及趋势研判**：
+- **Linux 桌面与游戏体验稳步受益**：Linux 7.5 的连续内存映射优化与 Zlib 现代化属于全场景底层红利，将在 2027 年 2 月底稳定版发布后惠及 Ubuntu/Arch/Fedora 等主流发行版；GE-Proton 11-20 的 Wayland 修复亦契合当前桌面全面转向 Wayland 的趋势。
+- **AI 正在破坏开放式 Mod 生态的信任基石**：《土豆兄弟》被迫从开放工坊退回人工审核，标志着 AI 降低恶意二进制构造门槛已正式波及 Steam Mod 社区。对于重度依赖 C#/.dll 脚本型 Mod 的游戏（如《边缘世界》RimWorld），玩家订阅非知名作者、闭源或近期突发更新的二进制 Mod 时必须加强代码/Hash 审慎核验。
+- **后续观察节点**：Valve 是否在 Steam 创意工坊层面推出针对 `.dll` / 可执行脚本的强制静态沙箱扫描；Linux 7.5 正式版在 AMD RDNA 4 / Zen 平台上的综合回归基准。
+- **原文链接**：[Phoronix（Linux 7.5 ioremap/vmalloc 提速）](https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap) ｜ [Phoronix（Con Kolivas MuQSS 7.4-ck2）](https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2) ｜ [GamingOnLinux（GE-Proton 11-20）](https://www.gamingonlinux.com/2026/12/ge-proton-11-20-brings-improvements-for-classic-blizzard-games-plus-fixes-for-wayland-and-x11/) ｜ [GamingOnLinux（Brotato 创意工坊因恶意 Mod 关停）](https://www.gamingonlinux.com/2026/12/brotato-workshop-gets-disabled-due-to-the-rise-of-malicious-mods/)

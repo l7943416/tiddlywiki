@@ -1,0 +1,32 @@
+caption: 马来西亚数字安全与立法双焦点：槟州测试服务器遭入侵疑波及逾 10 万笔 MyKad 资料，《2026 年网络犯罪法令》元旦正式生效
+created: 20261229133000000
+modified: 20261229133000000
+note-title: 马来西亚数字安全与立法双焦点：槟州测试服务器遭入侵疑波及逾 10 万笔 MyKad 资料，《2026 年网络犯罪法令》元旦正式生效
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-29-05
+tr-char-count: 1588
+tr-daily-ref: TrendRadar/日报/2026-12-29
+tr-date: 2026-12-29
+tr-domain: 马来西亚本地动态
+tr-index: 05
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-29 日报全文|TrendRadar/日报/2026-12-29]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-29]]
+
+# 马来西亚数字安全与立法双焦点：槟州测试服务器遭入侵疑波及逾 10 万笔 MyKad 资料，《2026 年网络犯罪法令》元旦正式生效
+
+- **归档日期**：`2026-12-29` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-29]]
+
+**一手已核实事实**：
+- **槟州测试服务器遭入侵事件**：网络威胁监测平台 Vecert Radar 发现有账号宣称掌握 `100,014` 名申请人记录（含 `100,013` 个独立 MyKad 身份证号码及部分管理员资料）。槟州基础建设、交通及数码委员会主席再里尔（Zairil Khir Johari）向马新社证实，州资讯与通讯科技部门（BTMKN）旗下一台预备/测试服务器发生数据安全事件，但正式生产系统未被入侵；官方同时强调，网传「逾 10 万笔 MyKad 泄露」仅为发帖者单方声称，真实规模与数据完整性仍有待 BTMKN 与国家网络安全机构（NACSA）联合数码取证确认。当局已切断该测试服务器访问、强化正式系统管理员控制，并要求相关用户重设密码。
+- **《2026 年网络犯罪法令》即将生效**：马来西亚首相署刊宪确认，《2026 年网络犯罪法令》（Cybercrimes Act 2026，Act 889）将于 `2027 年 1 月 1 日` 正式生效，全面取代沿用近三十年的《1997 年电脑犯罪法令》（Act 563）。新法第 23 条专门打击用于实施或协助法定罪行的深度伪造（Deepfake）视听内容，最高可判罚款 `RM500,000`、监禁 `7` 年或两者兼施（非犯罪用途的常规 AI 生成不自动违法）；第 24 条针对通过电脑系统传播私密影像最高判监 `5` 年或罚 `RM300,000`，具羞辱、伤害或胁迫意图者刑罚升至 `7` 年或 `RM500,000`，新法同时完整覆盖身份盗用。
+
+**影响及趋势研判**：
+- **公共部门测试环境脱敏治理漏洞**：无论最终取证确认的泄露条数多少，测试服务器若存放真实或未脱敏的公民身份数据，均反映出开发/预发布环境数据隔离与最小化原则执行不严。结合昨日至今日马来西亚多家银行（渣打网银刚从故障恢复，此前 Maybank2u、BSN 与 Bank Muamalat 亦相继调整网页端或转账限额）的密集动荡，本地居民在 2027 年初需高度防范「报出准确 MyKad 号码 + 深度伪造语音」的复合型电信诈骗。
+- **执法工具现代化**：Act 889 的落地填补了 1997 年旧法在 AI 深伪诈骗与数字身份盗用上的定罪空白，为警方与通讯监管机构处理新型 AI 犯罪提供了明确量刑依据。
+- **后续观察节点**：BTMKN 与 NACSA 关于槟州测试服务器事件的最终取证通告；Act 889 元旦生效后的首批执法案例与平台合规指引。
+- **原文链接**：[Mdroid 中文（槟州测试服务器遭入侵）](https://mdroid.my/cn/2026/12/29/penang-test-server-breach-alleged-100000-mykad-records/) ｜ [Lowyat.NET（Penang Data Breach）](https://www.lowyat.net/2026/412341/penang-government-confirms-data-breach/) ｜ [Mdroid 中文（2026 年网络犯罪法令生效）](https://mdroid.my/cn/2026/12/29/malaysia-cybercrimes-act-2026-effective-january-1-2027/) ｜ [SoyaCincau（Cybercrimes Act 2026）](https://soyacincau.com/2026/12/29/malaysias-cybercrimes-act-2026-takes-effect-on-1-january-2027-heres-what-you-need-to-know/)
+
+---
