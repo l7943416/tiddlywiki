@@ -1,0 +1,370 @@
+caption: 2026-12-30 全平台热榜（270 条）
+created: 20261230123500000
+modified: 20261230123500000
+note-title: 2026-12-30 全平台原始热榜快照
+tags: TrendRadar TrendRadar热榜 db-trendradar-hotlist 2026-12
+title: TrendRadar/热榜/2026-12-30
+tr-crawl-time: 21-04
+tr-daily-ref: TrendRadar/日报/2026-12-30
+tr-date: 2026-12-30
+tr-items-count: 270
+tr-month: 2026-12
+tr-platforms-count: 12
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[当日深度解读日报|TrendRadar/日报/2026-12-30]] · [[上一日热榜（2026-12-29）|TrendRadar/热榜/2026-12-29]] · [[跨日高频话题统计|TrendRadar/跨日高频话题统计]]
+
+# TrendRadar 全平台原始热榜快照（2026-12-30）
+
+- **统计日期**：`2026-12-30`
+- **入库条目**：`270` 条（覆盖 `12` 个平台）
+- **末次抓取时刻**：`21-04`（批次共 `1` 次）
+
+## 平台分布概览
+
+| 平台 | 平台 ID | 收录条数 |
+| --- | --- | ---: |
+| GitHub 每日趋势 | `github-trending-today` | 16 |
+| 华尔街见闻 | `wallstreetcn-hot` | 10 |
+| 财联社热门 | `cls-hot` | 13 |
+| 知乎 | `zhihu` | 20 |
+| 澎湃新闻 | `thepaper` | 20 |
+| 百度热搜 | `baidu` | 30 |
+| 今日头条 | `toutiao` | 30 |
+| bilibili 热搜 | `bilibili-hot-search` | 30 |
+| 微博 | `weibo` | 30 |
+| 抖音 | `douyin` | 30 |
+| 凤凰网 | `ifeng` | 12 |
+| 贴吧 | `tieba` | 29 |
+
+## 各平台完整热榜明细
+
+### GitHub 每日趋势（`github-trending-today` · 16 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [cursor / plugins](https://github.com/cursor/plugins) | `21-04` | 1 |
+| #2 | [0x0funky / agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | `21-04` | 1 |
+| #3 | [mattpocock / skills](https://github.com/mattpocock/skills) | `21-04` | 1 |
+| #4 | [OpenBMB / VoxCPM](https://github.com/OpenBMB/VoxCPM) | `21-04` | 1 |
+| #5 | [pbakaus / impeccable](https://github.com/pbakaus/impeccable) | `21-04` | 1 |
+| #6 | [BitterSecurity / Decepticon](https://github.com/BitterSecurity/Decepticon) | `21-04` | 1 |
+| #7 | [infiniflow / ragflow](https://github.com/infiniflow/ragflow) | `21-04` | 1 |
+| #8 | [thisnick / agent-wechat](https://github.com/thisnick/agent-wechat) | `21-04` | 1 |
+| #9 | [coreyhaines31 / marketingskills](https://github.com/coreyhaines31/marketingskills) | `21-04` | 1 |
+| #10 | [opendatalab / MinerU](https://github.com/opendatalab/MinerU) | `21-04` | 1 |
+| #11 | [firecrawl / firecrawl](https://github.com/firecrawl/firecrawl) | `21-04` | 1 |
+| #12 | [obra / superpowers](https://github.com/obra/superpowers) | `21-04` | 1 |
+| #13 | [physicsdolphin / nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | `21-04` | 1 |
+| #14 | [yushui2022 / Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | `21-04` | 1 |
+| #15 | [NousResearch / hermes-agent](https://github.com/NousResearch/hermes-agent) | `21-04` | 1 |
+| #16 | [togg53192-cmd / jailbreaks](https://github.com/togg53192-cmd/jailbreaks) | `21-04` | 1 |
+
+### 华尔街见闻（`wallstreetcn-hot` · 10 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [AI担忧与美债收益率双重施压，标普年内首现“死叉”，网络安全股普涨，避险买盘推升美元](https://wallstreetcn.com/articles/3789121) | `21-04` | 1 |
+| #2 | [华尔街见闻早餐FM-Radio \| 2026年12月30日](https://wallstreetcn.com/articles/3789171) | `21-04` | 1 |
+| #3 | [史无前例！美国五大AI巨头CEO首次同台，2月9日直面民主党主导的国会“烤问”](https://wallstreetcn.com/articles/3789167) | `21-04` | 1 |
+| #4 | [明年，冰箱、电视、手机、燃油车等退出国补](https://wallstreetcn.com/articles/3789175) | `21-04` | 1 |
+| #5 | [“三年内人类将永久失业”！Anthropic研究员Tao Lin放出最狠预言](https://wallstreetcn.com/articles/3789151) | `21-04` | 1 |
+| #6 | [谷歌圣诞节遭黑客入侵，两款Gemini 4模型代码被盗，硅谷AI安全警报拉响](https://wallstreetcn.com/articles/3789156) | `21-04` | 1 |
+| #7 | [2026营收破万亿！华为2027年战略定调：聚焦AI算力基建，突破供应瓶颈（附全文）](https://wallstreetcn.com/articles/3789189) | `21-04` | 1 |
+| #8 | [微软AI掌门人预言：超级智能明年底前到来，8月是白领工作自动化的分水岭，普通人早点做准备](https://wallstreetcn.com/articles/3789184) | `21-04` | 1 |
+| #9 | [平安夜被偷家，5TB截图疯传，谷歌到底丢了什么？最值钱的模型权重丢没丢？](https://wallstreetcn.com/articles/3789192) | `21-04` | 1 |
+| #10 | [美联储纪要公布前夕，美股期指走高，美债持稳，日元拉升，金涨油跌](https://wallstreetcn.com/articles/3789207) | `21-04` | 1 |
+
+### 财联社热门（`cls-hot` · 13 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [中国国新、中国诚通：坚定看好中国资本市场发展前景](https://www.cls.cn/detail/2577404) | `21-04` | 1 |
+| #2 | [告别“卖铲人”神话？华尔街预言：明年AI赢家要变……](https://www.cls.cn/detail/2576877) | `21-04` | 1 |
+| #3 | [多国提醒民众备现金](https://www.cls.cn/detail/2577422) | `21-04` | 1 |
+| #4 | [【焦点复盘】沪指日线3连阳收复5日线，中字头概念全天强势，多只银行股迭创历史新高](https://www.cls.cn/detail/2577295) | `21-04` | 1 |
+| #5 | [英伟达股价明年还会翻倍？分析师：仍是AI芯片首选股，博通与之完美互补！](https://www.cls.cn/detail/2577080) | `21-04` | 1 |
+| #6 | [两融考核新动向！头部券商降低收入市占权重，要怎么拼才多赢？](https://www.cls.cn/detail/2577359) | `21-04` | 1 |
+| #7 | [茅台股价创26个月新高！较第二名高出近九成，高价股融资余额分化](https://www.cls.cn/detail/2577344) | `21-04` | 1 |
+| #8 | [【每日收评】三大指数震荡分化涨跌不一，全市场超4100股飘绿，红利板块逆势走强](https://www.cls.cn/detail/2577234) | `21-04` | 1 |
+| #9 | [美股三大期指小幅走高 市场静待美联储会议纪要 \| 今夜看点](https://www.cls.cn/detail/2577572) | `21-04` | 1 |
+| #10 | [遍地开花的AI应用，哪里“结果”？｜预见2027新动能](https://www.cls.cn/detail/2576738) | `21-04` | 1 |
+| #11 | [2027财历来了：岁月的复利，从翻开第一页开始](https://www.cls.cn/detail/2577010) | `21-04` | 1 |
+| #12 | [“华系车”版图生变、火山引擎强势入局 AI智能生态重塑产业“权力结构”\|2026年终盘点](https://www.cls.cn/detail/2576880) | `21-04` | 1 |
+| #13 | [整车首只破面股出现！众泰汽车股价下破“1元红线” 退市风险逼近](https://www.cls.cn/detail/2577277) | `21-04` | 1 |
+
+### 知乎（`zhihu` · 20 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [南京警方回应「南大碎尸案」仍在持续盯办，30 年命案积案通常如何「盯办」？还有哪些破案突破口？](https://www.zhihu.com/question/2121323967889928382) | `21-04` | 1 |
+| #2 | [李阳街头下跪致敬环卫工人，网友质疑其博流量，为啥这件事会引起争议？这种 「致敬」算不算消费劳动者？](https://www.zhihu.com/question/2121570204727645984) | `21-04` | 1 |
+| #3 | [2027 年手机退出国补，深圳却宣布购买超 6000 元的手机补贴 500 元，为什么要专给高端手机发补贴？](https://www.zhihu.com/question/2121572756496181193) | `21-04` | 1 |
+| #4 | [如何看待浙大 × 腾讯混元 ECCV 论文 Stream3D-VLM 被指数据造假，作者承认并撤稿？](https://www.zhihu.com/question/2120932934983197789) | `21-04` | 1 |
+| #5 | [中公教育四连跌停，公司提示退市风险，何以至此？](https://www.zhihu.com/question/2121185778281870462) | `21-04` | 1 |
+| #6 | [广东男子在漠河零下 36℃室外露营过夜被民警劝阻，嘴硬称自己能负责，极寒户外露营该注意什么？](https://www.zhihu.com/question/2119929023124001914) | `21-04` | 1 |
+| #7 | [当上领导之后，你们是不是也逐渐会发现，必须得去为难员工才可以？](https://www.zhihu.com/question/2120135802193823565) | `21-04` | 1 |
+| #8 | [打假网红「铁头」敲诈勒索案二审维持原判获刑八年，该判罚的依据是什么？](https://www.zhihu.com/question/2120921583426590427) | `21-04` | 1 |
+| #9 | [AI 都可以证明黎曼猜想了，人类还有必要学数学吗？](https://www.zhihu.com/question/2107894836246462669) | `21-04` | 1 |
+| #10 | [网友称妈妈在中日友好医院就诊后被大数据筛查出胰腺疾病风险，为什么 AI 能从胸部 CT 发现胰腺问题？](https://www.zhihu.com/question/2121202620434084998) | `21-04` | 1 |
+| #11 | [怎么看 Anthropic 刚道歉下架数据收集，Claude 又被曝藏有两套设备指纹采集系统？](https://www.zhihu.com/question/2121624287287173614) | `21-04` | 1 |
+| #12 | [台球厅里以赌球为生的人台球技术有多好？](https://www.zhihu.com/question/51635339) | `21-04` | 1 |
+| #13 | [怎么看《纽约时报》曝 Meta 首席 AI 官闭门录音，称人类太蠢了，AI 连创业者都能取代？](https://www.zhihu.com/question/2121516307178861154) | `21-04` | 1 |
+| #14 | [灭霸和奥丁谁更厉害？](https://www.zhihu.com/question/276588510) | `21-04` | 1 |
+| #15 | [为何不铸一个赵构的铁像，和秦桧夫妇一道，跪在岳飞祠前?](https://www.zhihu.com/question/2054292511603135615) | `21-04` | 1 |
+| #16 | [如何看待黄国昌表示自己不会参与 2028 大选？](https://www.zhihu.com/question/2121027021241427197) | `21-04` | 1 |
+| #17 | [如何看待 GTA6 演员称 「 成年人玩游戏浪费时间 」，自己戏里用三年敬业演活反派、戏外坦言自己从不玩游戏？](https://www.zhihu.com/question/2120932030812796463) | `21-04` | 1 |
+| #18 | [如何评价 DSH 插件 Agent Share，无需共享账号即可借用朋友的 Codex？体验如何？](https://www.zhihu.com/question/2120963711066304945) | `21-04` | 1 |
+| #19 | [大疆前员工跳槽拓竹引发竞业纠纷，拓竹称承担违约金，这笔账双方是怎么算的？新东家替员工付违约金常见吗？](https://www.zhihu.com/question/2121021731863319542) | `21-04` | 1 |
+| #20 | [摩尔线程 MTT S180「 庐山 」 游戏显卡实际游戏性能表现对标什么？](https://www.zhihu.com/question/2121200390083441066) | `21-04` | 1 |
+
+### 澎湃新闻（`thepaper` · 20 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [2026年度图片｜我们度过了怎样的一年③：水火未退](https://www.thepaper.cn/newsDetail_forward_34769070) | `21-04` | 1 |
+| #2 | [澎湃评论年终策划︱在答案过剩的年代，保留思考的耐心](https://www.thepaper.cn/newsDetail_forward_34801875) | `21-04` | 1 |
+| #3 | [福建省委原常委、省纪委原书记魏晓奎被查](https://www.thepaper.cn/newsDetail_forward_34815302) | `21-04` | 1 |
+| #4 | [马上评｜李阳下跪？环卫工人不是流量道具](https://www.thepaper.cn/newsDetail_forward_34812578) | `21-04` | 1 |
+| #5 | [国际观察丨美国“有限打击”古巴的考量与困境](https://www.thepaper.cn/newsDetail_forward_34812015) | `21-04` | 1 |
+| #6 | [国家卫健委：到2030年力争实现65至74岁老年人存留牙数达24颗及以上](https://www.thepaper.cn/newsDetail_forward_34812827) | `21-04` | 1 |
+| #7 | [言短意长｜“质保五年”是商标？“10-9枚”是减号？别把文字游戏玩成生意经](https://www.thepaper.cn/newsDetail_forward_34811223) | `21-04` | 1 |
+| #8 | [大理通报“女孩在精神病专科医院住院期间被猥亵”：嫌疑人被公诉，涉事院长、民警等被立案审查](https://www.thepaper.cn/newsDetail_forward_34815844) | `21-04` | 1 |
+| #9 | [言短意长｜用8元电话套餐，怎么就成了“低端客户”？](https://www.thepaper.cn/newsDetail_forward_34812847) | `21-04` | 1 |
+| #10 | [兰州狱警殴打服刑者致死案终审落槌：四狱警均获刑，最高十一年半](https://www.thepaper.cn/newsDetail_forward_34814710) | `21-04` | 1 |
+| #11 | [河南新野再通报在编教师“吃空饷”：孙某被解聘，两名校长被立案](https://www.thepaper.cn/newsDetail_forward_34811039) | `21-04` | 1 |
+| #12 | [打击古巴后特朗普称“不道歉”：美国自卫不需要他人许可](https://www.thepaper.cn/newsDetail_forward_34813245) | `21-04` | 1 |
+| #13 | [国台办：一些“青鸟”网民已成台湾社会“毒瘤”](https://www.thepaper.cn/newsDetail_forward_34813342) | `21-04` | 1 |
+| #14 | [太原四百余年古塔遭涂写“愿吾儿金榜题名”，双塔博物馆回应](https://www.thepaper.cn/newsDetail_forward_34814455) | `21-04` | 1 |
+| #15 | [2027年“两新”政策发布，新购新能源乘用车、家庭清洁机器人等纳入“国补”](https://www.thepaper.cn/newsDetail_forward_34809722) | `21-04` | 1 |
+| #16 | [联合国安理会就古巴局势举行紧急会议，古特雷斯发声](https://www.thepaper.cn/newsDetail_forward_34811478) | `21-04` | 1 |
+| #17 | [当AI黑手来敲门｜AI是怎么“黑化”的？银企直联为何没防住？](https://www.thepaper.cn/newsDetail_forward_34810533) | `21-04` | 1 |
+| #18 | [新华日报：对网传“南大碎尸案”进展，这次南京警方没有辟谣](https://www.thepaper.cn/newsDetail_forward_34811485) | `21-04` | 1 |
+| #19 | [经纬度｜“国补”名单里没有手机家电？补贴瞄准民生痛点](https://www.thepaper.cn/newsDetail_forward_34813987) | `21-04` | 1 |
+| #20 | [人文经济学探路者｜内蒙古鄂托克前旗：一颗排球背后的草原经济新探索](https://www.thepaper.cn/newsDetail_forward_34804546) | `21-04` | 1 |
+
+### 百度热搜（`baidu` · 30 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [央视跨年晚会阵容](https://www.baidu.com/s?wd=%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A%E9%98%B5%E5%AE%B9) | `21-04` | 1 |
+| #2 | [2027年员工工资发放时间规定](https://www.baidu.com/s?wd=2027%E5%B9%B4%E5%91%98%E5%B7%A5%E5%B7%A5%E8%B5%84%E5%8F%91%E6%94%BE%E6%97%B6%E9%97%B4%E8%A7%84%E5%AE%9A) | `21-04` | 1 |
+| #3 | [2026 看中国创新滚烫时刻](https://www.baidu.com/s?wd=2026+%E7%9C%8B%E4%B8%AD%E5%9B%BD%E5%88%9B%E6%96%B0%E6%BB%9A%E7%83%AB%E6%97%B6%E5%88%BB) | `21-04` | 1 |
+| #4 | [美团外卖、淘宝闪购、京东外卖被约谈](https://www.baidu.com/s?wd=%E7%BE%8E%E5%9B%A2%E5%A4%96%E5%8D%96%E3%80%81%E6%B7%98%E5%AE%9D%E9%97%AA%E8%B4%AD%E3%80%81%E4%BA%AC%E4%B8%9C%E5%A4%96%E5%8D%96%E8%A2%AB%E7%BA%A6%E8%B0%88) | `21-04` | 1 |
+| #5 | [女子婚前隐瞒双相 丈夫起诉撤销婚姻](https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E5%A9%9A%E5%89%8D%E9%9A%90%E7%9E%92%E5%8F%8C%E7%9B%B8+%E4%B8%88%E5%A4%AB%E8%B5%B7%E8%AF%89%E6%92%A4%E9%94%80%E5%A9%9A%E5%A7%BB) | `21-04` | 1 |
+| #6 | [吴宜泽回应和孙怡恋情](https://www.baidu.com/s?wd=%E5%90%B4%E5%AE%9C%E6%B3%BD%E5%9B%9E%E5%BA%94%E5%92%8C%E5%AD%99%E6%80%A1%E6%81%8B%E6%83%85) | `21-04` | 1 |
+| #7 | [“北冥有鱼”现实版](https://www.baidu.com/s?wd=%E2%80%9C%E5%8C%97%E5%86%A5%E6%9C%89%E9%B1%BC%E2%80%9D%E7%8E%B0%E5%AE%9E%E7%89%88) | `21-04` | 1 |
+| #8 | [年轻人正扎堆前往阿勒泰](https://www.baidu.com/s?wd=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E6%AD%A3%E6%89%8E%E5%A0%86%E5%89%8D%E5%BE%80%E9%98%BF%E5%8B%92%E6%B3%B0) | `21-04` | 1 |
+| #9 | [有银行紧急通知拔U盾](https://www.baidu.com/s?wd=%E6%9C%89%E9%93%B6%E8%A1%8C%E7%B4%A7%E6%80%A5%E9%80%9A%E7%9F%A5%E6%8B%94U%E7%9B%BE) | `21-04` | 1 |
+| #10 | [洪磊任外交部副部长](https://www.baidu.com/s?wd=%E6%B4%AA%E7%A3%8A%E4%BB%BB%E5%A4%96%E4%BA%A4%E9%83%A8%E5%89%AF%E9%83%A8%E9%95%BF) | `21-04` | 1 |
+| #11 | [湖南耒阳供水注入有害物质系谣言](https://www.baidu.com/s?wd=%E6%B9%96%E5%8D%97%E8%80%92%E9%98%B3%E4%BE%9B%E6%B0%B4%E6%B3%A8%E5%85%A5%E6%9C%89%E5%AE%B3%E7%89%A9%E8%B4%A8%E7%B3%BB%E8%B0%A3%E8%A8%80) | `21-04` | 1 |
+| #12 | [女子公筷吃散装区面食 超市整盆销毁](https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E5%85%AC%E7%AD%B7%E5%90%83%E6%95%A3%E8%A3%85%E5%8C%BA%E9%9D%A2%E9%A3%9F+%E8%B6%85%E5%B8%82%E6%95%B4%E7%9B%86%E9%94%80%E6%AF%81) | `21-04` | 1 |
+| #13 | [Gucci总裁：我们坑了消费者](https://www.baidu.com/s?wd=Gucci%E6%80%BB%E8%A3%81%EF%BC%9A%E6%88%91%E4%BB%AC%E5%9D%91%E4%BA%86%E6%B6%88%E8%B4%B9%E8%80%85) | `21-04` | 1 |
+| #14 | [新年仪式感拉满了](https://www.baidu.com/s?wd=%E6%96%B0%E5%B9%B4%E4%BB%AA%E5%BC%8F%E6%84%9F%E6%8B%89%E6%BB%A1%E4%BA%86) | `21-04` | 1 |
+| #15 | [孙怡曾反复确认吴宜泽是不是单身](https://www.baidu.com/s?wd=%E5%AD%99%E6%80%A1%E6%9B%BE%E5%8F%8D%E5%A4%8D%E7%A1%AE%E8%AE%A4%E5%90%B4%E5%AE%9C%E6%B3%BD%E6%98%AF%E4%B8%8D%E6%98%AF%E5%8D%95%E8%BA%AB) | `21-04` | 1 |
+| #16 | [“外卖十条”发布 拼补贴行不通了](https://www.baidu.com/s?wd=%E2%80%9C%E5%A4%96%E5%8D%96%E5%8D%81%E6%9D%A1%E2%80%9D%E5%8F%91%E5%B8%83+%E6%8B%BC%E8%A1%A5%E8%B4%B4%E8%A1%8C%E4%B8%8D%E9%80%9A%E4%BA%86) | `21-04` | 1 |
+| #17 | [中国第三个800公里地铁城市来了](https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E7%AC%AC%E4%B8%89%E4%B8%AA800%E5%85%AC%E9%87%8C%E5%9C%B0%E9%93%81%E5%9F%8E%E5%B8%82%E6%9D%A5%E4%BA%86) | `21-04` | 1 |
+| #18 | [陈立农 三斤石斑鱼](https://www.baidu.com/s?wd=%E9%99%88%E7%AB%8B%E5%86%9C+%E4%B8%89%E6%96%A4%E7%9F%B3%E6%96%91%E9%B1%BC) | `21-04` | 1 |
+| #19 | [沉寂319年的富士山或随时喷发](https://www.baidu.com/s?wd=%E6%B2%89%E5%AF%82319%E5%B9%B4%E7%9A%84%E5%AF%8C%E5%A3%AB%E5%B1%B1%E6%88%96%E9%9A%8F%E6%97%B6%E5%96%B7%E5%8F%91) | `21-04` | 1 |
+| #20 | [跨年寒潮来袭](https://www.baidu.com/s?wd=%E8%B7%A8%E5%B9%B4%E5%AF%92%E6%BD%AE%E6%9D%A5%E8%A2%AD) | `21-04` | 1 |
+| #21 | [重要排名公布：中美英位居世界前三](https://www.baidu.com/s?wd=%E9%87%8D%E8%A6%81%E6%8E%92%E5%90%8D%E5%85%AC%E5%B8%83%EF%BC%9A%E4%B8%AD%E7%BE%8E%E8%8B%B1%E4%BD%8D%E5%B1%85%E4%B8%96%E7%95%8C%E5%89%8D%E4%B8%89) | `21-04` | 1 |
+| #22 | [女大学生住青旅 老板称陪睡可减房费](https://www.baidu.com/s?wd=%E5%A5%B3%E5%A4%A7%E5%AD%A6%E7%94%9F%E4%BD%8F%E9%9D%92%E6%97%85+%E8%80%81%E6%9D%BF%E7%A7%B0%E9%99%AA%E7%9D%A1%E5%8F%AF%E5%87%8F%E6%88%BF%E8%B4%B9) | `21-04` | 1 |
+| #23 | [孙怡承认对吴宜泽有过好感聊过天](https://www.baidu.com/s?wd=%E5%AD%99%E6%80%A1%E6%89%BF%E8%AE%A4%E5%AF%B9%E5%90%B4%E5%AE%9C%E6%B3%BD%E6%9C%89%E8%BF%87%E5%A5%BD%E6%84%9F%E8%81%8A%E8%BF%87%E5%A4%A9) | `21-04` | 1 |
+| #24 | [上海奉贤区发生2.0级地震](https://www.baidu.com/s?wd=%E4%B8%8A%E6%B5%B7%E5%A5%89%E8%B4%A4%E5%8C%BA%E5%8F%91%E7%94%9F2.0%E7%BA%A7%E5%9C%B0%E9%9C%87) | `21-04` | 1 |
+| #25 | [AI让唐宋诗人“开口唱歌”](https://www.baidu.com/s?wd=AI%E8%AE%A9%E5%94%90%E5%AE%8B%E8%AF%97%E4%BA%BA%E2%80%9C%E5%BC%80%E5%8F%A3%E5%94%B1%E6%AD%8C%E2%80%9D) | `21-04` | 1 |
+| #26 | [谁在为“幽灵外卖”开门](https://www.baidu.com/s?wd=%E8%B0%81%E5%9C%A8%E4%B8%BA%E2%80%9C%E5%B9%BD%E7%81%B5%E5%A4%96%E5%8D%96%E2%80%9D%E5%BC%80%E9%97%A8) | `21-04` | 1 |
+| #27 | [美国AI开始“烧书”](https://www.baidu.com/s?wd=%E7%BE%8E%E5%9B%BDAI%E5%BC%80%E5%A7%8B%E2%80%9C%E7%83%A7%E4%B9%A6%E2%80%9D) | `21-04` | 1 |
+| #28 | [香港金管局：攻击者尝试直接入侵银行](https://www.baidu.com/s?wd=%E9%A6%99%E6%B8%AF%E9%87%91%E7%AE%A1%E5%B1%80%EF%BC%9A%E6%94%BB%E5%87%BB%E8%80%85%E5%B0%9D%E8%AF%95%E7%9B%B4%E6%8E%A5%E5%85%A5%E4%BE%B5%E9%93%B6%E8%A1%8C) | `21-04` | 1 |
+| #29 | [大雾大风寒潮！中央气象台三预警齐发](https://www.baidu.com/s?wd=%E5%A4%A7%E9%9B%BE%E5%A4%A7%E9%A3%8E%E5%AF%92%E6%BD%AE%EF%BC%81%E4%B8%AD%E5%A4%AE%E6%B0%94%E8%B1%A1%E5%8F%B0%E4%B8%89%E9%A2%84%E8%AD%A6%E9%BD%90%E5%8F%91) | `21-04` | 1 |
+| #30 | [2027年汽车国补来了](https://www.baidu.com/s?wd=2027%E5%B9%B4%E6%B1%BD%E8%BD%A6%E5%9B%BD%E8%A1%A5%E6%9D%A5%E4%BA%86) | `21-04` | 1 |
+
+### 今日头条（`toutiao` · 30 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [中国第三个800公里地铁城市来了](https://www.toutiao.com/trending/7725012934664916523/) | `21-04` | 1 |
+| #2 | [洪磊任外交部副部长](https://www.toutiao.com/trending/7725020768161038390/) | `21-04` | 1 |
+| #3 | [2026中国经济激活“大”的潜能](https://www.toutiao.com/trending/7725070384676048410/) | `21-04` | 1 |
+| #4 | [伊朗喊话向美国复仇](https://www.toutiao.com/trending/7724204056440307746/) | `21-04` | 1 |
+| #5 | [英国对美动武公开说不](https://www.toutiao.com/trending/7724639928323588137/) | `21-04` | 1 |
+| #6 | [吴宜泽回应与孙怡恋情传闻](https://www.toutiao.com/trending/7725068583398542877/) | `21-04` | 1 |
+| #7 | [媒体评电视剧《美顺与长生》](https://www.toutiao.com/trending/7724516890067877951/) | `21-04` | 1 |
+| #8 | [人社部明确2027年工资发放要求](https://www.toutiao.com/trending/7722066651323269683/) | `21-04` | 1 |
+| #9 | [北京国资出手增持京东方](https://www.toutiao.com/trending/7725015420629631538/) | `21-04` | 1 |
+| #10 | [央视跨年晚会阵容公布](https://www.toutiao.com/trending/7725021857799651878/) | `21-04` | 1 |
+| #11 | [“湖南耒阳供水注入有害物质”系谣言](https://www.toutiao.com/trending/7725031833783500863/) | `21-04` | 1 |
+| #12 | [黄立行被证实彻底退休且无复出计划](https://www.toutiao.com/trending/7724992740723884570/) | `21-04` | 1 |
+| #13 | [男孩骑坐桥边护栏被女子一把抱下](https://www.toutiao.com/trending/7724997372912239131/) | `21-04` | 1 |
+| #14 | [兰州监狱服刑者被打后死亡案终审落槌](https://www.toutiao.com/trending/7724919221974008329/) | `21-04` | 1 |
+| #15 | [2027年A股能否迎来开门红](https://www.toutiao.com/trending/7725051783277448738/) | `21-04` | 1 |
+| #16 | [女子超市用公筷试吃卤面还舔筷子](https://www.toutiao.com/trending/7724948929737703962/) | `21-04` | 1 |
+| #17 | [中国国新坚定看好中国资本市场前景](https://www.toutiao.com/trending/7725036350491492915/) | `21-04` | 1 |
+| #18 | [福建省纪委原书记魏晓奎被查](https://www.toutiao.com/trending/7725003491227664418/) | `21-04` | 1 |
+| #19 | [邵永灵：万斯对袭击古巴保持距离](https://www.toutiao.com/trending/7725066147426471451/) | `21-04` | 1 |
+| #20 | [评论员：“台独”分子内心惶恐不安](https://www.toutiao.com/trending/7725030731470127666/) | `21-04` | 1 |
+| #21 | [金正恩：日本已成为东北亚和平毒瘤](https://www.toutiao.com/trending/7724935476121207323/) | `21-04` | 1 |
+| #22 | [中企在古巴做生意风险到底在哪](https://www.toutiao.com/trending/7725041515369598502/) | `21-04` | 1 |
+| #23 | [多国提醒民众备些现金](https://www.toutiao.com/trending/7724216252604268607/) | `21-04` | 1 |
+| #24 | [周一围谈定居杭州的生活](https://www.toutiao.com/trending/7723978047002804260/) | `21-04` | 1 |
+| #25 | [金正恩以最强烈措辞谴责美国](https://www.toutiao.com/trending/7724576055062855708/) | `21-04` | 1 |
+| #26 | [学者：中美博弈中方还有两王炸没出](https://www.toutiao.com/trending/7725039735814491674/) | `21-04` | 1 |
+| #27 | [多国提醒民众备现金意味着什么](https://www.toutiao.com/trending/7725010041522897434/) | `21-04` | 1 |
+| #28 | [刘浩存方否认与王安宇恋情](https://www.toutiao.com/trending/7724161003730927657/) | `21-04` | 1 |
+| #29 | [俄称今年乌军损失超45万人](https://www.toutiao.com/trending/7724881699418964019/) | `21-04` | 1 |
+| #30 | [沉寂319年的富士山或随时喷发](https://www.toutiao.com/trending/7724512400683729435/) | `21-04` | 1 |
+
+### bilibili 热搜（`bilibili-hot-search` · 30 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [谷歌两款Gemini 4代码被盗](https://search.bilibili.com/all?keyword=%E8%B0%B7%E6%AD%8C%E4%B8%A4%E6%AC%BEGemini+4%E4%BB%A3%E7%A0%81%E8%A2%AB%E7%9B%97) | `21-04` | 1 |
+| #2 | [Anthropic研究员为何惹众怒](https://search.bilibili.com/all?keyword=Anthropic%E7%A0%94%E7%A9%B6%E5%91%98%E4%B8%BA%E4%BD%95%E6%83%B9%E4%BC%97%E6%80%92) | `21-04` | 1 |
+| #3 | [追梦浓眉互换东家谁赚了](https://search.bilibili.com/all?keyword=%E8%BF%BD%E6%A2%A6%E6%B5%93%E7%9C%89%E4%BA%92%E6%8D%A2%E4%B8%9C%E5%AE%B6%E8%B0%81%E8%B5%9A%E4%BA%86) | `21-04` | 1 |
+| #4 | [成都AG超玩会战胜长沙TES.A KPL](https://search.bilibili.com/all?keyword=%E6%88%90%E9%83%BDAG%E8%B6%85%E7%8E%A9%E4%BC%9A+%E9%95%BF%E6%B2%99TES.A) | `21-04` | 1 |
+| #5 | [UP主自制网页版极限国度](https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E8%87%AA%E5%88%B6%E7%BD%91%E9%A1%B5%E7%89%88%E6%9E%81%E9%99%90%E5%9B%BD%E5%BA%A6) | `21-04` | 1 |
+| #6 | [绝区零足迹PV](https://search.bilibili.com/all?keyword=%E7%BB%9D%E5%8C%BA%E9%9B%B6%E8%B6%B3%E8%BF%B9PV) | `21-04` | 1 |
+| #7 | [于谦祝你2027新年必发财](https://search.bilibili.com/all?keyword=%E4%BA%8E%E8%B0%A6%E7%A5%9D%E4%BD%A02027%E6%96%B0%E5%B9%B4%E5%BF%85%E5%8F%91%E8%B4%A2) | `21-04` | 1 |
+| #8 | [原神特别EP雪落MV](https://search.bilibili.com/all?keyword=%E5%8E%9F%E7%A5%9E%E7%89%B9%E5%88%ABEP%E9%9B%AA%E8%90%BDMV) | `21-04` | 1 |
+| #9 | [周杰伦新年单曲MV上线](https://search.bilibili.com/all?keyword=%E5%91%A8%E6%9D%B0%E4%BC%A6%E6%96%B0%E5%B9%B4%E5%8D%95%E6%9B%B2MV%E4%B8%8A%E7%BA%BF) | `21-04` | 1 |
+| #10 | [百大UP主组建三角洲职业战队](https://search.bilibili.com/all?keyword=%E7%99%BE%E5%A4%A7UP%E4%B8%BB%E7%BB%84%E5%BB%BA%E4%B8%89%E8%A7%92%E6%B4%B2%E8%81%8C%E4%B8%9A%E6%88%98%E9%98%9F) | `21-04` | 1 |
+| #11 | [蛋仔羊村系列更新了](https://search.bilibili.com/all?keyword=%E8%9B%8B%E4%BB%94%E7%BE%8A%E6%9D%91%E7%B3%BB%E5%88%97%E6%9B%B4%E6%96%B0%E4%BA%86) | `21-04` | 1 |
+| #12 | [欣小萌再战东北洗浴文化](https://search.bilibili.com/all?keyword=%E6%AC%A3%E5%B0%8F%E8%90%8C%E5%86%8D%E6%88%98%E4%B8%9C%E5%8C%97%E6%B4%97%E6%B5%B4%E6%96%87%E5%8C%96) | `21-04` | 1 |
+| #13 | [弗拉格率独行侠豪取五连胜](https://search.bilibili.com/all?keyword=%E5%BC%97%E6%8B%89%E6%A0%BC%E7%8E%87%E7%8B%AC%E8%A1%8C%E4%BE%A0%E8%B1%AA%E5%8F%96%E4%BA%94%E8%BF%9E%E8%83%9C) | `21-04` | 1 |
+| #14 | [重庆狼队 vs 北京WB KPL](https://search.bilibili.com/all?keyword=%E9%87%8D%E5%BA%86%E7%8B%BC%E9%98%9F+%E5%8C%97%E4%BA%ACWB) | `21-04` | 1 |
+| #15 | [绝区零3.5版本前瞻](https://search.bilibili.com/all?keyword=%E7%BB%9D%E5%8C%BA%E9%9B%B63.5%E7%89%88%E6%9C%AC%E5%89%8D%E7%9E%BB) | `21-04` | 1 |
+| #16 | [战双帕弥什七周年纪念动画](https://search.bilibili.com/all?keyword=%E6%88%98%E5%8F%8C%E5%B8%95%E5%BC%A5%E4%BB%80%E4%B8%83%E5%91%A8%E5%B9%B4%E7%BA%AA%E5%BF%B5%E5%8A%A8%E7%94%BB) | `21-04` | 1 |
+| #17 | [ACT vs GR IVL秋季赛](https://search.bilibili.com/all?keyword=IVL%E7%A7%8B%E5%AD%A3%E8%B5%9B) | `21-04` | 1 |
+| #18 | [黎曼猜想成国产AI训练素材](https://search.bilibili.com/all?keyword=%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%E6%88%90%E5%9B%BD%E4%BA%A7AI%E8%AE%AD%E7%BB%83%E7%B4%A0%E6%9D%90) | `21-04` | 1 |
+| #19 | [童年国漫高燃混剪](https://search.bilibili.com/all?keyword=%E7%AB%A5%E5%B9%B4%E5%9B%BD%E6%BC%AB%E9%AB%98%E7%87%83%E6%B7%B7%E5%89%AA) | `21-04` | 1 |
+| #20 | [鸣潮新联邦剧情杂谈](https://search.bilibili.com/all?keyword=%E9%B8%A3%E6%BD%AE%E6%96%B0%E8%81%94%E9%82%A6%E5%89%A7%E6%83%85%E6%9D%82%E8%B0%88) | `21-04` | 1 |
+| #21 | [深圳DYG战胜西安WE KPL](https://search.bilibili.com/all?keyword=%E8%A5%BF%E5%AE%89WE+%E6%B7%B1%E5%9C%B3DYG) | `21-04` | 1 |
+| #22 | [勇士具备争冠实力了吗](https://search.bilibili.com/all?keyword=%E5%8B%87%E5%A3%AB%E5%85%B7%E5%A4%87%E4%BA%89%E5%86%A0%E5%AE%9E%E5%8A%9B%E4%BA%86%E5%90%97) | `21-04` | 1 |
+| #23 | [2026年度时刻高燃混剪](https://search.bilibili.com/all?keyword=2026%E5%B9%B4%E5%BA%A6%E6%97%B6%E5%88%BB%E9%AB%98%E7%87%83%E6%B7%B7%E5%89%AA) | `21-04` | 1 |
+| #24 | [切尔诺贝利现在怎么样了](https://search.bilibili.com/all?keyword=%E5%88%87%E5%B0%94%E8%AF%BA%E8%B4%9D%E5%88%A9%E7%8E%B0%E5%9C%A8%E6%80%8E%E4%B9%88%E6%A0%B7%E4%BA%86) | `21-04` | 1 |
+| #25 | [愤怒的小鸟公测PV](https://search.bilibili.com/all?keyword=%E6%84%A4%E6%80%92%E7%9A%84%E5%B0%8F%E9%B8%9F%E5%85%AC%E6%B5%8BPV) | `21-04` | 1 |
+| #26 | [三体短篇集思想钢印](https://search.bilibili.com/all?keyword=%E4%B8%89%E4%BD%93%E7%9F%AD%E7%AF%87%E9%9B%86%E6%80%9D%E6%83%B3%E9%92%A2%E5%8D%B0) | `21-04` | 1 |
+| #27 | [埃及UP主怎么看替法老疼的人](https://search.bilibili.com/all?keyword=%E5%9F%83%E5%8F%8AUP%E4%B8%BB%E6%80%8E%E4%B9%88%E7%9C%8B%E6%9B%BF%E6%B3%95%E8%80%81%E7%96%BC%E7%9A%84%E4%BA%BA) | `21-04` | 1 |
+| #28 | [他予回声新团公开PV](https://search.bilibili.com/all?keyword=%E4%BB%96%E4%BA%88%E5%9B%9E%E5%A3%B0%E6%96%B0%E5%9B%A2%E5%85%AC%E5%BC%80PV) | `21-04` | 1 |
+| #29 | [UP主自制动画爱死亡幽灵](https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E8%87%AA%E5%88%B6%E5%8A%A8%E7%94%BB%E7%88%B1%E6%AD%BB%E4%BA%A1%E5%B9%BD%E7%81%B5) | `21-04` | 1 |
+| #30 | [和平精英新神装弦梦之偶PV](https://search.bilibili.com/all?keyword=%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E6%96%B0%E7%A5%9E%E8%A3%85%E5%BC%A6%E6%A2%A6%E4%B9%8B%E5%81%B6PV) | `21-04` | 1 |
+
+### 微博（`weibo` · 30 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [女子公筷吃散装区面食超市整盆销毁](https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E5%85%AC%E7%AD%B7%E5%90%83%E6%95%A3%E8%A3%85%E5%8C%BA%E9%9D%A2%E9%A3%9F%E8%B6%85%E5%B8%82%E6%95%B4%E7%9B%86%E9%94%80%E6%AF%81%23) | `21-04` | 1 |
+| #2 | [爽全曝青稚机场走V被临时加价2万](https://s.weibo.com/weibo?q=%23%E7%88%BD%E5%85%A8%E6%9B%9D%E9%9D%92%E7%A8%9A%E6%9C%BA%E5%9C%BA%E8%B5%B0V%E8%A2%AB%E4%B8%B4%E6%97%B6%E5%8A%A0%E4%BB%B72%E4%B8%87%23) | `21-04` | 1 |
+| #3 | [一组产业数据读懂中国经济韧性](https://s.weibo.com/weibo?q=%23%E4%B8%80%E7%BB%84%E4%BA%A7%E4%B8%9A%E6%95%B0%E6%8D%AE%E8%AF%BB%E6%87%82%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E9%9F%A7%E6%80%A7%23) | `21-04` | 1 |
+| #4 | [小米机器人洗衣叠衣超25分钟](https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B3%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%B4%97%E8%A1%A3%E5%8F%A0%E8%A1%A3%E8%B6%8525%E5%88%86%E9%92%9F) | `21-04` | 1 |
+| #5 | [美顺与长生作者没等到开播](https://s.weibo.com/weibo?q=%23%E7%BE%8E%E9%A1%BA%E4%B8%8E%E9%95%BF%E7%94%9F%E4%BD%9C%E8%80%85%E6%B2%A1%E7%AD%89%E5%88%B0%E5%BC%80%E6%92%AD%23) | `21-04` | 1 |
+| #6 | [琉玄说许飞根本就不惨](https://s.weibo.com/weibo?q=%E7%90%89%E7%8E%84%E8%AF%B4%E8%AE%B8%E9%A3%9E%E6%A0%B9%E6%9C%AC%E5%B0%B1%E4%B8%8D%E6%83%A8) | `21-04` | 1 |
+| #7 | [美团因拼好饭违规被罚200万](https://s.weibo.com/weibo?q=%E7%BE%8E%E5%9B%A2%E5%9B%A0%E6%8B%BC%E5%A5%BD%E9%A5%AD%E8%BF%9D%E8%A7%84%E8%A2%AB%E7%BD%9A200%E4%B8%87) | `21-04` | 1 |
+| #8 | [绝区零](https://s.weibo.com/weibo?q=%E7%BB%9D%E5%8C%BA%E9%9B%B6) | `21-04` | 1 |
+| #9 | [央视跨年阵容官宣](https://s.weibo.com/weibo?q=%23%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4%E9%98%B5%E5%AE%B9%E5%AE%98%E5%AE%A3%23) | `21-04` | 1 |
+| #10 | [白虎宫百万吞咽功能受损](https://s.weibo.com/weibo?q=%23%E7%99%BD%E8%99%8E%E5%AE%AB%E7%99%BE%E4%B8%87%E5%90%9E%E5%92%BD%E5%8A%9F%E8%83%BD%E5%8F%97%E6%8D%9F%23) | `21-04` | 1 |
+| #11 | [爆料人还在锤孙怡](https://s.weibo.com/weibo?q=%23%E7%88%86%E6%96%99%E4%BA%BA%E8%BF%98%E5%9C%A8%E9%94%A4%E5%AD%99%E6%80%A1%23) | `21-04` | 1 |
+| #12 | [张凌赫直播](https://s.weibo.com/weibo?q=%E5%BC%A0%E5%87%8C%E8%B5%AB%E7%9B%B4%E6%92%AD) | `21-04` | 1 |
+| #13 | [年度心情 别到时候抓小三抓到我了](https://s.weibo.com/weibo?q=%E5%B9%B4%E5%BA%A6%E5%BF%83%E6%83%85+%E5%88%AB%E5%88%B0%E6%97%B6%E5%80%99%E6%8A%93%E5%B0%8F%E4%B8%89%E6%8A%93%E5%88%B0%E6%88%91%E4%BA%86) | `21-04` | 1 |
+| #14 | [妈妈每月给女儿3000不催婚](https://s.weibo.com/weibo?q=%E5%A6%88%E5%A6%88%E6%AF%8F%E6%9C%88%E7%BB%99%E5%A5%B3%E5%84%BF3000%E4%B8%8D%E5%82%AC%E5%A9%9A) | `21-04` | 1 |
+| #15 | [明星非正式跨年派对红包雨](https://s.weibo.com/weibo?q=%23%E6%98%8E%E6%98%9F%E9%9D%9E%E6%AD%A3%E5%BC%8F%E8%B7%A8%E5%B9%B4%E6%B4%BE%E5%AF%B9%E7%BA%A2%E5%8C%85%E9%9B%A8%23) | `21-04` | 1 |
+| #16 | [吴宜泽回应](https://s.weibo.com/weibo?q=%E5%90%B4%E5%AE%9C%E6%B3%BD%E5%9B%9E%E5%BA%94) | `21-04` | 1 |
+| #17 | [上海地震](https://s.weibo.com/weibo?q=%E4%B8%8A%E6%B5%B7%E5%9C%B0%E9%9C%87) | `21-04` | 1 |
+| #18 | [外卖补贴十条公布](https://s.weibo.com/weibo?q=%23%E5%A4%96%E5%8D%96%E8%A1%A5%E8%B4%B4%E5%8D%81%E6%9D%A1%E5%85%AC%E5%B8%83%23) | `21-04` | 1 |
+| #19 | [教育局回应班主任用戒尺打伤学生](https://s.weibo.com/weibo?q=%23%E6%95%99%E8%82%B2%E5%B1%80%E5%9B%9E%E5%BA%94%E7%8F%AD%E4%B8%BB%E4%BB%BB%E7%94%A8%E6%88%92%E5%B0%BA%E6%89%93%E4%BC%A4%E5%AD%A6%E7%94%9F%23) | `21-04` | 1 |
+| #20 | [现金或将重回主流支付手段宝座](https://s.weibo.com/weibo?q=%23%E7%8E%B0%E9%87%91%E6%88%96%E5%B0%86%E9%87%8D%E5%9B%9E%E4%B8%BB%E6%B5%81%E6%94%AF%E4%BB%98%E6%89%8B%E6%AE%B5%E5%AE%9D%E5%BA%A7%23) | `21-04` | 1 |
+| #21 | [张凌赫年年都有妈妈牌毛衣](https://s.weibo.com/weibo?q=%23%E5%BC%A0%E5%87%8C%E8%B5%AB%E5%B9%B4%E5%B9%B4%E9%83%BD%E6%9C%89%E5%A6%88%E5%A6%88%E7%89%8C%E6%AF%9B%E8%A1%A3%23) | `21-04` | 1 |
+| #22 | [孙怡留痕时间](https://s.weibo.com/weibo?q=%23%E5%AD%99%E6%80%A1%E7%95%99%E7%97%95%E6%97%B6%E9%97%B4%23) | `21-04` | 1 |
+| #23 | [90岁老人把60岁子女熬干了](https://s.weibo.com/weibo?q=90%E5%B2%81%E8%80%81%E4%BA%BA%E6%8A%8A60%E5%B2%81%E5%AD%90%E5%A5%B3%E7%86%AC%E5%B9%B2%E4%BA%86) | `21-04` | 1 |
+| #24 | [李嘉格与男友领证](https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%98%89%E6%A0%BC%E4%B8%8E%E7%94%B7%E5%8F%8B%E9%A2%86%E8%AF%81%23) | `21-04` | 1 |
+| #25 | [鸿茅吓得又把网店清空了](https://s.weibo.com/weibo?q=%E9%B8%BF%E8%8C%85%E5%90%93%E5%BE%97%E5%8F%88%E6%8A%8A%E7%BD%91%E5%BA%97%E6%B8%85%E7%A9%BA%E4%BA%86) | `21-04` | 1 |
+| #26 | [三大外卖平台回应被约谈](https://s.weibo.com/weibo?q=%23%E4%B8%89%E5%A4%A7%E5%A4%96%E5%8D%96%E5%B9%B3%E5%8F%B0%E5%9B%9E%E5%BA%94%E8%A2%AB%E7%BA%A6%E8%B0%88%23) | `21-04` | 1 |
+| #27 | [吴宜泽女朋友](https://s.weibo.com/weibo?q=%E5%90%B4%E5%AE%9C%E6%B3%BD%E5%A5%B3%E6%9C%8B%E5%8F%8B) | `21-04` | 1 |
+| #28 | [智能手表的好处被严重低估了](https://s.weibo.com/weibo?q=%E6%99%BA%E8%83%BD%E6%89%8B%E8%A1%A8%E7%9A%84%E5%A5%BD%E5%A4%84%E8%A2%AB%E4%B8%A5%E9%87%8D%E4%BD%8E%E4%BC%B0%E4%BA%86) | `21-04` | 1 |
+| #29 | [各大卫视跨年门面汇总](https://s.weibo.com/weibo?q=%23%E5%90%84%E5%A4%A7%E5%8D%AB%E8%A7%86%E8%B7%A8%E5%B9%B4%E9%97%A8%E9%9D%A2%E6%B1%87%E6%80%BB%23) | `21-04` | 1 |
+| #30 | [A股反转日](https://s.weibo.com/weibo?q=%23A%E8%82%A1%E5%8F%8D%E8%BD%AC%E6%97%A5%23) | `21-04` | 1 |
+
+### 抖音（`douyin` · 30 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [追梦结束14年勇士生涯](https://www.douyin.com/hot/2844693) | `21-04` | 1 |
+| #2 | [洪磊任外交部副部长](https://www.douyin.com/hot/2846374) | `21-04` | 1 |
+| #3 | [明年“国补”继续](https://www.douyin.com/hot/2846889) | `21-04` | 1 |
+| #4 | [浓眉加盟勇士](https://www.douyin.com/hot/2844498) | `21-04` | 1 |
+| #5 | [2027KPL春季赛开战](https://www.douyin.com/hot/2846336) | `21-04` | 1 |
+| #6 | [晒出我的年度好衣服](https://www.douyin.com/hot/2845324) | `21-04` | 1 |
+| #7 | [古巴驻华大使感谢中方支持](https://www.douyin.com/hot/2844863) | `21-04` | 1 |
+| #8 | [福建省纪委原书记魏晓奎被查](https://www.douyin.com/hot/2846057) | `21-04` | 1 |
+| #9 | [年末将至请健康请幸福请顺利](https://www.douyin.com/hot/2843933) | `21-04` | 1 |
+| #10 | [大麦哥年末再谈爱情与人生](https://www.douyin.com/hot/2846066) | `21-04` | 1 |
+| #11 | [后来就2027了](https://www.douyin.com/hot/2845555) | `21-04` | 1 |
+| #12 | [原来跨年许愿真的有用](https://www.douyin.com/hot/2844320) | `21-04` | 1 |
+| #13 | [湖南耒阳供水注入有害物质系谣言](https://www.douyin.com/hot/2846628) | `21-04` | 1 |
+| #14 | [小蛋糕才是糕手跨年硬通货](https://www.douyin.com/hot/2843597) | `21-04` | 1 |
+| #15 | [详解2027年“国补”政策](https://www.douyin.com/hot/2845360) | `21-04` | 1 |
+| #16 | [张杰跨年演唱会](https://www.douyin.com/hot/2841536) | `21-04` | 1 |
+| #17 | [展示我的跨年穿搭](https://www.douyin.com/hot/2845630) | `21-04` | 1 |
+| #18 | [跨年就跳一7摇](https://www.douyin.com/hot/2845827) | `21-04` | 1 |
+| #19 | [雪中动画老黄六千里绝唱](https://www.douyin.com/hot/2846845) | `21-04` | 1 |
+| #20 | [再见2026你好2027](https://www.douyin.com/hot/2846455) | `21-04` | 1 |
+| #21 | [我的2026再见啦](https://www.douyin.com/hot/2843776) | `21-04` | 1 |
+| #22 | [过年气氛组炒货已就位](https://www.douyin.com/hot/2845545) | `21-04` | 1 |
+| #23 | [吃上懒羊羊同款青草蛋糕](https://www.douyin.com/hot/2844417) | `21-04` | 1 |
+| #24 | [我的年度满足时刻](https://www.douyin.com/hot/2845967) | `21-04` | 1 |
+| #25 | [跟宝石老舅新歌一起接好运](https://www.douyin.com/hot/2846290) | `21-04` | 1 |
+| #26 | [董宇辉跨年乐享会回忆里持续](https://www.douyin.com/hot/2846490) | `21-04` | 1 |
+| #27 | [吴克群黄毛回村过年发红包](https://www.douyin.com/hot/2846431) | `21-04` | 1 |
+| #28 | [总台央视跨年晚会来了](https://www.douyin.com/hot/2846331) | `21-04` | 1 |
+| #29 | [生成你的专属食物网名](https://www.douyin.com/hot/2845811) | `21-04` | 1 |
+| #30 | [迎接更好的明天](https://www.douyin.com/hot/2843335) | `21-04` | 1 |
+
+### 凤凰网（`ifeng` · 12 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [特朗普重返白宫后对8国动火](https://news.ifeng.com/c/8zGpaW3G92j) | `21-04` | 1 |
+| #2 | [安理会举行紧急会议，古特雷斯发声](https://news.ifeng.com/c/8zGnEuxdzFB) | `21-04` | 1 |
+| #3 | [普京同古巴国家主席通话：美方违反国际法](https://news.ifeng.com/c/8zGlDZ3OCQH) | `21-04` | 1 |
+| #4 | [消息人士：墨西哥考虑向古巴官员提供庇护](https://original.ifeng.com/c/8zH11VmCNHY) | `21-04` | 1 |
+| #5 | [美媒：鲁比奥与劳尔·卡斯特罗的孙子通电话，称希望达成协议](https://news.ifeng.com/c/8zGlWA6YwXg) | `21-04` | 1 |
+| #6 | [美国打古巴，为什么日元先崩了](https://news.ifeng.com/c/8zGrQ9r20jI) | `21-04` | 1 |
+| #7 | [金正恩“以最强烈的措辞”谴责美国对古巴军事行动](https://news.ifeng.com/c/8zGpR6FCmcR) | `21-04` | 1 |
+| #8 | [金正恩：对特朗普仍有“好感”，但立场不会变](https://news.ifeng.com/c/8zGrgdqdSeW) | `21-04` | 1 |
+| #9 | [金正恩：日本已成东北亚和平毒瘤](https://news.ifeng.com/c/8zH2i7Kcek3) | `21-04` | 1 |
+| #10 | [朝鲜重要人事变动](https://news.ifeng.com/c/8zGvuAadMHJ) | `21-04` | 1 |
+| #11 | [从“吃不起”到“吃不下”，美国餐饮破产潮持续扩散](https://news.ifeng.com/c/8zH1ovyagrK) | `21-04` | 1 |
+| #12 | [新加坡博彩公司遭网络攻击，近50万人信息泄露](https://news.ifeng.com/c/8zGi8xVDpsD) | `21-04` | 1 |
+
+### 贴吧（`tieba` · 29 条）
+
+| 排名 | 标题 | 首次/末次抓取 | 次数 |
+| ---: | --- | --- | ---: |
+| #1 | [刁爱青吧神帖断言木工用电刨作案](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%88%81%E7%88%B1%E9%9D%92%E5%90%A7%E7%A5%9E%E5%B8%96%E6%96%AD%E8%A8%80%E6%9C%A8%E5%B7%A5%E7%94%A8%E7%94%B5%E5%88%A8%E4%BD%9C%E6%A1%88&topic_id=28389725) | `21-04` | 1 |
+| #2 | [特朗普威胁古巴“并未结束”](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E5%A8%81%E8%83%81%E5%8F%A4%E5%B7%B4%E2%80%9C%E5%B9%B6%E6%9C%AA%E7%BB%93%E6%9D%9F%E2%80%9D&topic_id=28385480) | `21-04` | 1 |
+| #3 | [国补取消后的第一波新机](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%9B%BD%E8%A1%A5%E5%8F%96%E6%B6%88%E5%90%8E%E7%9A%84%E7%AC%AC%E4%B8%80%E6%B3%A2%E6%96%B0%E6%9C%BA&topic_id=28389743) | `21-04` | 1 |
+| #4 | [2027我先立贴为敬](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=2027%E6%88%91%E5%85%88%E7%AB%8B%E8%B4%B4%E4%B8%BA%E6%95%AC&topic_id=28385523) | `21-04` | 1 |
+| #5 | [刁爱青吧再现“抛尸人”目击帖](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%88%81%E7%88%B1%E9%9D%92%E5%90%A7%E5%86%8D%E7%8E%B0%E2%80%9C%E6%8A%9B%E5%B0%B8%E4%BA%BA%E2%80%9D%E7%9B%AE%E5%87%BB%E5%B8%96&topic_id=28389733) | `21-04` | 1 |
+| #6 | [孙怡回应与吴宜泽恋情](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%AD%99%E6%80%A1%E5%9B%9E%E5%BA%94%E4%B8%8E%E5%90%B4%E5%AE%9C%E6%B3%BD%E6%81%8B%E6%83%85&topic_id=28389804) | `21-04` | 1 |
+| #7 | [刁爱青吧福尔摩斯曾分析木工厂](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%88%81%E7%88%B1%E9%9D%92%E5%90%A7%E7%A6%8F%E5%B0%94%E6%91%A9%E6%96%AF%E6%9B%BE%E5%88%86%E6%9E%90%E6%9C%A8%E5%B7%A5%E5%8E%82&topic_id=28389711) | `21-04` | 1 |
+| #8 | [网传“刘以通”系南大碎尸案嫌疑人](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%BD%91%E4%BC%A0%E2%80%9C%E5%88%98%E4%BB%A5%E9%80%9A%E2%80%9D%E7%B3%BB%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88%E5%AB%8C%E7%96%91%E4%BA%BA&topic_id=28389756) | `21-04` | 1 |
+| #9 | [Knight亮相央视跨年晚会](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=Knight%E4%BA%AE%E7%9B%B8%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A&topic_id=28389770) | `21-04` | 1 |
+| #10 | [严肃品鉴变玩人的年度收藏](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E4%B8%A5%E8%82%83%E5%93%81%E9%89%B4%E5%8F%98%E7%8E%A9%E4%BA%BA%E7%9A%84%E5%B9%B4%E5%BA%A6%E6%94%B6%E8%97%8F&topic_id=28389750) | `21-04` | 1 |
+| #11 | [鬼灭AI动画被投诉下架](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E9%AC%BC%E7%81%ADAI%E5%8A%A8%E7%94%BB%E8%A2%AB%E6%8A%95%E8%AF%89%E4%B8%8B%E6%9E%B6&topic_id=28389735) | `21-04` | 1 |
+| #12 | [奇才将浓眉哥交易至勇士](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%A5%87%E6%89%8D%E5%B0%86%E6%B5%93%E7%9C%89%E5%93%A5%E4%BA%A4%E6%98%93%E8%87%B3%E5%8B%87%E5%A3%AB&topic_id=28389715) | `21-04` | 1 |
+| #13 | [南大碎尸案历年谣言](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88%E5%8E%86%E5%B9%B4%E8%B0%A3%E8%A8%80&topic_id=28385560) | `21-04` | 1 |
+| #14 | [剧版哈利波特评分涨至8.9](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E8%AF%84%E5%88%86%E6%B6%A8%E8%87%B38.9&topic_id=28389745) | `21-04` | 1 |
+| #15 | [凡人修仙传2还能超前作吗](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%87%A1%E4%BA%BA%E4%BF%AE%E4%BB%99%E4%BC%A02%E8%BF%98%E8%83%BD%E8%B6%85%E5%89%8D%E4%BD%9C%E5%90%97&topic_id=28389755) | `21-04` | 1 |
+| #16 | [“以旧换新”新能源车补贴扩围](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E2%80%9C%E4%BB%A5%E6%97%A7%E6%8D%A2%E6%96%B0%E2%80%9D%E6%96%B0%E8%83%BD%E6%BA%90%E8%BD%A6%E8%A1%A5%E8%B4%B4%E6%89%A9%E5%9B%B4&topic_id=28389746) | `21-04` | 1 |
+| #17 | [吧主来还愿了](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%90%A7%E4%B8%BB%E6%9D%A5%E8%BF%98%E6%84%BF%E4%BA%86&topic_id=28385555) | `21-04` | 1 |
+| #18 | [刁爱青吧吧友人均福尔摩斯](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%88%81%E7%88%B1%E9%9D%92%E5%90%A7%E5%90%A7%E5%8F%8B%E4%BA%BA%E5%9D%87%E7%A6%8F%E5%B0%94%E6%91%A9%E6%96%AF&topic_id=28385529) | `21-04` | 1 |
+| #19 | [下周的事明年再说](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E4%B8%8B%E5%91%A8%E7%9A%84%E4%BA%8B%E6%98%8E%E5%B9%B4%E5%86%8D%E8%AF%B4&topic_id=28385561) | `21-04` | 1 |
+| #20 | [摩尔线程发布国产显卡S180](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%91%A9%E5%B0%94%E7%BA%BF%E7%A8%8B%E5%8F%91%E5%B8%83%E5%9B%BD%E4%BA%A7%E6%98%BE%E5%8D%A1S180&topic_id=28385510) | `21-04` | 1 |
+| #21 | [S180游戏帧数成最大悬念](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=S180%E6%B8%B8%E6%88%8F%E5%B8%A7%E6%95%B0%E6%88%90%E6%9C%80%E5%A4%A7%E6%82%AC%E5%BF%B5&topic_id=28389716) | `21-04` | 1 |
+| #22 | [谁还记得用爪机码字](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E8%B0%81%E8%BF%98%E8%AE%B0%E5%BE%97%E7%94%A8%E7%88%AA%E6%9C%BA%E7%A0%81%E5%AD%97&topic_id=28385559) | `21-04` | 1 |
+| #23 | [ai额度开启无限流副本](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=ai%E9%A2%9D%E5%BA%A6%E5%BC%80%E5%90%AF%E6%97%A0%E9%99%90%E6%B5%81%E5%89%AF%E6%9C%AC&topic_id=28389720) | `21-04` | 1 |
+| #24 | [小明剑魔起诉前房管败诉](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%B0%8F%E6%98%8E%E5%89%91%E9%AD%94%E8%B5%B7%E8%AF%89%E5%89%8D%E6%88%BF%E7%AE%A1%E8%B4%A5%E8%AF%89&topic_id=28385491) | `21-04` | 1 |
+| #25 | [养乌龟的这一年幸福超标了](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%85%BB%E4%B9%8C%E9%BE%9F%E7%9A%84%E8%BF%99%E4%B8%80%E5%B9%B4%E5%B9%B8%E7%A6%8F%E8%B6%85%E6%A0%87%E4%BA%86&topic_id=28385554) | `21-04` | 1 |
+| #26 | [漫威MCU历代反派打分](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%BC%AB%E5%A8%81MCU%E5%8E%86%E4%BB%A3%E5%8F%8D%E6%B4%BE%E6%89%93%E5%88%86&topic_id=28385486) | `21-04` | 1 |
+| #27 | [特朗普谈拒签芯片管制法案原因](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E6%8B%92%E7%AD%BE%E8%8A%AF%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88%E5%8E%9F%E5%9B%A0&topic_id=28385468) | `21-04` | 1 |
+| #28 | [日本网友抓包韩国人抄袭](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%97%A5%E6%9C%AC%E7%BD%91%E5%8F%8B%E6%8A%93%E5%8C%85%E9%9F%A9%E5%9B%BD%E4%BA%BA%E6%8A%84%E8%A2%AD&topic_id=28384571) | `21-04` | 1 |
+| #29 | [《古利特》新作动画官宣制作决定](https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E3%80%8A%E5%8F%A4%E5%88%A9%E7%89%B9%E3%80%8B%E6%96%B0%E4%BD%9C%E5%8A%A8%E7%94%BB%E5%AE%98%E5%AE%A3%E5%88%B6%E4%BD%9C%E5%86%B3%E5%AE%9A&topic_id=28385550) | `21-04` | 1 |

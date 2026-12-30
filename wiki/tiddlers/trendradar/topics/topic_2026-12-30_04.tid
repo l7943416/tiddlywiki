@@ -1,0 +1,37 @@
+caption: 马来西亚年末科技与民生节点密集落地：槟州数据外泄、DuitNow 限额澄清、Tesla FSD V14 预告与元旦新规
+created: 20261230133000000
+modified: 20261230133000000
+note-title: 马来西亚年末科技与民生节点密集落地：槟州数据外泄、DuitNow 限额澄清、Tesla FSD V14 预告与元旦新规
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 马来西亚本地动态 2026-12
+title: TrendRadar/深度议题/2026-12-30-04
+tr-char-count: 1842
+tr-daily-ref: TrendRadar/日报/2026-12-30
+tr-date: 2026-12-30
+tr-domain: 马来西亚本地动态
+tr-index: 04
+tr-month: 2026-12
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-30 日报全文|TrendRadar/日报/2026-12-30]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-30]]
+
+# 马来西亚年末科技与民生节点密集落地：槟州数据外泄、DuitNow 限额澄清、Tesla FSD V14 预告与元旦新规
+
+- **归档日期**：`2026-12-30` · **兴趣域**：`马来西亚本地动态` · **来源**：[[TrendRadar/日报/2026-12-30]]
+
+**一手已核实事实**
+- **槟州政府证实测试服务器遭入侵**：槟州资讯与通讯科技部门证实一台测试服务器遭外部攻击者入侵，州政府已切断涉事服务器访问、收紧管理员权限并强制全体用户重置密码，称核心业务运营系统未受波及。据安全情报追踪账号 VECERT Analyzer 披露，攻击者（`CHLORP`）声称获取了与槟州 `e2psm` 平台相关的 `100,013` 条 MyKad 身份证记录、47 名管理员及 2,861 名客户资料（含电邮、电话号码与 GPS 定位记录），并已泄露部分样本。
+- **马来西亚银行业联合澄清 DuitNow RM10,000 限额**：针对近期国家级网络安全威胁等级上升及部分银行数字服务临时维护引发的担忧，马来西亚银行公会（ABM）、马来西亚伊斯兰银行与金融机构公会（AIBIM）及发展金融机构公会（ADFIM）于 12 月 29 日发表联合声明，强调客户存款安全；目前对 DuitNow Transfer、DuitNow QR 及共享 ATM 网络（SAN）即时转账实施的临时 `RM10,000` 上限为**单笔限额**而非每日限额，用户可在银行每日限额内分笔转账，或使用 IBG / RENTAS 渠道。声明同时提醒，自 2026 年 7 月 1 日起全国逾 14,000 台银行自营共享 ATM 已永久免除 RM1 MEPS 跨行取款费，但便利店与油站常见的第三方白牌 ATM（如 Euronet、Safeguards、Reachful）仍收取 RM1 手续费。
+- **Tesla 预告 FSD (Supervised) V14 即将登陆大马**：Tesla Malaysia（与 Tesla Thailand 同步）于 12 月 30 日在 X 官方账号宣布 `FSD (Supervised) V14 coming soon in Malaysia`。该系统属 L2 级需全程人工监督的辅助驾驶，支持城市道路导航、路口与环岛通行、自动变道及红绿灯响应。大马自 2024 年首批交付的 Model Y 起均标配 HW4（AI4）硬件，可原生运行 V14；需注意 Tesla 已于 2026 年 6 月 30 日取消大马一次性买断 FSD 选项，后续将以订阅制提供。
+- **元旦即时生效民生节点**：马来西亚航空（Malaysia Airlines）将于 **2027 年 1 月 1 日**起正式禁止携带超过 `100Wh` 的移动电源登机；另外，2026 年度的 **SARA 援助金**有效期将于 **2026 年 12 月 31 日（明日）**截止，未用完余额将被政府收回。
+
+**核心拆解与趋势研判**
+- 无论是 Google 还是槟州政府，近期两起高关注度入侵均发生在“测试环境”，说明公共部门与企业对测试库脱敏、禁止在测试环境存放真实公民 PII（个人身份信息）的合规执行仍存在明显缺口。
+- 银行业在年末安全威胁升温背景下以“单笔 RM10,000 限额 + 保持每日总额度”换取反欺诈缓冲窗口，属于典型的风险与可用性折中方案。
+
+**与个人关注领域的实际关联**
+- 涉及大马日常金融转账、个人隐私防护、出行航空安检及民生补贴核销，均具备直接、即时的操作参考价值。
+
+**原文链接**：[Lowyat.NET 槟州数据外泄报道](https://www.lowyat.net/2026/412341/penang-government-confirms-data-breach/) ｜ [SoyaCincau 马来西亚银行业联合声明](https://soyacincau.com/2026/12/30/your-money-is-safe-despite-temporary-rm10000-duitnow-limit-say-malaysian-banks/) ｜ [Lowyat.NET Tesla FSD V14 预告](https://www.lowyat.net/2026/412371/tesla-tease-fsd-supervised-v14-malaysia/) ｜ [SoyaCincau 马航充电宝新规](https://soyacincau.com/2026/12/30/malaysia-airlines-power-bank-restriction-iata-2027/)
+
+---
