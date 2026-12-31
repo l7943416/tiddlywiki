@@ -1,0 +1,31 @@
+caption: Anthropic Claude Desktop 陷设备指纹与隐私双线争议：Umber Finch 拟议集体诉讼叠加 Sift Science 缓存取证
+created: 20261231133000000
+modified: 20261231133000000
+note-title: Anthropic Claude Desktop 陷设备指纹与隐私双线争议：Umber Finch 拟议集体诉讼叠加 Sift Science 缓存取证
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2026-12
+title: TrendRadar/深度议题/2026-12-31-01
+tr-char-count: 1670
+tr-daily-ref: TrendRadar/日报/2026-12-31
+tr-date: 2026-12-31
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2026-12
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2026-12-31 日报全文|TrendRadar/日报/2026-12-31]] · [[当日全平台热榜|TrendRadar/热榜/2026-12-31]]
+
+# Anthropic Claude Desktop 陷设备指纹与隐私双线争议：Umber Finch 拟议集体诉讼叠加 Sift Science 缓存取证
+
+- **归档日期**：`2026-12-31` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2026-12-31]]
+
+- **一手已核实事实**：
+  1. **拟议集体诉讼（Umber Finch）**：2026 年 12 月 30 日，两名美国付费用户通过 Hall Attorneys 与 Cutter Law 向美国加州北区联邦地区法院提起拟议集体诉讼（案号 `3:26-cv-17205`），指控 Anthropic 借 Claude Desktop 日常更新静默植入名为 `Umber Finch` 的设备检查模块，且未在更新日志说明、未提供退出开关。Anthropic 在官方说明中承认，该反欺诈测试运行于 12 月 15 日至 27 日，覆盖少于 10% 的 Free/Pro/Max/Ultra 个人桌面账户（Team、Enterprise、API 及终端版 Claude Code 不在范围内，但工作电脑登录个人账户仍可能被纳入），采集字段因设备而异，包括硬件序列号、设备识别码、安全芯片公钥（非私钥/密码）、CPU/内存规格、磁盘加密与防病毒状态以及是否使用 VPN/代理。Anthropic 称未读取聊天内容或本地文件，目前测试已关闭并将删除数据，同时承认相关代码权限超出测试所需范围。该案目前尚未获集体认证，法院亦未作责任认定。
+  2. **Sift Science 缓存取证**：同日登上 Hacker News 的 GitHub 公开证据库 `DavidBellamy/claude-sift-beacon-evidence` 展示了 macOS 版 Claude Desktop 本地 Chromium 缓存中的原始 HTTP 响应文件（含 `SHA256SUMS.txt` 与内嵌 `Sift Science, Inc.` DigiCert TLS 证书链）。文件显示 Anthropic 通过第一方 CNAME 伪装（`s-cdn.anthropic.com` → `b-0.hexagon-cdn.com`）加载第三方反欺诈脚本 `s.js`（内含 `fingerprintjs2`），其默认页面信标请求（`images/497750.gif`）在包含约 75 项设备指纹参数与账户 UUID 的同时，将**明文私密对话标题**（如个人健康咨询标题）一并发送至 Sift Science；信标中不含对话正文。
+- **影响及趋势研判**：
+  - **与个人技术栈关联（域 1：AI 工程与 Agent 工作台）**：桌面端 Electron/Chromium 封装型 AI 客户端兼具本地系统权限与 Web 埋点黑箱，在反滥用（打击批量注册/号商）与用户隐私边界之间存在结构性冲突。相比之下，终端 CLI（如 Claude Code、Codex CLI、OpenCode）与本地可控架构在可审计性上明显优于闭源桌面壳。
+  - **后续观察节点**：跟踪 `3:26-cv-17205` 集体认证进展、Anthropic 对 `s-cdn.anthropic.com` 对话标题脱敏与 CNAME 埋点的正式回应，以及 AI 桌面客户端是否逐步引入类似浏览器的可审计遥测开关。
+- **原始链接**：
+  - [MDROID：Claude被指暗中检查电脑、收集硬件资料！Anthropic遭用户提起拟议集体诉讼](https://mdroid.my/cn/2026/12/31/anthropic-claude-desktop-umber-finch-privacy-proposed-class-action/)
+  - [GitHub 一手取证库：DavidBellamy/claude-sift-beacon-evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence)
+  - [虎嗅网：Anthropic，在美遭付费用户起诉](https://www.huxiu.com/article/4918954.html?f=rss)

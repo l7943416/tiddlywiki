@@ -1,0 +1,208 @@
+caption: 2026-12-31 Antigravity 解读
+created: 20261231133000000
+modified: 20261231133000000
+note-title: 2026-12-31 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2026-12 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经
+title: TrendRadar/日报/2026-12-31
+tr-char-count: 18640
+tr-date: 2026-12-31
+tr-events-count: 5
+tr-highlights: Anthropic Claude Desktop 陷设备指纹与隐私双线争议：；大模型商业化与护城河收紧：Gemini Flash API 元旦翻倍涨价，S；美国芯片出口管制从行政令转向法定框架，东南亚 AI 数据中心承压重估 等 5 项
+tr-hotlist-count: 261
+tr-hotlist-ref: TrendRadar/热榜/2026-12-31
+tr-month: 2026-12
+tr-source: Antigravity 解读
+tr-urls-count: 66
+tr-word-k: 18.6 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-30）|TrendRadar/日报/2026-12-30]] · [[当日全平台热榜（261 条）|TrendRadar/热榜/2026-12-31]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[AI 工程与大模型]` [[Anthropic Claude Desktop 陷设备指纹与隐私双线争议：Umber Finch 拟议集体诉讼叠加 Sift Science 缓存取证|TrendRadar/深度议题/2026-12-31-01]]
+- `[AI 工程与大模型]` [[大模型商业化与护城河收紧：Gemini Flash API 元旦翻倍涨价，SpaceX 被曝蒸馏 Claude 引发“断供”风波|TrendRadar/深度议题/2026-12-31-02]]
+- `[芯片管制与宏观财经]` [[美国芯片出口管制从行政令转向法定框架，东南亚 AI 数据中心承压重估|TrendRadar/深度议题/2026-12-31-03]]
+- `[芯片管制与宏观财经]` [[美联储 12 月纪要强鹰叠加美国对精炼铜开征 15% 进口税，全球跨年资产剧烈重定价|TrendRadar/深度议题/2026-12-31-04]]
+- `[Linux 与开源系统]` [[开源底层双线演进：GNU 拟禁 LLM 生成代码合入官方包；Linux NVIDIA VA-API 实现无 CUDA 零拷贝解码|TrendRadar/深度议题/2026-12-31-05]]
+
+---
+# 2026-12-31 TrendRadar 每日热门话题与深度解读
+
+## 一、数据覆盖与抓取状态
+
+- **本地时间基准**：`2026-12-31T21:47:21+08:00`（`Asia/Kuala_Lumpur`）。
+- **批次入库核验**：本地 `trendradar.service` 于 `2026-12-31 21:46:56 +08` 触发补跑，并于 `21:50:44 +08` 正常退出（`status=0/SUCCESS`）。当日热榜数据库与 RSS 数据库均已完整落盘，共覆盖 41 个历史日期（`2026-11-11` 至 `2026-12-31`），无旧日期替代情况。
+- **多源命中统计**：
+  - **热榜平台（12/12 全部成功）**：共入库 **261 条**，包含 `toutiao`（30）、`baidu`（30）、`weibo`（30）、`douyin`（30）、`bilibili-hot-search`（30）、`tieba`（25）、`thepaper`（20）、`zhihu`（20）、`cls-hot`（13）、`ifeng`（12）、`github-trending-today`（11）、`wallstreetcn-hot`（10）。
+  - **GitHub 每日趋势**：实时榜单 `github-trending-today` 命中 **11 个**仓库，RSS 源 `github-trending-daily` 命中 **16 个**仓库，合并去重后共 **23 个**候选仓库；剔除纯提示词合集类低代码价值仓库后，保留高工程价值项目纳入第四节。
+  - **RSS 订阅源**：已配置 88 个订阅源，当日 `rss/2026-12-31.db` 实际入库 **81 个活跃源、1,816 条**记录（其余 7 个源当日无更新或抓取为空）。`get_rss_feeds_status` 因 MCP 短期缓存仍显示 `21:47:31` 抓取前快照，已通过 `list_available_dates`、`get_latest_rss` 与本地 SQLite 直接校验确认 2026-12-31 RSS 全量可用。
+- **降噪口径**：严格依据 `ai_interests.txt` 6 大兴趣域优先级排序，已剔除跨年晚会/明星八卦、台湾各地跨年烟火导览、电商手机促销软文及纯提示词合集类仓库。
+
+---
+
+## 二、重点事件深度解读
+
+### 1. Anthropic Claude Desktop 陷设备指纹与隐私双线争议：Umber Finch 拟议集体诉讼叠加 Sift Science 缓存取证
+
+- **一手已核实事实**：
+  1. **拟议集体诉讼（Umber Finch）**：2026 年 12 月 30 日，两名美国付费用户通过 Hall Attorneys 与 Cutter Law 向美国加州北区联邦地区法院提起拟议集体诉讼（案号 `3:26-cv-17205`），指控 Anthropic 借 Claude Desktop 日常更新静默植入名为 `Umber Finch` 的设备检查模块，且未在更新日志说明、未提供退出开关。Anthropic 在官方说明中承认，该反欺诈测试运行于 12 月 15 日至 27 日，覆盖少于 10% 的 Free/Pro/Max/Ultra 个人桌面账户（Team、Enterprise、API 及终端版 Claude Code 不在范围内，但工作电脑登录个人账户仍可能被纳入），采集字段因设备而异，包括硬件序列号、设备识别码、安全芯片公钥（非私钥/密码）、CPU/内存规格、磁盘加密与防病毒状态以及是否使用 VPN/代理。Anthropic 称未读取聊天内容或本地文件，目前测试已关闭并将删除数据，同时承认相关代码权限超出测试所需范围。该案目前尚未获集体认证，法院亦未作责任认定。
+  2. **Sift Science 缓存取证**：同日登上 Hacker News 的 GitHub 公开证据库 `DavidBellamy/claude-sift-beacon-evidence` 展示了 macOS 版 Claude Desktop 本地 Chromium 缓存中的原始 HTTP 响应文件（含 `SHA256SUMS.txt` 与内嵌 `Sift Science, Inc.` DigiCert TLS 证书链）。文件显示 Anthropic 通过第一方 CNAME 伪装（`s-cdn.anthropic.com` → `b-0.hexagon-cdn.com`）加载第三方反欺诈脚本 `s.js`（内含 `fingerprintjs2`），其默认页面信标请求（`images/497750.gif`）在包含约 75 项设备指纹参数与账户 UUID 的同时，将**明文私密对话标题**（如个人健康咨询标题）一并发送至 Sift Science；信标中不含对话正文。
+- **影响及趋势研判**：
+  - **与个人技术栈关联（域 1：AI 工程与 Agent 工作台）**：桌面端 Electron/Chromium 封装型 AI 客户端兼具本地系统权限与 Web 埋点黑箱，在反滥用（打击批量注册/号商）与用户隐私边界之间存在结构性冲突。相比之下，终端 CLI（如 Claude Code、Codex CLI、OpenCode）与本地可控架构在可审计性上明显优于闭源桌面壳。
+  - **后续观察节点**：跟踪 `3:26-cv-17205` 集体认证进展、Anthropic 对 `s-cdn.anthropic.com` 对话标题脱敏与 CNAME 埋点的正式回应，以及 AI 桌面客户端是否逐步引入类似浏览器的可审计遥测开关。
+- **原始链接**：
+  - [MDROID：Claude被指暗中检查电脑、收集硬件资料！Anthropic遭用户提起拟议集体诉讼](https://mdroid.my/cn/2026/12/31/anthropic-claude-desktop-umber-finch-privacy-proposed-class-action/)
+  - [GitHub 一手取证库：DavidBellamy/claude-sift-beacon-evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence)
+  - [虎嗅网：Anthropic，在美遭付费用户起诉](https://www.huxiu.com/article/4918954.html?f=rss)
+
+### 2. 大模型商业化与护城河收紧：Gemini Flash API 元旦翻倍涨价，SpaceX 被曝蒸馏 Claude 引发“断供”风波
+
+- **一手已核实事实**：
+  1. **Gemini API 阶梯式提价生效**：据 Hacker News 讨论帖及 Google AI 官方定价页（`ai.google.dev/gemini-api/docs/pricing`），2027 年 1 月 1 日起，Gemini 3.8 Flash 与 Gemini 3.6 Flash 付费 API 价格上调 100%：输入单价由 `$0.75` 涨至 `$1.50` / 百万 tokens，输出单价由 `$3.75` 涨至 `$7.50` / 百万 tokens；Caching、Batch、Priority 以及 Gemini 3.8 TTS 同步翻倍。此前 Gemini 4 Carbon 与 Argon 已于 2026 年 12 月 1 日完成同等幅度调价，目前仅 Flash-Lite 维持原价。
+  2. **SpaceX 蒸馏 Claude 争议**：据《纽约时报》与路透社 12 月 30 日报道及华尔街见闻跟进，SpaceX 工程师被指在过去一年多内违反服务条款，秘密利用 Anthropic Claude 的输出通过蒸馏方式训练 xAI 旗下 Grok 模型；Anthropic 发现后于上月切断了 SpaceX 与 Tesla 工程师的 Claude 访问权限。马斯克回应称系其因“污染数据（tainted data）”争议主动短暂切断 Anthropic 接入，并同时披露 Tesla 已于上周与 Anthropic 签署长期合作协议。
+- **影响及趋势研判**：
+  - **与个人技术栈关联（域 1：前沿模型配额策略与工程实证）**：两件事共同指向 2027 年大模型行业的两个硬约束——一是**低价促销期结束与强制迁移**，厂商通过旧代/过渡代模型涨价将流量推向新一代推理更高效的模型或倒逼用户接受高毛利定价，依赖单一云端闭源 API 的自动化 Agent 工作流面临直接账单倍增风险；二是**反蒸馏执法常态化**，头部实验室正将接口调用模式监控与企业级长约绑定，进一步收紧灰色 API 转发与模型套壳空间。
+  - **后续观察节点**：观察 2027 年 1 月 1 日后开发者向开源/高性价比替代模型（如 DeepSeek、Qwen 等）及本地量化推理的迁移规模，以及 Google、Anthropic 针对模型防蒸馏的技术水印与风控升级（同日凤凰网亦报道谷歌就模型被盗拉响最高警报）。
+- **原始链接**：
+  - [Hacker News：2027 inflation comes early: Gemini Flash API prices double Jan 1](https://news.ycombinator.com/item?id=51130664)
+  - [华尔街见闻：SpaceX被曝蒸馏Claude训练Grok、一度遭“断供”，马斯克反驳、自曝特斯拉上周与Anthropic签长约](https://wallstreetcn.com/articles/3789254)
+  - [Reuters：Musk says he cut off Anthropic at SpaceX, Tesla over 'tainted data'](https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/)
+
+### 3. 美国芯片出口管制从行政令转向法定框架，东南亚 AI 数据中心承压重估
+
+- **一手已核实事实**：
+  1. **《2026年出口管制现代化法案》进入法定生效窗口**：据《科创板日报》12 月 31 日深度报道，美国国会参议院一致同意、众议院以 331 票赞成 0 票反对通过《2026年出口管制现代化法案》，于 12 月 21 日送交白宫。美东时间 12 月 27 日，特朗普表态既不签署也不否决，按美国宪法第一条第七款程序，在国会未休会前提下预计于美东时间 2027 年 1 月 1 日自动成为法律。法案将前沿数据中心芯片、浸没式 DUV、先进封装设备、原厂维保及远程算力访问纳入法律框架，后续政府无法单凭行政令撤销。
+  2. **关键量化红线与审批机制**：法案沿用 BIS 年初门槛，规定面向受管制地区实体的数据中心芯片若总处理性能（TPP）达到 `21000` 或 DRAM 总带宽达到 `6500 GB/s`（涵盖 Nvidia B200 单芯片约 `8000 GB/s`、B300 及下一代 Rubin），商务部原则上应当拒绝许可，且最早须满 18 个月并提前 30 天与国会磋商方可调整参数；对于仍具获批空间的 H200 等产品，新增第 1758A 条要求商务部在批准前至少 15 天向国会提交许可申请副本。成熟制程与消费级产品仍保留通道。
+  3. **东南亚数据中心连锁反应**：结合 BIS 2026 年 11 月 16 日起对新加坡、马来西亚、泰国、印尼及巴西实施的高端 AI 芯片出口许可要求，以及华尔街见闻热榜报道，区域内部分原依赖跨境转租/中国客户算力需求的东南亚数据中心因融资冻结与合规受阻，正出现资产折价甚至“半价甩卖”现象。同日财联社亦指出，AI 算力链上游光模块现货出现急单涨价，幅度最高达 30%。
+- **影响及趋势研判**：
+  - **与个人技术栈及区位关联（域 5 芯片出口管制 + 域 6 马来西亚/东南亚区域科技）**：马来西亚（尤其柔佛与巴生谷）过去两年是东南亚 AI 数据中心资本开支核心承接地。美国将“芯片许可 + 远程算力访问”法定化后，大马本地数据中心将明显分化为“美系合规超大规模集群”与“受限灰色转租产能”两条路径，后者估值出清速度加快；同时中国国产算力与 Chiplet 先进封装（含同日知乎热议的华为六重图案化 DUV 专利）被迫从“等政策松绑”彻底转向系统级替代。
+  - **后续观察节点**：确认美东时间 2027 年 1 月 1 日白宫及国会官方成法公告、BIS 配套实施细则落地时间，以及马来西亚投资、贸易及工业部（MITI）对本地数据中心合规标准的后续表态。
+- **原始链接**：
+  - [财联社 / 科创板日报：美国芯片新规将至，国产半导体压力与突围](https://www.cls.cn/detail/2578459)
+  - [华尔街见闻：美国收紧AI算力出口，东南亚数据中心半价甩卖](https://wallstreetcn.com/articles/3789208)
+  - [财联社：光模块现货“急单涨价” 幅度最高30% 这四种物料短缺成推手](https://www.cls.cn/detail/2578487)
+
+### 4. 美联储 12 月纪要强鹰叠加美国对精炼铜开征 15% 进口税，全球跨年资产剧烈重定价
+
+- **一手已核实事实**：
+  1. **美联储 12 月 FOMC 纪要偏鹰**：华尔街见闻热榜及英文财经报道交叉核验显示，美联储 12 月会议纪要表明，几乎全体与会官员认为在基准展望下仍需进一步加息，多数官员指出通胀回落陷入停滞（核心 CPI 连续三个月环比 0.3%），且有两名官员曾在 12 月会议上考虑加息 50 个基点。纪要叠加 AI 资本开支交易担忧，引发美股三连跌、美光（Micron）八连跌、美元指数涨破 107。
+  2. **美国依据 232 条款对精炼铜加税**：12 月 30 日，美国总统特朗普签署 232 条款公告，宣布自 **2027 年 1 月 1 日**起对进口精炼铜（含铜合金）征收 **15%** 关税，并计划于 **2028 年 1 月 1 日**起上调至 **30%**，商务部还将在未来数周提议将更多铜衍生品纳入征税范围。消息引爆金属市场，COMEX 纽铜一度飙升约 18%，LME 伦铜大涨 5% 以上，A 股 2026 年收官日铜矿股同步爆发。
+- **影响及趋势研判**：
+  - **与个人关注领域关联（域 5：宏观财经与科技产业链成本）**：精炼铜是数据中心配电母线、散热器、高速铜缆与新能源车线束的关键基础材料；15%→30% 的阶梯关税不仅直接推高美国本土算力基建与电网改造成本，也通过大宗商品再通胀通道进一步束缚美联储 2027 年降息空间，使高估值 AI 硬件与存储板块在 2027 年初面临“高利率 + 原材料通胀”双重挤压。
+  - **后续观察节点**：2027 年 1 月初美国商务部铜衍生品加税清单、1 月份美国非农与 CPI 数据对美联储 1 月议息会议（高盛预判可能完成本轮最后一次加息）的定价扰动。
+- **原始链接**：
+  - [华尔街见闻：美联储纪要再度鹰歌嘹亮：几乎全体认为仍需加息，多数指出通胀回落停滞，两人曾考虑12月加息50基点](https://wallstreetcn.com/articles/3789260)
+  - [华尔街见闻：LME铜价大涨5%，COMEX铜价飙升18%！美国对精炼铜开征15%进口税](https://wallstreetcn.com/articles/3789292)
+  - [华尔街见闻：AI交易担忧叠加美联储鹰派信号，美股三连跌，美光八连跌，美元涨破107，美油五连跌](https://wallstreetcn.com/articles/3789207)
+
+### 5. 开源底层双线演进：GNU 拟禁 LLM 生成代码合入官方包；Linux NVIDIA VA-API 实现无 CUDA 零拷贝解码
+
+- **一手已核实事实**：
+  1. **GNU/FSF 暂禁 LLM 代码合入**：自由软件基金会（FSF）在 `gnu.org` 发布的官方立场文件（初发于 2026 年 5 月 21 日，12 月 28 日更新，12 月 31 日登上 Hacker News 首页）明确要求：在 FSF 完成法律评估并给出结论前，各 GNU 软件包维护者**不得合入或接受任何 LLM 生成的代码**。FSF 指出，LLM 输出可能无法获得著作权保护，进而导致整个软件包的版权登记复杂化或版权失效；对于已合入的代码，FSF 要求保留完整生成记录与提示词（prompts）且避免产生难以剥离的深层依赖。FSF 同时驳斥“用 LLM 改写 Copyleft 代码可洗白版权”的说法，认为输出结果大概率仍受输入代码版权约束。
+  2. **NVIDIA VA-API Driver "Ultra Direct Edition" 发布**：据 Phoronix 12 月 31 日报道，第三方开源项目 `nvidia-vaapi-driver` 开发者 `elFarto` 发布了 `UD-v0.0.1.alpha`（"Ultra Direct Edition"）。该版本彻底抛弃 NVIDIA 专有 NVDEC/CUDA 用户态库，改为**直接对接 NVIDIA Linux 内核模块**，实现了真正的 DMA-BUF 零拷贝视频硬件解码、Optimus 与多 GPU 支持、Firefox 沙盒兼容且**零 CUDA 依赖**。耐人寻味的是，开发者明确披露该实现系借助 AI 辅助逆向 VDPAU 与 NVDEC 库后从零重写而成。
+- **影响及趋势研判**：
+  - **与个人技术栈关联（域 1 AI 工程合规 + 域 2 Linux 图形生态）**：这两则同日登上极客社区头条的新闻构成了鲜明张力——一方面，AI 辅助逆向正在大幅降低 Linux 底层硬件驱动（包括同日 GitHub 趋势榜上的 Rust UEFI NVIDIA GPU 解锁器 `nv-uefi-unlocker`）的开发门槛；另一方面，以 FSF/GNU 为代表的核心自由软件上游正在筑起严格的版权防火墙。对于个人开发与向上游提 PR，必须明确区分“允许 AI 辅助的 MIT/Apache 社区项目”与“要求版权转让/禁 LLM 代码的 GNU/Copyleft 核心仓库”。
+  - **后续观察节点**：FSF 2027 年正式 LLM 版权指南是否会细化“AI 辅助重构 vs 全自动生成”的边界，以及 `nvidia-vaapi-driver` Ultra Direct 分支在 Wayland/Firefox 下的稳定性实测。
+- **原始链接**：
+  - [GNU Project：Please Do Not Install Code Generated By LLMs Into GNU Packages](https://www.gnu.org/philosophy/tentative-no-llm-code.html)
+  - [Phoronix：NVIDIA VA-API Driver "Ultra Direct Edition" Brings Zero-Copy Decoding, No CUDA](https://www.phoronix.com/news/NVIDIA-VA-API-Ultra-Direct)
+
+---
+
+## 三、按 6 大兴趣域分类的当日热点精选清单
+
+### 1. AI 工程、智能体生态与大语言模型
+
+- **[虎嗅网]** [MAGI-2 开放 965 GB 权重，营利公司拷进内网就算商用](https://www.huxiu.com/article/4918951.html?f=rss) — 超大参数开放权重模型的商业授权边界进一步收紧，内网部署即触发商用条款。
+- **[Hacker News]** [Performance Prompts（Brendan Gregg）](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) — Linux 性能工程权威 Brendan Gregg 撰文探讨系统性能分析场景下的提示词工程方法论。
+- **[开源中国]** [AI 为什么会编造不存在的 Python 接口？悉尼大学等实测 8 款模型](https://www.oschina.net/doc/888) — 针对编程模型 API 幻觉（Slopsquatting 风险来源）的实证评测。
+- **[凤凰网 #8 / 贴吧 #9]** [模型被盗引发焦虑，谷歌拉响最高警报](https://news.ifeng.com/c/8zHgOFONKrf) — 前沿闭源模型对抗蒸馏与权重窃取升级至最高安全级别。
+- **[虎嗅网 / 百度 #29]** [腾讯“陆军”向“海军”开炮？已有混元团队顶会论文出问题撤稿](https://www.huxiu.com/article/4918893.html?f=rss) — 腾讯内部大模型研发团队学术合规与内部摩擦引发关注。
+- **[Hacker News]** [California outlaws free AI tools that won't tag your pictures](https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging) — 加州新法强制要求免费 AI 图像工具植入元数据/水印标记，影响开源本地部署工具合规边界。
+- **[爱范儿]** [实测 Codex 应用预览：不用 Mac，我在 iPhone Duo 上复刻了 iPod](https://www.ifanr.com/1705974?utm_source=rss&utm_medium=rss&utm_campaign) — Codex 移动端/跨端应用预览能力实测。
+- **[小众软件]** [Strata 0.2.47 发布，8GB 显卡也能用 GPU 读图了](https://www.appinn.com/strata-0-2-47/) — 本地多模态工具进一步下探至 8GB 显存消费级 GPU。
+
+### 2. Linux 系统工程、发行版与桌面/图形生态
+
+- **[Phoronix]** [Linux 7.5 Introduces New Driver For RGB LEDs ON ASUS NVMe Enclosures](https://www.phoronix.com/news/ASUS-Aura-RGB-LED-Linux-7.5) — Linux 7.5 内核合并窗口新增华硕 NVMe 硬盘盒 Aura RGB LED 驱动支持。
+- **[Phoronix]** [Claude AI Brought Linux On Late 1980s Sun Microsystems Workstations Back To Life](https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection) — 开发者借助 Claude 辅助修复老旧架构代码，成功在 1980 年代末期 Sun-3 工作站上复活现代 Linux 启动。
+- **[9to5Linux]** [Enlightenment 0.28.1 Released with Networking, Audio, and Bluetooth Fixes](https://9to5linux.com/enlightenment-0-28-1-released-with-networking-audio-and-bluetooth-fixes) — 轻量级桌面环境 Enlightenment 发布 0.28.1 维护版，重点修复网络、音频与蓝牙模块。
+- **[The Register]** [Ruby 4.1.0 addresses the RAMpocalypse](https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658) — Ruby 4.1.0 重点优化内存占用，应对高并发服务端内存压力。
+- **[小众软件]** [紧急更新：网络硬件厂商 Ubiquiti 修复 10 个 UniFi OS 安全漏洞](https://www.appinn.com/unifi-os-security-update-10-vulnerabilities/) — 家庭实验室与企业网络设备需及时升级 UniFi OS 固件。
+
+### 3. GitHub 每日趋势与高价值开源项目（非榜单补充）
+
+- **[开源中国 / 小众软件]** [独立开源浏览器 Ladybird 发布 Windows Alpha 版本](https://www.oschina.net/news/504694/ladybird-windows-alpha) — 非 Chromium、独立内核的开源浏览器 Ladybird 迈出跨平台关键一步（详见 [小众软件介绍](https://www.appinn.com/ladybird-browser/)）。
+- **[Hacker News]** [Chromium 正式上架 F-Droid 开源应用商店](https://f-droid.org/packages/org.chromium.chrome.fdroid/) — Android 开源生态可直接通过 F-Droid 获取纯开源构建版 Chromium。
+- **[Hacker News]** [Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP](https://github.com/sunmodza/picgrep) — 面向本地图片目录的 CLI 语义+OCR 检索工具，贴合终端与本地知识库工作流。
+- **[异次元软件世界]** [启动仅 0.12 秒的跨平台开源看图工具 ViewRS（Win/Mac/Linux）](https://www.iplaysoft.com/viewrs.html) — Rust 编写的轻量级跨平台看图软件。
+- **[开源中国]** [qData 数据中台开源版 v2.0.2 发布](https://www.oschina.net/news/504690) — 增强 SQL 解析能力并优化元数据采集。
+
+### 4. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+
+- **[GamingOnLinux]** [Check out the most played Steam Machine games of 2026](https://www.gamingonlinux.com/2026/12/check-out-the-most-played-steam-machine-games-of-2026/) — 盘点 2026 年 SteamOS / Steam Machine 平台年度最高游玩时长游戏，反映 Linux/Proton 游戏生态最新主力阵容。
+- **[GamingOnLinux]** [2012 Flash 经典生存策略游戏《The Last Stand: The Dead Zone》以 Dead Zone Revive 回归 Steam](https://www.gamingonlinux.com/2026/12/2012-flash-game-the-last-stand-the-dead-zone-returns-on-steam-as-dead-zone-revive/) — 经典末日基地建设/策略作品面向现代 Steam 平台复活。
+- **[GamingOnLinux / GG.deals]** [Humble Kalypso Tycoons 策略模拟慈善包上线（含《海岛大亨 6》《铁路帝国》等）](https://www.gamingonlinux.com/2026/12/get-plenty-of-sims-in-the-kalypso-tycoons-tropico-6-complete-friends-bundle/) — 15 美元档打包多款重度经营模拟游戏，适合策略/模拟玩家补票。
+- **[GG.deals]** [Steam 冬促：《Mewgenics》与世代生活模拟 RPG《Kynseed》均触及史低价](https://gg.deals/deal/steam-winter-sale-steals-grab-mewgenics-at-a-record-low-price/) — 高口碑独立策略/模拟游戏冬促史低提醒。
+- **[超能网]** [《CarX Rally》明年 2 月 15 日开启抢先体验：物理引擎驱动的拉力赛模拟](https://www.expreview.com/121062.html) — 硬核物理拟真赛车新作定档 2027 年 2 月。
+
+### 5. 芯片出口管制、算力基建与宏观财经
+
+- **[知乎 #14]** [华为公开六重图案化 DUV 光刻专利，挑战 1.4nm 级芯片密度可行性讨论](https://www.zhihu.com/question/2121200347935004557) — 在先进 EUV 受限背景下，多重曝光 DUV 工艺路径的良率与成本博弈再成焦点。
+- **[超能网]** [三星拟 2027 年验证 High-NA EUV，剑指 2028 年用于 DRAM 量产](https://www.expreview.com/121044.html) — 高数值孔径光刻机向存储芯片产线渗透的时间表明确。
+- **[超能网]** [CES 2027 前瞻：AI PC 与人形机器人两大主线，Intel 与 AMD 迎接 CPU 新品](https://www.expreview.com/119888.html) — 下周 CES 2027 消费级与桌面/移动处理器新品前瞻。
+- **[澎湃新闻 #7 / 贴吧 #5 / 微博 #18 / RFI]** [特朗普签署法案禁止中国产汽车进入美国市场，中方表达强烈不满](https://www.thepaper.cn/newsDetail_forward_34823734) — 中美汽车与智能网联供应链脱钩进一步法律化。
+- **[澎湃新闻 #2 / 财联社 #6]** [A 股 2026 年收官：沪指涨 0.76% 重返 3600 点，全市场超 4700 股飘红，网络安全与铜矿板块领涨](https://www.cls.cn/detail/2578597) — 2026 年度最后一个交易日 A 股全线收红。
+- **[36氪]** [CoreWeave 信贷利差从逾 1200 基点回落至 928 基点，AI 云算力融资压力有所缓解](https://36kr.com/newsflashes/4136086714115843?f=rss) — 头部独立 GPU 云厂商信用风险定价边际缓和。
+- **[头条 #28]** [长存控股 IPO 中止审核](https://www.toutiao.com/trending/7725407753308684809/) — 国产存储大厂资本市场进程出现阶段性停顿。
+
+### 6. 马来西亚本地科技、新能源与生活政策动态
+
+- **[SoyaCincau / 圓夢地帶]** [2027 年 SARA 慈悯基本援助金 1 月 8 日起经 MyKad 发放，近 800 万大马人每月可获 RM50–RM250](https://soyacincau.com/2026/12/31/str-sara-2027-8-mil-malaysians-rm250-monthly-from-8-january/) — 财政部公布 2027 年 STR+SARA 总拨款升至 RM160 亿：1 月 8 日发放予 355 万户家庭，1 月 12 日发放予 140 万无配偶乐龄人士与 290 万单身者；非 STR 成年公民的两笔 RM100 SARA MADANI 将分别于 2027 年 3 月开斋节前及 8 月国庆期间发放。另据[圓夢地帶提醒](https://www.winrayland.com/2026/12/Fasa2STR.html)，第二阶段 STR 申请截止日期为 **2027 年 1 月 15 日**。
+- **[SoyaCincau 中文版]** [调查揭双重验证遭攻破，马来亚银行新加坡（Maybank Singapore）已全额赔偿客户损失](https://cn.soyacincau.com/2026/12/31/mas-and-csa-trace-sgd-227000-maybank-singapore-breach-to-two-flaws-customers-reimbursed-skg/) — 新加坡金管局（MAS）与网安局（CSA）12 月 30 日联合通报，12 月 24 日事件波及约 1,160 名客户，其中 138 人合计被盗转 22.7 万新元（约 RM72.5 万），系个人网银 App 两处认证漏洞被串联绕过 2FA 所致；新加坡其他主要银行排查未发现同类漏洞。大马用户使用 Maybank2u / MAE 时亦应关注官方凭证安全公告并备妥备用支付渠道。
+- **[SoyaCincau]** [亚航（AirAsia）锁定 2027 年佳节往返沙巴、砂拉越与纳闽基础票价上限为 RM499](https://soyacincau.com/2026/12/31/airasia-caps-2027-festive-base-fares-to-sabah-sarawak-and-labuan-at-rm499/) — 涵盖农历新年与开斋节等主要节庆返乡航线。
+- **[Lowyat.NET]** [Elimkeys Elytra 分体人体工学键盘实测](https://www.lowyat.net/2026/412401/elimkeys-elytra-split-keyboard-review/) — 本地外设评测，关注低学习曲线分体键盘体验。
+
+---
+
+## 四、每日 GitHub 趋势精选
+
+以下已合并去重当日 `github-trending-today`（实时榜单 11 项）与 `github-trending-daily`（RSS 16 项），并剔除纯提示词集合仓库（`togg53192-cmd/jailbreaks`）：
+
+| 排名 / 来源 | 仓库 | 核心定位 | 技术栈关联 |
+| --- | --- | --- | --- |
+| 实时 #1 + RSS | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | 面向 Claude Code/Codex/Antigravity 的 2D 游戏美术与整游生成 Agent Skills | AI Agent Skills + 独立游戏原型 |
+| 实时 #2 + RSS | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock 开源的轻量可组合真实工程 `.agents` 技能集 | 直接兼容 Antigravity/Codex SKILL.md |
+| 实时 #3 | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) | 自动化安全测试与渗透评估 Agent 工具 | 安全工程 / Agent 自动化 |
+| 实时 #4 + RSS | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | 复杂 PDF/Office/OFD/LaTeX 转 LLM-ready Markdown/JSON 解析引擎 | 本地 RAG / Obsidian 知识库入库核心 |
+| 实时 #6 + RSS | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | Agent 网页抓取与结构化知识基础设施（含 Alexandria 数据源） | 网页提取与研究管线对比参考 |
+| 实时 #8 | [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet) | 高可靠分布式后台任务队列与工作流编排引擎（Go/TS/Python） | 自托管工作流与长任务调度 |
+| 实时 #9 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 字节跳动开源的多智能体深度研究（Deep Research）工作流框架 | 深度研究多 Agent 编排参考 |
+| 实时 #10 + RSS | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | Rust 编写的 UEFI 驱动前 NVIDIA GPU 解锁器（支持 Linux/Win） | Linux 底层硬件/UEFI + Rust 系统工具 |
+| 实时 #11 | [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o) | 端侧全模态大模型（视觉/语音/文本本地推理） | 本地量化推理与端侧多模态 |
+| RSS 趋势 | [obra/superpowers](https://github.com/obra/superpowers) | 跨多工作台（明确列出 Antigravity/Claude Code/Codex/OpenCode）的 Agent 研发方法论技能框架 | 个人多 Harness 技能体系直接参考 |
+| RSS 趋势 | [cursor/plugins](https://github.com/cursor/plugins) | Cursor 官方插件规范（`.cursor-plugin/plugin.json`）与首批官方插件库 | 多 Agent 插件生态规范对比 |
+| RSS 趋势 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | 面向 Agent 的上下文基础设施与开源 RAG 引擎 | 本地知识库检索架构 |
+| RSS 趋势 | [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) | VoxCPM2 无分词器端到端多语种 TTS 与声音克隆模型 | 本地语音合成与开源模型 |
+| RSS 趋势 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | 基于 Chromium 159 的本地开源防指纹浏览器（支持 MCP 与多 Agent） | Agent 浏览器自动化与隔离环境 |
+| RSS 趋势 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | Nous Research 开源自进化多模型 Agent（支持技能沉淀与跨端续接） | 本地已接触的多 Harness 生态直接相关 |
+| RSS 趋势 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 通过 `npx impeccable install` 注入的编程 Agent 前端设计审计与去“AI 味”技能集 | 前端 UI/UX 质量审查技能参考 |
+
+- **高价值工程亮点补充**：
+  - **`physicsdolphin/nv-uefi-unlocker`**（实时 #10）：12 月 31 日最新更新实证将 GTX 1650（TU106 核心 `1f0a`）在 UEFI 阶段解锁为满血 TU106（SM 从 14 升至 36、CUDA 核心增幅 +157%、3/3 GPC 启用），采用 Rust 实现 SEC2 scrubber → FWSEC/WPR2 → signed Booter 链路，跨 Windows 与 Linux 通用，是当日最具底层系统硬核价值的仓库。
+  - **`mattpocock/skills` 与 `obra/superpowers`**：二者均已直接面向 `.agents` / `SKILL.md` 跨平台规范演进（明确适配 Antigravity、Codex、Claude Code、OpenCode），反映开源社区正从“重型黑箱 Agent 框架”转向“轻量、可组合、可审计的技能文件”。
+  - **风险提示（`thisnick/agent-wechat`）**：当日仍在 RSS 趋势榜的微信 Agent 自动化项目已宣布暂停开发并撤下安装包，作者明确警示 12 月 27 日起已有用户遭遇微信账号限制，切勿在主力账号上运行非官方自动化客户端。
+
+---
+
+## 五、跨日趋势信号与明日关注点
+
+1. **AI 工作台“隐私审计 + 定价重置 + 版权划线”三重拐点同步到来**：
+   - 今日同时出现 Anthropic Claude Desktop 隐私诉讼/Sift 信标取证、Gemini Flash API 元旦翻倍涨价、GNU 暂禁 LLM 代码合入三件标志性事件，说明 2027 年 AI 工程的竞争重心正从“单纯追新模型能力”转向**可审计本地运行时、多模型成本路由与开源合规治理**。
+   - **明日关注点**：1 月 1 日 Gemini API 新价表生效后的社区实测与替代路由反馈；Anthropic 是否发布针对 `s-cdn.anthropic.com` 对话标题上报问题的官方技术修复说明。
+2. **2027 年 1 月 1 日美东政策大闸门集中生效**：
+   - 美国《2026年出口管制现代化法案》（芯片与远程算力法定化）与 15% 精炼铜 232 关税均指向美东时间 2027 年 1 月 1 日生效窗口，同时叠加工业金属再通胀与美联储鹰派纪要压力。
+   - **明日关注点**：确认法案正式成法公告与 BIS 细则动向；观察 2027 年首个交易日 COMEX/LME 铜价价差、美股半导体板块（尤其存储与算力链）开盘承压情况。
+3. **东南亚算力与本地金融安全双线承压**：
+   - 马来西亚既处在美系芯片出口合规审查前沿（影响柔佛/巴生谷数据中心融资节奏），邻国新加坡又刚发生 Maybank Singapore 2FA 串联绕过事件；民生侧 2027 年 SARA 援助金将于 1 月 8 日正式启动发放。
+   - **明日关注点**：下周 CES 2027（Intel/AMD 新一代 CPU 与 AI PC 路线图）预热进展，以及马来西亚本地银行是否跟进发布网银 2FA 安全加固提示。
