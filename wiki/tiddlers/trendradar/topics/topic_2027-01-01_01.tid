@@ -1,0 +1,31 @@
+caption: SpaceXSI 发布 Grok 5（Beta）：C++ 重写 22 万卡训练栈，工程基准领跑但综合指数仍居第三
+created: 20270101133000000
+modified: 20270101133000000
+note-title: SpaceXSI 发布 Grok 5（Beta）：C++ 重写 22 万卡训练栈，工程基准领跑但综合指数仍居第三
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic 芯片管制与宏观财经 2027-01
+title: TrendRadar/深度议题/2027-01-01-01
+tr-char-count: 1765
+tr-daily-ref: TrendRadar/日报/2027-01-01
+tr-date: 2027-01-01
+tr-domain: 芯片管制与宏观财经
+tr-index: 01
+tr-month: 2027-01
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2027-01-01 日报全文|TrendRadar/日报/2027-01-01]] · [[当日全平台热榜|TrendRadar/热榜/2027-01-01]]
+
+# SpaceXSI 发布 Grok 5（Beta）：C++ 重写 22 万卡训练栈，工程基准领跑但综合指数仍居第三
+
+- **归档日期**：`2027-01-01` · **兴趣域**：`芯片管制与宏观财经` · **来源**：[[TrendRadar/日报/2027-01-01]]
+
+- **一手已核实事实**：
+  - 美国时间 2026 年 12 月 31 日，SpaceX 旗下超级智能部门 SpaceXSI 正式发布新一代模型 **Grok 5（Beta）**（原内部代号 Grok 4.8），并开放受邀测试申请。
+  - **架构与算力工程**：Grok 5 采用 **1.8 万亿参数循环 Transformer（Looped Transformer）架构**，基于 100 万亿 token、在 **22 万颗 NVIDIA GPU** 集群上耗时 **11 天**完成训练；它是首个运行在 SpaceXSI 全新 **C++ 训练框架**上的模型，推理端替换自研引擎后单卡吞吐量较 Grok 4.7 提升至 **5 倍**。
+  - **基准测试与成本**：在 Artificial Analysis Intelligence Index v5.1.1 上，Grok 5 得分为 **60 分**（较 Grok 4.7 的 34 分大幅跃升，高于 Gemini 4 Neon 的 59 分，但低于 Claude Opus 5.6 的 65 分与 GPT-6.3 Astra 的 61 分）；在垂直工程测试中表现突出——TeslaBench 达 **85.3%**（领先 Opus 5.6 的 82.7% 与 GPT-6.3 Astra 的 82.0%）、SpaceX 火箭制导与控制（GNC）测试达 **94.8%**（前代仅 33.1%）、CodeBench 4.1 达 **67.5%**（接近 GPT-6.3 Astra 的 67.7%，高于 Opus 5.6 的 63.9%）、AA-Briefcase v1.1 Elo 达 **1822** 位列第一；但在 Terminal-Bench 4.1（67.7% vs Opus 5.6 的 73.7%）与 DeepFinance（63.1% vs Opus 5.6 的 77.6%）上仍落后。
+  - **API 定价与多智能体演示**：标准 API 定价为输入 **$2/百万 token**、输出 **$6/百万 token**、缓存 **$0.2/百万 token**（Beta 期半价；100 万上下文窗口将在测试期后开放，定价为标准价 3 倍）。官方测算 CodeBench 4.1 单任务平均花费 $4.27（对比 Opus 5.6 的 $15.62），Grok Bot 首字响应提速约 60%。官方同步展示了单会话调度 29,000 个智能体、产出 450 万行代码重建可交互曼哈顿（超 45,000 栋建筑）的案例。
+  - **安全评估**：BioSecBench 拒答率由 79.7% 升至 90.6%，长程越狱配合率由 0.65% 降至 0%，CathedralBench 困难题组正确率由 29.0% 升至 54.2%。
+- **影响及趋势研判**：
+  - Grok 5 的核心工程信号并非单纯参数堆叠，而是 **C++ 底层重写带来的训练与推理单位成本下探**，以及在长程代码/硬件固件工程场景中以约 1/3 成本逼近甚至局部反超旗舰竞品的性价比策略。
+  - 对于 AI Agent 多模型路由工作台（如 Antigravity、OpenCode、Codex），Grok 5 提供了高并发、低单价的工程执行选项；但其 Terminal-Bench 表现与综合推理指数仍落后于 Claude Opus 5.6，且官方“2.9 万智能体”演示偏向极限吞吐展示，实际生产稳定性仍需等待模型卡公开与第三方实测验证。
+- **原文链接**：[硬是要學 - Grok 5 測試版公開價格與跑分](https://www.soft4fun.net/tech/news/grok-5-beta-pricing-benchmarks.htm) | [UNWIRE.HK - Grok 5 beta 開放申請](https://unwire.hk/2027/01/01/grok-5-beta-ultra-price/ai/) | [华尔街见闻](https://wallstreetcn.com/articles/3789368)

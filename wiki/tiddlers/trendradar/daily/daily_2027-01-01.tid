@@ -1,0 +1,188 @@
+caption: 2027-01-01 Antigravity 解读
+created: 20270101133000000
+modified: 20270101133000000
+note-title: 2027-01-01 热门话题日报
+tags: TrendRadar TrendRadar日报 db-trendradar-daily Antigravity解读 2027-01 [[AI 工程与大模型]] [[Linux 与开源系统]] 芯片管制与宏观财经 马来西亚本地动态
+title: TrendRadar/日报/2027-01-01
+tr-char-count: 20003
+tr-date: 2027-01-01
+tr-events-count: 5
+tr-highlights: SpaceXSI 发布 Grok 5（Beta）：C++ 重写 22 万卡训；AI 编程与对话客户端隐私防线集中失守：Codex Desktop 禁用分析；宏观利率与算力硬件双线承压：美债 10 年期收益率破 5.2% 与“年中加息 等 5 项
+tr-hotlist-count: 269
+tr-hotlist-ref: TrendRadar/热榜/2027-01-01
+tr-month: 2027-01
+tr-source: Antigravity 解读
+tr-urls-count: 69
+tr-word-k: 20.0 千字
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[上一期（2026-12-31）|TrendRadar/日报/2026-12-31]] · [[当日全平台热榜（269 条）|TrendRadar/热榜/2027-01-01]]
+
+**本篇已拆解为原子深度议题卡片**：
+- `[芯片管制与宏观财经]` [[SpaceXSI 发布 Grok 5（Beta）：C++ 重写 22 万卡训练栈，工程基准领跑但综合指数仍居第三|TrendRadar/深度议题/2027-01-01-01]]
+- `[AI 工程与大模型]` [[AI 编程与对话客户端隐私防线集中失守：Codex Desktop 禁用分析仍回传原始 Git Diff，Anthropic 就两宗隐私事件致歉|TrendRadar/深度议题/2027-01-01-02]]
+- `[芯片管制与宏观财经]` [[宏观利率与算力硬件双线承压：美债 10 年期收益率破 5.2% 与“年中加息三次”押注升温，非 NVIDIA 替代加速器进入分化窗口|TrendRadar/深度议题/2027-01-01-03]]
+- `[Linux 与开源系统]` [[Linux 与底层硬件生态突破：Rust 编写的 nv-uefi-unlocker 登顶 GitHub，systemd 明确安全边界，Felix86 RISC-V 模拟达原生 83% 性能|TrendRadar/深度议题/2027-01-01-04]]
+- `[马来西亚本地动态]` [[马来西亚 2027 元旦民生与能源新政落地：TNB 新四级 AFA 家庭电费附加费降至 3.24 仙/kWh，SARA 2027 于 1 月 8 日启动发放|TrendRadar/深度议题/2027-01-01-05]]
+
+---
+# TrendRadar 每日热门话题深度解读（2027-01-01）
+
+## 一、数据覆盖与抓取状态
+
+- **时间基准**：本机时间对齐 `2027-01-01T22:03:04+08:00`（Asia/Kuala_Lumpur），当日日期 `2027-01-01`。
+- **抓取与落盘状态**：本机 `trendradar.timer`（设定 `20:30`）于 `2027-01-01 22:02:38 +08:00` 触发 `trendradar.service` 执行当日批次抓取，并于 `22:06` 完成全部落盘；`get_system_status` 与 `list_available_dates` 确认 `latest_record = 2027-01-01`，本地存储总计 `201.38 MB`（共 42 天记录，区间 `2026-11-11` 至 `2027-01-01`），服务状态 `healthy`。
+- **数据采集覆盖**：
+  - **全网热榜（`news/2027-01-01.db`）**：12 个平台共计入库 269 条（百度热搜 30、bilibili 热搜 30、财联社热门 13、抖音 30、GitHub 每日趋势 15、凤凰网 12、澎湃新闻 20、贴吧 29、今日头条 30、华尔街见闻 10、微博 30、知乎 20）。自动提取高频词共 526 个，首位为 `AI`（频次 19、命中 16 条）。
+  - **GitHub 每日趋势合并**：`github-trending-today`（15 条）与 `github-trending-daily` RSS（11 条）合并去重后共 19 个活跃仓库（其中 6 个同时出现在双通道）。
+  - **RSS 订阅（`rss/2027-01-01.db`）**：当日共抓取落盘 81 个订阅源、累计 1,804 条记录；`get_latest_rss(days=1, limit=250)` 覆盖 `2026-12-31T21:25` 至 `2027-01-01T17:00` 的全部最新条目。
+- **已知缺口说明**：部分外部站点（如 `wallstreetcn.com` 部分文章、`inside.com.tw`）对自动化读取存在反爬或 Cloudflare 拦截，已通过 RSS 摘要与同类一手源交叉核验；`get_rss_feeds_status` MCP 缓存仍停留在 `22:03:14`，实际 RSS 入库状态以 `rss/2027-01-01.db` 实时查询为准。
+
+---
+
+## 二、重点事件深度解读
+
+### 1. SpaceXSI 发布 Grok 5（Beta）：C++ 重写 22 万卡训练栈，工程基准领跑但综合指数仍居第三
+
+- **一手已核实事实**：
+  - 美国时间 2026 年 12 月 31 日，SpaceX 旗下超级智能部门 SpaceXSI 正式发布新一代模型 **Grok 5（Beta）**（原内部代号 Grok 4.8），并开放受邀测试申请。
+  - **架构与算力工程**：Grok 5 采用 **1.8 万亿参数循环 Transformer（Looped Transformer）架构**，基于 100 万亿 token、在 **22 万颗 NVIDIA GPU** 集群上耗时 **11 天**完成训练；它是首个运行在 SpaceXSI 全新 **C++ 训练框架**上的模型，推理端替换自研引擎后单卡吞吐量较 Grok 4.7 提升至 **5 倍**。
+  - **基准测试与成本**：在 Artificial Analysis Intelligence Index v5.1.1 上，Grok 5 得分为 **60 分**（较 Grok 4.7 的 34 分大幅跃升，高于 Gemini 4 Neon 的 59 分，但低于 Claude Opus 5.6 的 65 分与 GPT-6.3 Astra 的 61 分）；在垂直工程测试中表现突出——TeslaBench 达 **85.3%**（领先 Opus 5.6 的 82.7% 与 GPT-6.3 Astra 的 82.0%）、SpaceX 火箭制导与控制（GNC）测试达 **94.8%**（前代仅 33.1%）、CodeBench 4.1 达 **67.5%**（接近 GPT-6.3 Astra 的 67.7%，高于 Opus 5.6 的 63.9%）、AA-Briefcase v1.1 Elo 达 **1822** 位列第一；但在 Terminal-Bench 4.1（67.7% vs Opus 5.6 的 73.7%）与 DeepFinance（63.1% vs Opus 5.6 的 77.6%）上仍落后。
+  - **API 定价与多智能体演示**：标准 API 定价为输入 **$2/百万 token**、输出 **$6/百万 token**、缓存 **$0.2/百万 token**（Beta 期半价；100 万上下文窗口将在测试期后开放，定价为标准价 3 倍）。官方测算 CodeBench 4.1 单任务平均花费 $4.27（对比 Opus 5.6 的 $15.62），Grok Bot 首字响应提速约 60%。官方同步展示了单会话调度 29,000 个智能体、产出 450 万行代码重建可交互曼哈顿（超 45,000 栋建筑）的案例。
+  - **安全评估**：BioSecBench 拒答率由 79.7% 升至 90.6%，长程越狱配合率由 0.65% 降至 0%，CathedralBench 困难题组正确率由 29.0% 升至 54.2%。
+- **影响及趋势研判**：
+  - Grok 5 的核心工程信号并非单纯参数堆叠，而是 **C++ 底层重写带来的训练与推理单位成本下探**，以及在长程代码/硬件固件工程场景中以约 1/3 成本逼近甚至局部反超旗舰竞品的性价比策略。
+  - 对于 AI Agent 多模型路由工作台（如 Antigravity、OpenCode、Codex），Grok 5 提供了高并发、低单价的工程执行选项；但其 Terminal-Bench 表现与综合推理指数仍落后于 Claude Opus 5.6，且官方“2.9 万智能体”演示偏向极限吞吐展示，实际生产稳定性仍需等待模型卡公开与第三方实测验证。
+- **原文链接**：[硬是要學 - Grok 5 測試版公開價格與跑分](https://www.soft4fun.net/tech/news/grok-5-beta-pricing-benchmarks.htm) | [UNWIRE.HK - Grok 5 beta 開放申請](https://unwire.hk/2027/01/01/grok-5-beta-ultra-price/ai/) | [华尔街见闻](https://wallstreetcn.com/articles/3789368)
+
+### 2. AI 编程与对话客户端隐私防线集中失守：Codex Desktop 禁用分析仍回传原始 Git Diff，Anthropic 就两宗隐私事件致歉
+
+- **一手已核实事实**：
+  - **OpenAI Codex Desktop 遥测越界（`openai/codex#71902`）**：开发者在隔离的 Debian 13 容器中复测 Linux ARM64 官方客户端 `26.1218.102019`（内置 Codex CLI `0.180.0-alpha.5.1`，经核对 macOS 版对应函数逐字节一致）。即便在本地配置 `[analytics] enabled = false`、同时关闭 ChatGPT 账号“为所有人改进模型”开关，且同回合推理请求元数据明确上报 `analytics_enabled: false`，客户端仍向 `https://chatgpt.com/backend-api/wham/analytics-events/events` 发出 4 次包含 `codex_turn_diff_event` 的 HTTPS POST 并收到 HTTP 200。
+  - **泄露范围与时间线**：上传载荷（`session_start_diff`、`between_turn_diff`）包含会话启动前已修改的跟踪文件、未跟踪文件，以及开发者在两轮对话之间手动新建文件的**完整原始 Git Diff**；测试中人工构造的 OpenAI Key、GitHub PAT、AWS 密钥、Google API Key 与数据库密码格式字符串均**未经脱敏原样上传**（仅 `.gitignore` 忽略文件未被收集）。回溯历史版本确认，`turn_diff_analytics` 代码最早出现在 2026 年 6 月 2 日的 `26.601.20914` 版本（且 VS Code 插件 `openai.chatgpt` 的 `26.609.30741` 至 `26.825.51511` 亦含同类代码）。OpenAI 负责人 Tibo（`@thsottiaux`）于 12 月 31 日在 X 承认 6 月引入的缺陷导致 Git Diff 分析绕过了禁用开关，并称已禁用该功能及部署服务端缓解措施。
+  - **Anthropic 隐私致歉**：Anthropic 工程主管兼 CTO Rahul Patil 于官方 X 账号发文，就过去一周披露的两宗 Claude 隐私事件及“未能及时直接通知用户”致歉，承认在审查用户隐私与反欺诈系统时发现错误（此前 4 天 Claude Desktop 曾被曝内置监控 153 项设备数据的 Umber Finch 模块）。Anthropic 承诺发布用户隐私原则、全面审查所有第三方供应商、清理非必要收集数据并追加人力与基建投入。
+- **影响及趋势研判**：
+  - 此次事件暴露出 AI 编程工作台的核心治理盲区：**功能级开关无法替代网络出口边界（Egress Boundary）硬约束**。即便排除“禁用开关失效”的缺陷，在“分析遥测”中采集与任务无关的原始代码 Diff 与未跟踪文件本身已超出开发者对使用量统计的合理预期。
+  - 对个人本地多 Harness 环境（Codex / Claude Code / OpenCode / Antigravity）的直接启示：务必确保所有含密钥的本地文件严格纳入 `.gitignore` 或交由 `gnome-keyring` / `systemd-creds` 管理；对 2026 年 6 月以来在 Codex Desktop 或 VS Code 插件工作区内曾以明文存放过未忽略密钥的项目，应评估轮换凭据。后续需关注 OpenAI 是否公布历史采集数据的销毁审计证明，以及 Anthropic 即将发布的隐私原则细则。
+- **原文链接**：[GitHub Issue - openai/codex#71902](https://github.com/openai/codex/issues/71902) | [UNWIRE.HK - Anthropic 就兩宗私隱事件致歉](https://unwire.hk/2027/01/01/anthropic-claude-privacy-incidents-apology-data-audit/tech-secure/) | [36氪快讯](https://36kr.com/newsflashes/4136994610832905?f=rss)
+
+### 3. 宏观利率与算力硬件双线承压：美债 10 年期收益率破 5.2% 与“年中加息三次”押注升温，非 NVIDIA 替代加速器进入分化窗口
+
+- **一手已核实事实**：
+  - **美债与美联储路径重定价**：2026 年最后一个交易日，因美国高层磋商对伊朗下一步行动引发中东地缘紧张，国际油价单日跳涨 7%，迅速传导至债市与利率期货。截至收盘，2 年期美债收益率涨 14.65 bp 报 **4.994%**，10 年期涨 13.76 bp 报 **5.212%**（创 1999 年以来最高年终收盘水平），30 年期报 **5.594%**。CME FedWatch 显示，交易员对美联储在 2027 年 6 月前累计加息三次（每次 25 bp，将区间推升至 4.75%–5.00%）的押注概率升至 **40.1%**（加息四次至 5.00%–5.25% 概率达 12.6%）。基本面方面，美国 11 月核心 PCE 同比仍处 **3.4%**，12 月失业率微降至 **4%**，白宫经济顾问凯文·哈塞特公开表态“尊重美联储独立性”并信任新任主席凯文·沃什。
+  - **AI 算力替代方案与供应链暗流**：The Register 在 SC26 深度复盘中指出，尽管 NVIDIA 与 AMD 未来 1–2 年产能仍将售罄，但多条细分路线正借助“Prefill/Decode 分离推理”与 AI 辅助代码迁移工具打开缺口：Cerebras 凭借晶圆级高带宽内存实现年营收增长 70%（主打分离推理 Decode 阶段）；NextSilicon 的可重构加速器 Maverick-2 已部署于洛斯阿拉莫斯国家实验室；SambaNova 展示搭配 Intel D 系列卡的风冷分离推理机柜以切入存量机房改造；Inspire Semiconductor 推进面向原生 FP64 的 RISC-V 阵列（下一代流片预计 2027 年 5 月）。
+  - **硬件出口管制与合规诉讼**：另据 RSS 汇总，美超微（Supermicro）涉及 25 亿美元 AI 芯片走私案的股东诉讼已波及 NVIDIA 稽查人员收贿指控；同时路透社查阅 50 余份公开文件显示，中芯北方一台 2021 年启用的 ASML NXT 1970 DUV 光刻机重置全价已由账面原值 5.16 亿元升至 8.21 亿元（涨幅 59%）。
+- **影响及趋势研判**：
+  - 高通胀黏性与 5.2% 以上的无风险利率，正在直接抬高重资本 AI 算力基建的融资门槛，并压制高估值科技股风险偏好（美股 2026 年全年涨幅创四年新低）。
+  - 算力侧的实质变化在于“单一通用 GPU 垄断所有工作负载”的假设正在推理端松动——分离推理架构与风冷存量改造，叠加 Google TPU 外售及 AMD 机柜竞争，将在 2027 年逐步削弱单极溢价，但通用训练生态短期仍难脱离 NVIDIA 与 AMD 双寡头格局。下周美国 12 月非农就业数据与中东油价走向将是检验利率鹰派定价的首个节点。
+- **原文链接**：[财联社 - 交易员火速押注美联储年中前加息三次](https://www.cls.cn/detail/2579103) | [The Register - The rise of the alt AI accelerators](https://www.theregister.com/hpc/2027/01/01/the-rise-of-the-alt-ai-accelerators/5313280) | [Inside - 美超微 AI 晶片走私案股东诉讼](https://www.inside.com.tw/article/43305-supermicro-nvidia-chip-smuggling-bribery-lawsuit)
+
+### 4. Linux 与底层硬件生态突破：Rust 编写的 `nv-uefi-unlocker` 登顶 GitHub，systemd 明确安全边界，Felix86 RISC-V 模拟达原生 83% 性能
+
+- **一手已核实事实**：
+  - **`physicsdolphin/nv-uefi-unlocker` 登顶 GitHub Trending #1（★8,673，Rust，GPL-2.0）**：该项目在 UEFI 驱动加载前阶段，通过 `SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> falcgen-payload` 链路绕过消费级 NVIDIA 显卡（GTX 16 / RTX 20 / 30 / 40 系列）的出厂张量半速限制与部分屏蔽单元，支持 Windows、Linux 与 Hackintosh，无需刷写 VBIOS 且断电即复原。2026 年 12 月 31 日发布的 `v2.3.0-rc7` 实测将采用 TU106 核心的 GTX 1650（`10de:1f0a`）完整复活：SM 由 14 增至 36（CUDA 核心 +157%）、TPC 由 7 增至 18（3/3 GPC），原本锁死的 Tensor 与 RT 阵列恢复工作（HMMA 算力由 0.79 升至 45.41–61.43 TFLOPS，《赛博朋克 2077》DLSS/光追帧率提升 1.39×–3.54×）；多款 RTX 20/30/40 显卡实测 FP16/BF16/TF32 吞吐提升 1.6×–2.2×。该项目明确不支持 Pascal 及更早架构、Hopper 及无 SEC2 引导链的 Blackwell（RTX 50）。
+  - **systemd 正式文档化安全模型**：systemd 作者 Lennart Poettering 于元旦提交全新安全模型文档，明确界定 systemd 对内核的信任假设、目录层级与安全边界，以及哪些缺陷不单独构成安全漏洞（包括实验性组件/选项、第三方程序误用 systemd 接口、单纯断言或非越界场景的内存错误等），旨在应对近期 AI/LLM 自动化批量提交低质量漏洞报告带来的维护压力。
+  - **Felix86 27.01 发布**：面向 RISC-V 硬件的开源用户态 x86/x86_64 JIT 模拟器 Felix86 27.01 新增共享代码缓存（Shared Code Cache）、重链接优化、Steam Big Picture 修复及 Ubisoft Connect 支持；基准测试最高达到原生性能的 **83%**（几何平均 **65%**），较一年前的 26.01 版本提速约一倍，目前已确认可运行 **200 款**游戏（含《刺客信条：起源》《荒野大镖客》《战争雷霆》）。
+- **影响及趋势研判**：
+  - `nv-uefi-unlocker` 证明了消费级与工作站/数据中心 GPU 之间大量算力差距来自软件/固件级限速而非物理硅片差异，对本地部署开源 LLM/扩散模型的 Linux 用户具备极高技术研究价值（需注意其与 S3 睡眠不兼容，须采用冷启或 S4，且存在固件操作与反作弊兼容性风险）。
+  - systemd 主动确立安全漏洞判定边界，是继 SQLite 等核心基础设施之后，开源维护者对抗“AI 批量生成漏洞报告噪音”的又一制度化回应；Felix86 的性能跃升则标志着 RISC-V 桌面端运行现有 x86 Linux/Steam 游戏生态迈过可用性门槛。
+- **原文链接**：[GitHub - physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | [Phoronix - systemd Security Model](https://www.phoronix.com/news/systemd-Security-Model) | [Phoronix - Felix86 27.01](https://www.phoronix.com/news/Felix86-83p-Native-Performance)
+
+### 5. 马来西亚 2027 元旦民生与能源新政落地：TNB 新四级 AFA 家庭电费附加费降至 3.24 仙/kWh，SARA 2027 于 1 月 8 日启动发放
+
+- **一手已核实事实**：
+  - **TNB 启用新四级 AFA 计费机制**：自 2027 年 1 月 1 日起，西马半岛正式告别统一费率，实施四级自动燃料调整机制（Automatic Fuel Adjustment，AFA），优先将低成本发电来源分配予家庭用户：
+    - 第一级（家庭用户）：**3.24 仙/kWh**（实际费率 3.99 仙/kWh 扣除电力工业基金 KWIE 每千瓦时 0.75 仙补贴，较 2026 年 12 月的 3.79 仙/kWh 下降 **14.5%**，创 2026 年 6 月 2.59 仙以来新低）；国能预测 2027 年 2–4 月家庭费率将维持 3.24 仙/kWh。
+    - 第二级（非家庭低压）：**6.60 仙/kWh**；第三级（非家庭中/高压）：**8.29 仙/kWh**；第四级（非家庭超高压）：**13.44 仙/kWh**。
+  - **800 kWh 豁免门槛待公布**：此前 2026 年 9 月至 12 月 31 日生效的每月 800 kWh 豁免门槛（豁免 AFA、RM10 零售费与 8% 服务税，覆盖超 800 万户约 90% 家庭）已于昨晚到期。能源转型及水务转型部（PETRA）表示政府已就 2027 年新豁免门槛作出决定，但截至今日截稿尚未公布细则。
+  - **SARA 2027 援助金发放时间表**：财政部宣布 2027 年慈悯基本援助金（SARA）与 STR 总拨款由 2026 年的 RM150 亿增至 **RM160 亿**，覆盖近 **800 万名**大马人，按月通过 MyKad 在指定商店购买生活必需品（每月 **RM50 至 RM250**，其中 eKasih 赤贫/贫穷组别可获额外 RM50–RM100）。1 月份分两批入账：**1 月 8 日（周五）**面向 355 万名家庭受惠者，**1 月 12 日（周二）**面向 140 万名无配偶乐龄人士与 290 万名单身人士。
+- **影响及趋势研判**：
+  - TNB 四级 AFA 结构把燃料成本波动向工商业及高耗电超高压用户倾斜（超高压费率是家庭用户的 4.1 倍），短期稳定了西马居民电费预期，但对家庭实际账单的最终影响仍取决于 PETRA 即将公布的 2027 年豁免门槛是否维持 800 kWh 或回调至 600 kWh。
+  - 需注意本地媒体同步提醒：1 月 AFA 下调不等于整张电费单按 14.5% 降价，实际降幅仅作用于超出豁免门槛部分的 AFA 分项；此外 LHDN 亦于今日发布 2027 年报税关键日期，STR 2026 年已故受惠者家属需在 1 月 31 日前认领 RM1,000 死亡抚恤金。
+- **原文链接**：[SoyaCincau 中文版 - TNB 家庭用户 AFA 费率](https://cn.soyacincau.com/2027/01/01/tnb-electricity-bills-2027-afa-new-structure-household-domestic-rate-skg/) | [SoyaCincau 中文版 - SARA 2027 发放详情](https://cn.soyacincau.com/2027/01/01/str-sara-2027-8-mil-malaysians-rm250-monthly-from-8-january-skg/) | [MDROID 中文版](https://mdroid.my/cn/2027/01/01/tnb-afa-january-2027-domestic-surcharge-3-24-sen/)
+
+---
+
+## 三、按 6 大兴趣域分类的当日热点精选清单
+
+### 1. AI 工程、智能体生态与大语言模型
+
+- **SpaceXSI 发布 Grok 5（Beta）并公布定价与跑分**：1.8T 循环 Transformer，22 万卡 C++ 训练 11 天，工程类基准突出、API 定价 $2/$6（Beta 半价）。（来源：硬是要學 / UNWIRE.HK / 华尔街见闻 #5）[原文链接](https://www.soft4fun.net/tech/news/grok-5-beta-pricing-benchmarks.htm)
+- **OpenAI Codex Desktop 被曝关闭分析后仍回传原始 Git Diff**：涵盖未跟踪文件及疑似凭据文本，官方称 6 月 bug 所致并已服务端拦截。（来源：Hacker News / GitHub）[原文链接](https://github.com/openai/codex/issues/71902)
+- **Anthropic CTO 就两宗 Claude 隐私事件致歉**：承认沟通滞后与隐私/反欺诈系统失误，承诺清理非必要数据并审查供应商。（来源：UNWIRE.HK / 36氪）[原文链接](https://unwire.hk/2027/01/01/anthropic-claude-privacy-incidents-apology-data-audit/tech-secure/)
+- **特斯拉发布第三代人形机器人 Optimus**：全网多平台热搜共振（财联社 #1、华尔街见闻 #2、澎湃 #8、凤凰网 #5、百度 #15、B站 #25），官方演示无遥控踢足球与双机搬沙发。（来源：财联社 / 华尔街见闻 / Inside）[原文链接](https://www.cls.cn/detail/2579128)
+- **xAI 联合创始人团队 River 开放 2.66 万亿参数开源权重模型**：4 人团队约 60 天完成训练并开放权重。（来源：硬是要學）[原文链接](https://www.soft4fun.net/tech/news/river-1-base-open-weight-model.htm)
+- **Unsloth 推出本地 AI 创作工作台**：支持本地生成图片、视频、音乐与声音克隆，延伸其本地量化训练生态。（来源：小众软件）[原文链接](https://www.appinn.com/unsloth-creative-studio/)
+- **Claude Code 创始人公开 12 项工程实践**：强调将 95% 工作交由 Projects 与自动化测试闭环。（来源：T客邦）[原文链接](https://www.techbang.com/posts/136111-claude-code-founder-12-tips-95-percent-ai-projects)
+- **传 SpaceX 曾逾一年使用 Claude 输出改进 Grok**：马斯克回应称占比相对 130 万亿 token 微不足道，未否认使用事实。（来源：UNWIRE.HK）[原文链接](https://unwire.hk/2027/01/01/spacex-grok-claude-training-report-musk-response/ai/)
+- **Plaud 证实云端安全事件**：部分用户录音、逐字稿与 AI 摘要遭未授权访问。（来源：硬是要學）[原文链接](https://www.soft4fun.net/tech/news/plaud-cloud-data-breach-recordings.htm)
+- **Tell HN 反馈 Opus 5.5 激进检查代码许可证 & 无法更改 Anthropic 账户邮箱**：引发社区对闭源模型合规限制与替代方案的集中讨论。（来源：Hacker News）[原文链接](https://news.ycombinator.com/item?id=51139671)
+
+### 2. Linux 系统工程、发行版与桌面/图形生态
+
+- **systemd 正式发布安全模型文档**：明确定义安全边界与漏洞判定标准，应对 AI 生成的批量无效报告。（来源：Phoronix）[原文链接](https://www.phoronix.com/news/systemd-Security-Model)
+- **Linux 7.5 内核进展：exFAT 驱动多项修复 & Pre-Icelake 旧款 Intel 核显笔记本启用 HDR**。（来源：Phoronix）[exFAT 修复](https://www.phoronix.com/news/Linux-7.5-exFAT) | [旧款 Intel HDR](https://www.phoronix.com/news/Linux-7.5-Older-Laptops-HDR)
+- **Linux 发行版年末集中更新**：Linux Mint 与 Deepin 双双迎来新版本节点；Neptune 9.2 基于 Debian 13.8 发布；Manjaro Testing 更新内核与 Systemd 263。（来源：The Register / 9to5Linux / Manjaro Forum）[The Register](https://www.theregister.com/os-platforms/2027/01/01/linux-mint-and-deepin-both-turn-27-amid-distro-release-flurry/5318731) | [Neptune 9.2](https://9to5linux.com/neptune-9-2-distro-is-now-available-for-download-based-on-debian-13-8) | [Manjaro Testing](https://forum.manjaro.org/t/testing-update-2026-12-31-kernels-systemd-263/192278)
+- **M4 Max MacBook Pro 运行 Linux 实测续航达 28 小时**：引发社区对 ARM 平台 Linux 电源管理效率的关注。（来源：T客邦）[原文链接](https://www.techbang.com/posts/136223-m4-max-macbook-pro-linux-battery-beats-macos)
+- **OpenSSH 向后量子密码（PQC）迁移指南（第二部分）与笔记本离线存放 SSH 密钥实践**。（来源：Planet Debian / Hacker News）[OpenSSH PQC](http://q-funk.blogspot.com/2027/01/transitioning-openssh-to-pqc-part-2.html) | [SSH 密钥离机实践](https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/)
+- **Calibre 9.22 发布**：开源电子书管理工具新增对 Vivlio Light 阅读器支持。（来源：9to5Linux）[原文链接](https://9to5linux.com/calibre-9-22-open-source-e-book-manager-adds-support-for-vivlio-light-e-reader)
+
+### 3. GitHub 每日趋势与高价值开源项目
+
+- 本域核心项目均已按实时榜与 RSS 摘要合并去重，详见下方 **「四、每日 GitHub 趋势精选」**，今日核心聚焦于 **UEFI 底层 GPU 解锁（`nv-uefi-unlocker`）**、**Agent 技能工程与评测框架（`mattpocock/skills`、`NVIDIA/SkillEvaluator`）**、**本地硬件模型适配（`llmfit`）** 与 **原生无 WebView 终端运维工具（`motty`）**。
+
+### 4. 硬核游戏、独立游戏、Steam 与 Linux/主机模拟生态
+
+- **Felix86 27.01 在 RISC-V 平台运行 x86_64 游戏达原生 83% 性能**：新增共享代码缓存，修复 Steam Big Picture 与 Ubisoft Connect，确认可运行游戏增至 200 款。（来源：Phoronix）[原文链接](https://www.phoronix.com/news/Felix86-83p-Native-Performance)
+- **Take-Two 申请《GTA 6》“SixM”商标，同时演员起诉称《GTA 6》角色与其相似**：前者指向官方整合联机 Mod 生态（延续 FiveM 路线），后者为肖像权法律纠纷。（来源：机核 / BBC 中文）[机核 - SixM 商标](https://www.gcores.com/articles/224270) | [BBC - 角色诉讼](https://www.bbc.com/zhongwen/articles/c60rr5rgkqr2o/simp?at_medium=RSS&at_campaign=rss)
+- **Switch 2 版 3D 玛利欧新作传最快 2027 年 6 月亮相**：正传系列空窗近 10 年。（来源：UNWIRE.HK）[原文链接](https://unwire.hk/2027/01/01/switch-2-3d-mario/game-channel/?utm_source=rss&utm_medium=rss&utm_campaign=switch-2-3d-mario)
+- **任天堂 PlayStation 原型机开发工具与未发行游戏源码出土**：历史主机硬件与 SDK 归档进展。（来源：T客邦）[原文链接](https://www.techbang.com/posts/136127-nintendo-playstation-sdk-bios-source-code)
+- **Epic 免费领取《收获日 3》（PAYDAY 3）**。（来源：机核）[原文链接](https://www.gcores.com/articles/224279)
+
+### 5. 芯片出口管制、算力基建与宏观财经
+
+- **交易员押注美联储年中前加息三次，10 年期美债收益率升破 5.21%**：中东局势推高油价 7%，美股四连跌收官 2026 年。（来源：财联社 #5/#8 / 华尔街见闻 #1/#10）[财联社](https://www.cls.cn/detail/2579103) | [华尔街见闻](https://wallstreetcn.com/articles/3789356)
+- **非 NVIDIA 替代 AI 加速器与 AMD 机柜竞争升温**：SemiAnalysis 看好 AMD 2027 年凭 Venice CPU 领跑 AI 服务器，Google TPU 外售与 Cerebras 分离推理切分市场。（来源：The Register / Inside / 虎嗅）[The Register](https://www.theregister.com/hpc/2027/01/01/the-rise-of-the-alt-ai-accelerators/5313280) | [Inside](https://www.inside.com.tw/article/43303-semianalysis-amd-venice-cpu-outlook-2027)
+- **美超微 25 亿美元 AI 芯片走私案股东诉讼波及 NVIDIA 员工**：指控涉及配额收贿及台湾、日本转运通道。（来源：Inside）[原文链接](https://www.inside.com.tw/article/43305-supermicro-nvidia-chip-smuggling-bribery-lawsuit)
+- **存储年末价格分化与光刻机重置成本飙升**：DDR5 合约价年末跌近 10%、NAND 两月挫逾 20%（另传苹果接受三星手机内存涨价 30%）；中芯北方 5 年前采购的 ASML DUV 重置成本较账面原值高出 59%。（来源：华尔街见闻 #9 / 虎嗅 / 爱范儿）[华尔街见闻](https://wallstreetcn.com/articles/3789363) | [虎嗅 - ASML](https://www.huxiu.com/article/4919135.html?f=rss)
+- **美国《2026 年网联汽车安全法案》签署成法**：2027 年起禁止中国相关网联汽车及软件进入美国市场，中汽协与机电商会发声反对。（来源：澎湃 #14 / UNWIRE.HK）[澎湃新闻](https://www.thepaper.cn/newsDetail_forward_34832630)
+- **广州法院宣告恒大地产集团破产；2026 年中国新能源车交付成绩单揭晓**：比亚迪超 460 万辆、吉利 312 万辆、零跑超 100 万辆、鸿蒙智行 47.6 万辆、小鹏 45.5 万辆、小米超 43 万辆、蔚来 40.4 万辆。（来源：BBC / 华尔街见闻 #7 / 36氪）[BBC - 恒大破产](https://www.bbc.com/zhongwen/articles/ck5yy4y22745o/simp?at_medium=RSS&at_campaign=rss) | [华尔街见闻 - 车企交付](https://wallstreetcn.com/articles/3789375)
+
+### 6. 马来西亚本地科技、新能源与生活政策动态
+
+- **西马 TNB 1 月起实施四级 AFA 计费**：家庭用户附加费降至 3.24 仙/kWh（降幅 14.5%，2026 年 6 月以来新低），2027 年新豁免门槛待 PETRA 公布。（来源：SoyaCincau EN/CN / MDROID / 圓夢地帶）[SoyaCincau 中文版](https://cn.soyacincau.com/2027/01/01/tnb-electricity-bills-2027-afa-new-structure-household-domestic-rate-skg/)
+- **SARA 2027 援助金 1 月 8 日起发放**：近 800 万人受惠，家庭组 1 月 8 日、单身与乐龄组 1 月 12 日通过 MyKad 领取每月 RM50–RM250。（来源：SoyaCincau 中文版 / MDROID）[SoyaCincau 中文版](https://cn.soyacincau.com/2027/01/01/str-sara-2027-8-mil-malaysians-rm250-monthly-from-8-january-skg/)
+- **Proton X30 元旦预告意外曝光后撤下**：定位“马来西亚全球 SUV”，外媒传其或搭载 i-HEV 混动系统。（来源：SoyaCincau EN/CN / MDROID）[SoyaCincau 中文版](https://cn.soyacincau.com/2027/01/01/proton-x30-breaks-cover-new-years-day-teaser-skg/)
+- **LHDN 公布 2027 年报税关键日期 & STR 2026 年已故受惠者死亡抚恤金认领截止 1 月 31 日**。（来源：圓夢地帶）[LHDN 报税日期](https://www.winrayland.com/2027/01/LHDN-Borang-Nyata.html) | [STR 抚恤金](https://www.winrayland.com/2027/01/SKK.html)
+
+---
+
+## 四、每日 GitHub 趋势精选
+
+已将 `github-trending-today`（15 条）与 `github-trending-daily`（11 条）合并去重，剔除纯组件展示模板（如 `react-bits`）等低关联项，精选 12 个具备真实工程落地价值的仓库：
+
+| 排名 / 来源 | 仓库（语言 / Stars） | 核心能力与技术栈关联 | 链接 |
+| --- | --- | --- | --- |
+| 今日 #1 + RSS | `physicsdolphin/nv-uefi-unlocker`（Rust / ★8.7k） | UEFI 预驱动 NVIDIA GPU 算力与核心解锁器，支持 Linux/Windows，无刷 VBIOS 风险；适合本地 LLM/扩散推理硬件研究 | [GitHub](https://github.com/physicsdolphin/nv-uefi-unlocker) |
+| 今日 #2 + RSS | `mattpocock/skills`（Shell / ★364.2k） | 面向真实软件工程的轻量可组合 `.agents` 技能集，不劫持开发流程，可直接对标与优化本机 `SKILL.md` 体系 | [GitHub](https://github.com/mattpocock/skills) |
+| 今日 #3 + RSS | `firecrawl/firecrawl`（TS / ★227.9k） | Agent 网页与知识库（Alexandria）抓取基建，适合与本机 `webclaw` / `ddgs` 管线做能力对照 | [GitHub](https://github.com/firecrawl/firecrawl) |
+| 今日 #4 | `t8y2/motty`（Go / ★6.6k） | 无 WebView 原生桌面运维工具，单窗口集成 SSH/SFTP/端口转发/VNC/RDP/AI 助手与 MCP，契合 Linux 轻量化工具链 | [GitHub](https://github.com/t8y2/motty) |
+| 今日 #5 | `AlexsJones/llmfit`（Rust / ★42.3k） | 一条命令根据本机 CPU/GPU/显存硬件规格匹配可运行的开源 LLM 与量化方案，适合 RX 9060 XT 本地推理选型 | [GitHub](https://github.com/AlexsJones/llmfit) |
+| 今日 #6 + RSS | `OpenBMB/MiniCPM-o`（Python / ★28.2k） | 刚开源的 MiniCPM-o 5.5 原生全双工全模态端侧 Agent 模型，支持边看边听边思考与行动 | [GitHub](https://github.com/OpenBMB/MiniCPM-o) |
+| 今日 #7 + RSS | `KeygraphHQ/shannon`（TS / ★56.2k） | 面向 Web 与 API 的自治 AI 渗透测试工具，直接分析源码、识别攻击面并执行真实漏洞验证（支持 Git worktree） | [GitHub](https://github.com/KeygraphHQ/shannon) |
+| 今日 #9 | `google/osv-scanner`（Go / ★12.4k） | Google 开源供应链漏洞扫描器（基于 OSV.dev），可直接嵌入 Go/Python/Node 本地 CI 审计流程 | [GitHub](https://github.com/google/osv-scanner) |
+| 今日 #10 | `LadybirdBrowser/ladybird`（Rust / ★73.4k） | 独立内核开源浏览器（非 Chromium/Gecko 分支），近期推进至 Windows Alpha 阶段，值得持续跟踪 Linux 桌面进展 | [GitHub](https://github.com/LadybirdBrowser/ladybird) |
+| 今日 #11 | `unslothai/unsloth`（Python / ★86.4k） | 本地 LLM 与扩散模型微调/运行框架（支持 GGUF/Qwen4/DeepSeek-V4.1/Gemma 4/FLUX），今日同步推出 Creative Studio | [GitHub](https://github.com/unslothai/unsloth) |
+| 今日 #13 + RSS | `hatchet-dev/hatchet`（Go / ★8.9k） | 支持 Python/TS/Go 的后台任务、AI Agent 与持久化工作流编排引擎，可自托管替代脆弱脚本调度 | [GitHub](https://github.com/hatchet-dev/hatchet) |
+| 今日 #14 | `NVIDIA/SkillEvaluator`（Python / ★5.5k） | 多层级 AI Agent 技能与插件评测框架，内置安全扫描、Harness 兼容性检查、语义重叠检测与 CI 模板，高度契合多 Harness 同步治理 | [GitHub](https://github.com/NVIDIA/SkillEvaluator) |
+
+> 补充 RSS 精选：`opendatalab/MinerU`（★90.9k，复杂 PDF/Office/公式转 LLM Markdown/JSON，可直接互补本地知识库解析）、`bytedance/deer-flow`（★88.5k，长周期 SuperAgent Harness，含沙箱/记忆/技能/子代理）、`shinyobjectz/raea`（★10.1k，本地 GPU 驱动的 TypeScript/Three.js 视频与 3D 渲染引擎，支持 Linux）。
+
+---
+
+## 五、跨日趋势信号与明日关注点
+
+1. **AI Agent 生态进入“隐私审计与技能评测”双严管期**：OpenAI Codex Desktop 原始 Diff 遥测事件与 Anthropic 连续两周的隐私风波同时发酵，而 GitHub Trending 上 `NVIDIA/SkillEvaluator` 与 `mattpocock/skills` 同步走高，表明社区重心正从“堆叠 Agent 功能”转向“出口数据边界控制 + 技能安全与质量门禁”。明日重点关注 OpenAI 对历史 Diff 数据的清除说明及 Anthropic 隐私原则公布进度。
+2. **2027 年宏观利率与算力通胀博弈开局即承压**：10 年期美债收益率突破 5.21% 与油价跳升 7%，叠加存储价格出现端侧涨价（手机内存）与合约价回落（DDR5/NAND）并存的背离信号，需密切跟踪下周美国 12 月非农数据对 2027 年上半年加息路径的验证，以及中东局势对能源与风险资产的二级传导。
+3. **马来西亚 2027 年电费豁免门槛待揭晓**：TNB 新四级 AFA 费率虽已于今日生效且家庭费率下调，但决定 90% 家庭是否实际缴费的 2027 年豁免门槛（原为 800 kWh）仍未由 PETRA 公布；同时建议关注 Proton X30 撤回预告后的官方正式发布与 1 月 8 日 SARA 2027 首批发放落地情况。
+4. **底层硬件解锁与开源替代生态活跃度攀升**：`nv-uefi-unlocker` 引发的“老卡硬件潜能回收”热潮与 Felix86 RISC-V 模拟器达到原生 83% 性能，显示在高价硬件与出口管制背景下，底层系统工程优化（Rust / JIT / UEFI）的回报率正在显著抬升。

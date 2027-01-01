@@ -1,0 +1,29 @@
+caption: Linux 与底层硬件生态突破：Rust 编写的 nv-uefi-unlocker 登顶 GitHub，systemd 明确安全边界，Felix86 RISC-V 模拟达原生 83% 性能
+created: 20270101133000000
+modified: 20270101133000000
+note-title: Linux 与底层硬件生态突破：Rust 编写的 nv-uefi-unlocker 登顶 GitHub，systemd 明确安全边界，Felix86 RISC-V 模拟达原生 83% 性能
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2027-01
+title: TrendRadar/深度议题/2027-01-01-04
+tr-char-count: 1685
+tr-daily-ref: TrendRadar/日报/2027-01-01
+tr-date: 2027-01-01
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2027-01
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2027-01-01 日报全文|TrendRadar/日报/2027-01-01]] · [[当日全平台热榜|TrendRadar/热榜/2027-01-01]]
+
+# Linux 与底层硬件生态突破：Rust 编写的 `nv-uefi-unlocker` 登顶 GitHub，systemd 明确安全边界，Felix86 RISC-V 模拟达原生 83% 性能
+
+- **归档日期**：`2027-01-01` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2027-01-01]]
+
+- **一手已核实事实**：
+  - **`physicsdolphin/nv-uefi-unlocker` 登顶 GitHub Trending #1（★8,673，Rust，GPL-2.0）**：该项目在 UEFI 驱动加载前阶段，通过 `SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> falcgen-payload` 链路绕过消费级 NVIDIA 显卡（GTX 16 / RTX 20 / 30 / 40 系列）的出厂张量半速限制与部分屏蔽单元，支持 Windows、Linux 与 Hackintosh，无需刷写 VBIOS 且断电即复原。2026 年 12 月 31 日发布的 `v2.3.0-rc7` 实测将采用 TU106 核心的 GTX 1650（`10de:1f0a`）完整复活：SM 由 14 增至 36（CUDA 核心 +157%）、TPC 由 7 增至 18（3/3 GPC），原本锁死的 Tensor 与 RT 阵列恢复工作（HMMA 算力由 0.79 升至 45.41–61.43 TFLOPS，《赛博朋克 2077》DLSS/光追帧率提升 1.39×–3.54×）；多款 RTX 20/30/40 显卡实测 FP16/BF16/TF32 吞吐提升 1.6×–2.2×。该项目明确不支持 Pascal 及更早架构、Hopper 及无 SEC2 引导链的 Blackwell（RTX 50）。
+  - **systemd 正式文档化安全模型**：systemd 作者 Lennart Poettering 于元旦提交全新安全模型文档，明确界定 systemd 对内核的信任假设、目录层级与安全边界，以及哪些缺陷不单独构成安全漏洞（包括实验性组件/选项、第三方程序误用 systemd 接口、单纯断言或非越界场景的内存错误等），旨在应对近期 AI/LLM 自动化批量提交低质量漏洞报告带来的维护压力。
+  - **Felix86 27.01 发布**：面向 RISC-V 硬件的开源用户态 x86/x86_64 JIT 模拟器 Felix86 27.01 新增共享代码缓存（Shared Code Cache）、重链接优化、Steam Big Picture 修复及 Ubisoft Connect 支持；基准测试最高达到原生性能的 **83%**（几何平均 **65%**），较一年前的 26.01 版本提速约一倍，目前已确认可运行 **200 款**游戏（含《刺客信条：起源》《荒野大镖客》《战争雷霆》）。
+- **影响及趋势研判**：
+  - `nv-uefi-unlocker` 证明了消费级与工作站/数据中心 GPU 之间大量算力差距来自软件/固件级限速而非物理硅片差异，对本地部署开源 LLM/扩散模型的 Linux 用户具备极高技术研究价值（需注意其与 S3 睡眠不兼容，须采用冷启或 S4，且存在固件操作与反作弊兼容性风险）。
+  - systemd 主动确立安全漏洞判定边界，是继 SQLite 等核心基础设施之后，开源维护者对抗“AI 批量生成漏洞报告噪音”的又一制度化回应；Felix86 的性能跃升则标志着 RISC-V 桌面端运行现有 x86 Linux/Steam 游戏生态迈过可用性门槛。
+- **原文链接**：[GitHub - physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | [Phoronix - systemd Security Model](https://www.phoronix.com/news/systemd-Security-Model) | [Phoronix - Felix86 27.01](https://www.phoronix.com/news/Felix86-83p-Native-Performance)

@@ -1,0 +1,29 @@
+caption: AI 编程与对话客户端隐私防线集中失守：Codex Desktop 禁用分析仍回传原始 Git Diff，Anthropic 就两宗隐私事件致歉
+created: 20270101133000000
+modified: 20270101133000000
+note-title: AI 编程与对话客户端隐私防线集中失守：Codex Desktop 禁用分析仍回传原始 Git Diff，Anthropic 就两宗隐私事件致歉
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2027-01
+title: TrendRadar/深度议题/2027-01-01-02
+tr-char-count: 1841
+tr-daily-ref: TrendRadar/日报/2027-01-01
+tr-date: 2027-01-01
+tr-domain: AI 工程与大模型
+tr-index: 02
+tr-month: 2027-01
+tr-urls-count: 4
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2027-01-01 日报全文|TrendRadar/日报/2027-01-01]] · [[当日全平台热榜|TrendRadar/热榜/2027-01-01]]
+
+# AI 编程与对话客户端隐私防线集中失守：Codex Desktop 禁用分析仍回传原始 Git Diff，Anthropic 就两宗隐私事件致歉
+
+- **归档日期**：`2027-01-01` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2027-01-01]]
+
+- **一手已核实事实**：
+  - **OpenAI Codex Desktop 遥测越界（`openai/codex#71902`）**：开发者在隔离的 Debian 13 容器中复测 Linux ARM64 官方客户端 `26.1218.102019`（内置 Codex CLI `0.180.0-alpha.5.1`，经核对 macOS 版对应函数逐字节一致）。即便在本地配置 `[analytics] enabled = false`、同时关闭 ChatGPT 账号“为所有人改进模型”开关，且同回合推理请求元数据明确上报 `analytics_enabled: false`，客户端仍向 `https://chatgpt.com/backend-api/wham/analytics-events/events` 发出 4 次包含 `codex_turn_diff_event` 的 HTTPS POST 并收到 HTTP 200。
+  - **泄露范围与时间线**：上传载荷（`session_start_diff`、`between_turn_diff`）包含会话启动前已修改的跟踪文件、未跟踪文件，以及开发者在两轮对话之间手动新建文件的**完整原始 Git Diff**；测试中人工构造的 OpenAI Key、GitHub PAT、AWS 密钥、Google API Key 与数据库密码格式字符串均**未经脱敏原样上传**（仅 `.gitignore` 忽略文件未被收集）。回溯历史版本确认，`turn_diff_analytics` 代码最早出现在 2026 年 6 月 2 日的 `26.601.20914` 版本（且 VS Code 插件 `openai.chatgpt` 的 `26.609.30741` 至 `26.825.51511` 亦含同类代码）。OpenAI 负责人 Tibo（`@thsottiaux`）于 12 月 31 日在 X 承认 6 月引入的缺陷导致 Git Diff 分析绕过了禁用开关，并称已禁用该功能及部署服务端缓解措施。
+  - **Anthropic 隐私致歉**：Anthropic 工程主管兼 CTO Rahul Patil 于官方 X 账号发文，就过去一周披露的两宗 Claude 隐私事件及“未能及时直接通知用户”致歉，承认在审查用户隐私与反欺诈系统时发现错误（此前 4 天 Claude Desktop 曾被曝内置监控 153 项设备数据的 Umber Finch 模块）。Anthropic 承诺发布用户隐私原则、全面审查所有第三方供应商、清理非必要收集数据并追加人力与基建投入。
+- **影响及趋势研判**：
+  - 此次事件暴露出 AI 编程工作台的核心治理盲区：**功能级开关无法替代网络出口边界（Egress Boundary）硬约束**。即便排除“禁用开关失效”的缺陷，在“分析遥测”中采集与任务无关的原始代码 Diff 与未跟踪文件本身已超出开发者对使用量统计的合理预期。
+  - 对个人本地多 Harness 环境（Codex / Claude Code / OpenCode / Antigravity）的直接启示：务必确保所有含密钥的本地文件严格纳入 `.gitignore` 或交由 `gnome-keyring` / `systemd-creds` 管理；对 2026 年 6 月以来在 Codex Desktop 或 VS Code 插件工作区内曾以明文存放过未忽略密钥的项目，应评估轮换凭据。后续需关注 OpenAI 是否公布历史采集数据的销毁审计证明，以及 Anthropic 即将发布的隐私原则细则。
+- **原文链接**：[GitHub Issue - openai/codex#71902](https://github.com/openai/codex/issues/71902) | [UNWIRE.HK - Anthropic 就兩宗私隱事件致歉](https://unwire.hk/2027/01/01/anthropic-claude-privacy-incidents-apology-data-audit/tech-secure/) | [36氪快讯](https://36kr.com/newsflashes/4136994610832905?f=rss)
