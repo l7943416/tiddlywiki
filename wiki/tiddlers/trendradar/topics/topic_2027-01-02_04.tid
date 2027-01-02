@@ -1,0 +1,37 @@
+caption: Steam 2026 年 12 月 Linux 份额创 4.40% 新高，与 Steam Deck 销量暴跌形成结构分化
+created: 20270102133000000
+modified: 20270102133000000
+note-title: Steam 2026 年 12 月 Linux 份额创 4.40% 新高，与 Steam Deck 销量暴跌形成结构分化
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[Linux 与开源系统]] 2027-01
+title: TrendRadar/深度议题/2027-01-02-04
+tr-char-count: 1838
+tr-daily-ref: TrendRadar/日报/2027-01-02
+tr-date: 2027-01-02
+tr-domain: Linux 与开源系统
+tr-index: 04
+tr-month: 2027-01
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2027-01-02 日报全文|TrendRadar/日报/2027-01-02]] · [[当日全平台热榜|TrendRadar/热榜/2027-01-02]]
+
+# Steam 2026 年 12 月 Linux 份额创 4.40% 新高，与 Steam Deck 销量暴跌形成结构分化
+
+- **归档日期**：`2027-01-02` · **兴趣域**：`Linux 与开源系统` · **来源**：[[TrendRadar/日报/2027-01-02]]
+
+**一手已核实事实**：
+- **Steam 硬件调查里程碑**：Valve 公布 2026 年 12 月 Steam 硬件与软件调查结果，Windows 占 93.20%，Linux 达 4.40%，macOS 为 2.40%。剔除 2026 年 3 月的一次统计异常高估后，Linux 的 4.40% 份额已超越 macOS 在 Steam 平台的历史最高纪录（2012 年 8 月的 4.36%）。
+- **Linux 发行版结构**：在 Steam 的 Linux 用户中，SteamOS 占 22.38%（+0.72%），CachyOS 跃居第二达 16.50%（+0.50%），Linux Mint 22.3 占 7.36%，Bazzite 占 7.30%，Arch Linux 占 7.19%，Ubuntu 26.04.1 LTS 占 4.31%（+0.16%），Steam Runtime 3c 占 3.65%，Ubuntu Core 26 占 2.61%，Fedora 45 KDE 占 2.25%，Debian 13（trixie）占 2.16%。此外，Valve Steam Frame VR 头显份额升至 9.41%（+0.65%），位列第四。
+- **Steam Deck 硬件销量大幅承压**：据 Wccftech 与 Boiling Steam 基于 Steam 畅销榜模型的追踪测算，Steam Deck 2026 年全年估算销量降至 20 万至 34 万台（中位数约 27 万台），较 2025 年的 90 万至 140 万台（中位数 113 万台）大跌约 76.1%，2026 年 9 月部分周期周销量仅约 500 至 1,000 台。主因是上半年供应短缺叠加 2026 年 5 月 27 日 Valve 因内存与 SSD 成本飙升大幅涨价（512GB OLED 由 549 美元涨至 789 美元，1TB OLED 由 649 美元涨至 949 美元，且 LCD 版停售）。
+
+**影响与趋势研判**：
+- **Linux 游戏增长已脱离单一掌机依赖**：在 Steam Deck 新机销量锐减 76% 的情况下，Steam Linux 总份额反而创出 4.40% 历史新高，且非 SteamOS 的桌面游戏发行版（CachyOS、Bazzite、Arch、Ubuntu 26.04 LTS、Fedora KDE）合计占比超过七成。这印证了 Linux 7.4 内核（默认启用 AMD HDMI 2.1 与掌机优化）、Mesa 26.3.3、GE-Proton 11 系列驱动下的桌面端原生迁移正在成为主力增量。
+- **上游存储涨价正在改写硬件周期**：AI 服务器挤占 DRAM 与 NAND 产能引发的成本通胀已实质传导至消费级游戏硬件与手机终端（同日 Google Pixel 11 系列亦全线提价最高 350 美元）。若 2027 年内存价格维持高位，x86 掌机与 Steam Deck 换代节点的定价压力将持续存在。
+- **后续观察节点**：2027 年 Q1 内存/SSD 合约价走势、Valve 下一代掌机芯片进展及反作弊内核级兼容（Kernel Anti-Cheat）在 Linux 端是否出现突破。
+
+**原文链接**：
+- [Steam Survey for December 2026 is out, Linux ends on 4.4%（GamingOnLinux）](https://www.gamingonlinux.com/2027/01/steam-survey-for-december-2026-is-out-linux-ends-on-4-4-percent/)
+- [Steam On Linux Ends 2026 With 4.4% Marketshare（Phoronix）](https://www.phoronix.com/news/Steam-Survey-December-2026)
+- [Steam Deck 銷量慘遭滑鐵盧！預估 2026 年暴跌 76%，零件漲價讓 OLED 版售價大幅調漲是主因（T客邦）](https://www.techbang.com/posts/136157-steam-deck-sales-crash-2026-forecast)
+
+---

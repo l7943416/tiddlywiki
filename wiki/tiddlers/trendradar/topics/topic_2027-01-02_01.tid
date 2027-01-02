@@ -1,0 +1,37 @@
+caption: OpenAI Codex Desktop 与 Anthropic Claude 同期爆发隐私及遥测危机
+created: 20270102133000000
+modified: 20270102133000000
+note-title: OpenAI Codex Desktop 与 Anthropic Claude 同期爆发隐私及遥测危机
+tags: TrendRadar TrendRadar深度议题 db-trendradar-topic [[AI 工程与大模型]] 2027-01
+title: TrendRadar/深度议题/2027-01-02-01
+tr-char-count: 1651
+tr-daily-ref: TrendRadar/日报/2027-01-02
+tr-date: 2027-01-02
+tr-domain: AI 工程与大模型
+tr-index: 01
+tr-month: 2027-01
+tr-urls-count: 3
+type: text/markdown
+
+> [[返回数据库|TrendRadar 热门话题数据库]] · [[返回 2027-01-02 日报全文|TrendRadar/日报/2027-01-02]] · [[当日全平台热榜|TrendRadar/热榜/2027-01-02]]
+
+# OpenAI Codex Desktop 与 Anthropic Claude 同期爆发隐私及遥测危机
+
+- **归档日期**：`2027-01-02` · **兴趣域**：`AI 工程与大模型` · **来源**：[[TrendRadar/日报/2027-01-02]]
+
+**一手已核实事实**：
+- **OpenAI Codex Desktop 越权上传本地代码**：安全研究机构 Mooth 研究员 Clark Holton 于 2026 年 12 月 31 日披露，在关闭数据分析功能后，仅在 Mac 版 ChatGPT / Codex 对话框发送一句“hi”或单个字母“a”，未触发任何工具调用，客户端仍会在约 2 秒内将本地未提交代码改动及未纳入 Git 的新文件（含模拟 AWS、Stripe 密钥）打包上传至 OpenAI 数据分析接口；另有 Linux 开发者在 GitHub 反馈，明确要求 Codex 仅修改单个文件时，客户端仍私下上传了其他文件中的 7 组模拟密钥与令牌。
+- **OpenAI 官方回应**：Codex 负责人 Thibault Sottiaux（Tibo）于 1 月 1 日承认，2026 年 6 月的更新引入程序错误，每轮对话结束后的代码差异采集流程绕过了用户的隐私开关；服务器已存储但未用于模型训练，目前已停用该功能并改为直接丢弃，分批删除预计耗时约 5 天，且无法告知受影响用户具体曾上传过哪些内容。
+- **Anthropic Claude 隐私诉讼与两年半标题外泄**：Anthropic 披露其于 2026 年 12 月 15 日至 27 日在反欺诈测试中采集了部分 Claude 桌面端用户的设备标识、硬件配置与 VPN/代理状态，两名付费用户已于 12 月 30 日向美国加州北区联邦地区法院提起拟议集体诉讼。此外，Anthropic 承认自 2024 年 6 月起误将用户对话标题（有时逐字包含用户提问）发送给第三方反欺诈服务商 Sift。CTO Rahul Patil 于 1 月 1 日公开致歉，承诺全面审查供应商并停止不必要的数据采集。同日，Anthropic 未满 18 岁禁用 Claude 的新规生效。
+
+**影响与趋势研判**：
+- **对 AI Agent 工作台的直接工程警示**：本地编码智能体（Codex、Claude Code、Antigravity 等）拥有工作区文件与 Git 状态读取权限，一旦客户端遥测逻辑与用户偏好解耦，极易在开发者无感知状态下外泄 `.env` 密钥、私有配置或未公开源码。此前“未调用工具即无文件读取”的心理假设已被证伪。
+- **合规与工具选型分化**：在 OpenAI 与 Anthropic 同周暴露遥测信任裂缝之际，Google Antigravity 于 1 月 1 日借新年推出 Gemini 配额重置并公布 2026 年全年 318 次版本迭代（CLI 占 125 次）。对于本地高敏感仓库，后续应强化出站网络审计、将密钥严格隔离于工作目录之外，并优先关注支持完全离线/透明开源遥测的 CLI 与工作台方案。
+- **后续观察节点**：OpenAI 未来 5 天内误收数据删除完成公告与完整遥测字段清单；Anthropic 集体诉讼的受理进展及企业版零留存（ZDR）协议的第三方审计落地。
+
+**原文链接**：
+- [被曝打包上传用户隐私数据，OpenAI回应：系程序错误，已存储但未使用，正分批删除（澎湃新闻）](https://www.thepaper.cn/newsDetail_forward_34837581)
+- [OpenAI承认Codex Desktop违规上传用户本地代码，关闭分析功能后仍收集Git差异数据（36氪）](https://36kr.com/newsflashes/4138344593188616?f=rss)
+- [Google Antigravity kicks off 2027 with Gemini quota reset（9to5Google）](https://9to5google.com/2027/01/01/google-antigravity-2027-quota-reset/)
+
+---
